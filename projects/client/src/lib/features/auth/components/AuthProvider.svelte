@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { provideClientState } from "$lib/features/client-state/provideClientState.ts";
   import { iffy } from "$lib/utils/function/iffy";
   import { resolveBrowserAuthState } from "../resolveBrowserAuthState";
   import { createAuthContext } from "../stores/createAuthContext";
@@ -64,9 +65,10 @@
       isResolved: hasLiveSession,
     }),
   );
-  const { user, clientState } = useUser();
+  const { user } = useUser();
+  provideClientState();
 </script>
 
-{#if !$isInitializing && $user != null && $clientState !== undefined}
+{#if !$isInitializing && $user != null}
   {@render children()}
 {/if}
