@@ -14007,6 +14007,14 @@
         }
       }
     },
+    "yir_2026_persona_preparing": {
+      "default": "Rewinding your year…",
+      "description": "Loader text on the 2026 Year in Review while the viewer's persona is still being calculated, for example right after they became VIP. Their regular stats show underneath."
+    },
+    "yir_2026_persona_delayed": {
+      "default": "Your persona will be ready shortly",
+      "description": "Shown on the 2026 Year in Review when the viewer's persona is taking longer than expected to calculate. Replaces the loader; their regular stats show underneath."
+    },
     "preview_feature_title_vip_veteran": {
       "default": "VIP veteran status",
       "description": "Product feature name for the preview feature that marks members who have kept VIP without a break for years."

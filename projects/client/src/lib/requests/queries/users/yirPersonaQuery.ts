@@ -6,7 +6,10 @@ import { dummyYirPersonaResult } from '../../_internal/dummyYirPersonaResult.ts'
 import { mapToYirPersonaResult } from '../../_internal/mapToYirPersonaResult.ts';
 import { InvalidateAction } from '../../models/InvalidateAction.ts';
 import type { YirPersonaId } from '../../models/YirPersonaId.ts';
-import { YirPersonaResultSchema } from '../../models/YirPersonaResult.ts';
+import { YirPersonaStateSchema } from '../../models/YirPersonaState.ts';
+
+const PREPARING_STATUS = 202;
+const NOT_FOUND_STATUS = 404;
 
 export type YirPersonaParams = {
   slug: string;
@@ -27,7 +30,11 @@ const yirPersonaRequest = async ({
 }: YirPersonaParams) => {
   if (preview) {
     return {
-      body: dummyYirPersonaResult(preview),
+      body: {
+        persona: dummyYirPersonaResult(preview),
+        isPreparing: false,
+        isRetryable: false,
+      },
       status: 200,
     };
   }
@@ -38,9 +45,30 @@ const yirPersonaRequest = async ({
     slurm,
   });
 
+  if (response.status === PREPARING_STATUS) {
+    return {
+      body: { persona: null, isPreparing: true, isRetryable: false },
+      status: 200,
+    };
+  }
+
   return response.ok
-    ? { body: mapToYirPersonaResult(await response.json()), status: 200 }
-    : { body: null, status: 200 };
+    ? {
+        body: {
+          persona: mapToYirPersonaResult(await response.json()),
+          isPreparing: false,
+          isRetryable: false,
+        },
+        status: 200,
+      }
+    : {
+        body: {
+          persona: null,
+          isPreparing: false,
+          isRetryable: response.status !== NOT_FOUND_STATUS,
+        },
+        status: 200,
+      };
 };
 
 export const yirPersonaQuery = defineQuery({
@@ -55,6 +83,6 @@ export const yirPersonaQuery = defineQuery({
   ],
   request: yirPersonaRequest,
   mapper: (response) => response.body,
-  schema: YirPersonaResultSchema.nullable(),
+  schema: YirPersonaStateSchema,
   ttl: time.hours(1),
 });
