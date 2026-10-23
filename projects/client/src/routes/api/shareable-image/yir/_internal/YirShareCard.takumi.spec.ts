@@ -41,11 +41,12 @@ async function toCardHtml({
   persona: (typeof YirPersonaIdSchema.options)[number];
   variant: ShareType;
 }) {
-  const result = await yirPersonaQuery({
+  const state = await yirPersonaQuery({
     slug: 'sean',
     year: 2026,
     preview: { persona },
   }).execute();
+  const result = state?.persona;
 
   if (!result) throw new Error(`No preview result for ${persona}`);
 

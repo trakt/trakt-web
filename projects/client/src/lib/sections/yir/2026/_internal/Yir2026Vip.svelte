@@ -20,6 +20,7 @@
   import Yir2026Scenes from "./Yir2026Scenes.svelte";
   import Yir2026VisitorUpsell from "./Yir2026VisitorUpsell.svelte";
   import type { Yir2026VipProps } from "./Yir2026VipProps";
+  import YirPersonaPreparing from "./YirPersonaPreparing.svelte";
   import YirPersonaToggles from "./YirPersonaToggles.svelte";
   import { setYirVoice } from "./voice/setYirVoice";
 
@@ -44,7 +45,11 @@
     },
   });
 
-  const { persona, isLoading: isPersonaLoading } = useYirPersona(
+  const {
+    persona,
+    isLoading: isPersonaLoading,
+    preparing,
+  } = useYirPersona(
     fromRune(() => ({
       slug,
       year,
@@ -139,6 +144,9 @@
     {/if}
   </YirPersonaTheme>
 {:else if !$isPersonaLoading}
+  {#if $preparing}
+    <YirPersonaPreparing isDelayed={$preparing === "delayed"} />
+  {/if}
   {@render fallback()}
   {@render toggles(false)}
 {/if}

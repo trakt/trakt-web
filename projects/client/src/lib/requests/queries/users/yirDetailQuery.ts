@@ -3,6 +3,7 @@ import type { ApiParams } from '$lib/requests/api.ts';
 import { time } from '$lib/utils/timing/time.ts';
 import { fetchReviewResource } from '../../_internal/fetchReviewResource.ts';
 import { mapToYirDetail } from '../../_internal/mapToYirDetail.ts';
+import { InvalidateAction } from '../../models/InvalidateAction.ts';
 import { YirDetailSchema } from '../../models/YirDetail.ts';
 import type { YirYear } from '../../models/YirYear.ts';
 
@@ -31,7 +32,7 @@ const yirDetailRequest = async ({
 
 export const yirDetailQuery = defineQuery({
   key: 'yirDetail',
-  invalidations: [],
+  invalidations: [InvalidateAction.Yir.PersonaReady],
   dependencies: (params) => [params.slug, params.year, params.slurm],
   request: yirDetailRequest,
   mapper: (response) => (response.body ? mapToYirDetail(response.body) : null),

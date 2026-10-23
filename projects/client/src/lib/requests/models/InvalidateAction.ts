@@ -17,6 +17,7 @@ type VipType = 'canceled' | 'updated' | 'promotion';
 type MediaSyncType = 'connections' | 'runs';
 type RewatchingType = 'show';
 type ShareType = 'click' | 'send';
+type YirPersonaType = 'ready';
 
 const INVALIDATION_ID = 'invalidate' as const;
 
@@ -46,6 +47,7 @@ export type InvalidateActionOptions =
   | `${typeof INVALIDATION_ID}:data_sync`
   | `${typeof INVALIDATION_ID}:media_sync:${MediaSyncType}`
   | `${typeof INVALIDATION_ID}:share:${ShareType}`
+  | `${typeof INVALIDATION_ID}:yir_persona:${YirPersonaType}`
   | `${typeof INVALIDATION_ID}:app_revoke`;
 
 type TypeDataMap = {
@@ -75,6 +77,7 @@ type TypeDataMap = {
   data_sync: null;
   media_sync: MediaSyncType;
   share: ShareType;
+  yir_persona: YirPersonaType;
   app_revoke: null;
 };
 
@@ -189,5 +192,9 @@ export const InvalidateAction = {
 
   App: {
     Revoke: buildInvalidationKey('app_revoke'),
+  },
+
+  Yir: {
+    PersonaReady: buildInvalidationKey('yir_persona', 'ready'),
   },
 };

@@ -52,9 +52,11 @@ async function loadYirImageSource({
   return {
     profile: profile ?? null,
     loadResult: async () =>
-      (await yirPersonaQuery({ slug, year, slurm, fetch })
-        .execute()
-        .catch(() => null)) ?? null,
+      (
+        await yirPersonaQuery({ slug, year, slurm, fetch })
+          .execute()
+          .catch(() => null)
+      )?.persona ?? null,
   };
 }
 
