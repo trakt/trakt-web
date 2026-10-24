@@ -30,6 +30,7 @@ import type { VipPlan } from './models/VipPlan.ts';
 import { buildCheckoutReturnUrls } from './utils/buildCheckoutReturnUrls.ts';
 import { parseVipParams } from './utils/parseVipParams.ts';
 import { toVipFailureCode } from './utils/toVipFailureCode.ts';
+import { toYirEmailReturnPath } from './utils/toYirEmailReturnPath.ts';
 import { anyTrue } from '$lib/utils/store/anyTrue.ts';
 import { useActiveOffer } from '$lib/features/promotions/useActiveOffer.ts';
 import { useInvalidator } from '$lib/stores/useInvalidator.ts';
@@ -39,6 +40,7 @@ type CheckoutRequest = {
   source: VipUpsellSource;
   flow: VipFlow;
   returnUrl: string | Nil;
+  returnTo: string | null;
 };
 
 function getReturnUrl() {
@@ -75,7 +77,13 @@ export function useVip() {
   const checkout = useMutation(
     defineMutation({
       key: 'vip:start-checkout',
-      request: ({ plan, source, flow, returnUrl }: CheckoutRequest) =>
+      request: ({
+        plan,
+        source,
+        flow,
+        returnUrl,
+        returnTo,
+      }: CheckoutRequest) =>
         startCheckoutQuery({
           duration: plan.type,
           ...buildCheckoutReturnUrls({
@@ -84,6 +92,7 @@ export function useVip() {
             source,
             flow,
             returnUrl,
+            returnTo,
           }),
         }),
       invalidations: [],
@@ -143,7 +152,13 @@ export function useVip() {
 
       try {
         const returnUrl = page.url.searchParams.get('return');
-        const url = await checkout.mutate({ plan, source, flow, returnUrl });
+        const url = await checkout.mutate({
+          plan,
+          source,
+          flow,
+          returnUrl,
+          returnTo: toYirEmailReturnPath(page.url),
+        });
         if (!url) {
           trackCheckoutFailed({ ...tracking, error: 'no_checkout_url' });
         }
