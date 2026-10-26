@@ -43,13 +43,6 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
     addedAt: new Date('2026-06-19'),
     description: () => m.preview_feature_description_rewatch(),
   },
-  [FeatureFlag.YearInReview2026]: {
-    icon: SparkleIcon,
-    title: () => m.preview_feature_title_year_in_review_2026(),
-    addedAt: new Date('2026-09-29'),
-    description: () => m.preview_feature_description_year_in_review_2026(),
-    audience: 'director',
-  },
   [FeatureFlag.VipVeteran]: {
     icon: SparkleStarIcon,
     title: () => m.preview_feature_title_vip_veteran(),
