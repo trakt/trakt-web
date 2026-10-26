@@ -68,6 +68,7 @@ export function useYirPersona(params: Observable<YirPersonaParams>) {
 
   return {
     persona: query.pipe(map(($query) => $query.data?.persona ?? null)),
+    isYearOpen: query.pipe(map(($query) => $query.data?.isYearOpen !== false)),
     isLoading: query.pipe(map(toLoadingState)),
     preparing,
   };

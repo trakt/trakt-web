@@ -26,6 +26,7 @@ describe('yirPersonaQuery', () => {
       persona: null,
       isPreparing: true,
       isRetryable: false,
+      isYearOpen: true,
     });
   });
 
@@ -42,6 +43,7 @@ describe('yirPersonaQuery', () => {
       persona: null,
       isPreparing: false,
       isRetryable: false,
+      isYearOpen: true,
     });
   });
 
@@ -58,6 +60,7 @@ describe('yirPersonaQuery', () => {
       persona: null,
       isPreparing: false,
       isRetryable: true,
+      isYearOpen: true,
     });
   });
 });

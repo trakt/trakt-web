@@ -1,10 +1,12 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
+  import { useUser } from "$lib/features/auth/stores/useUser";
   import { useWebviewSession } from "$lib/features/webview/useWebviewSession";
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import NavbarStateSetter from "$lib/sections/navbar/NavbarStateSetter.svelte";
   import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
+  import { IS_DEV } from "$lib/utils/env";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
   import { tick } from "svelte";
   import ReviewPageShell from "../../_internal/ReviewPageShell.svelte";
@@ -45,15 +47,21 @@
     },
   });
 
+  const { user } = useUser();
+
   const {
     persona,
+    isYearOpen,
     isLoading: isPersonaLoading,
     preparing,
   } = useYirPersona(
     fromRune(() => ({
       slug,
       year,
-      preview: parsePersonaPreview(page.url.searchParams),
+      preview:
+        $user?.isDirector || IS_DEV
+          ? parsePersonaPreview(page.url.searchParams)
+          : undefined,
     })),
   );
 
@@ -113,58 +121,68 @@
 
 <NavbarStateSetter mode={navbarMode} />
 
-{#if $persona}
-  <YirPersonaTheme persona={$persona.persona} runnerUp={$persona.runnerUp}>
-    <div class="yir-2026-page" class:is-covered={isReelOpen}>
+{#if $isYearOpen}
+  {#if $persona}
+    <YirPersonaTheme persona={$persona.persona} runnerUp={$persona.runnerUp}>
+      <div class="yir-2026-page" class:is-covered={isReelOpen}>
+        <ReviewPageShell id="year-in-review" headerForeground="theme">
+          <YirHeader {slug} {year} {slurm} />
+          {#key arrivals}
+            <Yir2026Hero
+              result={$persona}
+              {detail}
+              {name}
+              {isMe}
+              isMorphTarget={!isReelOpen}
+              hasArrived={arrivals > 0}
+              onreplay={() => setReel(true)}
+            />
+          {/key}
+          <Yir2026Scenes
+            {detail}
+            result={$persona}
+            {slug}
+            {shareOwner}
+            {year}
+          />
+          {#if !isMe}
+            <RenderFor audience="free">
+              <Yir2026VisitorUpsell persona={$persona.persona} />
+            </RenderFor>
+          {/if}
+          <YirUpgradeSection {slug} source="yir" />
+        </ReviewPageShell>
+      </div>
+
+      {#if isReelOpen}
+        <YirReel result={$persona} {detail} {name} {year} onclose={closeReel}>
+          {#snippet overlay()}
+            {@render toggles(true)}
+          {/snippet}
+        </YirReel>
+      {:else}
+        {@render toggles(false)}
+      {/if}
+    </YirPersonaTheme>
+  {:else if $preparing && !isYearSoFarShown}
+    <YirPersonaTheme persona={null}>
       <ReviewPageShell id="year-in-review" headerForeground="theme">
         <YirHeader {slug} {year} {slurm} />
-        {#key arrivals}
-          <Yir2026Hero
-            result={$persona}
-            {detail}
-            {name}
-            {isMe}
-            isMorphTarget={!isReelOpen}
-            hasArrived={arrivals > 0}
-            onreplay={() => setReel(true)}
-          />
-        {/key}
-        <Yir2026Scenes {detail} result={$persona} {slug} {shareOwner} {year} />
-        {#if !isMe}
-          <RenderFor audience="free">
-            <Yir2026VisitorUpsell persona={$persona.persona} />
-          </RenderFor>
-        {/if}
-        <YirUpgradeSection {slug} source="yir" />
+        <YirPersonaPreparing
+          {year}
+          {detail}
+          isDelayed={$preparing === "delayed"}
+          onyearsofar={showYearSoFar}
+        />
       </ReviewPageShell>
-    </div>
-
-    {#if isReelOpen}
-      <YirReel result={$persona} {detail} {name} {year} onclose={closeReel}>
-        {#snippet overlay()}
-          {@render toggles(true)}
-        {/snippet}
-      </YirReel>
-    {:else}
-      {@render toggles(false)}
-    {/if}
-  </YirPersonaTheme>
-{:else if $preparing && !isYearSoFarShown}
-  <YirPersonaTheme persona={null}>
-    <ReviewPageShell id="year-in-review" headerForeground="theme">
-      <YirHeader {slug} {year} {slurm} />
-      <YirPersonaPreparing
-        {year}
-        {detail}
-        isDelayed={$preparing === "delayed"}
-        onyearsofar={showYearSoFar}
-      />
-    </ReviewPageShell>
-  </YirPersonaTheme>
-  {@render toggles(false)}
-{:else if !$isPersonaLoading}
+    </YirPersonaTheme>
+    {@render toggles(false)}
+  {:else if !$isPersonaLoading}
+    {@render fallback()}
+    {@render toggles(false)}
+  {/if}
+{:else}
   {@render fallback()}
-  {@render toggles(false)}
 {/if}
 
 {#snippet toggles(isRaised: boolean)}
