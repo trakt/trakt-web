@@ -183,12 +183,12 @@
     display: flex;
     flex-direction: column;
 
-    height: 100%;
+    height: var(--height-poster-details, 100%);
     overflow: hidden;
 
     .details-header {
       position: relative;
-      flex: 0 1000 max(var(--ni-120), 35%);
+      flex: 0 1000 var(--height-poster-details-cover, max(var(--ni-120), 35%));
       min-height: var(--ni-120);
 
       :global(img) {
