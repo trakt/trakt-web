@@ -11,6 +11,7 @@
     side = "top",
     delayDuration = 150,
     sideOffset = 8,
+    collisionPadding = 0,
     disabled = false,
     disableHoverableContent = false,
     openOnTap = false,
@@ -56,6 +57,7 @@
         data-width={width}
         {side}
         {sideOffset}
+        {collisionPadding}
       >
         {#if typeof content === "function"}
           {@render content()}

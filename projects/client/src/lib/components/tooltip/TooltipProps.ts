@@ -7,6 +7,8 @@ export type TooltipProps = {
   side?: 'top' | 'right' | 'bottom' | 'left';
   delayDuration?: number;
   sideOffset?: number;
+  /* Minimum distance in px the tooltip keeps from the viewport edges. */
+  collisionPadding?: number;
   disabled?: boolean;
   /*
     Let the pointer pass straight through the tooltip content instead of the
