@@ -8,6 +8,7 @@
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
   import type { MixtapeStageDetailsProps } from "./MixtapeStageDetailsProps.ts";
   import { toMediaMetaLine } from "$lib/utils/formatting/string/toMediaMetaLine.ts";
+  import MixtapeStageGuidance from "./MixtapeStageGuidance.svelte";
 
   const OVERVIEW_LINES = 3;
   const HIGHLIGHT_LINES = 2;
@@ -74,6 +75,8 @@
         />
       </div>
     {/if}
+
+    <MixtapeStageGuidance {media} />
   {/if}
 </div>
 
