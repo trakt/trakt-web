@@ -40,7 +40,7 @@ type CheckoutRequest = {
   source: VipUpsellSource;
   flow: VipFlow;
   returnUrl: string | Nil;
-  returnTo: string | null;
+  returnTo?: string | Nil;
 };
 
 function getReturnUrl() {
