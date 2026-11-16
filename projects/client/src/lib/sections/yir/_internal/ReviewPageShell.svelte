@@ -7,7 +7,6 @@
   const {
     id,
     headerForeground = "poster",
-    spacious = false,
     children,
   }: {
     /** DOM id for the page root (e.g. "year-in-review"). */
@@ -17,22 +16,17 @@
      * "theme" tracks the theme so it stays legible over a light hero.
      */
     headerForeground?: "poster" | "theme";
-    /** Adds bottom breathing room so the last card isn't flush (MIR). */
-    spacious?: boolean;
     children: Snippet;
   } = $props();
 
   const { track } = useTrack(AnalyticsEvent.SummaryDrilldown);
-
-  const source = $derived(id === "month-in-review" ? "mir" : "yir");
 </script>
 
 <div
   {id}
   class="trakt-review-page"
-  class:is-spacious={spacious}
   data-header-foreground={headerForeground}
-  use:trackReviewDrilldown={{ source, track }}
+  use:trackReviewDrilldown={{ source: "yir", track }}
 >
   {@render children()}
 </div>
@@ -66,14 +60,6 @@
 
     &[data-header-foreground="theme"] {
       --color-yir-header-foreground: var(--color-yir-text-primary);
-    }
-
-    &.is-spacious {
-      padding-bottom: var(--ni-104);
-
-      @include for-mobile {
-        padding-bottom: var(--ni-72);
-      }
     }
   }
 </style>

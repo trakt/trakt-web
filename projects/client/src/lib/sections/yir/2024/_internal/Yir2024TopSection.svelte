@@ -1,6 +1,5 @@
 <script lang="ts">
   import type { YirDetail } from "$lib/requests/models/YirDetail";
-  import type { ReviewMode } from "../../ReviewMode";
 
   import Yir2024Hero from "./Yir2024Hero.svelte";
   import Yir2024PageInner from "./Yir2024PageInner.svelte";
@@ -11,16 +10,11 @@
     isLoading,
     slug,
     year,
-    month = 1,
-    mode = "yir",
   }: {
     detail: YirDetail | null;
     isLoading: boolean;
     slug: string;
     year: number;
-    /** 1-12. Only meaningful in MIR mode. */
-    month?: number;
-    mode?: ReviewMode;
   } = $props();
 </script>
 
@@ -29,7 +23,7 @@
 
   <Yir2024PageInner>
     <div class="yir-2024-top-stack">
-      <Yir2024Hero {slug} {year} {detail} {isLoading} {month} {mode} />
+      <Yir2024Hero {slug} {year} {detail} {isLoading} />
 
       {#if detail}
         <Yir2024WatchedStats stats={detail.stats.all} {slug} />

@@ -10,7 +10,7 @@ type YirIntlOverlay = {
 };
 
 /**
- * Overlays localized media titles onto a Year/Month in Review detail by
+ * Overlays localized media titles onto a Year in Review detail by
  * driving the whole `YirDetail` through the shared bulk intl overlay (wrapped
  * as a single-element list). No-ops for English. The `isLoading` stream stays
  * truthy until both the base query and the localization fetch settle so the

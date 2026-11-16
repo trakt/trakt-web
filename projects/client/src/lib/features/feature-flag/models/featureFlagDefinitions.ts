@@ -1,5 +1,4 @@
 import BookIcon from '$lib/components/icons/BookIcon.svelte';
-import CalendarIcon from '$lib/components/icons/CalendarIcon.svelte';
 import EditModeIcon from '$lib/components/icons/EditModeIcon.svelte';
 import FastRewindIcon from '$lib/components/icons/FastRewindIcon.svelte';
 import LaurelIcon from '$lib/components/icons/LaurelIcon.svelte';
@@ -90,13 +89,6 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
     title: () => m.preview_feature_title_awards(),
     addedAt: new Date('2026-11-10'),
     description: () => m.preview_feature_description_awards(),
-    audience: 'director',
-  },
-  [FeatureFlag.MonthInReviewRedesign]: {
-    icon: CalendarIcon,
-    title: () => m.preview_feature_title_month_in_review_redesign(),
-    addedAt: new Date('2026-11-12'),
-    description: () => m.preview_feature_description_month_in_review_redesign(),
     audience: 'director',
   },
   [FeatureFlag.LivingPoster]: {

@@ -12,7 +12,7 @@
   }: {
     /** Profile being viewed; the upsell only shows on your own page. */
     slug: string;
-    /** Analytics source for the upsell CTA (e.g. "yir" or "mir"). */
+    /** Analytics source for the upsell CTA (e.g. "yir" or "yir-all-time"). */
     source?: VipUpsellSource;
   } = $props();
 

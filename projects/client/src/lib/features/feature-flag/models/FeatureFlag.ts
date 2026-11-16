@@ -8,7 +8,6 @@ export enum FeatureFlag {
   AnticipatedRecommendations = 'anticipated-recommendations',
   InsightsCard = 'insights-card',
   Awards = 'awards',
-  MonthInReviewRedesign = 'month-in-review-redesign',
   LivingPoster = 'living-poster',
   CharacterPortraits = 'character-portraits',
   MovieLore = 'movie-lore',
