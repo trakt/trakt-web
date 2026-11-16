@@ -6,7 +6,11 @@
   const { mir } = useReviewBanners(new Date());
 </script>
 
-<RenderFor audience="vip" device={["tablet-lg", "desktop"]} input={["mouse"]}>
+<RenderFor
+  audience="authenticated"
+  device={["tablet-lg", "desktop"]}
+  input={["mouse"]}
+>
   {#if $mir.isVisible}
     <MonthInReviewPill
       month={$mir.month}
