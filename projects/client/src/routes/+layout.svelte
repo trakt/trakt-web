@@ -48,6 +48,7 @@
   import TopNavbar from "$lib/sections/navbar/TopNavbar.svelte";
   import SmartListNudgePill from "$lib/sections/smart-list-nudges/SmartListNudgePill.svelte";
   import NavbarToastContent from "$lib/sections/toast/NavbarToastContent.svelte";
+  import OnboardingHost from "$lib/features/onboarding/OnboardingHost.svelte";
   import { isCrawler } from "$lib/utils/devices/isCrawler.ts";
   import { trackTopSafeArea } from "$lib/utils/actions/trackTopSafeArea.ts";
   import { isPWA } from "$lib/utils/devices/isPWA.ts";
@@ -139,6 +140,10 @@
 
                                             <RenderFor audience="authenticated">
                                               <NavbarToastContent />
+                                            </RenderFor>
+
+                                            <RenderFor audience="authenticated">
+                                              <OnboardingHost />
                                             </RenderFor>
 
                                             <RenderFor audience="authenticated">
