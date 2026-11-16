@@ -10,9 +10,11 @@
 </script>
 
 {#if $yir.isVisible}
-  <BannerContainer>
-    <YearInReview onDismiss={$yir.dismiss} year={$yir.year} />
-  </BannerContainer>
+  <RenderFor audience="vip">
+    <BannerContainer>
+      <YearInReview onDismiss={$yir.dismiss} year={$yir.year} />
+    </BannerContainer>
+  </RenderFor>
 {/if}
 
 {#if $mir.isVisible}

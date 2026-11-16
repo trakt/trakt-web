@@ -27,7 +27,7 @@
   {/if}
 </RenderFor>
 
-<RenderFor audience="vip">
+<RenderFor audience="authenticated">
   <ReviewBanners />
 </RenderFor>
 
