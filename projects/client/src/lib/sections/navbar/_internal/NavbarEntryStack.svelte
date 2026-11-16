@@ -1,12 +1,39 @@
 <script lang="ts">
+  import { useOnboardingState } from "$lib/features/onboarding/useOnboardingState.ts";
   import MixtapeNavbarEntry from "$lib/sections/mixtape/MixtapeNavbarEntry.svelte";
+  import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
+  import { collapseOut } from "$lib/utils/transitions/collapseOut.ts";
   import { useDimensionObserver } from "$lib/stores/css/useDimensionObserver.ts";
-  import { distinctUntilChanged, map, scan } from "rxjs";
+  import {
+    combineLatest,
+    distinctUntilChanged,
+    filter,
+    map,
+    of,
+    scan,
+    switchMap,
+  } from "rxjs";
   import { useNavbarState } from "../useNavbarState";
+  import OnboardingNavbarEntry from "./OnboardingNavbarEntry.svelte";
 
   const { state } = useNavbarState();
+  const onboarding = useOnboardingState();
+  const active = onboarding.pipe(
+    switchMap((current) => current?.active ?? of(null)),
+  );
 
-  const entry = $derived($state.entry);
+  const isReducedMotion = useMedia(WellKnownMediaQuery.reducedMotion);
+
+  const currentEntry = combineLatest([active, state]).pipe(
+    map(([onboarding, $navbar]) => (onboarding ? "onboarding" : $navbar.entry)),
+    distinctUntilChanged(),
+  );
+  const lastEntry = currentEntry.pipe(filter((value) => value != null));
+
+  const entry = $derived($currentEntry);
+  const exitDuration = $derived(
+    $isReducedMotion || $lastEntry !== "onboarding" ? 0 : undefined,
+  );
 
   const hasShownToday = state.pipe(
     map(($navbar) => $navbar.entry === "today"),
@@ -18,10 +45,17 @@
     useDimensionObserver("width");
   const { observedDimension: mixtapeWidth, observeDimension: observeMixtape } =
     useDimensionObserver("width");
+  const {
+    observedDimension: onboardingWidth,
+    observeDimension: observeOnboarding,
+  } = useDimensionObserver("width");
 
-  const entryWidth = $derived(
-    entry === "mixtape" ? $mixtapeWidth : $todayWidth,
-  );
+  const entryWidths = $derived({
+    today: $todayWidth,
+    mixtape: $mixtapeWidth,
+    onboarding: $onboardingWidth,
+  });
+  const entryWidth = $derived(entry ? entryWidths[entry] : 0);
 </script>
 
 {#if entry && $state.mode === "full"}
@@ -29,6 +63,7 @@
     class="trakt-navbar-entry-stack"
     data-entry={entry}
     style:--entry-width={entryWidth > 0 ? `${entryWidth}px` : undefined}
+    out:collapseOut|global={{ duration: exitDuration }}
   >
     <div class="entry-stack-viewport">
       <div class="entry-stack-row" data-row="today" use:observeToday>
@@ -40,6 +75,11 @@
       </div>
       <div class="entry-stack-row" data-row="mixtape" use:observeMixtape>
         <MixtapeNavbarEntry />
+      </div>
+      <div class="entry-stack-row" data-row="onboarding" use:observeOnboarding>
+        {#if $onboarding}
+          <OnboardingNavbarEntry {...$onboarding} />
+        {/if}
       </div>
     </div>
   </div>
@@ -80,6 +120,16 @@
       display: none;
     }
 
+    &[data-entry="onboarding"] {
+      background: none;
+      backdrop-filter: none;
+      box-shadow: none;
+
+      .entry-stack-viewport {
+        clip-path: none;
+      }
+    }
+
     .entry-stack-viewport {
       flex: 1;
       display: grid;
@@ -109,7 +159,8 @@
         opacity var(--entry-exit-fade) ease,
         visibility 0s linear var(--entry-roll-duration);
 
-      &[data-row="today"] {
+      &[data-row="today"],
+      &[data-row="onboarding"] {
         transform: translateY(calc(-1 * var(--entry-roll-distance)));
       }
 
@@ -119,7 +170,8 @@
     }
 
     &[data-entry="today"] .entry-stack-row[data-row="today"],
-    &[data-entry="mixtape"] .entry-stack-row[data-row="mixtape"] {
+    &[data-entry="mixtape"] .entry-stack-row[data-row="mixtape"],
+    &[data-entry="onboarding"] .entry-stack-row[data-row="onboarding"] {
       transform: translateY(0);
       opacity: 1;
       visibility: visible;
