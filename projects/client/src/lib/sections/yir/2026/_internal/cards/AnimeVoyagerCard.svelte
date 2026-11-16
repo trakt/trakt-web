@@ -1,3 +1,5 @@
+<svelte:options css="injected" />
+
 <script lang="ts">
   import type { PersonaCardProps } from "./PersonaCardProps";
   const { card, live }: PersonaCardProps = $props();
@@ -76,6 +78,7 @@
     display: grid;
     place-items: center;
     letter-spacing: 0.12em;
+    line-height: 1;
     color: #ff8cc0;
   }
   .petal {
