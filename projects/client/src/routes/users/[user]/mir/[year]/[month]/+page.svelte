@@ -1,10 +1,7 @@
 <script lang="ts">
-  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag.ts";
   import * as m from "$lib/features/i18n/messages.ts";
-  import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
   import ReviewRouteLayout from "$lib/sections/layout/ReviewRouteLayout.svelte";
   import MonthInReviewPage from "$lib/sections/month-in-review/MonthInReviewPage.svelte";
-  import MirPage from "$lib/sections/yir/MirPage.svelte";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import type { PageProps } from "./$types";
 
@@ -23,14 +20,5 @@
     month,
   })}
 >
-  <RenderForFeature
-    flag={FeatureFlag.MonthInReviewRedesign}
-    audience="director"
-  >
-    {#snippet enabled()}
-      <MonthInReviewPage slug={params.user} {year} {month} />
-    {/snippet}
-
-    <MirPage slug={params.user} {year} {month} />
-  </RenderForFeature>
+  <MonthInReviewPage slug={params.user} {year} {month} />
 </ReviewRouteLayout>

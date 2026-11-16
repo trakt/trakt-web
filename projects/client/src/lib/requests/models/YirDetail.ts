@@ -34,8 +34,7 @@ const YirDistributionsSchema = z.object({
   monthly: z.number().array(),
   days: z.number().array(),
   hourly: z.number().array().optional(),
-  // Per-day-of-month buckets (index 0 = 1st). Month in Review only; the
-  // monthly stats variant charts plays across the days of the chosen month.
+  // Per-day-of-month buckets (index 0 = 1st). Month in Review only.
   // Nullish because the API emits it via `&.values` (can be null) and omits it
   // entirely for Year in Review.
   daily: z.number().array().nullish(),
@@ -267,5 +266,4 @@ export type YirGlobalTopItem = z.infer<typeof YirGlobalTopItemSchema>;
 export type YirWatchedItem = z.infer<typeof YirWatchedItemSchema>;
 export type YirWatchedMovie = z.infer<typeof YirWatchedMovieSchema>;
 export type YirWatchedEpisode = z.infer<typeof YirWatchedEpisodeSchema>;
-export type YirStreamingService = z.infer<typeof YirStreamingServiceSchema>;
 export type YirStreamingServices = z.infer<typeof YirStreamingServicesSchema>;
