@@ -6,6 +6,7 @@
   import { useAuth } from "$lib/features/auth/stores/useAuth.ts";
   import { useIsMe } from "$lib/features/auth/stores/useIsMe";
   import { useUser } from "$lib/features/auth/stores/useUser";
+  import { resolveSlurm } from "$lib/features/webview/resolveSlurm.ts";
   import { languageTag } from "$lib/features/i18n";
   import * as m from "$lib/features/i18n/messages.ts";
   import { useQuery } from "$lib/features/query/useQuery";
@@ -56,10 +57,12 @@
   const profile = profileQuery.pipe(map(($query) => $query.data));
   const isProfileLoading = profileQuery.pipe(map(toLoadingState));
 
+  const hasSlurm = Boolean(resolveSlurm());
   const canBeVip = $derived(
-    $isMe
-      ? Boolean($user?.isVip)
-      : Boolean($profile?.isVip || $profile?.isDirector),
+    hasSlurm ||
+      ($isMe
+        ? Boolean($user?.isVip)
+        : Boolean($profile?.isVip || $profile?.isDirector)),
   );
   const isVipShaped = $derived(!$isMe || canBeVip);
   const loadingStatLabels = $derived([
