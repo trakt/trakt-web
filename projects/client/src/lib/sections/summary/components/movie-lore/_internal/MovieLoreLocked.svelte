@@ -1,14 +1,16 @@
 <script lang="ts">
   import * as m from "$lib/features/i18n/messages.ts";
   import UpsellCta from "$lib/features/upsell/UpsellCta.svelte";
+  import type { MediaType } from "$lib/requests/models/MediaType.ts";
   import type { MovieLore } from "$lib/requests/models/MovieLore.ts";
   import { toLockedTease } from "./toLockedTease.ts";
 
   const PREVIEW_OPACITIES = [0.6, 0.4, 0.25];
 
-  const { locked, hasEarlier }: {
+  const { locked, hasEarlier, type }: {
     locked: MovieLore["locked"];
     hasEarlier: boolean;
+    type: MediaType;
   } = $props();
 
   const tease = $derived(locked ? toLockedTease(locked) : "");
@@ -28,10 +30,12 @@
     {/each}
   </div>
 
-  <UpsellCta source="movie-lore" title={m.tab_text_movie_lore_lore()}>
+  <UpsellCta source={type === "movie" ? "movie-lore" : "show-lore"} title={m.tab_text_movie_lore_lore()}>
     {hasEarlier
       ? m.text_movie_lore_upsell_with_earlier()
-      : m.text_movie_lore_upsell()}
+      : type === "movie"
+        ? m.text_movie_lore_upsell()
+        : m.text_show_lore_upsell()}
   </UpsellCta>
 </div>
 

@@ -3,16 +3,17 @@
   import type { LoreMovie } from "$lib/requests/models/LoreMovie.ts";
   import type { MovieEntry } from "$lib/requests/models/MovieEntry.ts";
   import type { MovieLore } from "$lib/requests/models/MovieLore.ts";
+  import type { ShowEntry } from "$lib/requests/models/ShowEntry.ts";
   import InlineMarkdown from "$lib/sections/components/markdown/InlineMarkdown.svelte";
   import MovieLoreBadge from "./MovieLoreBadge.svelte";
   import MovieLoreFilmPoster from "./MovieLoreFilmPoster.svelte";
   import MovieLorePosterCard from "./MovieLorePosterCard.svelte";
   import { toLoreVerdictLabel } from "./toLoreVerdictLabel.ts";
 
-  const { watchFirst, earlier, movie, mustWatchIds, watchedIds }: {
+  const { watchFirst, earlier, media, mustWatchIds, watchedIds }: {
     watchFirst: NonNullable<MovieLore["watchFirst"]>;
     earlier: ReadonlyArray<LoreMovie>;
-    movie: MovieEntry;
+    media: MovieEntry | ShowEntry;
     mustWatchIds: ReadonlySet<number>;
     watchedIds: ReadonlySet<number>;
   } = $props();
@@ -37,9 +38,9 @@
           />
         {/each}
         <MovieLorePosterCard
-          media={movie}
+          {media}
           tone="current"
-          isWatched={watchedIds.has(movie.id)}
+          isWatched={media.type === "movie" && watchedIds.has(media.id)}
         />
       </div>
     {/if}

@@ -33,6 +33,7 @@ export const VipUpsellSourceSchema = z.union([
     'reality-check',
     'season-recap',
     'sentiment',
+    'show-lore',
     'smart-list',
     'soundtrack',
     'soundtrack-drawer',

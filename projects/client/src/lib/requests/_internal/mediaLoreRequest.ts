@@ -1,17 +1,20 @@
 import { type ApiParams, rawApiFetch } from '$lib/requests/api.ts';
+import type { MediaType } from '../models/MediaType.ts';
 import { MovieLoreResponseSchema } from '../models/MovieLoreResponse.ts';
 
-type MovieLoreRequestParams = {
+type MediaLoreRequestParams = {
+  type: MediaType;
   slug: string;
 } & ApiParams;
 
-export async function movieLoreRequest({
+export async function mediaLoreRequest({
   fetch,
+  type,
   slug,
-}: MovieLoreRequestParams) {
+}: MediaLoreRequestParams) {
   const response = await rawApiFetch({
     fetch,
-    path: `/v3/movies/${slug}/lore`,
+    path: `/v3/${type === 'movie' ? 'movies' : 'shows'}/${slug}/lore`,
   });
 
   if (response.status === 404) {

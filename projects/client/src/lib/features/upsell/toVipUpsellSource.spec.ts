@@ -18,6 +18,10 @@ describe('util: toVipUpsellSource', () => {
     expect(toVipUpsellSource('movie-lore')).toBe('movie-lore');
   });
 
+  it('should keep the show lore source', () => {
+    expect(toVipUpsellSource('show-lore')).toBe('show-lore');
+  });
+
   it('should keep a promotion source', () => {
     expect(toVipUpsellSource('promotion-spring-offer')).toBe(
       'promotion-spring-offer',

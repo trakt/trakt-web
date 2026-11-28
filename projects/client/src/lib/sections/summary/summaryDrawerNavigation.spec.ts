@@ -249,6 +249,14 @@ describe('summaryDrawerNavigation', () => {
       expect(params.has('episode')).toBe(false);
     });
 
+    it('should link to the show lore drawer', () => {
+      const { buildDrawerLink } = summaryDrawerNavigation();
+
+      const params = paramsOf(buildDrawerLink(SummaryDrawers.ShowLore).href);
+
+      expect(params.get('view')).toBe('show-lore');
+    });
+
     it('should link to a review drawer for a comment', () => {
       const { buildReviewDrawerLink } = summaryDrawerNavigation();
 

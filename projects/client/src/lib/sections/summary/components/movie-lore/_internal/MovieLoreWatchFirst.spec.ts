@@ -1,4 +1,5 @@
 import { MovieHereticMappedMock } from '$mocks/data/summary/movies/heretic/mapped/MovieHereticMappedMock.ts';
+import { ShowSiloMappedMock } from '$mocks/data/summary/shows/silo/mapped/ShowSiloMappedMock.ts';
 import { renderComponent } from '$test/beds/component/renderComponent.ts';
 import { setAuthorization } from '$test/beds/store/renderStore.ts';
 import { screen, within } from '@testing-library/svelte';
@@ -49,7 +50,7 @@ function render({
     props: {
       watchFirst: WATCH_FIRST,
       earlier: [THREE, FOUR],
-      movie: { ...MovieHereticMappedMock, title: 'Five' },
+      media: { ...MovieHereticMappedMock, title: 'Five' },
       mustWatchIds: new Set([THREE.id]),
       watchedIds,
     },
@@ -106,12 +107,32 @@ describe('MovieLoreWatchFirst', () => {
     ).toBeNull();
   });
 
+  it('should tag a show as this show and not read its id as a watched film', async () => {
+    const { container } = renderComponent(MovieLoreWatchFirst, {
+      props: {
+        watchFirst: WATCH_FIRST,
+        earlier: [THREE, FOUR],
+        media: { ...ShowSiloMappedMock, id: THREE.id },
+        mustWatchIds: new Set([THREE.id]),
+        watchedIds: new Set([THREE.id]),
+      },
+    });
+
+    expect(await screen.findByText('This show')).toBeTruthy();
+    expect(within(container).queryByText('This film')).toBeNull();
+    expect(
+      container.querySelectorAll(
+        'trakt-indicator-tag[data-indicator="watched"]',
+      ),
+    ).toHaveLength(1);
+  });
+
   it('should leave out the posters without earlier films', async () => {
     const { container } = renderComponent(MovieLoreWatchFirst, {
       props: {
         watchFirst: { ...WATCH_FIRST, verdict: 'not_needed', movies: [] },
         earlier: [],
-        movie: MovieHereticMappedMock,
+        media: MovieHereticMappedMock,
         mustWatchIds: new Set<number>(),
         watchedIds: new Set<number>(),
       },

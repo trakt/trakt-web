@@ -40,7 +40,7 @@ function render({
   return renderComponent(MovieLorePreviously, {
     props: {
       previously: MovieLoreVipMappedMock.previously,
-      movie: { id: 537449, title: 'Dune: Part Two' },
+      media: { id: 537449, title: 'Dune: Part Two', type: 'movie' },
       mustWatchIds,
       watchedIds,
       onReveal,

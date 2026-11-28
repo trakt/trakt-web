@@ -1,8 +1,12 @@
 <script lang="ts">
   import StemTag from "$lib/components/tags/StemTag.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
+  import type { MediaType } from "$lib/requests/models/MediaType.ts";
 
-  const { tone }: { tone: "must-watch" | "optional" | "current" } = $props();
+  const { tone, type = "movie" }: {
+    tone: "must-watch" | "optional" | "current";
+    type?: MediaType;
+  } = $props();
 
   const text = $derived.by(() => {
     switch (tone) {
@@ -11,7 +15,9 @@
       case "optional":
         return m.tag_text_movie_lore_optional();
       case "current":
-        return m.tag_text_movie_lore_this_film();
+        return type === "movie"
+          ? m.tag_text_movie_lore_this_film()
+          : m.tag_text_show_lore_this_show();
     }
   });
 </script>

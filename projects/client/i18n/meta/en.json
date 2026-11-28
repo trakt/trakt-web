@@ -16112,6 +16112,22 @@
       "default": "The backstory, plus what happened in every earlier film, with VIP",
       "description": "Text of the VIP upsell on the Lore tab of the Before you watch drawer, for a movie with earlier films."
     },
+    "text_show_lore_no_spoilers": {
+      "default": "No spoilers for this show",
+      "description": "Chip in the Before you watch drawer on a show page promising that the primer does not spoil the show itself."
+    },
+    "tag_text_show_lore_this_show": {
+      "default": "This show",
+      "description": "Small tag on the poster of the show the Before you watch drawer is about, shown last after the earlier films. Keep it very short."
+    },
+    "text_show_lore_empty": {
+      "default": "Nothing to add for this show.",
+      "description": "Message in the Lore tab of the Before you watch drawer on a show page when there is no backstory to show."
+    },
+    "text_show_lore_upsell": {
+      "default": "The backstory this show builds on, with VIP",
+      "description": "Text of the VIP upsell on the Lore tab of the Before you watch drawer on a show page, for a show without earlier films."
+    },
     "link_text_report_bug": {
       "default": "Report a Bug",
       "description": "Text for the link that takes users to the app's public issue tracker to report a bug or request a platform feature."

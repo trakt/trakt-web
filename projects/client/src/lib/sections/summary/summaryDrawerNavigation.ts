@@ -31,6 +31,7 @@ const summaryDrawerParams = {
   [SummaryDrawers.SeasonRecap]: { [TAB_PARAM]: '' },
   [SummaryDrawers.Awards]: { [SOURCE_PARAM]: '' },
   [SummaryDrawers.MovieLore]: { [TAB_PARAM]: '' },
+  [SummaryDrawers.ShowLore]: { [TAB_PARAM]: '' },
 } satisfies Partial<Record<SummaryDrawers, Record<string, string>>>;
 
 type CommentDrawerSource = {
@@ -90,6 +91,8 @@ function mapToDrawer(value: string | Nil) {
       return SummaryDrawers.Awards;
     case SummaryDrawers.MovieLore:
       return SummaryDrawers.MovieLore;
+    case SummaryDrawers.ShowLore:
+      return SummaryDrawers.ShowLore;
     default:
       return null;
   }
