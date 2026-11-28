@@ -13,10 +13,6 @@
   } = $props();
 </script>
 
-{#snippet coverTag()}
-  <MovieLoreTag {tone} type={media.type} />
-{/snippet}
-
 {#snippet indicators()}
   {#if isWatched}
     <IndicatorTag indicator="watched" />
@@ -30,7 +26,10 @@
 {#snippet caption()}
   <span class="film-caption">
     <span class="film-title bold">{media.title}</span>
-    <span class="film-year secondary">{media.year}</span>
+    <span class="film-meta">
+      <span class="film-year secondary">{media.year}</span>
+      <MovieLoreTag {tone} type={media.type} />
+    </span>
   </span>
 {/snippet}
 
@@ -39,7 +38,6 @@
     type={media.type}
     variant="portrait"
     {media}
-    {coverTag}
     {indicators}
     tag={caption}
     popupActions={tone === "current" ? undefined : popupActions}
@@ -49,7 +47,7 @@
 <style lang="scss">
   .trakt-movie-lore-poster-card {
     --height-override-card: calc(
-      var(--height-portrait-card-cover) + var(--ni-64)
+      var(--height-portrait-card-cover) + var(--ni-112)
     );
 
     flex-shrink: 0;
@@ -65,6 +63,16 @@
       gap: var(--gap-micro);
       min-width: 0;
       width: 100%;
+      box-sizing: border-box;
+      min-height: var(--ni-96);
+      padding-top: var(--ni-14);
+    }
+
+    .film-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--gap-micro) var(--gap-xs);
     }
 
     .film-title {
@@ -73,14 +81,12 @@
       -webkit-line-clamp: 2;
       line-clamp: 2;
       overflow: hidden;
-      min-height: 2.5em;
       line-height: 1.25;
       color: var(--color-text-primary);
       overflow-wrap: anywhere;
     }
 
     .film-year {
-      min-height: 1.25em;
       line-height: 1.25;
     }
   }

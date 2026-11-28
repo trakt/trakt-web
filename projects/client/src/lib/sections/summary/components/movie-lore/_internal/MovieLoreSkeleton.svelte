@@ -56,7 +56,7 @@
         {#each POSTER_PLACEHOLDERS as placeholder (placeholder)}
           <Skeleton
             width="var(--width-portrait-card)"
-            height="calc(var(--height-portrait-card-cover) + var(--ni-64))"
+            height="calc(var(--height-portrait-card-cover) + var(--ni-112))"
             radius="var(--border-radius-m)"
           />
         {/each}

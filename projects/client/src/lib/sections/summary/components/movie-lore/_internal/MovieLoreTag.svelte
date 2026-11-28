@@ -31,12 +31,8 @@
     display: inline-flex;
     min-width: 0;
 
-    --color-background-stem-tag: var(--color-background-cover-tag);
-    --shadow-stem-tag: var(--shadow-cover-tag);
-
     &[data-tone="must-watch"] {
       --color-background-stem-tag: var(--purple-500);
-      --shadow-stem-tag: none;
     }
   }
 </style>

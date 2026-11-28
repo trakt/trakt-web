@@ -75,7 +75,8 @@
     .watch-first-films {
       display: flex;
       gap: var(--gap-s);
-      padding-block: var(--gap-xs);
+      padding: var(--gap-xs) var(--ni-6);
+      margin-inline: calc(-1 * var(--ni-6));
       overflow-x: auto;
       scrollbar-width: none;
     }

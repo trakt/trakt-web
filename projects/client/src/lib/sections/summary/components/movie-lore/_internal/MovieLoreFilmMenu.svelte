@@ -30,6 +30,8 @@
   .trakt-movie-lore-film-menu {
     display: flex;
     flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
     width: var(--ni-24);
     height: var(--ni-24);
   }
