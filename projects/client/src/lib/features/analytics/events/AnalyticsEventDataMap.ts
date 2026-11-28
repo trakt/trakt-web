@@ -342,6 +342,9 @@ export type AnalyticsEventDataMap = {
   [AnalyticsEvent.MovieLoreOpen]: never;
   [AnalyticsEvent.MovieLoreTab]: MovieLoreTabType;
   [AnalyticsEvent.MovieLoreReveal]: never;
+  [AnalyticsEvent.ShowLoreOpen]: never;
+  [AnalyticsEvent.ShowLoreTab]: MovieLoreTabType;
+  [AnalyticsEvent.ShowLoreReveal]: never;
 
   [AnalyticsEvent.BrandingDownload]: BrandingDownloadType;
 

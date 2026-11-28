@@ -9,6 +9,7 @@
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import type { MovieEntry } from "$lib/requests/models/MovieEntry.ts";
   import type { MovieLore } from "$lib/requests/models/MovieLore.ts";
+  import type { ShowEntry } from "$lib/requests/models/ShowEntry.ts";
   import MarkdownText from "$lib/sections/components/markdown/MarkdownText.svelte";
   import { toMediaImageUrl } from "$lib/utils/url/toMediaImageUrl.ts";
   import { Accordion } from "bits-ui";
@@ -16,9 +17,9 @@
   import MovieLoreFilmMenu from "./MovieLoreFilmMenu.svelte";
   import MovieLoreTag from "./MovieLoreTag.svelte";
 
-  const { previously, movie, mustWatchIds, watchedIds, onReveal }: {
+  const { previously, media, mustWatchIds, watchedIds, onReveal }: {
     previously: MovieLore["previously"];
-    movie: Pick<MovieEntry, "id" | "title">;
+    media: Pick<MovieEntry | ShowEntry, "id" | "title" | "type">;
     mustWatchIds: ReadonlySet<number>;
     watchedIds: ReadonlySet<number>;
     onReveal: () => void;
@@ -32,10 +33,10 @@
     })),
   );
 
-  const moviePoster = $derived(
+  const mediaPoster = $derived(
     toMediaImageUrl({
-      type: "movies",
-      id: movie.id,
+      type: media.type === "movie" ? "movies" : "shows",
+      id: media.id,
       slot: "poster",
       size: "thumb",
     }),
@@ -183,10 +184,10 @@
 
     <div class="timeline-item timeline-up-next">
       <span class="timeline-node is-current" aria-hidden="true">
-        <CrossOriginImage src={moviePoster} alt="" />
+        <CrossOriginImage src={mediaPoster} alt="" />
       </span>
       <span class="secondary">
-        {m.text_movie_lore_up_next_title({ title: movie.title })}
+        {m.text_movie_lore_up_next_title({ title: media.title })}
       </span>
     </div>
   </div>

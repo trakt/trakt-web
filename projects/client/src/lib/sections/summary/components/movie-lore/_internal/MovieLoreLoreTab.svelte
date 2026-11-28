@@ -2,13 +2,14 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import type { MovieEntry } from "$lib/requests/models/MovieEntry.ts";
   import type { MovieLore } from "$lib/requests/models/MovieLore.ts";
+  import type { ShowEntry } from "$lib/requests/models/ShowEntry.ts";
   import RecapKeyMoments from "../../recap/_internal/RecapKeyMoments.svelte";
   import RecapSource from "../../recap/_internal/RecapSource.svelte";
   import MovieLorePreviously from "./MovieLorePreviously.svelte";
 
-  const { lore, movie, mustWatchIds, watchedIds, onReveal }: {
+  const { lore, media, mustWatchIds, watchedIds, onReveal }: {
     lore: MovieLore;
-    movie: Pick<MovieEntry, "id" | "title">;
+    media: Pick<MovieEntry | ShowEntry, "id" | "title" | "type">;
     mustWatchIds: ReadonlySet<number>;
     watchedIds: ReadonlySet<number>;
     onReveal: () => void;
@@ -21,7 +22,9 @@
 
 <div class="trakt-movie-lore-lore-tab">
   {#if isEmpty}
-    <p class="secondary">{m.text_movie_lore_empty()}</p>
+    <p class="secondary">{media.type === "movie"
+        ? m.text_movie_lore_empty()
+        : m.text_show_lore_empty()}</p>
   {/if}
 
   {#if lore.lore.length > 0}
@@ -34,7 +37,7 @@
   {#if lore.previously.length > 0}
     <MovieLorePreviously
       previously={lore.previously}
-      {movie}
+      {media}
       {mustWatchIds}
       {watchedIds}
       {onReveal}

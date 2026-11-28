@@ -4,18 +4,27 @@
   import BookIcon from "$lib/components/icons/BookIcon.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
   import type { MovieEntry } from "$lib/requests/models/MovieEntry.ts";
+  import type { ShowEntry } from "$lib/requests/models/ShowEntry.ts";
   import { SummaryDrawers } from "$lib/sections/summary/SummaryDrawers.ts";
   import { summaryDrawerNavigation } from "$lib/sections/summary/summaryDrawerNavigation.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
   import { toEarlierFilmsLabel } from "./toEarlierFilmsLabel.ts";
-  import { useMovieLore } from "./useMovieLore.ts";
+  import { useMediaLore } from "./useMediaLore.ts";
 
-  const { movie }: { movie: Pick<MovieEntry, "slug" | "title"> } = $props();
+  const { media }: {
+    media: Pick<MovieEntry | ShowEntry, "slug" | "title" | "type">;
+  } = $props();
 
-  const { lore } = useMovieLore(fromRune(() => ({ slug: movie.slug })));
+  const { lore } = useMediaLore(
+    fromRune(() => ({ slug: media.slug, type: media.type })),
+  );
 
   const { buildDrawerLink } = summaryDrawerNavigation();
-  const drawerLink = $derived(buildDrawerLink(SummaryDrawers.MovieLore));
+  const drawerLink = $derived(buildDrawerLink(
+      media.type === "movie"
+        ? SummaryDrawers.MovieLore
+        : SummaryDrawers.ShowLore,
+    ));
 
   const earlierCount = $derived($lore?.earlier.length ?? 0);
 </script>
@@ -33,7 +42,7 @@
     label={earlierCount > 0
       ? toEarlierFilmsLabel(earlierCount)
       : m.button_text_before_you_watch()}
-    ariaLabel={m.button_label_open_movie_lore({ title: movie.title })}
+    ariaLabel={m.button_label_open_movie_lore({ title: media.title })}
     href={drawerLink.href}
     noscroll={drawerLink.noscroll}
     replacestate={drawerLink.replacestate}

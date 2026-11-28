@@ -308,7 +308,15 @@
 {#if drawer === SummaryDrawers.MovieLore && movieEntry}
   <RenderForFeature flag={FeatureFlag.MovieLore}>
     {#snippet enabled()}
-      <MovieLoreDrawerHost movie={movieEntry} onClose={close} />
+      <MovieLoreDrawerHost media={movieEntry} onClose={close} />
+    {/snippet}
+  </RenderForFeature>
+{/if}
+
+{#if drawer === SummaryDrawers.ShowLore && showEntry && details.type === "show"}
+  <RenderForFeature flag={FeatureFlag.MovieLore}>
+    {#snippet enabled()}
+      <MovieLoreDrawerHost media={showEntry} onClose={close} />
     {/snippet}
   </RenderForFeature>
 {/if}

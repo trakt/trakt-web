@@ -53,7 +53,7 @@
 {#snippet lorePill()}
   <RenderForFeature flag={FeatureFlag.MovieLore}>
     {#snippet enabled()}
-      <MovieLorePill movie={media} />
+      <MovieLorePill {media} />
     {/snippet}
   </RenderForFeature>
 {/snippet}

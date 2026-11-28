@@ -8,6 +8,7 @@
   import { useTrack } from "$lib/features/analytics/useTrack.ts";
   import * as m from "$lib/features/i18n/messages.ts";
   import type { MovieEntry } from "$lib/requests/models/MovieEntry.ts";
+  import type { ShowEntry } from "$lib/requests/models/ShowEntry.ts";
   import { TAB_PARAM } from "$lib/sections/summary/constants.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
   import { onMount } from "svelte";
@@ -20,22 +21,27 @@
   import MovieLoreSkeleton from "./_internal/MovieLoreSkeleton.svelte";
   import { toLoreHeroLabel } from "./_internal/toLoreHeroLabel.ts";
   import { toLoreProgress } from "./_internal/toLoreProgress.ts";
-  import { useMovieLore } from "./useMovieLore.ts";
+  import { useMediaLore } from "./useMediaLore.ts";
   import { useWatchedMovieIds } from "./useWatchedMovieIds.ts";
 
   const SETUP_TAB = "setup" as const;
   const LORE_TAB = "lore" as const;
 
-  const { movie, onClose }: {
-    movie: MovieEntry;
+  const { media, onClose }: {
+    media: MovieEntry | ShowEntry;
     onClose: () => void;
   } = $props();
 
-  const { track: trackOpen } = useTrack(AnalyticsEvent.MovieLoreOpen);
-  const { track: trackTab } = useTrack(AnalyticsEvent.MovieLoreTab);
-  const { track: trackReveal } = useTrack(AnalyticsEvent.MovieLoreReveal);
+  const isMovie = $derived(media.type === "movie");
 
-  onMount(() => trackOpen());
+  const { track: trackMovieOpen } = useTrack(AnalyticsEvent.MovieLoreOpen);
+  const { track: trackMovieTab } = useTrack(AnalyticsEvent.MovieLoreTab);
+  const { track: trackMovieReveal } = useTrack(AnalyticsEvent.MovieLoreReveal);
+  const { track: trackShowOpen } = useTrack(AnalyticsEvent.ShowLoreOpen);
+  const { track: trackShowTab } = useTrack(AnalyticsEvent.ShowLoreTab);
+  const { track: trackShowReveal } = useTrack(AnalyticsEvent.ShowLoreReveal);
+
+  onMount(() => (isMovie ? trackMovieOpen() : trackShowOpen()));
 
   function toTab(value: string | null) {
     return value === LORE_TAB ? LORE_TAB : SETUP_TAB;
@@ -44,7 +50,7 @@
   function onTabChange(value: string) {
     const tab = toTab(value);
     activeTab = tab;
-    trackTab({ tab });
+    (isMovie ? trackMovieTab : trackShowTab)({ tab });
 
     const url = new URL(page.url);
     url.searchParams.set(TAB_PARAM, tab);
@@ -52,8 +58,8 @@
     goto(url, { replaceState: true, noScroll: true, keepFocus: true });
   }
 
-  const { lore, isVip: isVipStore } = useMovieLore(
-    fromRune(() => ({ slug: movie.slug })),
+  const { lore, isVip: isVipStore } = useMediaLore(
+    fromRune(() => ({ slug: media.slug, type: media.type })),
   );
   const isVip = $derived($isVipStore);
 
@@ -87,7 +93,7 @@
 {#snippet setupView()}
   <div class="lore-panel">
     {#if $lore}
-      <MovieLoreSetupTab lore={$lore} {movie} {mustWatchIds} {watchedIds} />
+      <MovieLoreSetupTab lore={$lore} {media} {mustWatchIds} {watchedIds} />
     {/if}
   </div>
 {/snippet}
@@ -97,10 +103,10 @@
     {#if $lore}
       <MovieLoreLoreTab
         lore={$lore}
-        {movie}
+        {media}
         {mustWatchIds}
         {watchedIds}
-        onReveal={() => trackReveal()}
+        onReveal={() => (isMovie ? trackMovieReveal() : trackShowReveal())}
       />
     {/if}
   </div>
@@ -112,6 +118,7 @@
       <MovieLoreLocked
         locked={$lore.locked}
         hasEarlier={$lore.earlier.length > 0}
+        type={media.type}
       />
     {/if}
   </div>
@@ -133,10 +140,12 @@
       data-audience={isVip ? "vip" : "standard"}
     >
       <RecapHero
-        image={movie.cover.url.medium}
-        heading={m.header_movie_lore({ title: movie.title })}
+        image={media.cover.url.medium}
+        heading={m.header_movie_lore({ title: media.title })}
         label={$lore ? toLoreHeroLabel($lore) : undefined}
-        note={m.text_movie_lore_no_spoilers()}
+        note={isMovie
+          ? m.text_movie_lore_no_spoilers()
+          : m.text_show_lore_no_spoilers()}
         {duration}
       />
 
@@ -145,7 +154,7 @@
           <MovieLoreProgress
             {progress}
             isLoading={isHistoryLoading}
-            title={movie.title}
+            title={media.title}
           />
         {/if}
 

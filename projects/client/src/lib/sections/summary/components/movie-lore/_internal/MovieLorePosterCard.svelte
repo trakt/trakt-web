@@ -1,19 +1,20 @@
 <script lang="ts">
   import IndicatorTag from "$lib/components/media/tags/IndicatorTag.svelte";
   import type { MovieEntry } from "$lib/requests/models/MovieEntry.ts";
+  import type { ShowEntry } from "$lib/requests/models/ShowEntry.ts";
   import DefaultMediaPopupActions from "$lib/sections/lists/components/DefaultMediaPopupActions.svelte";
   import MediaCard from "$lib/sections/lists/components/MediaCard.svelte";
   import MovieLoreTag from "./MovieLoreTag.svelte";
 
   const { media, tone, isWatched }: {
-    media: MovieEntry;
+    media: MovieEntry | ShowEntry;
     tone: "must-watch" | "optional" | "current";
     isWatched: boolean;
   } = $props();
 </script>
 
 {#snippet coverTag()}
-  <MovieLoreTag {tone} />
+  <MovieLoreTag {tone} type={media.type} />
 {/snippet}
 
 {#snippet indicators()}
@@ -35,7 +36,7 @@
 
 <div class="trakt-movie-lore-poster-card" data-tone={tone}>
   <MediaCard
-    type="movie"
+    type={media.type}
     variant="portrait"
     {media}
     {coverTag}

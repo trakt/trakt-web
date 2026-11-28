@@ -1,13 +1,14 @@
 <script lang="ts">
   import type { MovieEntry } from "$lib/requests/models/MovieEntry.ts";
   import type { MovieLore } from "$lib/requests/models/MovieLore.ts";
+  import type { ShowEntry } from "$lib/requests/models/ShowEntry.ts";
   import RecapSource from "../../recap/_internal/RecapSource.svelte";
   import MovieLoreSetup from "./MovieLoreSetup.svelte";
   import MovieLoreWatchFirst from "./MovieLoreWatchFirst.svelte";
 
-  const { lore, movie, mustWatchIds, watchedIds }: {
+  const { lore, media, mustWatchIds, watchedIds }: {
     lore: MovieLore;
-    movie: MovieEntry;
+    media: MovieEntry | ShowEntry;
     mustWatchIds: ReadonlySet<number>;
     watchedIds: ReadonlySet<number>;
   } = $props();
@@ -20,7 +21,7 @@
     <MovieLoreWatchFirst
       watchFirst={lore.watchFirst}
       earlier={lore.earlier}
-      {movie}
+      {media}
       {mustWatchIds}
       {watchedIds}
     />
