@@ -306,7 +306,7 @@
 {/if}
 
 {#if drawer === SummaryDrawers.MovieLore && movieEntry}
-  <RenderForFeature flag={FeatureFlag.MovieLore} audience="director">
+  <RenderForFeature flag={FeatureFlag.MovieLore}>
     {#snippet enabled()}
       <MovieLoreDrawerHost movie={movieEntry} onClose={close} />
     {/snippet}
