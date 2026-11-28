@@ -20,7 +20,7 @@
   <span class="trakt-movie-lore-film-poster">
     <Skeleton
       width="var(--width-portrait-card)"
-      height="calc(var(--height-portrait-card-cover) + var(--ni-64))"
+      height="calc(var(--height-portrait-card-cover) + var(--ni-112))"
       radius="var(--border-radius-m)"
     />
   </span>
