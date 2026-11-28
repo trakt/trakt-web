@@ -51,7 +51,7 @@
 </script>
 
 {#snippet lorePill()}
-  <RenderForFeature flag={FeatureFlag.MovieLore} audience="director">
+  <RenderForFeature flag={FeatureFlag.MovieLore}>
     {#snippet enabled()}
       <MovieLorePill movie={media} />
     {/snippet}

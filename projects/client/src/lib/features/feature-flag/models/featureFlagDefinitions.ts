@@ -118,6 +118,6 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
     title: () => m.preview_feature_title_movie_lore(),
     addedAt: new Date('2026-11-27'),
     description: () => m.preview_feature_description_movie_lore(),
-    audience: 'director',
+    audience: 'vip',
   },
 };
