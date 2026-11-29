@@ -83,14 +83,18 @@ export function useCalendarBoard<T>({
     if (edgeKey === exhaustedEdge) return;
 
     isProbing = true;
-    const date = await find(edge.start).catch(() => null);
+    const probe = await find(edge.start).then(
+      (date) => ({ date }),
+      () => null,
+    );
     isProbing = false;
 
     const isStale =
       prefix !== currentPrefix.value ||
       period.earliestChunk()?.key !== edge.key;
-    if (isStale) return;
+    if (!probe || isStale) return;
 
+    const { date } = probe;
     if (!date) {
       exhaustedEdge = edgeKey;
       return;

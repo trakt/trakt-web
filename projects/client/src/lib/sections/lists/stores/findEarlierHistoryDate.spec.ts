@@ -35,4 +35,16 @@ describe('util: findEarlierHistoryDate', () => {
       null,
     );
   });
+
+  it('should throw when the request fails so the probe can be retried', async () => {
+    server.use(
+      http.get('http://localhost/users/me/history/movies*', () =>
+        HttpResponse.json({}, { status: 503 }),
+      ),
+    );
+
+    await expect(
+      findEarlierHistoryDate({ before, type: 'movie' }),
+    ).rejects.toThrow();
+  });
 });
