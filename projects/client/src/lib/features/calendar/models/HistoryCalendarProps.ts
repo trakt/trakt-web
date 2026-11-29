@@ -7,5 +7,5 @@ export type HistoryCalendarProps<T> = {
   item: Snippet<[T]>;
   layout?: 'list' | 'grid';
   maxDate?: Date;
-  minDate?: Date | Nil;
+  findEarlierDate?: (before: Date) => Promise<Date | Nil>;
 };

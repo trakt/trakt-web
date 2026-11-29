@@ -138,4 +138,24 @@ describe('util: toCalendarPeriods', () => {
     expect(result.emptyAbove).toBe(2);
     expect(result.emptyBelow).toBe(2);
   });
+
+  it('should treat known empty chunks as loaded without a state', () => {
+    const result = toCalendarPeriods({
+      chunks,
+      states: toStates([
+        [week2, loaded(week2, 7)],
+        [week3, loaded(week3, 7)],
+      ]),
+      keyPrefix: 'f',
+      order: 'chronological',
+      knownEmpty: new Set([`f:${week1.toDateString()}`]),
+    });
+
+    expect(result.periods.map((period) => period.calendar.at(0)?.date)).toEqual(
+      [week1, week2, week3],
+    );
+    expect(result.periods.at(0)?.isEmpty).toBe(true);
+    expect(result.isLoadingAbove).toBe(false);
+    expect(result.emptyAbove).toBe(1);
+  });
 });
