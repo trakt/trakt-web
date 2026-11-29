@@ -364,7 +364,7 @@
 
 @mixin icon-button-ghost($selector, $active-transform, $on: "") {
   :global(#{$selector}) {
-    background-color: transparent;
+    background-color: var(--icon-button-ghost-background, transparent);
   }
 
   @include for-mouse {
@@ -372,7 +372,7 @@
       background-color: color-mix(
         in srgb,
         var(--color-foreground) 10%,
-        transparent
+        var(--icon-button-ghost-background, transparent)
       );
     }
   }

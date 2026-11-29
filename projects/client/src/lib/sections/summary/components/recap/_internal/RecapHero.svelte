@@ -3,7 +3,13 @@
   import CrossOriginImage from "$lib/features/image/components/CrossOriginImage.svelte";
   import Skeleton from "$lib/components/skeleton/Skeleton.svelte";
 
-  const { image, heading, label, note, duration }: {
+  const {
+    image,
+    heading,
+    label,
+    note,
+    duration,
+  }: {
     image: HttpsUrl;
     heading: string;
     label: string | undefined;
@@ -13,7 +19,11 @@
 </script>
 
 <header class="trakt-recap-hero">
-  <div class="hero-backdrop" aria-hidden="true">
+  <div
+    class="hero-backdrop"
+    aria-hidden="true"
+    style:--recap-hero-image="url({JSON.stringify(image)})"
+  >
     <CrossOriginImage src={image} alt="" />
   </div>
 
@@ -52,7 +62,6 @@
 
   .trakt-recap-hero {
     --recap-hero-height: var(--ni-180);
-    --recap-hero-fade: var(--color-card-background);
 
     position: relative;
 
@@ -63,11 +72,13 @@
 
     box-sizing: border-box;
     min-height: var(--recap-hero-height);
-    margin-inline: calc(-1 * var(--drawer-padding));
     margin-top: calc(
-      -1 * (var(--drawer-header-overlay-height) + var(--gap-xs))
+      var(--drawer-padding) -
+        (var(--drawer-header-overlay-height) + var(--gap-xs))
     );
-    padding: var(--gap-m) var(--drawer-padding) var(--gap-xs);
+    padding: var(--gap-m);
+    border-radius: var(--border-radius-xl);
+    overflow: hidden;
 
     @include for-mobile {
       --recap-hero-height: var(--ni-220);
@@ -78,17 +89,23 @@
       inset: 0;
 
       overflow: hidden;
-      background-color: color-mix(
-        in srgb,
-        var(--color-text-primary) 8%,
-        transparent
-      );
+      background: var(--recap-hero-image) 50% 30% / cover var(--shade-940);
+      &::before {
+        content: "";
+        position: absolute;
+        inset: calc(-1 * var(--ni-32));
+
+        background: inherit;
+        filter: blur(var(--ni-28)) saturate(1.3) brightness(0.55);
+      }
 
       :global(img) {
+        position: relative;
         width: 100%;
         height: 100%;
         object-fit: cover;
         object-position: 50% 30%;
+        mask-image: linear-gradient(180deg, black 35%, transparent 85%);
       }
 
       &::after {
@@ -98,15 +115,16 @@
 
         background: linear-gradient(
           180deg,
-          color-mix(in srgb, var(--recap-hero-fade) 30%, transparent) 0%,
-          transparent 35%,
-          var(--recap-hero-fade) 100%
+          transparent 80%,
+          color-mix(in srgb, var(--shade-940) 15%, transparent) 100%
         );
       }
     }
 
     .hero-copy {
       position: relative;
+      z-index: 1;
+      color: var(--shade-10);
 
       display: flex;
       flex-direction: column;
@@ -144,6 +162,7 @@
     }
 
     .hero-title {
+      color: var(--shade-10);
       font-size: var(--ni-24);
       line-height: 1.15;
 

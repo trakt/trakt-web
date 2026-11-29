@@ -44,6 +44,7 @@
     variant?: "default" | "vip";
     drilldown?: ListDrilldownProps;
     headerVariant?: "default" | "overlay";
+    headerSurface?: "frosted" | "none";
     // Raise this drawer (and its underlay) above a base-layer drawer, so a
     // drawer stacked on top of another still closes on outside tap.
     elevated?: boolean;
@@ -69,6 +70,7 @@
     variant = "default",
     drilldown,
     headerVariant = "default",
+    headerSurface = "frosted",
     elevated = false,
   }: DrawerProps = $props();
 
@@ -99,6 +101,8 @@
   const motionDuration = useMotionDuration();
   const slideInDuration = $derived($motionDuration(time.seconds(0.26)));
   const slideOutDuration = $derived($motionDuration(time.seconds(0.2)));
+
+  const isHeaderOnMedia = $derived(headerSurface === "none");
 
   let headerOverlayOpacity = $state(0);
   let drawerElement = $state<HTMLElement | null>(null);
@@ -177,6 +181,7 @@
   data-elevated={elevated}
   class:is-closed-by-browser={isClosedByBrowser}
   data-header-variant={headerVariant}
+  data-header-surface={headerSurface}
   style:--drawer-header-overlay-opacity={headerOverlayOpacity}
   style:--drawer-slide-in-duration="{slideInDuration}ms"
   style:--drawer-slide-out-duration="{slideOutDuration}ms"
@@ -268,6 +273,10 @@
         --color-foreground-default={headerVariant === "overlay"
           ? "var(--color-text-primary)"
           : "var(--color-text-secondary)"}
+        --color-foreground={isHeaderOnMedia ? "var(--shade-10)" : undefined}
+        --icon-button-ghost-background={isHeaderOnMedia
+          ? "color-mix(in srgb, var(--shade-940) 72%, transparent)"
+          : undefined}
       >
         <CloseIcon />
       </ActionButton>
@@ -361,6 +370,11 @@
         padding: 0;
         padding-block-start: var(--border-thickness-xxs);
       }
+    }
+
+    &[data-header-variant="overlay"][data-header-surface="none"]
+      .trakt-drawer-header::before {
+      display: none;
     }
 
     &[data-header-variant="overlay"] {
