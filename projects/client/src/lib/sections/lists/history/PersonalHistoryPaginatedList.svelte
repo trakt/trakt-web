@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { useUser } from "$lib/features/auth/stores/useUser.ts";
   import HistoryCalendar from "$lib/features/calendar/HistoryCalendar.svelte";
   import type { DiscoverMode } from "$lib/features/filters/models/DiscoverMode";
   import { useFilter } from "$lib/features/filters/useFilter";
+  import { findEarlierHistoryDate } from "../stores/findEarlierHistoryDate.ts";
   import { useHistoryCalendar } from "../stores/useHistoryCalendar.ts";
   import { toRecentlyWatchedType } from "./_internal/toRecentlyWatchedType";
   import RecentlyWatchedItem from "./RecentlyWatchedItem.svelte";
@@ -12,7 +12,6 @@
   const historyType = $derived(toRecentlyWatchedType(mode));
 
   const { filterMap } = useFilter();
-  const { user } = useUser();
 
   const sourceKey = $derived(
     `${historyType}:${JSON.stringify($filterMap)}:${syncId}`,
@@ -27,6 +26,14 @@
       syncId,
     });
 
+  const findEarlierDate = (before: Date) =>
+    findEarlierHistoryDate({
+      before,
+      type: historyType,
+      filter: $filterMap,
+      syncId,
+    });
+
   const now = new Date();
 </script>
 
@@ -35,7 +42,7 @@
   {sourceKey}
   layout="list"
   maxDate={now}
-  minDate={$user?.joinedAt}
+  {findEarlierDate}
 >
   {#snippet item(media)}
     <RecentlyWatchedItem {media} style="summary" isActionable />

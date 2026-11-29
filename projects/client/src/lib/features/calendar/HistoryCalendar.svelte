@@ -3,7 +3,6 @@
   import { trackElementBottom } from "$lib/utils/actions/trackElementBottom";
   import { trackWindowScroll } from "$lib/utils/actions/trackWindowScroll";
   import { getStartOfWeek } from "$lib/utils/date/getStartOfWeek.ts";
-  import { untrack } from "svelte";
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
   import CalendarChunkSources from "./_internal/CalendarChunkSources.svelte";
   import { toVisiblePeriodCalendar } from "./_internal/toVisiblePeriodCalendar.ts";
@@ -20,20 +19,21 @@
     item,
     layout = "list",
     maxDate,
-    minDate,
+    findEarlierDate,
   }: HistoryCalendarProps<T> = $props();
 
   const order = "reverse-chronological" as const;
   const WEEKS_PER_STEP = 4;
-  const EMPTY_WEEK_LIMIT = 52;
+  const EMPTY_WEEK_LIMIT = 8;
 
   const { board, sources, register, activeDate, loadMore, loadPrevious } =
     useCalendarBoard<T>({
       order,
       weeksPerStep: WEEKS_PER_STEP,
       upperBound: getStartOfWeek(new Date(), getLocale()),
-      lowerBound: untrack(() => minDate) ?? undefined,
       emptyWeekLimit: EMPTY_WEEK_LIMIT,
+      findEarlierDate: (before) =>
+        findEarlierDate?.(before) ?? Promise.resolve(null),
       fingerprint: fromRune(() => sourceKey),
     });
 
