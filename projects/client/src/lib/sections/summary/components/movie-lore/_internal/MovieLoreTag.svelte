@@ -4,7 +4,7 @@
   import type { MediaType } from "$lib/requests/models/MediaType.ts";
 
   const { tone, type = "movie" }: {
-    tone: "must-watch" | "optional" | "current" | "tv-show";
+    tone: "must-watch" | "optional" | "current";
     type?: MediaType;
   } = $props();
 
@@ -14,8 +14,6 @@
         return m.tag_text_movie_lore_must_watch();
       case "optional":
         return m.tag_text_movie_lore_optional();
-      case "tv-show":
-        return m.tag_text_movie_lore_tv_show();
       case "current":
         return type === "movie"
           ? m.tag_text_movie_lore_this_film()

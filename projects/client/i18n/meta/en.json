@@ -15808,6 +15808,50 @@
         }
       }
     },
+    "text_movie_lore_films_count_one": {
+      "default": "{count} film",
+      "description": "Number of earlier films, singular, shown before the number of earlier shows next to the Before you watch label. Keep it short.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "Number of earlier films, always 1.",
+          "required": true
+        }
+      }
+    },
+    "text_movie_lore_films_count_other": {
+      "default": "{count} films",
+      "description": "Number of earlier films, plural, shown before the number of earlier shows next to the Before you watch label. Keep it short.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "Number of earlier films.",
+          "required": true
+        }
+      }
+    },
+    "text_movie_lore_shows_count_one": {
+      "default": "{count} show",
+      "description": "Number of earlier TV shows, singular, shown next to the Before you watch label. Keep it short.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "Number of earlier shows, always 1.",
+          "required": true
+        }
+      }
+    },
+    "text_movie_lore_shows_count_other": {
+      "default": "{count} shows",
+      "description": "Number of earlier TV shows, plural, shown next to the Before you watch label. Keep it short.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "Number of earlier shows.",
+          "required": true
+        }
+      }
+    },
     "header_movie_lore": {
       "default": "Before you watch {title}",
       "description": "Title of the Before you watch drawer on a movie page. {title} is the movie title.",
@@ -16044,10 +16088,6 @@
     "tag_text_movie_lore_optional": {
       "default": "Optional",
       "description": "Small tag on the poster of an earlier film that is not needed to follow the movie, in the Before you watch drawer. Keep it very short."
-    },
-    "tag_text_movie_lore_tv_show": {
-      "default": "TV show",
-      "description": "Small tag on a timeline row of the Previously recap in the Before you watch drawer, telling a TV show apart from the earlier films around it. Keep it very short."
     },
     "tag_text_movie_lore_this_film": {
       "default": "This film",

@@ -14,6 +14,7 @@
   import { toMediaImageUrl } from "$lib/utils/url/toMediaImageUrl.ts";
   import { Accordion } from "bits-ui";
   import { isLoreFilmGuarded } from "./isLoreFilmGuarded.ts";
+  import MovieLoreEpisodeCount from "./MovieLoreEpisodeCount.svelte";
   import MovieLoreFilmMenu from "./MovieLoreFilmMenu.svelte";
   import MovieLoreShowMenu from "./MovieLoreShowMenu.svelte";
   import MovieLoreTag from "./MovieLoreTag.svelte";
@@ -93,7 +94,7 @@
       <span class="timeline-year small secondary">{entry.item.year}</span>
     {/if}
     {#if entry.type === "show"}
-      <MovieLoreTag tone="tv-show" />
+      <MovieLoreEpisodeCount show={entry.item} />
     {/if}
     {#if isMustWatch(entry) && !isSeen(entry)}
       <MovieLoreTag tone="must-watch" />

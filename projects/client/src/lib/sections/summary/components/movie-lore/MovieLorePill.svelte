@@ -8,7 +8,7 @@
   import { SummaryDrawers } from "$lib/sections/summary/SummaryDrawers.ts";
   import { summaryDrawerNavigation } from "$lib/sections/summary/summaryDrawerNavigation.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
-  import { toEarlierFilmsLabel } from "./toEarlierFilmsLabel.ts";
+  import { toEarlierTitlesLabel } from "./toEarlierTitlesLabel.ts";
   import { useMediaLore } from "./useMediaLore.ts";
 
   const { media }: {
@@ -26,7 +26,7 @@
         : SummaryDrawers.ShowLore,
     ));
 
-  const earlierCount = $derived($lore?.earlier.length ?? 0);
+  const earlierLabel = $derived($lore ? toEarlierTitlesLabel($lore) : null);
 </script>
 
 {#snippet icon()}
@@ -38,10 +38,8 @@
 {:else if $lore}
   <AvatarPill
     avatars={[]}
-    countLabel={earlierCount > 0 ? m.button_text_before_you_watch() : null}
-    label={earlierCount > 0
-      ? toEarlierFilmsLabel(earlierCount)
-      : m.button_text_before_you_watch()}
+    countLabel={earlierLabel ? m.button_text_before_you_watch() : null}
+    label={earlierLabel ?? m.button_text_before_you_watch()}
     ariaLabel={m.button_label_open_movie_lore({ title: media.title })}
     href={drawerLink.href}
     noscroll={drawerLink.noscroll}
