@@ -16,7 +16,8 @@
   const { mustWatch, optional, unseenMustWatch } = $derived(progress);
 
   const hasMustWatch = $derived(mustWatch.totalCount > 0);
-  const isCaughtUp = $derived(hasMustWatch && unseenMustWatch.length === 0);
+  const toGoCount = $derived(mustWatch.totalCount - mustWatch.seenCount);
+  const isCaughtUp = $derived(hasMustWatch && toGoCount === 0);
 
   const heading = $derived(
     hasMustWatch
@@ -53,6 +54,7 @@
       {toLoreSignedOutLabel({
         mustWatchCount: mustWatch.totalCount,
         optionalCount: optional.totalCount,
+        hasShows: mustWatch.steps.some(({ type }) => type === "show"),
       })}
     </span>
   </RenderFor>
@@ -74,16 +76,14 @@
           </MovieLoreBadge>
         {:else if hasMustWatch}
           <MovieLoreBadge tone="to_go">
-            {m.text_movie_lore_progress_to_go({
-              count: unseenMustWatch.length,
-            })}
+            {m.text_movie_lore_progress_to_go({ count: toGoCount })}
           </MovieLoreBadge>
         {/if}
       {/if}
     </div>
 
     <div class="progress-bar" aria-hidden="true">
-      {#each mustWatch.steps as step (step.id)}
+      {#each mustWatch.steps as step (`${step.type}-${step.id}`)}
         <span
           class="progress-step"
           data-group="must-watch"

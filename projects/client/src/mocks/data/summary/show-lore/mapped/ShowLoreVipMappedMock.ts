@@ -26,6 +26,7 @@ export const ShowLoreVipMappedMock: MovieLore = {
     verdict: 'helpful',
     note: 'The show builds on the world of both earlier films, but it explains enough to be followed on its own.',
     movies: [BLADE_RUNNER, BLADE_RUNNER_2049],
+    shows: [],
   },
   earlier: [BLADE_RUNNER, BLADE_RUNNER_2049],
   attribution: 'https://en.wikipedia.org/wiki/Blade_Runner_2099',
@@ -46,4 +47,5 @@ export const ShowLoreVipMappedMock: MovieLore = {
         'Thirty years later, the replicant blade runner K uncovers a secret that could end the divide between humans and replicants.',
     },
   ],
+  previouslyShows: [],
 };

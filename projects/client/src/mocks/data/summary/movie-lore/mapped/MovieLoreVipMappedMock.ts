@@ -20,6 +20,7 @@ export const MovieLoreVipMappedMock: MovieLore = {
     verdict: 'required',
     note: 'This film is a direct continuation of the story from Dune (2021) and assumes prior knowledge of its characters and events.',
     movies: [DUNE],
+    shows: [],
   },
   earlier: [DUNE],
   attribution: 'https://en.wikipedia.org/wiki/Dune%3A_Part_Two',
@@ -39,4 +40,5 @@ export const MovieLoreVipMappedMock: MovieLore = {
         "[Duke Leto Atreides](/people/oscar-isaac) and his family, House Atreides, were assigned by the Emperor to govern Arrakis, replacing the brutal House Harkonnen. This was a trap, as the Emperor conspired with [Baron Vladimir Harkonnen](/people/stellan-skarsgard) to destroy House Atreides. After a betrayal, Duke Leto was killed, and his son [Paul Atreides](/people/timothee-chalamet) and concubine Lady Jessica, a Bene Gesserit, barely escaped into the deep desert. They encountered Stilgar's Fremen tribe and, after a ritual duel, Paul joined them, determined to fulfill his father's goal of bringing peace to Arrakis. Paul also experienced intense visions of a bloody holy war fought in his name.",
     },
   ],
+  previouslyShows: [],
 };

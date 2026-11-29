@@ -15,23 +15,39 @@
   import { Accordion } from "bits-ui";
   import { isLoreFilmGuarded } from "./isLoreFilmGuarded.ts";
   import MovieLoreFilmMenu from "./MovieLoreFilmMenu.svelte";
+  import MovieLoreShowMenu from "./MovieLoreShowMenu.svelte";
   import MovieLoreTag from "./MovieLoreTag.svelte";
+  import { toLorePreviously } from "./toLorePreviously.ts";
 
-  const { previously, media, mustWatchIds, watchedIds, onReveal }: {
+  const {
+    previously,
+    previouslyShows,
+    media,
+    mustWatchIds,
+    watchedIds,
+    mustWatchShowIds,
+    watchedShowIds,
+    onReveal,
+  }: {
     previously: MovieLore["previously"];
+    previouslyShows: MovieLore["previouslyShows"];
     media: Pick<MovieEntry | ShowEntry, "id" | "title" | "type">;
     mustWatchIds: ReadonlySet<number>;
     watchedIds: ReadonlySet<number>;
+    mustWatchShowIds: ReadonlySet<number>;
+    watchedShowIds: ReadonlySet<number>;
     onReveal: () => void;
   } = $props();
 
-  const entries = $derived(
-    previously.map(({ movie: earlier, summary }) => ({
-      key: `previously-${earlier.id}`,
-      movie: earlier,
-      summary,
-    })),
-  );
+  const entries = $derived(toLorePreviously({ previously, previouslyShows }));
+
+  type Entry = (typeof entries)[number];
+
+  const isSeen = ({ type, item }: Entry) =>
+    (type === "movie" ? watchedIds : watchedShowIds).has(item.id);
+
+  const isMustWatch = ({ type, item }: Entry) =>
+    (type === "movie" ? mustWatchIds : mustWatchShowIds).has(item.id);
 
   const mediaPoster = $derived(
     toMediaImageUrl({
@@ -45,38 +61,41 @@
   const { isSpoilerHidden } = useSpoiler();
 
   let toggled = $state(new Map<string, boolean>());
-  let revealed = $state(new Set<number>());
+  let revealed = $state(new Set<string>());
 
   const latestKey = $derived(entries.at(-1)?.key);
 
-  const isGuarded = (id: number) =>
+  const isGuarded = (entry: Entry) =>
     isLoreFilmGuarded({
       isSpoilerHidden: $isSpoilerHidden,
-      isWatched: watchedIds.has(id),
-      isRevealed: revealed.has(id),
+      isWatched: isSeen(entry),
+      isRevealed: revealed.has(entry.key),
     });
 
-  const isOpen = ({ key, movie: earlier }: (typeof entries)[number]) =>
-    !isGuarded(earlier.id) && (toggled.get(key) ?? key === latestKey);
+  const isOpen = (entry: Entry) =>
+    !isGuarded(entry) && (toggled.get(entry.key) ?? entry.key === latestKey);
 
   const openKeys = $derived(
     entries.filter(isOpen).map(({ key }) => key),
   );
 
-  function reveal({ key, movie: earlier }: (typeof entries)[number]) {
-    revealed = new Set([...revealed, earlier.id]);
+  function reveal({ key }: Entry) {
+    revealed = new Set([...revealed, key]);
     toggled = new Map([...toggled, [key, true]]);
     onReveal();
   }
 </script>
 
-{#snippet heading(entry: (typeof entries)[number])}
+{#snippet heading(entry: Entry)}
   <span class="timeline-heading">
-    <span class="bold ellipsis">{entry.movie.title}</span>
-    {#if entry.movie.year}
-      <span class="timeline-year small secondary">{entry.movie.year}</span>
+    <span class="bold ellipsis">{entry.item.title}</span>
+    {#if entry.item.year}
+      <span class="timeline-year small secondary">{entry.item.year}</span>
     {/if}
-    {#if mustWatchIds.has(entry.movie.id) && !watchedIds.has(entry.movie.id)}
+    {#if entry.type === "show"}
+      <MovieLoreTag tone="tv-show" />
+    {/if}
+    {#if isMustWatch(entry) && !isSeen(entry)}
       <MovieLoreTag tone="must-watch" />
     {/if}
   </span>
@@ -85,7 +104,9 @@
 <section class="trakt-movie-lore-previously">
   <div class="previously-header">
     <h3>{m.header_movie_lore_previously()}</h3>
-    <span class="small secondary">{m.text_movie_lore_previously_caption()}</span>
+    <span class="small secondary">{previouslyShows.length > 0
+        ? m.text_movie_lore_previously_caption_titles()
+        : m.text_movie_lore_previously_caption()}</span>
   </div>
 
   <div class="previously-timeline">
@@ -102,13 +123,13 @@
     >
       {#each entries as entry (entry.key)}
         {@const isEntryOpen = isOpen(entry)}
-        {@const isEntryGuarded = isGuarded(entry.movie.id)}
+        {@const isEntryGuarded = isGuarded(entry)}
         <div class="timeline-item">
           <span class="timeline-node" aria-hidden="true">
-            {#if entry.movie.poster}
-              <CrossOriginImage src={entry.movie.poster} alt="" />
+            {#if entry.item.poster}
+              <CrossOriginImage src={entry.item.poster} alt="" />
             {/if}
-            {#if watchedIds.has(entry.movie.id)}
+            {#if isSeen(entry)}
               <span class="timeline-tick">
                 <IndicatorTag indicator="watched" />
               </span>
@@ -128,12 +149,18 @@
                   </div>
                   <span
                     class="timeline-reveal"
-                    title={m.tooltip_text_movie_lore_spoils_film()}
+                    title={entry.type === "show"
+                      ? m.tooltip_text_movie_lore_spoils_show()
+                      : m.tooltip_text_movie_lore_spoils_film()}
                   >
                     <Button
-                      label={m.button_label_movie_lore_show_spoiler({
-                        title: entry.movie.title,
-                      })}
+                      label={entry.type === "show"
+                        ? m.button_label_movie_lore_show_show_spoiler({
+                            title: entry.item.title,
+                          })
+                        : m.button_label_movie_lore_show_spoiler({
+                            title: entry.item.title,
+                          })}
                       style="outline"
                       color="default"
                       size="tag"
@@ -165,7 +192,11 @@
                 {/if}
 
                 <RenderFor audience="authenticated">
-                  <MovieLoreFilmMenu film={entry.movie} />
+                  {#if entry.type === "movie"}
+                    <MovieLoreFilmMenu film={entry.item} />
+                  {:else}
+                    <MovieLoreShowMenu show={entry.item} />
+                  {/if}
                 </RenderFor>
               </div>
 

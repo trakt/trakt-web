@@ -26,6 +26,25 @@ vi.mock('../useLoreMovieEntry.ts', async () => {
   };
 });
 
+vi.mock('../useLoreShowEntry.ts', async () => {
+  const { map } = await import('rxjs');
+  const { ShowSiloMappedMock: entry } = await import(
+    '$mocks/data/summary/shows/silo/mapped/ShowSiloMappedMock.ts'
+  );
+
+  return {
+    useLoreShowEntry: (slug$: Observable<string>) =>
+      slug$.pipe(
+        map((slug) => ({
+          ...entry,
+          slug,
+          id: slug.length,
+          title: slug.charAt(0).toUpperCase() + slug.slice(1),
+        })),
+      ),
+  };
+});
+
 const THREE = {
   id: 3,
   slug: 'three',
@@ -35,24 +54,39 @@ const THREE = {
 };
 const FOUR = { id: 4, slug: 'four', title: 'Four', year: 2019, poster: null };
 
+const SIX = { id: 6, slug: 'six', title: 'Six', year: 2019, poster: null };
+const SEVEN = {
+  id: 5,
+  slug: 'seven',
+  title: 'Seven',
+  year: 2020,
+  poster: null,
+};
+
 const WATCH_FIRST = {
   verdict: 'helpful' as const,
   note: 'The last two set this one up.',
   movies: [THREE],
+  shows: [],
 };
 
 function render({
   watchedIds = new Set<number>(),
+  watchedShowIds = new Set<number>(),
+  shows = [],
 }: {
   watchedIds?: ReadonlySet<number>;
+  watchedShowIds?: ReadonlySet<number>;
+  shows?: Array<typeof SIX>;
 } = {}) {
   return renderComponent(MovieLoreWatchFirst, {
     props: {
-      watchFirst: WATCH_FIRST,
+      watchFirst: { ...WATCH_FIRST, shows },
       earlier: [THREE, FOUR],
       media: { ...MovieHereticMappedMock, title: 'Five' },
       mustWatchIds: new Set([THREE.id]),
       watchedIds,
+      watchedShowIds,
     },
   });
 }
@@ -115,6 +149,7 @@ describe('MovieLoreWatchFirst', () => {
         media: { ...ShowSiloMappedMock, id: THREE.id },
         mustWatchIds: new Set([THREE.id]),
         watchedIds: new Set([THREE.id]),
+        watchedShowIds: new Set<number>(),
       },
     });
 
@@ -135,11 +170,99 @@ describe('MovieLoreWatchFirst', () => {
         media: MovieHereticMappedMock,
         mustWatchIds: new Set<number>(),
         watchedIds: new Set<number>(),
+        watchedShowIds: new Set<number>(),
       },
     });
 
     expect(await screen.findByText('Works on its own')).toBeTruthy();
     expect(container.querySelector('.watch-first-films')).toBeNull();
     expect(within(container).queryByText('This film')).toBeNull();
+  });
+
+  it('should keep the films heading when no show is listed', async () => {
+    render();
+
+    expect(await screen.findByText('Do I need the films first?')).toBeTruthy();
+    expect(screen.queryByText('Do I need to watch anything first?')).toBeNull();
+  });
+
+  it('should ask about anything and list the must-watch shows after the films, before this film', async () => {
+    const { container } = render({ shows: [SIX, SEVEN] });
+
+    expect(
+      await screen.findByText('Do I need to watch anything first?'),
+    ).toBeTruthy();
+    expect(screen.queryByText('Do I need the films first?')).toBeNull();
+
+    await screen.findByText('Six');
+
+    const titles = Array.from(container.querySelectorAll('.film-title')).map(
+      (title) => title.textContent,
+    );
+
+    expect(titles).to.deep.equal(['Three', 'Four', 'Six', 'Seven', 'Five']);
+  });
+
+  it('should tag each must-watch show as must watch', async () => {
+    render({ shows: [SIX, SEVEN] });
+
+    await screen.findByText('Six');
+
+    expect(screen.getAllByText('Must watch')).toHaveLength(3);
+  });
+
+  it('should give every must-watch show its action menu', async () => {
+    render({ shows: [SIX] });
+
+    expect(
+      await screen.findByRole('button', { name: 'Pop up menu for "Six"' }),
+    ).toBeTruthy();
+  });
+
+  it('should tick a must-watch show the viewer has seen', async () => {
+    const { container } = render({
+      shows: [SIX],
+      watchedShowIds: new Set([SIX.id]),
+    });
+
+    await screen.findByText('Six');
+
+    expect(
+      container.querySelectorAll(
+        'trakt-indicator-tag[data-indicator="watched"]',
+      ),
+    ).toHaveLength(1);
+  });
+
+  it('should not read a watched film as a watched show with the same id', async () => {
+    const { container } = render({
+      shows: [{ ...SIX, id: THREE.id }],
+      watchedIds: new Set([THREE.id]),
+    });
+
+    await screen.findByText('Six');
+
+    expect(
+      container.querySelectorAll(
+        'trakt-indicator-tag[data-indicator="watched"]',
+      ),
+    ).toHaveLength(1);
+  });
+
+  it('should show the posters when only shows come before the film', async () => {
+    const { container } = renderComponent(MovieLoreWatchFirst, {
+      props: {
+        watchFirst: { ...WATCH_FIRST, movies: [], shows: [SIX] },
+        earlier: [],
+        media: MovieHereticMappedMock,
+        mustWatchIds: new Set<number>(),
+        watchedIds: new Set<number>(),
+        watchedShowIds: new Set<number>(),
+      },
+    });
+
+    await screen.findByText('Six');
+
+    expect(container.querySelector('.watch-first-films')).not.toBeNull();
   });
 });
