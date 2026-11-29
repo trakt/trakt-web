@@ -1,17 +1,14 @@
 <script lang="ts">
-  import type { MovieEntry } from "$lib/requests/models/MovieEntry.ts";
   import type { MovieLore } from "$lib/requests/models/MovieLore.ts";
-  import type { ShowEntry } from "$lib/requests/models/ShowEntry.ts";
   import RecapSource from "../../recap/_internal/RecapSource.svelte";
   import MovieLoreSetup from "./MovieLoreSetup.svelte";
   import MovieLoreWatchFirst from "./MovieLoreWatchFirst.svelte";
 
-  const { lore, media, mustWatchIds, watchedIds, watchedShowIds }: {
+  const { lore, watchedIds, watchedShowIds, isHistoryLoading }: {
     lore: MovieLore;
-    media: MovieEntry | ShowEntry;
-    mustWatchIds: ReadonlySet<number>;
     watchedIds: ReadonlySet<number>;
     watchedShowIds: ReadonlySet<number>;
+    isHistoryLoading: boolean;
   } = $props();
 </script>
 
@@ -22,10 +19,10 @@
     <MovieLoreWatchFirst
       watchFirst={lore.watchFirst}
       earlier={lore.earlier}
-      {media}
-      {mustWatchIds}
+      previouslyShows={lore.previouslyShows}
       {watchedIds}
       {watchedShowIds}
+      isLoading={isHistoryLoading}
     />
   {/if}
 

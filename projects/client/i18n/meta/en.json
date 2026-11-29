@@ -15852,6 +15852,104 @@
         }
       }
     },
+    "text_movie_lore_answer_required_one": {
+      "default": "Yes. One to watch first.",
+      "description": "Big answer line on the Before you watch card, above the list of must-watch titles. The movie needs earlier titles and one is still unwatched. Two short sentences, keep the number spelled out."
+    },
+    "text_movie_lore_answer_required_two": {
+      "default": "Yes. Two to watch first.",
+      "description": "Big answer line on the Before you watch card, above the list of must-watch titles. The movie needs earlier titles and two are still unwatched. Two short sentences, keep the number spelled out."
+    },
+    "text_movie_lore_answer_required_other": {
+      "default": "Yes. {count} to watch first.",
+      "description": "Big answer line on the Before you watch card, above the list of must-watch titles. The movie needs earlier titles and {count} are still unwatched. Two short sentences.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "Number of unwatched must-watch titles, at least 3.",
+          "required": true
+        }
+      }
+    },
+    "text_movie_lore_answer_helpful_one": {
+      "default": "It helps. One to watch first.",
+      "description": "Big answer line on the Before you watch card, above the list of must-watch titles. The earlier titles help but are not required and one is still unwatched. Softer than the required answer."
+    },
+    "text_movie_lore_answer_helpful_two": {
+      "default": "It helps. Two to watch first.",
+      "description": "Big answer line on the Before you watch card, above the list of must-watch titles. The earlier titles help but are not required and two are still unwatched. Softer than the required answer."
+    },
+    "text_movie_lore_answer_helpful_other": {
+      "default": "It helps. {count} to watch first.",
+      "description": "Big answer line on the Before you watch card, above the list of must-watch titles. The earlier titles help but are not required and {count} are still unwatched. Softer than the required answer.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "Number of unwatched must-watch titles, at least 3.",
+          "required": true
+        }
+      }
+    },
+    "text_movie_lore_answer_ready": {
+      "default": "You're ready.",
+      "description": "Big answer line on the Before you watch card, above the list of must-watch titles. The viewer has watched every must-watch title."
+    },
+    "text_movie_lore_answer_not_needed": {
+      "default": "No. Jump right in.",
+      "description": "Big answer line on the Before you watch card, above the list of must-watch titles. The movie works on its own, nothing to watch first."
+    },
+    "button_label_movie_lore_open_title": {
+      "default": "Open {title}",
+      "description": "Accessible label on the arrow button in the Up next card of the Before you watch panel. It opens the summary page of the title the card shows. {title} is the movie or show title."
+    },
+    "text_movie_lore_watch_first_up_next": {
+      "default": "Up next",
+      "description": "Small uppercase label on the image card in the Before you watch card that shows the first must-watch title the viewer has not watched yet."
+    },
+    "text_movie_lore_optional_films_one": {
+      "default": "{count} optional film",
+      "description": "Label of the folded row under the must-watch list in the Before you watch card, singular, when every optional title is a film.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "Number of optional films, always 1.",
+          "required": true
+        }
+      }
+    },
+    "text_movie_lore_optional_films_other": {
+      "default": "{count} optional films",
+      "description": "Label of the folded row under the must-watch list in the Before you watch card, plural, when every optional title is a film.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "Number of optional films.",
+          "required": true
+        }
+      }
+    },
+    "text_movie_lore_optional_titles_one": {
+      "default": "{count} optional title",
+      "description": "Label of the folded row under the must-watch list in the Before you watch card, singular, when the optional titles include a TV show.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "Number of optional titles, always 1.",
+          "required": true
+        }
+      }
+    },
+    "text_movie_lore_optional_titles_other": {
+      "default": "{count} optional titles",
+      "description": "Label of the folded row under the must-watch list in the Before you watch card, plural, when the optional titles include a TV show.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "Number of optional titles.",
+          "required": true
+        }
+      }
+    },
     "header_movie_lore": {
       "default": "Before you watch {title}",
       "description": "Title of the Before you watch drawer on a movie page. {title} is the movie title.",
@@ -15906,14 +16004,6 @@
         }
       }
     },
-    "text_movie_lore_verdict_required_titles": {
-      "default": "Watch these first",
-      "description": "Verdict in the Before you watch drawer when the must-watch list includes a TV show: the movie assumes the viewer has seen the earlier films and shows."
-    },
-    "text_movie_lore_verdict_helpful_titles": {
-      "default": "These help",
-      "description": "Verdict in the Before you watch drawer when the list includes a TV show: the earlier films and shows add to the movie but are not required."
-    },
     "text_movie_lore_progress_signed_out_one_titles": {
       "default": "1 must-watch title, {optional} optional",
       "description": "One line on the progress card in the Before you watch drawer for a signed-out viewer, with exactly one must-watch earlier title when the list includes a TV show. {optional} is the number of optional earlier films.",
@@ -15944,18 +16034,6 @@
     "text_movie_lore_previously_caption_titles": {
       "default": "Spoilers for the earlier films and shows only",
       "description": "Small label next to the Previously heading when the timeline also recaps TV shows, saying the recaps spoil the earlier films and shows but not the movie itself."
-    },
-    "text_movie_lore_verdict_required": {
-      "default": "Watch the earlier films first",
-      "description": "Verdict in the Before you watch drawer: the movie assumes the viewer has seen the earlier films."
-    },
-    "text_movie_lore_verdict_helpful": {
-      "default": "The earlier films help",
-      "description": "Verdict in the Before you watch drawer: the earlier films add to the movie but are not required."
-    },
-    "text_movie_lore_verdict_not_needed": {
-      "default": "Works on its own",
-      "description": "Verdict in the Before you watch drawer: the movie can be watched without the earlier films."
     },
     "text_movie_lore_caught_up": {
       "default": "All caught up",
@@ -16085,14 +16163,6 @@
       "default": "Must watch",
       "description": "Small tag on the poster or timeline row of an earlier film that the viewer needs to have seen to follow the movie, in the Before you watch drawer. Keep it very short."
     },
-    "tag_text_movie_lore_optional": {
-      "default": "Optional",
-      "description": "Small tag on the poster of an earlier film that is not needed to follow the movie, in the Before you watch drawer. Keep it very short."
-    },
-    "tag_text_movie_lore_this_film": {
-      "default": "This film",
-      "description": "Small tag on the poster of the movie the Before you watch drawer is about, shown last after the earlier films. Keep it very short."
-    },
     "button_text_movie_lore_show_spoiler": {
       "default": "Show",
       "description": "Small button on the timeline row of an earlier film the viewer has not watched. It opens that film's recap, which spoils the film. Keep it very short."
@@ -16217,10 +16287,6 @@
     "text_show_lore_no_spoilers": {
       "default": "No spoilers for this show",
       "description": "Chip in the Before you watch drawer on a show page promising that the primer does not spoil the show itself."
-    },
-    "tag_text_show_lore_this_show": {
-      "default": "This show",
-      "description": "Small tag on the poster of the show the Before you watch drawer is about, shown last after the earlier films. Keep it very short."
     },
     "text_show_lore_empty": {
       "default": "Nothing to add for this show.",

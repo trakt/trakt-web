@@ -1,33 +1,63 @@
 <script lang="ts">
+  import Skeleton from "$lib/components/skeleton/Skeleton.svelte";
+  import { useAuth } from "$lib/features/auth/stores/useAuth.ts";
   import * as m from "$lib/features/i18n/messages.ts";
-  import type { LoreMovie } from "$lib/requests/models/LoreMovie.ts";
-  import type { MovieEntry } from "$lib/requests/models/MovieEntry.ts";
   import type { MovieLore } from "$lib/requests/models/MovieLore.ts";
-  import type { ShowEntry } from "$lib/requests/models/ShowEntry.ts";
   import InlineMarkdown from "$lib/sections/components/markdown/InlineMarkdown.svelte";
-  import MovieLoreBadge from "./MovieLoreBadge.svelte";
-  import MovieLoreFilmPoster from "./MovieLoreFilmPoster.svelte";
-  import MovieLorePosterCard from "./MovieLorePosterCard.svelte";
-  import MovieLoreShowPoster from "./MovieLoreShowPoster.svelte";
-  import { toLoreVerdictLabel } from "./toLoreVerdictLabel.ts";
+  import MovieLoreOptionalTitles from "./MovieLoreOptionalTitles.svelte";
+  import MovieLoreProgressRing from "./MovieLoreProgressRing.svelte";
+  import MovieLoreUpNext from "./MovieLoreUpNext.svelte";
+  import MovieLoreWatchFirstRow from "./MovieLoreWatchFirstRow.svelte";
+  import { toLoreAnswerLabel } from "./toLoreAnswerLabel.ts";
+  import { toWatchFirstTitles } from "./toWatchFirstTitles.ts";
 
   const {
     watchFirst,
     earlier,
-    media,
-    mustWatchIds,
+    previouslyShows,
     watchedIds,
     watchedShowIds,
+    isLoading,
   }: {
     watchFirst: NonNullable<MovieLore["watchFirst"]>;
-    earlier: ReadonlyArray<LoreMovie>;
-    media: MovieEntry | ShowEntry;
-    mustWatchIds: ReadonlySet<number>;
+    earlier: MovieLore["earlier"];
+    previouslyShows: MovieLore["previouslyShows"];
     watchedIds: ReadonlySet<number>;
     watchedShowIds: ReadonlySet<number>;
+    isLoading: boolean;
   } = $props();
 
-  const hasShows = $derived(watchFirst.shows.length > 0);
+  const { isAuthorized } = useAuth();
+
+  const titles = $derived(
+    toWatchFirstTitles({
+      watchFirst,
+      earlier,
+      previouslyShows,
+      watchedIds,
+      watchedShowIds,
+    }),
+  );
+
+  const { mustWatch, optional, seenCount, nextUp } = $derived(titles);
+
+  const hasShows = $derived(
+    [...mustWatch, ...optional].some((title) => title.type === "show"),
+  );
+
+  const hasMustWatch = $derived(
+    watchFirst.verdict !== "not_needed" && mustWatch.length > 0,
+  );
+  const isPending = $derived($isAuthorized && isLoading);
+  const hasRing = $derived(hasMustWatch && $isAuthorized);
+
+  const answer = $derived(
+    toLoreAnswerLabel({
+      verdict: watchFirst.verdict,
+      totalCount: mustWatch.length,
+      unseenCount: mustWatch.length - seenCount,
+    }),
+  );
 </script>
 
 <section class="trakt-movie-lore-watch-first">
@@ -36,34 +66,46 @@
       ? m.header_movie_lore_need_anything()
       : m.header_movie_lore_need_films()}
   </h3>
+
   <div class="watch-first-card">
-    <div class="watch-first-verdict">
-      <MovieLoreBadge tone={watchFirst.verdict}>
-        {toLoreVerdictLabel(watchFirst.verdict, hasShows)}
-      </MovieLoreBadge>
-    </div>
-    <p><InlineMarkdown text={watchFirst.note} /></p>
-    {#if earlier.length > 0 || hasShows}
-      <div class="watch-first-films">
-        {#each earlier as film (film.id)}
-          <MovieLoreFilmPoster
-            {film}
-            tone={mustWatchIds.has(film.id) ? "must-watch" : "optional"}
-            isWatched={watchedIds.has(film.id)}
-          />
-        {/each}
-        {#each watchFirst.shows as show (show.id)}
-          <MovieLoreShowPoster
-            {show}
-            isWatched={watchedShowIds.has(show.id)}
-          />
-        {/each}
-        <MovieLorePosterCard
-          {media}
-          tone="current"
-          isWatched={media.type === "movie" && watchedIds.has(media.id)}
+    <div class="watch-first-answer" data-has-ring={hasRing}>
+      {#if isPending && hasMustWatch}
+        <Skeleton
+          width="var(--ni-56)"
+          height="var(--ni-56)"
+          radius="var(--border-radius-pill)"
         />
+        <div class="answer-placeholder" aria-hidden="true">
+          <Skeleton width="60%" height="var(--ni-24)" />
+        </div>
+      {:else}
+        {#if hasRing}
+          <MovieLoreProgressRing {seenCount} totalCount={mustWatch.length} />
+        {/if}
+        <p class="answer-line bold">{answer}</p>
+      {/if}
+    </div>
+
+    {#if hasMustWatch && !isPending && nextUp}
+      {#key nextUp.key}
+        <MovieLoreUpNext title={nextUp} />
+      {/key}
+    {/if}
+
+    {#if hasMustWatch}
+      <div class="watch-first-checklist">
+        {#each mustWatch as title (title.key)}
+          <MovieLoreWatchFirstRow {title} isLoading={isPending} />
+        {/each}
       </div>
+    {/if}
+
+    <p class="watch-first-note small secondary">
+      <InlineMarkdown text={watchFirst.note} />
+    </p>
+
+    {#if optional.length > 0}
+      <MovieLoreOptionalTitles titles={optional} isLoading={isPending} />
     {/if}
   </div>
 </section>
@@ -77,29 +119,42 @@
     .watch-first-card {
       display: flex;
       flex-direction: column;
-      gap: var(--gap-s);
+      gap: var(--gap-m);
       padding: var(--gap-m);
       border-radius: var(--border-radius-l);
       background: var(--recap-card-background);
-      box-shadow: inset 0 0 0 var(--border-thickness-xxs)
-        var(--recap-card-ring);
+      box-shadow: inset 0 0 0 var(--border-thickness-xxs) var(--recap-card-ring);
 
       :global(.trakt-inline-markdown) {
         font-size: inherit;
       }
     }
 
-    .watch-first-verdict {
+    .watch-first-answer {
       display: flex;
+      align-items: center;
+      gap: var(--gap-s);
+
+      &[data-has-ring="true"] {
+        min-height: var(--ni-56);
+      }
     }
 
-    .watch-first-films {
+    .answer-placeholder {
       display: flex;
-      gap: var(--gap-s);
-      padding: var(--gap-xs) var(--ni-6);
-      margin-inline: calc(-1 * var(--ni-6));
-      overflow-x: auto;
-      scrollbar-width: none;
+      flex: 1;
+      align-items: center;
+    }
+
+    .answer-line {
+      font-size: var(--ni-24);
+      line-height: 1.15;
+    }
+
+    .watch-first-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap-xs);
     }
   }
 </style>
