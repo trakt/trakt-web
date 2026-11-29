@@ -1,14 +1,12 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
-  import ActionButton from "$lib/components/buttons/ActionButton.svelte";
   import Button from "$lib/components/buttons/Button.svelte";
   import Drawer from "$lib/components/drawer/Drawer.svelte";
   import ListPrivacySwitch from "$lib/sections/lists/components/ListPrivacySwitch.svelte";
   import { toDefaultListPrivacy } from "$lib/sections/lists/toDefaultListPrivacy.ts";
   import Form from "$lib/components/form/Form.svelte";
   import FormInput from "$lib/components/form/FormInput.svelte";
-  import CloseIcon from "$lib/components/icons/CloseIcon.svelte";
   import { ConfirmationType } from "$lib/features/confirmation/models/ConfirmationType";
   import { useConfirm } from "$lib/features/confirmation/useConfirm";
   import { useUser } from "$lib/features/auth/stores/useUser";
@@ -249,14 +247,6 @@
   >
     {list ? m.button_text_apply() : m.button_text_create()}
   </Button>
-  <ActionButton
-    onclick={requestClose}
-    label={m.button_label_close()}
-    style="ghost"
-    --color-foreground-default="var(--color-text-secondary)"
-  >
-    <CloseIcon />
-  </ActionButton>
 {/snippet}
 
 {#snippet targetSelector()}
