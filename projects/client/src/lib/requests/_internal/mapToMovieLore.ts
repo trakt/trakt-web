@@ -4,6 +4,7 @@ import { prependHttps } from '$lib/utils/url/prependHttps.ts';
 import type { MovieLore } from '../models/MovieLore.ts';
 import type { MovieLoreResponse } from '../models/MovieLoreResponse.ts';
 import { mapToLoreMovie } from './mapToLoreMovie.ts';
+import { mapToLoreShow } from './mapToLoreShow.ts';
 
 function toRelative(text: string) {
   return toRelativeMarkdownLinks(text, SEO_ORIGIN);
@@ -22,6 +23,7 @@ export function mapToMovieLore(response?: MovieLoreResponse): MovieLore | null {
           verdict: response.watchFirst.verdict,
           note: toRelative(response.watchFirst.note),
           movies: response.watchFirst.movies.map(mapToLoreMovie),
+          shows: (response.watchFirst.shows ?? []).map(mapToLoreShow),
         }
       : null,
     earlier: response.earlier.map(mapToLoreMovie),
@@ -32,5 +34,11 @@ export function mapToMovieLore(response?: MovieLoreResponse): MovieLore | null {
       movie: mapToLoreMovie(movie),
       summary: toRelative(summary),
     })),
+    previouslyShows: (response.previouslyShows ?? []).map(
+      ({ show, summary }) => ({
+        show: mapToLoreShow(show),
+        summary: toRelative(summary),
+      }),
+    ),
   };
 }

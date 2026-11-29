@@ -31,6 +31,47 @@ describe('mapper: mapToMovieLore', () => {
     ]);
   });
 
+  it('should map the must-watch shows and the shows of the recap with show posters', () => {
+    const show = {
+      id: 7,
+      slug: 'seven',
+      title: 'Seven',
+      year: 2012,
+      poster: 'x',
+    };
+    const mapped = mapToMovieLore({
+      ...MovieLoreVipResponseMock,
+      watchFirst: {
+        verdict: 'helpful',
+        note: 'Watch it first.',
+        movies: [],
+        shows: [show],
+      },
+      previouslyShows: [
+        { show, summary: 'Seven [Ann](https://app.trakt.tv/people/ann)' },
+      ],
+    });
+    const expected = {
+      id: 7,
+      slug: 'seven',
+      title: 'Seven',
+      year: 2012,
+      poster: 'https://media.trakt.tv/shows/7/thumb/poster.webp',
+    };
+
+    expect(mapped?.watchFirst?.shows).to.deep.equal([expected]);
+    expect(mapped?.previouslyShows).to.deep.equal([
+      { show: expected, summary: 'Seven [Ann](/people/ann)' },
+    ]);
+  });
+
+  it('should default the shows to empty lists when the response has none', () => {
+    const mapped = mapToMovieLore(MovieLoreVipResponseMock);
+
+    expect(mapped?.watchFirst?.shows).to.deep.equal([]);
+    expect(mapped?.previouslyShows).to.deep.equal([]);
+  });
+
   it('should map to nothing without a response', () => {
     expect(mapToMovieLore(undefined)).toBeNull();
   });

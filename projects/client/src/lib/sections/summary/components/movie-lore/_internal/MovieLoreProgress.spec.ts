@@ -1,4 +1,5 @@
 import type { LoreMovie } from '$lib/requests/models/LoreMovie.ts';
+import type { LoreShow } from '$lib/requests/models/LoreShow.ts';
 import { renderComponent } from '$test/beds/component/renderComponent.ts';
 import { setAuthorization } from '$test/beds/store/renderStore.ts';
 import { screen } from '@testing-library/svelte';
@@ -16,21 +17,37 @@ function movie(id: number): LoreMovie {
   };
 }
 
+function show(id: number): LoreShow {
+  return {
+    id,
+    slug: `show-${id}`,
+    title: `Show ${id}`,
+    year: 2010 + id,
+    poster: null,
+  };
+}
+
 const EARLIER = [movie(1), movie(2), movie(3)];
 
 function progressFor({
   mustWatchIds,
   watchedIds = new Set<number>(),
   earlier = EARLIER,
+  mustWatchShows = [],
+  watchedShowIds = new Set<number>(),
 }: {
   mustWatchIds: ReadonlyArray<number>;
   watchedIds?: ReadonlySet<number>;
   earlier?: ReadonlyArray<LoreMovie>;
+  mustWatchShows?: ReadonlyArray<LoreShow>;
+  watchedShowIds?: ReadonlySet<number>;
 }) {
   return toLoreProgress({
     earlier,
     mustWatchIds: new Set(mustWatchIds),
     watchedIds,
+    mustWatchShows,
+    watchedShowIds,
   });
 }
 
@@ -188,5 +205,81 @@ describe('MovieLoreProgress', () => {
     ).toBeTruthy();
     expect(container.querySelectorAll('.progress-step')).toHaveLength(0);
     expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  it('should count the must-watch shows next to the must-watch films', async () => {
+    renderComponent(MovieLoreProgress, {
+      props: {
+        progress: progressFor({
+          mustWatchIds: [1],
+          watchedIds: new Set([1]),
+          mustWatchShows: [show(10), show(11)],
+          watchedShowIds: new Set([10]),
+        }),
+        title: 'Four',
+      },
+    });
+
+    expect(
+      await screen.findByText("You've seen 2 of 3 must-watch"),
+    ).toBeTruthy();
+    expect(screen.getByText('1 to go')).toBeTruthy();
+    expect(screen.getByText('Must watch 2/3 · Optional 0/2')).toBeTruthy();
+    expect(screen.queryByText('All caught up')).toBeNull();
+  });
+
+  it('should say the viewer is caught up once the must-watch shows are seen too', async () => {
+    renderComponent(MovieLoreProgress, {
+      props: {
+        progress: progressFor({
+          mustWatchIds: [1],
+          watchedIds: new Set([1]),
+          mustWatchShows: [show(10)],
+          watchedShowIds: new Set([10]),
+        }),
+        title: 'Four',
+      },
+    });
+
+    expect(await screen.findByText('All caught up')).toBeTruthy();
+    expect(screen.queryByText(/to go$/)).toBeNull();
+  });
+
+  it('should be to go while a must-watch show is unseen and no film is left', async () => {
+    renderComponent(MovieLoreProgress, {
+      props: {
+        progress: progressFor({
+          mustWatchIds: [1],
+          watchedIds: new Set([1]),
+          mustWatchShows: [show(10)],
+        }),
+        title: 'Four',
+      },
+    });
+
+    expect(await screen.findByText('1 to go')).toBeTruthy();
+    expect(screen.queryByText('All caught up')).toBeNull();
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  it('should draw a step for a show that shares its id with a film', async () => {
+    const { container } = renderComponent(MovieLoreProgress, {
+      props: {
+        progress: progressFor({
+          mustWatchIds: [1],
+          mustWatchShows: [show(1)],
+          watchedShowIds: new Set([1]),
+        }),
+        title: 'Four',
+      },
+    });
+
+    await screen.findByText("You've seen 1 of 2 must-watch");
+
+    const steps = Array.from(
+      container.querySelectorAll('[data-group="must-watch"]'),
+    ).map((step) => step.getAttribute('data-state'));
+
+    expect(steps).to.deep.equal(['unseen', 'seen']);
   });
 });

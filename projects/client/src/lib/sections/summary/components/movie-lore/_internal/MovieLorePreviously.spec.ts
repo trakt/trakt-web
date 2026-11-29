@@ -24,29 +24,63 @@ vi.mock('../useLoreMovieEntry.ts', async () => {
   };
 });
 
+vi.mock('../useLoreShowEntry.ts', async () => {
+  const { map: toEntry } = await import('rxjs');
+  const { ShowSiloMappedMock: entry } = await import(
+    '$mocks/data/summary/shows/silo/mapped/ShowSiloMappedMock.ts'
+  );
+
+  return {
+    useLoreShowEntry: (slug$: Observable<string>) =>
+      slug$.pipe(toEntry((slug) => ({ ...entry, slug }))),
+  };
+});
+
 const DUNE_ID = 287071;
+const SILO_ID = 158415;
+const SILO = {
+  id: SILO_ID,
+  slug: 'silo',
+  title: 'Silo',
+  year: 2023,
+  poster: null,
+};
+const SILO_RECAP = 'Juliette Nichols';
+const SILO_SUMMARY = `${SILO_RECAP} is a mechanic who becomes sheriff.`;
+const SHOW_SILO = 'Show the recap of Silo, spoils this show';
 const SHOW_DUNE = 'Show the recap of Dune, spoils this film';
 const DUNE_RECAP = 'Duke Leto Atreides';
 
 function render({
   watchedIds,
   mustWatchIds = new Set<number>(),
+  previouslyShows = [],
+  watchedShowIds = new Set<number>(),
+  mustWatchShowIds = new Set<number>(),
   onReveal = vi.fn(),
 }: {
   watchedIds: ReadonlySet<number>;
   mustWatchIds?: ReadonlySet<number>;
+  previouslyShows?: typeof MovieLoreVipMappedMock.previouslyShows;
+  watchedShowIds?: ReadonlySet<number>;
+  mustWatchShowIds?: ReadonlySet<number>;
   onReveal?: () => void;
 }) {
   return renderComponent(MovieLorePreviously, {
     props: {
       previously: MovieLoreVipMappedMock.previously,
+      previouslyShows,
       media: { id: 537449, title: 'Dune: Part Two', type: 'movie' },
       mustWatchIds,
       watchedIds,
+      mustWatchShowIds,
+      watchedShowIds,
       onReveal,
     },
   });
 }
+
+const SILO_ROW = { show: SILO, summary: SILO_SUMMARY };
 
 describe('MovieLorePreviously', () => {
   beforeEach(() => {
@@ -139,5 +173,135 @@ describe('MovieLorePreviously', () => {
     render({ watchedIds: new Set([DUNE_ID]) });
 
     expect(await screen.findByText('Up next: Dune: Part Two')).toBeTruthy();
+  });
+
+  it('should list the shows with the films by year and tag them as TV shows', async () => {
+    const { container } = render({
+      watchedIds: new Set([DUNE_ID]),
+      watchedShowIds: new Set([SILO_ID]),
+      previouslyShows: [
+        {
+          show: { ...SILO, id: 1, slug: 'early', year: 2010, title: 'Early' },
+          summary: 'Early.',
+        },
+        SILO_ROW,
+      ],
+    });
+
+    await screen.findByText('Silo');
+
+    const titles = Array.from(
+      container.querySelectorAll('.timeline-heading > .bold'),
+    ).map((title) => title.textContent);
+
+    expect(titles).to.deep.equal(['Early', 'Dune', 'Silo']);
+    expect(screen.getAllByText('TV show')).toHaveLength(2);
+  });
+
+  it('should not tag the films as TV shows', async () => {
+    render({ watchedIds: new Set([DUNE_ID]) });
+
+    await screen.findByText('Dune');
+
+    expect(screen.queryByText('TV show')).toBeNull();
+  });
+
+  it('should keep the recap of a show the viewer has not watched collapsed behind a show button', async () => {
+    render({
+      watchedIds: new Set([DUNE_ID]),
+      previouslyShows: [SILO_ROW],
+    });
+
+    expect(await screen.findByRole('button', { name: SHOW_SILO })).toBeTruthy();
+    expect(screen.queryByText(SILO_RECAP, { exact: false })).toBeNull();
+  });
+
+  it('should open the recap of a show in place when the viewer shows it and report it', async () => {
+    const onReveal = vi.fn();
+    render({
+      watchedIds: new Set([DUNE_ID]),
+      previouslyShows: [SILO_ROW],
+      onReveal,
+    });
+
+    await fireEvent.click(
+      await screen.findByRole('button', { name: SHOW_SILO }),
+    );
+
+    expect(onReveal).toHaveBeenCalledOnce();
+    expect(await screen.findByText(SILO_RECAP, { exact: false })).toBeTruthy();
+  });
+
+  it('should show the recap of a show the viewer has watched and tick its poster', async () => {
+    const { container } = render({
+      watchedIds: new Set(),
+      watchedShowIds: new Set([SILO_ID]),
+      previouslyShows: [SILO_ROW],
+    });
+
+    expect(await screen.findByText(SILO_RECAP, { exact: false })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: SHOW_SILO })).toBeNull();
+    expect(
+      container.querySelectorAll(
+        'trakt-indicator-tag[data-indicator="watched"]',
+      ),
+    ).toHaveLength(1);
+  });
+
+  it('should not read a watched film as a watched show with the same id', async () => {
+    render({
+      watchedIds: new Set([DUNE_ID]),
+      previouslyShows: [
+        { show: { ...SILO, id: DUNE_ID }, summary: 'Same id.' },
+      ],
+    });
+
+    expect(await screen.findByRole('button', { name: SHOW_SILO })).toBeTruthy();
+  });
+
+  it('should tag an unseen must-watch show and drop the tag once it is seen', async () => {
+    const { unmount } = render({
+      watchedIds: new Set([DUNE_ID]),
+      previouslyShows: [SILO_ROW],
+      mustWatchShowIds: new Set([SILO_ID]),
+    });
+
+    expect(await screen.findByText('Must watch')).toBeTruthy();
+
+    unmount();
+
+    render({
+      watchedIds: new Set([DUNE_ID]),
+      watchedShowIds: new Set([SILO_ID]),
+      previouslyShows: [SILO_ROW],
+      mustWatchShowIds: new Set([SILO_ID]),
+    });
+
+    await screen.findByText('Silo');
+
+    expect(screen.queryByText('Must watch')).toBeNull();
+  });
+
+  it('should give each show an action menu when signed in', async () => {
+    setAuthorization(true);
+    render({
+      watchedIds: new Set([DUNE_ID]),
+      previouslyShows: [SILO_ROW],
+    });
+
+    expect(
+      await screen.findByRole('button', { name: 'Pop up menu for "Silo"' }),
+    ).toBeTruthy();
+  });
+
+  it('should leave the timeline as it is when there are no shows', async () => {
+    const { container } = render({
+      watchedIds: new Set([DUNE_ID]),
+      previouslyShows: [],
+    });
+
+    await screen.findByText('Dune');
+
+    expect(container.querySelectorAll('.timeline-card')).toHaveLength(1);
   });
 });

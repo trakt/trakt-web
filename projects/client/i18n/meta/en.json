@@ -15862,6 +15862,45 @@
         }
       }
     },
+    "text_movie_lore_verdict_required_titles": {
+      "default": "Watch these first",
+      "description": "Verdict in the Before you watch drawer when the must-watch list includes a TV show: the movie assumes the viewer has seen the earlier films and shows."
+    },
+    "text_movie_lore_verdict_helpful_titles": {
+      "default": "These help",
+      "description": "Verdict in the Before you watch drawer when the list includes a TV show: the earlier films and shows add to the movie but are not required."
+    },
+    "text_movie_lore_progress_signed_out_one_titles": {
+      "default": "1 must-watch title, {optional} optional",
+      "description": "One line on the progress card in the Before you watch drawer for a signed-out viewer, with exactly one must-watch earlier title when the list includes a TV show. {optional} is the number of optional earlier films.",
+      "variables": {
+        "optional": {
+          "type": "number",
+          "description": "Optional earlier films.",
+          "required": true
+        }
+      }
+    },
+    "text_movie_lore_progress_signed_out_other_titles": {
+      "default": "{count} must-watch titles, {optional} optional",
+      "description": "One line on the progress card in the Before you watch drawer for a signed-out viewer, with several must-watch earlier titles when the list includes a TV show.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "Must-watch earlier films and shows, 2 or more.",
+          "required": true
+        },
+        "optional": {
+          "type": "number",
+          "description": "Optional earlier films.",
+          "required": true
+        }
+      }
+    },
+    "text_movie_lore_previously_caption_titles": {
+      "default": "Spoilers for the earlier films and shows only",
+      "description": "Small label next to the Previously heading when the timeline also recaps TV shows, saying the recaps spoil the earlier films and shows but not the movie itself."
+    },
     "text_movie_lore_verdict_required": {
       "default": "Watch the earlier films first",
       "description": "Verdict in the Before you watch drawer: the movie assumes the viewer has seen the earlier films."
@@ -16006,6 +16045,10 @@
       "default": "Optional",
       "description": "Small tag on the poster of an earlier film that is not needed to follow the movie, in the Before you watch drawer. Keep it very short."
     },
+    "tag_text_movie_lore_tv_show": {
+      "default": "TV show",
+      "description": "Small tag on a timeline row of the Previously recap in the Before you watch drawer, telling a TV show apart from the earlier films around it. Keep it very short."
+    },
     "tag_text_movie_lore_this_film": {
       "default": "This film",
       "description": "Small tag on the poster of the movie the Before you watch drawer is about, shown last after the earlier films. Keep it very short."
@@ -16025,6 +16068,21 @@
         }
       }
     },
+    "tooltip_text_movie_lore_spoils_show": {
+      "default": "Spoils this show",
+      "description": "Hover text of the small Show button on the timeline row of an earlier TV show the viewer has not finished."
+    },
+    "button_label_movie_lore_show_show_spoiler": {
+      "default": "Show the recap of {title}, spoils this show",
+      "description": "Accessible label of the small Show button on the timeline row of an earlier TV show the viewer has not finished. {title} is the title of that show.",
+      "variables": {
+        "title": {
+          "type": "string",
+          "description": "Title of the earlier TV show.",
+          "required": true
+        }
+      }
+    },
     "tooltip_text_movie_lore_spoils_film": {
       "default": "Spoils this film",
       "description": "Hover text of the small Show button on the timeline row of an earlier film the viewer has not watched."
@@ -16032,6 +16090,10 @@
     "header_movie_lore_need_films": {
       "default": "Do I need the films first?",
       "description": "Heading of the card in the Before you watch drawer that says whether the earlier films are needed and shows their posters."
+    },
+    "header_movie_lore_need_anything": {
+      "default": "Do I need to watch anything first?",
+      "description": "Heading of the card in the Before you watch drawer that says whether the earlier films or TV shows are needed and shows their posters. Used instead of the films-only heading when a TV show is listed."
     },
     "header_movie_lore_world": {
       "default": "The world",

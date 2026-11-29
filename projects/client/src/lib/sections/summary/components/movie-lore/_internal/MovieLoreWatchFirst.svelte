@@ -8,33 +8,54 @@
   import MovieLoreBadge from "./MovieLoreBadge.svelte";
   import MovieLoreFilmPoster from "./MovieLoreFilmPoster.svelte";
   import MovieLorePosterCard from "./MovieLorePosterCard.svelte";
+  import MovieLoreShowPoster from "./MovieLoreShowPoster.svelte";
   import { toLoreVerdictLabel } from "./toLoreVerdictLabel.ts";
 
-  const { watchFirst, earlier, media, mustWatchIds, watchedIds }: {
+  const {
+    watchFirst,
+    earlier,
+    media,
+    mustWatchIds,
+    watchedIds,
+    watchedShowIds,
+  }: {
     watchFirst: NonNullable<MovieLore["watchFirst"]>;
     earlier: ReadonlyArray<LoreMovie>;
     media: MovieEntry | ShowEntry;
     mustWatchIds: ReadonlySet<number>;
     watchedIds: ReadonlySet<number>;
+    watchedShowIds: ReadonlySet<number>;
   } = $props();
+
+  const hasShows = $derived(watchFirst.shows.length > 0);
 </script>
 
 <section class="trakt-movie-lore-watch-first">
-  <h3>{m.header_movie_lore_need_films()}</h3>
+  <h3>
+    {hasShows
+      ? m.header_movie_lore_need_anything()
+      : m.header_movie_lore_need_films()}
+  </h3>
   <div class="watch-first-card">
     <div class="watch-first-verdict">
       <MovieLoreBadge tone={watchFirst.verdict}>
-        {toLoreVerdictLabel(watchFirst.verdict)}
+        {toLoreVerdictLabel(watchFirst.verdict, hasShows)}
       </MovieLoreBadge>
     </div>
     <p><InlineMarkdown text={watchFirst.note} /></p>
-    {#if earlier.length > 0}
+    {#if earlier.length > 0 || hasShows}
       <div class="watch-first-films">
         {#each earlier as film (film.id)}
           <MovieLoreFilmPoster
             {film}
             tone={mustWatchIds.has(film.id) ? "must-watch" : "optional"}
             isWatched={watchedIds.has(film.id)}
+          />
+        {/each}
+        {#each watchFirst.shows as show (show.id)}
+          <MovieLoreShowPoster
+            {show}
+            isWatched={watchedShowIds.has(show.id)}
           />
         {/each}
         <MovieLorePosterCard

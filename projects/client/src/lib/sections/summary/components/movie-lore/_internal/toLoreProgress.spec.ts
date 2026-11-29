@@ -1,4 +1,5 @@
 import type { LoreMovie } from '$lib/requests/models/LoreMovie.ts';
+import type { LoreShow } from '$lib/requests/models/LoreShow.ts';
 import { describe, expect, it } from 'vitest';
 import { toLoreProgress } from './toLoreProgress.ts';
 
@@ -7,6 +8,16 @@ function movie(id: number): LoreMovie {
     id,
     slug: `movie-${id}`,
     title: `Movie ${id}`,
+    year: 2000 + id,
+    poster: null,
+  };
+}
+
+function show(id: number): LoreShow {
+  return {
+    id,
+    slug: `show-${id}`,
+    title: `Show ${id}`,
     year: 2000 + id,
     poster: null,
   };
@@ -35,8 +46,8 @@ describe('util: toLoreProgress', () => {
 
     expect(progress.mustWatch).to.deep.equal({
       steps: [
-        { id: 2, isSeen: true },
-        { id: 4, isSeen: false },
+        { id: 2, type: 'movie', isSeen: true },
+        { id: 4, type: 'movie', isSeen: false },
       ],
       seenCount: 1,
       totalCount: 2,
@@ -98,5 +109,66 @@ describe('util: toLoreProgress', () => {
       optional: { steps: [], seenCount: 0, totalCount: 0 },
       unseenMustWatch: [],
     });
+  });
+
+  it('should count the must-watch shows after the must-watch films', () => {
+    const progress = toLoreProgress({
+      earlier: EARLIER,
+      mustWatchIds: new Set([2]),
+      watchedIds: new Set([2]),
+      mustWatchShows: [show(10), show(11)],
+      watchedShowIds: new Set([11]),
+    });
+
+    expect(progress.mustWatch).to.deep.equal({
+      steps: [
+        { id: 2, type: 'movie', isSeen: true },
+        { id: 10, type: 'show', isSeen: false },
+        { id: 11, type: 'show', isSeen: true },
+      ],
+      seenCount: 2,
+      totalCount: 3,
+    });
+    expect(progress.optional.totalCount).toBe(3);
+  });
+
+  it('should not read a watched film as a watched show with the same id', () => {
+    const progress = toLoreProgress({
+      earlier: [],
+      mustWatchIds: new Set(),
+      watchedIds: new Set([5]),
+      mustWatchShows: [show(5)],
+      watchedShowIds: new Set(),
+    });
+
+    expect(progress.mustWatch.seenCount).toBe(0);
+    expect(progress.mustWatch.totalCount).toBe(1);
+  });
+
+  it('should keep the shows out of the films left for the watchlist', () => {
+    const progress = toLoreProgress({
+      earlier: EARLIER,
+      mustWatchIds: new Set([1]),
+      watchedIds: new Set(),
+      mustWatchShows: [show(10)],
+    });
+
+    expect(progress.unseenMustWatch).to.deep.equal([EARLIER[0]]);
+  });
+
+  it('should leave the progress as it is when no show is must-watch', () => {
+    const input = {
+      earlier: EARLIER,
+      mustWatchIds: new Set([2, 4]),
+      watchedIds: new Set([2]),
+    };
+
+    expect(
+      toLoreProgress({
+        ...input,
+        mustWatchShows: [],
+        watchedShowIds: new Set(),
+      }),
+    ).to.deep.equal(toLoreProgress(input));
   });
 });

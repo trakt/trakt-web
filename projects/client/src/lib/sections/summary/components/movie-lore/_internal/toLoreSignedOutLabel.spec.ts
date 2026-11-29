@@ -19,4 +19,14 @@ describe('util: toLoreSignedOutLabel', () => {
       'No must-watch films, 2 optional',
     );
   });
+
+  it('should count titles when a show is on the must-watch list', () => {
+    expect(
+      toLoreSignedOutLabel({
+        mustWatchCount: 2,
+        optionalCount: 1,
+        hasShows: true,
+      }),
+    ).toBe('2 must-watch titles, 1 optional');
+  });
 });

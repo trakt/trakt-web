@@ -7,17 +7,29 @@
   import RecapSource from "../../recap/_internal/RecapSource.svelte";
   import MovieLorePreviously from "./MovieLorePreviously.svelte";
 
-  const { lore, media, mustWatchIds, watchedIds, onReveal }: {
+  const {
+    lore,
+    media,
+    mustWatchIds,
+    watchedIds,
+    mustWatchShowIds,
+    watchedShowIds,
+    onReveal,
+  }: {
     lore: MovieLore;
     media: Pick<MovieEntry | ShowEntry, "id" | "title" | "type">;
     mustWatchIds: ReadonlySet<number>;
     watchedIds: ReadonlySet<number>;
+    mustWatchShowIds: ReadonlySet<number>;
+    watchedShowIds: ReadonlySet<number>;
     onReveal: () => void;
   } = $props();
 
-  const isEmpty = $derived(
-    lore.lore.length === 0 && lore.previously.length === 0,
+  const hasPreviously = $derived(
+    lore.previously.length > 0 || lore.previouslyShows.length > 0,
   );
+
+  const isEmpty = $derived(lore.lore.length === 0 && !hasPreviously);
 </script>
 
 <div class="trakt-movie-lore-lore-tab">
@@ -34,12 +46,15 @@
     />
   {/if}
 
-  {#if lore.previously.length > 0}
+  {#if hasPreviously}
     <MovieLorePreviously
       previously={lore.previously}
+      previouslyShows={lore.previouslyShows}
       {media}
       {mustWatchIds}
       {watchedIds}
+      {mustWatchShowIds}
+      {watchedShowIds}
       {onReveal}
     />
   {/if}

@@ -6,11 +6,12 @@
   import MovieLoreSetup from "./MovieLoreSetup.svelte";
   import MovieLoreWatchFirst from "./MovieLoreWatchFirst.svelte";
 
-  const { lore, media, mustWatchIds, watchedIds }: {
+  const { lore, media, mustWatchIds, watchedIds, watchedShowIds }: {
     lore: MovieLore;
     media: MovieEntry | ShowEntry;
     mustWatchIds: ReadonlySet<number>;
     watchedIds: ReadonlySet<number>;
+    watchedShowIds: ReadonlySet<number>;
   } = $props();
 </script>
 
@@ -24,6 +25,7 @@
       {media}
       {mustWatchIds}
       {watchedIds}
+      {watchedShowIds}
     />
   {/if}
 
