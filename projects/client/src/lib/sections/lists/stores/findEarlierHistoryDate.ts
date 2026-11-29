@@ -40,7 +40,9 @@ export async function findEarlierHistoryDate({
     syncId,
   });
 
-  if (response.status !== 200) return null;
+  if (response.status !== 200) {
+    throw new Error(`History probe failed with status ${response.status}`);
+  }
 
   const watchedAt = response.body.at(0)?.watched_at;
   return watchedAt ? new Date(watchedAt) : null;
