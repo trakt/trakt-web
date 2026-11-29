@@ -1,5 +1,6 @@
 import { chunk as toGroups } from '$lib/utils/array/chunk.ts';
 import { DAYS_IN_WEEK } from '$lib/utils/constants.ts';
+import { addDays } from 'date-fns/addDays';
 import type { CalendarChunk } from '../models/CalendarChunk.ts';
 import type { CalendarChunkState } from '../models/CalendarChunkState.ts';
 import type { CalendarPeriod } from '../models/CalendarPeriod.ts';
@@ -14,7 +15,19 @@ type ToCalendarPeriodsParams<T> = {
   states: ReadonlyMap<string, CalendarChunkState<T>> | undefined;
   keyPrefix: string;
   order: CalendarOrder;
+  knownEmpty?: ReadonlySet<string>;
 };
+
+function toEmptyState<T>(chunk: CalendarChunk): CalendarChunkState<T> {
+  return {
+    isLoading: false,
+    hasUpstreamItems: false,
+    calendar: Array.from({ length: chunk.days }, (_, index) => ({
+      date: addDays(chunk.start, index),
+      items: [],
+    })),
+  };
+}
 
 function toPeriods<T>(state: CalendarChunkState<T>): LoadedPeriod<T>[] {
   const weeks = toGroups(state.calendar ?? [], DAYS_IN_WEEK);
@@ -43,9 +56,12 @@ export function toCalendarPeriods<T>({
   states,
   keyPrefix,
   order,
+  knownEmpty,
 }: ToCalendarPeriodsParams<T>): CalendarBoard<T> {
-  const toState = (chunk: CalendarChunk) =>
-    states?.get(toChunkStateKey({ prefix: keyPrefix, chunk }));
+  const toState = (chunk: CalendarChunk) => {
+    const key = toChunkStateKey({ prefix: keyPrefix, chunk });
+    return knownEmpty?.has(key) ? toEmptyState<T>(chunk) : states?.get(key);
+  };
   const isLoaded = (chunk: CalendarChunk | undefined) => {
     const state = chunk ? toState(chunk) : undefined;
     return Boolean(state && !state.isLoading && state.calendar);

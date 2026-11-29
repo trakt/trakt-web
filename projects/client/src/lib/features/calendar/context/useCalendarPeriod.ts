@@ -1,7 +1,9 @@
 import { getLocale } from '$lib/features/i18n/index.ts';
 import { getStartOfWeek } from '$lib/utils/date/getStartOfWeek.ts';
+import { DAYS_IN_WEEK } from '$lib/utils/constants.ts';
 import { isCurrentWeek } from '$lib/utils/date/isCurrentWeek.ts';
 import { addDays } from 'date-fns/addDays';
+import { differenceInCalendarDays } from 'date-fns/differenceInCalendarDays';
 import { addWeeks } from 'date-fns/addWeeks';
 import { subWeeks } from 'date-fns/subWeeks';
 import { distinctUntilChanged, map, skip } from 'rxjs';
@@ -95,6 +97,36 @@ export function useCalendarPeriod(options?: CalendarPeriodOptions) {
     return true;
   };
 
+  const earliestChunk = () => toChunks(range.value).at(0);
+
+  const toWindowReaching = (date: Date): CalendarWindow | null => {
+    const earliest = earliestChunk();
+    if (!earliest || earliest.start <= date) return null;
+
+    const steps = Math.ceil(
+      differenceInCalendarDays(earliest.start, date) /
+        (weeksPerStep * DAYS_IN_WEEK),
+    );
+
+    return { ...range.value, earlier: range.value.earlier + steps };
+  };
+
+  const previewEarlierUntil = (date: Date): ReadonlyArray<CalendarChunk> => {
+    const earliest = earliestChunk();
+    const window = toWindowReaching(date);
+    if (!earliest || !window) return [];
+
+    return toChunks(window).filter((chunk) => chunk.start < earliest.start);
+  };
+
+  const loadEarlierUntil = (date: Date) => {
+    const window = toWindowReaching(date);
+    if (!window) return false;
+
+    range.next(window);
+    return true;
+  };
+
   const jumpTo = (date: Date) => openCalendarAt(context, date);
 
   if (upperBound && range.value.anchor > upperBound) {
@@ -142,6 +174,9 @@ export function useCalendarPeriod(options?: CalendarPeriodOptions) {
     previous: () => navigate('previous'),
     loadMore: () => extend(toLoadDirection(order, 'more')),
     loadPrevious: () => extend(toLoadDirection(order, 'previous')),
+    earliestChunk,
+    previewEarlierUntil,
+    loadEarlierUntil,
     reset,
     goTo,
   };
