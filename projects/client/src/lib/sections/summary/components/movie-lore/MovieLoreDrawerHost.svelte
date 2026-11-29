@@ -77,6 +77,7 @@
     {onClose}
     variant={isVip ? "vip" : "default"}
     headerVariant="overlay"
+    headerSurface="none"
     size="large"
   >
     <div
