@@ -260,19 +260,17 @@
     <div class="trakt-drawer-actions">
       {@render actions?.()}
 
-      <RenderFor audience="all" device={["tablet-sm", "tablet-lg", "desktop"]}>
-        <ActionButton
-          onclick={onDismiss}
-          label={m.button_label_close()}
-          style="ghost"
-          navigationType={DpadNavigationType.Item}
-          --color-foreground-default={headerVariant === "overlay"
-            ? "var(--color-text-primary)"
-            : "var(--color-text-secondary)"}
-        >
-          <CloseIcon />
-        </ActionButton>
-      </RenderFor>
+      <ActionButton
+        onclick={onDismiss}
+        label={m.button_label_close()}
+        style="ghost"
+        navigationType={DpadNavigationType.Item}
+        --color-foreground-default={headerVariant === "overlay"
+          ? "var(--color-text-primary)"
+          : "var(--color-text-secondary)"}
+      >
+        <CloseIcon />
+      </ActionButton>
     </div>
   </div>
 
