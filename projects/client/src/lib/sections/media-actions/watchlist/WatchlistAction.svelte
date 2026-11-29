@@ -10,6 +10,7 @@
     style = "action",
     size = "normal",
     title,
+    i18n,
     onAdd,
     ...target
   }: WatchlistActionProps = $props();
@@ -38,6 +39,7 @@
 </script>
 
 <WatchlistButton
+  {i18n}
   type={style}
   {title}
   {size}

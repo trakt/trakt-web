@@ -97,7 +97,7 @@
       <MovieLoreEpisodeCount show={entry.item} />
     {/if}
     {#if isMustWatch(entry) && !isSeen(entry)}
-      <MovieLoreTag tone="must-watch" />
+      <MovieLoreTag />
     {/if}
   </span>
 {/snippet}

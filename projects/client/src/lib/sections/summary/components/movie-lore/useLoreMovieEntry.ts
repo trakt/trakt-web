@@ -4,6 +4,6 @@ import { map, type Observable } from 'rxjs';
 
 export function useLoreMovieEntry(slug$: Observable<string>) {
   return useQuery(slug$.pipe(map((slug) => movieSummaryQuery({ slug })))).pipe(
-    map(({ data }) => data),
+    map(({ data, isError }) => (isError && !data ? null : data)),
   );
 }

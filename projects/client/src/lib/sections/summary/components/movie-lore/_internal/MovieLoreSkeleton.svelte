@@ -5,7 +5,7 @@
   const LEAD_LINE_WIDTHS = ["100%", "92%", "58%"];
   const REST_LINE_WIDTHS = ["100%", "94%", "100%", "72%"];
   const NOTE_LINE_WIDTHS = ["100%", "68%"];
-  const POSTER_PLACEHOLDERS = [0, 1, 2];
+  const ROW_PLACEHOLDERS = [0, 1];
 </script>
 
 <div class="trakt-movie-lore-skeleton" aria-hidden="true">
@@ -40,25 +40,31 @@
       <Skeleton width="var(--ni-160)" height="var(--ni-18)" />
     </div>
     <div class="skeleton-card">
-      <Skeleton
-        width="var(--ni-160)"
-        height="var(--ni-20)"
-        radius="var(--border-radius-pill)"
-      />
+      <div class="skeleton-answer">
+        <Skeleton
+          width="var(--ni-56)"
+          height="var(--ni-56)"
+          radius="var(--border-radius-pill)"
+        />
+        <Skeleton width="60%" height="var(--ni-24)" />
+      </div>
+      <div class="skeleton-rows">
+        {#each ROW_PLACEHOLDERS as placeholder (placeholder)}
+          <div class="skeleton-row">
+            <Skeleton
+              width="var(--ni-40)"
+              height="var(--ni-60)"
+              radius="var(--border-radius-s)"
+            />
+            <Skeleton width="50%" height="var(--ni-16)" />
+          </div>
+        {/each}
+      </div>
       <div class="skeleton-note">
         {#each NOTE_LINE_WIDTHS as width, index (index)}
           <div class="skeleton-rest-line">
             <Skeleton {width} height="var(--ni-14)" />
           </div>
-        {/each}
-      </div>
-      <div class="skeleton-posters">
-        {#each POSTER_PLACEHOLDERS as placeholder (placeholder)}
-          <Skeleton
-            width="var(--width-portrait-card)"
-            height="calc(var(--height-portrait-card-cover) + var(--ni-112))"
-            radius="var(--border-radius-m)"
-          />
         {/each}
       </div>
     </div>
@@ -104,7 +110,7 @@
     .skeleton-card {
       display: flex;
       flex-direction: column;
-      gap: var(--gap-s);
+      gap: var(--gap-m);
       padding: var(--gap-m);
       border-radius: var(--border-radius-l);
       background: var(--recap-card-background);
@@ -115,15 +121,24 @@
       flex-direction: column;
     }
 
-    .skeleton-posters {
+    .skeleton-answer {
       display: flex;
+      align-items: center;
       gap: var(--gap-s);
-      padding-block: var(--gap-xs);
-      overflow: hidden;
+      min-height: var(--ni-56);
+    }
 
-      > :global(*) {
-        flex-shrink: 0;
-      }
+    .skeleton-rows {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap-xs);
+    }
+
+    .skeleton-row {
+      display: flex;
+      align-items: center;
+      gap: var(--gap-s);
+      min-height: var(--ni-60);
     }
 
     .skeleton-heading {

@@ -58,16 +58,19 @@
   const hasProgress = $derived(
     lore.earlier.length > 0 || mustWatchShows.length > 0,
   );
+
+  const isProgressShown = $derived(
+    hasProgress && !(activeTab === MovieLoreTabs.Setup && lore.watchFirst),
+  );
 </script>
 
 {#snippet setupView()}
   <div class="lore-panel">
     <MovieLoreSetupTab
       {lore}
-      {media}
-      {mustWatchIds}
       {watchedIds}
       {watchedShowIds}
+      {isHistoryLoading}
     />
   </div>
 {/snippet}
@@ -100,7 +103,7 @@
   <LockIcon />
 {/snippet}
 
-{#if hasProgress}
+{#if isProgressShown}
   <MovieLoreProgress
     {progress}
     isLoading={isHistoryLoading}
