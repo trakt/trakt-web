@@ -175,7 +175,7 @@ describe('MovieLorePreviously', () => {
     expect(await screen.findByText('Up next: Dune: Part Two')).toBeTruthy();
   });
 
-  it('should list the shows with the films by year and tag them as TV shows', async () => {
+  it('should list the shows with the films by year and give each an episode count', async () => {
     const { container } = render({
       watchedIds: new Set([DUNE_ID]),
       watchedShowIds: new Set([SILO_ID]),
@@ -195,15 +195,15 @@ describe('MovieLorePreviously', () => {
     ).map((title) => title.textContent);
 
     expect(titles).to.deep.equal(['Early', 'Dune', 'Silo']);
-    expect(screen.getAllByText('TV show')).toHaveLength(2);
+    expect(await screen.findAllByText('15 eps.')).toHaveLength(2);
   });
 
-  it('should not tag the films as TV shows', async () => {
+  it('should not give the films an episode count', async () => {
     render({ watchedIds: new Set([DUNE_ID]) });
 
     await screen.findByText('Dune');
 
-    expect(screen.queryByText('TV show')).toBeNull();
+    expect(screen.queryByText('15 eps.')).toBeNull();
   });
 
   it('should keep the recap of a show the viewer has not watched collapsed behind a show button', async () => {

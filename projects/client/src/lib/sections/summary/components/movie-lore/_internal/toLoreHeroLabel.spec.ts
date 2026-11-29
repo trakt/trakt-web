@@ -10,9 +10,14 @@ describe('util: toLoreHeroLabel', () => {
   });
 
   it('should name only the kind without earlier films', () => {
-    expect(toLoreHeroLabel({ kind: 'standalone', earlier: [] })).toBe(
-      'Original',
-    );
+    expect(
+      toLoreHeroLabel({
+        kind: 'standalone',
+        earlier: [],
+        watchFirst: null,
+        previouslyShows: [],
+      }),
+    ).toBe('Original');
   });
 
   it('should pluralize the earlier films', () => {
@@ -22,7 +27,21 @@ describe('util: toLoreHeroLabel', () => {
       toLoreHeroLabel({
         kind: 'series',
         earlier: first ? [first, first] : [],
+        watchFirst: null,
+        previouslyShows: [],
       }),
     ).toBe('Series · 2 earlier films');
+  });
+
+  it('should name the earlier shows next to the films', () => {
+    const [first] = MovieLoreVipMappedMock.earlier;
+    const show = { ...first!, id: 1, slug: 'one', title: 'One' };
+
+    expect(
+      toLoreHeroLabel({
+        ...MovieLoreVipMappedMock,
+        previouslyShows: [{ show, summary: 'Recap.' }],
+      }),
+    ).toBe('Series · 1 film · 1 show');
   });
 });
