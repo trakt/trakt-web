@@ -6,26 +6,19 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import CrossOriginImage from "$lib/features/image/components/CrossOriginImage.svelte";
   import RenderFor from "$lib/guards/RenderFor.svelte";
-  import type { MovieEntry } from "$lib/requests/models/MovieEntry.ts";
-  import type { ShowEntry } from "$lib/requests/models/ShowEntry.ts";
   import TrackAction from "$lib/sections/media-actions/mark-as-watched/TrackAction.svelte";
   import BookmarkAction from "$lib/sections/summary/components/_internal/BookmarkAction.svelte";
   import SummaryActionsBar from "$lib/sections/summary/components/_internal/SummaryActionsBar.svelte";
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
-  import type { Observable } from "rxjs";
-  import { untrack } from "svelte";
-  import { useLoreMovieEntry } from "../useLoreMovieEntry.ts";
-  import { useLoreShowEntry } from "../useLoreShowEntry.ts";
+  import { useLoreEntry } from "../useLoreEntry.ts";
   import MovieLoreEpisodeCount from "./MovieLoreEpisodeCount.svelte";
   import type { WatchFirstTitle } from "./WatchFirstTitle.ts";
 
   const { title }: { title: WatchFirstTitle } = $props();
 
-  const slug = fromRune(() => title.item.slug);
-  const entry: Observable<MovieEntry | ShowEntry | null | undefined> = untrack(
-    () =>
-      title.type === "movie" ? useLoreMovieEntry(slug) : useLoreShowEntry(slug),
+  const entry = useLoreEntry(
+    fromRune(() => ({ type: title.type, slug: title.item.slug })),
   );
 
   const backdrop = $derived($entry?.cover.url.medium ?? title.item.poster);

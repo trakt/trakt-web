@@ -4,11 +4,13 @@
   import Skeleton from "$lib/components/skeleton/Skeleton.svelte";
   import type { LoreShow } from "$lib/requests/models/LoreShow.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
-  import { useLoreShowEntry } from "../useLoreShowEntry.ts";
+  import { useLoreEntry } from "../useLoreEntry.ts";
 
   const { show }: { show: LoreShow } = $props();
 
-  const entry = useLoreShowEntry(fromRune(() => show.slug));
+  const entry = useLoreEntry(
+    fromRune(() => ({ type: "show", slug: show.slug })),
+  );
 </script>
 
 {#if $entry === undefined}

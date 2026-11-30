@@ -7,8 +7,7 @@
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
   import MovieLoreEpisodeCount from "./MovieLoreEpisodeCount.svelte";
-  import MovieLoreFilmMenu from "./MovieLoreFilmMenu.svelte";
-  import MovieLoreShowMenu from "./MovieLoreShowMenu.svelte";
+  import MovieLoreTitleMenu from "./MovieLoreTitleMenu.svelte";
   import type { WatchFirstTitle } from "./WatchFirstTitle.ts";
 
   const {
@@ -70,11 +69,7 @@
       </span>
     {/if}
 
-    {#if title.type === "movie"}
-      <MovieLoreFilmMenu film={item} />
-    {:else}
-      <MovieLoreShowMenu show={item} />
-    {/if}
+    <MovieLoreTitleMenu {title} />
   </RenderFor>
 </div>
 
