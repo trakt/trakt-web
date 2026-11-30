@@ -5,6 +5,7 @@ import { fireEvent, screen } from '@testing-library/svelte';
 import { type Observable, of } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import MovieLorePreviously from './MovieLorePreviously.svelte';
+import { toLoreTitleState } from './toLoreTitleState.ts';
 
 const spoiler = vi.hoisted(() => ({ isHidden: true }));
 
@@ -67,10 +68,16 @@ function render({
       previously: MovieLoreVipMappedMock.previously,
       previouslyShows,
       media: { id: 537449, title: 'Dune: Part Two', type: 'movie' },
-      mustWatchIds,
-      watchedIds,
-      mustWatchShowIds,
-      watchedShowIds,
+      titleState: toLoreTitleState({
+        watchFirst: {
+          verdict: 'required',
+          note: '',
+          movies: [...mustWatchIds].map((id) => ({ ...SILO, id })),
+          shows: [...mustWatchShowIds].map((id) => ({ ...SILO, id })),
+        },
+        watchedIds,
+        watchedShowIds,
+      }),
       onReveal,
     },
   });

@@ -6,6 +6,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { LoreMovie } from '$lib/requests/models/LoreMovie.ts';
 import type { MovieLore } from '$lib/requests/models/MovieLore.ts';
 import MovieLoreWatchFirst from './MovieLoreWatchFirst.svelte';
+import { toLoreTitleState } from './toLoreTitleState.ts';
+import { toLoreTitles } from './toLoreTitles.ts';
 
 vi.mock('../useLoreEntry.ts', async () => {
   const { map } = await import('rxjs');
@@ -73,13 +75,21 @@ function render({
   watchedShowIds = new Set<number>(),
   isLoading = false,
 }: RenderParams = {}) {
+  const merged = { ...WATCH_FIRST, ...watchFirst };
+
   return renderComponent(MovieLoreWatchFirst, {
     props: {
-      watchFirst: { ...WATCH_FIRST, ...watchFirst },
-      earlier,
-      previouslyShows,
-      watchedIds,
-      watchedShowIds,
+      watchFirst: merged,
+      titles: toLoreTitles({
+        watchFirst: merged,
+        earlier,
+        previouslyShows,
+        state: toLoreTitleState({
+          watchFirst: merged,
+          watchedIds,
+          watchedShowIds,
+        }),
+      }),
       isLoading,
     },
   });

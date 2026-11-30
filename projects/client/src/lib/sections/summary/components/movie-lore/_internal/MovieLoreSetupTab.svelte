@@ -3,11 +3,11 @@
   import RecapSource from "../../_internal/RecapSource.svelte";
   import MovieLoreSetup from "./MovieLoreSetup.svelte";
   import MovieLoreWatchFirst from "./MovieLoreWatchFirst.svelte";
+  import type { toLoreTitles } from "./toLoreTitles.ts";
 
-  const { lore, watchedIds, watchedShowIds, isHistoryLoading }: {
+  const { lore, titles, isHistoryLoading }: {
     lore: MovieLore;
-    watchedIds: ReadonlySet<number>;
-    watchedShowIds: ReadonlySet<number>;
+    titles: ReturnType<typeof toLoreTitles>;
     isHistoryLoading: boolean;
   } = $props();
 </script>
@@ -18,10 +18,7 @@
   {#if lore.watchFirst}
     <MovieLoreWatchFirst
       watchFirst={lore.watchFirst}
-      earlier={lore.earlier}
-      previouslyShows={lore.previouslyShows}
-      {watchedIds}
-      {watchedShowIds}
+      {titles}
       isLoading={isHistoryLoading}
     />
   {/if}
