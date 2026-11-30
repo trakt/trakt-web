@@ -106,6 +106,8 @@
 </div>
 
 <style lang="scss">
+  @use "$style/scss/mixins/index" as *;
+
   .trakt-recap-key-moments {
     --moment-card-width: min(var(--ni-292), 80%);
 
@@ -163,9 +165,7 @@
       padding: var(--gap-m) var(--ni-18);
 
       border-radius: var(--border-radius-l);
-      background: var(--recap-card-background);
-      box-shadow: inset 0 0 0 var(--border-thickness-xxs)
-        var(--recap-card-ring);
+      @include recap-card-surface;
       scroll-snap-align: start;
     }
 

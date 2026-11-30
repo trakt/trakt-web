@@ -484,3 +484,8 @@
   mask-composite: exclude;
   pointer-events: none;
 }
+
+@mixin recap-card-surface {
+  background: var(--recap-card-background);
+  box-shadow: inset 0 0 0 var(--border-thickness-xxs) var(--recap-card-ring);
+}

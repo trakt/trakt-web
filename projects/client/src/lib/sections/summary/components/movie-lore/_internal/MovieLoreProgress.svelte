@@ -122,14 +122,15 @@
 </div>
 
 <style lang="scss">
+  @use "$style/scss/mixins/index" as *;
+
   .trakt-movie-lore-progress {
     display: flex;
     flex-direction: column;
     gap: var(--gap-s);
     padding: var(--gap-m);
     border-radius: var(--border-radius-l);
-    background: var(--recap-card-background);
-    box-shadow: inset 0 0 0 var(--border-thickness-xxs) var(--recap-card-ring);
+    @include recap-card-surface;
 
     .progress-summary {
       min-height: var(--ni-24);
