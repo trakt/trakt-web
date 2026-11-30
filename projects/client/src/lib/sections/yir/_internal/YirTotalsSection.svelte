@@ -12,7 +12,7 @@
   import { formatNumber } from "$lib/utils/format/formatNumber";
   import YirPageInner from "./YirPageInner.svelte";
   import YirSectionHeader from "./YirSectionHeader.svelte";
-  import { yirUnit } from "./yirUnit.ts";
+  import { toPluralMessage } from "$lib/utils/formatting/string/toPluralMessage.ts";
 
   type AllStats = YirStatsCategory & {
     listsCounts: { total: number };
@@ -64,7 +64,7 @@
           <span class="yir-stat-icon">
             <TrackIcon state="unwatched" />
           </span>
-          {yirUnit(stats.playCounts.total, m.yir_unit_play, m.yir_unit_plays)}
+          {toPluralMessage(stats.playCounts.total, m.yir_unit_play, m.yir_unit_plays)}
         </span>
       </div>
 
@@ -72,7 +72,7 @@
         <span class="yir-stat-number">{formatNumber(hoursWatched)}</span>
         <span class="yir-stat-unit">
           <span class="yir-stat-icon"><ClockIcon /></span>
-          {yirUnit(hoursWatched, m.yir_unit_hour, m.yir_unit_hours)}
+          {toPluralMessage(hoursWatched, m.yir_unit_hour, m.yir_unit_hours)}
         </span>
       </div>
 
@@ -92,7 +92,7 @@
         </span>
         <span class="yir-stat-unit">
           <span class="yir-stat-icon"><FavoriteIcon state="filled" /></span>
-          {yirUnit(
+          {toPluralMessage(
             stats.ratingsCounts.total,
             m.yir_unit_rating,
             m.yir_unit_ratings,
@@ -106,7 +106,7 @@
         </span>
         <span class="yir-stat-unit">
           <span class="yir-stat-icon"><CommentIcon style="filled" /></span>
-          {yirUnit(
+          {toPluralMessage(
             stats.commentsCounts.total,
             m.yir_unit_comment,
             m.yir_unit_comments,
@@ -120,7 +120,7 @@
         </span>
         <span class="yir-stat-unit">
           <span class="yir-stat-icon"><ListIcon /></span>
-          {yirUnit(stats.listsCounts.total, m.yir_unit_list, m.yir_unit_lists)}
+          {toPluralMessage(stats.listsCounts.total, m.yir_unit_list, m.yir_unit_lists)}
         </span>
       </div>
       </div>

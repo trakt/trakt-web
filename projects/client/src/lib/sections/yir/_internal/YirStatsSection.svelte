@@ -7,7 +7,7 @@
   } from "$lib/requests/models/YirDetail";
   import { formatDecimal } from "$lib/utils/format/formatDecimal";
   import { formatNumber } from "$lib/utils/format/formatNumber";
-  import { yirUnit } from "./yirUnit.ts";
+  import { toPluralMessage } from "$lib/utils/formatting/string/toPluralMessage.ts";
   import YirDailyPlaysChart from "./YirDailyPlaysChart.svelte";
   import YirHourlyPlaysChart from "./YirHourlyPlaysChart.svelte";
   import YirMonthlyPlaysChart from "./YirMonthlyPlaysChart.svelte";
@@ -92,7 +92,7 @@
         </span>
         <span class="yir-stat-unit">
           {specificType}
-          {yirUnit(stats.playCounts.total, m.yir_unit_play, m.yir_unit_plays)}
+          {toPluralMessage(stats.playCounts.total, m.yir_unit_play, m.yir_unit_plays)}
         </span>
       </div>
       <span class="yir-stat-arrow"><ArrowRightIcon /></span>

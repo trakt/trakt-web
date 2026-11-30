@@ -3,7 +3,7 @@
   import { languageTag } from "$lib/features/i18n";
   import { m } from "$lib/paraglide/messages";
   import { toHumanMonth } from "$lib/utils/formatting/date/toHumanMonth";
-  import { yirUnit } from "./yirUnit.ts";
+  import { toPluralMessage } from "$lib/utils/formatting/string/toPluralMessage.ts";
   import { setMonth } from "date-fns/setMonth";
   import YirTooltip from "./YirTooltip.svelte";
 
@@ -21,7 +21,7 @@
 <BarChart data={chartData}>
   {#snippet tooltip({ value, label })}
     <YirTooltip
-      main="{value} {yirUnit(value, m.yir_unit_play, m.yir_unit_plays)}"
+      main="{value} {toPluralMessage(value, m.yir_unit_play, m.yir_unit_plays)}"
       sub={label}
     />
   {/snippet}

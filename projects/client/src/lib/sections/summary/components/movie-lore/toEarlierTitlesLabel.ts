@@ -1,5 +1,6 @@
 import * as m from '$lib/features/i18n/messages.ts';
 import type { MovieLore } from '$lib/requests/models/MovieLore.ts';
+import { toPluralMessage } from '$lib/utils/formatting/string/toPluralMessage.ts';
 import { toLoreShows } from './toLoreShows.ts';
 
 type EarlierTitles = Pick<
@@ -8,21 +9,27 @@ type EarlierTitles = Pick<
 >;
 
 function toFilmsLabel(count: number) {
-  return count === 1
-    ? m.text_movie_lore_films_count_one({ count })
-    : m.text_movie_lore_films_count_other({ count });
+  return toPluralMessage(
+    count,
+    m.text_movie_lore_films_count_one,
+    m.text_movie_lore_films_count_other,
+  );
 }
 
 function toShowsLabel(count: number) {
-  return count === 1
-    ? m.text_movie_lore_shows_count_one({ count })
-    : m.text_movie_lore_shows_count_other({ count });
+  return toPluralMessage(
+    count,
+    m.text_movie_lore_shows_count_one,
+    m.text_movie_lore_shows_count_other,
+  );
 }
 
 function toEarlierFilmsLabel(count: number) {
-  return count === 1
-    ? m.text_movie_lore_earlier_films_one({ count })
-    : m.text_movie_lore_earlier_films_other({ count });
+  return toPluralMessage(
+    count,
+    m.text_movie_lore_earlier_films_one,
+    m.text_movie_lore_earlier_films_other,
+  );
 }
 
 export function toEarlierTitlesLabel({
