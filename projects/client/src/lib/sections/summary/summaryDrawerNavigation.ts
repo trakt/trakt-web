@@ -52,50 +52,9 @@ function toCommentDrawerParams(
 }
 
 function mapToDrawer(value: string | Nil) {
-  switch (value) {
-    case SummaryDrawers.Sentiment:
-      return SummaryDrawers.Sentiment;
-    case SummaryDrawers.Details:
-      return SummaryDrawers.Details;
-    case SummaryDrawers.Cast:
-      return SummaryDrawers.Cast;
-    case SummaryDrawers.Videos:
-      return SummaryDrawers.Videos;
-    case SummaryDrawers.Trivia:
-      return SummaryDrawers.Trivia;
-    case SummaryDrawers.Soundtrack:
-      return SummaryDrawers.Soundtrack;
-    case SummaryDrawers.History:
-      return SummaryDrawers.History;
-    case SummaryDrawers.Social:
-      return SummaryDrawers.Social;
-    case SummaryDrawers.WhereToWatch:
-      return SummaryDrawers.WhereToWatch;
-    case SummaryDrawers.Seasons:
-      return SummaryDrawers.Seasons;
-    case SummaryDrawers.Episode:
-      return SummaryDrawers.Episode;
-    case SummaryDrawers.Notes:
-      return SummaryDrawers.Notes;
-    case SummaryDrawers.Comments:
-      return SummaryDrawers.Comments;
-    case SummaryDrawers.Review:
-      return SummaryDrawers.Review;
-    case SummaryDrawers.Ratings:
-      return SummaryDrawers.Ratings;
-    case SummaryDrawers.Rewatching:
-      return SummaryDrawers.Rewatching;
-    case SummaryDrawers.SeasonRecap:
-      return SummaryDrawers.SeasonRecap;
-    case SummaryDrawers.Awards:
-      return SummaryDrawers.Awards;
-    case SummaryDrawers.MovieLore:
-      return SummaryDrawers.MovieLore;
-    case SummaryDrawers.ShowLore:
-      return SummaryDrawers.ShowLore;
-    default:
-      return null;
-  }
+  return (
+    Object.values(SummaryDrawers).find((drawer) => drawer === value) ?? null
+  );
 }
 
 export function summaryDrawerNavigation(searchParams?: URLSearchParams) {
