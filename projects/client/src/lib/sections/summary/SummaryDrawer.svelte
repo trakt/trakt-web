@@ -132,6 +132,13 @@
     details.type === "movie" ? details.media : undefined,
   );
 
+  const loreEntry = $derived.by(() => {
+    if (drawer === SummaryDrawers.MovieLore) return movieEntry;
+    if (drawer === SummaryDrawers.ShowLore && details.type === "show") {
+      return showEntry;
+    }
+  });
+
   const whereToWatchTarget = $derived(
     details.type === "episode"
       ? {
@@ -305,18 +312,10 @@
   </RenderForFeature>
 {/if}
 
-{#if drawer === SummaryDrawers.MovieLore && movieEntry}
+{#if loreEntry}
   <RenderForFeature flag={FeatureFlag.MovieLore}>
     {#snippet enabled()}
-      <MovieLoreDrawerHost media={movieEntry} onClose={close} />
-    {/snippet}
-  </RenderForFeature>
-{/if}
-
-{#if drawer === SummaryDrawers.ShowLore && showEntry && details.type === "show"}
-  <RenderForFeature flag={FeatureFlag.MovieLore}>
-    {#snippet enabled()}
-      <MovieLoreDrawerHost media={showEntry} onClose={close} />
+      <MovieLoreDrawerHost media={loreEntry} onClose={close} />
     {/snippet}
   </RenderForFeature>
 {/if}
