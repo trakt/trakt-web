@@ -29,8 +29,9 @@ export type LivingPosterEffect = EffectBase &
           | 'flicker'
           | 'glow';
       }
+    | { kind: 'wind' | 'water' | 'steam' | 'neon' | 'energy' }
     | { kind: 'bulbs'; points: ReadonlyArray<PosterPoint> }
-    | { kind: 'flare'; at: PosterPoint }
+    | { kind: 'flare' | 'light'; at: PosterPoint }
     | { kind: 'shimmer' | 'foil'; mask: 'letters' | 'title' }
   );
 

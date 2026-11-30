@@ -7,10 +7,14 @@ import type { LivingPosterStackItem } from '../models/LivingPosterStackItem.ts';
 import type { SeededCanvasEffect } from '../models/SeededCanvasEffect.ts';
 import { canvasEffectPlanes } from './canvasEffectPlanes.ts';
 import { isCanvasEffect } from './isCanvasEffect.ts';
+import { isMotionEffect } from './isMotionEffect.ts';
 import { resolveMaskSource } from './resolveMaskSource.ts';
 import { toLivingPosterLayerRole } from './toLivingPosterLayerRole.ts';
+import { toLivingPosterMotion } from './toLivingPosterMotion.ts';
+import { toMotionLayerIndexes } from './toMotionLayerIndexes.ts';
 
-type ComposablePoster = Pick<LivingPoster, 'layers' | 'mask' | 'effects'>;
+type ComposablePoster = Pick<LivingPoster, 'layers' | 'mask' | 'effects'> &
+  Partial<Pick<LivingPoster, 'motion'>>;
 
 type EffectItemParams = {
   poster: ComposablePoster;
@@ -122,8 +126,33 @@ export function composeLivingPosterStack(
     (effect) =>
       !isCanvasEffect(effect) &&
       !isAmbientBehind(effect) &&
-      !isOnBackground(effect),
+      !isOnBackground(effect) &&
+      !isMotionEffect(effect),
   );
+
+  const motionEffect = effects.find(isMotionEffect);
+  const motion = motionEffect
+    ? toLivingPosterMotion({ effect: motionEffect, map: poster.motion ?? null })
+    : null;
+  const motionLayers = new Set(
+    motion
+      ? toMotionLayerIndexes({
+          kind: motion.kind,
+          shifts: layers.map(({ shift }) => shift),
+        })
+      : [],
+  );
+  const steam: ReadonlyArray<LivingPosterStackItem> =
+    motion?.kind === 'steam'
+      ? [
+          {
+            type: 'steam',
+            key: 'steam',
+            shift: (layers.at(1) ?? layers[0])?.shift ?? 0,
+            motion,
+          },
+        ]
+      : [];
 
   const figuresIndex = layers.findIndex(
     ({ shift }) => toLivingPosterLayerRole(shift) === 'figures',
@@ -230,9 +259,11 @@ export function composeLivingPosterStack(
         src,
         shift,
         isCutout: isCutoutLayer({ shift, index, total: layers.length }),
+        motion: motionLayers.has(index) ? motion : null,
       },
       ...(index === figuresIndex ? rim : []),
       ...(index === 0 ? backdrop : []),
+      ...(index === 0 ? steam : []),
       ...(index === 0
         ? onBackground.map((effect, position) =>
             toEffectItem({

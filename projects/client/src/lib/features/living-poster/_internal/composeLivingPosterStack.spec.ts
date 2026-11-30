@@ -333,4 +333,84 @@ describe('util: composeLivingPosterStack', () => {
 
     expect(masks).toEqual(['m.webp', 'fg.webp']);
   });
+
+  describe('motion effects', () => {
+    const motionPoster = (kind: LivingPosterEffect['kind'], shifts: number[]) =>
+      composeLivingPosterStack({
+        mask: null,
+        motion: 'f.webp',
+        layers: shifts.map((shift, index) => ({ src: `${index}.webp`, shift })),
+        effects: [effect(kind)],
+      });
+
+    const motionByLayer = (
+      stack: ReturnType<typeof composeLivingPosterStack>,
+    ) =>
+      stack.flatMap((item) =>
+        item.type === 'layer' ? [item.motion?.kind ?? null] : [],
+      );
+
+    it('should swap every layer under the title for a wind canvas', () => {
+      const stack = motionPoster('wind', [-1, 0.55, 1]);
+
+      expect(motionByLayer(stack)).toEqual(['wind', 'wind', null]);
+      expect(stack.map(({ type }) => type)).toEqual([
+        'layer',
+        'layer',
+        'layer',
+      ]);
+    });
+
+    it('should light only the background layer for light', () => {
+      expect(motionByLayer(motionPoster('light', [-1, 0.55, 1]))).toEqual([
+        'light',
+        null,
+        null,
+      ]);
+    });
+
+    it('should flicker neon on every layer, title included', () => {
+      expect(motionByLayer(motionPoster('neon', [-0.35, 1]))).toEqual([
+        'neon',
+        'neon',
+      ]);
+    });
+
+    it('should place steam right above the background at the figures depth', () => {
+      const stack = motionPoster('steam', [-1, 0.55, 1]);
+      const steam = stack.find((item) => item.type === 'steam');
+
+      expect(stack.map(({ type }) => type)).toEqual([
+        'layer',
+        'steam',
+        'layer',
+        'layer',
+      ]);
+      expect(steam?.shift).toBe(0.55);
+      expect(motionByLayer(stack)).toEqual([null, null, null]);
+    });
+
+    it('should not turn a mapped motion into an effect box', () => {
+      const stack = motionPoster('energy', [-1, 0.55, 1]);
+
+      expect(stack.some(({ type }) => type === 'effect')).toBe(false);
+    });
+
+    it('should leave the layers alone when the map is missing', () => {
+      const stack = composeLivingPosterStack({
+        mask: null,
+        layers,
+        effects: [effect('water')],
+      });
+
+      expect(motionByLayer(stack)).toEqual([null, null, null]);
+    });
+
+    it('should scale the amount from the intensity', () => {
+      const stack = motionPoster('wind', [-1]);
+      const [first] = stack;
+
+      expect(first?.type === 'layer' && first.motion?.amount).toBe(1);
+    });
+  });
 });

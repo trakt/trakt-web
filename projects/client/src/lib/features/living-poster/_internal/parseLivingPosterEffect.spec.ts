@@ -126,4 +126,34 @@ describe('util: parseLivingPosterEffect', () => {
   it('should drop a flare without a point', () => {
     expect(parseLivingPosterEffect(['flare', null, 0.5])).toBeNull();
   });
+
+  it('should read a mapped motion row as a plain effect', () => {
+    for (const kind of ['wind', 'water', 'steam', 'neon', 'energy']) {
+      expect(
+        parseLivingPosterEffect([kind, null, 0.6, null, 'motion']),
+      ).toEqual({ kind, color: null, intensity: 0.6, box: [0, 0, 100, 100] });
+    }
+  });
+
+  it('should read the colour and point of a light row', () => {
+    expect(
+      parseLivingPosterEffect(['light', '#c8ff9e', 0.5, null, [93.9, 12.1]]),
+    ).toEqual({
+      kind: 'light',
+      color: '#c8ff9e',
+      intensity: 0.5,
+      box: [0, 0, 100, 100],
+      at: [93.9, 12.1],
+    });
+  });
+
+  it('should drop a light row without a point', () => {
+    expect(parseLivingPosterEffect(['light', '#c8ff9e', 0.5, null])).toBeNull();
+  });
+
+  it('should keep ignoring kinds it does not know', () => {
+    expect(
+      parseLivingPosterEffect(['glint', null, 0.5, null, 'motion']),
+    ).toBeNull();
+  });
 });

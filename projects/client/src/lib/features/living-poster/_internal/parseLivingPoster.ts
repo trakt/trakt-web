@@ -1,6 +1,8 @@
 import z from 'zod';
 import type { LivingPoster } from '../models/LivingPoster.ts';
 import type { LivingPosterEffect } from '../models/LivingPosterEffect.ts';
+import { isMappedMotion } from './isMappedMotion.ts';
+import { isMotionEffect } from './isMotionEffect.ts';
 import { parseLivingPosterEffect } from './parseLivingPosterEffect.ts';
 
 const SUPPORTED_VERSION = 1;
@@ -14,6 +16,7 @@ const LivingPosterManifestSchema = z.object({
   v: z.literal(SUPPORTED_VERSION),
   layers: z.array(z.tuple([FileNameSchema, z.number().finite()])).min(1),
   mask: FileNameSchema.nullish(),
+  motion: FileNameSchema.nullish(),
   effects: z.array(z.unknown()).nullish(),
   cut: z.string().regex(CUT_STAMP_PATTERN).nullish(),
 });
@@ -33,8 +36,9 @@ export function parseLivingPoster({
   const parsed = LivingPosterManifestSchema.safeParse(raw);
   if (!parsed.success) return null;
 
-  const { layers, mask, effects, cut } = parsed.data;
+  const { layers, mask, motion, effects, cut } = parsed.data;
   const hasMask = mask != null;
+  const hasMotionMap = motion != null;
   const toSrc = (file: string) =>
     cut ? `${baseUrl}/${file}?v=${cut}` : `${baseUrl}/${file}`;
 
@@ -44,7 +48,9 @@ export function parseLivingPoster({
     .filter((effect) => {
       if (effect.kind !== 'shimmer' && effect.kind !== 'foil') return true;
       return effect.mask === 'letters' ? hasMask : layers.length > 1;
-    });
+    })
+    .filter((effect) => !isMappedMotion(effect) || hasMotionMap);
+  const firstMotion = parsedEffects.find(isMotionEffect);
 
   return {
     layers: layers.map(([file, shift]) => ({
@@ -52,6 +58,9 @@ export function parseLivingPoster({
       shift: clampShift(shift),
     })),
     mask: hasMask ? toSrc(mask) : null,
-    effects: parsedEffects,
+    motion: hasMotionMap ? toSrc(motion) : null,
+    effects: parsedEffects.filter(
+      (effect) => !isMotionEffect(effect) || effect === firstMotion,
+    ),
   };
 }
