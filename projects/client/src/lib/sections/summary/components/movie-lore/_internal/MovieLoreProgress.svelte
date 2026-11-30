@@ -5,13 +5,9 @@
   import MovieLoreBadge from "./MovieLoreBadge.svelte";
   import MovieLoreWatchlistAll from "./MovieLoreWatchlistAll.svelte";
   import { toLoreSignedOutLabel } from "./toLoreSignedOutLabel.ts";
-  import type { toLoreProgress } from "./toLoreProgress.ts";
+  import type { MovieLoreProgressProps } from "./MovieLoreProgressProps.ts";
 
-  const { progress, title, isLoading = false }: {
-    progress: ReturnType<typeof toLoreProgress>;
-    title: string;
-    isLoading?: boolean;
-  } = $props();
+  const { progress, title, isLoading = false }: MovieLoreProgressProps = $props();
 
   const { mustWatch, optional, unseenMustWatch } = $derived(progress);
 

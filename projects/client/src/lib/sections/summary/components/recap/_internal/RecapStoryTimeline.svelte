@@ -1,19 +1,14 @@
 <script lang="ts">
   import * as m from "$lib/features/i18n/messages.ts";
-  import type { Season } from "$lib/requests/models/Season.ts";
-  import type { ShowRecapStory } from "$lib/requests/models/ShowRecapStory.ts";
   import InlineMarkdown from "$lib/sections/components/markdown/InlineMarkdown.svelte";
   import MarkdownText from "$lib/sections/components/markdown/MarkdownText.svelte";
   import { Accordion } from "bits-ui";
   import RecapAccordionItem from "../../_internal/RecapAccordionItem.svelte";
   import { useTimelineOpenState } from "../../_internal/useTimelineOpenState.svelte.ts";
   import { toStorySeasonMeta } from "./toStorySeasonMeta.ts";
+  import type { RecapStoryTimelineProps } from "./RecapStoryTimelineProps.ts";
 
-  const { segments, seasons, nextSeason }: {
-    segments: ShowRecapStory["segments"];
-    seasons: ReadonlyArray<Pick<Season, "number" | "episodes" | "airDate">>;
-    nextSeason: number | null;
-  } = $props();
+  const { segments, seasons, nextSeason }: RecapStoryTimelineProps = $props();
 
   const entries = $derived(
     segments.map((segment) => {
