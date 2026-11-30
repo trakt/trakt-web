@@ -1,7 +1,8 @@
 import type { AvailableLocale } from '$lib/features/i18n/index.ts';
-import { type ApiParams, rawApiFetch } from '$lib/requests/api.ts';
+import type { ApiParams } from '$lib/requests/api.ts';
 import { DocumentaryCheckResponseSchema } from '../models/DocumentaryCheckResponse.ts';
 import type { MediaType } from '../models/MediaType.ts';
+import { fetchOptionalJson } from './fetchOptionalJson.ts';
 import { toMediaInfoPath } from './toMediaInfoPath.ts';
 
 const DOCUMENTARY_CHECK_INFO_TYPE = 66;
@@ -12,13 +13,13 @@ type DocumentaryCheckRequestParams = {
   locale: AvailableLocale;
 } & ApiParams;
 
-export async function documentaryCheckRequest({
+export function documentaryCheckRequest({
   fetch,
   type,
   slug,
   locale,
 }: DocumentaryCheckRequestParams) {
-  const response = await rawApiFetch({
+  return fetchOptionalJson({
     fetch,
     path: toMediaInfoPath({
       type,
@@ -27,18 +28,6 @@ export async function documentaryCheckRequest({
       infoVersion: 1,
       locale,
     }),
+    schema: DocumentaryCheckResponseSchema,
   });
-
-  if (response.status === 204 || response.status === 404) {
-    return { body: undefined, status: 204 };
-  }
-
-  if (!response.ok) {
-    return { body: undefined, status: response.status };
-  }
-
-  return {
-    body: DocumentaryCheckResponseSchema.parse(await response.json()),
-    status: 200,
-  };
 }
