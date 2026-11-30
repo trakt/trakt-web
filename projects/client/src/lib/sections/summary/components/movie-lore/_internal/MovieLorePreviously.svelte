@@ -219,6 +219,8 @@
 </section>
 
 <style lang="scss">
+  @use "$style/scss/mixins/index" as *;
+
   .trakt-movie-lore-previously {
     --timeline-node-width: var(--ni-36);
 
@@ -309,9 +311,7 @@
       background: color-mix(in srgb, var(--color-text-primary) 4%, transparent);
 
       &.is-open {
-        background: var(--recap-card-background);
-        box-shadow: inset 0 0 0 var(--border-thickness-xxs)
-          var(--recap-card-ring);
+        @include recap-card-surface;
       }
     }
 

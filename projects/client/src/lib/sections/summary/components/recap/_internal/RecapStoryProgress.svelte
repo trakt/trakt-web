@@ -42,6 +42,8 @@
 </div>
 
 <style lang="scss">
+  @use "$style/scss/mixins/index" as *;
+
   .trakt-recap-story-progress {
     display: flex;
     flex-direction: column;
@@ -50,8 +52,7 @@
     padding: var(--gap-m);
 
     border-radius: var(--border-radius-l);
-    background: var(--recap-card-background);
-    box-shadow: inset 0 0 0 var(--border-thickness-xxs) var(--recap-card-ring);
+    @include recap-card-surface;
 
     .progress-summary {
       display: flex;

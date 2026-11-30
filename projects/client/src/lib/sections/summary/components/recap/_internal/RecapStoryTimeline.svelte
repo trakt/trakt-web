@@ -100,6 +100,8 @@
 </div>
 
 <style lang="scss">
+  @use "$style/scss/mixins/index" as *;
+
   .trakt-recap-story-timeline {
     --timeline-node-size: var(--ni-28);
 
@@ -186,9 +188,7 @@
     }
 
     .timeline-card.is-open {
-      background: var(--recap-card-background);
-      box-shadow: inset 0 0 0 var(--border-thickness-xxs)
-        var(--recap-card-ring);
+      @include recap-card-surface;
     }
 
     .timeline-heading {

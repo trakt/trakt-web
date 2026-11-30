@@ -111,6 +111,8 @@
 </section>
 
 <style lang="scss">
+  @use "$style/scss/mixins/index" as *;
+
   .trakt-movie-lore-watch-first {
     display: flex;
     flex-direction: column;
@@ -122,8 +124,7 @@
       gap: var(--gap-m);
       padding: var(--gap-m);
       border-radius: var(--border-radius-l);
-      background: var(--recap-card-background);
-      box-shadow: inset 0 0 0 var(--border-thickness-xxs) var(--recap-card-ring);
+      @include recap-card-surface;
 
       :global(.trakt-inline-markdown) {
         font-size: inherit;
