@@ -1,7 +1,4 @@
 <script lang="ts">
-  import { goto } from "$app/navigation";
-  import { page } from "$app/state";
-  import { TAB_PARAM } from "$lib/sections/summary/constants.ts";
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
   import { useTrack } from "$lib/features/analytics/useTrack.ts";
   import Drawer from "$lib/components/drawer/Drawer.svelte";
@@ -23,6 +20,7 @@
   import RecapTab from "./_internal/RecapTab.svelte";
   import { toStoryProgress } from "./_internal/toStoryProgress.ts";
   import { toReadingTimeLabel } from "../_internal/toReadingTimeLabel.ts";
+  import { useDrawerTab } from "../_internal/useDrawerTab.svelte.ts";
   import { useCaughtUpSeason } from "./useCaughtUpSeason.ts";
   import { useRecapSpoilerGuard } from "./useRecapSpoilerGuard.ts";
   import { useSeasonRecap } from "./useSeasonRecap.ts";
@@ -52,16 +50,10 @@
     return value === STORY_TAB ? STORY_TAB : RECAP_TAB;
   }
 
-  function onTabChange(value: string) {
-    const tab = toTab(value);
-    activeTab = tab;
-    trackTab({ tab });
-
-    const url = new URL(page.url);
-    url.searchParams.set(TAB_PARAM, tab);
-    // eslint-disable-next-line svelte/no-navigation-without-resolve -- same page URL, only the tab param changes
-    goto(url, { replaceState: true, noScroll: true, keepFocus: true });
-  }
+  const drawerTab = useDrawerTab({
+    parse: toTab,
+    onChange: (tab) => trackTab({ tab }),
+  });
 
   const caughtUpSeason = useCaughtUpSeason(
     fromRune(() => ({ showId: show.id, seasons })),
@@ -88,7 +80,6 @@
   const watched = $derived(guard?.watched);
 
   let isRevealed = $state(false);
-  let activeTab = $state(toTab(page.url.searchParams.get(TAB_PARAM)));
 
   const isGuarded = $derived($isSpoilerHidden !== false && !isRevealed);
   const spoilerMessage = $derived(
@@ -118,7 +109,7 @@
     }),
   );
   const shownTab = $derived(
-    activeTab === STORY_TAB && hasTabs ? STORY_TAB : RECAP_TAB,
+    drawerTab.activeTab === STORY_TAB && hasTabs ? STORY_TAB : RECAP_TAB,
   );
 
   const duration = $derived(
@@ -196,7 +187,7 @@
             <div class="recap-tabs">
               <TabView
                 value={shownTab}
-                onChange={onTabChange}
+                onChange={drawerTab.onTabChange}
                 tabs={[
                   { value: RECAP_TAB, label: m.tab_text_season_recap(), content: recapView },
                   {

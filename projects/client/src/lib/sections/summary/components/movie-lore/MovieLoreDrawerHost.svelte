@@ -1,17 +1,15 @@
 <script lang="ts">
-  import { goto } from "$app/navigation";
-  import { page } from "$app/state";
   import Drawer from "$lib/components/drawer/Drawer.svelte";
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
   import { useTrack } from "$lib/features/analytics/useTrack.ts";
   import * as m from "$lib/features/i18n/messages.ts";
   import type { MovieEntry } from "$lib/requests/models/MovieEntry.ts";
   import type { ShowEntry } from "$lib/requests/models/ShowEntry.ts";
-  import { TAB_PARAM } from "$lib/sections/summary/constants.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
   import { onMount } from "svelte";
   import RecapHero from "../_internal/RecapHero.svelte";
   import { toReadingTimeLabel } from "../_internal/toReadingTimeLabel.ts";
+  import { useDrawerTab } from "../_internal/useDrawerTab.svelte.ts";
   import MovieLoreBody from "./_internal/MovieLoreBody.svelte";
   import MovieLoreSkeleton from "./_internal/MovieLoreSkeleton.svelte";
   import { MovieLoreTabs } from "./_internal/MovieLoreTabs.ts";
@@ -42,23 +40,15 @@
       : MovieLoreTabs.Setup;
   }
 
-  function onTabChange(value: string) {
-    const tab = toTab(value);
-    activeTab = tab;
-    (isMovie ? trackMovieTab : trackShowTab)({ tab });
-
-    const url = new URL(page.url);
-    url.searchParams.set(TAB_PARAM, tab);
-    // eslint-disable-next-line svelte/no-navigation-without-resolve -- same page URL, only the tab param changes
-    goto(url, { replaceState: true, noScroll: true, keepFocus: true });
-  }
+  const drawerTab = useDrawerTab({
+    parse: toTab,
+    onChange: (tab) => (isMovie ? trackMovieTab : trackShowTab)({ tab }),
+  });
 
   const { lore, isVip: isVipStore } = useMediaLore(
     fromRune(() => ({ slug: media.slug, type: media.type })),
   );
   const isVip = $derived($isVipStore);
-
-  let activeTab = $state(toTab(page.url.searchParams.get(TAB_PARAM)));
 
   const duration = $derived(
     $lore
@@ -100,8 +90,8 @@
               lore={$lore}
               {media}
               {isVip}
-              {activeTab}
-              {onTabChange}
+              activeTab={drawerTab.activeTab}
+              onTabChange={drawerTab.onTabChange}
               onReveal={() => (isMovie ? trackMovieReveal() : trackShowReveal())}
             />
           {/key}
