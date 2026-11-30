@@ -27,4 +27,12 @@ describe('toRelativeMarkdownLinks', () => {
 
     expect(toRelativeMarkdownLinks(text, ORIGIN)).toBe(text);
   });
+
+  it('should default to the app origin', () => {
+    expect(
+      toRelativeMarkdownLinks(
+        '[Tom Hanks](https://app.trakt.tv/people/tom-hanks)',
+      ),
+    ).toBe('[Tom Hanks](/people/tom-hanks)');
+  });
 });

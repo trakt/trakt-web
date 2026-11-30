@@ -1,4 +1,3 @@
-import { SEO_ORIGIN } from '$lib/features/seo/seoOrigin.ts';
 import { toRelativeMarkdownLinks } from '$lib/utils/markdown/toRelativeMarkdownLinks.ts';
 import { findDefined } from '$lib/utils/string/findDefined.ts';
 import { toMediaImageUrl } from '$lib/utils/url/toMediaImageUrl.ts';
@@ -11,7 +10,7 @@ export function mapToRecapLine(
 ): RecapLine {
   return {
     key: `recap-line-${index}`,
-    text: toRelativeMarkdownLinks(line.text, SEO_ORIGIN),
+    text: toRelativeMarkdownLinks(line.text),
     people: line.people.map(({ character, person }, personIndex) => ({
       key: `person-${person.ids.trakt}-${personIndex}`,
       name: person.name,

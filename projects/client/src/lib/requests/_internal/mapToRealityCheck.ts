@@ -1,4 +1,3 @@
-import { SEO_ORIGIN } from '$lib/features/seo/seoOrigin.ts';
 import { toRelativeMarkdownLinks } from '$lib/utils/markdown/toRelativeMarkdownLinks.ts';
 import type {
   RealityCheck,
@@ -8,10 +7,6 @@ import type { RealityCheckResponse } from '../models/RealityCheckResponse.ts';
 
 const STORY_SUBJECT = 'story';
 
-function toRelative(text: string) {
-  return toRelativeMarkdownLinks(text, SEO_ORIGIN);
-}
-
 function mapToDetail(
   response: RealityCheckResponse,
 ): RealityCheckDetail | null {
@@ -20,23 +15,25 @@ function mapToDetail(
   }
 
   return {
-    breakdown: toRelative(response.breakdown),
+    breakdown: toRelativeMarkdownLinks(response.breakdown),
     claims: (response.claims ?? []).map((claim) => ({
       ...claim,
       about:
         claim.about.trim().toLowerCase() === STORY_SUBJECT
           ? null
-          : toRelative(claim.about),
-      onScreen: toRelative(claim.onScreen),
-      documented: toRelative(claim.documented),
+          : toRelativeMarkdownLinks(claim.about),
+      onScreen: toRelativeMarkdownLinks(claim.onScreen),
+      documented: toRelativeMarkdownLinks(claim.documented),
     })),
     characters: (response.characters ?? []).map((character) => ({
       ...character,
-      name: toRelative(character.name),
-      note: toRelative(character.note),
+      name: toRelativeMarkdownLinks(character.name),
+      note: toRelativeMarkdownLinks(character.note),
     })),
-    timeline: toRelative(response.timeline ?? ''),
-    leftOut: (response.leftOut ?? []).map(toRelative),
+    timeline: toRelativeMarkdownLinks(response.timeline ?? ''),
+    leftOut: (response.leftOut ?? []).map((text) =>
+      toRelativeMarkdownLinks(text),
+    ),
   };
 }
 
@@ -52,9 +49,9 @@ export function mapToRealityCheck(
     story: response.story,
     protagonists: response.protagonists.map((protagonist) => ({
       ...protagonist,
-      name: toRelative(protagonist.name),
+      name: toRelativeMarkdownLinks(protagonist.name),
     })),
-    summary: toRelative(response.summary),
+    summary: toRelativeMarkdownLinks(response.summary),
     detail: mapToDetail(response),
   };
 }
