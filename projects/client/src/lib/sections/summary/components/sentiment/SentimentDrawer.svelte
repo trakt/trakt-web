@@ -6,18 +6,15 @@
   import { useTrack } from "$lib/features/analytics/useTrack.ts";
   import * as m from "$lib/features/i18n/messages.ts";
   import RenderFor from "$lib/guards/RenderFor.svelte";
-  import type { MediaEntry } from "$lib/requests/models/MediaEntry.ts";
-  import type { RealityCheckVariant } from "$lib/requests/models/RealityCheckVariant.ts";
-  import type { SentimentAnalysis } from "$lib/requests/models/SentimentAnalysis";
   import RealityCheckTab from "../reality-check/RealityCheckTab.svelte";
   import { useDrawerTab } from "../_internal/useDrawerTab.svelte.ts";
-  import type { InsightsOpenSource } from "./models/InsightsOpenSource.ts";
   import type { InsightsTab } from "./models/InsightsTab.ts";
   import MatchTab from "./_internal/MatchTab.svelte";
   import SentimentContent from "./_internal/SentimentContent.svelte";
   import SentimentContentSkeleton from "./_internal/SentimentContentSkeleton.svelte";
   import SentimentUpsell from "./_internal/SentimentUpsell.svelte";
   import { useMatch } from "./useMatch.ts";
+  import type { SentimentDrawerProps } from "./SentimentDrawerProps.ts";
 
   const REALITY_CHECK_TAB: InsightsTab = "reality-check";
   const SENTIMENT_TAB: InsightsTab = "sentiment";
@@ -29,13 +26,7 @@
     realityCheck,
     source,
     media,
-  }: {
-    sentiment: SentimentAnalysis | Nil;
-    realityCheck: RealityCheckVariant | null | undefined;
-    media: MediaEntry;
-    source: InsightsOpenSource;
-    onClose: () => void;
-  } = $props();
+  }: SentimentDrawerProps = $props();
 
   const { match, kind, reasons, taste, isLoading: isMatchLoading } = useMatch(fromRune(() => ({ type: media.type, id: media.id })));
 

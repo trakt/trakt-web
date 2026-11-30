@@ -5,8 +5,6 @@
   import { TagIntlProvider } from "$lib/components/media/tags/TagIntlProvider";
   import TabView from "$lib/components/tabs/TabView.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
-  import type { Season } from "$lib/requests/models/Season.ts";
-  import type { ShowEntry } from "$lib/requests/models/ShowEntry.ts";
   import { seasonLabel } from "$lib/utils/intl/seasonLabel.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
   import { onMount } from "svelte";
@@ -24,15 +22,12 @@
   import { useRecapSpoilerGuard } from "./useRecapSpoilerGuard.ts";
   import { useSeasonRecap } from "./useSeasonRecap.ts";
   import { useShowRecapStory } from "./useShowRecapStory.ts";
+  import type { SeasonRecapDrawerHostProps } from "./SeasonRecapDrawerHostProps.ts";
 
   const RECAP_TAB = "recap" as const;
   const STORY_TAB = "story" as const;
 
-  const { show, seasons, onClose }: {
-    show: ShowEntry;
-    seasons: ReadonlyArray<Season>;
-    onClose: () => void;
-  } = $props();
+  const { show, seasons, onClose }: SeasonRecapDrawerHostProps = $props();
 
   const { track: trackOpen } = useTrack(AnalyticsEvent.RecapOpen);
   const { track: trackTab } = useTrack(AnalyticsEvent.RecapTab);

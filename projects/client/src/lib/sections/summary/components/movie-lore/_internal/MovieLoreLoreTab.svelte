@@ -1,20 +1,12 @@
 <script lang="ts">
   import * as m from "$lib/features/i18n/messages.ts";
-  import type { MovieEntry } from "$lib/requests/models/MovieEntry.ts";
-  import type { MovieLore } from "$lib/requests/models/MovieLore.ts";
-  import type { ShowEntry } from "$lib/requests/models/ShowEntry.ts";
   import RecapKeyMoments from "../../_internal/RecapKeyMoments.svelte";
   import RecapSource from "../../_internal/RecapSource.svelte";
   import { toLoreCopy } from "../toLoreCopy.ts";
-  import type { LoreTitleState } from "./LoreTitleState.ts";
   import MovieLorePreviously from "./MovieLorePreviously.svelte";
+  import type { MovieLoreLoreTabProps } from "./MovieLoreLoreTabProps.ts";
 
-  const { lore, media, titleState, onReveal }: {
-    lore: MovieLore;
-    media: Pick<MovieEntry | ShowEntry, "id" | "title" | "type">;
-    titleState: LoreTitleState;
-    onReveal: () => void;
-  } = $props();
+  const { lore, media, titleState, onReveal }: MovieLoreLoreTabProps = $props();
 
   const hasPreviously = $derived(
     lore.previously.length > 0 || lore.previouslyShows.length > 0,

@@ -2,21 +2,16 @@
   import Skeleton from "$lib/components/skeleton/Skeleton.svelte";
   import { useAuth } from "$lib/features/auth/stores/useAuth.ts";
   import * as m from "$lib/features/i18n/messages.ts";
-  import type { MovieLore } from "$lib/requests/models/MovieLore.ts";
   import InlineMarkdown from "$lib/sections/components/markdown/InlineMarkdown.svelte";
   import MovieLoreOptionalTitles from "./MovieLoreOptionalTitles.svelte";
   import MovieLoreProgressRing from "./MovieLoreProgressRing.svelte";
   import MovieLoreUpNext from "./MovieLoreUpNext.svelte";
   import MovieLoreWatchFirstRow from "./MovieLoreWatchFirstRow.svelte";
   import { toLoreAnswerLabel } from "./toLoreAnswerLabel.ts";
-  import type { toLoreTitles } from "./toLoreTitles.ts";
   import { toWatchFirstTitles } from "./toWatchFirstTitles.ts";
+  import type { MovieLoreWatchFirstProps } from "./MovieLoreWatchFirstProps.ts";
 
-  const { watchFirst, titles, isLoading }: {
-    watchFirst: NonNullable<MovieLore["watchFirst"]>;
-    titles: ReturnType<typeof toLoreTitles>;
-    isLoading: boolean;
-  } = $props();
+  const { watchFirst, titles, isLoading }: MovieLoreWatchFirstProps = $props();
 
   const { isAuthorized } = useAuth();
 

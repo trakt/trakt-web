@@ -8,27 +8,19 @@
   import CrossOriginImage from "$lib/features/image/components/CrossOriginImage.svelte";
   import { useSpoiler } from "$lib/features/spoilers/useSpoiler.ts";
   import RenderFor from "$lib/guards/RenderFor.svelte";
-  import type { MovieEntry } from "$lib/requests/models/MovieEntry.ts";
-  import type { MovieLore } from "$lib/requests/models/MovieLore.ts";
-  import type { ShowEntry } from "$lib/requests/models/ShowEntry.ts";
   import MarkdownText from "$lib/sections/components/markdown/MarkdownText.svelte";
   import { toMediaImageUrl } from "$lib/utils/url/toMediaImageUrl.ts";
   import { Accordion } from "bits-ui";
   import { toLoreCopy } from "../toLoreCopy.ts";
   import { isLoreFilmGuarded } from "./isLoreFilmGuarded.ts";
-  import type { LoreTitleState } from "./LoreTitleState.ts";
   import MovieLoreEpisodeCount from "./MovieLoreEpisodeCount.svelte";
   import MovieLoreTitleMenu from "./MovieLoreTitleMenu.svelte";
   import { toLorePreviously } from "./toLorePreviously.ts";
   import { useTimelineOpenState } from "../../_internal/useTimelineOpenState.svelte.ts";
+  import type { MovieLorePreviouslyProps } from "./MovieLorePreviouslyProps.ts";
 
-  const { previously, previouslyShows, media, titleState, onReveal }: {
-    previously: MovieLore["previously"];
-    previouslyShows: MovieLore["previouslyShows"];
-    media: Pick<MovieEntry | ShowEntry, "id" | "title" | "type">;
-    titleState: LoreTitleState;
-    onReveal: () => void;
-  } = $props();
+  const { previously, previouslyShows, media, titleState, onReveal }:
+    MovieLorePreviouslyProps = $props();
 
   const entries = $derived(toLorePreviously({ previously, previouslyShows }));
 

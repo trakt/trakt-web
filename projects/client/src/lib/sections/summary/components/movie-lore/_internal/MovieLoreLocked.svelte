@@ -1,17 +1,12 @@
 <script lang="ts">
   import * as m from "$lib/features/i18n/messages.ts";
   import UpsellCta from "$lib/features/upsell/UpsellCta.svelte";
-  import type { MediaType } from "$lib/requests/models/MediaType.ts";
-  import type { MovieLore } from "$lib/requests/models/MovieLore.ts";
   import LockedTimelinePreview from "../../_internal/LockedTimelinePreview.svelte";
   import { toLoreCopy } from "../toLoreCopy.ts";
   import { toLockedTease } from "./toLockedTease.ts";
+  import type { MovieLoreLockedProps } from "./MovieLoreLockedProps.ts";
 
-  const { locked, hasEarlier, type }: {
-    locked: MovieLore["locked"];
-    hasEarlier: boolean;
-    type: MediaType;
-  } = $props();
+  const { locked, hasEarlier, type }: MovieLoreLockedProps = $props();
 
   const tease = $derived(locked ? toLockedTease(locked) : "");
   const copy = $derived(toLoreCopy(type));

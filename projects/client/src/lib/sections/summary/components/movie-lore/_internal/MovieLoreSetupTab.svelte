@@ -1,15 +1,10 @@
 <script lang="ts">
-  import type { MovieLore } from "$lib/requests/models/MovieLore.ts";
   import RecapSource from "../../_internal/RecapSource.svelte";
   import MovieLoreSetup from "./MovieLoreSetup.svelte";
   import MovieLoreWatchFirst from "./MovieLoreWatchFirst.svelte";
-  import type { toLoreTitles } from "./toLoreTitles.ts";
+  import type { MovieLoreSetupTabProps } from "./MovieLoreSetupTabProps.ts";
 
-  const { lore, titles, isHistoryLoading }: {
-    lore: MovieLore;
-    titles: ReturnType<typeof toLoreTitles>;
-    isHistoryLoading: boolean;
-  } = $props();
+  const { lore, titles, isHistoryLoading }: MovieLoreSetupTabProps = $props();
 </script>
 
 <div class="trakt-movie-lore-setup-tab">
