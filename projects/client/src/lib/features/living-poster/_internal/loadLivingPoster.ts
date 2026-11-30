@@ -4,6 +4,7 @@ import { decodeImage } from './decodeImage.ts';
 import { fetchLivingPoster } from './fetchLivingPoster.ts';
 import { fetchLivingPosterIndex } from './fetchLivingPosterIndex.ts';
 import { hasLivingPoster } from './hasLivingPoster.ts';
+import { isMappedMotion } from './isMappedMotion.ts';
 import { resolveMaskSource } from './resolveMaskSource.ts';
 
 async function withDecodedMasks(poster: LivingPoster): Promise<LivingPoster> {
@@ -29,6 +30,24 @@ async function withDecodedMasks(poster: LivingPoster): Promise<LivingPoster> {
     : { ...poster, effects: poster.effects.filter((e) => !dropped.has(e)) };
 }
 
+async function withDecodedMotionMap(
+  poster: LivingPoster,
+): Promise<LivingPoster> {
+  const { motion } = poster;
+  if (motion === null) return poster;
+
+  const isDecoded = await decodeImage({
+    src: motion,
+    crossOrigin: 'anonymous',
+  });
+  if (isDecoded) return poster;
+
+  return {
+    ...poster,
+    effects: poster.effects.filter((effect) => !isMappedMotion(effect)),
+  };
+}
+
 export async function loadLivingPoster(
   target: LivingPosterTarget,
 ): Promise<LivingPoster | null> {
@@ -38,5 +57,5 @@ export async function loadLivingPoster(
   const poster = await fetchLivingPoster(target);
   if (!poster) return null;
 
-  return withDecodedMasks(poster);
+  return withDecodedMotionMap(await withDecodedMasks(poster));
 }

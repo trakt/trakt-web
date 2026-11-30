@@ -62,6 +62,7 @@ describe('util: parseLivingPoster', () => {
     expect(poster).toEqual({
       layers: [{ src: `${BASE_URL}/00.webp`, shift: -1 }],
       mask: null,
+      motion: null,
       effects: [],
     });
   });
@@ -149,5 +150,97 @@ describe('util: parseLivingPoster', () => {
       parseLivingPoster({ raw: { v: 1, layers: [] }, baseUrl: BASE_URL }),
     ).toBeNull();
     expect(parseLivingPoster({ raw: null, baseUrl: BASE_URL })).toBeNull();
+  });
+
+  it('should resolve the motion map and keep a mapped motion row', () => {
+    const poster = parseLivingPoster({
+      raw: {
+        ...manifest,
+        motion: 'f.webp',
+        cut: 'a1b2c3d4e5f6',
+        effects: [['wind', null, 0.5, null, 'motion']],
+      },
+      baseUrl: BASE_URL,
+    });
+
+    expect(poster?.motion).toBe(`${BASE_URL}/f.webp?v=a1b2c3d4e5f6`);
+    expect(poster?.effects.map(({ kind }) => kind)).toEqual(['wind']);
+  });
+
+  it('should leave the motion map empty when the manifest has none', () => {
+    expect(
+      parseLivingPoster({ raw: manifest, baseUrl: BASE_URL })?.motion,
+    ).toBeNull();
+  });
+
+  it('should drop a mapped motion row when the map is missing', () => {
+    const poster = parseLivingPoster({
+      raw: {
+        ...manifest,
+        effects: [
+          ['neon', null, 0.5, null, 'motion'],
+          ['fog', '#313538', 0.34, [0, 60, 100, 40]],
+        ],
+      },
+      baseUrl: BASE_URL,
+    });
+
+    expect(poster?.effects.map(({ kind }) => kind)).toEqual(['fog']);
+  });
+
+  it('should keep a light row without a map', () => {
+    const poster = parseLivingPoster({
+      raw: {
+        ...manifest,
+        effects: [['light', '#c8ff9e', 0.5, null, [90, 12]]],
+      },
+      baseUrl: BASE_URL,
+    });
+
+    expect(poster?.effects.map(({ kind }) => kind)).toEqual(['light']);
+  });
+
+  it('should keep only the first motion row next to the particle effects', () => {
+    const poster = parseLivingPoster({
+      raw: {
+        ...manifest,
+        motion: 'f.webp',
+        effects: [
+          ['dust', null, 0.4],
+          ['water', null, 0.5, null, 'motion'],
+          ['wind', null, 0.5, null, 'motion'],
+          ['light', '#c8ff9e', 0.5, null, [90, 12]],
+        ],
+      },
+      baseUrl: BASE_URL,
+    });
+
+    expect(poster?.effects.map(({ kind }) => kind)).toEqual(['dust', 'water']);
+  });
+
+  it('should ignore unknown kinds and the dropped glint without failing the poster', () => {
+    const poster = parseLivingPoster({
+      raw: {
+        ...manifest,
+        motion: 'f.webp',
+        effects: [
+          ['glint', null, 0.5, null, 'motion'],
+          ['ripple', null, 0.5],
+          ['dust', null, 0.4],
+        ],
+      },
+      baseUrl: BASE_URL,
+    });
+
+    expect(poster?.effects.map(({ kind }) => kind)).toEqual(['dust']);
+  });
+
+  it('should reject a motion map name that escapes the folder', () => {
+    expect(
+      parseLivingPoster({
+        raw: { ...manifest, motion: '../f.webp' },
+        baseUrl: BASE_URL,
+      }),
+    ).toBeNull();
   });
 });

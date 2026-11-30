@@ -8,6 +8,7 @@
   import { composeLivingPosterStack } from "../../_internal/composeLivingPosterStack";
   import { createLivingPosterMotion } from "../../_internal/createLivingPosterMotion";
   import { effectCanvas } from "../../_internal/effectCanvas";
+  import { motionCanvas } from "../../_internal/motionCanvas";
   import type { LivingPoster } from "../../models/LivingPoster";
   import type { OrientationAccess } from "../../models/OrientationAccess";
   import LivingPosterEffectLayer from "./LivingPosterEffectLayer.svelte";
@@ -100,6 +101,28 @@
               draggable="false"
               style:--s={item.shift}
             />
+            {#if item.motion}
+              <canvas
+                class="living-poster-layer living-poster-motion"
+                class:is-cutout={item.isCutout && item.motion.kind !== "energy"}
+                style:--s={item.shift}
+                {@attach motionCanvas({
+                  motion: item.motion,
+                  layerSrc: item.src,
+                  addPainter: motion.addPainter,
+                })}
+              ></canvas>
+            {/if}
+          {:else if item.type === "steam"}
+            <canvas
+              class="living-poster-canvas"
+              style:--s={item.shift}
+              {@attach motionCanvas({
+                motion: item.motion,
+                layerSrc: null,
+                addPainter: motion.addPainter,
+              })}
+            ></canvas>
           {:else if item.type === "canvas"}
             <canvas
               class="living-poster-canvas"
@@ -232,6 +255,10 @@
           rgba(0, 0, 0, calc(0.25 + var(--lift) * 0.3))
       );
     }
+  }
+
+  .living-poster-layer:has(+ .living-poster-motion:global([data-live="true"])) {
+    visibility: hidden;
   }
 
   .living-poster-canvas.is-screen {

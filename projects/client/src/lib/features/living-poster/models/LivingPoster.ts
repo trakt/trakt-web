@@ -8,5 +8,6 @@ export type LivingPosterLayer = {
 export type LivingPoster = {
   layers: ReadonlyArray<LivingPosterLayer>;
   mask: string | null;
+  motion: string | null;
   effects: ReadonlyArray<LivingPosterEffect>;
 };

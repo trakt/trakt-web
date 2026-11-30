@@ -20,6 +20,12 @@ const FIELDS: Record<LivingPosterEffect['kind'], ReadonlyArray<EffectField>> = {
   glow: ['color', 'box'],
   bulbs: ['color', 'points'],
   flare: ['at'],
+  wind: [],
+  water: [],
+  steam: [],
+  neon: [],
+  energy: [],
+  light: ['color', 'at'],
   shimmer: ['mask'],
   foil: ['mask'],
 };
@@ -85,7 +91,7 @@ export function parseLivingPosterEffect(
     return points.length === 0 ? null : { ...common, kind, points };
   }
 
-  if (kind === 'flare') {
+  if (kind === 'flare' || kind === 'light') {
     const at = toPoint(extra);
     return at === null ? null : { ...common, kind, at };
   }
