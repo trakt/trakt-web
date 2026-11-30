@@ -19,6 +19,7 @@
   import MovieLoreEpisodeCount from "./MovieLoreEpisodeCount.svelte";
   import MovieLoreTitleMenu from "./MovieLoreTitleMenu.svelte";
   import { toLorePreviously } from "./toLorePreviously.ts";
+  import { useTimelineOpenState } from "../../_internal/useTimelineOpenState.svelte.ts";
 
   const {
     previously,
@@ -61,10 +62,7 @@
 
   const { isSpoilerHidden } = useSpoiler();
 
-  let toggled = $state(new Map<string, boolean>());
   let revealed = $state(new Set<string>());
-
-  const latestKey = $derived(entries.at(-1)?.key);
 
   const isGuarded = (entry: Entry) =>
     isLoreFilmGuarded({
@@ -73,16 +71,14 @@
       isRevealed: revealed.has(entry.key),
     });
 
-  const isOpen = (entry: Entry) =>
-    !isGuarded(entry) && (toggled.get(entry.key) ?? entry.key === latestKey);
-
-  const openKeys = $derived(
-    entries.filter(isOpen).map(({ key }) => key),
-  );
+  const timeline = useTimelineOpenState({
+    entries: () => entries,
+    isLocked: isGuarded,
+  });
 
   function reveal({ key }: Entry) {
     revealed = new Set([...revealed, key]);
-    toggled = new Map([...toggled, [key, true]]);
+    timeline.open(key);
     onReveal();
   }
 </script>
@@ -118,15 +114,12 @@
 
     <Accordion.Root
       type="multiple"
-      value={openKeys}
-      onValueChange={(keys) =>
-        (toggled = new Map(
-          entries.map(({ key }) => [key, keys.includes(key)]),
-        ))}
+      value={timeline.openKeys}
+      onValueChange={timeline.onValueChange}
       class="previously-list"
     >
       {#each entries as entry (entry.key)}
-        {@const isEntryOpen = isOpen(entry)}
+        {@const isEntryOpen = timeline.isOpen(entry)}
         {@const isEntryGuarded = isGuarded(entry)}
         <div class="timeline-item">
           <span class="timeline-node" aria-hidden="true">
