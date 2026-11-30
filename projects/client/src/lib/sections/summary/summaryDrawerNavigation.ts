@@ -158,7 +158,6 @@ export function summaryDrawerNavigation(searchParams?: URLSearchParams) {
       buildDrawerLink(SummaryDrawers.Review, {
         [COMMENT_ID_PARAM]: String(id),
       }),
-    openSeasonRecapDrawer: () => openDrawer(SummaryDrawers.SeasonRecap),
     openReviewDrawer: (source: CommentDrawerSource) =>
       openDrawer(SummaryDrawers.Review, toCommentDrawerParams(source)),
   };
