@@ -6,6 +6,7 @@
   import MarkdownText from "$lib/sections/components/markdown/MarkdownText.svelte";
   import { Accordion } from "bits-ui";
   import RecapAccordionItem from "../../_internal/RecapAccordionItem.svelte";
+  import { useTimelineOpenState } from "../../_internal/useTimelineOpenState.svelte.ts";
   import { toStorySeasonMeta } from "./toStorySeasonMeta.ts";
 
   const { segments, seasons, nextSeason }: {
@@ -29,13 +30,7 @@
     }),
   );
 
-  let toggled = $state(new Map<string, boolean>());
-
-  const latestKey = $derived(entries.at(-1)?.key);
-  const isOpen = (key: string) => toggled.get(key) ?? key === latestKey;
-  const openKeys = $derived(
-    entries.map(({ key }) => key).filter(isOpen),
-  );
+  const timeline = useTimelineOpenState({ entries: () => entries });
 </script>
 
 <div class="trakt-recap-story-timeline">
@@ -43,15 +38,12 @@
 
   <Accordion.Root
     type="multiple"
-    value={openKeys}
-    onValueChange={(keys) =>
-      (toggled = new Map(
-        entries.map(({ key }) => [key, keys.includes(key)]),
-      ))}
+    value={timeline.openKeys}
+    onValueChange={timeline.onValueChange}
     class="timeline-list"
   >
     {#each entries as entry (entry.key)}
-      {@const isEntryOpen = isOpen(entry.key)}
+      {@const isEntryOpen = timeline.isOpen(entry)}
       <div class="timeline-item">
         <span class="bold timeline-node" class:is-open={isEntryOpen} aria-hidden="true">
           {entry.number}
