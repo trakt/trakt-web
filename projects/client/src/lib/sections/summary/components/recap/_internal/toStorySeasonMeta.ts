@@ -1,3 +1,4 @@
+import { TagIntlProvider } from '$lib/components/media/tags/TagIntlProvider.ts';
 import * as m from '$lib/features/i18n/messages.ts';
 import type { Season } from '$lib/requests/models/Season.ts';
 import { isMaxDate } from '$lib/utils/date/isMaxDate.ts';
@@ -10,9 +11,7 @@ export function toStorySeasonMeta(
     return null;
   }
 
-  const episodes = m.tag_text_number_of_episodes({
-    count: season.episodes.count,
-  });
+  const episodes = TagIntlProvider.toEpisodeCount(season.episodes.count);
 
   if (isMaxDate(season.airDate) || isUnknownDate(season.airDate)) {
     return episodes;

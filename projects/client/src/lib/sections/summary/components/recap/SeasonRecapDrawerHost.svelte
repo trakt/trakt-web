@@ -6,10 +6,12 @@
   import { useTrack } from "$lib/features/analytics/useTrack.ts";
   import Drawer from "$lib/components/drawer/Drawer.svelte";
   import LockIcon from "$lib/components/icons/LockIcon.svelte";
+  import { TagIntlProvider } from "$lib/components/media/tags/TagIntlProvider";
   import TabView from "$lib/components/tabs/TabView.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
   import type { Season } from "$lib/requests/models/Season.ts";
   import type { ShowEntry } from "$lib/requests/models/ShowEntry.ts";
+  import { seasonLabel } from "$lib/utils/intl/seasonLabel.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
   import { onMount } from "svelte";
   import RecapHero from "../_internal/RecapHero.svelte";
@@ -170,10 +172,10 @@
         image={show.cover.url.medium}
         heading={m.header_season_recap({ title: show.title })}
         label={m.text_recap_meta_pair({
-          first: m.text_season_number({ number: season }),
-          second: m.tag_text_number_of_episodes({
-            count: seasonEntry?.episodes.count ?? 0,
-          }),
+          first: seasonLabel(season),
+          second: TagIntlProvider.toEpisodeCount(
+            seasonEntry?.episodes.count ?? 0,
+          ),
         })}
         {duration}
       />
