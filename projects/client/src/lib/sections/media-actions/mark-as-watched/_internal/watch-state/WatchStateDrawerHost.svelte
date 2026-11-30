@@ -14,6 +14,7 @@
   import { showSeasonsQuery } from "$lib/requests/queries/shows/showSeasonsQuery.ts";
   import { toPercentage } from "$lib/utils/formatting/number/toPercentage.ts";
   import { getShowWatchState } from "$lib/utils/media/getShowWatchState.ts";
+  import { toSeasonWatchStates } from "$lib/utils/media/toSeasonWatchStates.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
   import { distinctUntilChanged, map } from "rxjs";
   import { onMount } from "svelte";
@@ -23,7 +24,6 @@
     type MarkAsWatchedStoreProps,
   } from "../../useMarkAsWatched.ts";
   import SeasonWatchRow from "./SeasonWatchRow.svelte";
-  import { toSeasonWatchStates } from "./toSeasonWatchStates.ts";
   import WatchProgressLine from "./WatchProgressLine.svelte";
   import type { WatchStateShow } from "./WatchStateShow.ts";
 
