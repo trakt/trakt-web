@@ -3,6 +3,7 @@
   import HideIcon from "$lib/components/icons/HideIcon.svelte";
   import CollapseIcon from "$lib/components/lists/section-list/CollapseIcon.svelte";
   import IndicatorTag from "$lib/components/media/tags/IndicatorTag.svelte";
+  import StemTag from "$lib/components/tags/StemTag.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
   import CrossOriginImage from "$lib/features/image/components/CrossOriginImage.svelte";
   import { useSpoiler } from "$lib/features/spoilers/useSpoiler.ts";
@@ -17,7 +18,6 @@
   import { isLoreFilmGuarded } from "./isLoreFilmGuarded.ts";
   import MovieLoreEpisodeCount from "./MovieLoreEpisodeCount.svelte";
   import MovieLoreTitleMenu from "./MovieLoreTitleMenu.svelte";
-  import MovieLoreTag from "./MovieLoreTag.svelte";
   import { toLorePreviously } from "./toLorePreviously.ts";
 
   const {
@@ -97,7 +97,10 @@
       <MovieLoreEpisodeCount show={entry.item} />
     {/if}
     {#if isMustWatch(entry) && !isSeen(entry)}
-      <MovieLoreTag />
+      <StemTag
+        --color-background-stem-tag="var(--color-background-purple)"
+        text={m.tag_text_movie_lore_must_watch()}
+      />
     {/if}
   </span>
 {/snippet}
