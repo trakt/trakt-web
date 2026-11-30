@@ -1,7 +1,6 @@
 <script lang="ts">
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
   import { useTrack } from "$lib/features/analytics/useTrack.ts";
-  import Drawer from "$lib/components/drawer/Drawer.svelte";
   import LockIcon from "$lib/components/icons/LockIcon.svelte";
   import { TagIntlProvider } from "$lib/components/media/tags/TagIntlProvider";
   import TabView from "$lib/components/tabs/TabView.svelte";
@@ -11,7 +10,7 @@
   import { seasonLabel } from "$lib/utils/intl/seasonLabel.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
   import { onMount } from "svelte";
-  import RecapHero from "../_internal/RecapHero.svelte";
+  import RecapDrawerShell from "../_internal/RecapDrawerShell.svelte";
   import RecapSkeleton from "./_internal/RecapSkeleton.svelte";
   import RecapSpoilerGuard from "./_internal/RecapSpoilerGuard.svelte";
   import RecapStory from "./_internal/RecapStory.svelte";
@@ -148,105 +147,55 @@
 {/snippet}
 
 {#if $recap !== null && season > 0}
-  <Drawer
+  <RecapDrawerShell
     {onClose}
-    variant={isVip ? "vip" : "default"}
-    headerVariant="overlay"
-    headerSurface="none"
-    size="large"
+    {isVip}
+    image={show.cover.url.medium}
+    heading={m.header_season_recap({ title: show.title })}
+    label={m.text_recap_meta_pair({
+      first: seasonLabel(season),
+      second: TagIntlProvider.toEpisodeCount(
+        seasonEntry?.episodes.count ?? 0,
+      ),
+    })}
+    {duration}
   >
-    <div
-      class="trakt-season-recap"
-      data-audience={isVip ? "vip" : "standard"}
+    {#if duration}
+      <RecapStoryProgress {progress} {duration} />
+    {/if}
+
+    <RecapSpoilerGuard
+      {isGuarded}
+      message={spoilerMessage}
+      {onReveal}
     >
-      <RecapHero
-        image={show.cover.url.medium}
-        heading={m.header_season_recap({ title: show.title })}
-        label={m.text_recap_meta_pair({
-          first: seasonLabel(season),
-          second: TagIntlProvider.toEpisodeCount(
-            seasonEntry?.episodes.count ?? 0,
-          ),
-        })}
-        {duration}
-      />
-
-      <div class="recap-body">
-        {#if duration}
-          <RecapStoryProgress {progress} {duration} />
-        {/if}
-
-        <RecapSpoilerGuard
-          {isGuarded}
-          message={spoilerMessage}
-          {onReveal}
-        >
-          {#if isLoading}
-            <RecapSkeleton hasTabs={expectsTabs} />
-          {:else if hasTabs}
-            <div class="recap-tabs">
-              <TabView
-                value={shownTab}
-                onChange={drawerTab.onTabChange}
-                tabs={[
-                  { value: RECAP_TAB, label: m.tab_text_season_recap(), content: recapView },
-                  {
-                    value: STORY_TAB,
-                    label: m.tab_text_recap_story(),
-                    content: storyView,
-                    icon: isVip ? undefined : lockedIcon,
-                  },
-                ]}
-              />
-            </div>
-          {:else}
-            {@render recapView()}
-          {/if}
-        </RecapSpoilerGuard>
-      </div>
-    </div>
-  </Drawer>
+      {#if isLoading}
+        <RecapSkeleton hasTabs={expectsTabs} />
+      {:else if hasTabs}
+        <div class="recap-tabs">
+          <TabView
+            value={shownTab}
+            onChange={drawerTab.onTabChange}
+            tabs={[
+              { value: RECAP_TAB, label: m.tab_text_season_recap(), content: recapView },
+              {
+                value: STORY_TAB,
+                label: m.tab_text_recap_story(),
+                content: storyView,
+                icon: isVip ? undefined : lockedIcon,
+              },
+            ]}
+          />
+        </div>
+      {:else}
+        {@render recapView()}
+      {/if}
+    </RecapSpoilerGuard>
+  </RecapDrawerShell>
 {/if}
 
 <style lang="scss">
-  .trakt-season-recap {
-    --recap-card-background: linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--color-text-primary) 6%, var(--color-card-background)),
-      color-mix(in srgb, var(--color-text-primary) 2%, var(--color-card-background))
-    );
-    --recap-card-ring: color-mix(
-      in srgb,
-      var(--color-text-primary) 8%,
-      transparent
-    );
-
-    display: flex;
-    flex-direction: column;
-
-    &[data-audience="vip"] {
-      --recap-card-background: var(--background-vip-card);
-      --recap-card-ring: color-mix(
-        in srgb,
-        var(--color-vip-border-accent) 22%,
-        transparent
-      );
-      --recap-face-ring: color-mix(
-        in srgb,
-        var(--color-vip-border-accent) 45%,
-        transparent
-      );
-    }
-
-    .recap-body {
-      display: flex;
-      flex-direction: column;
-      gap: var(--gap-l);
-      padding-block: var(--gap-m) var(--gap-xl);
-    }
-
-    .recap-tabs :global(.recap-panel) {
-      margin-inline: calc(-1 * var(--ni-8));
-    }
+  .recap-tabs :global(.recap-panel) {
+    margin-inline: calc(-1 * var(--ni-8));
   }
 </style>
