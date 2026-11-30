@@ -7,36 +7,20 @@ import type { LoreMovie } from '$lib/requests/models/LoreMovie.ts';
 import type { MovieLore } from '$lib/requests/models/MovieLore.ts';
 import MovieLoreWatchFirst from './MovieLoreWatchFirst.svelte';
 
-vi.mock('../useLoreMovieEntry.ts', async () => {
+vi.mock('../useLoreEntry.ts', async () => {
   const { map } = await import('rxjs');
-  const { MovieHereticMappedMock: entry } = await import(
+  const { MovieHereticMappedMock: movie } = await import(
     '$mocks/data/summary/movies/heretic/mapped/MovieHereticMappedMock.ts'
   );
-
-  return {
-    useLoreMovieEntry: (slug$: Observable<string>) =>
-      slug$.pipe(
-        map((slug) => ({
-          ...entry,
-          slug,
-          id: slug.length,
-          title: slug.charAt(0).toUpperCase() + slug.slice(1),
-        })),
-      ),
-  };
-});
-
-vi.mock('../useLoreShowEntry.ts', async () => {
-  const { map } = await import('rxjs');
-  const { ShowSiloMappedMock: entry } = await import(
+  const { ShowSiloMappedMock: show } = await import(
     '$mocks/data/summary/shows/silo/mapped/ShowSiloMappedMock.ts'
   );
 
   return {
-    useLoreShowEntry: (slug$: Observable<string>) =>
-      slug$.pipe(
-        map((slug) => ({
-          ...entry,
+    useLoreEntry: (target$: Observable<{ type: string; slug: string }>) =>
+      target$.pipe(
+        map(({ type, slug }) => ({
+          ...(type === 'movie' ? movie : show),
           slug,
           id: slug.length,
           title: slug.charAt(0).toUpperCase() + slug.slice(1),

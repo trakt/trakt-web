@@ -12,27 +12,23 @@ vi.mock('$lib/features/spoilers/useSpoiler.ts', () => ({
   useSpoiler: () => ({ isSpoilerHidden: of(spoiler.isHidden) }),
 }));
 
-vi.mock('../useLoreMovieEntry.ts', async () => {
+vi.mock('../useLoreEntry.ts', async () => {
   const { map: toEntry } = await import('rxjs');
-  const { MovieHereticMappedMock: entry } = await import(
+  const { MovieHereticMappedMock: movie } = await import(
     '$mocks/data/summary/movies/heretic/mapped/MovieHereticMappedMock.ts'
   );
-
-  return {
-    useLoreMovieEntry: (slug$: Observable<string>) =>
-      slug$.pipe(toEntry((slug) => ({ ...entry, slug }))),
-  };
-});
-
-vi.mock('../useLoreShowEntry.ts', async () => {
-  const { map: toEntry } = await import('rxjs');
-  const { ShowSiloMappedMock: entry } = await import(
+  const { ShowSiloMappedMock: show } = await import(
     '$mocks/data/summary/shows/silo/mapped/ShowSiloMappedMock.ts'
   );
 
   return {
-    useLoreShowEntry: (slug$: Observable<string>) =>
-      slug$.pipe(toEntry((slug) => ({ ...entry, slug }))),
+    useLoreEntry: (target$: Observable<{ type: string; slug: string }>) =>
+      target$.pipe(
+        toEntry(({ type, slug }) => ({
+          ...(type === 'movie' ? movie : show),
+          slug,
+        })),
+      ),
   };
 });
 

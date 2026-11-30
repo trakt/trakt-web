@@ -15,8 +15,7 @@
   import { Accordion } from "bits-ui";
   import { isLoreFilmGuarded } from "./isLoreFilmGuarded.ts";
   import MovieLoreEpisodeCount from "./MovieLoreEpisodeCount.svelte";
-  import MovieLoreFilmMenu from "./MovieLoreFilmMenu.svelte";
-  import MovieLoreShowMenu from "./MovieLoreShowMenu.svelte";
+  import MovieLoreTitleMenu from "./MovieLoreTitleMenu.svelte";
   import MovieLoreTag from "./MovieLoreTag.svelte";
   import { toLorePreviously } from "./toLorePreviously.ts";
 
@@ -193,11 +192,7 @@
                 {/if}
 
                 <RenderFor audience="authenticated">
-                  {#if entry.type === "movie"}
-                    <MovieLoreFilmMenu film={entry.item} />
-                  {:else}
-                    <MovieLoreShowMenu show={entry.item} />
-                  {/if}
+                  <MovieLoreTitleMenu title={entry} />
                 </RenderFor>
               </div>
 
