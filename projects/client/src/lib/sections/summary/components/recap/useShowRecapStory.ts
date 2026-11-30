@@ -1,6 +1,6 @@
 import { showRecapStoryQuery } from '$lib/requests/queries/shows/showRecapStoryQuery.ts';
 import type { Observable } from 'rxjs';
-import { useRecapQuery } from './useRecapQuery.ts';
+import { useVipScopedQuery } from '../_internal/useVipScopedQuery.ts';
 
 type ShowRecapStoryTarget = {
   slug: string;
@@ -9,7 +9,7 @@ type ShowRecapStoryTarget = {
 };
 
 export function useShowRecapStory(target$: Observable<ShowRecapStoryTarget>) {
-  const { result } = useRecapQuery({
+  const { result } = useVipScopedQuery({
     target$,
     toQuery: ({ target: { slug, through, enabled }, isVip }) =>
       showRecapStoryQuery({ slug, through, enabled: enabled && isVip }),

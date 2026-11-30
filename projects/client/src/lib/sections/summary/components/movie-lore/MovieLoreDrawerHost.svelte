@@ -11,7 +11,7 @@
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
   import { onMount } from "svelte";
   import RecapHero from "../_internal/RecapHero.svelte";
-  import { toRecapDuration } from "../recap/toRecapDuration.ts";
+  import { toReadingTimeLabel } from "../_internal/toReadingTimeLabel.ts";
   import MovieLoreBody from "./_internal/MovieLoreBody.svelte";
   import MovieLoreSkeleton from "./_internal/MovieLoreSkeleton.svelte";
   import { MovieLoreTabs } from "./_internal/MovieLoreTabs.ts";
@@ -61,7 +61,7 @@
 
   const duration = $derived(
     $lore
-      ? toRecapDuration([
+      ? toReadingTimeLabel([
           ...$lore.setup,
           $lore.watchFirst?.note ?? "",
           ...$lore.lore,
