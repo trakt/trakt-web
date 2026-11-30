@@ -3,6 +3,7 @@
   import TabView from "$lib/components/tabs/TabView.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
   import { untrack } from "svelte";
+  import { toLoreShows } from "../toLoreShows.ts";
   import { useWatchedMovieIds } from "../useWatchedMovieIds.ts";
   import { useWatchedShowIds } from "../useWatchedShowIds.ts";
   import MovieLoreLocked from "./MovieLoreLocked.svelte";
@@ -27,10 +28,7 @@
 
   const mustWatchShows = $derived(lore.watchFirst?.shows ?? []);
   const watchedShowIdsStore = useWatchedShowIds(
-    untrack(() => [
-      ...mustWatchShows,
-      ...lore.previouslyShows.map(({ show }) => show),
-    ]),
+    untrack(() => toLoreShows(lore)),
   );
   const watchedShowIds = $derived($watchedShowIdsStore ?? new Set<number>());
 
