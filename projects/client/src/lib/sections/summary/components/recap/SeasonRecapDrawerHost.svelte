@@ -12,7 +12,7 @@
   import type { ShowEntry } from "$lib/requests/models/ShowEntry.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
   import { onMount } from "svelte";
-  import RecapHero from "./_internal/RecapHero.svelte";
+  import RecapHero from "../_internal/RecapHero.svelte";
   import RecapSkeleton from "./_internal/RecapSkeleton.svelte";
   import RecapSpoilerGuard from "./_internal/RecapSpoilerGuard.svelte";
   import RecapStory from "./_internal/RecapStory.svelte";

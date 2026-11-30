@@ -2,9 +2,9 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import type { SeasonRecap } from "$lib/requests/models/SeasonRecap.ts";
   import RecapInDepth from "./RecapInDepth.svelte";
-  import RecapKeyMoments from "./RecapKeyMoments.svelte";
+  import RecapKeyMoments from "../../_internal/RecapKeyMoments.svelte";
   import RecapLines from "./RecapLines.svelte";
-  import RecapSource from "./RecapSource.svelte";
+  import RecapSource from "../../_internal/RecapSource.svelte";
   import RecapSummary from "./RecapSummary.svelte";
 
   const { recap }: { recap: SeasonRecap } = $props();

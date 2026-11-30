@@ -1,7 +1,7 @@
 import type { ExtendedMediaStoreProps } from '$lib/models/MediaStoreProps.ts';
 import { useIsWatched } from '$lib/sections/media-actions/mark-as-watched/useIsWatched.ts';
 import { combineLatest, map } from 'rxjs';
-import { useSpoiler } from './_internal/useSpoiler.ts';
+import { useSpoiler } from './useSpoiler.ts';
 
 export type MediaSpoilerProps = ExtendedMediaStoreProps;
 

@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { MovieLore } from "$lib/requests/models/MovieLore.ts";
-  import RecapSource from "../../recap/_internal/RecapSource.svelte";
+  import RecapSource from "../../_internal/RecapSource.svelte";
   import MovieLoreSetup from "./MovieLoreSetup.svelte";
   import MovieLoreWatchFirst from "./MovieLoreWatchFirst.svelte";
 

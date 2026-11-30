@@ -3,8 +3,8 @@
   import type { MovieEntry } from "$lib/requests/models/MovieEntry.ts";
   import type { MovieLore } from "$lib/requests/models/MovieLore.ts";
   import type { ShowEntry } from "$lib/requests/models/ShowEntry.ts";
-  import RecapKeyMoments from "../../recap/_internal/RecapKeyMoments.svelte";
-  import RecapSource from "../../recap/_internal/RecapSource.svelte";
+  import RecapKeyMoments from "../../_internal/RecapKeyMoments.svelte";
+  import RecapSource from "../../_internal/RecapSource.svelte";
   import MovieLorePreviously from "./MovieLorePreviously.svelte";
 
   const {

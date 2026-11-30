@@ -5,7 +5,7 @@
   import IndicatorTag from "$lib/components/media/tags/IndicatorTag.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
   import CrossOriginImage from "$lib/features/image/components/CrossOriginImage.svelte";
-  import { useSpoiler } from "$lib/features/spoilers/_internal/useSpoiler.ts";
+  import { useSpoiler } from "$lib/features/spoilers/useSpoiler.ts";
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import type { MovieEntry } from "$lib/requests/models/MovieEntry.ts";
   import type { MovieLore } from "$lib/requests/models/MovieLore.ts";
