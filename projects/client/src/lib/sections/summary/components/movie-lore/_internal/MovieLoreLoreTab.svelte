@@ -5,6 +5,7 @@
   import type { ShowEntry } from "$lib/requests/models/ShowEntry.ts";
   import RecapKeyMoments from "../../_internal/RecapKeyMoments.svelte";
   import RecapSource from "../../_internal/RecapSource.svelte";
+  import { toLoreCopy } from "../toLoreCopy.ts";
   import MovieLorePreviously from "./MovieLorePreviously.svelte";
 
   const {
@@ -34,9 +35,7 @@
 
 <div class="trakt-movie-lore-lore-tab">
   {#if isEmpty}
-    <p class="secondary">{media.type === "movie"
-        ? m.text_movie_lore_empty()
-        : m.text_show_lore_empty()}</p>
+    <p class="secondary">{toLoreCopy(media.type).empty()}</p>
   {/if}
 
   {#if lore.lore.length > 0}

@@ -5,10 +5,10 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import type { MovieEntry } from "$lib/requests/models/MovieEntry.ts";
   import type { ShowEntry } from "$lib/requests/models/ShowEntry.ts";
-  import { SummaryDrawers } from "$lib/sections/summary/SummaryDrawers.ts";
   import { summaryDrawerNavigation } from "$lib/sections/summary/summaryDrawerNavigation.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
   import { toEarlierTitlesLabel } from "./toEarlierTitlesLabel.ts";
+  import { toLoreCopy } from "./toLoreCopy.ts";
   import { useMediaLore } from "./useMediaLore.ts";
 
   const { media }: {
@@ -20,11 +20,7 @@
   );
 
   const { buildDrawerLink } = summaryDrawerNavigation();
-  const drawerLink = $derived(buildDrawerLink(
-      media.type === "movie"
-        ? SummaryDrawers.MovieLore
-        : SummaryDrawers.ShowLore,
-    ));
+  const drawerLink = $derived(buildDrawerLink(toLoreCopy(media.type).drawer));
 
   const earlierLabel = $derived($lore ? toEarlierTitlesLabel($lore) : null);
 </script>
