@@ -10,7 +10,7 @@
   import { TAB_PARAM } from "$lib/sections/summary/constants.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
   import { onMount } from "svelte";
-  import RecapHero from "../recap/_internal/RecapHero.svelte";
+  import RecapHero from "../_internal/RecapHero.svelte";
   import { toRecapDuration } from "../recap/toRecapDuration.ts";
   import MovieLoreBody from "./_internal/MovieLoreBody.svelte";
   import MovieLoreSkeleton from "./_internal/MovieLoreSkeleton.svelte";

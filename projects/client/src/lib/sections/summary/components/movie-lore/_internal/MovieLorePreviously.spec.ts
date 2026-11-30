@@ -8,7 +8,7 @@ import MovieLorePreviously from './MovieLorePreviously.svelte';
 
 const spoiler = vi.hoisted(() => ({ isHidden: true }));
 
-vi.mock('$lib/features/spoilers/_internal/useSpoiler.ts', () => ({
+vi.mock('$lib/features/spoilers/useSpoiler.ts', () => ({
   useSpoiler: () => ({ isSpoilerHidden: of(spoiler.isHidden) }),
 }));
 

@@ -5,7 +5,7 @@
   import InlineMarkdown from "$lib/sections/components/markdown/InlineMarkdown.svelte";
   import MarkdownText from "$lib/sections/components/markdown/MarkdownText.svelte";
   import { Accordion } from "bits-ui";
-  import RecapAccordionItem from "./RecapAccordionItem.svelte";
+  import RecapAccordionItem from "../../_internal/RecapAccordionItem.svelte";
   import { toStorySeasonMeta } from "./toStorySeasonMeta.ts";
 
   const { segments, seasons, nextSeason }: {
