@@ -1,7 +1,5 @@
 <script lang="ts">
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
-  import { goto } from "$app/navigation";
-  import { page } from "$app/state";
   import FadeInDrawer from "$lib/components/drawer/FadeInDrawer.svelte";
   import TabView from "$lib/components/tabs/TabView.svelte";
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
@@ -11,8 +9,8 @@
   import type { MediaEntry } from "$lib/requests/models/MediaEntry.ts";
   import type { RealityCheckVariant } from "$lib/requests/models/RealityCheckVariant.ts";
   import type { SentimentAnalysis } from "$lib/requests/models/SentimentAnalysis";
-  import { TAB_PARAM } from "$lib/sections/summary/constants.ts";
   import RealityCheckTab from "../reality-check/RealityCheckTab.svelte";
+  import { useDrawerTab } from "../_internal/useDrawerTab.svelte.ts";
   import type { InsightsOpenSource } from "./models/InsightsOpenSource.ts";
   import type { InsightsTab } from "./models/InsightsTab.ts";
   import MatchTab from "./_internal/MatchTab.svelte";
@@ -39,8 +37,6 @@
     onClose: () => void;
   } = $props();
 
-  let activeTab = $state(toTab(page.url.searchParams.get(TAB_PARAM)));
-
   const { match, kind, reasons, taste, isLoading: isMatchLoading } = useMatch(fromRune(() => ({ type: media.type, id: media.id })));
 
   const { track: trackOpen } = useTrack(AnalyticsEvent.InsightsOpen);
@@ -51,16 +47,10 @@
     return REALITY_CHECK_TAB;
   }
 
-  function onTabChange(to: string) {
-    const tab = toTab(to);
-    activeTab = tab;
-    trackTab({ tab });
-
-    const url = new URL(page.url);
-    url.searchParams.set(TAB_PARAM, to);
-    // eslint-disable-next-line svelte/no-navigation-without-resolve
-    goto(url, { replaceState: true, noScroll: true, keepFocus: true });
-  }
+  const drawerTab = useDrawerTab({
+    parse: toTab,
+    onChange: (tab) => trackTab({ tab }),
+  });
 
   const tabs = $derived(
     [
@@ -85,7 +75,7 @@
   const hasTabs = $derived(tabs.length > 1);
 
   const shownTab = $derived(
-    tabs.find((tab) => tab.value === activeTab)?.value ??
+    tabs.find((tab) => tab.value === drawerTab.activeTab)?.value ??
       tabs.at(0)?.value ??
       REALITY_CHECK_TAB,
   );
@@ -94,7 +84,7 @@
 
   $effect(() => {
     if (hasTrackedOpen) return;
-    if (activeTab === MATCH_TAB && $isMatchLoading) return;
+    if (drawerTab.activeTab === MATCH_TAB && $isMatchLoading) return;
     hasTrackedOpen = true;
     trackOpen({ source, tab: shownTab });
   });
@@ -128,7 +118,7 @@
 
 <FadeInDrawer {onClose} title={m.header_insights()} variant="vip" size="auto">
   {#if hasTabs}
-    <TabView value={shownTab} onChange={onTabChange} {tabs} />
+    <TabView value={shownTab} onChange={drawerTab.onTabChange} {tabs} />
   {:else if shownTab === SENTIMENT_TAB}
     {@render sentimentView()}
   {:else if shownTab === MATCH_TAB}
