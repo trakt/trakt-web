@@ -3,8 +3,8 @@
   import CaretRightIcon from "$lib/components/icons/CaretRightIcon.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
   import { seasonLabel } from "$lib/utils/intl/seasonLabel.ts";
+  import type { SeasonWatchState } from "$lib/utils/media/SeasonWatchState.ts";
   import SeasonEpisodes from "./SeasonEpisodes.svelte";
-  import type { SeasonWatchState } from "./SeasonWatchState.ts";
   import WatchProgressLine from "./WatchProgressLine.svelte";
 
   const {

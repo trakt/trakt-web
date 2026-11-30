@@ -21,8 +21,7 @@ export function useCaughtUpSeason(target$: Observable<CaughtUpSeasonTarget>) {
       $history
         ? toCaughtUpSeason({
             seasons,
-            watchedPerSeason:
-              $history.shows.get(showId)?.playsPerSeason ?? new Map(),
+            watchedShow: $history.shows.get(showId),
           })
         : null,
     ),

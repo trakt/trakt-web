@@ -3,11 +3,11 @@ import type { Season } from '$lib/requests/models/Season.ts';
 import type { SeasonWatchState } from './SeasonWatchState.ts';
 
 type ToSeasonWatchStatesProps = {
-  seasons: ReadonlyArray<Season>;
+  seasons: ReadonlyArray<Pick<Season, 'number' | 'episodes'>>;
   watchedShow: WatchedShow | Nil;
 };
 
-function bySeasonOrder(a: Season, b: Season) {
+function bySeasonOrder(a: Pick<Season, 'number'>, b: Pick<Season, 'number'>) {
   return a.number - b.number;
 }
 

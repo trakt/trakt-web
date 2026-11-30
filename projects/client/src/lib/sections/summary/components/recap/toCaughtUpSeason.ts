@@ -1,20 +1,17 @@
+import type { WatchedShow } from '$lib/features/auth/queries/currentUserWatchedShowsQuery.ts';
 import type { Season } from '$lib/requests/models/Season.ts';
+import { toSeasonWatchStates } from '$lib/utils/media/toSeasonWatchStates.ts';
 
 type CaughtUpSeasonParams = {
   seasons: ReadonlyArray<Pick<Season, 'number' | 'episodes'>>;
-  watchedPerSeason: ReadonlyMap<number, number>;
+  watchedShow: WatchedShow | Nil;
 };
 
 export function toCaughtUpSeason({
   seasons,
-  watchedPerSeason,
+  watchedShow,
 }: CaughtUpSeasonParams): number {
-  return seasons
-    .filter(({ number }) => number > 0)
-    .filter(({ episodes }) => episodes.aired > 0)
-    .filter(
-      ({ number, episodes }) =>
-        (watchedPerSeason.get(number) ?? 0) >= episodes.aired,
-    )
+  return toSeasonWatchStates({ seasons, watchedShow })
+    .filter(({ number, isComplete }) => number > 0 && isComplete)
     .reduce((highest, { number }) => Math.max(highest, number), 0);
 }
