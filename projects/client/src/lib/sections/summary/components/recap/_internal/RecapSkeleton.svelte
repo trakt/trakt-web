@@ -1,5 +1,6 @@
 <script lang="ts">
   import Skeleton from "$lib/components/skeleton/Skeleton.svelte";
+  import RecapSkeletonLines from "../../_internal/RecapSkeletonLines.svelte";
 
   const LEAD_LINE_WIDTHS = ["100%", "96%", "100%", "88%", "54%"];
   const REST_LINE_WIDTHS = ["100%", "64%"];
@@ -16,20 +17,10 @@
   {/if}
 
   <div class="skeleton-summary">
-    <div class="skeleton-lead">
-      {#each LEAD_LINE_WIDTHS as width, index (index)}
-        <div class="skeleton-lead-line">
-          <Skeleton {width} height="var(--ni-20)" />
-        </div>
-      {/each}
-    </div>
-    <div class="skeleton-rest">
-      {#each REST_LINE_WIDTHS as width, index (index)}
-        <div class="skeleton-rest-line">
-          <Skeleton {width} height="var(--ni-14)" />
-        </div>
-      {/each}
-    </div>
+    <RecapSkeletonLines
+      leadWidths={LEAD_LINE_WIDTHS}
+      restWidths={REST_LINE_WIDTHS}
+    />
     <div class="skeleton-toggle">
       <Skeleton width="var(--ni-72)" height="var(--ni-14)" />
     </div>
@@ -85,18 +76,6 @@
       display: flex;
       flex-direction: column;
       gap: var(--ni-10);
-    }
-
-    .skeleton-lead-line {
-      display: flex;
-      align-items: center;
-      height: var(--ni-28);
-    }
-
-    .skeleton-rest-line {
-      display: flex;
-      align-items: center;
-      height: var(--ni-22);
     }
 
     .skeleton-toggle {
