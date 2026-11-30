@@ -2,6 +2,7 @@
   import CollapseIcon from "$lib/components/lists/section-list/CollapseIcon.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
   import CrossOriginImage from "$lib/features/image/components/CrossOriginImage.svelte";
+  import { toPluralMessage } from "$lib/utils/formatting/string/toPluralMessage.ts";
   import { Accordion } from "bits-ui";
   import MovieLoreWatchFirstRow from "./MovieLoreWatchFirstRow.svelte";
   import type { WatchFirstTitle } from "./WatchFirstTitle.ts";
@@ -19,19 +20,19 @@
   const stack = $derived(titles.slice(0, STACK_SIZE));
   const hasShows = $derived(titles.some(({ type }) => type === "show"));
 
-  const label = $derived.by(() => {
-    const count = titles.length;
-
-    if (hasShows) {
-      return count === 1
-        ? m.text_movie_lore_optional_titles_one({ count })
-        : m.text_movie_lore_optional_titles_other({ count });
-    }
-
-    return count === 1
-      ? m.text_movie_lore_optional_films_one({ count })
-      : m.text_movie_lore_optional_films_other({ count });
-  });
+  const label = $derived(
+    hasShows
+      ? toPluralMessage(
+          titles.length,
+          m.text_movie_lore_optional_titles_one,
+          m.text_movie_lore_optional_titles_other,
+        )
+      : toPluralMessage(
+          titles.length,
+          m.text_movie_lore_optional_films_one,
+          m.text_movie_lore_optional_films_other,
+        ),
+  );
 </script>
 
 <div class="trakt-movie-lore-optional-titles">

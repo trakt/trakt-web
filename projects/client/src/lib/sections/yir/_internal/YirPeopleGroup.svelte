@@ -11,7 +11,7 @@
   import { DEFAULT_AVATAR } from "$lib/utils/constants";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import { useYirPeople } from "./useYirPeople.ts";
-  import { yirUnit } from "./yirUnit.ts";
+  import { toPluralMessage } from "$lib/utils/formatting/string/toPluralMessage.ts";
   import YirSectionHeader from "./YirSectionHeader.svelte";
 
   const {
@@ -127,7 +127,7 @@
                     <span>{title.title} —</span>
                     <span class="yir-episode-count">
                       {title.episodeCount}
-                      {yirUnit(
+                      {toPluralMessage(
                         title.episodeCount,
                         m.yir_unit_episode,
                         m.yir_unit_episodes,
@@ -157,7 +157,7 @@
                   <h3 class="yir-person-count">
                     {#if person.count.movies > 0}
                       {person.count.movies}
-                      {yirUnit(
+                      {toPluralMessage(
                         person.count.movies,
                         m.yir_unit_movie,
                         m.yir_unit_movies,
@@ -169,7 +169,7 @@
                   <h3 class="yir-person-count">
                     {#if person.count.shows > 0}
                       {person.count.shows}
-                      {yirUnit(
+                      {toPluralMessage(
                         person.count.shows,
                         m.yir_unit_show,
                         m.yir_unit_shows,

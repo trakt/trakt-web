@@ -6,7 +6,7 @@
   import { PLACEHOLDERS } from "$lib/utils/assets";
   import { toHumanDuration } from "$lib/utils/formatting/date/toHumanDuration";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
-  import { yirUnit } from "./yirUnit.ts";
+  import { toPluralMessage } from "$lib/utils/formatting/string/toPluralMessage.ts";
   import YirSectionHeader from "./YirSectionHeader.svelte";
 
   const {
@@ -73,7 +73,7 @@
             </div>
             <div class="yir-stat-line">
               {item.plays.toLocaleString()}
-              {yirUnit(item.plays, m.yir_unit_play, m.yir_unit_plays)}
+              {toPluralMessage(item.plays, m.yir_unit_play, m.yir_unit_plays)}
             </div>
           </div>
         </div>

@@ -10,7 +10,7 @@
   import type { YirStatsCategory } from "$lib/requests/models/YirDetail";
   import { formatNumber } from "$lib/utils/format/formatNumber";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
-  import { yirUnit } from "../../_internal/yirUnit.ts";
+  import { toPluralMessage } from "$lib/utils/formatting/string/toPluralMessage.ts";
 
   type AllStats = YirStatsCategory & {
     listsCounts: { total: number };
@@ -45,7 +45,7 @@
             {formatNumber(stats.playCounts.total)}
           </span>
           <span class="bold yir-2024-stat-label">
-            {yirUnit(stats.playCounts.total, m.yir_unit_play, m.yir_unit_plays)}
+            {toPluralMessage(stats.playCounts.total, m.yir_unit_play, m.yir_unit_plays)}
           </span>
         </span>
       </span>
@@ -57,7 +57,7 @@
     <span class="yir-2024-stat-display">
       <span class="bold yir-2024-stat-value">{formatNumber(hours)}</span>
       <span class="bold yir-2024-stat-label">
-        {yirUnit(hours, m.yir_unit_hour, m.yir_unit_hours)}
+        {toPluralMessage(hours, m.yir_unit_hour, m.yir_unit_hours)}
       </span>
     </span>
   </span>
@@ -69,7 +69,7 @@
         {formatNumber(stats.ratingsCounts.total)}
       </span>
       <span class="bold yir-2024-stat-label">
-        {yirUnit(stats.ratingsCounts.total, m.yir_unit_rating, m.yir_unit_ratings)}
+        {toPluralMessage(stats.ratingsCounts.total, m.yir_unit_rating, m.yir_unit_ratings)}
       </span>
     </span>
   </span>
@@ -81,7 +81,7 @@
         {formatNumber(stats.commentsCounts.total)}
       </span>
       <span class="bold yir-2024-stat-label">
-        {yirUnit(stats.commentsCounts.total, m.yir_unit_comment, m.yir_unit_comments)}
+        {toPluralMessage(stats.commentsCounts.total, m.yir_unit_comment, m.yir_unit_comments)}
       </span>
     </span>
   </span>
@@ -93,7 +93,7 @@
         {formatNumber(stats.listsCounts.total)}
       </span>
       <span class="bold yir-2024-stat-label">
-        {yirUnit(stats.listsCounts.total, m.yir_unit_list, m.yir_unit_lists)}
+        {toPluralMessage(stats.listsCounts.total, m.yir_unit_list, m.yir_unit_lists)}
       </span>
     </span>
   </span>

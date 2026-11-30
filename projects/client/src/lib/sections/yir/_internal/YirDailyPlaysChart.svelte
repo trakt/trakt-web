@@ -4,7 +4,7 @@
   import { m } from "$lib/paraglide/messages";
   import { toHumanDayOfWeek } from "$lib/utils/formatting/date/toHumanDayOfWeek";
   import { toLocaleWeekdays } from "./toLocaleWeekdays.ts";
-  import { yirUnit } from "./yirUnit.ts";
+  import { toPluralMessage } from "$lib/utils/formatting/string/toPluralMessage.ts";
   import YirTooltip from "./YirTooltip.svelte";
 
   const { data }: { data: number[] } = $props();
@@ -21,7 +21,7 @@
 <BarChart data={chartData}>
   {#snippet tooltip({ value, label })}
     <YirTooltip
-      main="{value} {yirUnit(value, m.yir_unit_play, m.yir_unit_plays)}"
+      main="{value} {toPluralMessage(value, m.yir_unit_play, m.yir_unit_plays)}"
       sub={label}
     />
   {/snippet}

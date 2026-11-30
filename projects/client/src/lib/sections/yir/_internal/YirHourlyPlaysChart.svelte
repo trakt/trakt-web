@@ -5,7 +5,7 @@
   import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
   import { toHumanClockTime } from "$lib/utils/formatting/date/toHumanClockTime";
   import { toHumanHour } from "$lib/utils/formatting/date/toHumanHour";
-  import { yirUnit } from "./yirUnit.ts";
+  import { toPluralMessage } from "$lib/utils/formatting/string/toPluralMessage.ts";
   import { setHours } from "date-fns/setHours";
   import { setMinutes } from "date-fns/setMinutes";
   import YirTooltip from "./YirTooltip.svelte";
@@ -37,7 +37,7 @@
       locale,
     )}
     <YirTooltip
-      main="{value} {yirUnit(value, m.yir_unit_play, m.yir_unit_plays)}"
+      main="{value} {toPluralMessage(value, m.yir_unit_play, m.yir_unit_plays)}"
       sub="{start} - {end}"
     />
   {/snippet}
