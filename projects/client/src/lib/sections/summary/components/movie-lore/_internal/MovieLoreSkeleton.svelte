@@ -1,6 +1,7 @@
 <script lang="ts">
   import Skeleton from "$lib/components/skeleton/Skeleton.svelte";
   import RenderFor from "$lib/guards/RenderFor.svelte";
+  import RecapSkeletonLines from "../../_internal/RecapSkeletonLines.svelte";
 
   const LEAD_LINE_WIDTHS = ["100%", "92%", "58%"];
   const REST_LINE_WIDTHS = ["100%", "94%", "100%", "72%"];
@@ -19,20 +20,11 @@
   <Skeleton height="var(--ni-40)" radius="var(--border-radius-pill)" />
 
   <div class="skeleton-setup">
-    <div class="skeleton-lead">
-      {#each LEAD_LINE_WIDTHS as width, index (index)}
-        <div class="skeleton-lead-line">
-          <Skeleton {width} height="var(--ni-20)" />
-        </div>
-      {/each}
-    </div>
-    <div class="skeleton-rest">
-      {#each REST_LINE_WIDTHS as width, index (index)}
-        <div class="skeleton-rest-line">
-          <Skeleton {width} height="var(--ni-14)" />
-        </div>
-      {/each}
-    </div>
+    <RecapSkeletonLines
+      leadWidths={LEAD_LINE_WIDTHS}
+      restWidths={REST_LINE_WIDTHS}
+      isRestSpaced
+    />
   </div>
 
   <div class="skeleton-section">
@@ -60,13 +52,7 @@
           </div>
         {/each}
       </div>
-      <div class="skeleton-note">
-        {#each NOTE_LINE_WIDTHS as width, index (index)}
-          <div class="skeleton-rest-line">
-            <Skeleton {width} height="var(--ni-14)" />
-          </div>
-        {/each}
-      </div>
+      <RecapSkeletonLines restWidths={NOTE_LINE_WIDTHS} />
     </div>
   </div>
 </div>
@@ -83,24 +69,6 @@
       gap: var(--ni-10);
     }
 
-    .skeleton-lead-line {
-      display: flex;
-      align-items: center;
-      height: var(--ni-28);
-    }
-
-    .skeleton-rest {
-      display: flex;
-      flex-direction: column;
-      gap: var(--gap-xxs);
-    }
-
-    .skeleton-rest-line {
-      display: flex;
-      align-items: center;
-      height: var(--ni-22);
-    }
-
     .skeleton-section {
       display: flex;
       flex-direction: column;
@@ -114,11 +82,6 @@
       padding: var(--gap-m);
       border-radius: var(--border-radius-l);
       background: var(--recap-card-background);
-    }
-
-    .skeleton-note {
-      display: flex;
-      flex-direction: column;
     }
 
     .skeleton-answer {
