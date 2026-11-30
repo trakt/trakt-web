@@ -20,7 +20,7 @@
   import RecapStoryProgress from "./_internal/RecapStoryProgress.svelte";
   import RecapTab from "./_internal/RecapTab.svelte";
   import { toStoryProgress } from "./_internal/toStoryProgress.ts";
-  import { toRecapDuration } from "./toRecapDuration.ts";
+  import { toReadingTimeLabel } from "../_internal/toReadingTimeLabel.ts";
   import { useCaughtUpSeason } from "./useCaughtUpSeason.ts";
   import { useRecapSpoilerGuard } from "./useRecapSpoilerGuard.ts";
   import { useSeasonRecap } from "./useSeasonRecap.ts";
@@ -121,7 +121,7 @@
 
   const duration = $derived(
     $recap
-      ? toRecapDuration([
+      ? toReadingTimeLabel([
           $recap.summary,
           ...$recap.keyPoints,
           ...$recap.lines.map(({ text }) => text),

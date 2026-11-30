@@ -2,7 +2,7 @@ import type { MediaType } from '$lib/requests/models/MediaType.ts';
 import { movieLoreQuery } from '$lib/requests/queries/movies/movieLoreQuery.ts';
 import { showLoreQuery } from '$lib/requests/queries/shows/showLoreQuery.ts';
 import type { Observable } from 'rxjs';
-import { useRecapQuery } from '../recap/useRecapQuery.ts';
+import { useVipScopedQuery } from '../_internal/useVipScopedQuery.ts';
 
 type MediaLoreTarget = {
   slug: string;
@@ -10,7 +10,7 @@ type MediaLoreTarget = {
 };
 
 export function useMediaLore(target$: Observable<MediaLoreTarget>) {
-  const { isVip, result } = useRecapQuery({
+  const { isVip, result } = useVipScopedQuery({
     target$,
     toQuery: ({ target: { slug, type }, isVip }) =>
       type === 'movie'

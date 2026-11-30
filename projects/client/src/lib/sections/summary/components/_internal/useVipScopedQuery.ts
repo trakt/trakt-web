@@ -7,9 +7,9 @@ import {
   map,
   type Observable,
 } from 'rxjs';
-import { toRecapResult } from './toRecapResult.ts';
+import { toLoadedResult } from './toLoadedResult.ts';
 
-type RecapQueryProps<TTarget, TOutput, TError extends Error> = {
+type VipScopedQueryProps<TTarget, TOutput, TError extends Error> = {
   target$: Observable<TTarget>;
   toQuery: (props: {
     target: TTarget;
@@ -17,10 +17,11 @@ type RecapQueryProps<TTarget, TOutput, TError extends Error> = {
   }) => CreateQueryOptions<TOutput, TError>;
 };
 
-export function useRecapQuery<TTarget, TOutput, TError extends Error = Error>({
-  target$,
-  toQuery,
-}: RecapQueryProps<TTarget, TOutput, TError>) {
+export function useVipScopedQuery<
+  TTarget,
+  TOutput,
+  TError extends Error = Error,
+>({ target$, toQuery }: VipScopedQueryProps<TTarget, TOutput, TError>) {
   const { user } = useUser();
 
   const isVip = user.pipe(
@@ -36,6 +37,6 @@ export function useRecapQuery<TTarget, TOutput, TError extends Error = Error>({
 
   return {
     isVip,
-    result: query.pipe(map(toRecapResult), distinctUntilChanged()),
+    result: query.pipe(map(toLoadedResult), distinctUntilChanged()),
   };
 }
