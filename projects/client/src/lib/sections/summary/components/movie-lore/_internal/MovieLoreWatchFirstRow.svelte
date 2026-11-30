@@ -3,9 +3,9 @@
   import Link from "$lib/components/link/Link.svelte";
   import Skeleton from "$lib/components/skeleton/Skeleton.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
-  import CrossOriginImage from "$lib/features/image/components/CrossOriginImage.svelte";
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
+  import LorePoster from "../../_internal/LorePoster.svelte";
   import MovieLoreEpisodeCount from "./MovieLoreEpisodeCount.svelte";
   import MovieLoreTitleMenu from "./MovieLoreTitleMenu.svelte";
   import type { WatchFirstTitle } from "./WatchFirstTitle.ts";
@@ -22,11 +22,11 @@
 </script>
 
 <div class="trakt-movie-lore-watch-first-row">
-  <span class="row-poster" aria-hidden="true">
-    {#if item.poster}
-      <CrossOriginImage src={item.poster} alt="" />
-    {/if}
-  </span>
+  <LorePoster
+    src={item.poster}
+    width="var(--ni-40)"
+    radius="var(--border-radius-s)"
+  />
 
   <span class="row-text">
     <span class="row-title bold ellipsis">
@@ -79,22 +79,6 @@
     align-items: center;
     gap: var(--gap-s);
     min-height: var(--ni-60);
-
-    .row-poster {
-      flex-shrink: 0;
-      width: var(--ni-40);
-      aspect-ratio: 2 / 3;
-      border-radius: var(--border-radius-s);
-      background-color: var(--purple-800);
-      overflow: hidden;
-
-      :global(img) {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-    }
 
     .row-text {
       display: flex;

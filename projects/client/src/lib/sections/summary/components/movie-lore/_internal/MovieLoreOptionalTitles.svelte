@@ -1,9 +1,9 @@
 <script lang="ts">
   import CollapseIcon from "$lib/components/lists/section-list/CollapseIcon.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
-  import CrossOriginImage from "$lib/features/image/components/CrossOriginImage.svelte";
   import { toPluralMessage } from "$lib/utils/formatting/string/toPluralMessage.ts";
   import { Accordion } from "bits-ui";
+  import LorePoster from "../../_internal/LorePoster.svelte";
   import MovieLoreWatchFirstRow from "./MovieLoreWatchFirstRow.svelte";
   import type { WatchFirstTitle } from "./WatchFirstTitle.ts";
 
@@ -46,11 +46,12 @@
       <Accordion.Trigger class="optional-trigger">
         <span class="optional-stack" aria-hidden="true">
           {#each stack as title (title.key)}
-            <span class="optional-poster">
-              {#if title.item.poster}
-                <CrossOriginImage src={title.item.poster} alt="" />
-              {/if}
-            </span>
+            <LorePoster
+              src={title.item.poster}
+              width="var(--ni-28)"
+              radius="var(--ni-6)"
+              hasRing
+            />
           {/each}
         </span>
         <span class="optional-label bold">{label}</span>
@@ -117,25 +118,9 @@
     .optional-stack {
       display: flex;
       flex-shrink: 0;
-    }
 
-    .optional-poster {
-      width: var(--ni-28);
-      aspect-ratio: 2 / 3;
-      border-radius: var(--ni-6);
-      background-color: var(--purple-800);
-      box-shadow: 0 0 0 var(--border-thickness-s) var(--color-card-background);
-      overflow: hidden;
-
-      &:not(:first-child) {
+      :global(.trakt-lore-poster:not(:first-child)) {
         margin-inline-start: calc(-1 * var(--ni-10));
-      }
-
-      :global(img) {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
       }
     }
 
