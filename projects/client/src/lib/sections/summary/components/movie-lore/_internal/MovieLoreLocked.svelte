@@ -3,6 +3,7 @@
   import UpsellCta from "$lib/features/upsell/UpsellCta.svelte";
   import type { MediaType } from "$lib/requests/models/MediaType.ts";
   import type { MovieLore } from "$lib/requests/models/MovieLore.ts";
+  import { toLoreCopy } from "../toLoreCopy.ts";
   import { toLockedTease } from "./toLockedTease.ts";
 
   const PREVIEW_OPACITIES = [0.6, 0.4, 0.25];
@@ -14,6 +15,7 @@
   } = $props();
 
   const tease = $derived(locked ? toLockedTease(locked) : "");
+  const copy = $derived(toLoreCopy(type));
 </script>
 
 <div class="trakt-movie-lore-locked">
@@ -30,12 +32,8 @@
     {/each}
   </div>
 
-  <UpsellCta source={type === "movie" ? "movie-lore" : "show-lore"} title={m.tab_text_movie_lore_lore()}>
-    {hasEarlier
-      ? m.text_movie_lore_upsell_with_earlier()
-      : type === "movie"
-        ? m.text_movie_lore_upsell()
-        : m.text_show_lore_upsell()}
+  <UpsellCta source={copy.upsellSource} title={m.tab_text_movie_lore_lore()}>
+    {hasEarlier ? m.text_movie_lore_upsell_with_earlier() : copy.upsell()}
   </UpsellCta>
 </div>
 

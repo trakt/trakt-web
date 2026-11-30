@@ -13,6 +13,7 @@
   import MarkdownText from "$lib/sections/components/markdown/MarkdownText.svelte";
   import { toMediaImageUrl } from "$lib/utils/url/toMediaImageUrl.ts";
   import { Accordion } from "bits-ui";
+  import { toLoreCopy } from "../toLoreCopy.ts";
   import { isLoreFilmGuarded } from "./isLoreFilmGuarded.ts";
   import MovieLoreEpisodeCount from "./MovieLoreEpisodeCount.svelte";
   import MovieLoreTitleMenu from "./MovieLoreTitleMenu.svelte";
@@ -149,18 +150,12 @@
                   </div>
                   <span
                     class="timeline-reveal"
-                    title={entry.type === "show"
-                      ? m.tooltip_text_movie_lore_spoils_show()
-                      : m.tooltip_text_movie_lore_spoils_film()}
+                    title={toLoreCopy(entry.type).spoilerTooltip()}
                   >
                     <Button
-                      label={entry.type === "show"
-                        ? m.button_label_movie_lore_show_show_spoiler({
-                            title: entry.item.title,
-                          })
-                        : m.button_label_movie_lore_show_spoiler({
-                            title: entry.item.title,
-                          })}
+                      label={toLoreCopy(entry.type).revealLabel({
+                        title: entry.item.title,
+                      })}
                       style="outline"
                       color="default"
                       size="tag"

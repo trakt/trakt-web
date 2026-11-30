@@ -17,6 +17,7 @@
   import { MovieLoreTabs } from "./_internal/MovieLoreTabs.ts";
   import { toLoreHeroLabel } from "./_internal/toLoreHeroLabel.ts";
   import { toLoreShowKey } from "./_internal/toLoreShowKey.ts";
+  import { toLoreCopy } from "./toLoreCopy.ts";
   import { useMediaLore } from "./useMediaLore.ts";
 
   const { media, onClose }: {
@@ -88,9 +89,7 @@
         image={media.cover.url.medium}
         heading={m.header_movie_lore({ title: media.title })}
         label={$lore ? toLoreHeroLabel($lore) : undefined}
-        note={isMovie
-          ? m.text_movie_lore_no_spoilers()
-          : m.text_show_lore_no_spoilers()}
+        note={toLoreCopy(media.type).noSpoilers()}
         {duration}
       />
 
