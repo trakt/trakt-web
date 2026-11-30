@@ -13,6 +13,8 @@
   import type { MovieLoreBodyProps } from "./MovieLoreBodyProps.ts";
   import { MovieLoreTabs } from "./MovieLoreTabs.ts";
   import { toLoreProgress } from "./toLoreProgress.ts";
+  import { toLoreTitleState } from "./toLoreTitleState.ts";
+  import { toLoreTitles } from "./toLoreTitles.ts";
 
   const {
     lore,
@@ -26,7 +28,6 @@
   const watchedIdsStore = useWatchedMovieIds();
   const watchedIds = $derived($watchedIdsStore ?? new Set<number>());
 
-  const mustWatchShows = $derived(lore.watchFirst?.shows ?? []);
   const watchedShowIdsStore = useWatchedShowIds(
     untrack(() => toLoreShows(lore)),
   );
@@ -36,25 +37,27 @@
     $watchedIdsStore == null || $watchedShowIdsStore == null,
   );
 
-  const mustWatchIds = $derived(
-    new Set(lore.watchFirst?.movies.map(({ id }) => id)),
-  );
-  const mustWatchShowIds = $derived(
-    new Set(mustWatchShows.map(({ id }) => id)),
-  );
-
-  const progress = $derived(
-    toLoreProgress({
-      earlier: lore.earlier,
-      mustWatchIds,
+  const titleState = $derived(
+    toLoreTitleState({
+      watchFirst: lore.watchFirst,
       watchedIds,
-      mustWatchShows,
       watchedShowIds,
     }),
   );
 
+  const titles = $derived(
+    toLoreTitles({
+      watchFirst: lore.watchFirst,
+      earlier: lore.earlier,
+      previouslyShows: lore.previouslyShows,
+      state: titleState,
+    }),
+  );
+
+  const progress = $derived(toLoreProgress(titles));
+
   const hasProgress = $derived(
-    lore.earlier.length > 0 || mustWatchShows.length > 0,
+    lore.earlier.length > 0 || titles.mustWatchShows.length > 0,
   );
 
   const isProgressShown = $derived(
@@ -64,26 +67,13 @@
 
 {#snippet setupView()}
   <div class="lore-panel">
-    <MovieLoreSetupTab
-      {lore}
-      {watchedIds}
-      {watchedShowIds}
-      {isHistoryLoading}
-    />
+    <MovieLoreSetupTab {lore} {titles} {isHistoryLoading} />
   </div>
 {/snippet}
 
 {#snippet loreView()}
   <div class="lore-panel">
-    <MovieLoreLoreTab
-      {lore}
-      {media}
-      {mustWatchIds}
-      {watchedIds}
-      {mustWatchShowIds}
-      {watchedShowIds}
-      {onReveal}
-    />
+    <MovieLoreLoreTab {lore} {media} {titleState} {onReveal} />
   </div>
 {/snippet}
 

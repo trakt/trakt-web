@@ -2,6 +2,8 @@ import type { LoreMovie } from '$lib/requests/models/LoreMovie.ts';
 import type { LoreShow } from '$lib/requests/models/LoreShow.ts';
 import { describe, expect, it } from 'vitest';
 import { toLoreProgress } from './toLoreProgress.ts';
+import { toLoreTitleState } from './toLoreTitleState.ts';
+import { toLoreTitles } from './toLoreTitles.ts';
 
 function movie(id: number): LoreMovie {
   return {
@@ -25,9 +27,39 @@ function show(id: number): LoreShow {
 
 const EARLIER = [movie(1), movie(2), movie(3), movie(4)];
 
+function progressOf({
+  earlier,
+  mustWatchIds,
+  watchedIds,
+  mustWatchShows = [],
+  watchedShowIds = new Set<number>(),
+}: {
+  earlier: ReadonlyArray<LoreMovie>;
+  mustWatchIds: ReadonlySet<number>;
+  watchedIds: ReadonlySet<number>;
+  mustWatchShows?: ReadonlyArray<LoreShow>;
+  watchedShowIds?: ReadonlySet<number>;
+}) {
+  const watchFirst = {
+    verdict: 'required' as const,
+    note: '',
+    movies: [...mustWatchIds].map(movie),
+    shows: [...mustWatchShows],
+  };
+
+  return toLoreProgress(
+    toLoreTitles({
+      watchFirst,
+      earlier: [...earlier],
+      previouslyShows: [],
+      state: toLoreTitleState({ watchFirst, watchedIds, watchedShowIds }),
+    }),
+  );
+}
+
 describe('util: toLoreProgress', () => {
   it('should split the earlier films into must-watch and optional', () => {
-    const progress = toLoreProgress({
+    const progress = progressOf({
       earlier: EARLIER,
       mustWatchIds: new Set([2, 4]),
       watchedIds: new Set(),
@@ -38,7 +70,7 @@ describe('util: toLoreProgress', () => {
   });
 
   it('should count what the viewer has seen in each group', () => {
-    const progress = toLoreProgress({
+    const progress = progressOf({
       earlier: EARLIER,
       mustWatchIds: new Set([2, 4]),
       watchedIds: new Set([1, 2, 99]),
@@ -57,7 +89,7 @@ describe('util: toLoreProgress', () => {
   });
 
   it('should list the must-watch films that are not seen yet in release order', () => {
-    const progress = toLoreProgress({
+    const progress = progressOf({
       earlier: EARLIER,
       mustWatchIds: new Set([1, 3, 4]),
       watchedIds: new Set([3]),
@@ -67,7 +99,7 @@ describe('util: toLoreProgress', () => {
   });
 
   it('should have nothing left once every must-watch film is seen', () => {
-    const progress = toLoreProgress({
+    const progress = progressOf({
       earlier: EARLIER,
       mustWatchIds: new Set([1]),
       watchedIds: new Set([1]),
@@ -77,7 +109,7 @@ describe('util: toLoreProgress', () => {
   });
 
   it('should treat every film as optional without must-watch films', () => {
-    const progress = toLoreProgress({
+    const progress = progressOf({
       earlier: EARLIER,
       mustWatchIds: new Set(),
       watchedIds: new Set([1]),
@@ -88,7 +120,7 @@ describe('util: toLoreProgress', () => {
   });
 
   it('should ignore must-watch ids that are not earlier films', () => {
-    const progress = toLoreProgress({
+    const progress = progressOf({
       earlier: EARLIER,
       mustWatchIds: new Set([99]),
       watchedIds: new Set(),
@@ -99,7 +131,7 @@ describe('util: toLoreProgress', () => {
 
   it('should handle a movie without earlier films', () => {
     expect(
-      toLoreProgress({
+      progressOf({
         earlier: [],
         mustWatchIds: new Set(),
         watchedIds: new Set([1]),
@@ -112,7 +144,7 @@ describe('util: toLoreProgress', () => {
   });
 
   it('should count the must-watch shows after the must-watch films', () => {
-    const progress = toLoreProgress({
+    const progress = progressOf({
       earlier: EARLIER,
       mustWatchIds: new Set([2]),
       watchedIds: new Set([2]),
@@ -133,7 +165,7 @@ describe('util: toLoreProgress', () => {
   });
 
   it('should not read a watched film as a watched show with the same id', () => {
-    const progress = toLoreProgress({
+    const progress = progressOf({
       earlier: [],
       mustWatchIds: new Set(),
       watchedIds: new Set([5]),
@@ -146,7 +178,7 @@ describe('util: toLoreProgress', () => {
   });
 
   it('should keep the shows out of the films left for the watchlist', () => {
-    const progress = toLoreProgress({
+    const progress = progressOf({
       earlier: EARLIER,
       mustWatchIds: new Set([1]),
       watchedIds: new Set(),
@@ -164,11 +196,11 @@ describe('util: toLoreProgress', () => {
     };
 
     expect(
-      toLoreProgress({
+      progressOf({
         ...input,
         mustWatchShows: [],
         watchedShowIds: new Set(),
       }),
-    ).to.deep.equal(toLoreProgress(input));
+    ).to.deep.equal(progressOf(input));
   });
 });

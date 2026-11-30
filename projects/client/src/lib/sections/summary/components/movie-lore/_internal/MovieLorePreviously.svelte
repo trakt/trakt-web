@@ -16,40 +16,23 @@
   import { Accordion } from "bits-ui";
   import { toLoreCopy } from "../toLoreCopy.ts";
   import { isLoreFilmGuarded } from "./isLoreFilmGuarded.ts";
+  import type { LoreTitleState } from "./LoreTitleState.ts";
   import MovieLoreEpisodeCount from "./MovieLoreEpisodeCount.svelte";
   import MovieLoreTitleMenu from "./MovieLoreTitleMenu.svelte";
   import { toLorePreviously } from "./toLorePreviously.ts";
   import { useTimelineOpenState } from "../../_internal/useTimelineOpenState.svelte.ts";
 
-  const {
-    previously,
-    previouslyShows,
-    media,
-    mustWatchIds,
-    watchedIds,
-    mustWatchShowIds,
-    watchedShowIds,
-    onReveal,
-  }: {
+  const { previously, previouslyShows, media, titleState, onReveal }: {
     previously: MovieLore["previously"];
     previouslyShows: MovieLore["previouslyShows"];
     media: Pick<MovieEntry | ShowEntry, "id" | "title" | "type">;
-    mustWatchIds: ReadonlySet<number>;
-    watchedIds: ReadonlySet<number>;
-    mustWatchShowIds: ReadonlySet<number>;
-    watchedShowIds: ReadonlySet<number>;
+    titleState: LoreTitleState;
     onReveal: () => void;
   } = $props();
 
   const entries = $derived(toLorePreviously({ previously, previouslyShows }));
 
   type Entry = (typeof entries)[number];
-
-  const isSeen = ({ type, item }: Entry) =>
-    (type === "movie" ? watchedIds : watchedShowIds).has(item.id);
-
-  const isMustWatch = ({ type, item }: Entry) =>
-    (type === "movie" ? mustWatchIds : mustWatchShowIds).has(item.id);
 
   const mediaPoster = $derived(
     toMediaImageUrl({
@@ -67,7 +50,7 @@
   const isGuarded = (entry: Entry) =>
     isLoreFilmGuarded({
       isSpoilerHidden: $isSpoilerHidden,
-      isWatched: isSeen(entry),
+      isWatched: titleState.isSeen(entry),
       isRevealed: revealed.has(entry.key),
     });
 
@@ -92,7 +75,7 @@
     {#if entry.type === "show"}
       <MovieLoreEpisodeCount show={entry.item} />
     {/if}
-    {#if isMustWatch(entry) && !isSeen(entry)}
+    {#if titleState.isMustWatch(entry) && !titleState.isSeen(entry)}
       <StemTag
         --color-background-stem-tag="var(--color-background-purple)"
         text={m.tag_text_movie_lore_must_watch()}
@@ -126,7 +109,7 @@
             {#if entry.item.poster}
               <CrossOriginImage src={entry.item.poster} alt="" />
             {/if}
-            {#if isSeen(entry)}
+            {#if titleState.isSeen(entry)}
               <span class="timeline-tick">
                 <IndicatorTag indicator="watched" />
               </span>

@@ -9,37 +9,20 @@
   import MovieLoreUpNext from "./MovieLoreUpNext.svelte";
   import MovieLoreWatchFirstRow from "./MovieLoreWatchFirstRow.svelte";
   import { toLoreAnswerLabel } from "./toLoreAnswerLabel.ts";
+  import type { toLoreTitles } from "./toLoreTitles.ts";
   import { toWatchFirstTitles } from "./toWatchFirstTitles.ts";
 
-  const {
-    watchFirst,
-    earlier,
-    previouslyShows,
-    watchedIds,
-    watchedShowIds,
-    isLoading,
-  }: {
+  const { watchFirst, titles, isLoading }: {
     watchFirst: NonNullable<MovieLore["watchFirst"]>;
-    earlier: MovieLore["earlier"];
-    previouslyShows: MovieLore["previouslyShows"];
-    watchedIds: ReadonlySet<number>;
-    watchedShowIds: ReadonlySet<number>;
+    titles: ReturnType<typeof toLoreTitles>;
     isLoading: boolean;
   } = $props();
 
   const { isAuthorized } = useAuth();
 
-  const titles = $derived(
-    toWatchFirstTitles({
-      watchFirst,
-      earlier,
-      previouslyShows,
-      watchedIds,
-      watchedShowIds,
-    }),
+  const { mustWatch, optional, seenCount, nextUp } = $derived(
+    toWatchFirstTitles(titles),
   );
-
-  const { mustWatch, optional, seenCount, nextUp } = $derived(titles);
 
   const hasShows = $derived(
     [...mustWatch, ...optional].some((title) => title.type === "show"),

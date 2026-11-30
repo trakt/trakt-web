@@ -6,23 +6,13 @@
   import RecapKeyMoments from "../../_internal/RecapKeyMoments.svelte";
   import RecapSource from "../../_internal/RecapSource.svelte";
   import { toLoreCopy } from "../toLoreCopy.ts";
+  import type { LoreTitleState } from "./LoreTitleState.ts";
   import MovieLorePreviously from "./MovieLorePreviously.svelte";
 
-  const {
-    lore,
-    media,
-    mustWatchIds,
-    watchedIds,
-    mustWatchShowIds,
-    watchedShowIds,
-    onReveal,
-  }: {
+  const { lore, media, titleState, onReveal }: {
     lore: MovieLore;
     media: Pick<MovieEntry | ShowEntry, "id" | "title" | "type">;
-    mustWatchIds: ReadonlySet<number>;
-    watchedIds: ReadonlySet<number>;
-    mustWatchShowIds: ReadonlySet<number>;
-    watchedShowIds: ReadonlySet<number>;
+    titleState: LoreTitleState;
     onReveal: () => void;
   } = $props();
 
@@ -50,10 +40,7 @@
       previously={lore.previously}
       previouslyShows={lore.previouslyShows}
       {media}
-      {mustWatchIds}
-      {watchedIds}
-      {mustWatchShowIds}
-      {watchedShowIds}
+      {titleState}
       {onReveal}
     />
   {/if}

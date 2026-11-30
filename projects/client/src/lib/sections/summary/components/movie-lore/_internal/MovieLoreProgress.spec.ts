@@ -6,6 +6,8 @@ import { screen } from '@testing-library/svelte';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import MovieLoreProgress from './MovieLoreProgress.svelte';
 import { toLoreProgress } from './toLoreProgress.ts';
+import { toLoreTitleState } from './toLoreTitleState.ts';
+import { toLoreTitles } from './toLoreTitles.ts';
 
 function movie(id: number): LoreMovie {
   return {
@@ -42,13 +44,21 @@ function progressFor({
   mustWatchShows?: ReadonlyArray<LoreShow>;
   watchedShowIds?: ReadonlySet<number>;
 }) {
-  return toLoreProgress({
-    earlier,
-    mustWatchIds: new Set(mustWatchIds),
-    watchedIds,
-    mustWatchShows,
-    watchedShowIds,
-  });
+  const watchFirst = {
+    verdict: 'required' as const,
+    note: '',
+    movies: mustWatchIds.map(movie),
+    shows: [...mustWatchShows],
+  };
+
+  return toLoreProgress(
+    toLoreTitles({
+      watchFirst,
+      earlier: [...earlier],
+      previouslyShows: [],
+      state: toLoreTitleState({ watchFirst, watchedIds, watchedShowIds }),
+    }),
+  );
 }
 
 describe('MovieLoreProgress', () => {
