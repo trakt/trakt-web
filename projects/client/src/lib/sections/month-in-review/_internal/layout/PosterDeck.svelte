@@ -82,9 +82,10 @@
     @include for-tablet-sm-and-below {
       --spread: 0.45;
       --shift: 23cqi;
-    }
 
-    @include for-mobile {
+      justify-self: center;
+      width: 100%;
+      max-width: var(--ni-480);
       height: auto;
       min-height: 0;
       aspect-ratio: 1;
