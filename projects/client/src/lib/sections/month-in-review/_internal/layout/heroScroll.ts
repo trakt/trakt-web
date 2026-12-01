@@ -1,3 +1,5 @@
+const STACKED_DEAL_START = 0.6;
+
 const isStacked = (node: HTMLElement) =>
   getComputedStyle(node).getPropertyValue('--hero-scroll-mode').trim() ===
   'stacked';
@@ -46,7 +48,10 @@ export function heroScroll(node: HTMLElement, isStatic: boolean) {
 
     node.style.setProperty(
       state.isStacked ? '--deal' : '--p',
-      progress.toFixed(3),
+      (state.isStacked
+        ? STACKED_DEAL_START + (1 - STACKED_DEAL_START) * progress
+        : progress
+      ).toFixed(3),
     );
   };
 
