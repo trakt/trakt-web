@@ -2301,6 +2301,8 @@
   "text_list_public_info": "La liste sera visible par tous les utilisateurs.",
   "text_lists_item_limit_reached_free": "Vos listes sont pleines : votre forfait permet {limit} éléments sur l'ensemble des listes. VIP augmente cette limite.",
   "text_lists_item_limit_reached_vip": "Vos listes sont pleines : elles contiennent {limit} éléments sur l'ensemble des listes.",
+  "text_living_poster_reduced_motion": "Les affiches animées restent immobiles lorsque la réduction des mouvements est activée.",
+  "text_living_poster_unavailable": "Ce titre n'a pas encore d'affiche animée.",
   "text_location": "Localisation",
   "text_login_failed_message": "Vérifiez votre connexion et réessayez.",
   "text_login_failed_title": "Impossible de lancer la connexion",

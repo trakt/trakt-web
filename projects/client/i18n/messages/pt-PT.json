@@ -2301,6 +2301,8 @@
   "text_list_public_info": "Todos os utilizadores podem ver esta lista.",
   "text_lists_item_limit_reached_free": "Atingiste o limite de {limit} itens no conjunto das tuas listas. O VIP aumenta esse limite.",
   "text_lists_item_limit_reached_vip": "Atingiste o limite de {limit} itens no conjunto das tuas listas.",
+  "text_living_poster_reduced_motion": "Os pôsteres animados ficam estáticos quando a redução de movimento está ativada.",
+  "text_living_poster_unavailable": "Este título ainda não tem um pôster animado.",
   "text_location": "Localização",
   "text_login_failed_message": "Verifica a tua ligação e tenta novamente.",
   "text_login_failed_title": "Não foi possível iniciar sessão",

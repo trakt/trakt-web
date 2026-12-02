@@ -2301,6 +2301,8 @@
   "text_list_public_info": "Η λίστα θα είναι ορατή σε όλους τους χρήστες.",
   "text_lists_item_limit_reached_free": "Οι λίστες σας γέμισαν: το πρόγραμμά σας υποστηρίζει {limit} στοιχεία σε όλες τις λίστες. Το VIP αυξάνει αυτό το όριο.",
   "text_lists_item_limit_reached_vip": "Οι λίστες σας γέμισαν: περιέχουν {limit} στοιχεία σε όλες τις λίστες.",
+  "text_living_poster_reduced_motion": "Οι ζωντανές αφίσες παραμένουν στατικές όταν είναι ενεργοποιημένη η μείωση κίνησης.",
+  "text_living_poster_unavailable": "Αυτός ο τίτλος δεν έχει ακόμη ζωντανή αφίσα.",
   "text_location": "Τοποθεσία",
   "text_login_failed_message": "Ελέγξτε τη σύνδεσή σας και προσπαθήστε ξανά.",
   "text_login_failed_title": "Δεν ήταν δυνατή η έναρξη σύνδεσης",

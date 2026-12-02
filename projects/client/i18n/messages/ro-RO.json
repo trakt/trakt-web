@@ -2301,6 +2301,8 @@
   "text_list_public_info": "Lista va fi vizibilă pentru toți utilizatorii.",
   "text_lists_item_limit_reached_free": "Listele tale sunt pline: planul tău permite {limit} elemente în toate listele. VIP mărește această limită.",
   "text_lists_item_limit_reached_vip": "Listele tale sunt pline: conțin {limit} elemente în toate listele.",
+  "text_living_poster_reduced_motion": "Posterele animate rămân statice când reducerea mișcării este activată.",
+  "text_living_poster_unavailable": "Acest titlu nu are încă un poster animat.",
   "text_location": "Locație",
   "text_login_failed_message": "Verifică-ți conexiunea și încearcă din nou.",
   "text_login_failed_title": "Nu s-a putut începe autentificarea",

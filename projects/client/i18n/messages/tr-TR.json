@@ -2301,6 +2301,8 @@
   "text_list_public_info": "Liste tüm kullanıcılara görünür olacaktır.",
   "text_lists_item_limit_reached_free": "Listeleriniz dolu: planınız tüm listeler genelinde {limit} öge barındırır. VIP bu limiti artırır.",
   "text_lists_item_limit_reached_vip": "Listeleriniz dolu: tüm listeler genelinde {limit} öge barındırıyorlar.",
+  "text_living_poster_reduced_motion": "Canlı afişler, Hareketi Azalt açıkken hareketsiz kalır.",
+  "text_living_poster_unavailable": "Bu yapımın henüz canlı afişi yok.",
   "text_location": "Konum",
   "text_login_failed_message": "Bağlantınızı kontrol edin ve tekrar deneyin.",
   "text_login_failed_title": "Oturum açma başlatılamadı",

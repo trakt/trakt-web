@@ -2301,6 +2301,8 @@
   "text_list_public_info": "List will be visible to all users.",
   "text_lists_item_limit_reached_free": "Your lists are full: your plan holds {limit} items across all lists. VIP raises that limit.",
   "text_lists_item_limit_reached_vip": "Your lists are full: they hold {limit} items across all lists.",
+  "text_living_poster_reduced_motion": "Living posters stay still when reduced motion is on.",
+  "text_living_poster_unavailable": "This title has no living poster yet.",
   "text_location": "Location",
   "text_login_failed_message": "Check your connection and try again.",
   "text_login_failed_title": "Couldn't start sign in",

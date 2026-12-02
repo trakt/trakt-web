@@ -2301,6 +2301,8 @@
   "text_list_public_info": "Списъкът ще бъде видим за всички потребители.",
   "text_lists_item_limit_reached_free": "Списъците ви са пълни: планът ви побира {limit} елемента във всички списъци. VIP увеличава този лимит.",
   "text_lists_item_limit_reached_vip": "Списъците ви са пълни: те съдържат {limit} елемента във всички списъци.",
+  "text_living_poster_reduced_motion": "Живите постери остават статични, когато е включено намаляването на движението.",
+  "text_living_poster_unavailable": "Това заглавие все още няма жив постер.",
   "text_location": "Местоположение",
   "text_login_failed_message": "Проверете връзката си и опитайте отново.",
   "text_login_failed_title": "Неуспешно стартиране на влизане",

@@ -2301,6 +2301,8 @@
   "text_list_public_info": "Lijst is zichtbaar voor alle gebruikers.",
   "text_lists_item_limit_reached_free": "Je lijsten zijn vol: je abonnement biedt ruimte voor {limit} items over alle lijsten. VIP verhoogt die limiet.",
   "text_lists_item_limit_reached_vip": "Je lijsten zijn vol: ze bevatten {limit} items over alle lijsten.",
+  "text_living_poster_reduced_motion": "Living posters blijven stilstaan wanneer verminderde beweging is ingeschakeld.",
+  "text_living_poster_unavailable": "Deze titel heeft nog geen living poster.",
   "text_location": "Locatie",
   "text_login_failed_message": "Controleer je verbinding en probeer het opnieuw.",
   "text_login_failed_title": "Kon niet aanmelden starten",

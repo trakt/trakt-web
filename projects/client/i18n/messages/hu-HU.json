@@ -2301,6 +2301,8 @@
   "text_list_public_info": "A lista minden felhasználó számára látható lesz.",
   "text_lists_item_limit_reached_free": "A listáid megteltek: a csomagod összesen {limit} elemet engedélyez az összes listán. A VIP növeli ezt a korlátot.",
   "text_lists_item_limit_reached_vip": "A listáid megteltek: összesen {limit} elemet tartalmaznak az összes listán.",
+  "text_living_poster_reduced_motion": "Az élő poszterek mozdulatlanok maradnak, ha a csökkentett mozgás be van kapcsolva.",
+  "text_living_poster_unavailable": "Ehhez a címhez még nincs élő poszter.",
   "text_location": "Hely",
   "text_login_failed_message": "Ellenőrizze az internetkapcsolatát, majd próbálja újra.",
   "text_login_failed_title": "Nem sikerült elindítani a bejelentkezést",

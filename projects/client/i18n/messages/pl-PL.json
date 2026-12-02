@@ -2301,6 +2301,8 @@
   "text_list_public_info": "Lista będzie widoczna dla wszystkich użytkowników.",
   "text_lists_item_limit_reached_free": "Twoje listy są pełne: Twój plan obejmuje łącznie {limit} pozycji na wszystkich listach. VIP zwiększa ten limit.",
   "text_lists_item_limit_reached_vip": "Twoje listy są pełne: zawierają łącznie {limit} pozycji na wszystkich listach.",
+  "text_living_poster_reduced_motion": "Żywe plakaty pozostają nieruchome, gdy włączona jest redukcja ruchu.",
+  "text_living_poster_unavailable": "Ten tytuł nie ma jeszcze żywego plakatu.",
   "text_location": "Lokalizacja",
   "text_login_failed_message": "Sprawdź połączenie i spróbuj ponownie.",
   "text_login_failed_title": "Nie można rozpocząć logowania",

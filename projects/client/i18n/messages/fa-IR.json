@@ -2301,6 +2301,8 @@
   "text_list_public_info": "لیست برای همه کاربران قابل مشاهده خواهد بود.",
   "text_lists_item_limit_reached_free": "فهرست‌های شما پر شده‌اند: طرح شما در تمام فهرست‌ها گنجایش {limit} مورد را دارد. VIP این محدودیت را افزایش می‌دهد.",
   "text_lists_item_limit_reached_vip": "فهرست‌های شما پر شده‌اند: آن‌ها در تمام فهرست‌ها گنجایش {limit} مورد را دارند.",
+  "text_living_poster_reduced_motion": "پوسترهای زنده وقتی کاهش حرکت روشن است، ثابت می‌مانند.",
+  "text_living_poster_unavailable": "این عنوان هنوز پوستر زنده ندارد.",
   "text_location": "مکان",
   "text_login_failed_message": "اتصال خود را بررسی کرده و دوباره امتحان کنید.",
   "text_login_failed_title": "امکان شروع ورود به سیستم وجود ندارد",

@@ -2301,6 +2301,8 @@
   "text_list_public_info": "このリストはすべてのユーザーに表示されます。",
   "text_lists_item_limit_reached_free": "リストが上限に達しました：ご利用のプランではすべてのリスト合計で{limit}件まで登録できます。VIPなら上限を引き上げられます。",
   "text_lists_item_limit_reached_vip": "リストが上限に達しました：すべてのリスト合計で{limit}件まで登録できます。",
+  "text_living_poster_reduced_motion": "「視覚効果を減らす」がオンの場合、リビングポスターは静止したままになります。",
+  "text_living_poster_unavailable": "この作品にはまだリビングポスターがありません。",
   "text_location": "所在地",
   "text_login_failed_message": "接続を確認して、もう一度お試しください。",
   "text_login_failed_title": "ログインを開始できませんでした",

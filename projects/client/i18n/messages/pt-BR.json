@@ -2301,6 +2301,8 @@
   "text_list_public_info": "A lista estará visível para todos os usuários.",
   "text_lists_item_limit_reached_free": "Suas listas estão cheias: seu plano comporta {limit} itens em todas as listas. O VIP aumenta esse limite.",
   "text_lists_item_limit_reached_vip": "Suas listas estão cheias: elas comportam {limit} itens em todas as listas.",
+  "text_living_poster_reduced_motion": "Os pôsteres animados ficam estáticos quando a redução de movimento está ativada.",
+  "text_living_poster_unavailable": "Este título ainda não tem um pôster animado.",
   "text_location": "Localização",
   "text_login_failed_message": "Verifique sua conexão e tente novamente.",
   "text_login_failed_title": "Não foi possível iniciar o login",

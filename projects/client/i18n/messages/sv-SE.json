@@ -2301,6 +2301,8 @@
   "text_list_public_info": "Listan kommer att vara synlig för alla användare.",
   "text_lists_item_limit_reached_free": "Dina listor är fulla: ditt abonnemang rymmer {limit} objekt över alla listor. VIP höjer den gränsen.",
   "text_lists_item_limit_reached_vip": "Dina listor är fulla: de rymmer {limit} objekt över alla listor.",
+  "text_living_poster_reduced_motion": "Levande affischer står stilla när minskad rörelse är på.",
+  "text_living_poster_unavailable": "Den här titeln har ingen levande affisch ännu.",
   "text_location": "Plats",
   "text_login_failed_message": "Kontrollera din anslutning och försök igen.",
   "text_login_failed_title": "Kunde inte starta inloggning",

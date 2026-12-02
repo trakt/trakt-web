@@ -2301,6 +2301,8 @@
   "text_list_public_info": "Listen vil være synlig for alle brugere.",
   "text_lists_item_limit_reached_free": "Dine lister er fulde: Dit abonnement har plads til {limit} elementer på tværs af alle lister. VIP hæver den grænse.",
   "text_lists_item_limit_reached_vip": "Dine lister er fulde: De har plads til {limit} elementer på tværs af alle lister.",
+  "text_living_poster_reduced_motion": "Levende plakater forbliver stillestående, når reduceret bevægelse er slået til.",
+  "text_living_poster_unavailable": "Denne titel har endnu ingen levende plakat.",
   "text_location": "Sted",
   "text_login_failed_message": "Tjek din forbindelse, og prøv igen.",
   "text_login_failed_title": "Kunne ikke starte login",

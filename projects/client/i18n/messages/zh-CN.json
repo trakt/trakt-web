@@ -2301,6 +2301,8 @@
   "text_list_public_info": "列表将对所有用户可见。",
   "text_lists_item_limit_reached_free": "您的列表已满：当前方案在所有列表中最多容纳 {limit} 个项目。升级 VIP 可提升该上限。",
   "text_lists_item_limit_reached_vip": "您的列表已满：所有列表中总计已达 {limit} 个项目。",
+  "text_living_poster_reduced_motion": "开启“减弱动态效果”后，动态海报将保持静止。",
+  "text_living_poster_unavailable": "此作品暂无动态海报。",
   "text_location": "位置",
   "text_login_failed_message": "请检查您的网络连接，然后重试。",
   "text_login_failed_title": "无法开始登录",

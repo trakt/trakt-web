@@ -2301,6 +2301,8 @@
   "text_list_public_info": "Die Liste wird für alle Benutzer sichtbar sein.",
   "text_lists_item_limit_reached_free": "Deine Listen sind voll: Dein Tarif umfasst {limit} Einträge über alle Listen hinweg. VIP erhöht dieses Limit.",
   "text_lists_item_limit_reached_vip": "Deine Listen sind voll: Sie fassen {limit} Einträge über alle Listen hinweg.",
+  "text_living_poster_reduced_motion": "Living Poster bleiben unbewegt, wenn „Bewegung reduzieren“ aktiviert ist.",
+  "text_living_poster_unavailable": "Dieser Titel hat noch kein Living Poster.",
   "text_location": "Standort",
   "text_login_failed_message": "Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
   "text_login_failed_title": "Anmeldung konnte nicht gestartet werden",

@@ -2301,6 +2301,8 @@
   "text_list_public_info": "La llista serà visible per a tots els usuaris.",
   "text_lists_item_limit_reached_free": "Les teves llistes estan plenes: el teu pla admet {limit} elements entre totes les llistes. VIP augmenta aquest límit.",
   "text_lists_item_limit_reached_vip": "Les teves llistes estan plenes: contenen {limit} elements entre totes les llistes.",
+  "text_living_poster_reduced_motion": "Els pòsters animats es mantenen immòbils quan la reducció de moviment està activada.",
+  "text_living_poster_unavailable": "Aquest títol encara no té cap pòster animat.",
   "text_location": "Ubicació",
   "text_login_failed_message": "Comprova la teva connexió i torna-ho a intentar.",
   "text_login_failed_title": "No s'ha pogut iniciar la sessió",

@@ -2301,6 +2301,8 @@
   "text_list_public_info": "ستكون القائمة مرئية لجميع المستخدمين.",
   "text_lists_item_limit_reached_free": "قوائمك ممتلئة: تتسع خطتك لـ {limit} عنصرًا عبر جميع القوائم. اشتراك VIP يرفع هذا الحد.",
   "text_lists_item_limit_reached_vip": "قوائمك ممتلئة: إنها تتسع لـ {limit} عنصرًا عبر جميع القوائم.",
+  "text_living_poster_reduced_motion": "تظل الملصقات الحية ثابتة عند تفعيل تقليل الحركة.",
+  "text_living_poster_unavailable": "لا يتوفر لهذا العنوان ملصق حي بعد.",
   "text_location": "الموقع",
   "text_login_failed_message": "تحقق من اتصالك وحاول مرة أخرى.",
   "text_login_failed_title": "تعذر بدء تسجيل الدخول",

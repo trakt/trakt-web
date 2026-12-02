@@ -2301,6 +2301,8 @@
   "text_list_public_info": "Список буде видно всім користувачам.",
   "text_lists_item_limit_reached_free": "Ваші списки заповнено: ваш план вміщує {limit} елементів у всіх списках. VIP збільшує цей ліміт.",
   "text_lists_item_limit_reached_vip": "Ваші списки заповнено: вони містять {limit} елементів у всіх списках.",
+  "text_living_poster_reduced_motion": "Живі постери залишаються нерухомими, коли ввімкнено зменшення руху.",
+  "text_living_poster_unavailable": "Цей тайтл ще не має живого постера.",
   "text_location": "Місцезнаходження",
   "text_login_failed_message": "Перевірте своє з'єднання та спробуйте ще раз.",
   "text_login_failed_title": "Не вдалося розпочати вхід",

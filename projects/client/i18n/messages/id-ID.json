@@ -2301,6 +2301,8 @@
   "text_list_public_info": "Daftar akan terlihat oleh semua pengguna.",
   "text_lists_item_limit_reached_free": "Daftar Anda sudah penuh: paket Anda menampung {limit} item di semua daftar. VIP menaikkan batas tersebut.",
   "text_lists_item_limit_reached_vip": "Daftar Anda sudah penuh: menampung {limit} item di semua daftar.",
+  "text_living_poster_reduced_motion": "Living poster tidak bergerak saat pengurangan gerakan aktif.",
+  "text_living_poster_unavailable": "Judul ini belum memiliki living poster.",
   "text_location": "Lokasi",
   "text_login_failed_message": "Periksa koneksi Anda dan coba lagi.",
   "text_login_failed_title": "Gagal memulai masuk",

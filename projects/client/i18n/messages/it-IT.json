@@ -2301,6 +2301,8 @@
   "text_list_public_info": "La lista sarà visibile a tutti gli utenti.",
   "text_lists_item_limit_reached_free": "Le tue liste sono piene: il tuo piano include {limit} elementi tra tutte le liste. VIP aumenta questo limite.",
   "text_lists_item_limit_reached_vip": "Le tue liste sono piene: contengono {limit} elementi tra tutte le liste.",
+  "text_living_poster_reduced_motion": "I poster animati rimangono statici quando la riduzione del movimento è attiva.",
+  "text_living_poster_unavailable": "Questo titolo non ha ancora un poster animato.",
   "text_location": "Posizione",
   "text_login_failed_message": "Controlla la tua connessione e riprova.",
   "text_login_failed_title": "Impossibile avviare l'accesso",
