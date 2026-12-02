@@ -11144,6 +11144,14 @@
       "default": "Tilt your phone to move the poster",
       "description": "Aria-label and tooltip for the small button on a living poster that asks for access to the phone's motion sensors, so the poster can follow how the phone is tilted. Shown on touch devices that need the person's permission first."
     },
+    "text_living_poster_unavailable": {
+      "default": "This title has no living poster yet.",
+      "description": "Short line shown over the still poster on the full-screen living poster page when the title has no living poster, or the person cannot see living posters."
+    },
+    "text_living_poster_reduced_motion": {
+      "default": "Living posters stay still when reduced motion is on.",
+      "description": "Short line shown over the still poster on the full-screen living poster page when the device asks for reduced motion, so the poster is not animated."
+    },
     "button_label_edit_mode": {
       "default": "Edit mode",
       "description": "Aria-label for the button that allows users to enter edit mode to customize their dashboard."
