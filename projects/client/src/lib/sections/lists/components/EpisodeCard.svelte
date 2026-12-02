@@ -25,6 +25,7 @@
   import { multicast } from "$lib/utils/store/multicast.ts";
   import { writable } from "$lib/utils/store/WritableSubject.ts";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
+  import CardTopAction from "./_internal/CardTopAction.svelte";
   import type { EpisodeCardProps } from "./models/EpisodeCardProps";
 
   const {
@@ -37,6 +38,7 @@
     source,
     indicators,
     coverWrapper,
+    topAction,
     ...rest
   }: EpisodeCardProps = $props();
 
@@ -133,6 +135,10 @@
         </IndicatorTags>
       {/if}
     </Link>
+
+    {#if topAction}
+      <CardTopAction surface="poster">{@render topAction()}</CardTopAction>
+    {/if}
 
     <CardFooter {tag} />
   </PortraitCard>

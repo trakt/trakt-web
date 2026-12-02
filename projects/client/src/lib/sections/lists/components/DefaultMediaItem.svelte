@@ -31,11 +31,13 @@
     coverTag: externalCoverTag,
     canDeemphasize,
     popupActions: externalPopupActions,
+    hoverNote,
     ...rest
   }: DistributiveOmit<MediaCardProps<MediaInputDefault>, "popupActions"> & {
     canDeemphasize?: boolean;
     sortTag?: Snippet;
     popupActions?: Snippet | null;
+    hoverNote?: Snippet;
   } = $props();
 
   const { isWatched, isPartiallyWatched } = $derived(
@@ -177,6 +179,7 @@
       hoverTag={hasHoverTag ? hoverTag : undefined}
       detailsTag={isLargeLayout ? detailsTag : undefined}
       coverTag={externalCoverTag}
+      {hoverNote}
       indicators={indicatorTags}
       {...rest}
       popupActions={externalPopupActions === null ? undefined : popupActions}

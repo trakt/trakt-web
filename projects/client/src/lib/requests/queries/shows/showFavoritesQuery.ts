@@ -49,6 +49,8 @@ const favoritedShowsRequest = ({
 
 export function mapToFavoriteShow(entry: FavoriteShowResponse): FavoritedEntry {
   return {
+    id: entry.id,
+    notes: entry.notes,
     key: `show-${entry.show.ids.trakt}`,
     favoritedAt: new Date(entry.listed_at),
     rank: entry.rank,
@@ -58,7 +60,12 @@ export function mapToFavoriteShow(entry: FavoriteShowResponse): FavoritedEntry {
 
 export const showFavoritesQuery = defineInfiniteQuery({
   key: 'showFavorites',
-  invalidations: [InvalidateAction.Favorited('show')],
+  invalidations: [
+    InvalidateAction.Favorited('show'),
+    InvalidateAction.Note.Edit('show'),
+    InvalidateAction.Note.Delete('show'),
+    InvalidateAction.List.ItemNote,
+  ],
   dependencies: (params) => [
     params.slug,
     params.limit,

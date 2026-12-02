@@ -60,6 +60,11 @@
    * Card
    */
   --color-card-background: var(--color-floating-background);
+  --color-hover-card-note-background: color-mix(
+    in srgb,
+    var(--shade-1000) 6%,
+    transparent
+  );
   --color-official-list-background: var(--purple-200);
 
   /*
@@ -795,6 +800,11 @@
    * Card
    */
   --color-card-background: var(--color-floating-background);
+  --color-hover-card-note-background: color-mix(
+    in srgb,
+    var(--shade-10) 7%,
+    transparent
+  );
   --color-official-list-background: var(--purple-800);
 
   /*

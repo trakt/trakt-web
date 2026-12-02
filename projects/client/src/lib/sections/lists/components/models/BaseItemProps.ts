@@ -11,4 +11,5 @@ export type BaseItemProps = {
   popupActions?: Snippet;
   indicators?: Snippet;
   coverWrapper?: Snippet<[Snippet]>;
+  topAction?: Snippet;
 };

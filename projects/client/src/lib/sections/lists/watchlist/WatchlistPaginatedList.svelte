@@ -55,6 +55,7 @@
       sortTag={sort.toTag(sortTag)}
       {intent}
       style="summary"
+      listedItem={item}
     />
   {/snippet}
 </DrilledMediaList>

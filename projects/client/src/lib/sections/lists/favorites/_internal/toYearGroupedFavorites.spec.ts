@@ -5,6 +5,8 @@ import { toYearGroupedFavorites } from './toYearGroupedFavorites.ts';
 
 function favorite(key: string, favoritedAt: string): FavoritedEntry {
   return {
+    id: 1,
+    notes: null,
     key,
     rank: 1,
     favoritedAt: new Date(favoritedAt),

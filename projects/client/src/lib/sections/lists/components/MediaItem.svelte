@@ -18,11 +18,13 @@
     sortTag,
     hoverTag,
     detailsTag,
+    hoverNote,
     ...props
   }: MediaCardProps & {
     sortTag?: Snippet;
     hoverTag?: Snippet;
     detailsTag?: Snippet;
+    hoverNote?: Snippet;
   } = $props();
 
   const isLargeScreen = useLargeScreen();
@@ -109,6 +111,7 @@
       ratingTag={props.variant === "activity" ? activityDateTag : undefined}
       hasRating={props.variant !== "activity" && props.variant !== "next"}
       runtime={props.variant === "activity" ? props.media.runtime : undefined}
+      note={hoverNote}
       children={mediaCard}
     />
   {:else}

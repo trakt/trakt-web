@@ -17,6 +17,7 @@
     runtime,
     ratingTag,
     hasRating = true,
+    note,
   }: {
     children: Snippet<[Snippet<[Snippet]>]>;
     media: MediaInputDefault;
@@ -27,6 +28,7 @@
     runtime?: number;
     ratingTag?: Snippet;
     hasRating?: boolean;
+    note?: Snippet;
   } = $props();
 
   let isFlipped = $state(false);
@@ -103,12 +105,18 @@
 {/snippet}
 
 {#snippet back()}
-  <div class="hover-card-back">
+  <div class="hover-card-back" class:has-note={!!note}>
     {#if hasFlipped}
       <SummaryCardBackgroundImage
         src={media.cover.url.thumb}
         alt={media.title}
       />
+
+      {#if note}
+        <div class="hover-card-note">
+          {@render note()}
+        </div>
+      {/if}
 
       {#snippet genre(classList: string)}
         <GenreList {classList} separator=", " genres={media.genres} />
@@ -203,8 +211,10 @@
   }
 
   .hover-card-back {
+    position: absolute;
+    inset: 0;
+
     box-sizing: border-box;
-    height: 100%;
 
     display: flex;
     flex-direction: column;
@@ -215,6 +225,28 @@
     border-radius: var(--border-radius-m);
     outline: var(--border-thickness-xs) solid var(--color-card-border-hover);
     overflow: hidden;
+
+    &.has-note > :not(.hover-card-note) {
+      flex-shrink: 0;
+    }
+  }
+
+  .hover-card-note {
+    position: relative;
+    z-index: var(--layer-raised);
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 0;
+    margin-bottom: auto;
+    /* Lines up with the title and starts under the ⋯ and note icons. */
+    padding-top: var(--ni-36);
+    padding-inline: var(--ni-12);
+    padding-bottom: var(--ni-12);
+    box-sizing: border-box;
+
+    background: var(--color-hover-card-note-background);
   }
 
   .hover-card-details {

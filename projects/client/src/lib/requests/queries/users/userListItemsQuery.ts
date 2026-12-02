@@ -56,6 +56,7 @@ export const userListItemsQuery = defineInfiniteQuery({
   invalidations: [
     InvalidateAction.Listed('movie'),
     InvalidateAction.Listed('show'),
+    InvalidateAction.List.ItemNote,
   ],
   dependencies: (params) => [
     params.userId,

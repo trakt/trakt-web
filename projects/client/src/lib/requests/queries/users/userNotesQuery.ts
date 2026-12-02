@@ -51,6 +51,7 @@ export const userNotesNotesQuery = defineQuery({
     InvalidateAction.Note.Edit('show'),
     InvalidateAction.Note.Delete('movie'),
     InvalidateAction.Note.Delete('show'),
+    InvalidateAction.List.ItemNote,
     InvalidateAction.Favorited('movie'),
     InvalidateAction.Favorited('show'),
   ],

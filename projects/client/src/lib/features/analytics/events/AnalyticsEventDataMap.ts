@@ -296,9 +296,9 @@ export type AnalyticsEventDataMap = {
   [AnalyticsEvent.SmartListCreate]: never;
   [AnalyticsEvent.SmartListUpdate]: never;
 
-  [AnalyticsEvent.AddNote]: { type: NoteType };
-  [AnalyticsEvent.DeleteNote]: { type: NoteType };
-  [AnalyticsEvent.EditNote]: { type: NoteType };
+  [AnalyticsEvent.AddNote]: { type: NoteType | 'list-item' };
+  [AnalyticsEvent.DeleteNote]: { type: NoteType | 'list-item' };
+  [AnalyticsEvent.EditNote]: { type: NoteType | 'list-item' };
 
   // Data Import
   [AnalyticsEvent.ImportInitiated]: ImportInitiatedType;

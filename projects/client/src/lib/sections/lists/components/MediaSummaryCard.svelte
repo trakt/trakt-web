@@ -26,6 +26,7 @@
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import { of } from "rxjs";
   import type { Snippet } from "svelte";
+  import CardTopAction from "./_internal/CardTopAction.svelte";
   import SummaryCardBackgroundImage from "./_internal/SummaryCardBackgroundImage.svelte";
   import SummaryCardBottomBar from "./_internal/SummaryCardBottomBar.svelte";
   import SummaryCardDetails from "./_internal/SummaryCardDetails.svelte";
@@ -63,6 +64,7 @@
     detailsTag,
     layout = "default",
     indicators,
+    topAction,
     ...rest
   }: SummaryCardProps = $props();
 
@@ -341,6 +343,10 @@
     {@render cardContent()}
   </Link>
 
+  {#if topAction}
+    <CardTopAction surface="summary">{@render topAction()}</CardTopAction>
+  {/if}
+
   <SummaryCardBottomBar {tag} {layout}>
     {#if sortTag}
       {@render sortTag()}
@@ -419,6 +425,10 @@
   .trakt-card-subtitle,
   :global(.trakt-card-subtitle) {
     padding-inline-end: var(--ni-18);
+
+    :global(.trakt-summary-card:has(.trakt-card-top-action):has(.trakt-card-action-bar)) & {
+      padding-inline-end: calc(var(--ni-18) + var(--ni-32));
+    }
   }
 
   .trakt-card-title {

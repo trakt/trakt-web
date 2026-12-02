@@ -18,6 +18,7 @@
   import { MEDIA_POSTER_PLACEHOLDER } from "$lib/utils/assets";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import CardActionBar from "$lib/components/card/CardActionBar.svelte";
+  import CardTopAction from "./_internal/CardTopAction.svelte";
   import type { MediaCardProps } from "./models/MediaCardProps";
 
   const {
@@ -26,6 +27,7 @@
     badge,
     tag,
     coverTag,
+    topAction,
     action,
     popupActions,
     source,
@@ -83,6 +85,10 @@
         </PopupMenu>
       {/snippet}
     </CardActionBar>
+  {/if}
+
+  {#if topAction}
+    <CardTopAction surface="poster">{@render topAction()}</CardTopAction>
   {/if}
 
   <Link

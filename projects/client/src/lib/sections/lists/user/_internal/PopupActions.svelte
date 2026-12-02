@@ -6,11 +6,12 @@
 
   import ListAction from "$lib/sections/components/lists-drawer/ListAction.svelte";
   import { manageListsDrawerStore } from "$lib/sections/components/lists-drawer/manageListsDrawerStore";
+  import ListItemNoteAction from "$lib/sections/lists/components/list-item-note/ListItemNoteAction.svelte";
   import MarkAsWatchedAction from "$lib/sections/media-actions/mark-as-watched/MarkAsWatchedAction.svelte";
   import WatchlistAction from "$lib/sections/media-actions/watchlist/WatchlistAction.svelte";
-  import { episodeNumberLabel } from "$lib/utils/intl/episodeNumberLabel";
-  import { seasonLabel } from "$lib/utils/intl/seasonLabel";
   import RemoveFromListAction from "./RemoveFromListAction.svelte";
+  import { toListedItemTitle } from "./toListedItemTitle";
+  import { toListItemNoteTarget } from "./toListItemNoteTarget";
 
   const { list, listedItem }: { list: MediaListSummary; listedItem: ListItem } =
     $props();
@@ -33,7 +34,7 @@
         type: listedItem.type,
         media: season,
         show: listedItem.entry.show,
-        title: `${listedItem.entry.show.title} ${seasonLabel(season.number)}`,
+        title: toListedItemTitle(listedItem),
       };
     }
 
@@ -43,16 +44,28 @@
         type: listedItem.type,
         media: episode,
         show: listedItem.entry.show,
-        title: `${listedItem.entry.show.title} ${episodeNumberLabel({
-          seasonNumber: episode.season,
-          episodeNumber: episode.number,
-        })}`,
+        title: toListedItemTitle(listedItem),
       };
     }
   });
+
+  const noteTarget = $derived(
+    target
+      ? toListItemNoteTarget({
+          list,
+          listedItem,
+          title: target.title,
+          canEdit: isMyList,
+        })
+      : null,
+  );
 </script>
 
 <RenderFor audience="authenticated">
+  {#if noteTarget}
+    <ListItemNoteAction target={noteTarget} />
+  {/if}
+
   {#if isMyList && target}
     <RemoveFromListAction {list} {target} />
   {/if}

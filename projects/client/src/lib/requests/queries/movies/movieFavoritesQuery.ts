@@ -51,6 +51,8 @@ export function mapToFavoriteMovie(
   entry: FavoriteMovieResponse,
 ): FavoritedEntry {
   return {
+    id: entry.id,
+    notes: entry.notes,
     key: `movie-${entry.movie.ids.trakt}`,
     favoritedAt: new Date(entry.listed_at),
     rank: entry.rank,
@@ -60,7 +62,12 @@ export function mapToFavoriteMovie(
 
 export const movieFavoritesQuery = defineInfiniteQuery({
   key: 'movieFavorites',
-  invalidations: [InvalidateAction.Favorited('movie')],
+  invalidations: [
+    InvalidateAction.Favorited('movie'),
+    InvalidateAction.Note.Edit('movie'),
+    InvalidateAction.Note.Delete('movie'),
+    InvalidateAction.List.ItemNote,
+  ],
   dependencies: (params) => [
     params.slug,
     params.limit,
