@@ -146,18 +146,16 @@
     }
   }
 
-  :global([data-mobile-os="ios"]) {
-    .trakt-navbar:not(.is-hidden) {
-      margin-top: 0;
-      padding-top: calc(
-        var(--navbar-vertical-padding) + env(safe-area-inset-top, 0)
-      );
-      height: calc(var(--navbar-height) + env(safe-area-inset-top, 0));
-    }
+  .trakt-navbar:not(.is-hidden) {
+    margin-top: 0;
+    padding-top: calc(
+      var(--navbar-vertical-padding) + env(safe-area-inset-top, 0)
+    );
+    height: calc(var(--navbar-height) + env(safe-area-inset-top, 0));
+  }
 
-    .trakt-navbar-spacer:not(.is-hidden) {
-      height: calc(var(--navbar-height) + env(safe-area-inset-top, 0));
-      margin-top: 0;
-    }
+  .trakt-navbar-spacer:not(.is-hidden) {
+    height: calc(var(--navbar-height) + env(safe-area-inset-top, 0));
+    margin-top: 0;
   }
 </style>

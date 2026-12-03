@@ -49,6 +49,7 @@
   import SmartListNudgePill from "$lib/sections/smart-list-nudges/SmartListNudgePill.svelte";
   import NavbarToastContent from "$lib/sections/toast/NavbarToastContent.svelte";
   import { isCrawler } from "$lib/utils/devices/isCrawler.ts";
+  import { trackTopSafeArea } from "$lib/utils/actions/trackTopSafeArea.ts";
   import { isPWA } from "$lib/utils/devices/isPWA.ts";
   import { onMount } from "svelte";
 
@@ -72,6 +73,8 @@
 <svelte:head>
   <title>Trakt Web</title>
 </svelte:head>
+
+<svelte:body use:trackTopSafeArea={"trakt-edge-to-edge"} />
 
 <ErrorProvider>
   <QueryClientProvider client={data.queryClient}>
@@ -250,7 +253,7 @@
     );
   }
 
-  :global([data-mobile-os="android"] body.trakt-pwa) {
+  :global([data-mobile-os="android"] body.trakt-pwa:not(.trakt-edge-to-edge)) {
     &::after {
       @include pwa-navbar-shadow(fixed);
     }
