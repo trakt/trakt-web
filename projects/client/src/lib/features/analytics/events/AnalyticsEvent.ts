@@ -23,6 +23,7 @@ const ISSUE_REPORT_PREFIX = 'issue-report';
 const MONTH_REVIEW_PREFIX = 'month-review';
 const YEAR_REVIEW_PREFIX = 'year-review';
 const LIVING_POSTER_PREFIX = 'living-poster';
+const EDIT_SECTIONS_PREFIX = 'edit-sections';
 
 function buildEventKey<T extends string, K extends string>(
   prefix: T,
@@ -198,4 +199,7 @@ export const AnalyticsEvent = {
 
   LivingPosterTilt: buildEventKey(LIVING_POSTER_PREFIX, 'tilt'),
   LivingPosterDrag: buildEventKey(LIVING_POSTER_PREFIX, 'drag'),
+
+  EditSectionsOpen: buildEventKey(EDIT_SECTIONS_PREFIX, 'open'),
+  EditSectionsApply: buildEventKey(EDIT_SECTIONS_PREFIX, 'apply'),
 } as const;
