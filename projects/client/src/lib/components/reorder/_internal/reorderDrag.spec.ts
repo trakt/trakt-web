@@ -7,13 +7,13 @@ import {
   type Mock,
   vi,
 } from 'vitest';
-import type { ReorderableListItem } from './models/ReorderableListItem.ts';
+import type { ReorderableItem } from '../ReorderableItem.ts';
 import { type DragGhost, reorderDrag } from './reorderDrag.ts';
 
-const items: readonly ReorderableListItem[] = [
-  { key: 'a', listItemId: 1, rank: 1, title: 'A' },
-  { key: 'b', listItemId: 2, rank: 2, title: 'B' },
-  { key: 'c', listItemId: 3, rank: 3, title: 'C' },
+const items: readonly ReorderableItem[] = [
+  { key: 'a', title: 'A' },
+  { key: 'b', title: 'B' },
+  { key: 'c', title: 'C' },
 ];
 
 function makeRow(

@@ -1,7 +1,5 @@
 <script lang="ts">
   import CircularLogo from "$lib/components/icons/CircularLogo.svelte";
-  import EditModeBar from "$lib/features/edit-mode/EditModeBar.svelte";
-  import { useEditMode } from "$lib/features/edit-mode/useEditMode";
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import { trackElementBottom } from "$lib/utils/actions/trackElementBottom";
   import { trackWindowScroll } from "$lib/utils/actions/trackWindowScroll";
@@ -15,47 +13,37 @@
   import NavbarHeader from "./NavbarHeader.svelte";
 
   const { state } = useNavbarState();
-
-  const { isEditMode } = useEditMode();
 </script>
 
 <div
   class="trakt-navbar-actions"
-  class:is-hidden={$state.mode === "minimal" && !$isEditMode}
+  class:is-hidden={$state.mode === "minimal"}
   class:has-actions={Boolean($state.actions) || Boolean($state.contentToggle)}
   use:trackElementBottom={"--navbar-actions-bottom"}
   use:trackWindowScroll={"trakt-navbar-actions-scroll"}
 >
   <div class="trakt-navbar-actions-left">
     <NavbarHeader />
-    {#if !$isEditMode}
-      {@render $state.leadingActions?.()}
-    {/if}
+    {@render $state.leadingActions?.()}
   </div>
 
   <div class="trakt-navbar-actions-center">
-    {#if $isEditMode}
-      <EditModeBar />
-    {:else}
-      {#if $state.contentToggle}
-        <NavbarContentToggle surface={$state.contentToggle} />
-      {/if}
-      {@render $state.actions?.()}
+    {#if $state.contentToggle}
+      <NavbarContentToggle surface={$state.contentToggle} />
     {/if}
+    {@render $state.actions?.()}
   </div>
 
   <div class="trakt-navbar-actions-right">
     <RenderFor audience="authenticated">
-      {#if !$isEditMode}
-        {@render $state.entryLeadingActions?.()}
-        <NavbarEntryStack />
-        {@render $state.headerActions?.()}
-        {#if $state.showFilters}
-          <FilterButton
-            isDisabled={!$state.hasFilters}
-            smartListTarget={$state.smartListTarget}
-          />
-        {/if}
+      {@render $state.entryLeadingActions?.()}
+      <NavbarEntryStack />
+      {@render $state.headerActions?.()}
+      {#if $state.showFilters}
+        <FilterButton
+          isDisabled={!$state.hasFilters}
+          smartListTarget={$state.smartListTarget}
+        />
       {/if}
     </RenderFor>
     <RenderFor audience="free"><GetVIPLink source="navbar-mobile" /></RenderFor>

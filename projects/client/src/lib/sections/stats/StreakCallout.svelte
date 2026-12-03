@@ -2,7 +2,6 @@
   import ArrowRightIcon from "$lib/components/icons/ArrowRightIcon.svelte";
   import Link from "$lib/components/link/Link.svelte";
   import "$lib/features/edit-mode/edit-mode.css";
-  import EditModeVisibilityButton from "$lib/features/edit-mode/EditModeVisibilityButton.svelte";
   import { useEditMode } from "$lib/features/edit-mode/useEditMode";
   import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag.ts";
   import { useFeatureFlag } from "$lib/features/feature-flag/useFeatureFlag.ts";
@@ -25,8 +24,8 @@
   const { isEditMode, section } = useEditMode();
   const {
     isHidden,
-    toggle: toggleHidden,
     action: editModeAction,
+    register: registerSection,
   } = $derived(section(id));
 
   const { streakCount, isLoading, milestone } = $derived(
@@ -48,33 +47,20 @@
   const isEditModeEnabled = $derived(isEnabled(FeatureFlag.EditMode));
 </script>
 
-{#snippet editAction()}
-  <EditModeVisibilityButton
-    isHidden={$isHidden}
-    label={$isHidden
-      ? m.button_label_show_section({
-          section: m.drawer_title_streak_activity(),
-        })
-      : m.button_label_hide_section({
-          section: m.drawer_title_streak_activity(),
-        })}
-    onclick={toggleHidden}
-  />
-{/snippet}
-
 {#if !$isEditModeEnabled || $isEditMode || !$isHidden}
   {#if $isLoading}
     <BannerContainer variant="fluid">
       <div class="trakt-streak-skeleton"></div>
     </BannerContainer>
   {:else}
-    <BannerContainer
-      variant="fluid"
-      action={$isEditMode ? editAction : undefined}
-    >
+    <BannerContainer variant="fluid">
       <trakt-streak-callout>
         <Link {...drilldownLink} disabled={$isEditMode}>
-          <div class="trakt-streak-callout" use:editModeAction>
+          <div
+            class="trakt-streak-callout"
+            use:editModeAction
+            use:registerSection={m.drawer_title_streak_activity()}
+          >
             <div class="trakt-streak-left">
               <div class="trakt-streak-flame">
                 {#key $milestone}

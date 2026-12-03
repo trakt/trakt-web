@@ -11110,17 +11110,13 @@
       "default": "View ratings",
       "description": "Aria-label for the activity toggle button to show ratings."
     },
-    "text_edit_mode_toggle_sections": {
-      "default": "Hide/show sections",
-      "description": "Text to indicate what users can do in the edit mode."
+    "drawer_title_edit_sections": {
+      "default": "Edit sections",
+      "description": "Title of the drawer where users hide, show and reorder the sections of a page, such as the dashboard."
     },
-    "button_text_exit_edit_mode": {
-      "default": "Exit edit mode",
-      "description": "Text for the button that allows users to exit edit mode after customizing their dashboard."
-    },
-    "button_label_exit_edit_mode": {
-      "default": "Exit edit mode",
-      "description": "Aria-label for the button that allows users to exit edit mode after customizing their dashboard."
+    "button_label_reset_to_default": {
+      "default": "Reset to default",
+      "description": "Aria-label and tooltip for the icon button in a reorder drawer that puts the items back in their default order and, for page sections, shows every hidden section again."
     },
     "button_label_show_section": {
       "default": "Show {section}",

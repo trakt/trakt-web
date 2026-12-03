@@ -6,8 +6,12 @@
   import { assertDefined } from "$lib/utils/assert/assertDefined.ts";
   import type { ReorderListSource } from "./models/ReorderListSource.ts";
   import type { ReorderableListItem } from "./_internal/models/ReorderableListItem.ts";
-  import ReorderDrawer from "./_internal/ReorderDrawer.svelte";
-  import { listItemRankIds } from "./_internal/reorderListItems.ts";
+  import ReorderDrawer from "$lib/components/reorder/ReorderDrawer.svelte";
+  import * as m from "$lib/features/i18n/messages.ts";
+  import {
+    listItemRankIds,
+    sortReorderableItems,
+  } from "./_internal/reorderListItems.ts";
   import { useReorderList } from "./_internal/useReorderList.ts";
 
   const {
@@ -56,8 +60,9 @@
 </script>
 
 <ReorderDrawer
-  {title}
-  items={$list ?? []}
+  title={m.drawer_title_reorder_list()}
+  metaInfo={title}
+  items={sortReorderableItems($list ?? [])}
   isLoading={$isLoading}
   onApply={requestReorder}
   onApplied={refreshReorderedItems}

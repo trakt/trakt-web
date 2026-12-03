@@ -1,14 +1,11 @@
 <script lang="ts" generics="T extends { key: string }">
   import Crossfade from "$lib/components/Crossfade.svelte";
   import "$lib/features/edit-mode/edit-mode.css";
-  import EditModeVisibilityButton from "$lib/features/edit-mode/EditModeVisibilityButton.svelte";
   import { useEditMode } from "$lib/features/edit-mode/useEditMode";
   import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag";
   import { useFeatureFlag } from "$lib/features/feature-flag/useFeatureFlag";
-  import * as m from "$lib/features/i18n/messages.ts";
   import { DpadNavigationType } from "$lib/features/navigation/models/DpadNavigationType";
   import { useNavigation } from "$lib/features/navigation/useNavigation";
-  import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
   import { scrollbarScroll } from "$lib/utils/actions/scrollbarScroll.ts";
   import { scrollToChild } from "$lib/utils/actions/scrollToChild.ts";
   import { touchScroll } from "$lib/utils/actions/touchScroll.ts";
@@ -64,7 +61,7 @@
     empty,
     metaInfo,
     titleBadge,
-    actions: _externalActions,
+    actions,
     drilldown,
     headerNavigationType,
     subtitle,
@@ -81,8 +78,8 @@
   const { isEditMode, section } = useEditMode();
   const {
     isHidden,
-    toggle: toggleHidden,
     action: editModeAction,
+    register: registerSection,
   } = $derived(section(id.scope));
 
   const listId = $derived(id.key ? `${id.scope}-${id.key}` : id.scope);
@@ -132,30 +129,6 @@
   {/if}
 {/snippet}
 
-{#snippet defaultActions()}
-  {@render _externalActions?.()}
-{/snippet}
-
-{#snippet actions()}
-  <RenderForFeature flag={FeatureFlag.EditMode}>
-    {#snippet enabled()}
-      {#if !$isEditMode}
-        {@render defaultActions()}
-      {:else}
-        <EditModeVisibilityButton
-          isHidden={$isHidden}
-          label={$isHidden
-            ? m.button_label_show_section({ section: title ?? "" })
-            : m.button_label_hide_section({ section: title ?? "" })}
-          onclick={toggleHidden}
-        />
-      {/if}
-    {/snippet}
-
-    {@render defaultActions()}
-  </RenderForFeature>
-{/snippet}
-
 {#snippet listActions()}
   <div class="section-list-actions" inert={isCollapsed}>
     {@render externalListActions?.()}
@@ -165,6 +138,7 @@
 {#if !$isEditModeEnabled || $isEditMode || !$isHidden}
   <section
     use:whenInViewport={() => isVisible.set(true)}
+    use:registerSection={title}
     class="section-list-container"
     class:section-list-container-collapsed={isCollapsed}
     class:section-list-container-mounted={$isMounted}
