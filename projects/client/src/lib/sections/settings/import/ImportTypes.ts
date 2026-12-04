@@ -63,6 +63,7 @@ export interface UniversalImportItem {
   // parsers/utils/toEpisodeIds.ts.
   showTvdb?: number;
   showImdb?: string;
+  showTmdb?: number;
   // For action 'list': the source list this item belongs to. Items are grouped
   // by listName at sync time; listIsPublic maps to the created list's privacy.
   listName?: string;

@@ -64,7 +64,11 @@ function isPositionalEntryFor(
   item: UniversalImportItem,
   entry: NotFoundEntry,
 ): boolean {
-  const showIds: ImportIds = { tvdb: item.showTvdb, imdb: item.showImdb };
+  const showIds: ImportIds = {
+    tvdb: item.showTvdb,
+    imdb: item.showImdb,
+    tmdb: item.showTmdb,
+  };
   if (!hasSharedId(showIds, entry.ids)) return false;
 
   return (entry.seasons ?? []).some(

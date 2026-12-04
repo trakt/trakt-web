@@ -50,7 +50,7 @@ function hasEpisodeId(item: UniversalImportItem): boolean {
 }
 
 type PositionalEpisode = { number: number; watched_at?: string };
-type ShowIds = { tvdb?: number; imdb?: string };
+type ShowIds = { tvdb?: number; imdb?: string; tmdb?: number };
 type ShowGroup = { ids: ShowIds; seasons: Map<number, PositionalEpisode[]> };
 type PositionalShow = {
   ids: ShowIds;
@@ -61,22 +61,29 @@ function toShowIds(item: UniversalImportItem): ShowIds {
   return {
     ...(item.showTvdb != null ? { tvdb: item.showTvdb } : {}),
     ...(item.showImdb != null ? { imdb: item.showImdb } : {}),
+    ...(item.showTmdb != null ? { tmdb: item.showTmdb } : {}),
   };
+}
+
+function toShowKey(item: UniversalImportItem): string {
+  if (item.showTvdb != null) return `tvdb:${item.showTvdb}`;
+  if (item.showImdb != null) return `imdb:${item.showImdb}`;
+  return `tmdb:${item.showTmdb}`;
 }
 
 // Fold positional episodes into `shows`: one entry per show carrying its
 // watched seasons -> episodes-by-number, each keeping its own watched_at. The
-// show id block merges tvdb and/or imdb across items so shows missing a TVDB id
-// still resolve. Keyed on tvdb (else imdb) so the same show grouped from two
-// serializations - one carrying imdb, one not - collapses into one entry.
+// show id block merges tvdb, imdb and/or tmdb across items so shows missing a
+// TVDB id still resolve. Keyed on tvdb (else imdb, else tmdb) so the same show
+// grouped from two serializations - one carrying imdb, one not - collapses into
+// one entry.
 function toPositionalShows(
   items: ReadonlyArray<
     UniversalImportItem & { season: number; episode: number }
   >,
 ): PositionalShow[] {
   const byShow = items.reduce((shows, item) => {
-    const key =
-      item.showTvdb != null ? `tvdb:${item.showTvdb}` : `imdb:${item.showImdb}`;
+    const key = toShowKey(item);
     const group = shows.get(key) ?? {
       ids: {} as ShowIds,
       seasons: new Map<number, PositionalEpisode[]>(),
