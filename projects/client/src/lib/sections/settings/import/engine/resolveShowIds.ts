@@ -5,7 +5,7 @@ import type {
   ShowMatchQuery,
   ShowMatchResult,
 } from './matchShows.ts';
-import { pickIds, toEpisodeIdPriority } from './pickIds.ts';
+import { pickIds, SHOW_IDS, toEpisodeIdPriority } from './pickIds.ts';
 
 const SHOW_LOOKUP_CONCURRENCY = 5;
 
@@ -25,7 +25,7 @@ export type ResolvedShows = {
   unresolved: UniversalImportItem[];
 };
 
-function needsResolution(item: UniversalImportItem): boolean {
+function needsEpisodeShow(item: UniversalImportItem): boolean {
   return (
     item.type === 'episode' &&
     Boolean(item.title) &&
@@ -36,6 +36,19 @@ function needsResolution(item: UniversalImportItem): boolean {
     item.showTmdb == null &&
     pickIds(item.ids, toEpisodeIdPriority(item)) == null
   );
+}
+
+function needsRatedShowIds(item: UniversalImportItem): boolean {
+  return (
+    item.type === 'show' &&
+    item.action === 'ratings' &&
+    Boolean(item.title) &&
+    pickIds(item.ids, SHOW_IDS) == null
+  );
+}
+
+function needsResolution(item: UniversalImportItem): boolean {
+  return needsEpisodeShow(item) || needsRatedShowIds(item);
 }
 
 function normalizeTitle(title: string): string {
@@ -68,6 +81,25 @@ function pickUnambiguousShow(
   if (only.tvdb == null && only.imdb == null) return undefined;
 
   return only;
+}
+
+function withMatchedShow(
+  item: UniversalImportItem,
+  show: ShowMatchCandidate,
+): UniversalImportItem {
+  const showIds = {
+    ...(show.tvdb != null ? { tvdb: show.tvdb } : {}),
+    ...(show.imdb != null ? { imdb: show.imdb } : {}),
+  };
+
+  if (item.type === 'show')
+    return { ...item, ids: { ...item.ids, ...showIds } };
+
+  return {
+    ...item,
+    ...(showIds.tvdb != null ? { showTvdb: showIds.tvdb } : {}),
+    ...(showIds.imdb != null ? { showImdb: showIds.imdb } : {}),
+  };
 }
 
 export async function resolveShowIds({
@@ -116,11 +148,7 @@ export async function resolveShowIds({
     const show = query && showsByIndex.get(query.index);
     if (!show) return item;
 
-    return {
-      ...item,
-      ...(show.tvdb != null ? { showTvdb: show.tvdb } : {}),
-      ...(show.imdb != null ? { showImdb: show.imdb } : {}),
-    };
+    return withMatchedShow(item, show);
   });
 
   return { items: resolved, unresolved: resolved.filter(needsResolution) };

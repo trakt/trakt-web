@@ -6,7 +6,7 @@ function toCsvField(value: string | number | undefined): string {
 }
 
 const HEADER =
-  'title,year,action,watched_at,type,season,episode,imdb,tmdb,tvdb,trakt';
+  'title,year,action,watched_at,type,season,episode,imdb,tmdb,tvdb,trakt,rating,rated_at';
 
 export function toUnresolvedCsv(
   items: ReadonlyArray<UniversalImportItem>,
@@ -24,6 +24,8 @@ export function toUnresolvedCsv(
       toCsvField(item.ids.tmdb),
       toCsvField(item.ids.tvdb),
       toCsvField(item.ids.trakt),
+      toCsvField(item.rating),
+      toCsvField(item.rated_at),
     ].join(','),
   );
 

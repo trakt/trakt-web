@@ -3,7 +3,7 @@ import type { UniversalImportItem } from './ImportTypes.ts';
 import { toUnresolvedCsv } from './toUnresolvedCsv.ts';
 
 const HEADER =
-  'title,year,action,watched_at,type,season,episode,imdb,tmdb,tvdb,trakt';
+  'title,year,action,watched_at,type,season,episode,imdb,tmdb,tvdb,trakt,rating,rated_at';
 
 describe('util: toUnresolvedCsv', () => {
   it('should emit a header and one row per item', () => {
@@ -27,8 +27,8 @@ describe('util: toUnresolvedCsv', () => {
     expect(toUnresolvedCsv(items)).toBe(
       [
         HEADER,
-        'space sweepers,2021,history,2021-02-27T16:58:29.000Z,movie,,,,,,',
-        'rendezvous with rama,,watchlist,,movie,,,,,,',
+        'space sweepers,2021,history,2021-02-27T16:58:29.000Z,movie,,,,,,,,',
+        'rendezvous with rama,,watchlist,,movie,,,,,,,,',
       ].join('\n'),
     );
   });
@@ -44,7 +44,7 @@ describe('util: toUnresolvedCsv', () => {
     ];
 
     expect(toUnresolvedCsv(items)).toBe(
-      [HEADER, 'made up movie,,history,,movie,,,tt0000001,2,3,4'].join('\n'),
+      [HEADER, 'made up movie,,history,,movie,,,tt0000001,2,3,4,,'].join('\n'),
     );
   });
 
@@ -64,7 +64,28 @@ describe('util: toUnresolvedCsv', () => {
     expect(toUnresolvedCsv(items)).toBe(
       [
         HEADER,
-        'made up show,,history,2020-01-01T00:00:00.000Z,episode,2,5,,,,',
+        'made up show,,history,2020-01-01T00:00:00.000Z,episode,2,5,,,,,,',
+      ].join('\n'),
+    );
+  });
+
+  it('should include the rating and rated_at of rated items', () => {
+    const items: UniversalImportItem[] = [
+      {
+        action: 'ratings',
+        type: 'show',
+        ids: {},
+        title: 'made up show',
+        year: 2010,
+        rating: 8,
+        rated_at: '2022-05-01T00:00:00.000Z',
+      },
+    ];
+
+    expect(toUnresolvedCsv(items)).toBe(
+      [
+        HEADER,
+        'made up show,2010,ratings,,show,,,,,,,8,2022-05-01T00:00:00.000Z',
       ].join('\n'),
     );
   });
@@ -83,7 +104,7 @@ describe('util: toUnresolvedCsv', () => {
     expect(toUnresolvedCsv(items)).toBe(
       [
         HEADER,
-        '"the good, the ""bad"" and the ugly",1966,history,,movie,,,,,,',
+        '"the good, the ""bad"" and the ugly",1966,history,,movie,,,,,,,,',
       ].join('\n'),
     );
   });
