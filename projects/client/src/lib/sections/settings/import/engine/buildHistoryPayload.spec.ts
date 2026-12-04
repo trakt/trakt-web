@@ -126,6 +126,63 @@ describe('buildHistoryPayload', () => {
       expect(result.episodes).toHaveLength(0);
     });
 
+    it('should resolve positionally via show tmdb when the show has no tvdb or imdb', () => {
+      const items: UniversalImportItem[] = [
+        {
+          action: 'history',
+          type: 'episode',
+          ids: {},
+          showTmdb: 5000,
+          season: 1,
+          episode: 1,
+          watched_at,
+        },
+        {
+          action: 'history',
+          type: 'episode',
+          ids: {},
+          showTmdb: 5000,
+          season: 1,
+          episode: 2,
+          watched_at,
+        },
+      ];
+
+      const result = buildHistoryPayload(items);
+
+      expect(result.shows).toEqual([
+        {
+          ids: { tmdb: 5000 },
+          seasons: [
+            {
+              number: 1,
+              episodes: [
+                { number: 1, watched_at },
+                { number: 2, watched_at },
+              ],
+            },
+          ],
+        },
+      ]);
+      expect(result.episodes).toHaveLength(0);
+    });
+
+    it('should keep shows with different tmdb ids apart', () => {
+      const items: UniversalImportItem[] = [5000, 5001].map((showTmdb) => ({
+        action: 'history',
+        type: 'episode',
+        ids: {},
+        showTmdb,
+        season: 1,
+        episode: 1,
+        watched_at,
+      }));
+
+      expect(buildHistoryPayload(items).shows?.map((show) => show.ids)).toEqual(
+        [{ tmdb: 5000 }, { tmdb: 5001 }],
+      );
+    });
+
     it('should merge one show when items carry differing show ids', () => {
       const items: UniversalImportItem[] = [
         {

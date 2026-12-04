@@ -10,6 +10,7 @@ import { toImportISOString } from './utils/toImportISOString.ts';
 
 type TraktCsvRow = {
   type?: string;
+  media_type?: string;
   action?: string;
   title?: string;
   name?: string;
@@ -47,9 +48,25 @@ function toWatchedAt(value?: string): string | undefined {
   return toImportISOString(value);
 }
 
+const ACTION_TYPE_VALUES = new Set([
+  'watch',
+  'watched',
+  'history',
+  'rating',
+  'ratings',
+  'watchlist',
+]);
+
+function toActionValue(row: TraktCsvRow): string | undefined {
+  if (row.action) return row.action;
+  const type = row.type?.trim().toLowerCase();
+  return type && ACTION_TYPE_VALUES.has(type) ? type : undefined;
+}
+
 function inferAction(row: TraktCsvRow): ImportAction {
-  if (row.action) {
-    const normalized = row.action.toLowerCase();
+  const action = toActionValue(row);
+  if (action) {
+    const normalized = action.toLowerCase();
     if (normalized === 'watchlist') return 'watchlist';
     if (normalized === 'ratings' || normalized === 'rating') return 'ratings';
     return 'history';
@@ -96,19 +113,43 @@ function hasAnyId(ids: ReturnType<typeof extractIds>): boolean {
   );
 }
 
-function buildBaseItem(row: TraktCsvRow, ids: ReturnType<typeof extractIds>) {
-  return {
-    type: toType(row.type),
+type BaseItem = Omit<UniversalImportItem, 'action'>;
+
+function isShowScopedEpisode(row: TraktCsvRow, base: BaseItem): boolean {
+  return (
+    Boolean(row.media_type) &&
+    base.type === 'episode' &&
+    Number.isInteger(base.season) &&
+    Number.isInteger(base.episode)
+  );
+}
+
+function buildBaseItem(
+  row: TraktCsvRow,
+  ids: ReturnType<typeof extractIds>,
+): BaseItem {
+  const base: BaseItem = {
+    type: toType(row.media_type || row.type),
     ids,
     title: row.title ?? row.name ?? undefined,
     year: row.year ? parseInt(row.year, 10) : undefined,
     season: row.season ? parseInt(row.season, 10) : undefined,
     episode: row.episode ? parseInt(row.episode, 10) : undefined,
   };
+
+  if (!isShowScopedEpisode(row, base)) return base;
+
+  return {
+    ...base,
+    ids: { tmdb: ids.tmdb },
+    showTvdb: ids.tvdb,
+    showImdb: ids.imdb,
+    showTmdb: ids.tmdb,
+  };
 }
 
 type RowItemContext = {
-  base: ReturnType<typeof buildBaseItem>;
+  base: BaseItem;
   row: TraktCsvRow;
   watchedAt: string | undefined;
   rating: number | undefined;
@@ -176,7 +217,7 @@ function parseTraktCsvRow(raw: Record<string, unknown>): UniversalImportItem[] {
     listedAt: row.listed_at ?? row.watchlisted_at,
   };
 
-  if (row.action) return buildExplicitActionItems(ctx);
+  if (toActionValue(row)) return buildExplicitActionItems(ctx);
   return buildInferredItems(ctx);
 }
 

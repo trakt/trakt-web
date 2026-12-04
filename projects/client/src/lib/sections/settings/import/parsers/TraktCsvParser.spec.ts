@@ -413,6 +413,248 @@ describe('TraktCsvParser', () => {
       });
     });
 
+    describe('media_type column', () => {
+      it('reads the kind from media_type and the action from type', async () => {
+        mockParseCsvFile.mockResolvedValue([
+          {
+            type: 'watch',
+            media_type: 'movie',
+            title: 'Made Up Film',
+            year: '2010',
+            imdb: 'tt0000001',
+            watched_at: '2024-01-15T12:00:00.000Z',
+          },
+          {
+            type: 'rating',
+            media_type: 'show',
+            title: 'Made Up Show',
+            year: '2008',
+            tmdb: '5000',
+            rating: '8',
+          },
+          {
+            type: 'watchlist',
+            media_type: 'movie',
+            title: 'Another Made Up Film',
+            year: '2012',
+            tmdb: '6000',
+          },
+        ]);
+
+        const result = await TraktCsvParser.parse([dummyFile]);
+
+        expect(result).toHaveLength(3);
+        expect(result[0]).toMatchObject({ action: 'history', type: 'movie' });
+        expect(result[1]).toMatchObject({
+          action: 'ratings',
+          type: 'show',
+          rating: 8,
+        });
+        expect(result[2]).toMatchObject({ action: 'watchlist', type: 'movie' });
+      });
+
+      it('reads the action from type even without media_type', async () => {
+        mockParseCsvFile.mockResolvedValue([
+          {
+            type: 'watchlist',
+            title: 'Made Up Film',
+            year: '2010',
+            imdb: 'tt0000001',
+          },
+        ]);
+
+        const result = await TraktCsvParser.parse([dummyFile]);
+
+        expect(result).toHaveLength(1);
+        expect(result[0]).toMatchObject({
+          action: 'watchlist',
+          type: 'movie',
+        });
+      });
+
+      it('lets an action column win over an action value in type', async () => {
+        mockParseCsvFile.mockResolvedValue([
+          {
+            action: 'ratings',
+            type: 'watch',
+            media_type: 'movie',
+            title: 'Made Up Film',
+            year: '2010',
+            imdb: 'tt0000001',
+            rating: '7',
+          },
+        ]);
+
+        const result = await TraktCsvParser.parse([dummyFile]);
+
+        expect(result[0]).toMatchObject({ action: 'ratings', rating: 7 });
+      });
+
+      it('turns an episode row with a show imdb id into a positional episode', async () => {
+        mockParseCsvFile.mockResolvedValue([
+          {
+            type: 'watch',
+            media_type: 'episode',
+            title: 'Made Up Show',
+            imdb: 'tt0000002',
+            tvdb: '4000',
+            trakt: '99',
+            season: '2',
+            episode: '5',
+            watched_at: '2024-01-15T12:00:00.000Z',
+          },
+        ]);
+
+        const result = await TraktCsvParser.parse([dummyFile]);
+
+        expect(result).toHaveLength(1);
+        expect(result[0]).toMatchObject({
+          action: 'history',
+          type: 'episode',
+          showImdb: 'tt0000002',
+          showTvdb: 4000,
+          season: 2,
+          episode: 5,
+        });
+        expect(result[0]?.ids.tvdb).toBeUndefined();
+        expect(result[0]?.ids.trakt).toBeUndefined();
+        expect(result[0]?.ids.imdb).toBeUndefined();
+      });
+
+      it('keeps own ids on episode rows when there is no media_type column', async () => {
+        mockParseCsvFile.mockResolvedValue([
+          {
+            type: 'episode',
+            title: 'Made Up Show',
+            tvdb: '4000',
+            season: '2',
+            episode: '5',
+            watched_at: '2024-01-15T12:00:00.000Z',
+          },
+        ]);
+
+        const result = await TraktCsvParser.parse([dummyFile]);
+
+        expect(result[0]?.ids.tvdb).toBe(4000);
+        expect(result[0]?.showTvdb).toBeUndefined();
+      });
+
+      it('keeps own ids on a media_type episode row missing a season or episode number', async () => {
+        mockParseCsvFile.mockResolvedValue([
+          {
+            type: 'watch',
+            media_type: 'episode',
+            tvdb: '4000',
+            episode: '5',
+            watched_at: '2024-01-15T12:00:00.000Z',
+          },
+          {
+            type: 'watch',
+            media_type: 'episode',
+            tvdb: '4001',
+            season: '2',
+            watched_at: '2024-01-15T12:00:00.000Z',
+          },
+        ]);
+
+        const result = await TraktCsvParser.parse([dummyFile]);
+
+        expect(result.map((item) => item.ids.tvdb)).toEqual([4000, 4001]);
+        expect(result.map((item) => item.showTvdb)).toEqual([
+          undefined,
+          undefined,
+        ]);
+      });
+
+      it('keeps ids on a media_type show row that carries season and episode columns', async () => {
+        mockParseCsvFile.mockResolvedValue([
+          {
+            type: 'watch',
+            media_type: 'show',
+            tvdb: '4000',
+            season: '1',
+            episode: '1',
+            watched_at: '2024-01-15T12:00:00.000Z',
+          },
+        ]);
+
+        const result = await TraktCsvParser.parse([dummyFile]);
+
+        expect(result[0]).toMatchObject({ type: 'show', ids: { tvdb: 4000 } });
+        expect(result[0]?.showTvdb).toBeUndefined();
+      });
+
+      it('turns an episode row with only a show tmdb id into a positional episode', async () => {
+        mockParseCsvFile.mockResolvedValue([
+          {
+            type: 'watch',
+            media_type: 'episode',
+            tmdb: '5000',
+            trakt: '99',
+            season: '2',
+            episode: '5',
+            watched_at: '2024-01-15T12:00:00.000Z',
+          },
+        ]);
+
+        const result = await TraktCsvParser.parse([dummyFile]);
+
+        expect(result).toHaveLength(1);
+        expect(result[0]).toMatchObject({
+          action: 'history',
+          type: 'episode',
+          showTmdb: 5000,
+          season: 2,
+          episode: 5,
+        });
+        expect(result[0]?.showTvdb).toBeUndefined();
+        expect(result[0]?.showImdb).toBeUndefined();
+        expect(result[0]?.ids.trakt).toBeUndefined();
+      });
+
+      it('carries every show id of a media_type episode row', async () => {
+        mockParseCsvFile.mockResolvedValue([
+          {
+            type: 'watch',
+            media_type: 'episode',
+            imdb: 'tt0000002',
+            tmdb: '5000',
+            tvdb: '4000',
+            season: '1',
+            episode: '1',
+            watched_at: '2024-01-15T12:00:00.000Z',
+          },
+        ]);
+
+        const result = await TraktCsvParser.parse([dummyFile]);
+
+        expect(result[0]).toMatchObject({
+          showImdb: 'tt0000002',
+          showTmdb: 5000,
+          showTvdb: 4000,
+        });
+      });
+
+      it('keeps a tmdb episode row without media_type on its own ids', async () => {
+        mockParseCsvFile.mockResolvedValue([
+          {
+            type: 'episode',
+            tmdb: '5000',
+            season: '2',
+            episode: '5',
+            title: 'Made Up Show',
+            year: '2008',
+            watched_at: '2024-01-15T12:00:00.000Z',
+          },
+        ]);
+
+        const result = await TraktCsvParser.parse([dummyFile]);
+
+        expect(result[0]?.showTmdb).toBeUndefined();
+        expect(result[0]?.ids.tmdb).toBe(5000);
+      });
+    });
+
     describe('title field', () => {
       it('uses name as fallback for title', async () => {
         mockParseCsvFile.mockResolvedValue([

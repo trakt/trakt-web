@@ -185,6 +185,7 @@ describe('engine: resolveShowIds', () => {
       items: [
         episode({ showTvdb: 5 }),
         episode({ showImdb: 'tt0000002' }),
+        episode({ showTmdb: 6 }),
         episode({ ids: { tvdb: 9 } }),
       ],
       match,

@@ -33,6 +33,7 @@ function needsResolution(item: UniversalImportItem): boolean {
     item.episode != null &&
     item.showTvdb == null &&
     item.showImdb == null &&
+    item.showTmdb == null &&
     pickIds(item.ids, toEpisodeIdPriority(item)) == null
   );
 }
