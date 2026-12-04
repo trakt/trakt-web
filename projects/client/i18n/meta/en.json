@@ -6067,7 +6067,7 @@
       "description": "Import guidelines: note before the list of id prefix values (trakt_id, imdb_id, …). Shared by the JSON and CSV guides."
     },
     "import_guide_field_type_description": {
-      "default": "Specifies what the ID refers to. Optional but recommended.",
+      "default": "Specifies what the ID refers to. Optional, but rows without a type are imported as movies, so shows, seasons and episodes need it.",
       "description": "Import guidelines: description of the type field. Shared by the JSON and CSV guides."
     },
     "import_guide_field_type_note": {
