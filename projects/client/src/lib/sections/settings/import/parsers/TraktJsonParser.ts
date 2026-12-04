@@ -5,6 +5,7 @@ import type {
   UniversalImportItem,
 } from '../ImportTypes.ts';
 import type { FileParser } from './ParserInterface.ts';
+import { SimklBackupParser } from './SimklBackupParser.ts';
 import { isValidItem } from './utils/isValidItem.ts';
 import { parseJsonFile } from './utils/parseJsonFile.ts';
 import { toImportIds } from './utils/toImportIds.ts';
@@ -243,12 +244,36 @@ function inferActionFromPath(filename: string): ImportAction {
   return 'history';
 }
 
+function tryParseJson(text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return undefined;
+  }
+}
+
+function parseSimklFiles(
+  files: Record<string, Uint8Array>,
+): UniversalImportItem[] {
+  const decoder = new TextDecoder('utf-8');
+
+  return Object.entries(files)
+    .filter(
+      ([filename]) =>
+        filename.endsWith('.json') && !isRelevantJsonFile(filename),
+    )
+    .flatMap(([, data]) => {
+      const raw = tryParseJson(decoder.decode(data));
+      return SimklBackupParser.matches(raw) ? SimklBackupParser.parse(raw) : [];
+    });
+}
+
 async function parseTraktZip(file: File): Promise<UniversalImportItem[]> {
   const buffer = await file.arrayBuffer();
   const unzipped = unzipSync(new Uint8Array(buffer));
   const decoder = new TextDecoder('utf-8');
 
-  return Object.entries(unzipped)
+  const traktItems = Object.entries(unzipped)
     .filter(
       ([filename]) =>
         filename.endsWith('.json') && isRelevantJsonFile(filename),
@@ -266,6 +291,8 @@ async function parseTraktZip(file: File): Promise<UniversalImportItem[]> {
         })),
       );
     });
+
+  return [...traktItems, ...parseSimklFiles(unzipped)];
 }
 
 export const TraktJsonParser: FileParser = {
@@ -289,6 +316,8 @@ export const TraktJsonParser: FileParser = {
     }
 
     const raw = await parseJsonFile(file);
+    if (SimklBackupParser.matches(raw)) return SimklBackupParser.parse(raw);
+
     const entries = toArray(raw);
     return parseEntries(entries as TraktJsonEntry[]);
   },

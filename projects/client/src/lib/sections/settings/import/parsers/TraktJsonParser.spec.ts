@@ -18,6 +18,22 @@ function makeFile(name: string): File {
   return new File([''], name);
 }
 
+const simklBackup = {
+  movies: [
+    {
+      status: 'completed',
+      last_watched_at: '2024-03-04T05:06:07Z',
+      user_rating: null,
+      user_rated_at: null,
+      movie: {
+        title: 'Made Up Movie',
+        year: 2001,
+        ids: { simkl: 2, imdb: 'tt0000002', tmdb: '102' },
+      },
+    },
+  ],
+};
+
 describe('TraktJsonParser', () => {
   describe('canParse', () => {
     it('accepts a single json file', () => {
@@ -157,6 +173,30 @@ describe('TraktJsonParser', () => {
     it('returns empty array for no files', async () => {
       const result = await TraktJsonParser.parse([]);
       expect(result).toHaveLength(0);
+    });
+
+    it('routes a simkl backup to the simkl reader', async () => {
+      mockParseJsonFile.mockResolvedValue(simklBackup);
+
+      const result = await TraktJsonParser.parse([makeFile('backup.json')]);
+
+      expect(result).toMatchObject([
+        { action: 'history', type: 'movie', title: 'Made Up Movie' },
+      ]);
+    });
+
+    it('keeps reading a trakt style object as one flat entry', async () => {
+      mockParseJsonFile.mockResolvedValue({
+        id: { imdb: 'tt0000009' },
+        type: 'movie',
+        watched_at: '2024-01-15T12:00:00.000Z',
+      });
+
+      const result = await TraktJsonParser.parse([makeFile('history.json')]);
+
+      expect(result).toMatchObject([
+        { action: 'history', type: 'movie', ids: { imdb: 'tt0000009' } },
+      ]);
     });
   });
 
@@ -906,6 +946,29 @@ describe('TraktJsonParser', () => {
 
     it('returns empty for no files', async () => {
       const result = await TraktJsonParser.parse([]);
+      expect(result).toHaveLength(0);
+    });
+
+    it('routes a simkl backup inside a zip to the simkl reader', async () => {
+      mockUnzip.mockReturnValue({
+        'SimklBackup.json': new TextEncoder().encode(
+          JSON.stringify(simklBackup),
+        ),
+        '__MACOSX/._SimklBackup.json': new Uint8Array([0, 5, 22, 7]),
+      } as unknown as ReturnType<typeof unzipSync>);
+
+      const result = await TraktJsonParser.parse([makeFile('backup.zip')]);
+
+      expect(result).toMatchObject([
+        { action: 'history', type: 'movie', title: 'Made Up Movie' },
+      ]);
+    });
+
+    it('ignores unrelated json files that are not a simkl backup', async () => {
+      setupZip({ 'other-data.json': [{ some: 'thing' }] });
+
+      const result = await TraktJsonParser.parse([makeFile('export.zip')]);
+
       expect(result).toHaveLength(0);
     });
   });
