@@ -311,6 +311,89 @@ describe('TraktCsvParser', () => {
         expect(result[0]?.ids.tvdb).toBe(81189);
       });
 
+      it.each([
+        ['imdb_id:tt0000001', { imdb: 'tt0000001' }],
+        ['imdb:tt0000001', { imdb: 'tt0000001' }],
+        ['tmdb_id:123', { tmdb: 123 }],
+        ['tmdb:123', { tmdb: 123 }],
+        ['trakt_id:45', { trakt: 45 }],
+        ['trakt:45', { trakt: 45 }],
+        ['tvdb_id:678', { tvdb: 678 }],
+        ['tvdb:678', { tvdb: 678 }],
+        ['TMDB_ID: 123', { tmdb: 123 }],
+        ['tt0000001', { imdb: 'tt0000001' }],
+      ])('reads %s from the id column', async (id, expected) => {
+        mockParseCsvFile.mockResolvedValue([
+          {
+            id,
+            type: 'show',
+            watched_at: '2024-01-15T12:00:00.000Z',
+          },
+        ]);
+
+        const result = await TraktCsvParser.parse([dummyFile]);
+
+        expect(result).toHaveLength(1);
+        expect(result[0]?.ids).toMatchObject(expected);
+      });
+
+      it('lets separate id columns win over the id column', async () => {
+        mockParseCsvFile.mockResolvedValue([
+          {
+            id: 'imdb_id:tt0000009',
+            type: 'movie',
+            imdb: 'tt0000001',
+            watched_at: '2024-01-15T12:00:00.000Z',
+          },
+          {
+            id: 'tmdb_id:999',
+            type: 'movie',
+            tmdb_id: '123',
+            watched_at: '2024-01-15T12:00:00.000Z',
+          },
+        ]);
+
+        const result = await TraktCsvParser.parse([dummyFile]);
+
+        expect(result[0]?.ids.imdb).toBe('tt0000001');
+        expect(result[1]?.ids.tmdb).toBe(123);
+      });
+
+      it('fills ids the separate columns lack from the id column', async () => {
+        mockParseCsvFile.mockResolvedValue([
+          {
+            id: 'tmdb_id:123',
+            type: 'movie',
+            imdb: 'tt0000001',
+            watched_at: '2024-01-15T12:00:00.000Z',
+          },
+        ]);
+
+        const result = await TraktCsvParser.parse([dummyFile]);
+
+        expect(result[0]?.ids).toMatchObject({ imdb: 'tt0000001', tmdb: 123 });
+      });
+
+      it('drops rows whose id column has an unknown prefix or no value', async () => {
+        mockParseCsvFile.mockResolvedValue([
+          {
+            id: 'slug:made-up-film',
+            type: 'movie',
+            watched_at: '2024-01-15T12:00:00.000Z',
+          },
+          {
+            id: 'tmdb_id:',
+            type: 'movie',
+            watched_at: '2024-01-15T12:00:00.000Z',
+          },
+          { id: '', type: 'movie', watched_at: '2024-01-15T12:00:00.000Z' },
+        ]);
+
+        const result = await TraktCsvParser.parse([dummyFile]);
+
+        expect(result).toHaveLength(0);
+      });
+
       it('filters out rows with no ids and no title+year', async () => {
         mockParseCsvFile.mockResolvedValue([
           {
