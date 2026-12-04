@@ -1,5 +1,6 @@
 import type {
   ImportAction,
+  ImportIds,
   ImportType,
   UniversalImportItem,
 } from '../ImportTypes.ts';
@@ -9,6 +10,7 @@ import { parseCsvFile } from './utils/parseCsvFile.ts';
 import { toImportISOString } from './utils/toImportISOString.ts';
 
 type TraktCsvRow = {
+  id?: string;
   type?: string;
   media_type?: string;
   action?: string;
@@ -95,12 +97,39 @@ function toInt(value?: string): number | undefined {
   return isNaN(n) || n === 0 ? undefined : n;
 }
 
+const ID_PREFIXES: Record<string, keyof ImportIds> = {
+  trakt: 'trakt',
+  trakt_id: 'trakt',
+  imdb: 'imdb',
+  imdb_id: 'imdb',
+  tmdb: 'tmdb',
+  tmdb_id: 'tmdb',
+  tvdb: 'tvdb',
+  tvdb_id: 'tvdb',
+};
+
+function parsePrefixedId(value?: string): ImportIds {
+  const raw = value?.trim();
+  if (!raw) return {};
+
+  if (raw.toLowerCase().startsWith('tt')) return { imdb: raw };
+
+  const [prefix = '', ...rest] = raw.split(':');
+  const key = ID_PREFIXES[prefix.trim().toLowerCase()];
+  const idValue = rest.join(':').trim();
+  if (!key || !idValue) return {};
+  if (key === 'imdb') return { imdb: idValue };
+  return { [key]: toInt(idValue) };
+}
+
 function extractIds(row: TraktCsvRow) {
+  const prefixed = parsePrefixedId(row.id);
+
   return {
-    trakt: toInt(row.trakt ?? row.trakt_id),
-    imdb: (row.imdb ?? row.imdb_id) || undefined,
-    tmdb: toInt(row.tmdb ?? row.tmdb_id),
-    tvdb: toInt(row.tvdb ?? row.tvdb_id),
+    trakt: toInt(row.trakt ?? row.trakt_id) ?? prefixed.trakt,
+    imdb: (row.imdb ?? row.imdb_id) || prefixed.imdb,
+    tmdb: toInt(row.tmdb ?? row.tmdb_id) ?? prefixed.tmdb,
+    tvdb: toInt(row.tvdb ?? row.tvdb_id) ?? prefixed.tvdb,
   };
 }
 
