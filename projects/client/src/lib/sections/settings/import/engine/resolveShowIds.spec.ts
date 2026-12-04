@@ -194,6 +194,99 @@ describe('engine: resolveShowIds', () => {
     expect(match).not.toHaveBeenCalled();
   });
 
+  describe('rated shows', () => {
+    function ratedShow(
+      overrides: Partial<UniversalImportItem> = {},
+    ): UniversalImportItem {
+      return {
+        action: 'ratings',
+        type: 'show',
+        ids: {},
+        title: 'Made Up Show',
+        year: 2010,
+        rating: 8,
+        ...overrides,
+      };
+    }
+
+    it('should set the show ids on a rated show with only title and year', async () => {
+      const match = matcher({
+        'Made Up Show': [candidate({ imdb: 'tt0000001' })],
+      });
+
+      const { items, unresolved } = await resolveShowIds({
+        items: [ratedShow()],
+        match,
+      });
+
+      expect(items[0]).toMatchObject({
+        ids: { tvdb: 111, imdb: 'tt0000001' },
+        rating: 8,
+      });
+      expect(items[0]?.showTvdb).toBeUndefined();
+      expect(unresolved).toHaveLength(0);
+    });
+
+    it('should report a rated show it cannot match as unresolved', async () => {
+      const { items, unresolved } = await resolveShowIds({
+        items: [ratedShow()],
+        match: matcher({}),
+      });
+
+      expect(items[0]?.ids).toEqual({});
+      expect(unresolved).toEqual([ratedShow()]);
+    });
+
+    it('should not match a rated show on a different year', async () => {
+      const match = matcher({ 'Made Up Show': [candidate({ year: 1990 })] });
+
+      const { unresolved } = await resolveShowIds({
+        items: [ratedShow()],
+        match,
+      });
+
+      expect(unresolved).toHaveLength(1);
+    });
+
+    it('should not look up a rated show that already carries an id', async () => {
+      const match = matcher({});
+
+      await resolveShowIds({
+        items: [ratedShow({ ids: { tmdb: 5 } })],
+        match,
+      });
+
+      expect(match).not.toHaveBeenCalled();
+    });
+
+    it('should not look up shows that are not ratings', async () => {
+      const match = matcher({});
+
+      await resolveShowIds({
+        items: [
+          ratedShow({ action: 'history' }),
+          ratedShow({ action: 'watchlist' }),
+        ],
+        match,
+      });
+
+      expect(match).not.toHaveBeenCalled();
+    });
+
+    it('should share one lookup between a rated show and its episodes', async () => {
+      const match = matcher({ 'Made Up Show': [candidate()] });
+
+      const { items } = await resolveShowIds({
+        items: [ratedShow({ year: undefined }), episode()],
+        match,
+      });
+
+      expect(match).toHaveBeenCalledTimes(1);
+      expect(items[0]?.ids).toEqual({ tvdb: 111 });
+      expect(items[1]?.showTvdb).toBe(111);
+    });
+  });
+
   it('should not look up movies or shows', async () => {
     const match = matcher({});
 
