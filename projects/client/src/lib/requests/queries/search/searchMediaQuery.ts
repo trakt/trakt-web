@@ -7,7 +7,6 @@ import { assertDefined } from '$lib/utils/assert/assertDefined.ts';
 import { time } from '$lib/utils/timing/time.ts';
 import type { SearchResultResponse } from '@trakt/api';
 import z from 'zod';
-import type { MediaEntry } from '../../models/MediaEntry.ts';
 import type { MediaType } from '../../models/MediaType.ts';
 import { getMedia } from './getMedia.ts';
 
@@ -33,14 +32,6 @@ const MediaSearchResultSchema = z.object({
 
 export type MediaResult = z.infer<typeof MediaResultSchema>;
 export type MediaSearchResult = z.infer<typeof MediaSearchResultSchema>;
-
-function isGarbage(value: MediaEntry): boolean {
-  const isReleased = value?.status === 'released';
-  const isInvalidRelease = isReleased && value?.year == null;
-  const hasNoGenres = !value?.genres.length;
-
-  return isInvalidRelease || hasNoGenres;
-}
 
 function mapToSearchResultEntry(item: SearchResultResponse): MediaResult {
   const { type } = item;
@@ -126,9 +117,7 @@ export const searchMediaQuery = defineQuery({
   mapper: (response) => {
     return {
       type: 'media' as const,
-      items: response.body
-        .map(mapToSearchResultEntry)
-        .filter((value) => !isGarbage(value)),
+      items: response.body.map(mapToSearchResultEntry),
     };
   },
   schema: MediaSearchResultSchema,
