@@ -972,4 +972,426 @@ describe('TraktJsonParser', () => {
       expect(result).toHaveLength(0);
     });
   });
+
+  describe('parse – flat episode entries', () => {
+    it('reads season and episode numbers with a show id as a positional episode', async () => {
+      mockParseJsonFile.mockResolvedValue([
+        {
+          type: 'episode',
+          title: 'Made Up Show',
+          imdb_id: 'tt0000010',
+          tvdb_id: '555',
+          season: 2,
+          episode: 7,
+          watched_at: '2024-01-15T12:00:00.000Z',
+        },
+      ]);
+
+      const result = await TraktJsonParser.parse([makeFile('history.json')]);
+
+      expect(result).toEqual([
+        {
+          action: 'history',
+          type: 'episode',
+          ids: {},
+          showTvdb: 555,
+          showImdb: 'tt0000010',
+          title: 'Made Up Show',
+          year: undefined,
+          season: 2,
+          episode: 7,
+          watched_at: '2024-01-15T12:00:00.000Z',
+          rating: undefined,
+          rated_at: undefined,
+        },
+      ]);
+    });
+
+    it('reads the show id from an ids block', async () => {
+      mockParseJsonFile.mockResolvedValue([
+        {
+          type: 'episode',
+          ids: { tvdb: 555 },
+          season: 1,
+          episode: 1,
+          watched_at: '2024-01-15T12:00:00.000Z',
+        },
+      ]);
+
+      const result = await TraktJsonParser.parse([makeFile('history.json')]);
+
+      expect(result).toMatchObject([{ showTvdb: 555, season: 1, episode: 1 }]);
+    });
+
+    it('reads numbered episodes keyed by a show tmdb id', async () => {
+      mockParseJsonFile.mockResolvedValue([
+        {
+          type: 'episode',
+          tmdb_id: 77,
+          season: 1,
+          episode: 1,
+          watched_at: '2024-01-15T12:00:00.000Z',
+        },
+      ]);
+
+      const result = await TraktJsonParser.parse([makeFile('history.json')]);
+
+      expect(result).toMatchObject([
+        { type: 'episode', showTmdb: 77, season: 1, episode: 1 },
+      ]);
+    });
+
+    it('drops numbered episodes that carry no show id', async () => {
+      mockParseJsonFile.mockResolvedValue([
+        {
+          type: 'episode',
+          season: 1,
+          episode: 1,
+          watched_at: '2024-01-15T12:00:00.000Z',
+        },
+      ]);
+
+      const result = await TraktJsonParser.parse([makeFile('history.json')]);
+
+      expect(result).toEqual([]);
+    });
+
+    it('ignores numbered entries that are not typed as episodes', async () => {
+      mockParseJsonFile.mockResolvedValue([
+        {
+          imdb_id: 'tt0000010',
+          season: 2,
+          episode: 7,
+          watched_at: '2024-01-15T12:00:00.000Z',
+        },
+      ]);
+
+      const result = await TraktJsonParser.parse([makeFile('history.json')]);
+
+      expect(result).toEqual([]);
+    });
+
+    it('keeps reading a nested episode object by its own ids', async () => {
+      mockParseJsonFile.mockResolvedValue([
+        {
+          type: 'episode',
+          watched_at: '2024-01-15T12:00:00.000Z',
+          show: {
+            title: 'Made Up Show',
+            year: 2001,
+            ids: { imdb: 'tt0000010' },
+          },
+          episode: { season: 2, number: 7, ids: { tvdb: 9001 } },
+        },
+      ]);
+
+      const result = await TraktJsonParser.parse([makeFile('history.json')]);
+
+      expect(result).toMatchObject([
+        { type: 'episode', ids: { tvdb: 9001 }, season: 2, episode: 7 },
+      ]);
+      expect(result[0]?.showTvdb).toBeUndefined();
+    });
+  });
+
+  describe('parse – sectioned export', () => {
+    const sectioned = {
+      history: {
+        movies: [
+          {
+            title: 'Made Up Movie',
+            year: 2001,
+            imdb_id: 'tt0000002',
+            watched_at: '2024-03-04T05:06:07Z',
+          },
+        ],
+        shows: [
+          {
+            title: 'Made Up Show',
+            year: 1999,
+            imdb_id: 'tt0000010',
+            tvdb_id: 555,
+            seasons: [
+              {
+                number: 1,
+                episodes: [
+                  { number: 1, watched_at: '2024-04-01T00:00:00Z' },
+                  { number: 2, watched_at: '2024-04-02T00:00:00Z' },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      watchlist: {
+        movies: [{ title: 'Queued Movie', year: 2010, imdb_id: 'tt0000003' }],
+        shows: [{ title: 'Queued Show', year: 2011, tvdb_id: 556 }],
+      },
+      ratings: {
+        movies: [
+          { imdb_id: 'tt0000004', rating: 8, rated_at: '2024-05-06T07:08:09Z' },
+        ],
+        shows: [{ tvdb_id: 557, rating: 6 }],
+      },
+      lists: [{ name: 'Made Up List', items: [{ imdb_id: 'tt0000005' }] }],
+    };
+
+    it('flattens every section into items with the matching action', async () => {
+      mockParseJsonFile.mockResolvedValue(sectioned);
+
+      const result = await TraktJsonParser.parse([makeFile('export.json')]);
+
+      expect(result.map((item) => `${item.action}:${item.type}`)).toEqual([
+        'history:movie',
+        'history:episode',
+        'history:episode',
+        'watchlist:movie',
+        'watchlist:show',
+        'ratings:movie',
+        'ratings:show',
+      ]);
+    });
+
+    it('expands a watched show into positional episodes', async () => {
+      mockParseJsonFile.mockResolvedValue(sectioned);
+
+      const result = await TraktJsonParser.parse([makeFile('export.json')]);
+
+      expect(result.filter((item) => item.type === 'episode')).toMatchObject([
+        {
+          showTvdb: 555,
+          showImdb: 'tt0000010',
+          title: 'Made Up Show',
+          season: 1,
+          episode: 1,
+          watched_at: '2024-04-01T00:00:00.000Z',
+        },
+        { season: 1, episode: 2, watched_at: '2024-04-02T00:00:00.000Z' },
+      ]);
+    });
+
+    it('expands a watched show known only by its tmdb id', async () => {
+      mockParseJsonFile.mockResolvedValue({
+        history: {
+          shows: [
+            {
+              title: 'Tmdb Show',
+              ids: { tmdb: 777 },
+              seasons: [
+                {
+                  number: 2,
+                  episodes: [{ number: 3, watched_at: '2024-04-01T00:00:00Z' }],
+                },
+              ],
+            },
+          ],
+        },
+      });
+
+      const result = await TraktJsonParser.parse([makeFile('export.json')]);
+
+      expect(result).toMatchObject([
+        { type: 'episode', showTmdb: 777, season: 2, episode: 3 },
+      ]);
+    });
+
+    it('expands a watched show known only by its trakt id for a title lookup', async () => {
+      mockParseJsonFile.mockResolvedValue({
+        history: {
+          shows: [
+            {
+              title: 'Trakt Show',
+              year: 2015,
+              trakt_id: 888,
+              watched_at: '2024-04-01T00:00:00Z',
+              seasons: [{ number: 1, episodes: [{ number: 1 }] }],
+            },
+          ],
+        },
+      });
+
+      const result = await TraktJsonParser.parse([makeFile('export.json')]);
+
+      expect(result).toMatchObject([
+        {
+          action: 'history',
+          type: 'episode',
+          title: 'Trakt Show',
+          year: 2015,
+          season: 1,
+          episode: 1,
+        },
+      ]);
+    });
+
+    it('reads root ids on watchlist and rating entries', async () => {
+      mockParseJsonFile.mockResolvedValue({
+        watchlist: {
+          movies: [{ title: 'Root Movie', ids: { imdb: 'tt0000020' } }],
+        },
+        ratings: {
+          shows: [{ title: 'Root Show', ids: { tvdb: 909 }, rating: 7 }],
+        },
+      });
+
+      const result = await TraktJsonParser.parse([makeFile('export.json')]);
+
+      expect(result).toMatchObject([
+        { action: 'watchlist', type: 'movie', ids: { imdb: 'tt0000020' } },
+        { action: 'ratings', type: 'show', ids: { tvdb: 909 }, rating: 7 },
+      ]);
+    });
+
+    it('skips values that are not entry objects', async () => {
+      mockParseJsonFile.mockResolvedValue([
+        null,
+        'note',
+        { imdb_id: 'tt0000021', watched_at: '2024-01-15T12:00:00.000Z' },
+      ]);
+
+      const result = await TraktJsonParser.parse([makeFile('history.json')]);
+
+      expect(result).toMatchObject([{ ids: { imdb: 'tt0000021' } }]);
+    });
+
+    it('keeps ratings and their dates', async () => {
+      mockParseJsonFile.mockResolvedValue(sectioned);
+
+      const result = await TraktJsonParser.parse([makeFile('export.json')]);
+
+      expect(result.filter((item) => item.action === 'ratings')).toMatchObject([
+        { type: 'movie', rating: 8, rated_at: '2024-05-06T07:08:09.000Z' },
+        { type: 'show', rating: 6 },
+      ]);
+    });
+
+    it('keeps a rated show with seasons as one rating', async () => {
+      mockParseJsonFile.mockResolvedValue({
+        ratings: {
+          shows: [
+            {
+              tvdb_id: 557,
+              rating: 6,
+              seasons: [
+                {
+                  number: 1,
+                  episodes: [{ number: 1, watched_at: '2024-04-01T00:00:00Z' }],
+                },
+              ],
+            },
+          ],
+        },
+      });
+
+      const result = await TraktJsonParser.parse([makeFile('export.json')]);
+
+      expect(result).toMatchObject([
+        { action: 'ratings', type: 'show', rating: 6 },
+      ]);
+    });
+
+    it('skips custom lists', async () => {
+      mockParseJsonFile.mockResolvedValue({
+        lists: sectioned.lists,
+        history: { movies: [] },
+      });
+
+      const result = await TraktJsonParser.parse([makeFile('export.json')]);
+
+      expect(result).toEqual([]);
+    });
+
+    it('keeps a watched show without episodes as a show play', async () => {
+      mockParseJsonFile.mockResolvedValue({
+        history: {
+          shows: [
+            {
+              title: 'Made Up Show',
+              year: 1999,
+              tvdb_id: 555,
+              watched_at: '2024-04-01T00:00:00Z',
+            },
+          ],
+        },
+      });
+
+      const result = await TraktJsonParser.parse([makeFile('export.json')]);
+
+      expect(result).toMatchObject([{ action: 'history', type: 'show' }]);
+    });
+
+    it('reads a sectioned export inside a zip', async () => {
+      mockUnzip.mockReturnValue({
+        'export.json': new TextEncoder().encode(JSON.stringify(sectioned)),
+      } as unknown as ReturnType<typeof unzipSync>);
+
+      const result = await TraktJsonParser.parse([makeFile('export.zip')]);
+
+      expect(result).toHaveLength(7);
+    });
+  });
+
+  describe('parse – ZIP with unknown file names', () => {
+    function zipOf(files: Record<string, unknown>) {
+      const encoder = new TextEncoder();
+      mockUnzip.mockReturnValue(
+        Object.fromEntries(
+          Object.entries(files).map(([name, data]) => [
+            name,
+            encoder.encode(JSON.stringify(data)),
+          ]),
+        ) as unknown as ReturnType<typeof unzipSync>,
+      );
+    }
+
+    const plays = [
+      {
+        type: 'movie',
+        imdb_id: 'tt0000002',
+        watched_at: '2024-03-04T05:06:07Z',
+      },
+    ];
+
+    it('reads a json file with any name as an entry list', async () => {
+      zipOf({ 'movies_history_import.json': plays });
+
+      const result = await TraktJsonParser.parse([makeFile('export.zip')]);
+
+      expect(result).toMatchObject([{ action: 'history', type: 'movie' }]);
+    });
+
+    it('does not read other files next to a recognised trakt file', async () => {
+      zipOf({
+        'watched-history.json': [
+          {
+            type: 'movie',
+            watched_at: '2024-01-15T12:00:00.000Z',
+            movie: {
+              title: 'Inception',
+              year: 2010,
+              ids: { imdb: 'tt1375666' },
+            },
+          },
+        ],
+        'movies_history_import.json': plays,
+      });
+
+      const result = await TraktJsonParser.parse([makeFile('export.zip')]);
+
+      expect(result).toHaveLength(1);
+      expect(result[0]?.title).toBe('Inception');
+    });
+
+    it('does not read other files next to a simkl backup', async () => {
+      zipOf({
+        'SimklBackup.json': simklBackup,
+        'movies_history_import.json': plays,
+      });
+
+      const result = await TraktJsonParser.parse([makeFile('export.zip')]);
+
+      expect(result).toHaveLength(1);
+      expect(result[0]?.title).toBe('Made Up Movie');
+    });
+  });
 });
