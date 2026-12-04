@@ -1210,7 +1210,7 @@
   "import_guide_field_rated_at_description": "項目が評価された日時。ISO 8601形式。",
   "import_guide_field_rated_at_note": "評価も存在する場合にのみ解析されます。",
   "import_guide_field_rating_description": "項目の評価。1から10までの値である必要があります。",
-  "import_guide_field_type_description": "IDが何を指すかを指定します。任意ですが推奨されます。",
+  "import_guide_field_type_description": "IDが参照する対象を指定します。任意ですが、タイプが指定されていない行は映画としてインポートされるため、番組、シーズン、エピソードには必要です。",
   "import_guide_field_type_note": "値:",
   "import_guide_field_watched_at_description": "項目が視聴された日時。ISO 8601形式。",
   "import_guide_field_watched_at_note": "視聴日が不明な場合は「unknown」とすることができます。ウォッチリストに追加するだけの場合は省略してください。",

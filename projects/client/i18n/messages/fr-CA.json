@@ -1210,7 +1210,7 @@
   "import_guide_field_rated_at_description": "Date et heure à laquelle l'élément a été évalué. Format ISO 8601.",
   "import_guide_field_rated_at_note": "Analysé uniquement si une évaluation est également présente.",
   "import_guide_field_rating_description": "Évaluation de l'élément. Doit être une valeur de 1 à 10.",
-  "import_guide_field_type_description": "Spécifie à quoi l'ID fait référence. Facultatif mais recommandé.",
+  "import_guide_field_type_description": "Indique à quoi fait référence l'identifiant. Facultatif, mais les lignes sans type sont importées comme des films; les séries, saisons et épisodes en ont donc besoin.",
   "import_guide_field_type_note": "Valeurs:",
   "import_guide_field_watched_at_description": "Date et heure à laquelle l'élément a été regardé. Format ISO 8601.",
   "import_guide_field_watched_at_note": "Peut être \"inconnu\" pour importer avec une date de visionnage inconnue. Omettez si vous ajoutez uniquement à la liste de suivi.",

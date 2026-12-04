@@ -1210,7 +1210,7 @@
   "import_guide_field_rated_at_description": "Data și ora la care elementul a fost evaluat. Format ISO 8601.",
   "import_guide_field_rated_at_note": "Preluat doar dacă este prezentă și o evaluare.",
   "import_guide_field_rating_description": "Evaluarea pentru element. Trebuie să fie o valoare de la 1 la 10.",
-  "import_guide_field_type_description": "Specifică la ce se referă ID-ul. Opțional, dar recomandat.",
+  "import_guide_field_type_description": "Specifică la ce se referă ID-ul. Opțional, dar rândurile fără un tip sunt importate ca filme, așadar serialele, sezoanele și episoadele au nevoie de acesta.",
   "import_guide_field_type_note": "Valori:",
   "import_guide_field_watched_at_description": "Data și ora la care a fost vizionat elementul. Format ISO 8601.",
   "import_guide_field_watched_at_note": "Poate fi „necunoscut” pentru a importa cu o dată de vizionare necunoscută. Omite dacă adaugi doar la lista de vizionare.",

@@ -1210,7 +1210,7 @@
   "import_guide_field_rated_at_description": "Datum und Uhrzeit, wann der Eintrag bewertet wurde. ISO 8601 Format.",
   "import_guide_field_rated_at_note": "Nur geparst, wenn auch eine Bewertung vorhanden ist.",
   "import_guide_field_rating_description": "Bewertung für den Eintrag. Muss ein Wert von 1 bis 10 sein.",
-  "import_guide_field_type_description": "Gibt an, worauf sich die ID bezieht. Optional, aber empfohlen.",
+  "import_guide_field_type_description": "Gibt an, worauf sich die ID bezieht. Optional, aber Zeilen ohne Typ werden als Filme importiert, daher benötigen Serien, Staffeln und Episoden diese Angabe.",
   "import_guide_field_type_note": "Werte:",
   "import_guide_field_watched_at_description": "Datum und Uhrzeit, wann der Eintrag angesehen wurde. ISO 8601 Format.",
   "import_guide_field_watched_at_note": "Kann \"unbekannt\" sein, um mit einem unbekannten Ansehensdatum zu importieren. Weglassen, wenn nur zur Merkliste hinzugefügt wird.",

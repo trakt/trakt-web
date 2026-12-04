@@ -1210,7 +1210,7 @@
   "import_guide_field_rated_at_description": "评分此项的日期和时间。ISO 8601 格式。",
   "import_guide_field_rated_at_note": "仅当评分也存在时才解析。",
   "import_guide_field_rating_description": "此项的评分。必须是 1 到 10 之间的值。",
-  "import_guide_field_type_description": "指定 ID 所指代的内容。可选但建议。",
+  "import_guide_field_type_description": "指定 ID 所指的对象。选填，但未指明类型的行将被导入为电影，因此剧集、季和单集需要此字段。",
   "import_guide_field_type_note": "值：",
   "import_guide_field_watched_at_description": "观看此项的日期和时间。ISO 8601 格式。",
   "import_guide_field_watched_at_note": "可以为“unknown”以导入未知观看日期。如果仅添加到关注列表，则省略。",

@@ -1210,7 +1210,7 @@
   "import_guide_field_rated_at_description": "Dato og tidspunkt, elementet blev vurderet. ISO 8601-format.",
   "import_guide_field_rated_at_note": "Parses kun, hvis en vurdering også er til stede.",
   "import_guide_field_rating_description": "Vurdering af elementet. Skal være en værdi fra 1 til 10.",
-  "import_guide_field_type_description": "Angiver, hvad ID'et henviser til. Valgfrit, men anbefales.",
+  "import_guide_field_type_description": "Angiver, hvad ID'et refererer til. Valgfrit, men rækker uden en type importeres som film, så serier, sæsoner og afsnit har brug for det.",
   "import_guide_field_type_note": "Værdier:",
   "import_guide_field_watched_at_description": "Dato og tidspunkt, elementet blev set. ISO 8601-format.",
   "import_guide_field_watched_at_note": "Kan være \"ukendt\" for at importere med en ukendt visningsdato. Undlad, hvis du kun tilføjer til overvågningsliste.",

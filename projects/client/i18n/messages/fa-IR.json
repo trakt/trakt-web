@@ -1210,7 +1210,7 @@
   "import_guide_field_rated_at_description": "تاریخ و زمان امتیازدهی به آیتم. فرمت ISO 8601.",
   "import_guide_field_rated_at_note": "فقط در صورتی تجزیه می‌شود که یک امتیاز نیز موجود باشد.",
   "import_guide_field_rating_description": "امتیاز برای آیتم. باید مقداری بین 1 تا 10 باشد.",
-  "import_guide_field_type_description": "مشخص می‌کند که شناسه به چه چیزی اشاره دارد. اختیاری است اما توصیه می‌شود.",
+  "import_guide_field_type_description": "مشخص می‌کند که شناسه به چه چیزی اشاره دارد. اختیاری است، اما ردیف‌های بدون نوع به‌صورت فیلم وارد می‌شوند، بنابراین سریال‌ها، فصل‌ها و قسمت‌ها به آن نیاز دارند.",
   "import_guide_field_type_note": "مقادیر:",
   "import_guide_field_watched_at_description": "تاریخ و زمان تماشا شدن آیتم. فرمت ISO 8601.",
   "import_guide_field_watched_at_note": "می‌تواند \"نامعلوم\" باشد برای وارد کردن با تاریخ تماشای نامعلوم. اگر فقط به لیست تماشا اضافه می‌کنید، حذف کنید.",

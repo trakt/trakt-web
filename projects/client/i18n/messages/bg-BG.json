@@ -1210,7 +1210,7 @@
   "import_guide_field_rated_at_description": "Дата и час на оценяване на елемента. ISO 8601 формат.",
   "import_guide_field_rated_at_note": "Обработва се само ако присъства и оценка.",
   "import_guide_field_rating_description": "Оценка за елемента. Трябва да е стойност от 1 до 10.",
-  "import_guide_field_type_description": "Указва към какво се отнася идентификаторът. Незадължително, но препоръчително.",
+  "import_guide_field_type_description": "Указва за какво се отнася идентификаторът. Незадължително, но редовете без тип се импортират като филми, затова е необходимо за сериали, сезони и епизоди.",
   "import_guide_field_type_note": "Стойности:",
   "import_guide_field_watched_at_description": "Дата и час на гледане на елемента. ISO 8601 формат.",
   "import_guide_field_watched_at_note": "Може да бъде \"неизвестно\" за импортиране с неизвестна дата на гледане. Пропуснете, ако добавяте само към списъка за гледане.",

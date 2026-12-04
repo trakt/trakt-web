@@ -1210,7 +1210,7 @@
   "import_guide_field_rated_at_description": "Datum en tijd dat het item is beoordeeld. ISO 8601-formaat.",
   "import_guide_field_rated_at_note": "Alleen geparseerd als er ook een beoordeling aanwezig is.",
   "import_guide_field_rating_description": "Beoordeling voor het item. Moet een waarde van 1 tot 10 zijn.",
-  "import_guide_field_type_description": "Specificeert waar de ID naar verwijst. Optioneel maar aanbevolen.",
+  "import_guide_field_type_description": "Geeft aan waar de ID naar verwijst. Optioneel, maar rijen zonder type worden geïmporteerd als films, dus series, seizoenen en afleveringen hebben dit nodig.",
   "import_guide_field_type_note": "Waarden:",
   "import_guide_field_watched_at_description": "Datum en tijd dat het item is bekeken. ISO 8601-formaat.",
   "import_guide_field_watched_at_note": "Kan \"onbekend\" zijn om te importeren met een onbekende kijkdatum. Weglaten indien alleen toegevoegd aan volglijst.",

@@ -1210,7 +1210,7 @@
   "import_guide_field_rated_at_description": "Tanggal dan waktu item diberi peringkat. Format ISO 8601.",
   "import_guide_field_rated_at_note": "Hanya diurai jika peringkat juga ada.",
   "import_guide_field_rating_description": "Peringkat untuk item. Harus berupa nilai dari 1 hingga 10.",
-  "import_guide_field_type_description": "Menentukan apa yang dirujuk oleh ID. Opsional tetapi direkomendasikan.",
+  "import_guide_field_type_description": "Menentukan apa yang dirujuk oleh ID. Opsional, namun baris tanpa tipe akan diimpor sebagai film, sehingga serial, musim, dan episode membutuhkannya.",
   "import_guide_field_type_note": "Nilai:",
   "import_guide_field_watched_at_description": "Tanggal dan waktu item ditonton. Format ISO 8601.",
   "import_guide_field_watched_at_note": "Bisa \"unknown\" untuk diimpor dengan tanggal tonton yang tidak diketahui. Abaikan jika hanya menambahkan ke daftar tontonan.",

@@ -1210,7 +1210,7 @@
   "import_guide_field_rated_at_description": "Öğenin derecelendirildiği tarih ve saat. ISO 8601 formatı.",
   "import_guide_field_rated_at_note": "Yalnızca bir puanlama da mevcutsa ayrıştırılır.",
   "import_guide_field_rating_description": "Öğe için puan. 1 ila 10 arasında bir değer olmalıdır.",
-  "import_guide_field_type_description": "ID'nin neye atıfta bulunduğunu belirtir. İsteğe bağlı ama önerilir.",
+  "import_guide_field_type_description": "Kimliğin neye karşılık geldiğini belirtir. İsteğe bağlıdır, ancak tür belirtilmeyen satırlar film olarak içe aktarılır; bu yüzden diziler, sezonlar ve bölümler için gereklidir.",
   "import_guide_field_type_note": "Değerler:",
   "import_guide_field_watched_at_description": "Öğenin izlendiği tarih ve saat. ISO 8601 formatı.",
   "import_guide_field_watched_at_note": "Bilinmeyen bir izleme tarihiyle içe aktarmak için \"bilinmiyor\" olabilir. Sadece izleme listesine ekliyorsanız atlayın.",

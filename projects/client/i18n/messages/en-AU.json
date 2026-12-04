@@ -1210,7 +1210,7 @@
   "import_guide_field_rated_at_description": "Date and time the item was rated. ISO 8601 format.",
   "import_guide_field_rated_at_note": "Only parsed if a rating is also present.",
   "import_guide_field_rating_description": "Rating for the item. Must be a value from 1 to 10.",
-  "import_guide_field_type_description": "Specifies what the ID refers to. Optional but recommended.",
+  "import_guide_field_type_description": "Specifies what the ID refers to. Optional, but rows without a type are imported as movies, so shows, seasons and episodes need it.",
   "import_guide_field_type_note": "Values:",
   "import_guide_field_watched_at_description": "Date and time the item was watched. ISO 8601 format.",
   "import_guide_field_watched_at_note": "Can be \"unknown\" to import with an unknown watch date. Omit if only adding to watchlist.",

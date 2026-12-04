@@ -1210,7 +1210,7 @@
   "import_guide_field_rated_at_description": "Дата та час оцінювання елемента. Формат ISO 8601.",
   "import_guide_field_rated_at_note": "Парситься лише якщо також присутня оцінка.",
   "import_guide_field_rating_description": "Оцінка елемента. Повинна бути значенням від 1 до 10.",
-  "import_guide_field_type_description": "Вказує, на що посилається ID. Необов'язково, але рекомендовано.",
+  "import_guide_field_type_description": "Вказує, чого стосується ID. Необов'язково, але рядки без типу імпортуються як фільми, тому для серіалів, сезонів та епізодів він потрібен.",
   "import_guide_field_type_note": "Значення:",
   "import_guide_field_watched_at_description": "Дата та час перегляду елемента. Формат ISO 8601.",
   "import_guide_field_watched_at_note": "Може бути \"unknown\" для імпорту з невідомою датою перегляду. Опустіть, якщо додаєте лише до списку перегляду.",

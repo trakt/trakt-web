@@ -1210,7 +1210,7 @@
   "import_guide_field_rated_at_description": "تاريخ ووقت تقييم العنصر. تنسيق ايزو 8601.",
   "import_guide_field_rated_at_note": "يتم التحليل فقط في حالة وجود تقييم أيضًا.",
   "import_guide_field_rating_description": "التقييم للعنصر. يجب أن تكون القيمة من 1 إلى 10.",
-  "import_guide_field_type_description": "يحدد ما يشير إليه المعرف. اختياري ولكن موصى به.",
+  "import_guide_field_type_description": "يحدد ما يشير إليه المعرّف. اختياري، ولكن يتم استيراد الصفوف التي لا تحتوي على نوع كأفلام، لذا تحتاجه المسلسلات والمواسم والحلقات.",
   "import_guide_field_type_note": "قيم:",
   "import_guide_field_watched_at_description": "تاريخ ووقت مشاهدة العنصر. تنسيق ايزو 8601.",
   "import_guide_field_watched_at_note": "يمكن أن يكون \"غير معروف\" للاستيراد بتاريخ مشاهدة غير معروف. حذف إذا كان فقط إضافة إلى قائمة المشاهدة.",

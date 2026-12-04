@@ -1210,7 +1210,7 @@
   "import_guide_field_rated_at_description": "Datum och tid då objektet betygsattes. ISO 8601-format.",
   "import_guide_field_rated_at_note": "Parseas endast om ett betyg också finns.",
   "import_guide_field_rating_description": "Betyg för objektet. Måste vara ett värde från 1 till 10.",
-  "import_guide_field_type_description": "Anger vad ID:t refererar till. Valfritt men rekommenderat.",
+  "import_guide_field_type_description": "Anger vad ID:t refererar till. Valfritt, men rader utan typ importeras som filmer, så serier, säsonger och avsnitt behöver det.",
   "import_guide_field_type_note": "Värden:",
   "import_guide_field_watched_at_description": "Datum och tid då objektet sågs. ISO 8601-format.",
   "import_guide_field_watched_at_note": "Kan vara \"okänd\" för att importera med ett okänt visningsdatum. Utelämna om du bara lägger till i bevakningslistan.",

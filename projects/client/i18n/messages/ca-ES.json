@@ -1210,7 +1210,7 @@
   "import_guide_field_rated_at_description": "Data i hora en què l'element va ser valorat. Format ISO 8601.",
   "import_guide_field_rated_at_note": "Només s'analitza si també hi ha una valoració.",
   "import_guide_field_rating_description": "Valoració de l'element. Ha de ser un valor de l'1 al 10.",
-  "import_guide_field_type_description": "Especifica a què es refereix l'ID. Opcional, però recomanat.",
+  "import_guide_field_type_description": "Especifica a què fa referència l'ID. És opcional, però les files sense tipus s'importen com a pel·lícules, per la qual cosa les sèries, temporades i episodis el necessiten.",
   "import_guide_field_type_note": "Valors:",
   "import_guide_field_watched_at_description": "Data i hora en què es va veure l'element. Format ISO 8601.",
   "import_guide_field_watched_at_note": "Pot ser \\",
