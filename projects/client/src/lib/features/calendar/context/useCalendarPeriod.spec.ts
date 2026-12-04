@@ -146,6 +146,44 @@ describe('store: useCalendarPeriod', () => {
     });
   });
 
+  describe('loadEarlierUntil', () => {
+    it('should grow the window back to the chunk holding the date', async () => {
+      context.current = createContext({ anchor: new Date(2026, 8, 9) });
+      const period = useCalendarPeriod({
+        order: 'reverse-chronological',
+        weeksPerStep: 2,
+      });
+      const target = new Date(2026, 6, 22);
+
+      expect(
+        period.previewEarlierUntil(target).map((chunk) => chunk.start),
+      ).toEqual([
+        new Date(2026, 6, 19),
+        new Date(2026, 7, 2),
+        new Date(2026, 7, 16),
+      ]);
+      expect(period.loadEarlierUntil(target)).toBe(true);
+      expect(await chunkStarts(period)).toEqual([
+        'Sun Jul 19 2026',
+        'Sun Aug 02 2026',
+        'Sun Aug 16 2026',
+        'Sun Aug 30 2026',
+      ]);
+    });
+
+    it('should keep the window when the date is already in it', async () => {
+      context.current = createContext({ anchor: new Date(2026, 8, 9) });
+      const period = useCalendarPeriod({
+        order: 'reverse-chronological',
+        weeksPerStep: 2,
+      });
+
+      expect(period.previewEarlierUntil(new Date(2026, 8, 1))).toEqual([]);
+      expect(period.loadEarlierUntil(new Date(2026, 8, 1))).toBe(false);
+      expect(await chunkStarts(period)).toEqual(['Sun Aug 30 2026']);
+    });
+  });
+
   describe('reset', () => {
     it('should keep the window when already in the current week', async () => {
       const today = new Date();
