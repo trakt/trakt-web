@@ -1,6 +1,7 @@
 import { unzipSync } from 'fflate';
 import type {
   ImportAction,
+  ImportIds,
   ImportType,
   UniversalImportItem,
 } from '../ImportTypes.ts';
@@ -36,15 +37,24 @@ type TraktJsonEntry = {
   rated_at?: string;
   movie?: { title?: string; year?: number; ids?: TraktJsonIds };
   show?: { title?: string; year?: number; ids?: TraktJsonIds };
-  season?: {
+  season?:
+    | number
+    | {
+        number?: number;
+        ids?: TraktJsonIds;
+      };
+  episode?:
+    | number
+    | {
+        season?: number;
+        number?: number;
+        ids?: TraktJsonIds;
+      };
+  seasons?: Array<{
     number?: number;
-    ids?: TraktJsonIds;
-  };
-  episode?: {
-    season?: number;
-    number?: number;
-    ids?: TraktJsonIds;
-  };
+    episodes?: Array<{ number?: number; watched_at?: string }>;
+  }>;
+  ids?: TraktJsonIds;
   // Flat format with nested id object (e.g. shared list exports). Exports put a
   // numeric play id here instead, which is not an id block.
   id?: TraktJsonIds | number;
@@ -106,6 +116,19 @@ function toWatchedAt(value?: string): string | undefined {
   return toImportISOString(value);
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isRootIdsEntry(entry: TraktJsonEntry): boolean {
+  return (
+    isRecord(entry.ids) &&
+    entry.movie === undefined &&
+    entry.show === undefined &&
+    entry.episode === undefined
+  );
+}
+
 function isFlatEntry(entry: TraktJsonEntry): boolean {
   return (
     entry.id !== undefined &&
@@ -143,8 +166,14 @@ function isMultiIdFlatEntry(entry: TraktJsonEntry): boolean {
 function toNestedBase(entry: TraktJsonEntry): ImportItemBase {
   const type = resolveType(entry);
   const media = type === 'episode' ? entry.show : (entry.movie ?? entry.show);
-  const episodeData = type === 'episode' ? entry.episode : undefined;
-  const seasonData = type === 'season' ? entry.season : undefined;
+  const episodeData =
+    type === 'episode' && typeof entry.episode === 'object'
+      ? entry.episode
+      : undefined;
+  const seasonData =
+    type === 'season' && typeof entry.season === 'object'
+      ? entry.season
+      : undefined;
   const ids: TraktJsonIds =
     episodeData?.ids ?? seasonData?.ids ?? media?.ids ?? {};
 
@@ -158,7 +187,44 @@ function toNestedBase(entry: TraktJsonEntry): ImportItemBase {
   };
 }
 
+function toFlatShowIds(entry: TraktJsonEntry): ImportIds {
+  const ids = entry.ids ?? toFlatIds(entry.id);
+
+  return toImportIds({
+    imdb: entry.imdb_id ?? ids.imdb,
+    tmdb: entry.tmdb_id ?? ids.tmdb,
+    tvdb: entry.tvdb_id ?? ids.tvdb,
+  });
+}
+
+function isFlatEpisodeEntry(entry: TraktJsonEntry): boolean {
+  return (
+    entry.type?.toLowerCase() === 'episode' &&
+    typeof entry.season === 'number' &&
+    typeof entry.episode === 'number' &&
+    entry.movie === undefined &&
+    entry.show === undefined
+  );
+}
+
+function toFlatEpisodeBase(entry: TraktJsonEntry): ImportItemBase {
+  const { imdb, tmdb, tvdb } = toFlatShowIds(entry);
+
+  return {
+    type: 'episode',
+    ids: {},
+    showTvdb: tvdb,
+    showImdb: imdb,
+    showTmdb: tmdb,
+    title: entry.title,
+    year: entry.year,
+    season: entry.season as number,
+    episode: entry.episode as number,
+  };
+}
+
 function toEntryBase(entry: TraktJsonEntry): ImportItemBase {
+  if (isFlatEpisodeEntry(entry)) return toFlatEpisodeBase(entry);
   if (isFlatEntry(entry)) return toFlatBase(entry, toFlatIds(entry.id));
   if (isMultiIdFlatEntry(entry)) {
     return toFlatBase(entry, {
@@ -168,6 +234,7 @@ function toEntryBase(entry: TraktJsonEntry): ImportItemBase {
       tvdb: entry.tvdb_id,
     });
   }
+  if (isRootIdsEntry(entry)) return toFlatBase(entry, entry.ids ?? {});
   return toNestedBase(entry);
 }
 
@@ -221,7 +288,10 @@ function parseTraktJsonEntry(entry: TraktJsonEntry): UniversalImportItem[] {
 }
 
 function parseEntries(entries: TraktJsonEntry[]): UniversalImportItem[] {
-  return entries.flatMap(parseTraktJsonEntry).filter(isValidItem);
+  return entries
+    .filter((entry) => isRecord(entry))
+    .flatMap(parseTraktJsonEntry)
+    .filter(isValidItem);
 }
 
 function toComparablePath(filename: string): string {
@@ -244,6 +314,86 @@ function inferActionFromPath(filename: string): ImportAction {
   return 'history';
 }
 
+const SECTION_ACTIONS = {
+  history: 'history',
+  watchlist: 'watchlist',
+  ratings: 'ratings',
+} as const;
+
+const BUCKET_TYPES = {
+  movies: 'movie',
+  shows: 'show',
+  episodes: 'episode',
+} as const;
+
+function isSectionedExport(raw: unknown): raw is Record<string, unknown> {
+  return (
+    isRecord(raw) &&
+    Object.keys(SECTION_ACTIONS).some((key) => isRecord(raw[key]))
+  );
+}
+
+function toWatchedEpisodeEntries(show: TraktJsonEntry): TraktJsonEntry[] {
+  return (show.seasons ?? []).flatMap((season) =>
+    (season.episodes ?? []).map((episode) => ({
+      type: 'episode',
+      action: 'history',
+      title: show.title,
+      year: show.year,
+      imdb_id: show.imdb_id,
+      tmdb_id: show.tmdb_id,
+      tvdb_id: show.tvdb_id,
+      ids: show.ids,
+      id: show.id,
+      season: season.number,
+      episode: episode.number,
+      watched_at: episode.watched_at ?? show.watched_at,
+    })),
+  );
+}
+
+function toSectionEntries(
+  entry: TraktJsonEntry,
+  type: ImportType,
+  action: string,
+): TraktJsonEntry[] {
+  const episodes =
+    action === 'history' && type === 'show'
+      ? toWatchedEpisodeEntries(entry)
+      : [];
+  if (episodes.length > 0) return episodes;
+
+  return [{ ...entry, type: entry.type ?? type, action }];
+}
+
+function flattenSection(section: unknown, action: string): TraktJsonEntry[] {
+  if (!isRecord(section)) return [];
+
+  return Object.entries(BUCKET_TYPES).flatMap(([bucket, type]) => {
+    const entries = section[bucket];
+    return Array.isArray(entries)
+      ? entries.flatMap((entry) => toSectionEntries(entry, type, action))
+      : [];
+  });
+}
+
+function parseSectionedExport(
+  raw: Record<string, unknown>,
+): UniversalImportItem[] {
+  return parseEntries(
+    Object.entries(SECTION_ACTIONS).flatMap(([section, action]) =>
+      flattenSection(raw[section], action),
+    ),
+  );
+}
+
+function parseJsonValue(raw: unknown): UniversalImportItem[] {
+  if (SimklBackupParser.matches(raw)) return SimklBackupParser.parse(raw);
+  if (isSectionedExport(raw)) return parseSectionedExport(raw);
+
+  return parseEntries(toArray(raw) as TraktJsonEntry[]);
+}
+
 function tryParseJson(text: string): unknown {
   try {
     return JSON.parse(text);
@@ -252,47 +402,42 @@ function tryParseJson(text: string): unknown {
   }
 }
 
-function parseSimklFiles(
-  files: Record<string, Uint8Array>,
-): UniversalImportItem[] {
-  const decoder = new TextDecoder('utf-8');
-
-  return Object.entries(files)
-    .filter(
-      ([filename]) =>
-        filename.endsWith('.json') && !isRelevantJsonFile(filename),
-    )
-    .flatMap(([, data]) => {
-      const raw = tryParseJson(decoder.decode(data));
-      return SimklBackupParser.matches(raw) ? SimklBackupParser.parse(raw) : [];
-    });
-}
-
 async function parseTraktZip(file: File): Promise<UniversalImportItem[]> {
   const buffer = await file.arrayBuffer();
   const unzipped = unzipSync(new Uint8Array(buffer));
   const decoder = new TextDecoder('utf-8');
 
-  const traktItems = Object.entries(unzipped)
+  const traktFiles = Object.entries(unzipped).filter(
+    ([filename]) => filename.endsWith('.json') && isRelevantJsonFile(filename),
+  );
+  const traktItems = traktFiles.flatMap(([filename, data]) => {
+    const text = decoder.decode(data);
+    const raw = JSON.parse(text);
+    const entries = toArray(raw);
+    const action = inferActionFromPath(filename);
+
+    return parseEntries(
+      (entries as TraktJsonEntry[]).map((entry) => ({
+        ...entry,
+        action: entry.action ?? action,
+      })),
+    );
+  });
+
+  const otherFiles = Object.entries(unzipped)
     .filter(
       ([filename]) =>
-        filename.endsWith('.json') && isRelevantJsonFile(filename),
+        filename.endsWith('.json') && !isRelevantJsonFile(filename),
     )
-    .flatMap(([filename, data]) => {
-      const text = decoder.decode(data);
-      const raw = JSON.parse(text);
-      const entries = toArray(raw);
-      const action = inferActionFromPath(filename);
+    .map(([, data]) => tryParseJson(decoder.decode(data)))
+    .filter((raw) => raw !== undefined);
+  const simklBackups = otherFiles.filter(SimklBackupParser.matches);
 
-      return parseEntries(
-        (entries as TraktJsonEntry[]).map((entry) => ({
-          ...entry,
-          action: entry.action ?? action,
-        })),
-      );
-    });
+  if (traktFiles.length === 0 && simklBackups.length === 0) {
+    return otherFiles.flatMap(parseJsonValue);
+  }
 
-  return [...traktItems, ...parseSimklFiles(unzipped)];
+  return [...traktItems, ...simklBackups.flatMap(SimklBackupParser.parse)];
 }
 
 export const TraktJsonParser: FileParser = {
@@ -315,10 +460,6 @@ export const TraktJsonParser: FileParser = {
       return parseTraktZip(file);
     }
 
-    const raw = await parseJsonFile(file);
-    if (SimklBackupParser.matches(raw)) return SimklBackupParser.parse(raw);
-
-    const entries = toArray(raw);
-    return parseEntries(entries as TraktJsonEntry[]);
+    return parseJsonValue(await parseJsonFile(file));
   },
 };
