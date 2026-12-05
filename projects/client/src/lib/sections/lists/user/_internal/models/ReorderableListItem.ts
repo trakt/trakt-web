@@ -1,8 +1,6 @@
-export type ReorderableListItem = {
-  key: string;
+import type { ReorderableItem } from '$lib/components/reorder/ReorderableItem.ts';
+
+export type ReorderableListItem = ReorderableItem & {
   listItemId: number;
   rank: number;
-  title: string;
-  subtitle?: string;
-  posterUrl?: HttpsUrl;
 };

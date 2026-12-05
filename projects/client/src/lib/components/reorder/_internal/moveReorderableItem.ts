@@ -1,17 +1,17 @@
 import { clamp } from '$lib/utils/number/clamp.ts';
-import type { ReorderableListItem } from './models/ReorderableListItem.ts';
+import type { ReorderableItem } from '../ReorderableItem.ts';
 
-type MoveReorderableItemProps = {
-  items: ReorderableListItem[];
+type MoveReorderableItemProps<T extends ReorderableItem> = {
+  items: T[];
   key: string;
   targetIndex: number;
 };
 
-export function moveReorderableItem({
+export function moveReorderableItem<T extends ReorderableItem>({
   items,
   key,
   targetIndex,
-}: MoveReorderableItemProps): ReorderableListItem[] {
+}: MoveReorderableItemProps<T>): T[] {
   const item = items.find((entry) => entry.key === key);
 
   if (item == null) {

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import OrderedSections from "$lib/features/edit-mode/OrderedSections.svelte";
   import { useDiscover } from "$lib/features/filters/useDiscover";
   import * as m from "$lib/features/i18n/messages.ts";
   import Banner from "$lib/sections/banner/Banner.svelte";
@@ -30,6 +31,38 @@
   <MonthInReviewNavbarEntry />
 {/snippet}
 
+{#snippet upNext()}
+  <UpNextList />
+{/snippet}
+
+{#snippet startWatching()}
+  <WatchList
+    drilldownLabel={m.button_label_view_all_start_watching_items()}
+    type={$mode}
+    intent="start"
+  />
+{/snippet}
+
+{#snippet streak()}
+  <StreakCallout />
+{/snippet}
+
+{#snippet upcoming()}
+  <UpcomingList />
+{/snippet}
+
+{#snippet recommended()}
+  <RecommendedList
+    title={m.list_title_recommended()}
+    drilldownLabel={recommendedDrilldownLabel}
+    type={$mode}
+  />
+{/snippet}
+
+{#snippet history()}
+  <PersonalHistoryList mode={$mode} />
+{/snippet}
+
 <TraktPage
   audience="authenticated"
   image={DEFAULT_SHARE_COVER}
@@ -46,22 +79,18 @@
   />
 
   <Banner />
-  <UpNextList />
 
-  <WatchList
-    drilldownLabel={m.button_label_view_all_start_watching_items()}
-    type={$mode}
-    intent="start"
+  <OrderedSections
+    page="dashboard"
+    sections={{
+      "up-next": upNext,
+      "start-watching": startWatching,
+      streak,
+      upcoming,
+      recommended,
+      history,
+    }}
   />
-
-  <StreakCallout />
-  <UpcomingList />
-  <RecommendedList
-    title={m.list_title_recommended()}
-    drilldownLabel={recommendedDrilldownLabel}
-    type={$mode}
-  />
-  <PersonalHistoryList mode={$mode} />
 
   <DashboardDrawer />
 

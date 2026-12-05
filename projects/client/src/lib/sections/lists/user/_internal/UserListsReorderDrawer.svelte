@@ -4,8 +4,8 @@
   import { reorderUserListsRequest } from "$lib/requests/queries/users/reorderUserListsRequest.ts";
   import { useInvalidator } from "$lib/stores/useInvalidator.ts";
   import type { ReorderableListItem } from "./models/ReorderableListItem.ts";
-  import ReorderDrawer from "./ReorderDrawer.svelte";
-  import { listItemRankIds } from "./reorderListItems.ts";
+  import ReorderDrawer from "$lib/components/reorder/ReorderDrawer.svelte";
+  import { listItemRankIds, sortReorderableItems } from "./reorderListItems.ts";
   import { useReorderUserLists } from "./useReorderUserLists.ts";
 
   const {
@@ -34,8 +34,9 @@
 </script>
 
 <ReorderDrawer
-  {title}
-  items={$list ?? []}
+  title={m.drawer_title_reorder_list()}
+  metaInfo={title}
+  items={sortReorderableItems($list ?? [])}
   isLoading={$isLoading}
   onApply={requestReorder}
   onApplied={refreshReorderedLists}

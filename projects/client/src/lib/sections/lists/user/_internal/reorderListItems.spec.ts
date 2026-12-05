@@ -5,7 +5,6 @@ import { ShowSiloMappedMock } from '$mocks/data/summary/shows/silo/mapped/ShowSi
 import { describe, expect, it } from 'vitest';
 import type { ReorderableListItem } from './models/ReorderableListItem.ts';
 import {
-  itemOrderSignature,
   listItemRankIds,
   mapListItemToReorderableItem,
   sortReorderableItems,
@@ -36,7 +35,9 @@ describe('reorderListItems', () => {
   it('should sort reorderable items by rank', () => {
     const result = sortReorderableItems(items);
 
-    expect(itemOrderSignature(result)).toBe('movie-1|show-2|episode-3');
+    expect(result.map((item) => item.key).join('|')).toBe(
+      'movie-1|show-2|episode-3',
+    );
   });
 
   it('should build list item rank ids in the current order', () => {
@@ -48,7 +49,9 @@ describe('reorderListItems', () => {
   it('should not mutate the input when sorting', () => {
     sortReorderableItems(items);
 
-    expect(itemOrderSignature(items)).toBe('show-2|movie-1|episode-3');
+    expect(items.map((item) => item.key).join('|')).toBe(
+      'show-2|movie-1|episode-3',
+    );
   });
 
   describe('mapListItemToReorderableItem', () => {

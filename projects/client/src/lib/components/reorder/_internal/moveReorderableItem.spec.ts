@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import type { ReorderableListItem } from './models/ReorderableListItem.ts';
+import type { ReorderableItem } from '../ReorderableItem.ts';
 import { moveReorderableItem } from './moveReorderableItem.ts';
 
-function createItems(): ReorderableListItem[] {
+function createItems(): ReorderableItem[] {
   return [
-    { key: 'a', listItemId: 1, rank: 1, title: 'A' },
-    { key: 'b', listItemId: 2, rank: 2, title: 'B' },
-    { key: 'c', listItemId: 3, rank: 3, title: 'C' },
-    { key: 'd', listItemId: 4, rank: 4, title: 'D' },
+    { key: 'a', title: 'A' },
+    { key: 'b', title: 'B' },
+    { key: 'c', title: 'C' },
+    { key: 'd', title: 'D' },
   ];
 }
 
-function keysOf(items: ReorderableListItem[]) {
+function keysOf(items: ReorderableItem[]) {
   return items.map((item) => item.key);
 }
 
@@ -116,9 +116,7 @@ describe('moveReorderableItem', () => {
   });
 
   it('should handle a single item list', () => {
-    const items: ReorderableListItem[] = [
-      { key: 'a', listItemId: 1, rank: 1, title: 'A' },
-    ];
+    const items: ReorderableItem[] = [{ key: 'a', title: 'A' }];
 
     const result = moveReorderableItem({ items, key: 'a', targetIndex: 5 });
 

@@ -1,22 +1,29 @@
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, type Observable } from 'rxjs';
 import { getContext } from 'svelte';
-import { useCollapsedSection } from '../../stores/useCollapsedSection.ts';
 import { NOOP_FN } from '../../utils/constants.ts';
+import { getEditModeContext } from './_internal/getEditModeContext.ts';
 import {
-  EDIT_MODE_CONTEXT_KEY,
-  type EditModeContext,
-} from './_internal/EditModeContext.ts';
-
-const hiddenSectionPrefix = 'hidden_section';
+  ORDERED_SECTION_CONTEXT_KEY,
+  type OrderedSectionContext,
+} from './_internal/OrderedSectionContext.ts';
 
 // If these values are changed, also update edit-mode.css
 const editModeClass = 'trakt-edit-mode';
 const editModeHiddenClass = 'is-hidden';
 
+type ActionReturn<T> = {
+  update?: (param: T) => void;
+  destroy: () => void;
+};
+
 type EditModeSection = {
-  toggle: () => void;
   isHidden: Observable<boolean>;
-  action: (node: HTMLElement) => { destroy: () => void };
+  action: (node: HTMLElement) => ActionReturn<void>;
+  /** Lists the section in the edit sections drawer while it is on the page. */
+  register: (
+    node: HTMLElement,
+    title: string | Nil,
+  ) => ActionReturn<string | Nil>;
 };
 
 type UseEditModeReturn = {
@@ -26,8 +33,13 @@ type UseEditModeReturn = {
   section: (id: string) => EditModeSection;
 };
 
+const noopAction = () => ({ destroy: NOOP_FN });
+
 export function useEditMode(): UseEditModeReturn {
-  const context = getContext<EditModeContext>(EDIT_MODE_CONTEXT_KEY);
+  const context = getEditModeContext();
+  const orderId = getContext<OrderedSectionContext | undefined>(
+    ORDERED_SECTION_CONTEXT_KEY,
+  );
 
   if (!context) {
     const falseSubject = new BehaviorSubject<boolean>(false);
@@ -36,14 +48,14 @@ export function useEditMode(): UseEditModeReturn {
       toggle: NOOP_FN,
       exit: NOOP_FN,
       section: () => ({
-        action: () => ({ destroy: NOOP_FN }),
-        toggle: NOOP_FN,
         isHidden: falseSubject,
+        action: noopAction,
+        register: noopAction,
       }),
     };
   }
 
-  const { isEditMode } = context;
+  const { isEditMode, hiddenSections, sectionRegistry } = context;
 
   function toggle() {
     isEditMode.next(!isEditMode.value);
@@ -58,14 +70,11 @@ export function useEditMode(): UseEditModeReturn {
     toggle,
     exit,
     section: (id: string) => {
-      const section = useCollapsedSection(`${hiddenSectionPrefix}_${id}`);
+      const isHidden = hiddenSections.isHidden(id);
 
       return {
-        toggle: section.toggle,
-        isHidden: section.isCollapsed,
+        isHidden,
         action: (node: HTMLElement) => {
-          const isHidden = section.isCollapsed;
-
           const editModeSubscription = isEditMode.subscribe((value) =>
             node.classList.toggle(editModeClass, value),
           );
@@ -78,6 +87,28 @@ export function useEditMode(): UseEditModeReturn {
               editModeSubscription.unsubscribe();
               hiddenSubscription.unsubscribe();
             },
+          };
+        },
+        register: (node: HTMLElement, title: string | Nil) => {
+          const update = (nextTitle: string | Nil) => {
+            if (!nextTitle) {
+              sectionRegistry.unregister(node);
+              return;
+            }
+
+            sectionRegistry.register({
+              id,
+              title: nextTitle,
+              orderId: orderId?.(),
+              node,
+            });
+          };
+
+          update(title);
+
+          return {
+            update,
+            destroy: () => sectionRegistry.unregister(node),
           };
         },
       };

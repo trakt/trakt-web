@@ -3,13 +3,14 @@
   import { FeatureFlag } from "../feature-flag/models/FeatureFlag";
   import { useFeatureFlag } from "../feature-flag/useFeatureFlag";
   import { createEditModeContext } from "./_internal/createEditModeContext";
+  import EditSectionsDrawerHost from "./_internal/EditSectionsDrawerHost.svelte";
   import { useEditMode } from "./useEditMode";
 
   const { children }: ChildrenProps = $props();
 
   createEditModeContext();
 
-  const { exit } = useEditMode();
+  const { isEditMode, exit } = useEditMode();
   const { isEnabled } = useFeatureFlag();
 
   // FIXME: when removing the feature flag, add tracking
@@ -27,3 +28,7 @@
 </script>
 
 {@render children()}
+
+{#if $isEditMode}
+  <EditSectionsDrawerHost onClose={exit} />
+{/if}
