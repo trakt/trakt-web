@@ -9285,6 +9285,71 @@
       "default": "Note actions",
       "description": "Aria-label for the popup menu that shows note actions (edit, delete)."
     },
+    "button_text_save_note": {
+      "default": "Save Note",
+      "description": "Button text for saving changes to an existing note on a list item."
+    },
+    "button_label_save_note": {
+      "default": "Save the note on {title}",
+      "description": "Aria-label for the button that saves changes to the note on a list item.",
+      "variables": {
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "button_text_edit_list_item_note": {
+      "default": "Edit Note",
+      "description": "Menu item text on a list item's actions menu that opens its note for editing."
+    },
+    "button_label_edit_list_item_note": {
+      "default": "Edit the note on {title}",
+      "description": "Aria-label for the menu item that opens a list item's note for editing.",
+      "variables": {
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "button_text_delete_list_item_note": {
+      "default": "Delete Note",
+      "description": "Menu item text on a list item's actions menu that deletes its note after a confirmation."
+    },
+    "button_label_delete_list_item_note": {
+      "default": "Delete the note on {title}",
+      "description": "Aria-label for the menu item that deletes a list item's note.",
+      "variables": {
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "button_text_read_note": {
+      "default": "Read Note",
+      "description": "Menu item text on someone else's list item that opens its note for reading."
+    },
+    "button_label_read_note": {
+      "default": "Read the note on {title}",
+      "description": "Aria-label for the menu item that opens the note on someone else's list item.",
+      "variables": {
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "input_placeholder_note_list_item": {
+      "default": "Why is this on the list?",
+      "description": "Placeholder text for the input field when adding a note to an item on a watchlist or personal list."
+    },
+    "text_note_characters_left": {
+      "default": "{count} left",
+      "description": "Counter under the note input showing how many characters are left before the limit. Goes negative when over the limit.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
     "error_text_email": {
       "default": "Email update failed. Make sure it's a valid address.",
       "description": "Error text shown when a user attempts to update their email with an invalid email address."

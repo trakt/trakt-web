@@ -18,6 +18,7 @@
   import { scrollActiveItemIntoView } from "$lib/utils/actions/scrollActiveItemIntoView";
   import { seasonLabel } from "$lib/utils/intl/seasonLabel";
   import type { Snippet } from "svelte";
+  import CardTopAction from "./_internal/CardTopAction.svelte";
   import MediaHoverCard from "./_internal/MediaHoverCard.svelte";
   import { resolveItemCardStyle } from "$lib/sections/lists/utils/resolveItemCardStyle.ts";
   import MediaSummaryCard from "./MediaSummaryCard.svelte";
@@ -33,10 +34,13 @@
     popupActions,
     source,
     sortTag,
+    hoverNote,
+    topAction,
   }: {
     urlBuilder: () => string;
     isCurrentSeason?: boolean;
     sortTag?: Snippet;
+    hoverNote?: Snippet;
   } & SeasonCardProps = $props();
 
   const { track } = useTrack(AnalyticsEvent.SummaryDrilldown);
@@ -129,6 +133,10 @@
           </IndicatorTags>
         </Link>
 
+        {#if topAction}
+          <CardTopAction surface="poster">{@render topAction()}</CardTopAction>
+        {/if}
+
         <CardFooter tag={variant === "list-item" ? tag : undefined}>
           {#if variant === "default"}
             <p
@@ -153,6 +161,7 @@
       <MediaHoverCard
         {media}
         title={media.title}
+        note={hoverNote}
         children={seasonCard}
       />
     {:else}
@@ -169,6 +178,7 @@
       {style}
       {popupActions}
       {sortTag}
+      {topAction}
       indicators={indicatorTags}
     />
   {/if}

@@ -12,7 +12,13 @@ type UserType =
   | 'follow'
   | 'cover'
   | 'block';
-type ListType = 'edited' | 'deleted' | 'created' | 'like' | 'collaborator';
+type ListType =
+  | 'edited'
+  | 'deleted'
+  | 'created'
+  | 'like'
+  | 'collaborator'
+  | 'item_note';
 type VipType = 'canceled' | 'updated' | 'promotion';
 type MediaSyncType = 'connections' | 'runs';
 type RewatchingType = 'show';
@@ -151,6 +157,7 @@ export const InvalidateAction = {
     Created: buildInvalidationKey('list', 'created'),
     Like: buildInvalidationKey('list', 'like'),
     Collaborators: buildInvalidationKey('list', 'collaborator'),
+    ItemNote: buildInvalidationKey('list', 'item_note'),
   },
 
   SmartList: {

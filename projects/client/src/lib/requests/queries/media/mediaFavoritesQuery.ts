@@ -61,6 +61,11 @@ export const mediaFavoritesQuery = defineInfiniteQuery({
   invalidations: [
     InvalidateAction.Favorited('movie'),
     InvalidateAction.Favorited('show'),
+    InvalidateAction.Note.Edit('movie'),
+    InvalidateAction.Note.Edit('show'),
+    InvalidateAction.Note.Delete('movie'),
+    InvalidateAction.Note.Delete('show'),
+    InvalidateAction.List.ItemNote,
   ],
   dependencies: (params) => [
     params.slug,

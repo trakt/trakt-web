@@ -30,8 +30,11 @@
   import PosterTags from "$lib/components/media/tags/PosterTags.svelte";
   import { isUpcoming } from "$lib/utils/media/isUpcoming.ts";
 
-  const { sortTag, ...props }: EpisodeCardProps & { sortTag?: Snippet } =
-    $props();
+  const {
+    sortTag,
+    hoverNote,
+    ...props
+  }: EpisodeCardProps & { sortTag?: Snippet; hoverNote?: Snippet } = $props();
 
   const isFuture = $derived(isUpcoming(props.episode));
   const isActivity = $derived(props.variant === "activity");
@@ -264,6 +267,7 @@
         },
       }}
       popupActions={props.popupActions}
+      topAction={props.topAction}
       urlOverride={props.urlOverride}
       layout={summaryCardLayout}
       detailsTag={isLargeNext ? runtimeDetailsTag : undefined}
@@ -297,6 +301,7 @@
         ratingTag={isActivity ? activityDateTag : undefined}
         hasRating={isListItem}
         runtime={isActivity && hasSingleEpisodeRuntime ? runtime : undefined}
+        note={hoverNote}
         children={episodeCard}
       />
     {:else}

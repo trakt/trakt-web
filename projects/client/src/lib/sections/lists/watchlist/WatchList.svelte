@@ -62,7 +62,13 @@
   urlBuilder={() => getListUrl({ type: "watchlist", intent })}
 >
   {#snippet item(item)}
-    <WatchListItem type={item.type} media={item.entry} mode={type} {intent} />
+    <WatchListItem
+      type={item.type}
+      media={item.entry}
+      mode={type}
+      {intent}
+      listedItem={item}
+    />
   {/snippet}
 
   {#snippet ctaItem()}

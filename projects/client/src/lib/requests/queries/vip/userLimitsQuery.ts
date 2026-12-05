@@ -71,6 +71,7 @@ export const userLimitsQuery = defineQuery({
     InvalidateAction.List.Deleted,
     InvalidateAction.SmartList.Created,
     InvalidateAction.SmartList.Deleted,
+    InvalidateAction.List.ItemNote,
     InvalidateAction.App.Revoke,
   ],
   dependencies: [],

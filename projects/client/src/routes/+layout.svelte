@@ -25,6 +25,7 @@
   import NavigationHistoryProvider from "$lib/features/navigation-history/NavigationHistoryProvider.svelte";
   import NavigationProvider from "$lib/features/navigation/NavigationProvider.svelte";
   import AddNoteDrawerProvider from "$lib/features/notes/AddNoteDrawerProvider.svelte";
+  import ListItemNoteDrawerProvider from "$lib/features/notes/ListItemNoteDrawerProvider.svelte";
   import OfflineSync from "$lib/features/offline/OfflineSync.svelte";
   import GlobalParameterEscaper from "$lib/features/parameters/GlobalParameterEscaper.svelte";
   import GlobalParameterProvider from "$lib/features/parameters/GlobalParameterProvider.svelte";
@@ -103,6 +104,7 @@
                                     <ManageListsDrawerProvider />
                                     <ActionToastHost />
                                     <AddNoteDrawerProvider />
+                                    <ListItemNoteDrawerProvider />
                                     <ReportDialogProvider />
                                     <CoverImage />
                                     <SeasonalFlair />

@@ -1,10 +1,12 @@
 <script lang="ts">
-  import type { DiscoverMode } from "$lib/features/filters/models/DiscoverMode";
-  import type { MediaEntry } from "$lib/requests/models/MediaEntry";
-  import type { MediaType } from "$lib/requests/models/MediaType";
-  import type { Snippet } from "svelte";
+  import type { ListItemNoteTarget } from "$lib/features/notes/models/ListItemNoteTarget";
   import DefaultMediaItem from "../../components/DefaultMediaItem.svelte";
+  import DefaultMediaPopupActions from "../../components/DefaultMediaPopupActions.svelte";
+  import ListItemNoteAction from "../../components/list-item-note/ListItemNoteAction.svelte";
+  import ListItemNoteButton from "../../components/list-item-note/ListItemNoteButton.svelte";
+  import ListItemNoteText from "../../components/list-item-note/ListItemNoteText.svelte";
   import StartWatchingItem from "./StartWatchingItem.svelte";
+  import type { WatchListItemProps } from "./WatchListItemProps";
 
   const {
     intent = "default",
@@ -13,15 +15,40 @@
     media,
     mode,
     sortTag,
-  }: {
-    intent?: "default" | "start";
-    style?: "cover" | "summary";
-    type: MediaType;
-    media: MediaEntry;
-    mode?: DiscoverMode;
-    sortTag?: Snippet;
-  } = $props();
+    listedItem,
+  }: WatchListItemProps = $props();
+
+  const note = $derived(listedItem?.notes?.trim());
+
+  const noteTarget: ListItemNoteTarget | null = $derived(
+    listedItem
+      ? {
+          list: { type: "watchlist" as const },
+          itemId: listedItem.id,
+          title: media.title,
+          notes: listedItem.notes,
+          canEdit: true,
+        }
+      : null,
+  );
 </script>
+
+{#snippet popupActions()}
+  <DefaultMediaPopupActions {media} />
+  {#if noteTarget}
+    <ListItemNoteAction target={noteTarget} />
+  {/if}
+{/snippet}
+
+{#snippet hoverNote()}
+  <ListItemNoteText notes={note ?? ""} />
+{/snippet}
+
+{#snippet noteButton()}
+  {#if noteTarget}
+    <ListItemNoteButton target={noteTarget} />
+  {/if}
+{/snippet}
 
 {#if intent === "start"}
   <StartWatchingItem entry={media} {style} {sortTag} />
@@ -33,5 +60,8 @@
     {style}
     {sortTag}
     source="watchlist"
+    topAction={note ? noteButton : undefined}
+    hoverNote={note ? hoverNote : undefined}
+    popupActions={noteTarget ? popupActions : undefined}
   />
 {/if}

@@ -74,6 +74,7 @@ export const watchlistQuery = defineInfiniteQuery({
     InvalidateAction.MarkAsWatched('movie'),
     InvalidateAction.MarkAsWatched('show'),
     InvalidateAction.MarkAsWatched('episode'),
+    InvalidateAction.List.ItemNote,
   ],
   dependencies: (params: WatchlistParams) => [
     params.type,
