@@ -1210,7 +1210,7 @@
   "import_guide_field_rated_at_description": "Data e hora em que o item foi classificado. Formato ISO 8601.",
   "import_guide_field_rated_at_note": "Só é analisado se também existir uma classificação.",
   "import_guide_field_rating_description": "Classificação atribuída ao item. Tem de ser um valor entre 1 e 10.",
-  "import_guide_field_type_description": "Especifica a que o ID se refere. Opcional, mas linhas sem um tipo são importadas como filmes, portanto séries, temporadas e episódios precisam dele.",
+  "import_guide_field_type_description": "Especifica a que se refere o ID. É opcional, mas as linhas sem um tipo definido são importadas como filmes, pelo que deves indicar o tipo para séries, temporadas e episódios.",
   "import_guide_field_type_note": "Valores:",
   "import_guide_field_watched_at_description": "Data e hora em que o item foi visto. Formato ISO 8601.",
   "import_guide_field_watched_at_note": "Pode ser \"unknown\" para importar com uma data de visualização desconhecida. Omite este campo se estiveres apenas a adicionar o item à lista para ver.",
