@@ -31,7 +31,7 @@
     mode: "all",
   });
 
-  const { recommendedBy, muteSharer, isMuting } = useRecommendedBy(target$);
+  const { recommendedBy } = useRecommendedBy(target$);
 
   const isShared = $derived(hasSharers($recommendedBy));
   const hasEntries = $derived($socialEntries.length > 0);
@@ -75,11 +75,7 @@
       {/if}
 
       {#if hasSharers($recommendedBy)}
-        <SharedBySection
-          recommendedBy={$recommendedBy}
-          isMuting={$isMuting}
-          onMute={muteSharer}
-        />
+        <SharedBySection recommendedBy={$recommendedBy} />
       {/if}
     </div>
   </RenderFor>

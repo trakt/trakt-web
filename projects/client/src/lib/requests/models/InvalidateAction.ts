@@ -16,7 +16,7 @@ type ListType = 'edited' | 'deleted' | 'created' | 'like' | 'collaborator';
 type VipType = 'canceled' | 'updated' | 'promotion';
 type MediaSyncType = 'connections' | 'runs';
 type RewatchingType = 'show';
-type ShareType = 'click' | 'mute';
+type ShareType = 'click';
 
 const INVALIDATION_ID = 'invalidate' as const;
 
@@ -138,7 +138,6 @@ export const InvalidateAction = {
 
   Share: {
     Click: buildInvalidationKey('share', 'click'),
-    Mute: buildInvalidationKey('share', 'mute'),
   },
 
   CheckIn: buildInvalidationKey('check_in'),

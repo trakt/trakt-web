@@ -5,11 +5,9 @@
 
   type SharedBySectionProps = {
     recommendedBy: RecommendedBy;
-    isMuting: boolean;
-    onMute: (sharerId: number) => void;
   };
 
-  const { recommendedBy, isMuting, onMute }: SharedBySectionProps = $props();
+  const { recommendedBy }: SharedBySectionProps = $props();
 </script>
 
 <section class="trakt-shared-by-section">
@@ -17,7 +15,7 @@
 
   <div class="shared-by-avatars">
     {#each recommendedBy.users as user (user.key)}
-      <SharedByAvatar {user} {isMuting} {onMute} />
+      <SharedByAvatar {user} />
     {/each}
 
     {#if recommendedBy.otherCount > 0}
