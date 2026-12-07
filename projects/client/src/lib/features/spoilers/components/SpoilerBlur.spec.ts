@@ -15,11 +15,16 @@ const { track, useTrack } = vi.hoisted(() => {
 
 vi.mock('$lib/features/analytics/useTrack.ts', () => ({ useTrack }));
 
-function renderBlur(isHidden: boolean, focusable?: boolean) {
+function renderBlur(
+  isHidden: boolean,
+  focusable?: boolean,
+  revealType?: 'show' | 'comment',
+) {
   return renderComponent(SpoilerBlur, {
     props: {
       isSpoilerHidden: of(isHidden),
       focusable,
+      revealType,
       children: createRawSnippet(() => ({
         render: () => '<span data-testid="count">12 episodes</span>',
       })),
@@ -52,6 +57,14 @@ describe('SpoilerBlur', () => {
     expect((await findBlur())?.classList).not.toContain(SPOILER_CLASS_NAME);
     expect(track).toHaveBeenCalledWith({ type: 'show' });
     expect(useTrack).toHaveBeenCalledWith(AnalyticsEvent.SpoilerReveal);
+  });
+
+  it('should track the reveal as the given type', async () => {
+    renderBlur(true, undefined, 'comment');
+
+    await userEvent.click(await screen.findByTestId('count'));
+
+    expect(track).toHaveBeenCalledWith({ type: 'comment' });
   });
 
   it('should reveal the content from the keyboard', async () => {

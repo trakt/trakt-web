@@ -1,4 +1,8 @@
 <script lang="ts">
+  import { goto } from "$app/navigation";
+  import { page } from "$app/state";
+  import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
+  import { useTrack } from "$lib/features/analytics/useTrack.ts";
   import Redirect from "$lib/components/router/Redirect.svelte";
   import SegmentedSelect from "$lib/components/select/SegmentedSelect.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
@@ -11,6 +15,11 @@
   import FriendThread from "./_internal/FriendThread.svelte";
   import FriendThreadSkeleton from "./_internal/FriendThreadSkeleton.svelte";
   import SocialEmpty from "./_internal/SocialEmpty.svelte";
+  import TitlesPanel from "./_internal/TitlesPanel.svelte";
+
+  type SocialView = "friends" | "titles";
+
+  const VIEW_PARAM = "view";
 
   const { slug }: { slug?: string } = $props();
 
@@ -49,6 +58,33 @@
   const options = $derived([
     { value: "shares", text: m.tab_text_social_shares() },
   ]);
+
+  const view = $derived<SocialView>(
+    page.url.searchParams.get(VIEW_PARAM) === "titles" ? "titles" : "friends",
+  );
+
+  const viewOptions = $derived([
+    { value: "friends" as const, text: m.tab_text_social_friends() },
+    { value: "titles" as const, text: m.tab_text_social_titles() },
+  ]);
+
+  const { track } = useTrack(AnalyticsEvent.SocialView);
+
+  const changeView = (value: SocialView) => {
+    if (value === view) return;
+
+    track({ view: value });
+    const url = new URL(page.url);
+
+    if (value === "titles") {
+      url.searchParams.set(VIEW_PARAM, value);
+    } else {
+      url.searchParams.delete(VIEW_PARAM);
+    }
+
+    // eslint-disable-next-line svelte/no-navigation-without-resolve
+    goto(url, { replaceState: true, keepFocus: true, noScroll: true });
+  };
 </script>
 
 <ResponsiveNavbarStateSetter {header} />
@@ -70,11 +106,24 @@
   {:else}
     <div class="social-hub-body">
       {#if showList}
-        <FriendList
-          friends={$friends}
-          isLoading={$isLoading}
-          selectedSlug={detailFriend ? toUserSlug(detailFriend.user) : null}
-        />
+        <div class="social-hub-list">
+          <SegmentedSelect
+            options={viewOptions}
+            value={view}
+            ariaLabel={m.label_social_hub_views()}
+            onChange={changeView}
+          />
+
+          {#if view === "titles"}
+            <TitlesPanel />
+          {:else}
+            <FriendList
+              friends={$friends}
+              isLoading={$isLoading}
+              selectedSlug={detailFriend ? toUserSlug(detailFriend.user) : null}
+            />
+          {/if}
+        </div>
       {/if}
 
       {#if showDetail}
@@ -106,6 +155,13 @@
       align-items: start;
     }
 
+    .social-hub-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap-s);
+      min-width: 0;
+    }
+
     .social-hub-detail {
       min-width: 0;
     }
@@ -124,6 +180,7 @@
         grid-template-rows: minmax(0, 1fr);
       }
 
+      .social-hub-list,
       .social-hub-detail {
         align-self: stretch;
         overflow-y: auto;

@@ -6,6 +6,7 @@ import {
   SHARE_FRIEND_WITHOUT_SHARES_ID,
   ShareFriendsResponseMock,
 } from '../data/shares/response/ShareFriendsResponseMock.ts';
+import { ShareTitlesResponseMock } from '../data/shares/response/ShareTitlesResponseMock.ts';
 import {
   SHARE_FRIEND_CODE,
   ShareThreadResponseMock,
@@ -46,6 +47,11 @@ export const shares = [
 
     return HttpResponse.json({ error: 'not_friends' }, { status: 403 });
   }),
+  http.get('http://localhost/v3/shares/titles', () =>
+    HttpResponse.json(ShareTitlesResponseMock, {
+      headers: PAGINATION_HEADERS,
+    }),
+  ),
   http.get('http://localhost/v3/shares/unread-count', () =>
     HttpResponse.json({ count: 2 }),
   ),

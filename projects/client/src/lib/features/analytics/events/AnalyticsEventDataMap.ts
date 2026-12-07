@@ -426,4 +426,5 @@ export type AnalyticsEventDataMap = {
     totalItems: number;
     successCount: number;
   };
+  [AnalyticsEvent.SocialView]: { view: 'friends' | 'titles' };
 };
