@@ -157,7 +157,6 @@
   "button_label_hide_recommendation": "„{title}“ aus Empfehlungen ausblenden",
   "button_label_hide_section": "{section} ausblenden",
   "button_label_hide_smart_list_templates": "Listenvorlagen ausblenden",
-  "button_label_hide_their_recommendations": "Ihre Empfehlungen ausblenden",
   "button_label_history": "Historie",
   "button_label_history_slot": "Gesehen zwischen {startDate} und {endDate}",
   "button_label_history_slot_picker_insert_here": "Datum hier festlegen",

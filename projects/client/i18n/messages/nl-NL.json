@@ -157,7 +157,6 @@
   "button_label_hide_recommendation": "Verberg \"{title}\" uit aanbevelingen",
   "button_label_hide_section": "{section} verbergen",
   "button_label_hide_smart_list_templates": "Verberg lijstsjablonen",
-  "button_label_hide_their_recommendations": "Verberg hun aanbevelingen",
   "button_label_history": "Geschiedenis",
   "button_label_history_slot": "Bekeken tussen {startDate} en {endDate}",
   "button_label_history_slot_picker_insert_here": "Datum hier instellen",

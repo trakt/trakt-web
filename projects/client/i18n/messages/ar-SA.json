@@ -157,7 +157,6 @@
   "button_label_hide_recommendation": "إخفاء \"{title}\" من التوصيات",
   "button_label_hide_section": "إخفاء {section}",
   "button_label_hide_smart_list_templates": "إخفاء قوالب القوائم",
-  "button_label_hide_their_recommendations": "إخفاء توصياتهم",
   "button_label_history": "سجل المشاهدة",
   "button_label_history_slot": "تمت المشاهدة بين {startDate} و{endDate}",
   "button_label_history_slot_picker_insert_here": "تعيين التاريخ هنا",

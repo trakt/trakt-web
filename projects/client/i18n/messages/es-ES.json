@@ -157,7 +157,6 @@
   "button_label_hide_recommendation": "Ocultar \"{title}\" de las recomendaciones",
   "button_label_hide_section": "Ocultar {section}",
   "button_label_hide_smart_list_templates": "Ocultar plantillas de lista",
-  "button_label_hide_their_recommendations": "Ocultar sus recomendaciones",
   "button_label_history": "Historia",
   "button_label_history_slot": "Visto entre {startDate} y {endDate}",
   "button_label_history_slot_picker_insert_here": "Establecer fecha aquí",

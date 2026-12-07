@@ -157,7 +157,6 @@
   "button_label_hide_recommendation": "\"{title}\" öğesini önerilerden gizle",
   "button_label_hide_section": "{section} gizle",
   "button_label_hide_smart_list_templates": "Liste şablonlarını gizle",
-  "button_label_hide_their_recommendations": "Önerilerini gizle",
   "button_label_history": "Geçmiş",
   "button_label_history_slot": "{startDate} ile {endDate} arasında izlendi",
   "button_label_history_slot_picker_insert_here": "Tarihi buraya ayarla",

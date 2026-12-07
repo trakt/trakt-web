@@ -157,7 +157,6 @@
   "button_label_hide_recommendation": "「{title}」を おすすめから非表示にする",
   "button_label_hide_section": "{section}を非表示",
   "button_label_hide_smart_list_templates": "リストテンプレートを非表示にする",
-  "button_label_hide_their_recommendations": "相手のおすすめを非表示にする",
   "button_label_history": "歴史",
   "button_label_history_slot": "{startDate}から{endDate}の間に視聴",
   "button_label_history_slot_picker_insert_here": "ここに日付を設定",

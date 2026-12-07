@@ -157,7 +157,6 @@
   "button_label_hide_recommendation": "Απόκρυψη του \"{title}\" από τις προτάσεις",
   "button_label_hide_section": "Απόκρυψη {section}",
   "button_label_hide_smart_list_templates": "Απόκρυψη προτύπων λίστας",
-  "button_label_hide_their_recommendations": "Απόκρυψη των προτάσεών τους",
   "button_label_history": "Ιστορικά",
   "button_label_history_slot": "Παρακολουθήθηκε μεταξύ {startDate} και {endDate}",
   "button_label_history_slot_picker_insert_here": "Ορισμός ημερομηνίας εδώ",

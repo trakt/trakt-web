@@ -157,7 +157,6 @@
   "button_label_hide_recommendation": "Скрий „{title}“ от препоръки",
   "button_label_hide_section": "Скриване на {section}",
   "button_label_hide_smart_list_templates": "Скриване на шаблони за списъци",
-  "button_label_hide_their_recommendations": "Скрий техните препоръки",
   "button_label_history": "Исторически",
   "button_label_history_slot": "Гледано между {startDate} и {endDate}",
   "button_label_history_slot_picker_insert_here": "Задайте дата тук",
