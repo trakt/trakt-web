@@ -27,7 +27,7 @@ Workers. Bun workspaces monorepo; the app lives in `projects/client/`.
 - `lib/models/` types, `lib/utils/` utilities by domain, `lib/pages/`
   page-specific logic and error pages, `lib/pwa/` manifest + service worker.
 - `lib/paraglide/` - generated i18n, never edit. Messages are type-safe
-  functions (`m.page_title_home()`); sources live in `i18n/meta/`.
+  functions (`m.page_title_home()`); sources live in `projects/client/i18n/meta/`.
 - `style/` global SCSS and tokens; `mocks/` MSW handlers and data.
 
 ## Always
@@ -37,13 +37,6 @@ Workers. Bun workspaces monorepo; the app lives in `projects/client/`.
   `$e2e` (e2e).
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/):
   `feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`, `perf:`.
-- `bun run client:dev` starts the dev server. ESLint config: `eslint.config.js`.
-  The build (Vite + adapter-cloudflare) generates i18n first. Formatting rules
-  live in `implementation.md`.
-
-## More rules, loaded when the task needs them
-
-- `styling.md` - SCSS, tokens, theming, responsive mixins, RTL-safe layout.
-- `components.md` - UI surface, incl. `data-*` variants, snippets, guards, RTL.
-- `requests.md`, `utils.md`, `performance.md`, `analytics.md` - CLAUDE.md says
-  when to read each.
+- `bun run client:dev` starts the dev server. ESLint config:
+  `projects/client/eslint.config.js`. The build (Vite + adapter-cloudflare)
+  generates i18n first. Formatting rules live in `implementation.md`.

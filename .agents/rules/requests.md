@@ -7,14 +7,12 @@ applyTo: 'projects/client/src/lib/requests/**'
 
 # API Requests Guidelines
 
-## Overview
-
 `lib/requests/` integrates with two sources:
 
-- **`@trakt/api`** - Typed SDK for Trakt v2 REST API. Use `api({ fetch })` to
-  call it.
-- **`v3/` endpoints** - Untyped internal endpoints accessed via `rawApiFetch`.
-  Always define a local Zod schema for their response.
+- **`@trakt/api`** - typed SDK for the Trakt v2 REST API, called via
+  `api({ fetch })`.
+- **`v3` endpoints** - untyped internal endpoints reached through
+  `rawApiFetch`. Always define a local Zod schema for their response.
 
 ---
 
@@ -28,32 +26,23 @@ applyTo: 'projects/client/src/lib/requests/**'
 | Model / schema  | `{EntityName}.ts`           | `MediaEntry.ts`                              |
 | Export name     | camelCase matching filename | `movieSummaryQuery`, `addToWatchlistRequest` |
 
+Files live in the matching subfolder (`queries/{domain}/`, `sync/`, `vip/`).
+Params types intersect `ApiParams`.
+
 ---
 
 ## Pattern 1 - `@trakt/api` Query (`defineQuery`)
 
-Use for standard single-fetch queries backed by the typed SDK.
+Standard single-fetch query backed by the typed SDK.
 
 ```ts
-import { defineQuery } from '$lib/features/query/defineQuery.ts';
-import { api, type ApiParams } from '$lib/requests/api.ts';
-import { SomeSchema } from '$lib/requests/models/SomeModel.ts';
-import { time } from '$lib/utils/timing/time.ts';
-import type { SomeApiResponse } from '@trakt/api'; // only if you need the raw type in the mapper
+type SomeParams = { slug: string } & ApiParams;
 
-type SomeParams = {
-  slug: string;
-} & ApiParams;
-
-const someRequest = (
-  { fetch, slug }: SomeParams,
-) =>
-  api({ fetch })
-    .category
-    .method({
-      params: { id: slug },
-      query: { extended: 'full' },
-    });
+const someRequest = ({ fetch, slug }: SomeParams) =>
+  api({ fetch }).category.method({
+    params: { id: slug },
+    query: { extended: 'full' },
+  });
 
 export const someQuery = defineQuery({
   key: 'someKey',
@@ -66,43 +55,23 @@ export const someQuery = defineQuery({
 });
 ```
 
-### Key rules
-
-- `request` receives full `params` object - destructure only what you need.
-- `mapper` transforms `response.body` (typed by SDK) into domain model.
-- `schema` is Zod schema for **output** - validates what `mapper` returns.
-- `dependencies` must list every param that, when changed, should refetch. Use
-  spread helpers for filters/search (see below).
-- `invalidations` lists `InvalidateAction.*` tokens that bust this cache when
-  mutations fire.
+- `request` receives the full `params` object - destructure only what you need.
+- `mapper` turns `response.body` (typed by the SDK) into the domain model.
+- `schema` is the Zod schema of the **output**: it validates what `mapper`
+  returns, not the raw API response.
+- `dependencies` lists every param that should refetch when it changes. Spread
+  the helpers for filters/search (see "Filter & Search Dependencies").
+- `invalidations` lists the `InvalidateAction.*` tokens that bust this cache
+  when mutations fire.
 
 ---
 
-## Pattern 2 - `@trakt/api` Paginated Query (`defineInfiniteQuery`)
+## Pattern 2 - Paginated Query (`defineInfiniteQuery`)
 
-Use for list endpoints supporting pagination.
+Same shape as Pattern 1, imported from the same `defineQuery.ts` module, with
+`PaginationParams` in the params:
 
 ```ts
-import { defineInfiniteQuery } from '$lib/features/query/defineQuery.ts';
-import { extractPageMeta } from '$lib/requests/_internal/extractPageMeta.ts';
-import { PaginatableSchemaFactory } from '$lib/requests/models/Paginatable.ts';
-import type { PaginationParams } from '$lib/requests/models/PaginationParams.ts';
-
-type SomeListParams =
-  & { slug: string }
-  & PaginationParams
-  & ApiParams;
-
-const someListRequest = (
-  { fetch, slug, limit, page }: SomeListParams,
-) =>
-  api({ fetch })
-    .category
-    .list({
-      params: { id: slug },
-      query: { extended: 'full', page, limit },
-    });
-
 export const someListQuery = defineInfiniteQuery({
   key: 'someList',
   invalidations: [],
@@ -117,93 +86,54 @@ export const someListQuery = defineInfiniteQuery({
 });
 ```
 
-### Key rules
-
-- Always use `PaginatableSchemaFactory(EntrySchema)` for schema.
-- Always call `extractPageMeta(response.headers)` to populate `page` field.
+- Always use `PaginatableSchemaFactory(EntrySchema)` for `schema`.
+- Always call `extractPageMeta(response.headers)` to populate `page`.
 - Include `params.page` and `params.limit` in `dependencies`.
 
 ---
 
-## Pattern 3 - `v3/` Endpoint Query
+## Pattern 3 - `v3` Endpoint Query
 
-`v3/` endpoints not covered by `@trakt/api`'s type system. **Always** define a
-Zod schema locally for their response, parse with it before returning from
-request function.
+Define the raw response Zod schema locally and parse with it before returning
+from the request function.
 
 ```ts
-import { defineQuery } from '$lib/features/query/defineQuery.ts';
-import { type ApiParams, rawApiFetch } from '$lib/requests/api.ts';
-import { time } from '$lib/utils/timing/time.ts';
-import z from 'zod';
-
-// 1. Define the raw response schema inline (v3 responses have no SDK types)
 export const SomeV3ResponseSchema = z.object({
   field_name: z.string(),
-  nested: z.object({
-    value: z.number(),
-  }),
+  nested: z.object({ value: z.number() }),
 });
 
-type SomeV3Response = z.infer<typeof SomeV3ResponseSchema>;
-
-type SomeParams = { slug: string } & ApiParams;
-
-// 2. Use rawApiFetch and parse the response body with the schema
-const someRequest = async (
-  { fetch, slug }: SomeParams,
-) => {
-  const response = await rawApiFetch(
-    { fetch, path: `/v3/some/endpoint/${slug}` },
-  );
+const someRequest = async ({ fetch, slug }: SomeParams) => {
+  const response = await rawApiFetch({ fetch, path: `/v3/some/endpoint/${slug}` });
 
   return response.ok
-    ? {
-      body: SomeV3ResponseSchema.parse(await response.json()),
-      status: 200,
-    }
+    ? { body: SomeV3ResponseSchema.parse(await response.json()), status: 200 }
     : { body: undefined, status: 200 };
 };
 
-// 3. Map from the raw response to the domain model
 export const someV3Query = defineQuery({
-  key: 'someV3',
-  invalidations: [],
-  dependencies: (params) => [params.slug],
-  request: someRequest,
+  // same options as Pattern 1; mapper receives the parsed body
   mapper: (response) => mapToSomeDomainModel(response.body),
   schema: SomeDomainSchema,
-  ttl: time.hours(3),
 });
 ```
 
-### Key rules
-
-- **Always** `.parse()` raw JSON - never trust unvalidated `v3/` responses.
-- If endpoint can return empty/error body, guard with `response.ok` and return
-  `{ body: undefined, status: 200 }` as fallback so `mapper` receives
-  `undefined` and handles it gracefully.
-- Export `ResponseSchema` when other files need to reference it.
-- Keep raw response schema (`...ResponseSchema`) and domain schema (`...Schema`)
-  separate.
+- **Always** `.parse()` raw JSON - never trust unvalidated `v3` responses.
+- If the endpoint can return an empty/error body, guard with `response.ok` and
+  return `{ body: undefined, status: 200 }` so `mapper` receives `undefined` and
+  handles it.
+- Keep the raw schema (`...ResponseSchema`) and the domain schema (`...Schema`)
+  separate; export the raw one only when other files need it.
 
 ---
 
 ## Pattern 4 - Mutation Request
 
-Use for write operations (add, remove, update). Plain async functions - not
-queries.
+Write operations are plain async functions, not queries.
 
 ```ts
-import { api, type ApiParams } from '$lib/requests/api.ts';
-import type { SomeApiRequestBody } from '@trakt/api';
-
-type SomeActionParams = {
-  body: SomeApiRequestBody;
-} & ApiParams;
-
 export function someActionRequest(
-  { body, fetch }: SomeActionParams,
+  { body, fetch }: { body: SomeApiRequestBody } & ApiParams,
 ): Promise<boolean> {
   return api({ fetch })
     .category
@@ -212,8 +142,8 @@ export function someActionRequest(
 }
 ```
 
-For `v3/` mutations use `rawApiFetch` with `method: 'POST'` / `'DELETE'` and
-validate with Zod if response body matters.
+For `v3` mutations use `rawApiFetch` with `method: 'POST'` / `'DELETE'` and
+validate with Zod if the response body matters.
 
 ---
 
@@ -224,35 +154,23 @@ the `*Request` function with `defineMutation` and drive it with `useMutation`:
 query-core owns the pending state, the error state and the invalidation.
 
 ```ts
-import { defineMutation } from '$lib/features/query/defineMutation.ts';
-import { useMutation } from '$lib/features/query/useMutation.ts';
+const like = useMutation(defineMutation({
+  key: 'list:like',
+  request: likeListRequest,
+  invalidations: [InvalidateAction.List.Like],
+}));
 
-export function useLikeList(list: MediaListSummary) {
-  const like = useMutation(defineMutation({
-    key: 'list:like',
-    request: likeListRequest,
-    invalidations: [InvalidateAction.List.Like],
-  }));
+const likeList = async () => {
+  track({ action: 'like' });
+  await like.mutate({ listId: list.id });
+};
 
-  const likeList = async () => {
-    track({ action: 'like' });
-    await like.mutate({ listId: list.id });
-  };
-
-  return { likeList, isUpdating: like.isPending };
-}
+return { likeList, isUpdating: like.isPending };
 ```
 
-`useMutation` returns:
-
-| Field       | Shape                                     |
-| ----------- | ----------------------------------------- |
-| `mutate`    | `(variables) => Promise<TData>`           |
-| `isPending` | `Observable<boolean>`                     |
-| `result`    | `Observable<MutationObserverResult<...>>` |
-| `reset`     | `() => void`                              |
-
-### Key rules
+`useMutation` returns `mutate: (variables) => Promise<TData>`,
+`isPending: Observable<boolean>`, `result: Observable<MutationObserverResult>`
+and `reset: () => void`.
 
 - `key` is a stable `{domain}:{action}` string (`'list:like'`).
 - `request` is the existing `*Request` function - do not create a `*Mutation.ts`
@@ -292,10 +210,6 @@ media key set, latest intent wins) on network failure. It is the mutation's
 path - a queued action carries its own tokens and invalidates when it replays:
 
 ```ts
-import { executeOrEnqueue } from '$lib/features/offline/executeOrEnqueue.ts';
-import { toMediaKey } from '$lib/features/offline/toMediaKey.ts';
-import { whenExecuted } from '$lib/features/offline/whenExecuted.ts';
-
 const invalidations = [InvalidateAction.Watchlisted(type)];
 
 const addition = useMutation(defineMutation({
@@ -345,7 +259,7 @@ the fact is semantically wrong.
 
 ---
 
-## Pattern 6 - Direct Third-Party API
+## Pattern 7 - Direct Third-Party API
 
 Third-party APIs the browser calls itself (Klipy, in `queries/gifs/`). Klipy's
 integration requirements forbid routing its traffic through our own servers, so
@@ -355,14 +269,10 @@ Pattern 3 against an absolute url - except that an upstream failure throws
 rather than answering an empty body:
 
 ```ts
-const response = await fetch(klipyUrl(path, params));
-
 if (!response.ok) {
   throw new Error(`Klipy request failed: ${path} (${response.status})`);
 }
 ```
-
-Rules on top of Pattern 3:
 
 - **Never answer a failed read with an empty body.** Pattern 3's
   `{ status: 200, body: undefined }` fallback is safe for a one-shot read, but
@@ -370,7 +280,6 @@ Rules on top of Pattern 3:
   whole `ttl` - and the idb persister replays it across reloads. Throw inside
   the request function instead: it rejects before `isValidResponse` runs, so the
   query retries without firing the global fetch-error banner.
-
 - Keep url construction in one place (`_internal/klipyUrl.ts`) so the key and
   host are never spelled out at a call site.
 - A key that ships in the bundle is only acceptable when the provider intends
@@ -385,25 +294,14 @@ Rules on top of Pattern 3:
 
 ---
 
-## Mapper Functions
+## Mappers
 
 - Pure functions - no side effects, no API calls.
 - Named `mapTo{DomainType}(apiResponse): DomainType`.
-- Live in `_internal/` if reused across queries; inline or exported from query
-  file if used only once or twice.
-- When extending existing mapper (e.g., adding a field), prefer `.extend()` on
-  schema rather than duplicating.
-
-```ts
-// _internal/mapToEntry.ts
-export function mapToEntry(response: EntryResponse): Entry {
-  return {
-    id: response.ids.trakt,
-    key: `entry-${response.ids.trakt}`,
-    title: response.title,
-  };
-}
-```
+- Live in `_internal/` if reused across queries; inline or exported from the
+  query file if used once or twice.
+- When extending an existing mapper (e.g. adding a field), prefer `.extend()` on
+  the schema over duplicating.
 
 When the API already returns a value (a status, a level, a label, a total), the
 mapper reads it as is. Do not recompute it from other fields, and do not
@@ -432,41 +330,17 @@ const isOverdue = response.status === 'overdue';
 
 ## Models
 
-- Define Zod schema first; derive TypeScript type with `z.infer`.
-- Use `.nullish()` for optional nullable fields, `.optional()` for fields that
-  may be absent.
-- Export both schema (`EntitySchema`) and type (`Entity`) from same file.
-
-```ts
-// models/Entry.ts
-import { z } from 'zod';
-
-export const EntrySchema = z.object({
-  id: z.number(),
-  key: z.string(),
-  title: z.string(),
-  description: z.string().nullish(),
-});
-
-export type Entry = z.infer<typeof EntrySchema>;
-```
+Zod schema first, type via `z.infer` (see `implementation.md`). Export both
+`EntitySchema` and `Entity` from the same file. Use `.optional()` for fields that
+may be absent, `.nullish()` for optional nullable ones.
 
 ---
 
 ## Invalidations
 
-Use `InvalidateAction.*` to declare which mutations bust a query's cache.
-
-```ts
-import { InvalidateAction } from '$lib/requests/models/InvalidateAction.ts';
-
-invalidations: [
-  InvalidateAction.Watchlisted('movie'),
-  InvalidateAction.MarkAsWatched('episode'),
-  InvalidateAction.List.Created,
-],
-```
-
+`InvalidateAction.*` (`$lib/requests/models/InvalidateAction.ts`) declares which
+mutations bust a query's cache, e.g. `InvalidateAction.Watchlisted('movie')`,
+`InvalidateAction.MarkAsWatched('episode')`, `InvalidateAction.List.Created`.
 Leave `invalidations: []` for queries that never need external cache busting.
 
 ---
@@ -486,13 +360,11 @@ Leave `invalidations: []` for queries that never need external cache busting.
 
 ## Filter & Search Dependencies
 
-When a query accepts `FilterParams` or `SearchParams`, spread the helper
-functions in `dependencies`:
+When a query accepts `FilterParams` or `SearchParams`, spread the helpers from
+`_internal/getGlobalFilterDependencies.ts` and
+`_internal/getRecordDependencies.ts` into `dependencies`:
 
 ```ts
-import { getGlobalFilterDependencies } from '$lib/requests/_internal/getGlobalFilterDependencies.ts';
-import { getRecordDependencies } from '$lib/requests/_internal/getRecordDependencies.ts';
-
 dependencies: (params) => [
   params.limit,
   params.page,
@@ -506,15 +378,9 @@ dependencies: (params) => [
 
 ## Conditional Queries
 
-Use `enabled` to skip fetching while a required param is not available yet
-(e.g. a slug or id that resolves asynchronously):
-
-```ts
-export const someQuery = defineQuery({
-  // ...
-  enabled: (params) => Boolean(params.slug),
-});
-```
+Use `enabled: (params) => Boolean(params.slug)` to skip fetching while a
+required param is not available yet (e.g. a slug or id that resolves
+asynchronously).
 
 Do not use `enabled` to hide a call the viewer can never make (signed out, not
 the owner, missing permission). A param that is empty for that reason means the
@@ -530,28 +396,22 @@ audience.
 | ------------------------------ | ---------------------------------------------------- |
 | `api({ fetch })`               | Default - attaches Bearer token if user is signed in |
 | `unauthorizedApi({ fetch })`   | Public endpoints that must not send auth headers     |
-| `rawApiFetch({ fetch, path })` | `v3/` and other non-SDK endpoints - authenticated    |
+| `rawApiFetch({ fetch, path })` | `v3` and other non-SDK endpoints - authenticated    |
 
 ---
 
-## Quick Checklist
+## Fetching all pages automatically
 
-Before submitting a new query or request, verify:
+When a caller needs ALL pages (not user-triggered pagination), use
+`useAllPagesInfiniteQuery` (`$lib/features/query/useQuery.ts`) instead of
+`useInfiniteQuery`. It calls `fetchNextPage()` after each page lands until
+`hasNextPage` is false, with a live QueryClient guard against duplicate fetches
+across observers.
 
-- [ ] File is in correct subfolder (`queries/{domain}/`, `sync/`, `vip/`)
-- [ ] File name matches exported symbol (`movieSummaryQuery.ts` →
-      `movieSummaryQuery`)
-- [ ] Params type intersects `ApiParams`
-- [ ] `@trakt/api` endpoint: SDK chain via `api({ fetch })`
-- [ ] `v3/` endpoint: `rawApiFetch` + local `ResponseSchema.parse()`
-- [ ] `schema` matches **output** of `mapper`, not raw API response
-- [ ] `dependencies` lists every param that should trigger a refetch
-- [ ] `invalidations` lists relevant `InvalidateAction.*` tokens
-- [ ] Mapper is pure function - no side effects
-- [ ] Values the API already returns are read as is, not recomputed or
-      overridden in the client
-- [ ] `ttl` is appropriate for data's freshness requirements
-- [ ] Write hook: `defineMutation` + `useMutation` (Pattern 5), no hand-rolled
-      pending flag and no `await invalidate(...)`
-- [ ] Tracking mutation: hook routes through `executeOrEnqueue` (Pattern 6),
-      read store overlays the pending queue via `findPendingOverride`
+```ts
+const query = useAllPagesInfiniteQuery(someListQuery({ slug, limit: 1000 }));
+const entries = query.pipe(map((q) => q.data?.pages.flatMap((p) => p.entries) ?? []));
+```
+
+Use `useInfiniteQuery` only when pages load on demand ("load more" button,
+scroll pagination). Never put manual `tap + fetchNextPage` logic on a query.

@@ -9,140 +9,62 @@ applyTo: '**'
 
 ## Functional Programming
 
-- **Write functional code**: prefer pure functions, avoid side effects when
-  possible.
-  - Same input -> same output.
-  - Minimize mutation; favor immutable data.
-  - Keep Svelte stores minimal; use `$derived()` for computed values.
-- **Separation of Concerns**: keep core logic pure and deterministic.
-  - API calls, local storage, DOM manipulation = side effects.
-  - Pure functions handle data transformation only.
-  - Side effects live in outer layers (components, hooks, server functions).
+- Prefer pure functions: same input -> same output. Minimize mutation; favor
+  immutable data.
+- Keep core logic pure and deterministic. API calls, local storage and DOM
+  manipulation are side effects: push them to outer layers (components, hooks,
+  server functions).
+- Keep Svelte stores minimal; use `$derived()` for computed values.
 
-## Immutability
+## Immutability and Iteration
 
-- **Prefer `const` over `let`** whenever possible.
-- Avoid reassigning variables.
+- Prefer `const` over `let`; avoid reassigning variables and mutable loop
+  counters.
 - Use `map`, `filter`, `reduce` instead of mutating loops.
 - Use TypeScript `readonly` types: `Readonly<T>`, `ReadonlyArray<T>`,
   `ReadonlyMap`, `ReadonlySet`.
 
-**Bad:**
-
 ```typescript
-let result = [];
-for (let i = 0; i < items.length; i++) {
-  result.push(transform(items[i]));
-}
+// Bad: let result = []; for (...) result.push(transform(items[i]));
+const result = items.map(transform); // Good
 ```
 
-**Good:**
+## Early Exits and Code Smells
+
+- Use guard clauses and early returns: check error conditions first, handle
+  edge cases at function start.
+- No nested if statements: refactor into separate functions or guard clauses.
+- No abstraction leaks: abstractions must hide implementation details fully.
+- No "god functions".
 
 ```typescript
-const result = items.map(transform);
+// Bad: if (data) { if (data.isValid) { return transform(data); } } return null;
+if (!data) return null; // Good
+if (!data.isValid) return null;
+return transform(data);
 ```
-
-## Early Exits
-
-- **Use guard clauses and early returns**: check error conditions first, return
-  early.
-- Avoid deep nesting; handle edge cases at function start.
-
-**Bad:**
-
-```typescript
-function processData(data: Data | null) {
-  if (data) {
-    if (data.isValid) {
-      if (data.hasPermission) {
-        return transform(data);
-      }
-    }
-  }
-  return null;
-}
-```
-
-**Good:**
-
-```typescript
-function processData(data: Data | null) {
-  if (!data) return null;
-  if (!data.isValid) return null;
-  if (!data.hasPermission) return null;
-
-  return transform(data);
-}
-```
-
-## Code Smells to Avoid
-
-- **No nested if statements**: nested conditionals signal poor architecture.
-  - Refactor into separate functions with clear responsibilities.
-  - Use guard clauses and early returns instead.
-- **No abstraction leaks**: abstractions must hide implementation details fully.
-- **No "god functions"**: each function has a single, clear responsibility.
 
 ## Function Design
 
-- **Single Responsibility**: each function does one thing well.
-- Function names describe what they do.
-- 3+ parameters -> use a single object parameter.
-
-**Bad:**
-
-```typescript
-fetchData(url, token, retry, timeout);
-```
-
-**Good:**
-
-```typescript
-fetchData({ url, token, retry, timeout });
-```
+- **Single Responsibility**: each function does one thing well; names describe
+  what it does.
+- 3+ parameters -> a single object parameter:
+  `fetchData({ url, token, retry, timeout })`, not
+  `fetchData(url, token, retry, timeout)`.
 
 ## Dependency Injection
 
-- **Pass dependencies as parameters**: don't instantiate external services
-  inside functions.
-- Makes functions testable without mocking.
-- Use interface types for dependency shape.
-
-**Bad:**
-
-```typescript
-export function fetchUser(id: string) {
-  const api = new ApiClient();
-  return api.get(`/users/${id}`);
-}
-```
-
-**Good:**
-
-```typescript
-interface FetchUserParams {
-  api: ApiClient;
-  id: string;
-}
-
-export function fetchUser({ api, id }: FetchUserParams) {
-  return api.get(`/users/${id}`);
-}
-```
+- Pass dependencies as parameters; don't instantiate external services inside
+  functions. Keeps functions testable without mocking.
+- Use interface types for the dependency shape:
+  `fetchUser({ api, id }: FetchUserParams)`, not `new ApiClient()` inside.
 
 ## Simplicity
 
-- **Keep it simple**: simple code is maintainable code.
-- Suggestions should be simple, functional, low visual complexity.
-- Split into smaller functions when needed.
-- Favor readability over cleverness.
-- If a solution feels complex, step back and reconsider.
-
-## Iteration Patterns
-
-- **Prefer functional methods over imperative loops**: `map`, `filter`,
-  `reduce`.
-- Avoid mutable loop counters when possible.
+- Keep it simple: simple, functional, low visual complexity; split into smaller
+  functions when needed.
+- Favor readability over cleverness. If a solution feels complex, step back and
+  reconsider.
 
 ## Type Safety
 
