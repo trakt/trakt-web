@@ -403,6 +403,7 @@ export type AnalyticsEventDataMap = {
 
   [AnalyticsEvent.ListCollaborator]: ListCollaboratorType;
   [AnalyticsEvent.MuteSharer]: never;
+  [AnalyticsEvent.SharedByOpen]: never;
   [AnalyticsEvent.ReportOpen]: ReportOpenType;
   [AnalyticsEvent.Report]: ReportType;
   [AnalyticsEvent.SpoilerReveal]: SpoilerRevealType;

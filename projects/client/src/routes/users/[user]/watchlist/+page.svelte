@@ -117,6 +117,7 @@
   {/if}
 
   <WatchlistPaginatedList
+    showRecommendedBy={$isMe}
     type={$mode}
     sortBy={$current.sorting.value}
     sortHow={$current.sortHow}
