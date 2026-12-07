@@ -4,8 +4,8 @@ import { useSortParams } from '$lib/sections/lists/stores/useSortParams.ts';
 import { map, type Observable } from 'rxjs';
 import { assertDefined } from '$lib/utils/assert/assertDefined.ts';
 import { getListUrl } from '../../components/list-summary/_internal/getListUrl.ts';
+import { FOR_YOU_SORT_OPTION } from '../constants/FOR_YOU_SORT_OPTION.ts';
 import {
-  FOR_YOU_SORT_OPTION,
   LIST_SORT_OPTIONS,
   WATCHLIST_SORT_OPTIONS,
 } from '../constants/index.ts';
