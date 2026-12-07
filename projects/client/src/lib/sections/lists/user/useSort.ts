@@ -4,6 +4,7 @@ import {
   groupByFirstLetter,
   groupByReleased,
 } from './_internal/formatSortValue.ts';
+import { isVipPickSort } from './_internal/isVipPickSort.ts';
 import type { SortBy } from './models/SortBy.ts';
 
 function getGroupBy(sortBy?: SortBy) {
@@ -21,7 +22,7 @@ function getGroupBy(sortBy?: SortBy) {
 
 export function useSort(sortBy?: SortBy) {
   const groupBy = getGroupBy(sortBy);
-  const hasSortTag = !groupBy && sortBy != null && sortBy !== 'for_you';
+  const hasSortTag = !groupBy && sortBy != null && !isVipPickSort(sortBy);
 
   return {
     groupBy,

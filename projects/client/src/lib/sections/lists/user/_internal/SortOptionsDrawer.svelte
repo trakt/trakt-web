@@ -17,6 +17,7 @@
   import type { SortDirection } from "../models/SortDirection";
   import type { Sorting } from "../models/Sorting";
   import SortIcon from "../SortIcon.svelte";
+  import { isVipPickSort } from "./isVipPickSort.ts";
 
   const {
     options,
@@ -42,7 +43,7 @@
   );
 
   function sortHowForOption(optionValue: T | undefined): SortDirection {
-    if (optionValue === "for_you") {
+    if (isVipPickSort(optionValue)) {
       return "desc";
     }
 

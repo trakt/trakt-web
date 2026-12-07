@@ -192,6 +192,7 @@ export const AnalyticsEvent = {
 
   ListCollaborator: buildEventKey(LIST_ACTION_PREFIX, 'collaborator'),
   SharedByOpen: buildEventKey(LIST_ACTION_PREFIX, 'shared-by-open'),
+  WatchlistCleanup: buildEventKey(LIST_ACTION_PREFIX, 'watchlist-cleanup'),
   ReportOpen: buildEventKey(ACTION_PREFIX, 'report-open'),
   Report: buildEventKey(ACTION_PREFIX, 'report'),
   SpoilerReveal: buildEventKey(ACTION_PREFIX, 'spoiler-reveal'),

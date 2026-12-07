@@ -6,4 +6,5 @@ export type SortBy =
   | 'my_rating'
   | 'released'
   | 'title'
-  | 'for_you';
+  | 'for_you'
+  | 'cleanup';

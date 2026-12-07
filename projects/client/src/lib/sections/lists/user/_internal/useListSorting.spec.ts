@@ -64,7 +64,7 @@ describe('store: useListSorting', () => {
       const values = await optionValues({
         type: 'watchlist',
         intent: 'default',
-        canSortForYou: true,
+        hasVipSorts: true,
       });
 
       expect(values).toContain('for_you');
@@ -74,10 +74,41 @@ describe('store: useListSorting', () => {
       const values = await optionValues({
         type: 'watchlist',
         intent: 'default',
-        canSortForYou: false,
+        hasVipSorts: false,
       });
 
       expect(values).not.toContain('for_you');
+    });
+
+    it('should offer clean up with the same gate as for you', async () => {
+      const allowed = await optionValues({
+        type: 'watchlist',
+        intent: 'default',
+        hasVipSorts: true,
+      });
+      const denied = await optionValues({
+        type: 'watchlist',
+        intent: 'default',
+        hasVipSorts: false,
+      });
+
+      expect(allowed).toContain('cleanup');
+      expect(denied).not.toContain('cleanup');
+    });
+
+    it('should derive clean up from the URL when allowed', async () => {
+      history.replaceState(null, '', '/?sort_by=cleanup&sort_how=desc');
+
+      const { sorting } = await runQuery({
+        factory: () =>
+          useListSorting({
+            type: 'watchlist',
+            intent: 'default',
+            hasVipSorts: true,
+          }).current,
+      });
+
+      expect(sorting.value).toBe('cleanup');
     });
 
     it('should not offer for you by default', async () => {
@@ -106,7 +137,7 @@ describe('store: useListSorting', () => {
           useListSorting({
             type: 'watchlist',
             intent: 'default',
-            canSortForYou: true,
+            hasVipSorts: true,
           }).current,
       });
 
@@ -122,7 +153,7 @@ describe('store: useListSorting', () => {
           useListSorting({
             type: 'watchlist',
             intent: 'default',
-            canSortForYou: false,
+            hasVipSorts: false,
           }).current,
       });
 

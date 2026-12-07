@@ -12,4 +12,8 @@ describe('useSort', () => {
   it('should keep the card metadata for the for you sort', () => {
     expect(useSort('for_you').toTag(tag)).toBeUndefined();
   });
+
+  it('should keep the card metadata for the clean up sort', () => {
+    expect(useSort('cleanup').toTag(tag)).toBeUndefined();
+  });
 });

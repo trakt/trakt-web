@@ -2,11 +2,14 @@
   import type { DiscoverMode } from "$lib/features/filters/models/DiscoverMode";
   import type { MediaEntry } from "$lib/requests/models/MediaEntry";
   import type { MediaType } from "$lib/requests/models/MediaType";
+  import type { CleanupReason } from "$lib/requests/models/CleanupReason";
   import type { RecommendedBy } from "$lib/requests/models/RecommendedBy";
   import { useLargeScreenCards } from "$lib/features/large-screen-cards/useLargeScreenCards.ts";
   import { resolveItemCardStyle } from "$lib/sections/lists/utils/resolveItemCardStyle.ts";
   import type { Snippet } from "svelte";
   import DefaultMediaItem from "../../components/DefaultMediaItem.svelte";
+  import CleanupReasonTags from "./CleanupReasonTags.svelte";
+  import CleanupRemoveButton from "./CleanupRemoveButton.svelte";
   import RecommendedByTag from "./RecommendedByTag.svelte";
   import StartWatchingItem from "./StartWatchingItem.svelte";
 
@@ -18,6 +21,7 @@
     mode,
     sortTag,
     recommendedBy,
+    cleanup,
   }: {
     intent?: "default" | "start";
     style?: "cover" | "summary";
@@ -26,14 +30,33 @@
     mode?: DiscoverMode;
     sortTag?: Snippet;
     recommendedBy?: RecommendedBy;
+    cleanup?: { reasons: CleanupReason[]; onRemove: () => void };
   } = $props();
 
   const isLargeScreenCards = useLargeScreenCards();
-  const hasRecommendedByTag = $derived(
-    recommendedBy != null &&
-      resolveItemCardStyle(style, $isLargeScreenCards) === "summary",
+  const isSummary = $derived(
+    resolveItemCardStyle(style, $isLargeScreenCards) === "summary",
   );
+  const hasRecommendedByTag = $derived(recommendedBy != null && isSummary);
 </script>
+
+{#snippet cleanupSummaryDetails()}
+  {#if cleanup}
+    <CleanupReasonTags reasons={cleanup.reasons} layout="wrap" />
+  {/if}
+{/snippet}
+
+{#snippet cleanupCoverTag()}
+  {#if cleanup}
+    <CleanupReasonTags reasons={cleanup.reasons} layout="stack" />
+  {/if}
+{/snippet}
+
+{#snippet cleanupRemove()}
+  {#if cleanup}
+    <CleanupRemoveButton title={media.title} onRemove={cleanup.onRemove} />
+  {/if}
+{/snippet}
 
 {#snippet recommendedByTag()}
   {#if recommendedBy}
@@ -49,13 +72,18 @@
     recommendedByTag={hasRecommendedByTag ? recommendedByTag : undefined}
   />
 {:else}
+  {@const tag = cleanup
+    ? isSummary ? undefined : cleanupCoverTag
+    : hasRecommendedByTag ? recommendedByTag : undefined}
   <DefaultMediaItem
     mode={mode === "media" ? "mixed" : "standalone"}
     {type}
     {media}
     {style}
     {sortTag}
-    tag={hasRecommendedByTag ? recommendedByTag : undefined}
+    {tag}
+    details={cleanup && isSummary ? cleanupSummaryDetails : undefined}
+    leadingAction={cleanup ? cleanupRemove : undefined}
     source="watchlist"
   />
 {/if}

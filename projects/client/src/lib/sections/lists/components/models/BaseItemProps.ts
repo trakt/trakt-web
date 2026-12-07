@@ -10,5 +10,7 @@ export type BaseItemProps = {
   position?: SearchResultPosition;
   popupActions?: Snippet;
   indicators?: Snippet;
+  details?: Snippet;
+  leadingAction?: Snippet;
   coverWrapper?: Snippet<[Snippet]>;
 };
