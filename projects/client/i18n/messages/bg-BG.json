@@ -2042,7 +2042,7 @@
   "text_award_wins_other": "{count} победи",
   "text_award_year_range": "От {from} до {to}",
   "text_beta_vip_only": "Покупките не са налични в бета версията. Изтеглете версията на Trakt от App Store, за да надстроите до VIP, след което се върнете в бета версията.",
-  "text_billing_already_vip": "Вече сте Trakt VIP!\\nБлагодарим ви за подкрепата и приятно ползване.",
+  "text_billing_already_vip": "Вече сте Trakt VIP!\nБлагодарим ви за подкрепата и приятно ползване.",
   "text_billing_disclaimer": "Плащането започва в края на пробния период. Абонаментът се подновява автоматично и се таксува всеки {period} до отмяна. Отменете по всяко време чрез Центъра за абонаменти на Google Play.",
   "text_billing_month_for_free": "Опитайте 1 месец безплатно, а след това:",
   "text_billing_no_payment_required": "Не се изисква незабавно плащане.",

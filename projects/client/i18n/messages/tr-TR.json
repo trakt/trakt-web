@@ -2042,7 +2042,7 @@
   "text_award_wins_other": "{count} ödül",
   "text_award_year_range": "{from} ila {to} arası",
   "text_beta_vip_only": "Beta sürümünde satın alma işlemi yapılamaz. VIP'ye yükseltmek için Trakt'ın App Store sürümünü edinin, ardından beta sürümüne geri dönün.",
-  "text_billing_already_vip": "Artık bir Trakt VIP'siniz!\\nDesteğiniz için teşekkür ederiz, keyfini çıkarın.",
+  "text_billing_already_vip": "Artık bir Trakt VIP'siniz!\nDesteğiniz için teşekkür ederiz, keyfini çıkarın.",
   "text_billing_disclaimer": "Ödeme deneme süresi sonunda başlar. Abonelik otomatik olarak yenilenir ve iptal edilene kadar her {period} faturalandırılır. Google Play Abonelik Merkezi üzerinden istediğiniz zaman iptal edebilirsiniz.",
   "text_billing_month_for_free": "1 ay ücretsiz deneyin ve sonra:",
   "text_billing_no_payment_required": "Hemen ödeme gerekmez.",

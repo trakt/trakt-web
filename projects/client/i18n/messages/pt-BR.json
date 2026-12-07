@@ -2042,7 +2042,7 @@
   "text_award_wins_other": "{count} vitórias",
   "text_award_year_range": "De {from} a {to}",
   "text_beta_vip_only": "As compras não estão disponíveis na versão beta. Obtenha a versão do Trakt na App Store para fazer upgrade para o VIP e depois volte para a versão beta.",
-  "text_billing_already_vip": "Você agora é um VIP do Trakt!\\nObrigado(a) pelo seu apoio e aproveite.",
+  "text_billing_already_vip": "Você agora é um VIP do Trakt!\nObrigado(a) pelo seu apoio e aproveite.",
   "text_billing_disclaimer": "O pagamento começa no final do período de teste. A assinatura é renovada automaticamente e cobrada a cada {period} até ser cancelada. Cancele a qualquer momento via Central de Assinaturas do Google Play.",
   "text_billing_month_for_free": "Experimente 1 mês grátis e depois:",
   "text_billing_no_payment_required": "Nenhum pagamento imediato necessário.",
