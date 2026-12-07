@@ -32,12 +32,12 @@
 
   const { track: trackSort } = useTrack(AnalyticsEvent.ListSort);
 
-  const TIER_NAMES: Record<HoardTier, () => string> = {
-    cozy: m.text_hoard_tier_cozy,
-    binger: m.text_hoard_tier_binger,
-    marathoner: m.text_hoard_tier_marathoner,
-    sabbatical: m.text_hoard_tier_sabbatical,
-    legendary: m.text_hoard_tier_legendary,
+  const TIER_NAMES: Record<HoardTier, string> = {
+    cozy: "Cozy",
+    binger: "Binger",
+    marathoner: "Marathoner",
+    sabbatical: "Sabbatical",
+    legendary: "Legendary hoarder",
   };
 
   const now = new Date();
@@ -84,7 +84,7 @@
       ? new Intl.DateTimeFormat(getIntlLocale(locale), {
           year: "numeric",
         }).format(track.end)
-      : TIER_NAMES[NEXT_TIER[tier]](),
+      : TIER_NAMES[NEXT_TIER[tier]],
   );
 
   const { collapsed, toggle } = useHoardCollapsed();
@@ -102,7 +102,7 @@
     >
       {#if isCondensed}
         <div class="hoard-row">
-          <span class="hoard-tier">{TIER_NAMES[tier]()}</span>
+          <span class="hoard-tier">{TIER_NAMES[tier]}</span>
           <p class="hoard-runtime">
             {runtime}<small>{m.text_hoard_nonstop_label()}</small>
           </p>
@@ -114,7 +114,7 @@
         </div>
       {:else}
       <div class="hoard-copy">
-        <span class="hoard-tier">{TIER_NAMES[tier]()}</span>
+        <span class="hoard-tier">{TIER_NAMES[tier]}</span>
         <p class="hoard-runtime">
           {runtime}<small>{m.text_hoard_nonstop_label()}</small>
         </p>
