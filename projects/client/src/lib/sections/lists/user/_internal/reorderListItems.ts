@@ -57,10 +57,6 @@ export function sortReorderableItems(
   return [...items].sort((a, b) => a.rank - b.rank);
 }
 
-export function itemOrderSignature(items: ReorderableListItem[]): string {
-  return items.map((item) => item.key).join('|');
-}
-
 export function listItemRankIds(items: ReorderableListItem[]): number[] {
   return items.map((item) => item.listItemId);
 }

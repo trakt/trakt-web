@@ -1,8 +1,9 @@
-<script lang="ts">
+<script lang="ts" generics="T extends ReorderableItem">
   import ActionButton from "$lib/components/buttons/ActionButton.svelte";
   import Drawer from "$lib/components/drawer/Drawer.svelte";
   import CheckIcon from "$lib/components/icons/CheckIcon.svelte";
   import LoadingIndicator from "$lib/components/icons/LoadingIndicator.svelte";
+  import ResetFiltersIcon from "$lib/components/icons/ResetFiltersIcon.svelte";
   import { ConfirmationType } from "$lib/features/confirmation/models/ConfirmationType.ts";
   import { useConfirm } from "$lib/features/confirmation/useConfirm.ts";
   import * as m from "$lib/features/i18n/messages.ts";
@@ -12,39 +13,36 @@
   import { clamp } from "$lib/utils/number/clamp.ts";
   import { flip } from "svelte/animate";
   import { cubicOut } from "svelte/easing";
-  import type { ReorderableListItem } from "./models/ReorderableListItem.ts";
-  import { moveReorderableItem } from "./moveReorderableItem.ts";
-  import RankEditor from "./RankEditor.svelte";
-  import { type DragGhost, reorderDrag } from "./reorderDrag.ts";
-  import {
-    itemOrderSignature,
-    sortReorderableItems,
-  } from "./reorderListItems.ts";
-  import { scrollIntoViewWhen } from "./scrollIntoViewWhen.ts";
+  import type { ReorderableItem } from "./ReorderableItem.ts";
+  import type { ReorderDrawerProps } from "./ReorderDrawerProps.ts";
+  import { itemOrderSignature } from "./_internal/itemOrderSignature.ts";
+  import { moveReorderableItem } from "./_internal/moveReorderableItem.ts";
+  import RankEditor from "./_internal/RankEditor.svelte";
+  import { type DragGhost, reorderDrag } from "./_internal/reorderDrag.ts";
+  import { scrollIntoViewWhen } from "./_internal/scrollIntoViewWhen.ts";
+  import { sortByKeyOrder } from "./_internal/sortByKeyOrder.ts";
 
   const {
     items,
     isLoading,
     title,
+    metaInfo,
     onClose,
     onApply,
     onApplied,
     posterAlt = (item) => m.image_alt_media_poster({ title: item.title }),
-  }: {
-    items: ReorderableListItem[];
-    isLoading: boolean;
-    title: string;
-    onClose: () => void;
-    onApply: (items: ReorderableListItem[]) => Promise<boolean>;
-    onApplied?: () => Promise<void> | void;
-    posterAlt?: (item: ReorderableListItem) => string;
-  } = $props();
+    hasPosters = true,
+    isReorderable = true,
+    hasPendingChanges = false,
+    rowActions,
+    reset,
+  }: ReorderDrawerProps<T> = $props();
 
   const { confirm } = useConfirm();
 
   let localOrder = $state<{
     signature: string;
-    items: ReorderableListItem[];
+    keys: readonly string[];
   } | null>(null);
   let isApplying = $state(false);
   let draggedKey = $state<string | null>(null);
@@ -53,17 +51,31 @@
   let dragGhost = $state<DragGhost | null>(null);
   const movedRowFlash = useBackgroundFlash<string>();
 
-  const rankOrderedItems = $derived(sortReorderableItems(items));
-  const rankSignature = $derived(itemOrderSignature(rankOrderedItems));
+  const rankSignature = $derived(itemOrderSignature(items));
+  const itemsByKey = $derived(new Map(items.map((item) => [item.key, item])));
   const orderedItems = $derived(
     localOrder?.signature === rankSignature
-      ? localOrder.items
-      : rankOrderedItems,
+      ? localOrder.keys.flatMap((key) => itemsByKey.get(key) ?? [])
+      : items,
   );
   const orderedSignature = $derived(itemOrderSignature(orderedItems));
   const isLoaded = $derived(!isLoading);
-  const hasChanges = $derived(isLoaded && orderedSignature !== rankSignature);
+  const hasChanges = $derived(
+    isLoaded && (orderedSignature !== rankSignature || hasPendingChanges),
+  );
   const canApply = $derived(hasChanges && !isApplying);
+  const defaultOrderedItems = $derived(
+    reset?.defaultOrder
+      ? sortByKeyOrder({ items: orderedItems, order: reset.defaultOrder })
+      : orderedItems,
+  );
+  const canReset = $derived(
+    isLoaded &&
+      reset != null &&
+      !isApplying &&
+      (reset.isCustomized ||
+        itemOrderSignature(defaultOrderedItems) !== orderedSignature),
+  );
   const draggedItem = $derived(
     orderedItems.find((item) => item.key === draggedKey),
   );
@@ -86,7 +98,7 @@
   const renderRows = $derived.by(() => {
     const rows: (
       | { key: string; type: "placeholder" }
-      | { key: string; type: "item"; item: ReorderableListItem; rank: number }
+      | { key: string; type: "item"; item: T; rank: number }
     )[] = [];
 
     visibleItems.forEach((item, index) => {
@@ -117,7 +129,7 @@
     return index + 2;
   }
 
-  function shouldAnimatePoster(item: ReorderableListItem) {
+  function shouldAnimatePoster(item: T) {
     return !instantPosterKeys.includes(item.key);
   }
 
@@ -164,7 +176,10 @@
       return;
     }
 
-    localOrder = { signature: rankSignature, items };
+    localOrder = {
+      signature: rankSignature,
+      keys: items.map((item) => item.key),
+    };
 
     if (!instantPosterKeys.includes(key)) {
       instantPosterKeys = [...instantPosterKeys, key];
@@ -182,6 +197,18 @@
 
     moveItemToIndex(key, targetIndex);
     movedRowFlash.flash(key);
+  }
+
+  function handleReset() {
+    if (!reset) {
+      return;
+    }
+
+    localOrder = {
+      signature: rankSignature,
+      keys: defaultOrderedItems.map((item) => item.key),
+    };
+    reset.onReset();
   }
 
   async function handleApply() {
@@ -228,15 +255,17 @@
   }
 </script>
 
-{#snippet itemSummary(item: ReorderableListItem, animatePoster = true)}
+{#snippet itemSummary(item: T, animatePoster = true)}
   <div class="item-summary">
-    <CrossOriginImage
-      src={item.posterUrl ?? MEDIA_POSTER_PLACEHOLDER}
-      alt={posterAlt(item)}
-      animate={animatePoster}
-      loading={animatePoster ? "lazy" : "eager"}
-      classList="reorder-item-poster"
-    />
+    {#if hasPosters}
+      <CrossOriginImage
+        src={item.posterUrl ?? MEDIA_POSTER_PLACEHOLDER}
+        alt={posterAlt(item)}
+        animate={animatePoster}
+        loading={animatePoster ? "lazy" : "eager"}
+        classList="reorder-item-poster"
+      />
+    {/if}
     <div class="item-title">
       <span class="bold ellipsis">{item.title}</span>
       {#if item.subtitle}
@@ -261,12 +290,22 @@
 
 <Drawer
   onClose={handleClose}
-  title={m.drawer_title_reorder_list()}
-  metaInfo={title}
+  {title}
+  {metaInfo}
   size="large"
   headerVariant="overlay"
 >
   {#snippet actions()}
+    {#if reset}
+      <ActionButton
+        label={m.button_label_reset_to_default()}
+        style="ghost"
+        disabled={!canReset}
+        onclick={handleReset}
+      >
+        <ResetFiltersIcon />
+      </ActionButton>
+    {/if}
     <ActionButton
       label={m.button_label_apply()}
       color="purple"
@@ -286,7 +325,11 @@
     {:else if orderedItems.length === 0}
       <p class="secondary">{m.list_placeholder_empty()}</p>
     {:else}
-      <table class="reorder-table">
+      <table
+        class="reorder-table"
+        class:is-static={!isReorderable}
+        class:has-row-actions={rowActions != null && isReorderable}
+      >
         <tbody
           use:reorderDrag={{
             getItems: () => orderedItems,
@@ -308,17 +351,19 @@
               use:scrollIntoViewWhen={isFlashing}
               animate:flip={{ duration: 220, easing: cubicOut }}
             >
-              <td class="rank-cell">
-                {#if row.type === "item"}
-                  <RankEditor
-                    rank={row.rank}
-                    total={orderedItems.length}
-                    title={row.item.title}
-                    onMove={(targetRank) =>
-                    moveItemToRank(row.item.key, targetRank)}
-                  />
-                {/if}
-              </td>
+              {#if isReorderable}
+                <td class="rank-cell">
+                  {#if row.type === "item"}
+                    <RankEditor
+                      rank={row.rank}
+                      total={orderedItems.length}
+                      title={row.item.title}
+                      onMove={(targetRank) =>
+                        moveItemToRank(row.item.key, targetRank)}
+                    />
+                  {/if}
+                </td>
+              {/if}
               <td>
                 {#if row.type === "item"}
                   {@render itemSummary(row.item, shouldAnimatePoster(row.item))}
@@ -329,7 +374,10 @@
               <td class="actions-cell">
                 {#if row.type === "item"}
                   <div class="reorder-actions">
-                    {@render dragHandle()}
+                    {@render rowActions?.(row.item)}
+                    {#if isReorderable}
+                      {@render dragHandle()}
+                    {/if}
                   </div>
                 {/if}
               </td>
@@ -345,6 +393,7 @@
       class="drag-ghost"
       style={dragGhostStyle}
       aria-hidden="true"
+      inert
       use:dragGhostPortal
     >
       <div class="ghost-cell rank-cell">
@@ -355,6 +404,7 @@
       </div>
       <div class="ghost-cell actions-cell">
         <div class="reorder-actions">
+          {@render rowActions?.(draggedItem)}
           {@render dragHandle()}
         </div>
       </div>
@@ -507,6 +557,14 @@
     width: var(--ni-56);
   }
 
+  .reorder-table.has-row-actions .actions-cell {
+    width: var(--ni-96);
+  }
+
+  .reorder-table.is-static td:first-child {
+    padding-inline-start: var(--ni-12);
+  }
+
   .item-summary {
     min-width: 0;
     display: flex;
@@ -570,7 +628,7 @@
     pointer-events: none;
 
     display: grid;
-    grid-template-columns: var(--ni-72) minmax(0, 1fr) var(--ni-56);
+    grid-template-columns: var(--ni-72) minmax(0, 1fr) auto;
     align-items: center;
     box-sizing: border-box;
 

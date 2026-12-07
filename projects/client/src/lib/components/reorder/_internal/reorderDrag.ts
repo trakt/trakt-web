@@ -1,4 +1,4 @@
-import type { ReorderableListItem } from './models/ReorderableListItem.ts';
+import type { ReorderableItem } from '../ReorderableItem.ts';
 
 export type DragGhost = {
   top: number;
@@ -10,7 +10,7 @@ export type DragGhost = {
 };
 
 type ReorderDragParams = {
-  getItems: () => readonly ReorderableListItem[];
+  getItems: () => readonly ReorderableItem[];
   onDragStart: (key: string, ghost: DragGhost, fromIndex: number) => void;
   onGhostMove: (ghost: DragGhost) => void;
   onPlaceholderMove: (index: number) => void;

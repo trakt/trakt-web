@@ -1,7 +1,5 @@
 <script lang="ts">
   import PlusIcon from "$lib/components/icons/PlusIcon.svelte";
-  import EditModeBar from "$lib/features/edit-mode/EditModeBar.svelte";
-  import { useEditMode } from "$lib/features/edit-mode/useEditMode";
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import { trackWindowScroll } from "$lib/utils/actions/trackWindowScroll";
   import DiscoverToggles from "$lib/sections/discover/DiscoverToggles.svelte";
@@ -13,28 +11,21 @@
   import { useNavbarState } from "./useNavbarState";
 
   const { state } = useNavbarState();
-
-  const { isEditMode } = useEditMode();
 </script>
 
-{#if $state.mode !== "hidden" || $isEditMode}
+{#if $state.mode !== "hidden"}
   <header>
     <nav
       class="trakt-navbar"
-      class:is-hidden={$state.mode === "minimal" && !$isEditMode}
-      class:is-edit-mode={$isEditMode}
+      class:is-hidden={$state.mode === "minimal"}
       use:trackWindowScroll={"trakt-navbar-scroll"}
     >
       <div class="trakt-navbar-left">
         <NavbarHeader />
-        {#if $isEditMode}
-          <EditModeBar />
-        {:else}
-          {#if $state.contentToggle === "discover"}
-            <DiscoverToggles />
-          {/if}
-          {@render $state.actions?.()}
+        {#if $state.contentToggle === "discover"}
+          <DiscoverToggles />
         {/if}
+        {@render $state.actions?.()}
       </div>
 
       <div class="trakt-navbar-links">
@@ -46,16 +37,14 @@
           </JoinTraktButton>
         </RenderFor>
         <RenderFor audience="authenticated">
-          {#if !$isEditMode}
-            {@render $state.entryLeadingActions?.()}
-            <NavbarEntryStack />
-            {@render $state.headerActions?.()}
-            {#if $state.showFilters}
-              <FilterButton
-                isDisabled={!$state.hasFilters}
-                smartListTarget={$state.smartListTarget}
-              />
-            {/if}
+          {@render $state.entryLeadingActions?.()}
+          <NavbarEntryStack />
+          {@render $state.headerActions?.()}
+          {#if $state.showFilters}
+            <FilterButton
+              isDisabled={!$state.hasFilters}
+              smartListTarget={$state.smartListTarget}
+            />
           {/if}
         </RenderFor>
         <RenderFor audience="free"><GetVIPLink source="navbar" /></RenderFor>
@@ -64,7 +53,7 @@
 
     <div
       class="trakt-navbar-spacer"
-      class:is-hidden={$state.mode === "minimal" && !$isEditMode}
+      class:is-hidden={$state.mode === "minimal"}
     ></div>
   </header>
 {/if}
@@ -135,10 +124,6 @@
       height: 0;
       opacity: 0;
       pointer-events: none;
-    }
-
-    &.is-edit-mode {
-      justify-content: center;
     }
 
     @include for-mobile {
