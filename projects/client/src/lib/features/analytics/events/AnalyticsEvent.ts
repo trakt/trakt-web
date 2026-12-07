@@ -191,7 +191,6 @@ export const AnalyticsEvent = {
   RelatedMode: buildEventKey(RECOMMENDATIONS_PREFIX, 'related-mode'),
 
   ListCollaborator: buildEventKey(LIST_ACTION_PREFIX, 'collaborator'),
-  MuteSharer: buildEventKey(USER_ACTION_PREFIX, 'mute-sharer'),
   SharedByOpen: buildEventKey(LIST_ACTION_PREFIX, 'shared-by-open'),
   ReportOpen: buildEventKey(ACTION_PREFIX, 'report-open'),
   Report: buildEventKey(ACTION_PREFIX, 'report'),

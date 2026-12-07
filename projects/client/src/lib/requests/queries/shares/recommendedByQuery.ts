@@ -34,7 +34,7 @@ const recommendedByRequest = async ({ fetch, url }: RecommendedByParams) => {
 
 export const recommendedByQuery = defineQuery({
   key: 'recommendedBy',
-  invalidations: [InvalidateAction.Share.Click, InvalidateAction.Share.Mute],
+  invalidations: [InvalidateAction.Share.Click],
   dependencies: (params: RecommendedByParams) => [params.url],
   request: recommendedByRequest,
   mapper: (response) =>

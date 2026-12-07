@@ -67,7 +67,7 @@ const recommendedByItemsRequest = async ({
 
 export const recommendedByItemsQuery = defineQuery({
   key: 'recommendedByItems',
-  invalidations: [InvalidateAction.Share.Click, InvalidateAction.Share.Mute],
+  invalidations: [InvalidateAction.Share.Click],
   dependencies: (params: RecommendedByItemsParams) => [
     params.items.map((item) => `${item.type}:${item.id}`).join(','),
   ],

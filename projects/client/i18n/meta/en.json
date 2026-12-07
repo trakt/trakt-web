@@ -11766,10 +11766,6 @@
       "default": "Shared by",
       "description": "Heading above the avatars of the people who shared a movie, show, or episode with you."
     },
-    "button_label_hide_their_recommendations": {
-      "default": "Hide their recommendations",
-      "description": "Button in the popover of a person who shared an item with you. Stops their shares from showing up for you."
-    },
     "text_social_activity": {
       "default": "Activity",
       "description": "Text for singular social activity label."
