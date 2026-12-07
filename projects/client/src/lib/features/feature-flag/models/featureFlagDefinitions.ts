@@ -101,9 +101,9 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
   [FeatureFlag.CharacterPortraits]: {
     icon: PeopleIcon,
     title: () => m.preview_feature_title_character_portraits(),
-    addedAt: new Date('2026-11-17'),
+    addedAt: new Date('2026-12-07'),
     description: () => m.preview_feature_description_character_portraits(),
-    audience: 'director',
+    audience: 'vip',
   },
   [FeatureFlag.MovieLore]: {
     icon: BookIcon,
