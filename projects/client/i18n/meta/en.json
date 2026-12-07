@@ -5600,6 +5600,18 @@
       "default": "Recommended for you",
       "description": "Subtitle describing the smart sorting method, shown beneath the option label in the sort drawer."
     },
+    "button_text_sort_for_you": {
+      "default": "For you",
+      "description": "Text for the button that allows VIP users to sort their watchlist by how well each title matches their taste."
+    },
+    "button_label_sort_for_you": {
+      "default": "Sort by for you",
+      "description": "Aria-label for the button that allows VIP users to sort their watchlist by how well each title matches their taste."
+    },
+    "button_description_sort_for_you": {
+      "default": "Best match for your taste first",
+      "description": "Subtitle describing the for you sorting method, shown beneath the option label in the sort drawer."
+    },
     "button_text_sort_rank": {
       "default": "Rank",
       "description": "Text for the button that allows users to sort items by their manual rank."

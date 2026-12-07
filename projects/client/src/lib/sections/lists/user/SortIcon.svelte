@@ -55,6 +55,6 @@
   <RemainingIcon />
 {/if}
 
-{#if sortBy === "smart"}
+{#if sortBy === "smart" || sortBy === "for_you"}
   <SmartListIcon />
 {/if}

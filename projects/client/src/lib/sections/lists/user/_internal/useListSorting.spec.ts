@@ -1,5 +1,5 @@
 import { runQuery } from '$test/beds/query/runQuery.ts';
-import { tap } from 'rxjs';
+import { of, tap } from 'rxjs';
 import { afterEach, describe, expect, it } from 'vitest';
 import { useListSorting } from './useListSorting.ts';
 
@@ -46,6 +46,87 @@ describe('store: useListSorting', () => {
       await new Promise((resolve) => setTimeout(resolve, 0));
 
       expect(emissions).toEqual(['added-asc']);
+    });
+  });
+
+  describe('watchlist: for you', () => {
+    const optionValues = async (
+      props: Parameters<typeof useListSorting>[0],
+    ) => {
+      const options = await runQuery({
+        factory: () => of(useListSorting(props).options),
+      });
+
+      return options.map((option) => option.value);
+    };
+
+    it('should offer for you when the user can sort for you', async () => {
+      const values = await optionValues({
+        type: 'watchlist',
+        intent: 'default',
+        canSortForYou: true,
+      });
+
+      expect(values).toContain('for_you');
+    });
+
+    it('should not offer for you when the user cannot sort for you', async () => {
+      const values = await optionValues({
+        type: 'watchlist',
+        intent: 'default',
+        canSortForYou: false,
+      });
+
+      expect(values).not.toContain('for_you');
+    });
+
+    it('should not offer for you by default', async () => {
+      const values = await optionValues({
+        type: 'watchlist',
+        intent: 'start',
+      });
+
+      expect(values).not.toContain('for_you');
+    });
+
+    it('should not offer for you on custom lists or favorites', async () => {
+      const values = [
+        ...(await optionValues({ type: 'user-list', list: undefined })),
+        ...(await optionValues({ type: 'favorites', slug: 'sefer' })),
+      ];
+
+      expect(values).not.toContain('for_you');
+    });
+
+    it('should derive for you from the URL when allowed', async () => {
+      history.replaceState(null, '', '/?sort_by=for_you&sort_how=desc');
+
+      const { sorting, sortHow } = await runQuery({
+        factory: () =>
+          useListSorting({
+            type: 'watchlist',
+            intent: 'default',
+            canSortForYou: true,
+          }).current,
+      });
+
+      expect(sorting.value).toBe('for_you');
+      expect(sortHow).toBe('desc');
+    });
+
+    it('should fall back to the default sort from the URL when not allowed', async () => {
+      history.replaceState(null, '', '/?sort_by=for_you&sort_how=desc');
+
+      const { sorting } = await runQuery({
+        factory: () =>
+          useListSorting({
+            type: 'watchlist',
+            intent: 'default',
+            canSortForYou: false,
+          }).current,
+      });
+
+      expect(sorting.value).toBe(undefined);
     });
   });
 

@@ -2,6 +2,7 @@
   import { page } from "$app/state";
   import PopupMenu from "$lib/components/buttons/popup/PopupMenu.svelte";
   import { useIsMe } from "$lib/features/auth/stores/useIsMe.ts";
+  import { useUser } from "$lib/features/auth/stores/useUser.ts";
   import { useDiscover } from "$lib/features/filters/useDiscover";
   import { useFilter } from "$lib/features/filters/useFilter.ts";
   import * as m from "$lib/features/i18n/messages.ts";
@@ -28,10 +29,17 @@
 
   const isMe = $derived(useIsMe(page.params.user ?? "").isMe);
 
-  const { current, options, urlBuilder } = useListSorting({
-    type: "watchlist",
-    intent: "default",
-  });
+  const { user } = useUser();
+
+  const canSortForYou = $derived($isMe && $user.isVip);
+
+  const { current, options, urlBuilder } = $derived(
+    useListSorting({
+      type: "watchlist",
+      intent: "default",
+      canSortForYou,
+    }),
+  );
 
   const { itemCount } = $derived(
     useWatchListItemCount({
