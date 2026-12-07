@@ -5793,7 +5793,7 @@
       }
     },
     "text_billing_already_vip": {
-      "default": "You are now a Trakt VIP!\\nThank you for your support and enjoy.",
+      "default": "You are now a Trakt VIP!\nThank you for your support and enjoy.",
       "description": "Text used to inform user about billing and subscription options."
     },
     "text_billing_period_month": {
