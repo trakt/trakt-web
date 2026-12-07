@@ -2101,10 +2101,6 @@
       "default": "Total runtime {runtime}",
       "description": "Accessible label / tooltip for the total runtime shown next to a list."
     },
-    "text_hoard_tier_cozy": {
-      "default": "Cozy",
-      "description": "Hoard level name for a watchlist that would take under 3 months to finish at the user's pace."
-    },
     "button_label_expand_hoard": {
       "default": "Show watchlist level details",
       "description": "Aria-label for the button that expands the condensed watchlist level banner."
@@ -2112,22 +2108,6 @@
     "button_label_collapse_hoard": {
       "default": "Hide watchlist level details",
       "description": "Aria-label for the button that condenses the watchlist level banner to a single row."
-    },
-    "text_hoard_tier_binger": {
-      "default": "Binger",
-      "description": "Hoard level name for a watchlist that would take 3 to 12 months to finish at the user's pace."
-    },
-    "text_hoard_tier_marathoner": {
-      "default": "Marathoner",
-      "description": "Hoard level name for a watchlist that would take 1 to 5 years to finish at the user's pace."
-    },
-    "text_hoard_tier_sabbatical": {
-      "default": "Sabbatical",
-      "description": "Hoard level name for a watchlist that would take 5 to 40 years to finish at the user's pace."
-    },
-    "text_hoard_tier_legendary": {
-      "default": "Legendary hoarder",
-      "description": "Hoard level name for a watchlist that would take more than 40 years to finish at the user's pace, or is at the item limit."
     },
     "text_hoard_nonstop_label": {
       "default": "nonstop",
