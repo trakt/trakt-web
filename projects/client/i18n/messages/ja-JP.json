@@ -2311,7 +2311,6 @@
   "text_history_sync_filter_with_source": "同期ID {id} ({source})",
   "text_hoard_done_default": "{date} · 毎晩2時間",
   "text_hoard_done_pace": "{date} · 毎晩{pace}",
-  "text_hoard_nonstop_label": "ノンストップ",
   "text_hoard_to_go_days_one": "1日",
   "text_hoard_to_go_days_other": "{count}日",
   "text_hoard_to_go_label": "残り",

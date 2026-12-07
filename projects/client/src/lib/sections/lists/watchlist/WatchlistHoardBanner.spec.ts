@@ -96,10 +96,11 @@ describe('component: WatchlistHoardBanner', () => {
     expect(screen.getByText(/ · 2h 6m a night$/)).toBeInTheDocument();
   });
 
-  it('should keep the nonstop runtime without a pace', async () => {
+  it('should count the time to go at 2 hours a night without a pace', async () => {
     renderComponent(WatchlistHoardBanner, { props: base });
 
-    expect(await screen.findByText('nonstop')).toBeInTheDocument();
+    expect(await screen.findByText('to go')).toBeInTheDocument();
+    expect(screen.queryByText('nonstop')).toBeNull();
     expect(screen.getByText(/ · 2 h a night$/)).toBeInTheDocument();
   });
 });

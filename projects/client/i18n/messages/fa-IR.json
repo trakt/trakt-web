@@ -2311,7 +2311,6 @@
   "text_history_sync_filter_with_source": "شناسه همگام‌سازی {id} ({source})",
   "text_hoard_done_default": "{date} · ۲ ساعت در شب",
   "text_hoard_done_pace": "{date} · {pace} در شب",
-  "text_hoard_nonstop_label": "بدون وقفه",
   "text_hoard_to_go_days_one": "۱ روز",
   "text_hoard_to_go_days_other": "{count} روز",
   "text_hoard_to_go_label": "باقی‌مانده",

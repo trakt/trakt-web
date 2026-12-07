@@ -2311,7 +2311,6 @@
   "text_history_sync_filter_with_source": "ID sincronizare {id} ({source})",
   "text_hoard_done_default": "{date} · 2 h pe noapte",
   "text_hoard_done_pace": "{date} · {pace} pe noapte",
-  "text_hoard_nonstop_label": "non-stop",
   "text_hoard_to_go_days_one": "1 zi",
   "text_hoard_to_go_days_other": "{count} zile",
   "text_hoard_to_go_label": "până la final",

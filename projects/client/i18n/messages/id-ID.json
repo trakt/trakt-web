@@ -2311,7 +2311,6 @@
   "text_history_sync_filter_with_source": "ID Sinkronisasi {id} ({source})",
   "text_hoard_done_default": "{date} · 2 jam per malam",
   "text_hoard_done_pace": "{date} · {pace} per malam",
-  "text_hoard_nonstop_label": "tanpa henti",
   "text_hoard_to_go_days_one": "1 hari",
   "text_hoard_to_go_days_other": "{count} hari",
   "text_hoard_to_go_label": "tersisa",

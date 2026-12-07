@@ -2311,7 +2311,6 @@
   "text_history_sync_filter_with_source": "ID на синхронизация {id} ({source})",
   "text_hoard_done_default": "{date} · 2 ч. на вечер",
   "text_hoard_done_pace": "{date} · {pace} на вечер",
-  "text_hoard_nonstop_label": "нонстоп",
   "text_hoard_to_go_days_one": "1 ден",
   "text_hoard_to_go_days_other": "{count} дни",
   "text_hoard_to_go_label": "остават",

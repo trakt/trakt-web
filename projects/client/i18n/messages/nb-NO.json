@@ -2311,7 +2311,6 @@
   "text_history_sync_filter_with_source": "Synkroniserings-ID {id} ({source})",
   "text_hoard_done_default": "{date} · 2 t per natt",
   "text_hoard_done_pace": "{date} · {pace} per natt",
-  "text_hoard_nonstop_label": "i ett strekk",
   "text_hoard_to_go_days_one": "1 dag",
   "text_hoard_to_go_days_other": "{count} dager",
   "text_hoard_to_go_label": "igjen",
