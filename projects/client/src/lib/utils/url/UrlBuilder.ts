@@ -198,6 +198,7 @@ export const UrlBuilder = {
     `/movies/${id}${buildParamString(params)}`,
   people: (id: string, positions?: CrewPositions) =>
     `/people/${id}${buildParamString(positions ?? {})}`,
+  season: (id: string, season: number) => `/shows/${id}/seasons/${season}`,
   episode: (id: string, season: number, episode: number) =>
     `/shows/${id}/seasons/${season}/episodes/${episode}`,
   // Opens the show summary page with the episode information drawer pre-opened.
@@ -229,6 +230,10 @@ export const UrlBuilder = {
   popularLists: {
     movie: (slug: string) => `/movies/${slug}/lists`,
     show: (slug: string) => `/shows/${slug}/lists`,
+  },
+  social: {
+    home: () => '/social',
+    friend: (slug: string) => `/social/${slug}`,
   },
   profile: {
     user: (username: string) => `/profile/${username}`,

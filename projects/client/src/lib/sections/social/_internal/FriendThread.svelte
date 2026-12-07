@@ -1,0 +1,110 @@
+<script lang="ts">
+  import Button from "$lib/components/buttons/Button.svelte";
+  import { useShareThread } from "$lib/features/social-hub/useShareThread";
+  import * as m from "$lib/features/i18n/messages.ts";
+  import type { ShareFriend } from "$lib/requests/models/ShareFriend";
+  import UserAvatar from "$lib/sections/lists/components/UserAvatar.svelte";
+  import { fromRune } from "$lib/utils/store/fromRune.svelte";
+  import { toDisplayableName } from "$lib/utils/profile/toDisplayableName";
+  import { toUserSlug } from "$lib/utils/profile/toUserSlug";
+  import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
+  import { groupThreadItems } from "./groupThreadItems";
+  import ThreadItemCard from "./ThreadItemCard.svelte";
+  import ThreadGroupSkeleton from "./ThreadGroupSkeleton.svelte";
+
+  const { friend }: { friend: ShareFriend } = $props();
+
+  const { items, isLoading, hasNextPage, isFetchingNextPage, fetchNextPage } =
+    useShareThread(fromRune(() => friend.user.id));
+
+  const groups = $derived(groupThreadItems($items, new Date()));
+  const name = $derived(toDisplayableName(friend.user));
+
+  const groupTitles = {
+    today: m.header_share_group_today,
+    "this-week": m.header_share_group_this_week,
+    earlier: m.header_share_group_earlier,
+  };
+</script>
+
+<section class="trakt-friend-thread">
+  <header class="thread-header">
+    <UserAvatar user={friend.user} linked={false} />
+
+    <div class="thread-title">
+      <h2 class="ellipsis">{name}</h2>
+      <p class="small secondary">
+        {#if friend.unreadCount > 0}
+          {m.text_share_thread_new_count({ count: friend.unreadCount })}
+        {/if}
+      </p>
+    </div>
+
+    <Button
+      href={UrlBuilder.profile.user(toUserSlug(friend.user))}
+      label={m.button_text_share_friend_profile()}
+      variant="secondary"
+      style="outline"
+      size="small"
+    >
+      {m.button_text_share_friend_profile()}
+    </Button>
+  </header>
+
+  {#if $isLoading}
+    <ThreadGroupSkeleton />
+  {:else if groups.length === 0}
+    <p class="secondary">{m.text_share_thread_empty({ name })}</p>
+  {:else}
+    {#each groups as group (group.id)}
+      <div class="thread-group">
+        <h3 class="small bold secondary">{groupTitles[group.id]()}</h3>
+        {#each group.items as item (item.key)}
+          <ThreadItemCard {item} friend={friend.user} />
+        {/each}
+      </div>
+    {/each}
+
+    {#if $hasNextPage}
+      <Button
+        label={m.button_text_load_more()}
+        variant="secondary"
+        disabled={$isFetchingNextPage}
+        onclick={fetchNextPage}
+      >
+        {m.button_text_load_more()}
+      </Button>
+    {/if}
+  {/if}
+</section>
+
+<style>
+  .trakt-friend-thread {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-m);
+
+    .thread-header {
+      display: flex;
+      align-items: center;
+      gap: var(--gap-s);
+
+      min-height: var(--ni-52);
+
+      .thread-title {
+        flex: 1;
+        min-width: 0;
+      }
+    }
+
+    .thread-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap-s);
+
+      h3 {
+        text-transform: uppercase;
+      }
+    }
+  }
+</style>

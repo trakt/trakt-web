@@ -41,10 +41,13 @@ export function useShare(source: DrilldownSource) {
     return shareCode;
   };
 
+  const toLink = (url: string) =>
+    toShareUrl({ url, shareCode: currentShareCode() });
+
   const share = async ({ image, ...data }: ShareData) => {
     const shareData = {
       ...data,
-      url: toShareUrl({ url: data.url, shareCode: currentShareCode() }),
+      url: toLink(data.url),
     };
     const isShareable =
       browser && Boolean(navigator.canShare) && navigator.canShare(shareData);
@@ -68,5 +71,6 @@ export function useShare(source: DrilldownSource) {
 
   return {
     share,
+    toLink,
   };
 }

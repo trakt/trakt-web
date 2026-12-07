@@ -13,6 +13,7 @@
     isCollapsed,
     ariaLabel,
     hint,
+    activeMatch,
     children,
   }: {
     href?: string;
@@ -23,6 +24,7 @@
     isCollapsed: boolean;
     ariaLabel?: string;
     hint?: Snippet;
+    activeMatch?: "exact" | "nested";
     children?: Snippet;
   } = $props();
 </script>
@@ -49,7 +51,7 @@
           {@render navItemContent()}
         </button>
       {:else}
-        <Link {href} {label}>
+        <Link {href} {label} {activeMatch}>
           {@render navItemContent()}
         </Link>
       {/if}

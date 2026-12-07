@@ -4,8 +4,11 @@
   import ListIcon from "$lib/components/icons/mobile/ListIcon.svelte";
   import SearchIcon from "$lib/components/icons/SearchIcon.svelte";
   import Link from "$lib/components/link/Link.svelte";
+  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag";
   import * as m from "$lib/features/i18n/messages";
+  import SocialNavIcon from "$lib/features/social-hub/SocialNavIcon.svelte";
   import RenderFor from "$lib/guards/RenderFor.svelte";
+  import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import DevtoolsNavItem from "./DevtoolsNavItem.svelte";
   import NavGroup from "./NavGroup.svelte";
@@ -20,6 +23,7 @@
 {#snippet iconHome()}<HomeIcon />{/snippet}
 {#snippet iconDiscover()}<DiscoverIcon />{/snippet}
 {#snippet iconList()}<ListIcon />{/snippet}
+{#snippet iconSocial()}<SocialNavIcon />{/snippet}
 {#snippet searchHint()}<SearchShortcutHint />{/snippet}
 
 {#snippet navSubLink(href: string, title: string)}
@@ -96,6 +100,19 @@
         m.list_title_shared_lists(),
       )}
     </NavGroup>
+
+    <RenderForFeature flag={FeatureFlag.SocialHub}>
+      {#snippet enabled()}
+        <NavGroup
+          href={UrlBuilder.social.home()}
+          label={m.button_label_social_hub()}
+          title={m.page_title_social_hub()}
+          icon={iconSocial}
+          activeMatch="nested"
+          {isCollapsed}
+        />
+      {/snippet}
+    </RenderForFeature>
   </RenderFor>
 
   {#if isDev}

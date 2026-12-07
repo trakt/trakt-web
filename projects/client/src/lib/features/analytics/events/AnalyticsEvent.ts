@@ -14,6 +14,7 @@ const DATA_EXPORT_ACTION_PREFIX = 'data-export';
 const DATA_CLEAR_ACTION_PREFIX = 'data-clear';
 const TODAY_PREFIX = 'today';
 const MIXTAPE_PREFIX = 'mixtape';
+const SOCIAL_PREFIX = 'social';
 const RECOMMENDATIONS_PREFIX = 'recommendations';
 const INSIGHTS_PREFIX = 'insights';
 const RECAP_PREFIX = 'recap';
@@ -205,4 +206,6 @@ export const AnalyticsEvent = {
 
   LivingPosterTilt: buildEventKey(LIVING_POSTER_PREFIX, 'tilt'),
   LivingPosterDrag: buildEventKey(LIVING_POSTER_PREFIX, 'drag'),
+
+  SocialSend: buildEventKey(SOCIAL_PREFIX, 'send'),
 } as const;

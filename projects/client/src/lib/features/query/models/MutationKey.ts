@@ -41,6 +41,7 @@ export type MutationKey =
   | 'rating:remove'
   | 'recommendation:hide'
   | 'share:mute'
+  | 'share:send'
   | 'show:restore'
   | 'show:start-rewatching'
   | 'show:stop-rewatching'

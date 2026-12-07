@@ -4,6 +4,9 @@
   import DropdownItem from "$lib/components/dropdown/DropdownItem.svelte";
   import ShareIcon from "$lib/components/icons/ShareIcon.svelte";
   import * as m from "$lib/features/i18n/messages";
+  import { toSendablePath } from "$lib/features/social-hub/toSendablePath";
+  import { useShareSheet } from "$lib/features/social-hub/useShareSheet";
+  import { useSocialHub } from "$lib/features/social-hub/useSocialHub";
   import type { DrilldownSource } from "$lib/sections/lists/components/models/DrilldownSource";
   import ActionButton from "../ActionButton.svelte";
   import { useShare } from "./useShare";
@@ -29,11 +32,22 @@
     url: urlOverride ?? (browser ? page.url.toString() : ""),
   });
 
+  const { isActive: isSocialHubActive } = useSocialHub();
+  const { open: openShareSheet } = useShareSheet();
+
+  const hasShareSheet = $derived(
+    $isSocialHubActive && toSendablePath(data.url) != null,
+  );
   const isShareable = $derived(
-    browser && !!navigator.canShare && navigator.canShare(data),
+    hasShareSheet ||
+      (browser && !!navigator.canShare && navigator.canShare(data)),
   );
   const { share: shareFn } = $derived(useShare(source));
-  const share = $derived(() => shareFn({ ...data, image }));
+  const share = $derived(() =>
+    hasShareSheet
+      ? openShareSheet({ ...data, image, source })
+      : shareFn({ ...data, image }),
+  );
 </script>
 
 {#if isShareable}
