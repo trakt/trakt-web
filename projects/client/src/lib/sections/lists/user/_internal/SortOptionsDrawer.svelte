@@ -42,6 +42,10 @@
   );
 
   function sortHowForOption(optionValue: T | undefined): SortDirection {
+    if (optionValue === "for_you") {
+      return "desc";
+    }
+
     if (optionValue === current.sorting.value) {
       return reversedDirection;
     }
