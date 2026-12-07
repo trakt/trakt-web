@@ -21,10 +21,12 @@
     entry,
     style,
     sortTag,
+    recommendedByTag,
   }: {
     entry: MovieEntry | ShowEntry;
     style: "summary" | "cover";
     sortTag?: Snippet;
+    recommendedByTag?: Snippet;
   } = $props();
 
   const isLargeScreenCards = useLargeScreenCards();
@@ -78,8 +80,12 @@
   <WatchlistAction {...commonActionProps} type={entry.type} media={entry} />
 {/snippet}
 
-{#snippet metaTags(hasDuration: boolean)}
+{#snippet metaTags(hasDuration: boolean, hasRecommendedBy: boolean)}
   <TagBar>
+    {#if hasRecommendedBy}
+      {@render recommendedByTag?.()}
+    {/if}
+
     <AirDateTag i18n={TagIntlProvider} airDate={entry.airDate} year={entry.year} />
 
     {#if "episode" in entry}
@@ -95,11 +101,11 @@
 {/snippet}
 
 {#snippet summaryTag()}
-  {@render metaTags(true)}
+  {@render metaTags(true, true)}
 {/snippet}
 
 {#snippet hoverTag()}
-  {@render metaTags(false)}
+  {@render metaTags(false, false)}
 {/snippet}
 
 {#snippet mediaItem()}

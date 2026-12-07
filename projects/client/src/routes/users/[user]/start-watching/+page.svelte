@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { page } from "$app/state";
+  import { useIsMe } from "$lib/features/auth/stores/useIsMe.ts";
   import { useDiscover } from "$lib/features/filters/useDiscover";
   import * as m from "$lib/features/i18n/messages.ts";
   import TraktPage from "$lib/sections/layout/TraktPage.svelte";
@@ -10,6 +12,8 @@
   import { DEFAULT_SHARE_COVER } from "$lib/utils/assets";
 
   const { mode, current: currentDiscoverMode } = useDiscover();
+
+  const isMe = $derived(useIsMe(page.params.user ?? "").isMe);
 
   const { current, options, urlBuilder } = useListSorting({
     type: "watchlist",
@@ -41,6 +45,7 @@
   </ResponsiveNavbarStateSetter>
 
   <WatchlistPaginatedList
+    showRecommendedBy={$isMe}
     intent="start"
     sortBy={$current.sorting.value}
     sortHow={$current.sortHow}
