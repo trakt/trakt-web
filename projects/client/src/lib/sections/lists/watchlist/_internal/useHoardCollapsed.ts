@@ -3,13 +3,16 @@ import { BehaviorSubject } from 'rxjs';
 
 const LOCAL_STORAGE_KEY = 'trakt-watchlist-hoard-collapsed';
 
-export function useHoardCollapsed() {
-  const collapsed = new BehaviorSubject(
-    safeLocalStorage.getItem(LOCAL_STORAGE_KEY) === 'true',
-  );
+function readStored(): boolean | null {
+  const stored = safeLocalStorage.getItem(LOCAL_STORAGE_KEY);
+  return stored == null ? null : stored === 'true';
+}
 
-  const toggle = () => {
-    const next = !collapsed.value;
+export function useHoardCollapsed() {
+  const collapsed = new BehaviorSubject<boolean | null>(readStored());
+
+  const toggle = (isCollapsed: boolean) => {
+    const next = !isCollapsed;
     safeLocalStorage.setItem(LOCAL_STORAGE_KEY, String(next));
     collapsed.next(next);
   };
