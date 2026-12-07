@@ -5,6 +5,7 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent";
   import { useTrack } from "$lib/features/analytics/useTrack";
+  import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia.ts";
   import BannerContainer from "$lib/sections/banner/_internal/BannerContainer.svelte";
   import CollapseIcon from "$lib/components/lists/section-list/CollapseIcon.svelte";
   import { FilterKey } from "$lib/features/filters/models/Filter.ts";
@@ -89,7 +90,9 @@
 
   const { collapsed, toggle } = useHoardCollapsed();
   const canExpand = $derived(tier !== "cozy");
-  const isCondensed = $derived(!canExpand || $collapsed);
+  const isMobile = useMedia(WellKnownMediaQuery.mobile);
+  const isCollapsed = $derived($collapsed ?? $isMobile);
+  const isCondensed = $derived(!canExpand || isCollapsed);
 </script>
 
 {#if minutes > 0}
@@ -150,14 +153,14 @@
       {#if canExpand}
         <div class="hoard-toggle">
           <ActionButton
-            onclick={toggle}
-            label={$collapsed
+            onclick={() => toggle(isCollapsed)}
+            label={isCollapsed
               ? m.button_label_expand_hoard()
               : m.button_label_collapse_hoard()}
             size="small"
             style="ghost"
           >
-            <CollapseIcon state={$collapsed ? "collapsed" : "expanded"} />
+            <CollapseIcon state={isCollapsed ? "collapsed" : "expanded"} />
           </ActionButton>
         </div>
       {/if}
@@ -237,6 +240,10 @@
   .hoard-copy {
     flex: 1 1 var(--ni-320);
     min-width: 0;
+
+    @include for-mobile {
+      flex: 0 0 auto;
+    }
 
     display: flex;
     flex-direction: column;
