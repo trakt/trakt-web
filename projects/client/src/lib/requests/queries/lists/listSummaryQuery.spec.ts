@@ -19,4 +19,10 @@ describe('listSummaryQuery', () => {
 
     expect(result).to.deep.equal(SiloListsMappedMock.at(0));
   });
+
+  it('should not query without a list id', () => {
+    const options = listSummaryQuery({ listId: '' });
+
+    expect(options.enabled).to.equal(false);
+  });
 });

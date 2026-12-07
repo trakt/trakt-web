@@ -22,4 +22,5 @@ export const listSummaryQuery = defineQuery({
   mapper: (response) => mapToMediaListSummary(response.body),
   schema: MediaListSummarySchema,
   ttl: time.minutes(30),
+  enabled: (params) => Boolean(params.listId),
 });
