@@ -4,6 +4,7 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import type { ShareFriend } from "$lib/requests/models/ShareFriend";
   import UserAvatar from "$lib/sections/lists/components/UserAvatar.svelte";
+  import { scrollEndIntoView } from "$lib/utils/actions/scrollEndIntoView";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
   import { toDisplayableName } from "$lib/utils/profile/toDisplayableName";
   import { toUserSlug } from "$lib/utils/profile/toUserSlug";
@@ -17,7 +18,11 @@
   const { items, isLoading, hasNextPage, isFetchingNextPage, fetchNextPage } =
     useShareThread(fromRune(() => friend.user.id));
 
-  const groups = $derived(groupThreadItems($items, new Date()));
+  const groups = $derived(
+    groupThreadItems($items, new Date())
+      .toReversed()
+      .map((group) => ({ ...group, items: group.items.toReversed() })),
+  );
   const name = $derived(toDisplayableName(friend.user));
 
   const groupTitles = {
@@ -56,15 +61,6 @@
   {:else if groups.length === 0}
     <p class="secondary">{m.text_share_thread_empty({ name })}</p>
   {:else}
-    {#each groups as group (group.id)}
-      <div class="thread-group">
-        <h3 class="small bold secondary">{groupTitles[group.id]()}</h3>
-        {#each group.items as item (item.key)}
-          <ThreadItemCard {item} friend={friend.user} />
-        {/each}
-      </div>
-    {/each}
-
     {#if $hasNextPage}
       <Button
         label={m.button_text_load_more()}
@@ -75,6 +71,17 @@
         {m.button_text_load_more()}
       </Button>
     {/if}
+
+    <div class="thread-messages" use:scrollEndIntoView>
+      {#each groups as group (group.id)}
+        <div class="thread-group">
+          <h3 class="small secondary">{groupTitles[group.id]()}</h3>
+          {#each group.items as item (item.key)}
+            <ThreadItemCard {item} friend={friend.user} />
+          {/each}
+        </div>
+      {/each}
+    </div>
   {/if}
 </section>
 
@@ -97,13 +104,22 @@
       }
     }
 
+    .thread-messages {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap-l);
+      scroll-margin-block-end: calc(
+        var(--mobile-navbar-height) + var(--gap-m)
+      );
+    }
+
     .thread-group {
       display: flex;
       flex-direction: column;
-      gap: var(--gap-s);
+      gap: var(--gap-m);
 
       h3 {
-        text-transform: uppercase;
+        align-self: center;
       }
     }
   }

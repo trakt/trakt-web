@@ -10,7 +10,7 @@
   type UserAvatarProps = {
     user: Pick<UserProfile, "avatar" | "slug" | "username" | "isVip"> &
       Partial<Pick<UserProfile, "veteran" | "isDirector">>;
-    size?: "small" | "large";
+    size?: "tiny" | "small" | "large";
     icon?: Snippet;
     onClick?: () => void;
     linked?: boolean;
@@ -57,6 +57,11 @@
     width: var(--ni-44);
     height: var(--ni-44);
     flex-shrink: 0;
+
+    &[data-size="tiny"] {
+      width: var(--ni-16);
+      height: var(--ni-16);
+    }
 
     &[data-size="small"] {
       width: var(--ni-32);

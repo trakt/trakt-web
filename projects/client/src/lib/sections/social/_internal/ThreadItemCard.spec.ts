@@ -58,7 +58,7 @@ describe('ThreadItemCard', () => {
     renderComponent(ThreadItemCard, { props: { item, friend } });
 
     await waitFor(() => {
-      expect(screen.getByText(/^Opened /)).toBeInTheDocument();
+      expect(screen.getByLabelText(/^Opened /)).toBeInTheDocument();
     });
   });
 });
