@@ -7,57 +7,25 @@ applyTo: 'projects/client/src/lib/utils/**'
 
 # Utils Guidelines
 
-## Overview
-
-`lib/utils/` holds pure helpers, browser utilities, Svelte actions, shared
-constants. Organized by domain. Before adding a helper, check if domain folder
-has an equivalent.
+`lib/utils/` holds pure helpers, browser utilities, Svelte actions and shared
+constants, organized by domain. Before adding a helper, check whether the domain
+folder has an equivalent. Internal helpers not needing public exposure live in
+`_internal/`.
 
 ---
 
 ## Pure Functions (most of `utils/`)
 
-Utilities that don't touch DOM or external state must be pure - same input
-always yields same output.
-
-```ts
-// Good
-export function getDayKey(date: Date): string {
-  return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
-}
-
-// Bad - side effect inside utility
-export function getDayKey(date: Date): string {
-  console.log(date); // side effect, belongs at call site
-  return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
-}
-```
+Utilities that don't touch the DOM or external state must be pure: same input,
+same output. No side effects (e.g. `console.log`) inside a utility; they belong
+at the call site.
 
 ---
 
 ## Svelte Actions (`actions/`)
 
-Manage DOM lifecycle. Receive `HTMLElement` as first argument, return destroy
-object.
-
-```ts
-export function myAction(node: HTMLElement, param?: SomeType) {
-  // setup
-  const handler = () => {/* ... */};
-  node.addEventListener('click', handler);
-
-  return {
-    update(newParam: SomeType) {
-      // optional: called when param changes
-    },
-    destroy() {
-      node.removeEventListener('click', handler);
-    },
-  };
-}
-```
-
-**Rules:**
+Manage DOM lifecycle. Receive `HTMLElement` as first argument, return an object
+with optional `update(newParam)` and `destroy()`.
 
 - Actions needing global window events must register via
   `GlobalEventBus.getInstance().register()` - never attach listeners to `window`
@@ -69,33 +37,32 @@ export function myAction(node: HTMLElement, param?: SomeType) {
 
 ## GlobalEventBus (`events/GlobalEventBus.ts`)
 
-For shared window-level event handling in actions or utilities. Never
-instantiate directly - use `GlobalEventBus.getInstance()`.
+Shared window-level event handling for actions or utilities. Never instantiate
+directly - use `GlobalEventBus.getInstance()`.
 
 ```ts
 const unregister = GlobalEventBus.getInstance().register('scroll', handler);
-// later:
-unregister();
+unregister(); // later
 ```
 
 ---
 
 ## Formatting (`formatting/`)
 
-Formatters are locale-aware; always accept locale param (last, optional,
+Formatters are locale-aware; always accept a locale param (last, optional,
 defaults to `'en'`).
 
 ```ts
 // date
 toHumanDate(today, date, localeKey);
-toHumanDay(date, localeKey, 'short' | 'long');
+toHumanDay({ date, locale, format: 'short' | 'long' });
 toHumanDuration({ days, hours, minutes, clampAt }, locale);
 toHumanETA(today, targetDate, locale);
 toRelativeHumanDay(today, date, localeKey);
 
 // number
 toHumanNumber(value, locale); // compact notation: 1.2k, 4.5M
-toHumanCount(value, locale); // counts: grouped below 100K (1,234), compact above
+toHumanCount(value, locale); // grouped below 100K (1,234), compact above
 toPercentage(value, locale); // 0.75 -> "75%"
 toTraktRating(rating, locale); // alias for toPercentage
 toHumanCurrency({ price, currency, locale });
@@ -105,10 +72,8 @@ toLanguageName(code, languageTag);
 toCountryName(code, languageTag);
 ```
 
-**Rules:**
-
-- Import `LOCALE_MAP` and resolve `date-fns` locale object when using `date-fns`
-  functions.
+- Import `LOCALE_MAP` and resolve the `date-fns` locale object when using
+  `date-fns` functions.
 - Use `Intl.*` APIs for runtime locale resolution - never hard-code locale
   strings inside functions.
 
@@ -116,19 +81,13 @@ toCountryName(code, languageTag);
 
 ## Translation Lookup Maps (`formatting/string/toTranslated*.ts`)
 
-When API value needs translated UI text, use lookup map of i18n message
+When an API value needs translated UI text, use a lookup map of i18n message
 functions.
 
 ```ts
-const FOO_MAP = {
-  bar: m.translated_value_foo_bar,
-  baz: m.translated_value_foo_baz,
-} as const;
+const FOO_MAP = { bar: m.translated_value_foo_bar } as const;
 
-export function toTranslatedFoo(
-  value: string | (keyof typeof FOO_MAP),
-  data?: Record<string, unknown>,
-): string {
+export function toTranslatedFoo(value: string, data?: Record<string, unknown>) {
   const fn = FOO_MAP[value as keyof typeof FOO_MAP];
   return fn?.(data) ?? value; // fall back to raw value when unknown
 }
@@ -141,32 +100,17 @@ lookup when keys may differ in case or separators.
 
 ## Time Constants (`timing/time.ts`)
 
-Use `time` helper for all millisecond values - never raw numbers.
-
-```ts
-import { time } from '$lib/utils/timing/time.ts';
-
-time.seconds(30); // 30_000
-time.minutes(5); // 300_000
-time.hours(3); // 10_800_000
-time.days(1); // 86_400_000
-```
+Use the `time` helper for all millisecond values - never raw numbers:
+`time.seconds(30)`, `time.minutes(5)`, `time.hours(3)`, `time.days(1)`
+(from `$lib/utils/timing/time.ts`).
 
 ---
 
 ## Assertions (`assert/`)
 
-Use `assertDefined` at boundaries where `null | undefined` would be a
-programming error.
-
-```ts
-import { assertDefined } from '$lib/utils/assert/assertDefined.ts';
-
-const value = assertDefined(map.get(key), 'Expected key to be present');
-```
-
-Never use `assertDefined` to validate external data (use Zod). Internal
-invariants only.
+Use `assertDefined(value, message)` (`$lib/utils/assert/assertDefined.ts`) at
+boundaries where `null | undefined` would be a programming error. Internal
+invariants only; never use it to validate external data (use Zod).
 
 ---
 
@@ -185,15 +129,8 @@ invariants only.
 
 ## Safe Storage (`storage/safeStorage.ts`)
 
-Always use `safeLocalStorage` / `safeSessionStorage` over `localStorage` /
-`sessionStorage` to avoid SSR crashes.
-
-```ts
-import { safeLocalStorage } from '$lib/utils/storage/safeStorage.ts';
-
-safeLocalStorage.getItem('key');
-safeLocalStorage.setItem('key', value);
-```
+Always use `safeLocalStorage` / `safeSessionStorage` (same `getItem` /
+`setItem` API) over `localStorage` / `sessionStorage` to avoid SSR crashes.
 
 ---
 
@@ -207,8 +144,6 @@ safeLocalStorage.setItem('key', value);
 | `prependHttps(url, placeholder?)` | Ensure URL starts with `https://`                                     |
 | `setCacheBuster(url)`             | Append `_cb` timestamp to bust CDN caches                             |
 | `toMediaImageUrl(params)`         | Build a `media.trakt.tv` image URL from type, trakt id, slot and size |
-
-**Rules:**
 
 - Internal app routes must go through `UrlBuilder` - don't construct path
   strings by hand.
@@ -241,20 +176,3 @@ safeLocalStorage.setItem('key', value);
   global constants here.
 - `assets.ts` - placeholder image URLs derived from `$app/paths`. Don't
   hard-code placeholder paths elsewhere.
-
----
-
-## Quick Checklist
-
-Before adding a utility:
-
-- [ ] Check for existing equivalent in relevant domain folder first
-- [ ] File name and exported function name are camelCase and match
-- [ ] Function is pure (unless action or intentional side-effect helper)
-- [ ] Internal helpers not needing public exposure live in `_internal/`
-- [ ] Locale-aware formatters accept `locale` as optional last param, defaulting
-      to `'en'`
-- [ ] No direct `window.addEventListener` - use `GlobalEventBus`
-- [ ] No direct `localStorage` / `sessionStorage` - use `safeLocalStorage` /
-      `safeSessionStorage`
-- [ ] Time values use `time.seconds/minutes/hours/days(n)`, not raw numbers
