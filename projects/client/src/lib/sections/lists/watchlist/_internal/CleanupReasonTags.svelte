@@ -8,7 +8,7 @@
     layout,
   }: {
     reasons: CleanupReason[];
-    layout: "wrap" | "stack";
+    layout: "row" | "stack";
   } = $props();
 </script>
 
@@ -28,11 +28,11 @@
     min-width: 0;
     max-width: 100%;
 
-    &[data-layout="wrap"] {
-      flex-wrap: wrap;
+    &[data-layout="row"] {
       align-items: center;
+      overflow: hidden;
 
-      margin-top: var(--gap-xxs);
+      margin-inline-end: auto;
     }
 
     &[data-layout="stack"] {
@@ -43,6 +43,7 @@
     }
 
     :global(.trakt-stem-tag) {
+      min-width: 0;
       max-width: 100%;
     }
 

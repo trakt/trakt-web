@@ -84,7 +84,7 @@
 
       &[data-placement="beside-menu"] {
         top: 0;
-        inset-inline-end: var(--ni-32);
+        inset-inline-end: calc(var(--ni-32) + var(--gap-s));
         height: var(--ni-32);
       }
 
