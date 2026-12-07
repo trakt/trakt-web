@@ -1,4 +1,5 @@
 import BookIcon from '$lib/components/icons/BookIcon.svelte';
+import BroomIcon from '$lib/components/icons/BroomIcon.svelte';
 import EditModeIcon from '$lib/components/icons/EditModeIcon.svelte';
 import FastRewindIcon from '$lib/components/icons/FastRewindIcon.svelte';
 import LaurelIcon from '$lib/components/icons/LaurelIcon.svelte';
@@ -123,6 +124,13 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
       href: UrlBuilder.social.home(),
       label: () => m.link_label_open_social_hub(),
     }),
+    audience: 'vip',
+  },
+  [FeatureFlag.WatchlistCleanUp]: {
+    icon: BroomIcon,
+    title: () => m.preview_feature_title_watchlist_clean_up(),
+    addedAt: new Date('2026-12-07'),
+    description: () => m.preview_feature_description_watchlist_clean_up(),
     audience: 'vip',
   },
 };
