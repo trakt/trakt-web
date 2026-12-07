@@ -435,10 +435,6 @@
     font-size: var(--font-size-title);
   }
 
-  :global(.trakt-card:has(.trakt-card-action-bar .leading)) .trakt-card-title {
-    padding-inline-end: calc(var(--ni-32) * 2 + var(--gap-s));
-  }
-
   :global(.trakt-summary-card-minimal),
   :global(.trakt-summary-card-compact) {
     .trakt-card-title {

@@ -102,6 +102,28 @@ describe('component: WatchlistPaginatedList', () => {
     ).toHaveLength(1);
   });
 
+  it('should swap the menu for the remove button on titles with reasons', async () => {
+    renderComponent(WatchlistPaginatedList, {
+      props: { type: 'media', sortBy: 'cleanup', sortHow: 'desc' },
+    });
+
+    await screen.findAllByRole('listitem');
+
+    expect(
+      screen.queryAllByRole('button', { name: /^Pop up menu for/ }),
+    ).toHaveLength(1);
+    expect(
+      screen.getAllByRole('button', {
+        name: `Remove ${MovieMatrixMappedMock.title} from your watchlist`,
+      }),
+    ).toHaveLength(1);
+    expect(
+      screen.getAllByRole('button', {
+        name: `Remove ${ShowSiloMappedMock.title} from your watchlist`,
+      }),
+    ).toHaveLength(1);
+  });
+
   it('should show the reasons in place of the rating on titles with reasons', async () => {
     const { container } = renderComponent(WatchlistPaginatedList, {
       props: { type: 'media', sortBy: 'cleanup', sortHow: 'desc' },

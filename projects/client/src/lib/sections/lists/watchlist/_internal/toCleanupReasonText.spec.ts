@@ -14,15 +14,12 @@ describe('util: toCleanupReasonText', () => {
     );
   });
 
-  it('should show the rating with one decimal', () => {
+  it('should show the Trakt rating as a percentage', () => {
     expect(toCleanupReasonText({ type: 'rating', rating: 5.4 })).toBe(
-      'Rated 5.4 on TMDB',
-    );
-    expect(toCleanupReasonText({ type: 'rating', rating: 5 })).toBe(
-      'Rated 5.0 on TMDB',
+      'Rated 54% on Trakt',
     );
     expect(toCleanupReasonText({ type: 'rating', rating: 5.449 })).toBe(
-      'Rated 5.4 on TMDB',
+      'Rated 54% on Trakt',
     );
   });
 
