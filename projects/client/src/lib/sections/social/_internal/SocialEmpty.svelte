@@ -1,13 +1,20 @@
 <script lang="ts">
   import FriendsIcon from "$lib/components/icons/FriendsIcon.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
+
+  const { variant = "hub" }: { variant?: "hub" | "titles" } = $props();
 </script>
 
 <div class="trakt-social-empty">
   <span class="empty-mark"><FriendsIcon /></span>
-  <h2>{m.text_share_empty_title()}</h2>
-  <p class="secondary">{m.text_share_empty_description()}</p>
-  <p class="small secondary">{m.text_share_empty_vip_hint()}</p>
+  {#if variant === "titles"}
+    <h2>{m.text_share_titles_empty_title()}</h2>
+    <p class="secondary">{m.text_share_titles_empty_description()}</p>
+  {:else}
+    <h2>{m.text_share_empty_title()}</h2>
+    <p class="secondary">{m.text_share_empty_description()}</p>
+    <p class="small secondary">{m.text_share_empty_vip_hint()}</p>
+  {/if}
 </div>
 
 <style>

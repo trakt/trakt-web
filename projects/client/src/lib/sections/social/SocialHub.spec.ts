@@ -1,18 +1,35 @@
+import { goto } from '$app/navigation';
+import { AnalyticsEvent } from '$lib/features/analytics/events/AnalyticsEvent.ts';
 import { toUserSlug } from '$lib/utils/profile/toUserSlug.ts';
 import { ShareFriendsMappedMock } from '$mocks/data/shares/mapped/ShareFriendsMappedMock.ts';
 import { server } from '$mocks/server.ts';
+import { ShareTitlesMappedMock } from '$mocks/data/shares/mapped/ShareTitlesMappedMock.ts';
 import { renderComponent } from '$test/beds/component/renderComponent.ts';
 import { setAuthorization } from '$test/beds/store/renderStore.ts';
 import { screen, waitFor } from '@testing-library/svelte';
+import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import SocialHub from './SocialHub.svelte';
+
+const { track, useTrack } = vi.hoisted(() => {
+  const track = vi.fn();
+  return { track, useTrack: vi.fn(() => ({ track })) };
+});
+
+vi.mock('$lib/features/analytics/useTrack.ts', () => ({ useTrack }));
 
 const [withShares] = ShareFriendsMappedMock;
 
 describe('SocialHub', () => {
   beforeEach(() => {
     setAuthorization(true);
+  });
+
+  afterEach(() => {
+    window.history.pushState({}, '', '/');
+    vi.mocked(goto).mockClear();
+    track.mockClear();
   });
 
   it('should list the friends with their unread count', async () => {
@@ -50,6 +67,101 @@ describe('SocialHub', () => {
 
     await waitFor(() => {
       expect(screen.getByText('No shares yet')).toBeInTheDocument();
+    });
+  });
+
+  it('should list the friends by default', async () => {
+    renderComponent(SocialHub, { props: {} });
+
+    expect(await screen.findByRole('radio', { name: 'Friends' })).toBeChecked();
+    expect(screen.queryByText('Dune')).toBeNull();
+  });
+
+  it('should keep the chosen view in the url', async () => {
+    renderComponent(SocialHub, { props: {} });
+
+    await userEvent.click(await screen.findByRole('radio', { name: 'Titles' }));
+
+    const [url] = vi.mocked(goto).mock.calls.at(-1)!;
+    expect(String(url)).toContain('view=titles');
+  });
+
+  it('should track the view the user switches to', async () => {
+    renderComponent(SocialHub, { props: {} });
+
+    await userEvent.click(await screen.findByRole('radio', { name: 'Titles' }));
+
+    expect(useTrack).toHaveBeenCalledWith(AnalyticsEvent.SocialView);
+    expect(track).toHaveBeenCalledOnce();
+    expect(track).toHaveBeenCalledWith({ view: 'titles' });
+  });
+
+  it('should not track the view on first load', async () => {
+    window.history.pushState({}, '', '/social?view=titles');
+
+    renderComponent(SocialHub, { props: {} });
+
+    await screen.findByRole('link', { name: 'Dune' });
+
+    expect(track).not.toHaveBeenCalled();
+  });
+
+  it('should not track picking the view that is already open', async () => {
+    renderComponent(SocialHub, { props: {} });
+
+    await userEvent.click(
+      await screen.findByRole('radio', { name: 'Friends' }),
+    );
+
+    expect(track).not.toHaveBeenCalled();
+  });
+
+  it('should list one row per shared title in the titles view', async () => {
+    window.history.pushState({}, '', '/social?view=titles');
+
+    renderComponent(SocialHub, { props: {} });
+
+    await waitFor(() => {
+      expect(screen.getByRole('link', { name: 'Dune' })).toBeInTheDocument();
+    });
+    expect(screen.getByRole('radio', { name: 'Titles' })).toBeChecked();
+    expect(screen.getAllByRole('link')).toHaveLength(
+      ShareTitlesMappedMock.length,
+    );
+  });
+
+  it('should open a received title with the share code of the sender', async () => {
+    window.history.pushState({}, '', '/social?view=titles');
+
+    renderComponent(SocialHub, { props: {} });
+
+    const link = await screen.findByRole('link', { name: 'Dune' });
+
+    expect(link.getAttribute('href')).toContain('share=');
+  });
+
+  it('should open a title that was only sent without a share code', async () => {
+    window.history.pushState({}, '', '/social?view=titles');
+
+    renderComponent(SocialHub, { props: {} });
+
+    const link = await screen.findByRole('link', { name: 'The Bear' });
+
+    expect(link.getAttribute('href')).not.toContain('share=');
+  });
+
+  it('should show an empty state when no title was shared', async () => {
+    window.history.pushState({}, '', '/social?view=titles');
+    server.use(
+      http.get('http://localhost/v3/shares/titles', () =>
+        HttpResponse.json([]),
+      ),
+    );
+
+    renderComponent(SocialHub, { props: {} });
+
+    await waitFor(() => {
+      expect(screen.getByText('No shared titles yet')).toBeInTheDocument();
     });
   });
 });

@@ -1,15 +1,13 @@
 <script lang="ts">
   import Link from "$lib/components/link/Link.svelte";
-  import ListIcon from "$lib/components/icons/mobile/ListIcon.svelte";
-  import CrossOriginImage from "$lib/features/image/components/CrossOriginImage.svelte";
   import { languageTag } from "$lib/features/i18n/index.ts";
   import * as m from "$lib/features/i18n/messages.ts";
   import type { ShareThreadItem } from "$lib/requests/models/ShareThreadItem";
   import type { UserProfile } from "$lib/requests/models/UserProfile";
-  import { MEDIA_POSTER_PLACEHOLDER } from "$lib/utils/assets";
   import { toHumanShortDate } from "$lib/utils/formatting/date/toHumanShortDate";
   import { toDisplayableName } from "$lib/utils/profile/toDisplayableName";
   import { toShareUrl } from "$lib/utils/url/toShareUrl";
+  import ShareTargetCover from "./ShareTargetCover.svelte";
   import ThreadItemFooter from "./ThreadItemFooter.svelte";
   import { toShareTargetView } from "./toShareTargetView";
 
@@ -58,17 +56,7 @@
 
     <Link {href} label={view.title} underline="none">
       <div class="card-main">
-        <div class="card-cover" data-kind={view.kind}>
-          {#if view.image}
-            <CrossOriginImage
-              src={view.image}
-              alt=""
-              fallback={MEDIA_POSTER_PLACEHOLDER}
-            />
-          {:else}
-            <ListIcon />
-          {/if}
-        </div>
+        <ShareTargetCover {view} />
 
         <div class="card-body">
           <span class="tag secondary">{view.tag}</span>
@@ -142,31 +130,6 @@
         gap: var(--gap-s);
 
         padding: var(--ni-8) var(--ni-14) var(--ni-8) var(--ni-8);
-      }
-
-      .card-cover {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-
-        width: var(--ni-48);
-        aspect-ratio: 2 / 3;
-        overflow: hidden;
-        border-radius: var(--border-radius-s);
-
-        background-color: var(--color-background);
-
-        :global(img) {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-        }
-
-        :global(svg) {
-          width: var(--ni-24);
-          height: var(--ni-24);
-        }
       }
 
       .card-body {

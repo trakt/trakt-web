@@ -208,4 +208,5 @@ export const AnalyticsEvent = {
   LivingPosterDrag: buildEventKey(LIVING_POSTER_PREFIX, 'drag'),
 
   SocialSend: buildEventKey(SOCIAL_PREFIX, 'send'),
+  SocialView: buildEventKey(SOCIAL_PREFIX, 'view'),
 } as const;

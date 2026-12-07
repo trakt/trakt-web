@@ -7,12 +7,14 @@
   type SpoilerBlurProps = {
     isSpoilerHidden: Observable<boolean>;
     focusable?: boolean;
+    revealType?: "show" | "comment";
   } & ChildrenProps;
 
   const {
     children,
     isSpoilerHidden,
     focusable = true,
+    revealType = "show",
   }: SpoilerBlurProps = $props();
 
   const { track } = useTrack(AnalyticsEvent.SpoilerReveal);
@@ -26,7 +28,7 @@
 
     event.preventDefault();
     isRevealed = true;
-    track({ type: "show" });
+    track({ type: revealType });
   };
 
   const revealOnKey = (event: KeyboardEvent) => {

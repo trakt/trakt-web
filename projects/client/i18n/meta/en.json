@@ -17701,6 +17701,53 @@
       "default": "Social sections",
       "description": "Accessible label for the group of tabs at the top of the Social hub."
     },
+    "label_social_hub_views": {
+      "default": "Social views",
+      "description": "Accessible label for the switch in the Social hub that changes the list between friends and shared titles."
+    },
+    "tab_text_social_friends": {
+      "default": "Friends",
+      "description": "Label of the option in the Social hub that lists the friends titles are shared with. This should be as short as possible."
+    },
+    "tab_text_social_titles": {
+      "default": "Titles",
+      "description": "Label of the option in the Social hub that lists every title shared between friends, one row per title. This should be as short as possible."
+    },
+    "text_share_title_received_from": {
+      "default": "From {names}",
+      "description": "Secondary line on a shared title in the Social hub that lists the friends who sent it to you. {names} is a list of friend names, for example \"Alex and Sam\".",
+      "variables": {
+        "names": {
+          "type": "string"
+        }
+      }
+    },
+    "text_share_title_sent_to": {
+      "default": "To {names}",
+      "description": "Secondary line on a shared title in the Social hub that lists the friends you sent it to. {names} is a list of friend names, for example \"Alex and Sam\".",
+      "variables": {
+        "names": {
+          "type": "string"
+        }
+      }
+    },
+    "text_share_titles_empty_title": {
+      "default": "No shared titles yet",
+      "description": "Title of the empty state of the Titles list in the Social hub."
+    },
+    "text_share_titles_empty_description": {
+      "default": "Titles you and your friends send each other will show up here",
+      "description": "Explains what the empty Titles list in the Social hub will show once friends share something."
+    },
+    "label_share_response_rating": {
+      "default": "Rated {rating}",
+      "description": "Accessible label of the rating a friend gave to a title you sent them. {rating} is a number of stars, for example \"4.5\".",
+      "variables": {
+        "rating": {
+          "type": "string"
+        }
+      }
+    },
     "text_share_friend_last_shared": {
       "default": "Last shared {time}",
       "description": "Secondary line under a friend in the Social hub. {time} is how long ago something was last shared between the two of them, for example \"2 hours ago\".",
