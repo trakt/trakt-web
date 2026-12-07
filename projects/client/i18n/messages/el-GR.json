@@ -2311,7 +2311,6 @@
   "text_history_sync_filter_with_source": "Αναγνωριστικό συγχρονισμού {id} ({source})",
   "text_hoard_done_default": "{date} · 2 ώρες τη βραδιά",
   "text_hoard_done_pace": "{date} · {pace} τη βραδιά",
-  "text_hoard_nonstop_label": "χωρίς διακοπή",
   "text_hoard_to_go_days_one": "1 ημέρα",
   "text_hoard_to_go_days_other": "{count} ημέρες",
   "text_hoard_to_go_label": "ακόμα",

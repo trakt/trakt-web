@@ -2311,7 +2311,6 @@
   "text_history_sync_filter_with_source": "Szinkronizálási azonosító: {id} ({source})",
   "text_hoard_done_default": "{date} · 2 óra esténként",
   "text_hoard_done_pace": "{date} · {pace} esténként",
-  "text_hoard_nonstop_label": "megállás nélkül",
   "text_hoard_to_go_days_one": "1 nap",
   "text_hoard_to_go_days_other": "{count} nap",
   "text_hoard_to_go_label": "van hátra",

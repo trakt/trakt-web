@@ -17,7 +17,6 @@
   import { FilterKey } from "$lib/features/filters/models/Filter.ts";
   import GlobalParameterSetter from "$lib/features/parameters/GlobalParameterSetter.svelte";
   import { toHumanDuration } from "$lib/utils/formatting/date/toHumanDuration.ts";
-  import { toListRuntime } from "$lib/utils/formatting/date/toListRuntime.ts";
   import { MINUTES_PER_NIGHT } from "./_internal/MINUTES_PER_NIGHT.ts";
   import { toHoardFinishDate } from "./_internal/toHoardFinishDate.ts";
   import { toHoardNights } from "./_internal/toHoardNights.ts";
@@ -26,7 +25,6 @@
   import { type HoardTier, toHoardTier } from "./_internal/toHoardTier.ts";
   import type { HoardTimeToGo } from "./_internal/HoardTimeToGo.ts";
   import { toHoardTimeToGo } from "./_internal/toHoardTimeToGo.ts";
-  import { toHoardTrack } from "./_internal/toHoardTrack.ts";
 
   const {
     minutes,
@@ -67,7 +65,6 @@
   const tier = $derived(toHoardTier({ minutes, itemCount, minutesPerNight }));
 
   const locale = $derived(languageTag());
-  const runtime = $derived(toListRuntime(minutes, locale));
 
   const toGoText = (timeToGo: HoardTimeToGo) => {
     switch (timeToGo.unit) {
@@ -85,12 +82,7 @@
   };
 
   const headline = $derived(
-    pace == null
-      ? runtime
-      : toGoText(toHoardTimeToGo(toHoardNights(minutes, pace))),
-  );
-  const headlineLabel = $derived(
-    pace == null ? m.text_hoard_nonstop_label() : m.text_hoard_to_go_label(),
+    toGoText(toHoardTimeToGo(toHoardNights(minutes, minutesPerNight))),
   );
 
   const finishDate = $derived(
@@ -107,10 +99,6 @@
           date: finishDate,
           pace: toHumanDuration({ minutes: pace }, locale),
         }),
-  );
-
-  const track = $derived(
-    toHoardTrack({ tier, minutes, minutesPerNight, now }),
   );
 
   const isMobile = useMedia(WellKnownMediaQuery.mobile);
@@ -215,17 +203,12 @@
     <section
       class="trakt-watchlist-hoard"
       data-tier={tier}
-      style:--hoard-progress={track.progress}
     >
       <span class="hoard-tier">{TIER_NAMES[tier]}</span>
       <p class="hoard-runtime">
-        {headline}<small>{headlineLabel}</small>
+        {headline}<small>{m.text_hoard_to_go_label()}</small>
       </p>
       <p class="hoard-done secondary">{doneLabel}</p>
-      <div class="hoard-track" aria-hidden="true">
-        <span class="hoard-track-fill"></span>
-        <span class="hoard-track-dot"></span>
-      </div>
       <div class="hoard-switch">
         {#if keepsStatusForShortest}
           <GlobalParameterSetter parameter={FilterKey.Status}>
@@ -250,9 +233,9 @@
 
     display: grid;
     grid-template-areas:
-      "tier runtime track switch"
-      "done done track switch";
-    grid-template-columns: auto auto 1fr auto;
+      "tier runtime switch"
+      "done done switch";
+    grid-template-columns: auto 1fr auto;
     align-items: center;
     column-gap: var(--gap-m);
     row-gap: var(--gap-micro);
@@ -307,8 +290,7 @@
       grid-template-areas:
         "tier switch"
         "runtime runtime"
-        "done done"
-        "track track";
+        "done done";
       grid-template-columns: auto 1fr;
       row-gap: var(--gap-xs);
       padding: var(--gap-s) var(--gap-m);
@@ -365,88 +347,5 @@
     grid-area: switch;
     justify-self: end;
     min-width: 0;
-  }
-
-  .hoard-track {
-    grid-area: track;
-
-    position: relative;
-
-    min-width: var(--ni-80);
-    height: var(--ni-4);
-
-    border-radius: var(--border-radius-pill);
-    background: color-mix(in srgb, var(--color-text-primary) 12%, transparent);
-  }
-
-  .hoard-track-fill {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: 0;
-    width: calc(var(--hoard-progress) * 100%);
-
-    border-radius: var(--border-radius-pill);
-    background: linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--hoard-accent) 45%, transparent),
-      var(--hoard-accent)
-    );
-    transform-origin: left center;
-
-    animation: hoard-fill 320ms ease-out both;
-
-    &:dir(rtl) {
-      transform-origin: right center;
-    }
-  }
-
-  .hoard-track-dot {
-    position: absolute;
-    top: 50%;
-    inset-inline-start: calc(var(--hoard-progress) * 100%);
-
-    width: var(--ni-10);
-    height: var(--ni-10);
-    margin-block-start: calc(var(--ni-10) / -2);
-    margin-inline-start: calc(var(--ni-10) / -2);
-
-    border-radius: 50%;
-    background: var(--hoard-accent);
-    box-shadow: 0 0 0 var(--ni-4)
-      color-mix(in srgb, var(--hoard-accent) 22%, transparent);
-
-    animation: hoard-dot 480ms ease-out both;
-  }
-
-  @keyframes hoard-fill {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
-
-  @keyframes hoard-dot {
-    0%,
-    60% {
-      opacity: 0;
-      transform: scale(0.4);
-    }
-    80% {
-      opacity: 1;
-      transform: scale(1.5);
-    }
-    100% {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hoard-track-fill,
-    .hoard-track-dot {
-      animation: none;
-    }
   }
 </style>

@@ -2311,7 +2311,6 @@
   "text_history_sync_filter_with_source": "Synchronisierungs-ID {id} ({source})",
   "text_hoard_done_default": "{date} · 2 Std. pro Nacht",
   "text_hoard_done_pace": "{date} · {pace} pro Nacht",
-  "text_hoard_nonstop_label": "nonstop",
   "text_hoard_to_go_days_one": "1 Tag",
   "text_hoard_to_go_days_other": "{count} Tage",
   "text_hoard_to_go_label": "verbleibend",

@@ -2311,7 +2311,6 @@
   "text_history_sync_filter_with_source": "معرف المزامنة {id} ({source})",
   "text_hoard_done_default": "{date} · ساعتان في الليلة",
   "text_hoard_done_pace": "{date} · {pace} في الليلة",
-  "text_hoard_nonstop_label": "دون توقف",
   "text_hoard_to_go_days_one": "يوم واحد",
   "text_hoard_to_go_days_other": "{count} يوم",
   "text_hoard_to_go_label": "متبقية",

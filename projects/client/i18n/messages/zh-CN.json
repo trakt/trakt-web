@@ -2311,7 +2311,6 @@
   "text_history_sync_filter_with_source": "同步 ID {id} ({source})",
   "text_hoard_done_default": "{date} · 每晚 2 小时",
   "text_hoard_done_pace": "{date} · 每晚 {pace}",
-  "text_hoard_nonstop_label": "不间断",
   "text_hoard_to_go_days_one": "1 天",
   "text_hoard_to_go_days_other": "{count} 天",
   "text_hoard_to_go_label": "剩余",

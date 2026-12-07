@@ -2101,10 +2101,6 @@
       "default": "Total runtime {runtime}",
       "description": "Accessible label / tooltip for the total runtime shown next to a list."
     },
-    "text_hoard_nonstop_label": {
-      "default": "nonstop",
-      "description": "Small label after the big total watchlist runtime number, e.g. '36d 2h' followed by 'nonstop' (watching everything back to back)."
-    },
     "text_hoard_done_default": {
       "default": "{date} · 2 h a night",
       "description": "Short label under the watchlist level headline: estimated finish month when watching 2 hours every night, e.g. 'Sep 2031 · 2 h a night'."

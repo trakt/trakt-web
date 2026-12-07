@@ -2311,7 +2311,6 @@
   "text_history_sync_filter_with_source": "Sync ID {id} ({source})",
   "text_hoard_done_default": "{date} · 2 uur per nacht",
   "text_hoard_done_pace": "{date} · {pace} per nacht",
-  "text_hoard_nonstop_label": "non-stop",
   "text_hoard_to_go_days_one": "1 dag",
   "text_hoard_to_go_days_other": "{count} dagen",
   "text_hoard_to_go_label": "te gaan",
