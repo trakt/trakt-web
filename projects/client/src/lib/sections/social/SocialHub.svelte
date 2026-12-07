@@ -57,7 +57,7 @@
   <Redirect to={UrlBuilder.social.home()} />
 {/if}
 
-<div class="trakt-social-hub">
+<div class="trakt-social-hub" data-layout={$isSplit ? "split" : "single"}>
   <SegmentedSelect
     {options}
     value="shares"
@@ -68,7 +68,7 @@
   {#if isEmpty}
     <SocialEmpty />
   {:else}
-    <div class="social-hub-body" data-layout={$isSplit ? "split" : "single"}>
+    <div class="social-hub-body">
       {#if showList}
         <FriendList
           friends={$friends}
@@ -104,17 +104,30 @@
       display: grid;
       gap: var(--gap-l);
       align-items: start;
-
-      &[data-layout="split"] {
-        grid-template-columns: minmax(var(--ni-280), var(--ni-320)) minmax(
-            0,
-            1fr
-          );
-      }
     }
 
     .social-hub-detail {
       min-width: 0;
+    }
+
+    &[data-layout="split"] {
+      height: calc(100dvh - var(--navbar-height) - var(--gap-m));
+
+      .social-hub-body {
+        flex: 1;
+        min-height: 0;
+
+        grid-template-columns: minmax(var(--ni-280), var(--ni-320)) minmax(
+            0,
+            1fr
+          );
+        grid-template-rows: minmax(0, 1fr);
+      }
+
+      .social-hub-detail {
+        align-self: stretch;
+        overflow-y: auto;
+      }
     }
   }
 </style>

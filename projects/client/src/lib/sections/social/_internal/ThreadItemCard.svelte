@@ -1,18 +1,16 @@
 <script lang="ts">
   import Link from "$lib/components/link/Link.svelte";
-  import ClockIcon from "$lib/components/icons/ClockIcon.svelte";
-  import EyeIcon from "$lib/components/icons/EyeIcon.svelte";
   import ListIcon from "$lib/components/icons/mobile/ListIcon.svelte";
   import CrossOriginImage from "$lib/features/image/components/CrossOriginImage.svelte";
-  import { getLocale, languageTag } from "$lib/features/i18n/index.ts";
+  import { languageTag } from "$lib/features/i18n/index.ts";
   import * as m from "$lib/features/i18n/messages.ts";
   import type { ShareThreadItem } from "$lib/requests/models/ShareThreadItem";
   import type { UserProfile } from "$lib/requests/models/UserProfile";
   import { MEDIA_POSTER_PLACEHOLDER } from "$lib/utils/assets";
   import { toHumanShortDate } from "$lib/utils/formatting/date/toHumanShortDate";
-  import { toHumanTimeAgo } from "$lib/utils/formatting/date/toHumanTimeAgo";
   import { toDisplayableName } from "$lib/utils/profile/toDisplayableName";
   import { toShareUrl } from "$lib/utils/url/toShareUrl";
+  import ThreadItemFooter from "./ThreadItemFooter.svelte";
   import { toShareTargetView } from "./toShareTargetView";
 
   type ThreadItemCardProps = {
@@ -38,163 +36,166 @@
       : m.text_share_sent_by_you(),
   );
 
-  const sentDate = $derived(
-    item.sentAt == null ? null : toHumanShortDate(item.sentAt, languageTag()),
+  const meta = $derived(
+    item.sentAt == null
+      ? sender
+      : `${sender} · ${toHumanShortDate(item.sentAt, languageTag())}`,
   );
 </script>
 
-<Link {href} label={view.title} underline="none">
-  <article class="trakt-thread-item-card" class:is-unread={isNew}>
+<div class="trakt-thread-item-card" data-direction={item.direction}>
+  <p class="card-meta small secondary">
+    <span>{meta}</span>
+    {#if isNew}
+      <span class="new-tag bold">{m.tag_text_new()}</span>
+    {/if}
+  </p>
+
+  <article class="card-surface">
     {#if isNew}
       <span class="unread-dot" aria-hidden="true"></span>
     {/if}
 
-    <div class="card-cover" data-kind={view.kind}>
-      {#if view.image}
-        <CrossOriginImage
-          src={view.image}
-          alt=""
-          fallback={MEDIA_POSTER_PLACEHOLDER}
-        />
-      {:else}
-        <ListIcon />
-      {/if}
-    </div>
+    <Link {href} label={view.title} underline="none">
+      <div class="card-main">
+        <div class="card-cover" data-kind={view.kind}>
+          {#if view.image}
+            <CrossOriginImage
+              src={view.image}
+              alt=""
+              fallback={MEDIA_POSTER_PLACEHOLDER}
+            />
+          {:else}
+            <ListIcon />
+          {/if}
+        </div>
 
-    <div class="card-body">
-      <span class="tag secondary">{view.tag}</span>
-      <h4 class="bold ellipsis">{view.title}</h4>
-      {#if view.subtitle}
-        <p class="small secondary ellipsis">{view.subtitle}</p>
-      {/if}
+        <div class="card-body">
+          <span class="tag secondary">{view.tag}</span>
+          <h4 class="bold ellipsis">{view.title}</h4>
+          {#if view.subtitle}
+            <p class="small secondary ellipsis">{view.subtitle}</p>
+          {/if}
+        </div>
+      </div>
+    </Link>
 
-      <p class="card-meta small secondary">
-        <span>{sender}</span>
-        {#if sentDate}
-          <span>{sentDate}</span>
-        {/if}
-      </p>
-    </div>
-
-    <div class="card-status small bold">
-      {#if isNew}
-        <span class="status-chip" data-status="new">{m.tag_text_new()}</span>
-      {:else if !isReceived && item.openedAt == null}
-        <span class="status-chip" data-status="pending">
-          <ClockIcon />
-          {m.text_share_not_opened()}
-        </span>
-      {:else if !isReceived && item.openedAt != null}
-        <span class="status-chip" data-status="opened">
-          <EyeIcon />
-          {m.text_share_opened_time_ago({
-            time: toHumanTimeAgo(new Date(), item.openedAt, getLocale()),
-          })}
-        </span>
-      {/if}
-    </div>
+    {#if !isReceived}
+      <ThreadItemFooter {item} {friend} />
+    {/if}
   </article>
-</Link>
+</div>
 
 <style>
   .trakt-thread-item-card {
-    position: relative;
     display: flex;
-    align-items: center;
-    gap: var(--gap-m);
+    flex-direction: column;
+    gap: var(--gap-micro);
 
-    min-height: var(--ni-120);
-    padding: var(--ni-12);
-    box-sizing: border-box;
+    max-width: min(84%, var(--ni-440));
+    min-width: 0;
 
-    border-radius: var(--border-radius-l);
-    background-color: var(--color-card-background);
-    transition: box-shadow var(--transition-increment) ease-in-out;
-
-    .card-cover {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-
-      width: var(--ni-64);
-      height: var(--ni-96);
-      overflow: hidden;
-      border-radius: var(--border-radius-s);
-
-      background-color: var(--color-background);
-
-      :global(img) {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      :global(svg) {
-        width: var(--ni-24);
-        height: var(--ni-24);
-      }
+    &[data-direction="received"] {
+      align-self: flex-start;
     }
 
-    .card-body {
-      display: flex;
-      flex-direction: column;
-      gap: var(--gap-micro);
-      flex: 1;
-      min-width: 0;
+    &[data-direction="sent"] {
+      align-self: flex-end;
+      align-items: flex-end;
 
-      .tag {
-        text-transform: uppercase;
+      .card-surface {
+        background-color: color-mix(
+          in srgb,
+          var(--purple-500) 22%,
+          var(--color-card-background)
+        );
       }
     }
 
     .card-meta {
       display: flex;
-      flex-wrap: wrap;
-      column-gap: var(--gap-s);
-    }
-
-    .card-status {
-      flex-shrink: 0;
-    }
-
-    .status-chip {
-      display: inline-flex;
       align-items: center;
-      gap: var(--gap-micro);
+      gap: var(--gap-xs);
+      padding-inline: var(--ni-6);
+    }
 
-      padding: var(--ni-4) var(--ni-8);
+    .new-tag {
+      padding: var(--ni-2) var(--ni-8);
       border-radius: var(--border-radius-l);
 
-      background-color: var(--color-background);
-      color: var(--color-text-secondary);
-
-      :global(svg) {
-        width: var(--ni-14);
-        height: var(--ni-14);
-      }
-
-      &[data-status="new"] {
-        background-color: var(--color-background-purple);
-        color: var(--color-foreground-purple);
-      }
-    }
-
-    .unread-dot {
-      position: absolute;
-      inset-block-start: var(--ni-10);
-      inset-inline-start: var(--ni-10);
-
-      width: var(--ni-8);
-      height: var(--ni-8);
-      border-radius: 50%;
-
       background-color: var(--color-background-purple);
+      color: var(--color-foreground-purple);
     }
 
-    @media (hover: hover) {
-      &:hover {
-        box-shadow: var(--shadow-floating);
+    .card-surface {
+      position: relative;
+      max-width: 100%;
+      overflow: hidden;
+
+      border-radius: var(--border-radius-l);
+      background-color: var(--color-card-background);
+      transition: box-shadow var(--transition-increment) ease-in-out;
+
+      .card-main {
+        display: flex;
+        align-items: center;
+        gap: var(--gap-s);
+
+        padding: var(--ni-8) var(--ni-14) var(--ni-8) var(--ni-8);
+      }
+
+      .card-cover {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+
+        width: var(--ni-48);
+        aspect-ratio: 2 / 3;
+        overflow: hidden;
+        border-radius: var(--border-radius-s);
+
+        background-color: var(--color-background);
+
+        :global(img) {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        :global(svg) {
+          width: var(--ni-24);
+          height: var(--ni-24);
+        }
+      }
+
+      .card-body {
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-micro);
+        min-width: 0;
+
+        .tag {
+          text-transform: uppercase;
+        }
+      }
+
+      .unread-dot {
+        position: absolute;
+        inset-block-start: var(--ni-6);
+        inset-inline-start: var(--ni-6);
+
+        width: var(--ni-8);
+        height: var(--ni-8);
+        border-radius: 50%;
+
+        background-color: var(--color-background-purple);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          box-shadow: var(--shadow-floating);
+        }
       }
     }
   }

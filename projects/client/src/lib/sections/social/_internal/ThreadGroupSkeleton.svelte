@@ -6,10 +6,12 @@
 </script>
 
 <div class="trakt-thread-group-skeleton" aria-hidden="true">
-  <Skeleton width="var(--ni-80)" height="var(--ni-12)" />
+  <div class="group-label">
+    <Skeleton width="var(--ni-80)" height="var(--ni-12)" />
+  </div>
 
   {#each { length: SKELETON_COUNT }, index (index)}
-    <ThreadItemCardSkeleton />
+    <ThreadItemCardSkeleton direction={index % 2 === 0 ? "received" : "sent"} />
   {/each}
 </div>
 
@@ -17,6 +19,10 @@
   .trakt-thread-group-skeleton {
     display: flex;
     flex-direction: column;
-    gap: var(--gap-s);
+    gap: var(--gap-m);
+
+    .group-label {
+      align-self: center;
+    }
   }
 </style>
