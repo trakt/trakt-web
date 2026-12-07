@@ -5,6 +5,7 @@ import { map, type Observable } from 'rxjs';
 import { assertDefined } from '$lib/utils/assert/assertDefined.ts';
 import { getListUrl } from '../../components/list-summary/_internal/getListUrl.ts';
 import {
+  FOR_YOU_SORT_OPTION,
   LIST_SORT_OPTIONS,
   WATCHLIST_SORT_OPTIONS,
 } from '../constants/index.ts';
@@ -42,6 +43,7 @@ type UseListSortingProps =
   | {
       type: 'watchlist';
       intent: WatchListIntent;
+      canSortForYou?: boolean;
     }
   | {
       type: 'favorites';
@@ -73,7 +75,9 @@ function getDefaultDirection(props: UseListSortingProps): SortDirection {
 
 function getSortOptions(props: UseListSortingProps) {
   if (props.type === 'watchlist') {
-    return WATCHLIST_SORT_OPTIONS;
+    return props.canSortForYou
+      ? [...WATCHLIST_SORT_OPTIONS, FOR_YOU_SORT_OPTION]
+      : WATCHLIST_SORT_OPTIONS;
   }
 
   if (props.type === 'favorites') {

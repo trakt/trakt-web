@@ -21,6 +21,17 @@ function localize(item: ListItem, intl: Partial<BulkIntl>) {
 }
 
 describe('formatSortValue', () => {
+  describe('sortBy: for_you', () => {
+    it('should not return a value', () => {
+      const movieItem = {
+        type: 'movie',
+        entry: { runtime: 120 },
+      } as unknown as ListItem;
+
+      expect(formatSortValue(movieItem, 'for_you')).toBeUndefined();
+    });
+  });
+
   describe('sortBy: added', () => {
     it('should return formatted listedAt date', () => {
       const listItem = {

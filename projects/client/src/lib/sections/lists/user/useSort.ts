@@ -21,7 +21,7 @@ function getGroupBy(sortBy?: SortBy) {
 
 export function useSort(sortBy?: SortBy) {
   const groupBy = getGroupBy(sortBy);
-  const hasSortTag = !groupBy && sortBy != null;
+  const hasSortTag = !groupBy && sortBy != null && sortBy !== 'for_you';
 
   return {
     groupBy,

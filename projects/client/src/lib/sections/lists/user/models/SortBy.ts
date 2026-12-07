@@ -5,4 +5,5 @@ export type SortBy =
   | 'percentage'
   | 'my_rating'
   | 'released'
-  | 'title';
+  | 'title'
+  | 'for_you';
