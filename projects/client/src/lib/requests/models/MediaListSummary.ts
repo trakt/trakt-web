@@ -12,6 +12,7 @@ export const MediaListSummarySchema = z.object({
   description: z.string(),
   user: UserProfileSchema,
   count: z.number(),
+  totalRuntime: z.number(),
   likeCount: z.number(),
   posters: z.array(
     z.object({

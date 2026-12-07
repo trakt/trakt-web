@@ -13,11 +13,15 @@
   import ListReorderButton from "$lib/sections/lists/user/ListReorderButton.svelte";
   import ListSortActions from "$lib/sections/lists/user/ListSortActions.svelte";
   import { useWatchListItemCount } from "$lib/sections/lists/watchlist/useWatchListItemCount.ts";
+  import WatchlistHoardBanner from "$lib/sections/lists/watchlist/WatchlistHoardBanner.svelte";
+  import { useWatchlistRuntime } from "$lib/sections/lists/watchlist/useWatchlistRuntime.ts";
+  import { toReleasedOnlyUrl } from "$lib/sections/lists/watchlist/_internal/toReleasedOnlyUrl.ts";
   import WatchlistPaginatedList from "$lib/sections/lists/watchlist/WatchlistPaginatedList.svelte";
   import ResponsiveNavbarStateSetter from "$lib/sections/navbar/ResponsiveNavbarStateSetter.svelte";
   import { ListTarget } from "$lib/sections/smart-lists/models/ListTarget";
   import { DEFAULT_SHARE_MOVIE_COVER } from "$lib/utils/assets";
   import { DEFAULT_DRILL_SIZE } from "$lib/utils/constants.ts";
+  import { fromRune } from "$lib/utils/store/fromRune.svelte";
 
   const { mode, current: currentDiscoverMode } = useDiscover();
   const { filterMap } = useFilter();
@@ -40,12 +44,23 @@
     }),
   );
 
+  const isWholeWatchlist = $derived(
+    $mode === "media" && Object.keys($filterMap ?? {}).length === 0,
+  );
+
+  const { runtime, pace } = useWatchlistRuntime(fromRune(() => $isMe));
+
+  const shortestFirstUrl = $derived(
+    toReleasedOnlyUrl(urlBuilder({ sortBy: "runtime", sortHow: "asc" })),
+  );
+
   let showReorderList = $state(false);
 </script>
 
 {#snippet listMetaInfo()}
   <ListMeta
     itemCount={$itemCount}
+    runtime={isWholeWatchlist ? $runtime : undefined}
     type={$mode}
     metaText={$currentDiscoverMode.text()}
     showOwner={false}
@@ -91,6 +106,15 @@
       />
     {/snippet}
   </ResponsiveNavbarStateSetter>
+
+  {#if $isMe && isWholeWatchlist && $runtime != null && $itemCount != null}
+    <WatchlistHoardBanner
+      minutes={$runtime}
+      itemCount={$itemCount}
+      pace={$pace}
+      {shortestFirstUrl}
+    />
+  {/if}
 
   <WatchlistPaginatedList
     type={$mode}

@@ -10,6 +10,7 @@ export const OfficialListsMappedMock: MediaListSummary[] = [
     slug: 'official-list',
     count: 2,
     sortBy: 'added',
+    totalRuntime: 0,
     sortHow: 'asc',
     privacy: 'public',
     staleOrigin: null,

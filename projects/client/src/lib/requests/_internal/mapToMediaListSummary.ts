@@ -43,6 +43,7 @@ export function mapToMediaListSummary(
     description: listResponse.description ?? '',
     user: mapToUserProfile(listResponse.user),
     count: listResponse.item_count,
+    totalRuntime: listResponse.total_runtime ?? 0,
     likeCount: listResponse.likes,
     createdAt: new Date(listResponse.created_at),
     updatedAt: new Date(listResponse.updated_at),

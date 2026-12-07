@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ClockIcon from "$lib/components/icons/ClockIcon.svelte";
   import MediaIcon from "$lib/components/icons/MediaIcon.svelte";
   import MovieIcon from "$lib/components/icons/MovieIcon.svelte";
   import ShowIcon from "$lib/components/icons/ShowIcon.svelte";
@@ -10,6 +11,7 @@
   import type { MediaListSummary } from "$lib/requests/models/MediaListSummary.ts";
   import ListMetaInfo from "$lib/sections/components/ListMetaInfo.svelte";
   import UserProfileLink from "$lib/sections/lists/components/UserProfileLink.svelte";
+  import { toListRuntime } from "$lib/utils/formatting/date/toListRuntime.ts";
   import { toGroupedNumber } from "$lib/utils/formatting/number/toGroupedNumber.ts";
   import { toUserSlug } from "$lib/utils/profile/toUserSlug.ts";
   import type { ListMetaProps } from "./_internal/ListMetaProps.ts";
@@ -17,6 +19,7 @@
   const {
     list,
     itemCount,
+    runtime,
     type,
     showOwner = true,
     metaText,
@@ -48,6 +51,16 @@
 
     return toGroupedNumber(value, languageTag());
   });
+
+  const displayRuntime = $derived.by(() => {
+    const value = runtime ?? list?.totalRuntime;
+
+    if (!value) {
+      return undefined;
+    }
+
+    return toListRuntime(value, languageTag());
+  });
 </script>
 
 {#snippet owner(ownedList: MediaListSummary)}
@@ -66,6 +79,18 @@
   >
     <CountIcon />
     <p class="small">{countLabel}</p>
+  </div>
+{/snippet}
+
+{#snippet totalRuntime(runtimeLabel: string)}
+  <div
+    class="meta-item runtime-item"
+    role="img"
+    aria-label={m.label_list_total_runtime({ runtime: runtimeLabel })}
+    title={m.label_list_total_runtime({ runtime: runtimeLabel })}
+  >
+    <ClockIcon />
+    <p class="small">{runtimeLabel}</p>
   </div>
 {/snippet}
 
@@ -90,6 +115,10 @@
     {:else}
       {@render count(displayCount)}
     {/if}
+  {/if}
+
+  {#if displayRuntime != null}
+    {@render totalRuntime(displayRuntime)}
   {/if}
 </div>
 
@@ -148,7 +177,8 @@
     min-width: 0;
   }
 
-  .count-item {
+  .count-item,
+  .runtime-item {
     flex-shrink: 0;
   }
 </style>

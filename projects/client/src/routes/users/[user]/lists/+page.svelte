@@ -43,6 +43,7 @@
   <WatchList
     drilldownLabel={m.button_label_view_all_watchlist_items()}
     type={$mode}
+    showMeta
   />
 
   <MyLists slug={$user.slug} mode={$mode} />
