@@ -31,13 +31,13 @@
 
   const { user } = useUser();
 
-  const canSortForYou = $derived($isMe && $user.isVip);
+  const hasVipSorts = $derived($isMe && $user.isVip);
 
   const { current, options, urlBuilder } = $derived(
     useListSorting({
       type: "watchlist",
       intent: "default",
-      canSortForYou,
+      hasVipSorts,
     }),
   );
 
@@ -60,6 +60,16 @@
 
   const shortestFirstUrl = $derived(
     toReleasedOnlyUrl(urlBuilder({ sortBy: "runtime", sortHow: "asc" })),
+  );
+
+  const cleanUpUrl = $derived(
+    hasVipSorts
+      ? urlBuilder({ sortBy: "cleanup", sortHow: "desc" })
+      : undefined,
+  );
+
+  const forYouUrl = $derived(
+    hasVipSorts ? urlBuilder({ sortBy: "for_you", sortHow: "desc" }) : undefined,
   );
 
   let showReorderList = $state(false);
@@ -121,6 +131,8 @@
       itemCount={$itemCount}
       pace={$pace}
       {shortestFirstUrl}
+      {cleanUpUrl}
+      {forYouUrl}
     />
   {/if}
 

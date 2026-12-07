@@ -17487,6 +17487,196 @@
     "onboarding_toast_done": {
       "default": "All done",
       "description": "Second line of the progress-ring pill when the last onboarding step lands. Shown next to the ring on small phones, keep it short."
+    },
+    "text_cleanup_reason_age_one": {
+      "default": "On your list {years} year",
+      "description": "Reason tag on a watchlist title in the clean up view, singular. The title has been on the watchlist for one year. Keep it short.",
+      "variables": {
+        "years": {
+          "type": "number",
+          "description": "Whole years on the watchlist, always 1.",
+          "required": true
+        }
+      }
+    },
+    "text_cleanup_reason_age_other": {
+      "default": "On your list {years} years",
+      "description": "Reason tag on a watchlist title in the clean up view, plural. The title has been on the watchlist for several years. Keep it short.",
+      "variables": {
+        "years": {
+          "type": "number",
+          "description": "Whole years on the watchlist.",
+          "required": true
+        }
+      }
+    },
+    "text_cleanup_reason_rating": {
+      "default": "Rated {rating} on TMDB",
+      "description": "Reason tag on a watchlist title in the clean up view. TMDB is a movie database brand name and stays as is. {rating} is a score out of 10 with one decimal, already formatted. Keep it short.",
+      "variables": {
+        "rating": {
+          "type": "string",
+          "description": "Rating out of 10, already formatted.",
+          "required": true
+        }
+      }
+    },
+    "text_cleanup_reason_canceled_one": {
+      "default": "Canceled after {count} season",
+      "description": "Reason tag on a watchlist show in the clean up view, singular. The show was canceled after one season. Keep it short.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "Number of seasons, always 1.",
+          "required": true
+        }
+      }
+    },
+    "text_cleanup_reason_canceled_other": {
+      "default": "Canceled after {count} seasons",
+      "description": "Reason tag on a watchlist show in the clean up view, plural. The show was canceled after several seasons. Keep it short.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "Number of seasons.",
+          "required": true
+        }
+      }
+    },
+    "text_cleanup_reason_ended_one": {
+      "default": "Ended after {count} season",
+      "description": "Reason tag on a watchlist show in the clean up view, singular. The show ended after one season. Keep it short.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "Number of seasons, always 1.",
+          "required": true
+        }
+      }
+    },
+    "text_cleanup_reason_ended_other": {
+      "default": "Ended after {count} seasons",
+      "description": "Reason tag on a watchlist show in the clean up view, plural. The show ended after several seasons. Keep it short.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "Number of seasons.",
+          "required": true
+        }
+      }
+    },
+    "text_cleanup_reason_runtime": {
+      "default": "{days} days of runtime",
+      "description": "Reason tag on a watchlist title in the clean up view. Watching it takes a very long time, always 7 days or more. Keep it short.",
+      "variables": {
+        "days": {
+          "type": "number",
+          "description": "Whole days of runtime.",
+          "required": true
+        }
+      }
+    },
+    "text_cleanup_reason_taste": {
+      "default": "Not your usual taste",
+      "description": "Reason tag on a watchlist title in the clean up view. The title does not match what the user usually watches. Keep it short."
+    },
+    "button_text_sort_cleanup": {
+      "default": "Clean up",
+      "description": "Text for the button that allows VIP users to sort their watchlist by titles worth removing first."
+    },
+    "button_label_sort_cleanup": {
+      "default": "Sort by clean up",
+      "description": "Aria-label for the button that allows VIP users to sort their watchlist by titles worth removing first."
+    },
+    "button_description_sort_cleanup": {
+      "default": "Titles worth removing first",
+      "description": "Subtitle describing the clean up sorting method, shown beneath the option label in the sort drawer."
+    },
+    "button_text_clean_up": {
+      "default": "Clean up",
+      "description": "Button on the watchlist banner that opens the clean up view, where titles worth removing come first with the reasons why."
+    },
+    "button_label_clean_up": {
+      "default": "Clean up your watchlist, titles worth removing first",
+      "description": "Accessible label for the button on the watchlist banner that opens the clean up view."
+    },
+    "button_label_cleanup_remove": {
+      "default": "Remove {title} from your watchlist",
+      "description": "Accessible label for the icon button that removes one title from the watchlist in the clean up view.",
+      "variables": {
+        "title": {
+          "type": "string",
+          "description": "Movie or show title.",
+          "required": true
+        }
+      }
+    },
+    "text_cleanup_bar_note": {
+      "default": "Reasons shown under each title",
+      "description": "Short note in the bar above the watchlist in the clean up view, explaining the tags under each title."
+    },
+    "button_text_cleanup_remove_all": {
+      "default": "Remove all {count} shown",
+      "description": "Button above the watchlist in the clean up view that removes every title shown with a reason.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "Number of titles shown.",
+          "required": true
+        }
+      }
+    },
+    "button_label_cleanup_remove_all": {
+      "default": "Remove all {count} titles shown from your watchlist",
+      "description": "Accessible label for the button above the watchlist in the clean up view that removes every title shown with a reason.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "Number of titles shown.",
+          "required": true
+        }
+      }
+    },
+    "action_toast_cleanup_removed": {
+      "default": "Removed <b>{title}</b>",
+      "description": "Toast shown after removing one title from the watchlist in the clean up view. {title} is the movie or show title.",
+      "variables": {
+        "title": {
+          "type": "string",
+          "description": "Movie or show title.",
+          "required": true
+        }
+      }
+    },
+    "action_toast_cleanup_removed_count_one": {
+      "default": "Removed {count} title",
+      "description": "Toast shown after removing titles from the watchlist in the clean up view, singular.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "Number of titles, always 1.",
+          "required": true
+        }
+      }
+    },
+    "action_toast_cleanup_removed_count_other": {
+      "default": "Removed {count} titles",
+      "description": "Toast shown after removing titles from the watchlist in the clean up view, plural.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "Number of titles.",
+          "required": true
+        }
+      }
+    },
+    "action_toast_action_cleanup_undo": {
+      "default": "Undo",
+      "description": "Action on the toast shown after removing titles from the watchlist in the clean up view; puts them back."
+    },
+    "action_toast_label_cleanup_undo": {
+      "default": "Put the removed titles back on your watchlist",
+      "description": "Accessible label for the Undo action on the toast shown after removing titles in the clean up view."
     }
   }
 }

@@ -32,6 +32,17 @@ describe('formatSortValue', () => {
     });
   });
 
+  describe('sortBy: cleanup', () => {
+    it('should not return a value', () => {
+      const movieItem = {
+        type: 'movie',
+        entry: { runtime: 120 },
+      } as unknown as ListItem;
+
+      expect(formatSortValue(movieItem, 'cleanup')).toBeUndefined();
+    });
+  });
+
   describe('sortBy: added', () => {
     it('should return formatted listedAt date', () => {
       const listItem = {

@@ -128,6 +128,9 @@ type GettingStartedEndType = {
   skipped: number;
 };
 type SortType = { sortBy: string; sortHow: string };
+type WatchlistCleanupType = {
+  action: 'open' | 'remove' | 'remove-all' | 'undo';
+};
 type LikeType = { action: 'like' | 'unlike' };
 type VipUpsellType = { source: VipUpsellSource };
 type VipFunnelType = { source: VipUpsellSource; flow: VipFlow };
@@ -403,6 +406,7 @@ export type AnalyticsEventDataMap = {
 
   [AnalyticsEvent.ListCollaborator]: ListCollaboratorType;
   [AnalyticsEvent.SharedByOpen]: never;
+  [AnalyticsEvent.WatchlistCleanup]: WatchlistCleanupType;
   [AnalyticsEvent.ReportOpen]: ReportOpenType;
   [AnalyticsEvent.Report]: ReportType;
   [AnalyticsEvent.SpoilerReveal]: SpoilerRevealType;

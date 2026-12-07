@@ -1,6 +1,7 @@
 <script lang="ts">
   import CalendarIcon from "$lib/components/icons/CalendarIcon.svelte";
   import ClockIcon from "$lib/components/icons/ClockIcon.svelte";
+  import DeleteIcon from "$lib/components/icons/DeleteIcon.svelte";
   import RatingIcon from "$lib/components/icons/RatingIcon.svelte";
   import ReorderIcon from "$lib/components/icons/ReorderIcon.svelte";
   import RemainingIcon from "$lib/components/icons/RemainingIcon.svelte";
@@ -57,4 +58,8 @@
 
 {#if sortBy === "smart" || sortBy === "for_you"}
   <SmartListIcon />
+{/if}
+
+{#if sortBy === "cleanup"}
+  <DeleteIcon />
 {/if}

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { CleanupReasonSchema } from './CleanupReason.ts';
 import { EpisodeEntrySchema } from './EpisodeEntry.ts';
 import { MovieEntrySchema } from './MovieEntry.ts';
 import { SeasonSchema } from './Season.ts';
@@ -10,6 +11,7 @@ const BaseListItemSchema = z.object({
   rank: z.number(),
   notes: z.string().nullish(),
   listedAt: z.date(),
+  cleanupReasons: z.array(CleanupReasonSchema).optional(),
 });
 
 const ListedMovieSchema = z

@@ -1,6 +1,7 @@
 <script lang="ts">
   import ActionButton from "$lib/components/buttons/ActionButton.svelte";
   import Button from "$lib/components/buttons/Button.svelte";
+  import { FOR_YOU_SORT_OPTION } from "$lib/sections/lists/user/constants/FOR_YOU_SORT_OPTION.ts";
   import { getIntlLocale, languageTag } from "$lib/features/i18n/index.ts";
   import * as m from "$lib/features/i18n/messages.ts";
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent";
@@ -24,14 +25,19 @@
     itemCount,
     pace,
     shortestFirstUrl,
+    cleanUpUrl,
+    forYouUrl,
   }: {
     minutes: number;
     itemCount: number;
     pace: number | null;
     shortestFirstUrl: string;
+    cleanUpUrl?: string;
+    forYouUrl?: string;
   } = $props();
 
   const { track: trackSort } = useTrack(AnalyticsEvent.ListSort);
+  const { track: trackCleanup } = useTrack(AnalyticsEvent.WatchlistCleanup);
 
   const TIER_NAMES: Record<HoardTier, string> = {
     cozy: "Cozy",
@@ -133,21 +139,50 @@
           <span>{endLabel}</span>
         </div>
       </div>
+      {/if}
 
-      <div class="hoard-actions">
-        <GlobalParameterSetter parameter={FilterKey.Status}>
-          <Button
-            size="small"
-            color="purple"
-            label={m.button_label_shortest_first()}
-            href={shortestFirstUrl}
-            replacestate
-            onclick={() => trackSort({ sortBy: "runtime", sortHow: "asc" })}
-          >
-            {m.button_text_shortest_first()}
-          </Button>
-        </GlobalParameterSetter>
-      </div>
+      {#if !isCondensed || forYouUrl || cleanUpUrl}
+        <div class="hoard-actions">
+          {#if forYouUrl}
+            <Button
+              size="small"
+              color="purple"
+              label={FOR_YOU_SORT_OPTION.label()}
+              href={forYouUrl}
+              replacestate
+              onclick={() => trackSort({ sortBy: "for_you", sortHow: "desc" })}
+            >
+              {FOR_YOU_SORT_OPTION.text()}
+            </Button>
+          {:else if !isCondensed}
+            <GlobalParameterSetter parameter={FilterKey.Status}>
+              <Button
+                size="small"
+                color="purple"
+                label={m.button_label_shortest_first()}
+                href={shortestFirstUrl}
+                replacestate
+                onclick={() => trackSort({ sortBy: "runtime", sortHow: "asc" })}
+              >
+                {m.button_text_shortest_first()}
+              </Button>
+            </GlobalParameterSetter>
+          {/if}
+
+          {#if cleanUpUrl}
+            <Button
+              size="small"
+              color="purple"
+              variant="secondary"
+              label={m.button_label_clean_up()}
+              href={cleanUpUrl}
+              replacestate
+              onclick={() => trackCleanup({ action: "open" })}
+            >
+              {m.button_text_clean_up()}
+            </Button>
+          {/if}
+        </div>
       {/if}
 
       {#if canExpand}
@@ -390,11 +425,13 @@
   .hoard-actions {
     display: flex;
     align-items: center;
+    gap: var(--gap-xs);
 
     @include for-mobile {
       :global(.trakt-button) {
         --button-height: var(--ni-44);
-        width: 100%;
+        flex: 1 1 0;
+        min-width: 0;
         justify-content: center;
         box-sizing: border-box;
       }

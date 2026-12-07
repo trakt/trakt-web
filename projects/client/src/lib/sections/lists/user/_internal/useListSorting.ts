@@ -4,6 +4,7 @@ import { useSortParams } from '$lib/sections/lists/stores/useSortParams.ts';
 import { map, type Observable } from 'rxjs';
 import { assertDefined } from '$lib/utils/assert/assertDefined.ts';
 import { getListUrl } from '../../components/list-summary/_internal/getListUrl.ts';
+import { CLEANUP_SORT_OPTION } from '../constants/CLEANUP_SORT_OPTION.ts';
 import { FOR_YOU_SORT_OPTION } from '../constants/FOR_YOU_SORT_OPTION.ts';
 import {
   LIST_SORT_OPTIONS,
@@ -43,7 +44,7 @@ type UseListSortingProps =
   | {
       type: 'watchlist';
       intent: WatchListIntent;
-      canSortForYou?: boolean;
+      hasVipSorts?: boolean;
     }
   | {
       type: 'favorites';
@@ -75,8 +76,8 @@ function getDefaultDirection(props: UseListSortingProps): SortDirection {
 
 function getSortOptions(props: UseListSortingProps) {
   if (props.type === 'watchlist') {
-    return props.canSortForYou
-      ? [...WATCHLIST_SORT_OPTIONS, FOR_YOU_SORT_OPTION]
+    return props.hasVipSorts
+      ? [...WATCHLIST_SORT_OPTIONS, FOR_YOU_SORT_OPTION, CLEANUP_SORT_OPTION]
       : WATCHLIST_SORT_OPTIONS;
   }
 

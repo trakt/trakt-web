@@ -146,6 +146,7 @@ export function formatSortValue(
       return rank == null ? undefined : `#${rank}`;
     }
     case 'for_you':
+    case 'cleanup':
       return undefined;
   }
 }

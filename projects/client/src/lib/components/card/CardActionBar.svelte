@@ -1,20 +1,25 @@
 <script lang="ts">
   import { useEditMode } from "$lib/features/edit-mode/useEditMode";
   import RenderFor from "$lib/guards/RenderFor.svelte";
-  import type { Snippet } from "svelte";
-
-  type CardActionBarProps = {
-    actions: Snippet;
-    variant?: "default" | "standalone";
-  };
+  import type { CardActionBarProps } from "./CardActionBarProps";
 
   const { isEditMode } = useEditMode();
-  const { actions, variant = "default" }: CardActionBarProps = $props();
+  const {
+    actions,
+    variant = "default",
+    leading,
+    leadingPlacement = "beside-menu",
+  }: CardActionBarProps = $props();
 </script>
 
 {#if !$isEditMode}
   <RenderFor audience="authenticated">
     <div class="trakt-card-action-bar" data-variant={variant}>
+      {#if leading}
+        <div class="leading" data-placement={leadingPlacement}>
+          {@render leading()}
+        </div>
+      {/if}
       {@render actions()}
     </div>
   </RenderFor>
@@ -68,6 +73,28 @@
     :global(.trakt-popup-menu-button) {
       position: absolute;
       inset-inline-end: 0;
+    }
+
+    .leading {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+
+      &[data-placement="beside-menu"] {
+        top: 0;
+        inset-inline-end: var(--ni-32);
+        height: var(--ni-32);
+      }
+
+      &[data-placement="corner"] {
+        top: var(--ni-8);
+        inset-inline-start: var(--ni-8);
+
+        border-radius: 50%;
+        background: color-mix(in srgb, var(--color-shadow) 60%, transparent);
+      }
     }
 
     :global(> *) {

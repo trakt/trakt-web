@@ -63,6 +63,8 @@
     detailsTag,
     layout = "default",
     indicators,
+    details,
+    leadingAction,
     ...rest
   }: SummaryCardProps = $props();
 
@@ -294,6 +296,8 @@
       />
     {/if}
 
+    {@render details?.()}
+
     {#if layout === "large" && detailsTag}
       {@render detailsTag()}
     {/if}
@@ -307,18 +311,23 @@
   --width-card={dimensions.width}
   --poster-aspect-ratio="0.6667"
 >
-  {#if popupActions}
-    <CardActionBar variant={isCompact || isMinimal ? "standalone" : "default"}>
+  {#if popupActions || leadingAction}
+    <CardActionBar
+      variant={isCompact || isMinimal ? "standalone" : "default"}
+      leading={leadingAction}
+    >
       {#snippet actions()}
-        <PopupMenu
-          label={m.button_label_popup_menu({ title: $spoilerFreeTitle })}
-          mode="standalone"
-          title={media.title}
-        >
-          {#snippet items()}
-            {@render popupActions()}
-          {/snippet}
-        </PopupMenu>
+        {#if popupActions}
+          <PopupMenu
+            label={m.button_label_popup_menu({ title: $spoilerFreeTitle })}
+            mode="standalone"
+            title={media.title}
+          >
+            {#snippet items()}
+              {@render popupActions()}
+            {/snippet}
+          </PopupMenu>
+        {/if}
       {/snippet}
     </CardActionBar>
   {/if}

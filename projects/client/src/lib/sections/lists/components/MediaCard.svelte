@@ -32,6 +32,7 @@
     position,
     indicators,
     coverWrapper,
+    leadingAction,
     ...rest
   }: MediaCardProps = $props();
 
@@ -70,17 +71,19 @@
     />
   {/snippet}
 
-  {#if popupActions}
-    <CardActionBar>
+  {#if popupActions || leadingAction}
+    <CardActionBar leading={leadingAction} leadingPlacement="corner">
       {#snippet actions()}
-        <PopupMenu
-          label={m.button_label_popup_menu({ title: media.title })}
-          title={media.title}
-        >
-          {#snippet items()}
-            {@render popupActions()}
-          {/snippet}
-        </PopupMenu>
+        {#if popupActions}
+          <PopupMenu
+            label={m.button_label_popup_menu({ title: media.title })}
+            title={media.title}
+          >
+            {#snippet items()}
+              {@render popupActions()}
+            {/snippet}
+          </PopupMenu>
+        {/if}
       {/snippet}
     </CardActionBar>
   {/if}
