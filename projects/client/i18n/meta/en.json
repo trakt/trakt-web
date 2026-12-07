@@ -2097,6 +2097,110 @@
       "default": "by",
       "description": "Text used to indicate the creator of a list."
     },
+    "label_list_total_runtime": {
+      "default": "Total runtime {runtime}",
+      "description": "Accessible label / tooltip for the total runtime shown next to a list."
+    },
+    "text_hoard_tier_cozy": {
+      "default": "Cozy",
+      "description": "Hoard level name for a watchlist that would take under 3 months to finish at the user's pace."
+    },
+    "button_label_expand_hoard": {
+      "default": "Show watchlist level details",
+      "description": "Aria-label for the button that expands the condensed watchlist level banner."
+    },
+    "button_label_collapse_hoard": {
+      "default": "Hide watchlist level details",
+      "description": "Aria-label for the button that condenses the watchlist level banner to a single row."
+    },
+    "text_hoard_tier_binger": {
+      "default": "Binger",
+      "description": "Hoard level name for a watchlist that would take 3 to 12 months to finish at the user's pace."
+    },
+    "text_hoard_tier_marathoner": {
+      "default": "Marathoner",
+      "description": "Hoard level name for a watchlist that would take 1 to 5 years to finish at the user's pace."
+    },
+    "text_hoard_tier_sabbatical": {
+      "default": "Sabbatical",
+      "description": "Hoard level name for a watchlist that would take 5 to 40 years to finish at the user's pace."
+    },
+    "text_hoard_tier_legendary": {
+      "default": "Legendary hoarder",
+      "description": "Hoard level name for a watchlist that would take more than 40 years to finish at the user's pace, or is at the item limit."
+    },
+    "text_hoard_nonstop_label": {
+      "default": "nonstop",
+      "description": "Small label after the big total watchlist runtime number, e.g. '36d 2h' followed by 'nonstop' (watching everything back to back)."
+    },
+    "text_hoard_track_today": {
+      "default": "Today",
+      "description": "Label at the start of the watchlist finish timeline."
+    },
+    "text_hoard_done_default": {
+      "default": "Done around {date}, at 2 h a night",
+      "description": "Label on the watchlist finish timeline: estimated finish month when watching 2 hours every night, e.g. 'Done around Sep 2031, at 2 h a night'."
+    },
+    "text_hoard_done_pace": {
+      "default": "Done around {date}, at your pace of {pace} a night",
+      "description": "Label on the watchlist finish timeline for VIP users: estimated finish month at their own average watch time per day over the last 3 months, e.g. 'at your pace of 1h 12m a night'."
+    },
+    "text_hoard_quip_binger_1": {
+      "default": "Time to book a vacation.",
+      "description": "Playful line for a big watchlist (Binger level)."
+    },
+    "text_hoard_quip_binger_2": {
+      "default": "Call in sick. Twice.",
+      "description": "Playful line for a big watchlist (Binger level)."
+    },
+    "text_hoard_quip_binger_3": {
+      "default": "Your couch has filed a complaint.",
+      "description": "Playful line for a big watchlist (Binger level)."
+    },
+    "text_hoard_quip_marathoner_1": {
+      "default": "You'll need a training plan.",
+      "description": "Playful line for a big watchlist (Marathoner level)."
+    },
+    "text_hoard_quip_marathoner_2": {
+      "default": "Hydrate between seasons.",
+      "description": "Playful line for a big watchlist (Marathoner level)."
+    },
+    "text_hoard_quip_marathoner_3": {
+      "default": "This is not a sprint.",
+      "description": "Playful line for a big watchlist (Marathoner level)."
+    },
+    "text_hoard_quip_sabbatical_1": {
+      "default": "You don't need a vacation. You need a sabbatical.",
+      "description": "Playful line for a huge watchlist (Sabbatical level)."
+    },
+    "text_hoard_quip_sabbatical_2": {
+      "default": "Tell your boss it's research.",
+      "description": "Playful line for a huge watchlist (Sabbatical level)."
+    },
+    "text_hoard_quip_sabbatical_3": {
+      "default": "This watchlist has a retirement plan.",
+      "description": "Playful line for a huge watchlist (Sabbatical level)."
+    },
+    "text_hoard_quip_legendary_1": {
+      "default": "You will never finish this in one lifetime.",
+      "description": "Playful line for an enormous watchlist (Legendary level)."
+    },
+    "text_hoard_quip_legendary_2": {
+      "default": "Put it in your will.",
+      "description": "Playful line for an enormous watchlist (Legendary level)."
+    },
+    "text_hoard_quip_legendary_3": {
+      "default": "Your grandkids will inherit this watchlist.",
+      "description": "Playful line for an enormous watchlist (Legendary level)."
+    },
+    "button_text_shortest_first": {
+      "default": "Shortest first",
+      "description": "Button that sorts the watchlist by runtime, shortest first."
+    },
+    "button_label_shortest_first": {
+      "default": "Sort your watchlist by runtime, shortest first",
+      "description": "Accessible label for the button that sorts the watchlist by runtime, shortest first."
+    },
     "label_list_item_count": {
       "default": "{count} items",
       "description": "Accessible label / tooltip for the item count shown next to a list."
