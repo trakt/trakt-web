@@ -1,29 +1,40 @@
 <script lang="ts">
-  import ActionButton from "$lib/components/buttons/ActionButton.svelte";
-  import Button from "$lib/components/buttons/Button.svelte";
+  import BroomIcon from "$lib/components/icons/BroomIcon.svelte";
+  import BulletListIcon from "$lib/components/icons/BulletListIcon.svelte";
+  import ClockIcon from "$lib/components/icons/ClockIcon.svelte";
+  import FingerprintIcon from "$lib/components/icons/FingerprintIcon.svelte";
+  import Toggler from "$lib/components/toggles/Toggler.svelte";
+  import type { ToggleOption } from "$lib/components/toggles/ToggleOption.ts";
   import { FOR_YOU_SORT_OPTION } from "$lib/sections/lists/user/constants/FOR_YOU_SORT_OPTION.ts";
+  import type { SortBy } from "$lib/sections/lists/user/models/SortBy.ts";
+  import type { SortDirection } from "$lib/sections/lists/user/models/SortDirection.ts";
   import { getIntlLocale, languageTag } from "$lib/features/i18n/index.ts";
   import * as m from "$lib/features/i18n/messages.ts";
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent";
   import { useTrack } from "$lib/features/analytics/useTrack";
   import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia.ts";
   import BannerContainer from "$lib/sections/banner/_internal/BannerContainer.svelte";
-  import CollapseIcon from "$lib/components/lists/section-list/CollapseIcon.svelte";
   import { FilterKey } from "$lib/features/filters/models/Filter.ts";
   import GlobalParameterSetter from "$lib/features/parameters/GlobalParameterSetter.svelte";
   import { toHumanDuration } from "$lib/utils/formatting/date/toHumanDuration.ts";
   import { toListRuntime } from "$lib/utils/formatting/date/toListRuntime.ts";
-  import { HOARD_QUIPS } from "./_internal/HOARD_QUIPS.ts";
   import { MINUTES_PER_NIGHT } from "./_internal/MINUTES_PER_NIGHT.ts";
   import { toHoardFinishDate } from "./_internal/toHoardFinishDate.ts";
+  import { toHoardNights } from "./_internal/toHoardNights.ts";
+  import type { HoardSortSegment } from "./_internal/HoardSortSegment.ts";
+  import { toHoardSortSegment } from "./_internal/toHoardSortSegment.ts";
   import { type HoardTier, toHoardTier } from "./_internal/toHoardTier.ts";
+  import type { HoardTimeToGo } from "./_internal/HoardTimeToGo.ts";
+  import { toHoardTimeToGo } from "./_internal/toHoardTimeToGo.ts";
   import { toHoardTrack } from "./_internal/toHoardTrack.ts";
-  import { useHoardCollapsed } from "./_internal/useHoardCollapsed.ts";
 
   const {
     minutes,
     itemCount,
     pace,
+    sortBy,
+    sortHow,
+    allUrl,
     shortestFirstUrl,
     cleanUpUrl,
     forYouUrl,
@@ -31,6 +42,9 @@
     minutes: number;
     itemCount: number;
     pace: number | null;
+    sortBy?: SortBy;
+    sortHow?: SortDirection;
+    allUrl: string;
     shortestFirstUrl: string;
     cleanUpUrl?: string;
     forYouUrl?: string;
@@ -51,14 +65,33 @@
   const minutesPerNight = $derived(pace ?? MINUTES_PER_NIGHT);
 
   const tier = $derived(toHoardTier({ minutes, itemCount, minutesPerNight }));
-  const pick = Math.random();
-  const quip = $derived.by(() => {
-    const quips = HOARD_QUIPS[tier];
-    return quips[Math.floor(pick * quips.length)]?.() ?? "";
-  });
 
   const locale = $derived(languageTag());
   const runtime = $derived(toListRuntime(minutes, locale));
+
+  const toGoText = (timeToGo: HoardTimeToGo) => {
+    switch (timeToGo.unit) {
+      case "days":
+        return timeToGo.count === 1
+          ? m.text_hoard_to_go_days_one()
+          : m.text_hoard_to_go_days_other({ count: timeToGo.count });
+      case "months":
+        return m.text_hoard_to_go_months_other({ count: timeToGo.count });
+      case "years":
+        return timeToGo.months === 0
+          ? m.text_hoard_to_go_years_other({ years: timeToGo.years })
+          : m.text_hoard_to_go_years_months(timeToGo);
+    }
+  };
+
+  const headline = $derived(
+    pace == null
+      ? runtime
+      : toGoText(toHoardTimeToGo(toHoardNights(minutes, pace))),
+  );
+  const headlineLabel = $derived(
+    pace == null ? m.text_hoard_nonstop_label() : m.text_hoard_to_go_label(),
+  );
 
   const finishDate = $derived(
     new Intl.DateTimeFormat(getIntlLocale(locale), {
@@ -79,126 +112,125 @@
   const track = $derived(
     toHoardTrack({ tier, minutes, minutesPerNight, now }),
   );
-  const NEXT_TIER: Record<Exclude<HoardTier, "legendary">, HoardTier> = {
-    cozy: "binger",
-    binger: "marathoner",
-    marathoner: "sabbatical",
-    sabbatical: "legendary",
-  };
 
-  const endLabel = $derived(
-    tier === "legendary"
-      ? new Intl.DateTimeFormat(getIntlLocale(locale), {
-          year: "numeric",
-        }).format(track.end)
-      : TIER_NAMES[NEXT_TIER[tier]],
+  const isMobile = useMedia(WellKnownMediaQuery.mobile);
+
+  const allOption = $derived<ToggleOption<HoardSortSegment>>({
+    value: "all",
+    text: m.option_text_all,
+    label: m.button_label_sort_default,
+    icon: allIcon,
+    href: allUrl,
+  });
+
+  const sortOptions = $derived<ToggleOption<HoardSortSegment>[]>(
+    forYouUrl && cleanUpUrl
+      ? [
+          allOption,
+          {
+            value: "for-you",
+            text: FOR_YOU_SORT_OPTION.text,
+            label: FOR_YOU_SORT_OPTION.label,
+            icon: forYouIcon,
+            href: forYouUrl,
+          },
+          {
+            value: "clean-up",
+            text: m.button_text_clean_up,
+            label: m.button_label_clean_up,
+            icon: cleanUpIcon,
+            href: cleanUpUrl,
+          },
+        ]
+      : [
+          allOption,
+          {
+            value: "shortest",
+            text: m.button_text_shortest,
+            label: m.button_label_shortest_first,
+            icon: shortestIcon,
+            href: shortestFirstUrl,
+          },
+        ],
   );
 
-  const { collapsed, toggle } = useHoardCollapsed();
-  const canExpand = $derived(tier !== "cozy");
-  const isMobile = useMedia(WellKnownMediaQuery.mobile);
-  const isCollapsed = $derived($collapsed ?? $isMobile);
-  const isCondensed = $derived(!canExpand || isCollapsed);
+  const selectedSegment = $derived.by(() => {
+    const segment = toHoardSortSegment({ sortBy, sortHow });
+    return sortOptions.some((option) => option.value === segment)
+      ? segment
+      : "all";
+  });
+
+  const keepsStatusForShortest = $derived(
+    selectedSegment !== "shortest" &&
+      sortOptions.some((option) => option.value === "shortest"),
+  );
+
+  const onSortChange = (segment: HoardSortSegment) => {
+    switch (segment) {
+      case "for-you":
+        return trackSort({ sortBy: "for_you", sortHow: "desc" });
+      case "clean-up":
+        return trackCleanup({ action: "open" });
+      case "shortest":
+        return trackSort({ sortBy: "runtime", sortHow: "asc" });
+      case "all":
+        return trackSort({ sortBy: "default", sortHow: "desc" });
+    }
+  };
 </script>
+
+{#snippet allIcon()}
+  <BulletListIcon />
+{/snippet}
+
+{#snippet forYouIcon()}
+  <FingerprintIcon />
+{/snippet}
+
+{#snippet cleanUpIcon()}
+  <BroomIcon />
+{/snippet}
+
+{#snippet shortestIcon()}
+  <ClockIcon />
+{/snippet}
+
+{#snippet sortSwitch()}
+  <Toggler
+    value={selectedSegment}
+    options={sortOptions}
+    onChange={onSortChange}
+    variant={$isMobile ? "selected-label" : "icon-text"}
+    ariaLabel={m.button_label_sort_list()}
+  />
+{/snippet}
 
 {#if minutes > 0}
   <BannerContainer variant="fluid">
     <section
       class="trakt-watchlist-hoard"
-      class:is-condensed={isCondensed}
       data-tier={tier}
       style:--hoard-progress={track.progress}
     >
-      {#if isCondensed}
-        <div class="hoard-row">
-          <span class="hoard-tier">{TIER_NAMES[tier]}</span>
-          <p class="hoard-runtime">
-            {runtime}<small>{m.text_hoard_nonstop_label()}</small>
-          </p>
-          <div class="hoard-track" aria-hidden="true">
-            <span class="hoard-track-fill"></span>
-            <span class="hoard-track-dot"></span>
-          </div>
-          <p class="hoard-done secondary">{doneLabel}</p>
-        </div>
-      {:else}
-      <div class="hoard-copy">
-        <span class="hoard-tier">{TIER_NAMES[tier]}</span>
-        <p class="hoard-runtime">
-          {runtime}<small>{m.text_hoard_nonstop_label()}</small>
-        </p>
-        <p class="hoard-quip bold">{quip}</p>
-
-        <div class="hoard-track" aria-hidden="true">
-          <span class="hoard-track-fill"></span>
-          <span class="hoard-track-dot"></span>
-        </div>
-        <div class="hoard-ticks secondary">
-          <span>{m.text_hoard_track_today()}</span>
-          <span class="hoard-done">{doneLabel}</span>
-          <span>{endLabel}</span>
-        </div>
+      <span class="hoard-tier">{TIER_NAMES[tier]}</span>
+      <p class="hoard-runtime">
+        {headline}<small>{headlineLabel}</small>
+      </p>
+      <p class="hoard-done secondary">{doneLabel}</p>
+      <div class="hoard-track" aria-hidden="true">
+        <span class="hoard-track-fill"></span>
+        <span class="hoard-track-dot"></span>
       </div>
-      {/if}
-
-      {#if !isCondensed || forYouUrl || cleanUpUrl}
-        <div class="hoard-actions">
-          {#if forYouUrl}
-            <Button
-              size="small"
-              color="purple"
-              label={FOR_YOU_SORT_OPTION.label()}
-              href={forYouUrl}
-              replacestate
-              onclick={() => trackSort({ sortBy: "for_you", sortHow: "desc" })}
-            >
-              {FOR_YOU_SORT_OPTION.text()}
-            </Button>
-          {:else if !isCondensed}
-            <GlobalParameterSetter parameter={FilterKey.Status}>
-              <Button
-                size="small"
-                color="purple"
-                label={m.button_label_shortest_first()}
-                href={shortestFirstUrl}
-                replacestate
-                onclick={() => trackSort({ sortBy: "runtime", sortHow: "asc" })}
-              >
-                {m.button_text_shortest_first()}
-              </Button>
-            </GlobalParameterSetter>
-          {/if}
-
-          {#if cleanUpUrl}
-            <Button
-              size="small"
-              color="purple"
-              variant="secondary"
-              label={m.button_label_clean_up()}
-              href={cleanUpUrl}
-              replacestate
-              onclick={() => trackCleanup({ action: "open" })}
-            >
-              {m.button_text_clean_up()}
-            </Button>
-          {/if}
-        </div>
-      {/if}
-
-      {#if canExpand}
-        <div class="hoard-toggle">
-          <ActionButton
-            onclick={() => toggle(isCollapsed)}
-            label={isCollapsed
-              ? m.button_label_expand_hoard()
-              : m.button_label_collapse_hoard()}
-            size="small"
-            style="ghost"
-          >
-            <CollapseIcon state={isCollapsed ? "collapsed" : "expanded"} />
-          </ActionButton>
-        </div>
-      {/if}
+      <div class="hoard-switch">
+        {#if keepsStatusForShortest}
+          <GlobalParameterSetter parameter={FilterKey.Status}>
+            {@render sortSwitch()}
+          </GlobalParameterSetter>
+        {:else}
+          {@render sortSwitch()}
+        {/if}
+      </div>
     </section>
   </BannerContainer>
 {/if}
@@ -212,16 +244,19 @@
     position: relative;
     overflow: hidden;
 
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-areas:
+      "tier runtime track switch"
+      "done done track switch";
+    grid-template-columns: auto auto 1fr auto;
     align-items: center;
-    gap: var(--gap-m);
+    column-gap: var(--gap-m);
+    row-gap: var(--gap-micro);
 
     width: 100%;
     box-sizing: border-box;
 
-    padding: var(--gap-m) var(--gap-l);
-    padding-inline-end: var(--ni-56);
+    padding: var(--gap-s) var(--gap-l);
 
     background: color-mix(
       in srgb,
@@ -265,28 +300,21 @@
     }
 
     @include for-mobile {
-      flex-direction: column;
-      align-items: stretch;
-      padding: var(--gap-m);
-      padding-inline-end: var(--ni-48);
+      grid-template-areas:
+        "tier switch"
+        "runtime runtime"
+        "done done"
+        "track track";
+      grid-template-columns: auto 1fr;
+      row-gap: var(--gap-xs);
+      padding: var(--gap-s) var(--gap-m);
     }
-  }
-
-  .hoard-copy {
-    flex: 1 1 var(--ni-320);
-    min-width: 0;
-
-    @include for-mobile {
-      flex: 0 0 auto;
-    }
-
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--gap-micro);
   }
 
   .hoard-tier {
+    grid-area: tier;
+    justify-self: start;
+
     padding: var(--ni-2) var(--ni-8);
 
     border-radius: var(--border-radius-pill);
@@ -300,9 +328,11 @@
   }
 
   .hoard-runtime {
+    grid-area: runtime;
+
     color: var(--hoard-accent);
 
-    font-size: var(--ni-44);
+    font-size: var(--font-size-title);
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.01em;
@@ -317,20 +347,29 @@
     }
 
     @include for-mobile {
-      font-size: var(--ni-36);
+      font-size: var(--ni-32);
     }
   }
 
-  .hoard-quip {
-    margin-top: var(--ni-4);
+  .hoard-done {
+    grid-area: done;
+
+    font-size: var(--font-size-tag);
+  }
+
+  .hoard-switch {
+    grid-area: switch;
+    justify-self: end;
+    min-width: 0;
   }
 
   .hoard-track {
+    grid-area: track;
+
     position: relative;
 
-    width: 100%;
-    height: var(--ni-6);
-    margin-top: var(--gap-xs);
+    min-width: var(--ni-80);
+    height: var(--ni-4);
 
     border-radius: var(--border-radius-pill);
     background: color-mix(in srgb, var(--color-text-primary) 12%, transparent);
@@ -362,10 +401,10 @@
     top: 50%;
     inset-inline-start: calc(var(--hoard-progress) * 100%);
 
-    width: var(--ni-12);
-    height: var(--ni-12);
-    margin-block-start: calc(var(--ni-6) * -1);
-    margin-inline-start: calc(var(--ni-6) * -1);
+    width: var(--ni-10);
+    height: var(--ni-10);
+    margin-block-start: calc(var(--ni-10) / -2);
+    margin-inline-start: calc(var(--ni-10) / -2);
 
     border-radius: 50%;
     background: var(--hoard-accent);
@@ -406,102 +445,4 @@
       animation: none;
     }
   }
-
-  .hoard-ticks {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--gap-s);
-
-    width: 100%;
-    margin-top: var(--ni-4);
-
-    font-size: var(--font-size-tag);
-  }
-
-  .hoard-done {
-    text-align: center;
-  }
-
-  .hoard-actions {
-    display: flex;
-    align-items: center;
-    gap: var(--gap-xs);
-
-    @include for-mobile {
-      :global(.trakt-button) {
-        --button-height: var(--ni-44);
-        flex: 1 1 0;
-        min-width: 0;
-        justify-content: center;
-        box-sizing: border-box;
-      }
-    }
-  }
-
-  .hoard-toggle {
-    position: absolute;
-    top: var(--gap-xs);
-    inset-inline-end: var(--gap-xs);
-  }
-
-  .trakt-watchlist-hoard.is-condensed {
-    padding-block: var(--gap-s);
-
-    @include for-mobile {
-      padding: var(--gap-s) var(--gap-m);
-      padding-inline-end: var(--ni-48);
-    }
-
-    .hoard-runtime {
-      font-size: var(--font-size-title);
-    }
-
-    .hoard-toggle {
-      top: 50%;
-      transform: translateY(-50%);
-    }
-  }
-
-  .hoard-row {
-    flex: 1 1 auto;
-    min-width: 0;
-
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    column-gap: var(--gap-m);
-    row-gap: var(--gap-xs);
-
-    .hoard-track {
-      flex: 1 1 var(--ni-120);
-      width: auto;
-      min-width: var(--ni-80);
-      height: var(--ni-4);
-      margin-top: 0;
-    }
-
-    .hoard-track-dot {
-      width: var(--ni-10);
-      height: var(--ni-10);
-      margin-block-start: calc(var(--ni-10) / -2);
-      margin-inline-start: calc(var(--ni-10) / -2);
-    }
-
-    .hoard-done {
-      font-size: var(--font-size-tag);
-      white-space: nowrap;
-    }
-
-    @include for-mobile {
-      .hoard-track {
-        order: 1;
-        flex-basis: 100%;
-      }
-
-      .hoard-done {
-        white-space: normal;
-      }
-    }
-  }
-
 </style>

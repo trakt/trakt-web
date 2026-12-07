@@ -16,6 +16,7 @@
   import { useWatchListItemCount } from "$lib/sections/lists/watchlist/useWatchListItemCount.ts";
   import WatchlistHoardBanner from "$lib/sections/lists/watchlist/WatchlistHoardBanner.svelte";
   import { useWatchlistRuntime } from "$lib/sections/lists/watchlist/useWatchlistRuntime.ts";
+  import { FilterKey } from "$lib/features/filters/models/Filter.ts";
   import { toReleasedOnlyUrl } from "$lib/sections/lists/watchlist/_internal/toReleasedOnlyUrl.ts";
   import WatchlistPaginatedList from "$lib/sections/lists/watchlist/WatchlistPaginatedList.svelte";
   import ResponsiveNavbarStateSetter from "$lib/sections/navbar/ResponsiveNavbarStateSetter.svelte";
@@ -56,7 +57,24 @@
     $mode === "media" && Object.keys($filterMap ?? {}).length === 0,
   );
 
+  const { itemCount: wholeItemCount } = $derived(
+    useWatchListItemCount({
+      intent: "default",
+      type: "media",
+      sortBy: $current.sorting.value,
+      sortHow: $current.sortHow,
+      limit: DEFAULT_DRILL_SIZE,
+    }),
+  );
+
+  const showsHoardBanner = $derived(
+    $mode === "media" &&
+      Object.keys($filterMap ?? {}).every((key) => key === FilterKey.Status),
+  );
+
   const { runtime, pace } = useWatchlistRuntime(fromRune(() => $isMe));
+
+  const allUrl = $derived(urlBuilder({}));
 
   const shortestFirstUrl = $derived(
     toReleasedOnlyUrl(urlBuilder({ sortBy: "runtime", sortHow: "asc" })),
@@ -125,11 +143,14 @@
     {/snippet}
   </ResponsiveNavbarStateSetter>
 
-  {#if $isMe && isWholeWatchlist && $runtime != null && $itemCount != null}
+  {#if $isMe && showsHoardBanner && $runtime != null && $wholeItemCount != null}
     <WatchlistHoardBanner
       minutes={$runtime}
-      itemCount={$itemCount}
+      itemCount={$wholeItemCount}
       pace={$pace}
+      sortBy={$current.sorting.value}
+      sortHow={$current.sortHow}
+      {allUrl}
       {shortestFirstUrl}
       {cleanUpUrl}
       {forYouUrl}
