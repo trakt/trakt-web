@@ -45,6 +45,7 @@ type UseListSortingProps =
       type: 'watchlist';
       intent: WatchListIntent;
       hasVipSorts?: boolean;
+      hasCleanupSort?: boolean;
     }
   | {
       type: 'favorites';
@@ -76,9 +77,11 @@ function getDefaultDirection(props: UseListSortingProps): SortDirection {
 
 function getSortOptions(props: UseListSortingProps) {
   if (props.type === 'watchlist') {
-    return props.hasVipSorts
+    if (!props.hasVipSorts) return WATCHLIST_SORT_OPTIONS;
+
+    return props.hasCleanupSort
       ? [...WATCHLIST_SORT_OPTIONS, FOR_YOU_SORT_OPTION, CLEANUP_SORT_OPTION]
-      : WATCHLIST_SORT_OPTIONS;
+      : [...WATCHLIST_SORT_OPTIONS, FOR_YOU_SORT_OPTION];
   }
 
   if (props.type === 'favorites') {

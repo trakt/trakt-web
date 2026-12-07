@@ -17673,6 +17673,14 @@
       "default": "Send titles, people and lists straight to friends and see what they sent you. Only VIP friends can receive. Shares from friends wait for you here until you turn this on.",
       "description": "Description of the Social hub preview feature."
     },
+    "preview_feature_title_watchlist_clean_up": {
+      "default": "Watchlist clean up",
+      "description": "Product feature name for the preview feature that sorts your own watchlist by titles worth removing, each with a short reason and a remove button."
+    },
+    "preview_feature_description_watchlist_clean_up": {
+      "default": "Adds Clean up to your watchlist: titles you're least likely to watch come first, each with a reason, so you can remove them in a tap.",
+      "description": "Description of the watchlist clean up preview feature."
+    },
     "link_label_open_social_hub": {
       "default": "Open the Social hub",
       "description": "Accessible label for the arrow next to the Social hub preview feature that opens the Social hub."

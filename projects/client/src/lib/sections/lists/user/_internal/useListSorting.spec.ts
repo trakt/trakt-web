@@ -80,19 +80,29 @@ describe('store: useListSorting', () => {
       expect(values).not.toContain('for_you');
     });
 
-    it('should offer clean up with the same gate as for you', async () => {
+    it('should offer clean up only with vip sorts and its flag', async () => {
       const allowed = await optionValues({
         type: 'watchlist',
         intent: 'default',
         hasVipSorts: true,
+        hasCleanupSort: true,
+      });
+      const flagOff = await optionValues({
+        type: 'watchlist',
+        intent: 'default',
+        hasVipSorts: true,
+        hasCleanupSort: false,
       });
       const denied = await optionValues({
         type: 'watchlist',
         intent: 'default',
         hasVipSorts: false,
+        hasCleanupSort: true,
       });
 
       expect(allowed).toContain('cleanup');
+      expect(flagOff).toContain('for_you');
+      expect(flagOff).not.toContain('cleanup');
       expect(denied).not.toContain('cleanup');
     });
 
@@ -105,6 +115,7 @@ describe('store: useListSorting', () => {
             type: 'watchlist',
             intent: 'default',
             hasVipSorts: true,
+            hasCleanupSort: true,
           }).current,
       });
 

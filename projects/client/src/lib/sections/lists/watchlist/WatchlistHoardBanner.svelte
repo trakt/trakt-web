@@ -124,7 +124,7 @@
   });
 
   const sortOptions = $derived<ToggleOption<HoardSortSegment>[]>(
-    forYouUrl && cleanUpUrl
+    forYouUrl
       ? [
           allOption,
           {
@@ -134,13 +134,17 @@
             icon: forYouIcon,
             href: forYouUrl,
           },
-          {
-            value: "clean-up",
-            text: m.button_text_clean_up,
-            label: m.button_label_clean_up,
-            icon: cleanUpIcon,
-            href: cleanUpUrl,
-          },
+          ...(cleanUpUrl
+            ? [
+                {
+                  value: "clean-up" as const,
+                  text: m.button_text_clean_up,
+                  label: m.button_label_clean_up,
+                  icon: cleanUpIcon,
+                  href: cleanUpUrl,
+                },
+              ]
+            : []),
         ]
       : [
           allOption,
