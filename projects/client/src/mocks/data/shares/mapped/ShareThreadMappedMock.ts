@@ -1,0 +1,100 @@
+import type { ShareThreadItem } from '$lib/requests/models/ShareThreadItem.ts';
+import { SHARE_FRIEND_CODE } from '../response/ShareThreadResponseMock.ts';
+
+export const ShareThreadMappedMock: ShareThreadItem[] = [
+  {
+    key: 'received-season-154997-2',
+    direction: 'received',
+    sentAt: new Date('2024-12-06T18:42:00.000Z'),
+    openedAt: null,
+    shareCode: SHARE_FRIEND_CODE,
+    target: {
+      type: 'season',
+      show: { id: 154997, slug: 'severance', title: 'Severance' },
+      number: 2,
+    },
+  },
+  {
+    key: 'received-movie-285613',
+    direction: 'received',
+    sentAt: new Date('2024-12-06T09:15:00.000Z'),
+    openedAt: null,
+    shareCode: SHARE_FRIEND_CODE,
+    target: {
+      type: 'movie',
+      id: 285613,
+      slug: 'dune-2021',
+      title: 'Dune',
+      year: 2021,
+    },
+  },
+  {
+    key: 'sent-show-1388',
+    direction: 'sent',
+    sentAt: new Date('2024-12-02T20:10:00.000Z'),
+    openedAt: null,
+    shareCode: SHARE_FRIEND_CODE,
+    target: {
+      type: 'show',
+      id: 1388,
+      slug: 'breaking-bad',
+      title: 'Breaking Bad',
+      year: 2008,
+    },
+  },
+  {
+    key: 'sent-episode-183593-3-1',
+    direction: 'sent',
+    sentAt: new Date('2024-12-01T19:30:00.000Z'),
+    openedAt: new Date('2024-12-03T08:00:00.000Z'),
+    shareCode: SHARE_FRIEND_CODE,
+    target: {
+      type: 'episode',
+      show: { id: 183593, slug: 'the-bear', title: 'The Bear' },
+      season: 3,
+      number: 1,
+      title: 'Tray',
+    },
+  },
+  {
+    key: 'received-person-524731',
+    direction: 'received',
+    sentAt: new Date('2024-11-20T12:00:00.000Z'),
+    openedAt: new Date('2024-11-20T13:00:00.000Z'),
+    shareCode: SHARE_FRIEND_CODE,
+    target: {
+      type: 'person',
+      id: 524731,
+      slug: 'florence-pugh',
+      name: 'Florence Pugh',
+    },
+  },
+  {
+    key: 'sent-list-6571190',
+    direction: 'sent',
+    sentAt: new Date('2024-11-18T12:00:00.000Z'),
+    openedAt: new Date('2024-11-19T12:00:00.000Z'),
+    shareCode: SHARE_FRIEND_CODE,
+    target: {
+      type: 'list',
+      id: 6571190,
+      slug: 'best-of-a24',
+      ownerSlug: 'harry_du_bois',
+      name: 'Best of A24',
+    },
+  },
+  {
+    key: 'received-list-7100001',
+    direction: 'received',
+    sentAt: new Date('2024-11-17T12:00:00.000Z'),
+    openedAt: null,
+    shareCode: SHARE_FRIEND_CODE,
+    target: {
+      type: 'list',
+      id: 7100001,
+      slug: 'trakt-picks',
+      ownerSlug: null,
+      name: 'Trakt Picks',
+    },
+  },
+];

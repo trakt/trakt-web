@@ -5,9 +5,11 @@ import LaurelIcon from '$lib/components/icons/LaurelIcon.svelte';
 import HourglassIcon from '$lib/components/icons/HourglassIcon.svelte';
 import MatchIcon from '$lib/components/icons/MatchIcon.svelte';
 import PeopleIcon from '$lib/components/icons/PeopleIcon.svelte';
+import FriendsIcon from '$lib/components/icons/FriendsIcon.svelte';
 import SparkleIcon from '$lib/components/icons/SparkleIcon.svelte';
 import SparkleStarIcon from '$lib/components/icons/SparkleStarIcon.svelte';
 import { m } from '$lib/features/i18n/messages.ts';
+import { UrlBuilder } from '$lib/utils/url/UrlBuilder.ts';
 import type { Component } from 'svelte';
 import { FeatureFlag } from './FeatureFlag.ts';
 
@@ -110,6 +112,17 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
     title: () => m.preview_feature_title_movie_lore(),
     addedAt: new Date('2026-11-27'),
     description: () => m.preview_feature_description_movie_lore(),
+    audience: 'vip',
+  },
+  [FeatureFlag.SocialHub]: {
+    icon: FriendsIcon,
+    title: () => m.preview_feature_title_social_hub(),
+    addedAt: new Date('2026-12-07'),
+    description: () => m.preview_feature_description_social_hub(),
+    featureLink: () => ({
+      href: UrlBuilder.social.home(),
+      label: () => m.link_label_open_social_hub(),
+    }),
     audience: 'vip',
   },
 };

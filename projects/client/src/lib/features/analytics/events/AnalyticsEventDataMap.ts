@@ -419,4 +419,11 @@ export type AnalyticsEventDataMap = {
 
   [AnalyticsEvent.LivingPosterTilt]: { outcome: LivingPosterTiltOutcome };
   [AnalyticsEvent.LivingPosterDrag]: never;
+
+  [AnalyticsEvent.SocialSend]: {
+    type: string;
+    outcome: 'sent' | 'partial' | 'rejected' | 'limit' | 'error';
+    totalItems: number;
+    successCount: number;
+  };
 };

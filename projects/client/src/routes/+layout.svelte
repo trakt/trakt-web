@@ -33,6 +33,7 @@
   import RedirectProvider from "$lib/features/redirect/RedirectProvider.svelte";
   import ReportDialogProvider from "$lib/features/report/ReportDialogProvider.svelte";
   import SearchProvider from "$lib/features/search/SearchProvider.svelte";
+  import ShareSheetHost from "$lib/features/social-hub/ShareSheetHost.svelte";
   import ShareArrival from "$lib/features/share-arrival/ShareArrival.svelte";
   import SpotlightProvider from "$lib/features/spotlight/SpotlightProvider.svelte";
   import EasterEggGameHost from "$lib/features/easter-egg/EasterEggGameHost.svelte";
@@ -104,6 +105,7 @@
                                     <ManageListsDrawerProvider />
                                     <ActionToastHost />
                                     <AddNoteDrawerProvider />
+                                    <ShareSheetHost />
                                     <ReportDialogProvider />
                                     <CoverImage />
                                     <SeasonalFlair />

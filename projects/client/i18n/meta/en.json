@@ -17677,6 +17677,269 @@
     "action_toast_label_cleanup_undo": {
       "default": "Put the removed titles back on your watchlist",
       "description": "Accessible label for the Undo action on the toast shown after removing titles in the clean up view."
+    },
+    "preview_feature_title_social_hub": {
+      "default": "Social hub",
+      "description": "Product feature name for the preview feature that adds a Social section where VIPs send titles to friends and see what friends sent them."
+    },
+    "preview_feature_description_social_hub": {
+      "default": "Send titles, people and lists straight to friends and see what they sent you. Only VIP friends can receive. Shares from friends wait for you here until you turn this on.",
+      "description": "Description of the Social hub preview feature."
+    },
+    "link_label_open_social_hub": {
+      "default": "Open the Social hub",
+      "description": "Accessible label for the arrow next to the Social hub preview feature that opens the Social hub."
+    },
+    "button_label_social_hub": {
+      "default": "Social",
+      "description": "Accessible label for the navigation link that opens the Social hub, a section with friends and the titles they shared."
+    },
+    "page_title_social_hub": {
+      "default": "Social",
+      "description": "Title of the Social hub page, where VIPs see the titles friends sent them and the ones they sent. This should be as short as possible."
+    },
+    "tab_text_social_shares": {
+      "default": "Shares",
+      "description": "Label of the tab in the Social hub that lists the titles shared between friends. This should be as short as possible."
+    },
+    "label_social_hub_sections": {
+      "default": "Social sections",
+      "description": "Accessible label for the group of tabs at the top of the Social hub."
+    },
+    "text_share_friend_last_shared": {
+      "default": "Last shared {time}",
+      "description": "Secondary line under a friend in the Social hub. {time} is how long ago something was last shared between the two of them, for example \"2 hours ago\".",
+      "variables": {
+        "time": {
+          "type": "string"
+        }
+      }
+    },
+    "text_share_friend_nothing_shared": {
+      "default": "Nothing shared yet",
+      "description": "Secondary line under a friend in the Social hub when no title was shared between the two of them yet."
+    },
+    "label_share_new_count": {
+      "default": "New",
+      "description": "Hidden label read before the number of new shares on a badge, for example \"New 3\"."
+    },
+    "text_share_thread_new_count": {
+      "default": "{count} new",
+      "description": "Secondary line under a friend name above their shares: how many shares from them are still unopened.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
+    "header_share_group_today": {
+      "default": "Today",
+      "description": "Heading above the shares of a friend that were sent today."
+    },
+    "header_share_group_this_week": {
+      "default": "This week",
+      "description": "Heading above the shares of a friend that were sent earlier in the last seven days."
+    },
+    "header_share_group_earlier": {
+      "default": "Earlier",
+      "description": "Heading above the shares of a friend that were sent more than a week ago."
+    },
+    "tag_text_share_kind_movie": {
+      "default": "Movie",
+      "description": "Small tag above a shared movie in the Social hub. Keep it short."
+    },
+    "tag_text_share_kind_show": {
+      "default": "Show",
+      "description": "Small tag above a shared show in the Social hub. Keep it short."
+    },
+    "tag_text_share_kind_season": {
+      "default": "Season",
+      "description": "Small tag above a shared season in the Social hub. Keep it short."
+    },
+    "tag_text_share_kind_episode": {
+      "default": "Episode",
+      "description": "Small tag above a shared episode in the Social hub. Keep it short."
+    },
+    "tag_text_share_kind_person": {
+      "default": "Person",
+      "description": "Small tag above a shared person, such as an actor or director, in the Social hub. Keep it short."
+    },
+    "tag_text_share_kind_list": {
+      "default": "List",
+      "description": "Small tag above a shared list in the Social hub. Keep it short."
+    },
+    "text_share_sent_by_friend": {
+      "default": "{name} sent",
+      "description": "Small line on a shared title in the Social hub that says a friend sent it to you. {name} is the friend name.",
+      "variables": {
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "text_share_sent_by_you": {
+      "default": "You sent",
+      "description": "Small line on a shared title in the Social hub that says you sent it to a friend."
+    },
+    "text_share_not_opened": {
+      "default": "Not opened yet",
+      "description": "Status on a title you sent to a friend who has not opened it yet. Keep it short."
+    },
+    "text_share_opened_time_ago": {
+      "default": "Opened {time}",
+      "description": "Status on a title you sent to a friend who opened it. {time} is how long ago, for example \"2 days ago\". Keep it short.",
+      "variables": {
+        "time": {
+          "type": "string"
+        }
+      }
+    },
+    "text_share_empty_title": {
+      "default": "No shares yet",
+      "description": "Title of the empty state of the Social hub, shown before anyone shared a title."
+    },
+    "text_share_empty_description": {
+      "default": "Send a title to a friend from any title's share button",
+      "description": "Explains how to send the first share. It is shown under the empty state title of the Social hub."
+    },
+    "text_share_empty_vip_hint": {
+      "default": "Only VIP friends can receive shares for now",
+      "description": "Hint in the empty state of the Social hub that a friend needs to be a VIP to receive shares."
+    },
+    "text_share_thread_empty": {
+      "default": "Nothing shared with {name} yet",
+      "description": "Empty state when a friend is opened in the Social hub and no title was shared between the two of them. {name} is the friend name.",
+      "variables": {
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "button_text_share_friend_profile": {
+      "default": "Profile",
+      "description": "Text of the link next to a friend name in the Social hub that opens their profile. Keep it short."
+    },
+    "header_send_to_friends": {
+      "default": "Send to friends",
+      "description": "Heading of the section in the share menu where a VIP picks friends to send the current title to."
+    },
+    "text_send_to_friends_selected": {
+      "default": "{count} of {total} selected",
+      "description": "Counter next to the Send to friends heading. {count} is how many friends are picked, {total} how many friends can be picked from.",
+      "variables": {
+        "count": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        }
+      }
+    },
+    "text_send_to_friends_vip_note": {
+      "default": "Only VIP friends can receive",
+      "description": "Note under the Send to friends heading that only friends with a VIP membership are listed. Keep it short."
+    },
+    "text_send_to_friends_none": {
+      "default": "None of your friends can receive shares yet. Only VIP friends can.",
+      "description": "Message in the Send to friends section when none of the friends is a VIP."
+    },
+    "text_send_to_friends_max": {
+      "default": "You can pick up to {limit} friends at a time",
+      "description": "Message in the Send to friends section when the maximum number of friends is picked. {limit} is that maximum.",
+      "variables": {
+        "limit": {
+          "type": "number"
+        }
+      }
+    },
+    "button_text_send_to_names": {
+      "default": "Send to {names}",
+      "description": "Text of the button that sends a title to one or two picked friends. {names} is their names joined with \"and\", for example \"Alex and Sam\".",
+      "variables": {
+        "names": {
+          "type": "string"
+        }
+      }
+    },
+    "button_text_send_to_count": {
+      "default": "Send to {count} friends",
+      "description": "Text of the button that sends a title to three or more picked friends. {count} is how many.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
+    "button_text_send_pick_friends": {
+      "default": "Pick friends to send to",
+      "description": "Text of the disabled send button in the Send to friends section while no friend is picked."
+    },
+    "text_share_sent_to_names": {
+      "default": "Sent to {names}",
+      "description": "Confirmation after a title was sent to one or two friends. {names} is their names joined with \"and\".",
+      "variables": {
+        "names": {
+          "type": "string"
+        }
+      }
+    },
+    "text_share_sent_to_count": {
+      "default": "Sent to {count} friends",
+      "description": "Confirmation after a title was sent to three or more friends. {count} is how many.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
+    "text_share_sent_partially": {
+      "default": "Sent to {sent} of {total} friends. The rest can't receive it.",
+      "description": "Message after a title was sent to only some of the picked friends. {sent} is how many received it, {total} how many were picked.",
+      "variables": {
+        "sent": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        }
+      }
+    },
+    "text_share_send_limit_reached": {
+      "default": "You've reached today's limit of {limit} sends. You can send more tomorrow.",
+      "description": "Calm message when the daily limit of sends to friends is reached. {limit} is the daily limit.",
+      "variables": {
+        "limit": {
+          "type": "number"
+        }
+      }
+    },
+    "text_share_send_failed": {
+      "default": "Couldn't send. Try again.",
+      "description": "Message when sending a title to friends failed."
+    },
+    "header_share_sheet_share": {
+      "default": "Share",
+      "description": "Heading above the ways to share a title outside the app (copy link, share, email) in the share menu."
+    },
+    "button_text_copy_link": {
+      "default": "Copy link",
+      "description": "Text of the share menu option that copies the link of the current page."
+    },
+    "text_share_link_copied": {
+      "default": "Link copied",
+      "description": "Confirmation after the link of the current page was copied."
+    },
+    "text_share_link_copy_failed": {
+      "default": "Couldn't copy the link",
+      "description": "Message when copying the link of the current page failed."
+    },
+    "button_text_share_via": {
+      "default": "Share via...",
+      "description": "Text of the share menu option that opens the share options of the device."
+    },
+    "button_text_share_email": {
+      "default": "Email",
+      "description": "Text of the share menu option that opens an email with the link of the current page."
     }
   }
 }

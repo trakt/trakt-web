@@ -7,8 +7,11 @@
   import Link from "$lib/components/link/Link.svelte";
   import { devtoolsStore } from "$lib/features/devtools/devtoolsStore.ts";
   import { DEVTOOLS_TITLE } from "$lib/features/devtools/devtoolsTitle.ts";
+  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag.ts";
   import * as m from "$lib/features/i18n/messages.ts";
+  import SocialNavIcon from "$lib/features/social-hub/SocialNavIcon.svelte";
   import RenderFor from "$lib/guards/RenderFor.svelte";
+  import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
   import { useDimensionObserver } from "$lib/stores/css/useDimensionObserver";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import { fade } from "svelte/transition";
@@ -67,6 +70,20 @@
         <Link href={UrlBuilder.search()} label={m.button_label_search()}>
           <SearchIcon />
         </Link>
+
+        <RenderForFeature flag={FeatureFlag.SocialHub}>
+          {#snippet enabled()}
+            <div class="trakt-social-nav">
+              <Link
+                href={UrlBuilder.social.home()}
+                label={m.button_label_social_hub()}
+                activeMatch="nested"
+              >
+                <SocialNavIcon />
+              </Link>
+            </div>
+          {/snippet}
+        </RenderForFeature>
 
         <ProfileLink />
       </RenderFor>
@@ -142,6 +159,10 @@
     gap: var(--gap-s);
 
     height: var(--ni-32);
+
+    &:has(:global(.trakt-social-nav)) :global(.trakt-link) {
+      width: var(--ni-48);
+    }
 
     :global(.trakt-link) {
       width: var(--ni-60);
