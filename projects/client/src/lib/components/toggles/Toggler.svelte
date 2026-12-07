@@ -9,7 +9,7 @@
     value: T;
     onChange: (value: T) => void;
     options: ToggleOption<T>[];
-    variant?: "icon" | "text" | "selected-icon";
+    variant?: "icon" | "text" | "selected-icon" | "selected-label" | "icon-text";
     style?: SelectStyle;
     ariaLabel?: string;
     fill?: boolean;
@@ -38,9 +38,12 @@
   const selectVariant = $derived.by(() => {
     switch (variant) {
       case "text":
+      case "icon-text":
         return "regular";
       case "selected-icon":
         return "selected-icon";
+      case "selected-label":
+        return "selected-label";
       default:
         return "compact";
     }

@@ -9,6 +9,8 @@ const MINUTES_PER_DAY = 24 * 60;
 const base = {
   itemCount: 200,
   pace: null,
+  minutes: 400 * MINUTES_PER_DAY,
+  allUrl: '/users/me/watchlist',
   shortestFirstUrl: '/users/me/watchlist?sort_by=runtime&sort_how=asc',
 };
 
@@ -17,46 +19,76 @@ const vip = {
   cleanUpUrl: '/users/me/watchlist?sort_by=cleanup&sort_how=desc',
 };
 
-const expanded = { ...base, minutes: 400 * MINUTES_PER_DAY };
-const condensed = { ...base, minutes: 60, itemCount: 2 };
-
 describe('component: WatchlistHoardBanner', () => {
   beforeEach(() => {
     setAuthorization(true);
-    localStorage.setItem('trakt-watchlist-hoard-collapsed', 'false');
   });
 
-  it('should offer shortest first to someone without VIP sorts', async () => {
-    renderComponent(WatchlistHoardBanner, { props: expanded });
+  it('should offer all and shortest to someone without VIP sorts', async () => {
+    renderComponent(WatchlistHoardBanner, { props: base });
 
-    expect(await screen.findByText('Shortest first')).toBeInTheDocument();
+    expect(await screen.findByText('Shortest')).toBeInTheDocument();
+    expect(screen.getByText('All')).toBeInTheDocument();
     expect(screen.queryByText('For you')).toBeNull();
     expect(screen.queryByText('Clean up')).toBeNull();
   });
 
-  it('should replace shortest first with for you for VIP sorts', async () => {
-    renderComponent(WatchlistHoardBanner, { props: { ...expanded, ...vip } });
+  it('should offer all, for you and clean up for VIP sorts', async () => {
+    renderComponent(WatchlistHoardBanner, { props: { ...base, ...vip } });
 
     const forYou = await screen.findByText('For you');
 
     expect(forYou.closest('a')).toHaveAttribute('href', vip.forYouUrl);
-    expect(screen.queryByText('Shortest first')).toBeNull();
-    expect(screen.getByText('Clean up')).toBeInTheDocument();
+    expect(screen.getByText('Clean up').closest('a')).toHaveAttribute(
+      'href',
+      vip.cleanUpUrl,
+    );
+    expect(screen.getByText('All').closest('a')).toHaveAttribute(
+      'href',
+      base.allUrl,
+    );
+    expect(screen.queryByText('Shortest')).toBeNull();
   });
 
-  it('should keep for you and clean up in the condensed banner', async () => {
-    renderComponent(WatchlistHoardBanner, { props: { ...condensed, ...vip } });
+  it('should select the segment that matches the current sort', async () => {
+    renderComponent(WatchlistHoardBanner, {
+      props: { ...base, ...vip, sortBy: 'cleanup', sortHow: 'desc' },
+    });
 
-    expect(await screen.findByText('For you')).toBeInTheDocument();
-    expect(screen.getByText('Clean up')).toBeInTheDocument();
+    const cleanUp = await screen.findByText('Clean up');
+
+    expect(cleanUp.closest('a')).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByText('All').closest('a')).toHaveAttribute(
+      'aria-checked',
+      'false',
+    );
   });
 
-  it('should show no actions in the condensed banner without VIP sorts', async () => {
-    renderComponent(WatchlistHoardBanner, { props: condensed });
+  it('should select all when the sort has no segment of its own', async () => {
+    renderComponent(WatchlistHoardBanner, {
+      props: { ...base, ...vip, sortBy: 'runtime', sortHow: 'asc' },
+    });
 
-    await screen.findByText('Cozy');
+    const all = await screen.findByText('All');
 
-    expect(screen.queryByText('Shortest first')).toBeNull();
-    expect(screen.queryByText('For you')).toBeNull();
+    expect(all.closest('a')).toHaveAttribute('aria-checked', 'true');
+    expect(screen.queryByText('Shortest')).toBeNull();
+  });
+
+  it('should show the time to go with the date and pace line', async () => {
+    renderComponent(WatchlistHoardBanner, {
+      props: { ...base, pace: 126, minutes: 126 * 487 },
+    });
+
+    expect(await screen.findByText('16 months')).toBeInTheDocument();
+    expect(screen.getByText('to go')).toBeInTheDocument();
+    expect(screen.getByText(/ · 2h 6m a night$/)).toBeInTheDocument();
+  });
+
+  it('should keep the nonstop runtime without a pace', async () => {
+    renderComponent(WatchlistHoardBanner, { props: base });
+
+    expect(await screen.findByText('nonstop')).toBeInTheDocument();
+    expect(screen.getByText(/ · 2 h a night$/)).toBeInTheDocument();
   });
 });
