@@ -17497,13 +17497,13 @@
         }
       }
     },
-    "text_cleanup_reason_rating": {
-      "default": "Rated {rating} on TMDB",
-      "description": "Reason tag on a watchlist title in the clean up view. TMDB is a movie database brand name and stays as is. {rating} is a score out of 10 with one decimal, already formatted. Keep it short.",
+    "text_cleanup_reason_trakt_rating": {
+      "default": "Rated {rating} on Trakt",
+      "description": "Reason tag on a watchlist title in the clean up view. Trakt is the brand name and stays as is. {rating} is the Trakt rating as a percentage, already formatted (for example 54%). Keep it short.",
       "variables": {
         "rating": {
           "type": "string",
-          "description": "Rating out of 10, already formatted.",
+          "description": "Trakt rating as a percentage, already formatted.",
           "required": true
         }
       }

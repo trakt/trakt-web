@@ -8,7 +8,6 @@
     actions,
     variant = "default",
     leading,
-    leadingPlacement = "beside-menu",
   }: CardActionBarProps = $props();
 </script>
 
@@ -16,7 +15,7 @@
   <RenderFor audience="authenticated">
     <div class="trakt-card-action-bar" data-variant={variant}>
       {#if leading}
-        <div class="leading" data-placement={leadingPlacement}>
+        <div class="leading">
           {@render leading()}
         </div>
       {/if}
@@ -81,20 +80,9 @@
       align-items: center;
       justify-content: center;
       pointer-events: auto;
-
-      &[data-placement="beside-menu"] {
-        top: 0;
-        inset-inline-end: calc(var(--ni-32) + var(--gap-s));
-        height: var(--ni-32);
-      }
-
-      &[data-placement="corner"] {
-        top: var(--ni-8);
-        inset-inline-start: var(--ni-8);
-
-        border-radius: 50%;
-        background: color-mix(in srgb, var(--color-shadow) 60%, transparent);
-      }
+      top: 0;
+      inset-inline-end: 0;
+      height: var(--ni-32);
     }
 
     :global(> *) {

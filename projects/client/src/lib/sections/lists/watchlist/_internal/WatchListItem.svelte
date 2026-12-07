@@ -85,6 +85,7 @@
     {tag}
     hasDetailsTag={!hasCleanupSummary}
     leadingAction={cleanup ? cleanupRemove : undefined}
+    popupActions={cleanup ? null : undefined}
     source="watchlist"
   />
 {/if}

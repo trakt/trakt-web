@@ -72,7 +72,7 @@
   {/snippet}
 
   {#if popupActions || leadingAction}
-    <CardActionBar leading={leadingAction} leadingPlacement="corner">
+    <CardActionBar leading={leadingAction}>
       {#snippet actions()}
         {#if popupActions}
           <PopupMenu
