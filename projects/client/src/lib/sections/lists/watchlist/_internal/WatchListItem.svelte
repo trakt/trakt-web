@@ -40,9 +40,9 @@
   const hasRecommendedByTag = $derived(recommendedBy != null && isSummary);
 </script>
 
-{#snippet cleanupSummaryDetails()}
+{#snippet cleanupSummaryTags()}
   {#if cleanup}
-    <CleanupReasonTags reasons={cleanup.reasons} layout="wrap" />
+    <CleanupReasonTags reasons={cleanup.reasons} layout="row" />
   {/if}
 {/snippet}
 
@@ -75,14 +75,15 @@
   {@const tag = cleanup
     ? isSummary ? undefined : cleanupCoverTag
     : hasRecommendedByTag ? recommendedByTag : undefined}
+  {@const hasCleanupSummary = cleanup != null && isSummary}
   <DefaultMediaItem
     mode={mode === "media" ? "mixed" : "standalone"}
     {type}
     {media}
     {style}
-    {sortTag}
+    sortTag={hasCleanupSummary ? cleanupSummaryTags : sortTag}
     {tag}
-    details={cleanup && isSummary ? cleanupSummaryDetails : undefined}
+    hasDetailsTag={!hasCleanupSummary}
     leadingAction={cleanup ? cleanupRemove : undefined}
     source="watchlist"
   />

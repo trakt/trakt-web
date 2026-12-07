@@ -30,10 +30,12 @@
     tag: externalTag,
     coverTag: externalCoverTag,
     canDeemphasize,
+    hasDetailsTag = true,
     popupActions: externalPopupActions,
     ...rest
   }: DistributiveOmit<MediaCardProps<MediaInputDefault>, "popupActions"> & {
     canDeemphasize?: boolean;
+    hasDetailsTag?: boolean;
     sortTag?: Snippet;
     popupActions?: Snippet | null;
   } = $props();
@@ -175,7 +177,7 @@
       {style}
       tag={rest.variant !== "next" ? tag : undefined}
       hoverTag={hasHoverTag ? hoverTag : undefined}
-      detailsTag={isLargeLayout ? detailsTag : undefined}
+      detailsTag={isLargeLayout && hasDetailsTag ? detailsTag : undefined}
       coverTag={externalCoverTag}
       indicators={indicatorTags}
       {...rest}

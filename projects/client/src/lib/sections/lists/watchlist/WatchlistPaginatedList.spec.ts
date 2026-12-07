@@ -102,6 +102,32 @@ describe('component: WatchlistPaginatedList', () => {
     ).toHaveLength(1);
   });
 
+  it('should show the reasons in place of the rating on titles with reasons', async () => {
+    const { container } = renderComponent(WatchlistPaginatedList, {
+      props: { type: 'media', sortBy: 'cleanup', sortHow: 'desc' },
+    });
+
+    await screen.findAllByRole('listitem');
+
+    expect(screen.getAllByText('Not your usual taste')).toHaveLength(2);
+    expect(
+      container.querySelectorAll('.trakt-summary-card-rating'),
+    ).toHaveLength(1);
+  });
+
+  it('should keep the rating on other sorts', async () => {
+    const { container } = renderComponent(WatchlistPaginatedList, {
+      props: { type: 'media', sortBy: 'added', sortHow: 'desc' },
+    });
+
+    await screen.findAllByRole('listitem');
+
+    expect(screen.queryByText('Not your usual taste')).toBeNull();
+    expect(
+      container.querySelectorAll('.trakt-summary-card-rating'),
+    ).toHaveLength(3);
+  });
+
   it('should not offer removal on other sorts', async () => {
     renderComponent(WatchlistPaginatedList, {
       props: { type: 'media', sortBy: 'added', sortHow: 'desc' },
