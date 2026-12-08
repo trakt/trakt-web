@@ -18,6 +18,10 @@
         return import("./_internal/christmas/preloadChristmasAssets.ts").then(
           ({ preloadChristmasAssets }) => preloadChristmasAssets(),
         );
+      case "new-year":
+        return import("./_internal/new-year/preloadNewYearAssets.ts").then(
+          ({ preloadNewYearAssets }) => preloadNewYearAssets(),
+        );
       default:
         return Promise.resolve();
     }

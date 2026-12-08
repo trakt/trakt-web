@@ -5,13 +5,14 @@
   import { hideSeasonalCover } from "$lib/features/theme/_internal/hideSeasonalCover.ts";
   import { delay } from "$lib/utils/timing/delay.ts";
   import { time } from "$lib/utils/timing/time.ts";
+  import type { BaseSplashscreenProps } from "./BaseSplashscreenProps.ts";
 
   const {
     children,
     hasSplashScreen,
     onDismiss,
-  }: ChildrenProps & { hasSplashScreen: boolean; onDismiss: () => void } =
-    $props();
+    closeColor,
+  }: BaseSplashscreenProps = $props();
 
   const FADE_DURATION = time.seconds(0.15);
 
@@ -40,7 +41,7 @@
         onclick={onDismiss}
         label={m.button_label_close()}
         style="flat"
-        color="purple"
+        color={closeColor}
         --color-progress-ring="var(--shade-10)"
       />
     </div>
