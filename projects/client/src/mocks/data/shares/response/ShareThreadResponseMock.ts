@@ -37,7 +37,12 @@ export const ShareThreadResponseMock: ShareThreadResponseInput = {
       direction: 'sent',
       sent_at: '2024-12-02T20:10:00.000Z',
       opened_at: null,
-      opinion: { watched: false, rating: null, reaction: null, note: null },
+      opinion: {
+        watched: false,
+        rating: null,
+        reaction: null,
+        note: null,
+      },
       type: 'show',
       show: {
         title: 'Breaking Bad',
@@ -77,7 +82,12 @@ export const ShareThreadResponseMock: ShareThreadResponseInput = {
       direction: 'sent',
       sent_at: '2024-11-18T12:00:00.000Z',
       opened_at: '2024-11-19T12:00:00.000Z',
-      opinion: { watched: false, rating: null, reaction: null, note: null },
+      opinion: {
+        watched: false,
+        rating: null,
+        reaction: null,
+        note: null,
+      },
       type: 'list',
       list: {
         name: 'Best of A24',
@@ -131,6 +141,7 @@ export const ShareThreadResponseMock: ShareThreadResponseInput = {
       opened_at: '2024-11-14T18:00:00.000Z',
       opinion: {
         watched: false,
+        watchlisted: true,
         rating: null,
         reaction: null,
         note: { text: 'Adding this to my weekend plans.', spoiler: false },

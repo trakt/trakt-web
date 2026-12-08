@@ -81,7 +81,7 @@ describe('ThreadItemCard', () => {
     renderComponent(ThreadItemCard, { props: { item, friend } });
 
     await waitFor(() => {
-      expect(screen.getByText(/ · Nov 20/)).toBeInTheDocument();
+      expect(screen.getByText('Nov 20')).toBeInTheDocument();
     });
   });
 
@@ -132,6 +132,7 @@ describe('ThreadItemCard', () => {
       expect(screen.getByText('Not opened yet')).toBeInTheDocument();
     });
     expect(screen.queryByLabelText('Watched')).toBeNull();
+    expect(screen.queryByLabelText('Watchlisted')).toBeNull();
     expect(screen.queryByLabelText(/^Rated /)).toBeNull();
   });
 
@@ -144,6 +145,32 @@ describe('ThreadItemCard', () => {
       expect(screen.getByText('Not opened yet')).toBeInTheDocument();
     });
     expect(screen.queryByLabelText('Watched')).toBeNull();
+  });
+
+  it('should show that the sharer has an unwatched title on their watchlist', async () => {
+    const item = itemWithKey('sent-movie-205098');
+
+    renderComponent(ThreadItemCard, { props: { item, friend } });
+
+    await waitFor(() => {
+      expect(screen.getByLabelText('Watchlisted')).toBeInTheDocument();
+    });
+    expect(screen.queryByLabelText('Watched')).toBeNull();
+  });
+
+  it('should show watched over watchlisted', async () => {
+    const base = itemWithKey('received-movie-285613');
+    const item = {
+      ...base,
+      opinion: base.opinion && { ...base.opinion, watchlisted: true },
+    };
+
+    renderComponent(ThreadItemCard, { props: { item, friend } });
+
+    await waitFor(() => {
+      expect(screen.getByLabelText('Watched')).toBeInTheDocument();
+    });
+    expect(screen.queryByLabelText('Watchlisted')).toBeNull();
   });
 
   it('should show a plain note as it is', async () => {

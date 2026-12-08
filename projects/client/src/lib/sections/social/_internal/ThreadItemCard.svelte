@@ -1,14 +1,17 @@
 <script lang="ts">
   import Link from "$lib/components/link/Link.svelte";
+  import { useUser } from "$lib/features/auth/stores/useUser.ts";
   import { languageTag } from "$lib/features/i18n/index.ts";
   import * as m from "$lib/features/i18n/messages.ts";
   import type { ShareThreadItem } from "$lib/requests/models/ShareThreadItem";
   import type { UserProfile } from "$lib/requests/models/UserProfile";
+  import UserAvatar from "$lib/sections/lists/components/UserAvatar.svelte";
   import { toHumanShortDate } from "$lib/utils/formatting/date/toHumanShortDate";
   import { toDisplayableName } from "$lib/utils/profile/toDisplayableName";
   import { toShareUrl } from "$lib/utils/url/toShareUrl";
   import ShareTargetCover from "./ShareTargetCover.svelte";
   import ThreadItemFooter from "./ThreadItemFooter.svelte";
+  import ThreadItemNote from "./ThreadItemNote.svelte";
   import ThreadItemOpinion from "./ThreadItemOpinion.svelte";
   import { toShareTargetView } from "./toShareTargetView";
 
@@ -18,6 +21,8 @@
   };
 
   const { item, friend }: ThreadItemCardProps = $props();
+
+  const { user } = useUser();
 
   const view = $derived(toShareTargetView(item.target));
   const isReceived = $derived(item.direction === "received");
@@ -36,17 +41,15 @@
   );
 
   const date = $derived(item.sentAt ?? item.openedAt);
-
-  const meta = $derived(
-    date == null
-      ? sender
-      : `${sender} · ${toHumanShortDate(date, languageTag())}`,
-  );
 </script>
 
 <div class="trakt-thread-item-card" data-direction={item.direction}>
   <p class="card-meta small secondary">
-    <span>{meta}</span>
+    <UserAvatar user={isReceived ? friend : $user} size="tiny" linked={false} />
+    <span class="visually-hidden">{sender}</span>
+    {#if date != null}
+      <span>{toHumanShortDate(date, languageTag())}</span>
+    {/if}
     {#if isNew}
       <span class="new-tag bold">{m.tag_text_new()}</span>
     {/if}
@@ -75,8 +78,10 @@
           </div>
         </Link>
 
-        <ThreadItemOpinion opinion={item.opinion} />
+        <ThreadItemNote opinion={item.opinion} />
       </div>
+
+      <ThreadItemOpinion opinion={item.opinion} />
     </div>
 
     {#if !isReceived}
@@ -116,6 +121,15 @@
       align-items: center;
       gap: var(--gap-xs);
       padding-inline: var(--ni-6);
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: var(--ni-1);
+      height: var(--ni-1);
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
 
     .new-tag {
