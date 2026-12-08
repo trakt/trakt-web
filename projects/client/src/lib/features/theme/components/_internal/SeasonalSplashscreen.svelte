@@ -5,7 +5,9 @@
   import { resolveSeasonalWindow } from "$lib/features/theme/utils/resolveSeasonalWindow";
   import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
   import ParticleBackground from "./ambient/ParticleBackground.svelte";
+  import { fireworkPainter } from "./ambient/painters/fireworkPainter";
   import { snowfallPainter } from "./ambient/painters/snowfallPainter";
+  import { confettiPainter } from "./ambient/painters/confettiPainter";
   import SeasonalParticles from "./ambient/SeasonalParticles.svelte";
   import BaseSplashscreen from "./BaseSplashscreen.svelte";
   import ChristmasSquare from "./christmas/ChristmasSquare.svelte";
@@ -14,7 +16,8 @@
   import HalloweenJackOLantern from "./halloween/HalloweenJackOLantern.svelte";
   import HalloweenMoon from "./halloween/HalloweenMoon.svelte";
   import NewYearMedallion from "./new-year/NewYearMedallion.svelte";
-  import NewYearRays from "./new-year/NewYearRays.svelte";
+  import NewYearMidnightFireworks from "./new-year/NewYearMidnightFireworks.svelte";
+  import NewYearSky from "./new-year/NewYearSky.svelte";
   import NewYearSkyline from "./new-year/NewYearSkyline.svelte";
   import SplashCenterpiece from "./splash/SplashCenterpiece.svelte";
 
@@ -60,17 +63,28 @@
 </script>
 
 {#if greeting}
-  <BaseSplashscreen {hasSplashScreen} {onDismiss}>
+  <BaseSplashscreen
+    {hasSplashScreen}
+    {onDismiss}
+    closeColor={themeId === "new-year" ? "default" : "purple"}
+  >
     {#if themeId === "christmas"}
       <ChristmasSquare />
+    {/if}
+
+    {#if themeId === "new-year"}
+      <NewYearSky />
     {/if}
 
     {#if !$isReducedMotion}
       {#key themeId}
         {#if themeId === "christmas"}
           <ParticleBackground painter={snowfallPainter} />
+        {:else if themeId === "new-year"}
+          <ParticleBackground painter={confettiPainter} />
+          <ParticleBackground painter={fireworkPainter} />
         {:else}
-          <SeasonalParticles {themeId} hasFireworks />
+          <SeasonalParticles {themeId} />
         {/if}
       {/key}
     {/if}
@@ -115,7 +129,7 @@
             {/if}
 
             {#if themeId === "new-year"}
-              <NewYearRays />
+              <NewYearMidnightFireworks />
             {/if}
           {/snippet}
 
@@ -138,6 +152,11 @@
         {/if}
 
         <div class="greeting-banner">
+          {#if themeId === "new-year"}
+            <span class="greeting-glow" aria-hidden="true"
+              >{greeting.title}</span
+            >
+          {/if}
           <h1 class="greeting-title">{greeting.title}</h1>
         </div>
 
@@ -314,100 +333,140 @@
     &[data-season="new-year"] {
       --title-gradient: linear-gradient(
         110deg,
-        var(--yellow-300) 0%,
-        var(--yellow-50) 30%,
-        var(--orange-400) 45%,
-        var(--yellow-100) 60%,
-        var(--yellow-500) 100%
+        var(--shade-300) 0%,
+        var(--shade-10) 30%,
+        var(--blue-100) 45%,
+        var(--shade-10) 60%,
+        var(--shade-400) 100%
       );
-      --title-glow: color-mix(in srgb, var(--yellow-500) 45%, transparent);
-      --greeting-text-color: var(--yellow-50);
-      --greeting-signoff-color: var(--yellow-300);
+      --title-glow: color-mix(in srgb, var(--blue-200) 30%, transparent);
+      --greeting-text-color: var(--shade-100);
+      --greeting-signoff-color: var(--yellow-50);
 
-      .greeting-title {
+      gap: min(var(--ni-32), 3.5vh);
+
+      .greeting-copy {
+        gap: var(--gap-m);
+      }
+
+      .greeting-title,
+      .greeting-glow {
         font-size: clamp(var(--ni-24), min(8vw, 7vh), var(--ni-48));
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.08em;
       }
+
+      .greeting-title {
+        filter: none;
+        animation: greeting-focus 800ms cubic-bezier(0.22, 1, 0.36, 1) 900ms
+          backwards;
+      }
+
+      .greeting-glow {
+        position: absolute;
+        inset: 0;
+
+        line-height: 1.05;
+        color: var(--title-glow);
+
+        filter: blur(var(--ni-12));
+
+        animation: glow-in 800ms ease-out 900ms backwards;
+      }
+
+      .greeting-text {
+        opacity: 0.85;
+      }
+
+      .greeting-signoff {
+        letter-spacing: 0.28em;
+      }
     }
 
     .greeting-year {
-      font-size: clamp(var(--ni-48), min(22vw, 16vh), var(--ni-120));
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: 0.02em;
+      font-family: "Trakt New Year Display", Georgia, serif;
+      font-size: clamp(var(--ni-64), min(24vw, 15vh), var(--ni-144));
+      font-weight: 400;
+      line-height: 0.95;
+      letter-spacing: 0.04em;
+      margin-inline-end: -0.04em;
+      font-variant-numeric: lining-nums;
 
-      background: linear-gradient(
-        180deg,
-        var(--yellow-50) 0%,
-        var(--yellow-300) 46%,
-        var(--orange-700) 50%,
-        var(--yellow-200) 72%,
-        var(--yellow-500) 100%
-      );
+      background:
+        linear-gradient(
+            100deg,
+            transparent 35%,
+            color-mix(in srgb, var(--shade-10) 90%, transparent) 50%,
+            transparent 65%
+          )
+          no-repeat,
+        linear-gradient(
+          180deg,
+          var(--shade-10) 0%,
+          var(--blue-50) 45%,
+          var(--shade-200) 100%
+        );
+      background-size:
+        300% 100%,
+        100% 100%;
+      background-position:
+        150% 0,
+        0 0;
       background-clip: text;
       color: transparent;
 
-      filter: blur(0) drop-shadow(0 var(--ni-2) 0 var(--orange-900))
-        drop-shadow(
-          0 0 var(--ni-24)
-            color-mix(in srgb, var(--yellow-400) 50%, transparent)
-        );
+      filter: drop-shadow(
+        0 0 var(--ni-32) color-mix(in srgb, var(--blue-200) 25%, transparent)
+      );
 
-      animation: greeting-zoom 900ms cubic-bezier(0.34, 1.56, 0.64, 1) 700ms
-        backwards;
+      animation:
+        year-reveal 1400ms cubic-bezier(0.22, 1, 0.36, 1) 600ms backwards,
+        year-sheen 1600ms ease-in-out 3400ms both;
     }
 
     .greeting-rule {
-      position: relative;
-
-      width: min(80%, var(--ni-240));
-      height: var(--ni-2);
+      width: min(60%, var(--ni-200));
+      height: var(--ni-1);
 
       background: linear-gradient(
         90deg,
         transparent,
-        var(--yellow-400) 15% 44%,
-        transparent 44% 56%,
-        var(--yellow-400) 56% 85%,
+        color-mix(in srgb, var(--shade-10) 55%, transparent) 50%,
         transparent
       );
+      transform-origin: center;
 
-      animation: greeting-rise 600ms ease-out 1000ms both;
-
-      &::after {
-        content: "";
-
-        position: absolute;
-        top: 50%;
-        left: 50%;
-
-        width: var(--ni-10);
-        height: var(--ni-10);
-
-        border: var(--ni-2) solid var(--yellow-400);
-        transform: translate(-50%, -50%) rotate(45deg);
-      }
+      animation: rule-draw 1000ms cubic-bezier(0.22, 1, 0.36, 1) 1000ms both;
     }
 
     &:dir(rtl) .greeting-title,
+    &:dir(rtl) .greeting-glow,
     &:dir(rtl) .greeting-signoff {
       letter-spacing: normal;
     }
   }
 
-  @keyframes greeting-zoom {
+  @keyframes year-reveal {
     from {
       opacity: 0;
-      transform: scale(2.4);
-      filter: blur(var(--ni-12))
-        drop-shadow(
-          0 0 0 color-mix(in srgb, var(--orange-900), transparent 100%)
-        )
-        drop-shadow(
-          0 0 0 color-mix(in srgb, var(--yellow-400), transparent 100%)
-        );
+      scale: 1.06;
+      translate: 0 var(--ni-8);
+    }
+  }
+
+  @keyframes year-sheen {
+    to {
+      background-position:
+        -50% 0,
+        0 0;
+    }
+  }
+
+  @keyframes rule-draw {
+    from {
+      opacity: 0;
+      scale: 0 1;
     }
   }
 
@@ -419,6 +478,12 @@
         drop-shadow(
           0 0 0 color-mix(in srgb, var(--title-glow), transparent 100%)
         );
+    }
+  }
+
+  @keyframes glow-in {
+    from {
+      opacity: 0;
     }
   }
 
@@ -463,6 +528,7 @@
   @media (prefers-reduced-motion: reduce) {
     .trakt-seasonal-greeting .greeting-year,
     .trakt-seasonal-greeting .greeting-title,
+    .trakt-seasonal-greeting .greeting-glow,
     .trakt-seasonal-greeting .greeting-text,
     .trakt-seasonal-greeting .greeting-signoff,
     .trakt-seasonal-greeting .greeting-banner,

@@ -17,7 +17,12 @@ describe('BaseSplashscreen', () => {
     expect(HTMLElement.prototype.getAnimations).toBeUndefined();
 
     render(BaseSplashscreen, {
-      props: { children, hasSplashScreen: true, onDismiss: vi.fn() },
+      props: {
+        children,
+        hasSplashScreen: true,
+        onDismiss: vi.fn(),
+        closeColor: 'default',
+      },
     });
     await delay(time.seconds(0.1));
     expect(document.documentElement.hasAttribute('data-seasonal-cover')).toBe(

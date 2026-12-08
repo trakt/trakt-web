@@ -1,220 +1,288 @@
-<script lang="ts" module>
-  const CENTER = 100;
+<script lang="ts">
+  import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
+  import clockUrl from "./assets/new-year-clock.webp";
 
-  const toPoint = (angle: number, radius: number) => {
-    const radians = ((angle - 90) * Math.PI) / 180;
-    return `${CENTER + radius * Math.cos(radians)} ${CENTER + radius * Math.sin(radians)}`;
+  const RING = "M56 38.95A27.5 27.5 0 1 1 36.19 3.2";
+  const LONG_STROKE = "M29.92 34.75L53.89 6.17";
+  const SHORT_STROKE = "M16.93 27.11L35.82 42.96";
+  const BACK_STROKE = "M56.69 18.31L42.49 35.24";
+  const TICK_STROKE = "M26.88 22.41L23.36 19.45";
+
+  const collapsed = (stroke: string) => {
+    const start = stroke.slice(1, stroke.indexOf("L"));
+    return `M${start}L${start}`;
   };
 
-  const polygon = (sides: number, radius: number, offset: number) =>
-    `M${Array.from({ length: sides }, (_, index) =>
-      toPoint(offset + (index * 360) / sides, radius),
-    ).join("L")}Z`;
-
-  const fan = Array.from({ length: 36 }, (_, index) => {
-    const angle = index * 10;
-    return `M${toPoint(angle - 1.6, 90)}L${toPoint(angle, 112 + (index % 3 === 0 ? 14 : 0))}L${toPoint(angle + 1.6, 90)}Z`;
-  }).join("");
-
-  const steps = [0, 90, 180, 270]
-    .map(
-      (angle) =>
-        `M${toPoint(angle - 9, 86)}L${toPoint(angle - 9, 92)}L${toPoint(angle - 5, 92)}L${toPoint(angle - 5, 97)}L${toPoint(angle + 5, 97)}L${toPoint(angle + 5, 92)}L${toPoint(angle + 9, 92)}L${toPoint(angle + 9, 86)}Z`,
-    )
-    .join("");
-
-  const diamonds = [45, 135, 225, 315]
-    .map(
-      (angle) =>
-        `M${toPoint(angle, 80)}L${toPoint(angle + 4, 88)}L${toPoint(angle, 96)}L${toPoint(angle - 4, 88)}Z`,
-    )
-    .join("");
-
-  const outerFrame = polygon(8, 86, 22.5);
-  const innerFrame = polygon(8, 79, 22.5);
-</script>
-
-<script lang="ts">
-  import LogoMarkCircle from "$lib/components/logo/LogoMarkCircle.svelte";
-
   const uid = $props.id();
+  const isReducedMotion = useMedia(WellKnownMediaQuery.reducedMotion);
 </script>
 
 <div class="trakt-new-year-medallion">
-  <svg class="medallion-art" viewBox="0 0 200 200" aria-hidden="true">
-    <defs>
-      <linearGradient id="{uid}-gold" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" class="gold-light" />
-        <stop offset="0.3" class="gold-mid" />
-        <stop offset="0.5" class="gold-dark" />
-        <stop offset="0.72" class="gold-light" />
-        <stop offset="1" class="gold-deep" />
-      </linearGradient>
-      <radialGradient id="{uid}-night" cx="0.5" cy="0.4" r="0.6">
-        <stop offset="0" class="night-light" />
-        <stop offset="1" class="night-dark" />
-      </radialGradient>
-    </defs>
+  <div class="medallion-clock">
+    <img class="clock-face" src={clockUrl} alt="" draggable="false" />
 
-    <path class="medallion-fan" d={fan} fill="url(#{uid}-gold)" />
+    <div class="clock-dial">
+      <span class="clock-strike"></span>
 
-    <path class="medallion-plate" d={outerFrame} />
-    <path class="medallion-frame" d={outerFrame} stroke="url(#{uid}-gold)" />
-    <path
-      class="medallion-frame is-thin"
-      d={innerFrame}
-      stroke="url(#{uid}-gold)"
-    />
-    <path d={steps} fill="url(#{uid}-gold)" />
-    <path d={diamonds} fill="url(#{uid}-gold)" />
+      <svg class="clock-mark" viewBox="-4 -4 68 68" aria-hidden="true">
+        <defs>
+          <linearGradient
+            id="{uid}-chrome"
+            gradientUnits="userSpaceOnUse"
+            x1="4"
+            y1="0"
+            x2="34"
+            y2="60"
+          >
+            <stop class="chrome-highlight" offset="0" />
+            <stop class="chrome-bright" offset="0.45" />
+            <stop class="chrome-light" offset="1" />
+          </linearGradient>
+        </defs>
 
-    <circle
-      class="medallion-disc"
-      cx="100"
-      cy="100"
-      r="66"
-      fill="url(#{uid}-night)"
-    />
-    <circle
-      class="medallion-ring"
-      cx="100"
-      cy="100"
-      r="66"
-      stroke="url(#{uid}-gold)"
-    />
-    <circle class="medallion-dots" cx="100" cy="100" r="59" />
-  </svg>
+        {#if $isReducedMotion}
+          <g stroke="url(#{uid}-chrome)">
+            <path d={RING} />
+            <path d={LONG_STROKE} />
+            <path d={SHORT_STROKE} />
+            <path d={BACK_STROKE} />
+            <path d={TICK_STROKE} />
+          </g>
+        {:else}
+          <g stroke="url(#{uid}-chrome)">
+            <path class="mark-ring" pathLength="1" d={RING} opacity="0">
+              <set attributeName="opacity" to="1" begin="3.1s" fill="freeze" />
+              <animate
+                attributeName="stroke-dashoffset"
+                from="1.05"
+                to="0"
+                begin="3.1s"
+                dur="0.9s"
+                calcMode="spline"
+                keySplines="0.65 0 0.35 1"
+                fill="freeze"
+              />
+            </path>
 
-  <div class="medallion-sheen"></div>
+            <g>
+              <path d="M30 34L30 -2" stroke-width="3.4">
+                <animate
+                  attributeName="stroke-width"
+                  to="6.4"
+                  begin="2.6s"
+                  dur="0.7s"
+                  calcMode="spline"
+                  keySplines="0.65 0 0.35 1"
+                  fill="freeze"
+                />
+                <animate
+                  attributeName="d"
+                  to={SHORT_STROKE}
+                  begin="2.6s"
+                  dur="0.7s"
+                  calcMode="spline"
+                  keySplines="0.65 0 0.35 1"
+                  fill="freeze"
+                />
+              </path>
+            </g>
 
-  <div class="medallion-mark"><LogoMarkCircle /></div>
+            <g transform="rotate(-90 30 30)">
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                values="-90 30 30; 0 30 30"
+                begin="0.8s"
+                dur="1.6s"
+                calcMode="spline"
+                keySplines="0.45 0 0.2 1"
+                fill="freeze"
+              />
+              <path d="M30 37L30 -20" stroke-width="2">
+                <animate
+                  attributeName="stroke-width"
+                  to="6.4"
+                  begin="2.6s"
+                  dur="0.7s"
+                  calcMode="spline"
+                  keySplines="0.65 0 0.35 1"
+                  fill="freeze"
+                />
+                <animate
+                  attributeName="d"
+                  to={LONG_STROKE}
+                  begin="2.6s"
+                  dur="0.7s"
+                  calcMode="spline"
+                  keySplines="0.65 0 0.35 1"
+                  fill="freeze"
+                />
+              </path>
+            </g>
+
+            <circle
+              class="hand-cap"
+              cx="30"
+              cy="30"
+              r="3.2"
+              fill="url(#{uid}-chrome)"
+              stroke="none"
+            >
+              <animate
+                attributeName="r"
+                to="0"
+                begin="2.6s"
+                dur="0.5s"
+                calcMode="spline"
+                keySplines="0.65 0 0.35 1"
+                fill="freeze"
+              />
+            </circle>
+
+            <path d={collapsed(BACK_STROKE)} opacity="0">
+              <set attributeName="opacity" to="1" begin="3.05s" fill="freeze" />
+              <animate
+                attributeName="d"
+                to={BACK_STROKE}
+                begin="3.05s"
+                dur="0.45s"
+                calcMode="spline"
+                keySplines="0.2 0.7 0.2 1"
+                fill="freeze"
+              />
+            </path>
+            <path d={collapsed(TICK_STROKE)} opacity="0">
+              <set attributeName="opacity" to="1" begin="3.2s" fill="freeze" />
+              <animate
+                attributeName="d"
+                to={TICK_STROKE}
+                begin="3.2s"
+                dur="0.35s"
+                calcMode="spline"
+                keySplines="0.2 0.7 0.2 1"
+                fill="freeze"
+              />
+            </path>
+          </g>
+        {/if}
+      </svg>
+    </div>
+  </div>
 </div>
 
 <style>
   .trakt-new-year-medallion {
+    --clock-size: calc(var(--centerpiece-size) * 1.1);
+
     position: relative;
     width: 100%;
     height: 100%;
 
-    .medallion-art {
+    .medallion-clock {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+
+      width: var(--clock-size);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+    }
+
+    .clock-face {
       display: block;
       width: 100%;
       height: 100%;
-      overflow: visible;
 
-      filter: drop-shadow(
-        0 0 var(--ni-16) color-mix(in srgb, var(--yellow-400) 45%, transparent)
-      );
+      user-select: none;
+      pointer-events: none;
     }
 
-    .gold-light {
-      stop-color: var(--yellow-100);
-    }
-
-    .gold-mid {
-      stop-color: var(--yellow-400);
-    }
-
-    .gold-dark {
-      stop-color: var(--orange-600);
-    }
-
-    .gold-deep {
-      stop-color: var(--orange-700);
-    }
-
-    .night-light {
-      stop-color: var(--purple-800);
-    }
-
-    .night-dark {
-      stop-color: var(--purple-1000);
-    }
-
-    .medallion-fan {
-      opacity: 0.75;
-      transform-origin: 100px 100px;
-      animation: medallion-fan-spin 80s linear infinite;
-    }
-
-    .medallion-plate {
-      fill: var(--purple-950);
-    }
-
-    .medallion-frame {
-      fill: none;
-      stroke-width: 3.5;
-      stroke-linejoin: miter;
-
-      &.is-thin {
-        stroke-width: 1.2;
-      }
-    }
-
-    .medallion-ring {
-      fill: none;
-      stroke-width: 3;
-    }
-
-    .medallion-dots {
-      fill: none;
-      stroke: var(--yellow-300);
-      stroke-width: 1.6;
-      stroke-linecap: round;
-      stroke-dasharray: 0 6.18;
-    }
-
-    .medallion-sheen {
+    .clock-dial {
       position: absolute;
-      inset: 17%;
+      top: 50%;
+      left: 50%;
+
+      width: 100%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+    }
+
+    .clock-strike {
+      position: absolute;
+      inset: -12%;
 
       border-radius: 50%;
-      background: linear-gradient(
-        115deg,
-        transparent 35%,
-        color-mix(in srgb, var(--yellow-50) 35%, transparent) 50%,
-        transparent 65%
+      background: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--yellow-50) 24%, transparent) 0%,
+        color-mix(in srgb, var(--yellow-200) 8%, transparent) 40%,
+        transparent 68%
       );
-      background-size: 300% 100%;
       mix-blend-mode: screen;
+      pointer-events: none;
 
-      animation: medallion-sheen 4.5s ease-in-out 1.6s infinite both;
+      opacity: 0;
+      animation: strike-flash 1100ms ease-out 2400ms both;
     }
 
-    .medallion-mark {
+    .clock-mark {
       position: absolute;
-      inset: 26%;
-      --circle-mark-fill: var(--yellow-200);
+      top: 50%;
+      left: 50%;
 
-      filter: drop-shadow(0 var(--ni-2) 0 var(--orange-800))
-        drop-shadow(0 0 var(--ni-8) var(--yellow-400));
+      width: 54%;
+      height: 54%;
+      transform: translate(-50%, -50%);
 
-      :global(svg) {
-        width: 100%;
-        height: 100%;
+      overflow: visible;
+      filter: drop-shadow(
+        0 calc(var(--clock-size) * 0.006) calc(var(--clock-size) * 0.012)
+          color-mix(in srgb, var(--shade-1000) 75%, transparent)
+      );
+
+      g {
+        fill: none;
+        stroke-width: 6.4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .mark-ring {
+        stroke-dasharray: 1 1.1;
+        stroke-dashoffset: 1.05;
+      }
+
+      .chrome-highlight {
+        stop-color: var(--shade-50);
+      }
+
+      .chrome-bright {
+        stop-color: var(--shade-80);
+      }
+
+      .chrome-light {
+        stop-color: var(--shade-200);
       }
     }
   }
 
-  @keyframes medallion-fan-spin {
-    to {
-      transform: rotate(360deg);
+  @keyframes strike-flash {
+    0% {
+      opacity: 0;
+      scale: 0.7;
     }
-  }
-
-  @keyframes medallion-sheen {
-    0%,
-    55% {
-      background-position: 100% 0;
+    30% {
+      opacity: 1;
+      scale: 0.95;
     }
     100% {
-      background-position: 0 0;
+      opacity: 0;
+      scale: 1.15;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .trakt-new-year-medallion .medallion-fan,
-    .trakt-new-year-medallion .medallion-sheen {
+    .trakt-new-year-medallion .clock-strike {
       animation: none;
     }
   }

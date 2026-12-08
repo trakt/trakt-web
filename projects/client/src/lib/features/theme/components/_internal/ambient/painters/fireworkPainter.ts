@@ -1,127 +1,81 @@
+import { time } from '$lib/utils/timing/time.ts';
 import type { Particle } from '../Particle.ts';
 import type { ParticlePainter } from '../ParticlePainter.ts';
+import { fireworkBurst } from './fireworkBurst.ts';
 import { pickColor } from './pickColor.ts';
-
-type Spark = {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-};
 
 type Firework = Particle & {
   targetY: number;
   speed: number;
-  delay: number;
-  sparks: Spark[];
-  life: number;
+  launchAt: number;
+  power: number;
   color: string;
+  burst: ReturnType<typeof fireworkBurst.create> | null;
 };
 
-const SPARK_COUNT = 36;
-const BURST_LIFE = 90;
-const GRAVITY = 0.035;
-const DRAG = 0.975;
+const MIDNIGHT = time.seconds(2.5);
 
-function burst(x: number, y: number): Spark[] {
-  return Array.from({ length: SPARK_COUNT }, (_, index) => {
-    const angle = (index / SPARK_COUNT) * Math.PI * 2;
-    const power = Math.random() * 1.2 + 2;
-
-    return {
-      x,
-      y,
-      vx: Math.cos(angle) * power,
-      vy: Math.sin(angle) * power,
-    };
-  });
+function drawRocket(ctx: CanvasRenderingContext2D, firework: Firework) {
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.globalAlpha = 0.6;
+  ctx.strokeStyle = firework.color;
+  ctx.lineWidth = 1.4;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(firework.x, firework.y);
+  ctx.lineTo(firework.x, firework.y + firework.speed * 7);
+  ctx.stroke();
+  ctx.restore();
 }
 
 export const fireworkPainter: ParticlePainter<Firework> = {
-  areaPerParticle: 160000,
-  maxCount: 6,
+  areaPerParticle: 180000,
+  maxCount: 5,
   colorTokens: [
     '--purple-200',
     '--purple-300',
     '--yellow-200',
+    '--red-200',
+    '--blue-100',
     '--color-seasonal-snow',
   ],
   create: ({ bounds, colors, isInitial }) => ({
     x: bounds.width * (Math.random() * 0.8 + 0.1),
     y: bounds.height,
-    targetY: bounds.height * (Math.random() * 0.35 + 0.1),
-    speed: Math.random() * 2 + 6,
-    delay: Math.round(Math.random() * (isInitial ? 160 : 90)),
-    sparks: [],
-    life: BURST_LIFE,
+    targetY: bounds.height * (Math.random() * 0.32 + 0.08),
+    speed: Math.random() * 2 + 6.5,
+    launchAt:
+      performance.now() +
+      (isInitial
+        ? MIDNIGHT + Math.random() * time.seconds(2.5)
+        : Math.random() * time.seconds(1.7)),
+    power: Math.random() < 0.3 ? 3 + Math.random() * 0.6 : 1.8 + Math.random(),
     color: pickColor(colors),
+    burst: null,
   }),
   step: (firework) => {
-    if (firework.delay > 0) {
-      firework.delay -= 1;
-      return true;
+    if (performance.now() < firework.launchAt) return true;
+
+    if (firework.burst) return fireworkBurst.step(firework.burst);
+
+    firework.y -= firework.speed;
+    firework.speed = Math.max(firework.speed * 0.985, 2.4);
+
+    if (firework.y <= firework.targetY) {
+      firework.burst = fireworkBurst.create(firework);
     }
 
-    if (firework.sparks.length === 0 && firework.y > firework.targetY) {
-      firework.y -= firework.speed;
-      firework.speed = Math.max(firework.speed * 0.985, 2.4);
-
-      if (firework.y <= firework.targetY) {
-        firework.sparks = burst(firework.x, firework.y);
-      }
-
-      return true;
-    }
-
-    firework.sparks.forEach((spark) => {
-      spark.vx *= DRAG;
-      spark.vy = spark.vy * DRAG + GRAVITY;
-      spark.x += spark.vx;
-      spark.y += spark.vy;
-    });
-    firework.life -= 1;
-
-    return firework.life > 0;
+    return true;
   },
   draw: (ctx, firework) => {
-    if (firework.delay > 0) return;
+    if (performance.now() < firework.launchAt) return;
 
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-    ctx.fillStyle = firework.color;
-    ctx.strokeStyle = firework.color;
-
-    if (firework.sparks.length === 0) {
-      ctx.globalAlpha = 0.9;
-      ctx.lineWidth = 2;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(firework.x, firework.y);
-      ctx.lineTo(firework.x, firework.y + firework.speed * 4);
-      ctx.stroke();
-      ctx.restore();
+    if (firework.burst) {
+      fireworkBurst.draw(ctx, firework.burst);
       return;
     }
 
-    const fade = firework.life / BURST_LIFE;
-    ctx.globalAlpha = fade;
-    ctx.lineWidth = 1.6;
-    ctx.lineCap = 'round';
-
-    firework.sparks.forEach((spark) => {
-      ctx.beginPath();
-      ctx.moveTo(spark.x, spark.y);
-      ctx.lineTo(spark.x - spark.vx * 3, spark.y - spark.vy * 3);
-      ctx.stroke();
-    });
-
-    if (fade > 0.85) {
-      ctx.globalAlpha = (fade - 0.85) / 0.15;
-      ctx.beginPath();
-      ctx.arc(firework.x, firework.y, 18, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    ctx.restore();
+    drawRocket(ctx, firework);
   },
 };
