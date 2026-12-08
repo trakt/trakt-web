@@ -48,7 +48,7 @@
     align-items: center;
     gap: var(--gap-xs);
 
-    padding: var(--gap-xs) var(--gap-s);
+    padding: var(--gap-xs) var(--gap-m);
 
     border-block-start: var(--ni-1) solid
       color-mix(in srgb, var(--purple-500) 22%, transparent);

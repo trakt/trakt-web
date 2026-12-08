@@ -174,6 +174,10 @@
         align-self: stretch;
         overflow-y: auto;
       }
+
+      .social-hub-detail {
+        padding: var(--gap-xs) var(--gap-s) var(--gap-m);
+      }
     }
   }
 </style>

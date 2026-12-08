@@ -63,13 +63,14 @@
       overflow: hidden;
       border-radius: var(--border-radius-l);
       background-color: var(--color-card-background);
+      box-shadow: var(--shadow-base);
 
       .card-main {
         display: flex;
         align-items: center;
         gap: var(--gap-m);
 
-        padding: var(--gap-s);
+        padding: var(--gap-m);
       }
 
       .card-text {
@@ -84,7 +85,7 @@
         align-items: center;
         gap: var(--gap-xs);
 
-        padding: var(--gap-xs) var(--gap-s);
+        padding: var(--gap-xs) var(--gap-m);
       }
     }
   }
