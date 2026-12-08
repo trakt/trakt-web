@@ -1,3 +1,4 @@
+import { page } from '$app/state';
 import { DRAWER_VIEW_PARAM } from '$lib/components/drawer/constants/index.ts';
 import { drawerNavigation } from '$lib/components/drawer/drawerNavigation.ts';
 
@@ -20,6 +21,11 @@ export function todayStoryNavigation(searchParams?: URLSearchParams) {
       navigation.buildDrawerLink(TODAY_STORY_VIEW, {
         [TODAY_STORY_PARAM]: storyKey,
       }),
+    storyUrl: (storyKey: string) => {
+      const url = new URL(page.url);
+      url.searchParams.set(TODAY_STORY_PARAM, storyKey);
+      return url;
+    },
     close: navigation.close,
   };
 }

@@ -10,6 +10,7 @@ import userEvent from '@testing-library/user-event';
 import { buildFriendAction } from '$test/beds/today/buildFriendAction.ts';
 import { setAuthorization } from '$test/beds/store/renderStore.ts';
 import { createStateValue } from '$test/beds/svelte/createStateValue.svelte.ts';
+import { goto } from '$app/navigation';
 import { tick } from 'svelte';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import TodayStoryViewer from './TodayStoryViewer.svelte';
@@ -76,6 +77,16 @@ describe('TodayStoryViewer', () => {
     expect(
       screen.getByRole('dialog', { name: ShowSiloMappedMock.title }),
     ).toBeInTheDocument();
+  });
+
+  it('should keep the current story in the url while moving on', async () => {
+    await renderViewer(null);
+    const silo = assertDefined(groups.at(1));
+
+    await tap('Next story');
+
+    const url = new URL(String(vi.mocked(goto).mock.lastCall?.at(0)));
+    expect(url.searchParams.get('story')).toBe(silo.key);
   });
 
   it('should go back to the previous title', async () => {
