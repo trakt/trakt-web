@@ -8,12 +8,20 @@
 
   const ASSET_WAIT_LIMIT = time.seconds(4);
 
-  const preloadAssets = (themeId: SeasonalThemeId) =>
-    themeId === "halloween"
-      ? import("./_internal/halloween/preloadHalloweenAssets.ts").then(
+  const preloadAssets = (themeId: SeasonalThemeId) => {
+    switch (themeId) {
+      case "halloween":
+        return import("./_internal/halloween/preloadHalloweenAssets.ts").then(
           ({ preloadHalloweenAssets }) => preloadHalloweenAssets(),
-        )
-      : Promise.resolve();
+        );
+      case "christmas":
+        return import("./_internal/christmas/preloadChristmasAssets.ts").then(
+          ({ preloadChristmasAssets }) => preloadChristmasAssets(),
+        );
+      default:
+        return Promise.resolve();
+    }
+  };
 
   const loadSplash = (themeId: SeasonalThemeId) =>
     Promise.all([
