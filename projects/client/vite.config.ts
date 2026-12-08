@@ -43,13 +43,7 @@ const GIT_COMMIT_HASH = getGitCommitHash();
 
 const MONOREPO_ROOT = findGitRoot(import.meta.dirname);
 
-const TRAKT_TARGET_ENVIRONMENT = (() => {
-  if (process.env.IS_STAGING) {
-    return Environment.staging;
-  }
-
-  return Environment.production;
-})();
+const TRAKT_TARGET_ENVIRONMENT = Environment.production;
 
 const TRAKT_API_PROXY_TARGET = process.env.IS_LOCAL
   ? 'http://localhost:8787'

@@ -27,14 +27,13 @@
   const { track } = useTrack(AnalyticsEvent.CalendarFeed);
   const { notify } = useActionToast();
 
-  const origin = calendarFeedOrigin(TRAKT_TARGET_ENVIRONMENT);
 
   const feedUrl = $derived.by(() => {
     const token = $user.token;
     if (!token) return null;
 
     return toCalendarFeedUrl({
-      origin,
+      origin: calendarFeedOrigin,
       token,
       mode: $mode,
       episodeType: $episodeType,
