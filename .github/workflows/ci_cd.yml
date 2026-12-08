@@ -109,6 +109,28 @@ jobs:
         working-directory: projects/client
         run: 'bun run i18n:check'
 
+  lint:
+    needs: files-changed
+    if: ${{
+      needs.files-changed.outputs.client_source == 'true' ||
+      needs.files-changed.outputs.workflows == 'true'
+      }}
+    name: The Lint Roller (ESLint)
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ci-lint-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - name: Secure the Evidence aka Checkout Code
+        uses: actions/checkout@v5
+
+      - name: Setup Bun Environment
+        uses: ./.github/actions/setup-bun
+
+      - name: Roll the Lint aka ESLint
+        working-directory: projects/client
+        run: 'bun run lint'
+
   test:
     needs: files-changed
     if: ${{
