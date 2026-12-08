@@ -136,11 +136,13 @@
   };
 
   const updatePointers = (ptrs: PointerMap, action: PointerAction): PointerMap => {
-    const next = new Map(ptrs);
-    if (action.type === "remove") next.delete(action.id);
-    else if (action.type === "down") next.set(action.id, action.pos);
-    else if (next.has(action.id)) next.set(action.id, action.pos);
-    return next as PointerMap;
+    if (action.type === "remove") {
+      return new Map([...ptrs].filter(([id]) => id !== action.id));
+    }
+    if (action.type === "down" || ptrs.has(action.id)) {
+      return new Map([...ptrs, [action.id, action.pos] as const]);
+    }
+    return new Map(ptrs);
   };
 
   const toCropEvent = ([prev, curr]: [PointerMap, PointerMap]): CropEvent => {

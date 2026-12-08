@@ -104,7 +104,7 @@
       </p>
 
       <div class="metric-list">
-        {#each metrics as [label, value]}
+        {#each metrics as [label, value] (label)}
           <div class="metric-row">
             <span class="secondary">{label}</span>
             <span class="bold">{value}</span>
@@ -118,7 +118,7 @@
 {#if activeDrawer === "large"}
   <Drawer onClose={closeDrawer} title="Watch activity" size="large">
     <div class="drawer-content">
-      {#each activityItems as item}
+      {#each activityItems as item (item)}
         <article class="activity-row">
           <span class="activity-marker"></span>
           <div>
@@ -161,7 +161,7 @@
     </div>
 
     <div class="drawer-content">
-      {#each overlayItems as item}
+      {#each overlayItems as item (item.title)}
         <article class="season-row">
           <h3>{item.title}</h3>
           <p class="secondary">{item.subtitle}</p>

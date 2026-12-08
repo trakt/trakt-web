@@ -14,7 +14,6 @@ export function calendarViewParam(searchParams: URLSearchParams) {
     setView: (view: CalendarView) => {
       const url = new URL(globalThis.location.href);
       url.searchParams.set(VIEW_PARAM, view);
-      // eslint-disable-next-line svelte/no-navigation-without-resolve -- resolve() only maps route ids; this replaces the query of the current page
       goto(url, { replaceState: true, noScroll: true, keepFocus: true });
     },
   };

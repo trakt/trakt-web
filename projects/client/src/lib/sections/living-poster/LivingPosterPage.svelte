@@ -31,7 +31,6 @@
   const onkeydown = (event: KeyboardEvent) => {
     if (event.key !== "Escape") return;
 
-    // eslint-disable-next-line svelte/no-navigation-without-resolve
     goto(closeHref);
   };
 

@@ -33,7 +33,6 @@
       onConfirm: () => {
         onreset();
         if (nav.to) {
-          // eslint-disable-next-line svelte/no-navigation-without-resolve
           goto(nav.to.url);
         }
       },

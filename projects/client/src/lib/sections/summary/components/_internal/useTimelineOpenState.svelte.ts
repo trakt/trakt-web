@@ -1,3 +1,5 @@
+import { SvelteMap } from 'svelte/reactivity';
+
 type TimelineEntry = { key: string };
 
 type UseTimelineOpenStateProps<Entry extends TimelineEntry> = {
@@ -9,7 +11,7 @@ export function useTimelineOpenState<Entry extends TimelineEntry>({
   entries,
   isLocked = () => false,
 }: UseTimelineOpenStateProps<Entry>) {
-  let toggled = $state(new Map<string, boolean>());
+  const toggled = new SvelteMap<string, boolean>();
 
   const latestKey = $derived(entries().at(-1)?.key);
   const isOpen = (entry: Entry) =>
@@ -21,11 +23,12 @@ export function useTimelineOpenState<Entry extends TimelineEntry>({
   );
 
   function onValueChange(next: ReadonlyArray<string>) {
-    toggled = new Map(entries().map(({ key }) => [key, next.includes(key)]));
+    toggled.clear();
+    entries().forEach(({ key }) => toggled.set(key, next.includes(key)));
   }
 
   function open(key: string) {
-    toggled = new Map([...toggled, [key, true]]);
+    toggled.set(key, true);
   }
 
   return {

@@ -38,7 +38,6 @@
   );
 
   const onSeasonChange = (value: string) => {
-    // eslint-disable-next-line svelte/no-navigation-without-resolve
     goto(buildUrl(Number(value)), { noScroll: true });
   };
 </script>

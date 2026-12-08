@@ -20,7 +20,7 @@
     focusable={false}
     href={video.url}
     target="_blank"
-    onclick={(ev) => {
+    onclick={() => {
       track({ slug, type: video.type });
     }}
   >

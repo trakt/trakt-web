@@ -1,6 +1,7 @@
 import { page } from '$app/state';
 import { replaceDrawerUrl } from '$lib/components/drawer/replaceDrawerUrl.ts';
 import { TAB_PARAM } from '$lib/sections/summary/constants.ts';
+import { SvelteURL } from 'svelte/reactivity';
 
 type UseDrawerTabProps<Tab extends string> = {
   parse: (value: string | null) => Tab;
@@ -18,7 +19,7 @@ export function useDrawerTab<Tab extends string>({
     activeTab = tab;
     onChange(tab);
 
-    const url = new URL(page.url);
+    const url = new SvelteURL(page.url);
     url.searchParams.set(TAB_PARAM, value);
     replaceDrawerUrl(url, { keepFocus: true });
   }

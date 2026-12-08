@@ -78,7 +78,6 @@
       url.searchParams.delete(VIEW_PARAM);
     }
 
-    // eslint-disable-next-line svelte/no-navigation-without-resolve
     goto(url, { replaceState: true, keepFocus: true, noScroll: true });
   };
 </script>

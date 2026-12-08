@@ -42,10 +42,16 @@
 
   const promotedKeys = $derived(new Set(promotedItems.map(({ key }) => key)));
 
-  const uniqueItems = $derived.by(() => {
-    const seenKeys = new Set<string>(promotedKeys);
-    return items.filter(({ key }) => !seenKeys.has(key) && seenKeys.add(key));
-  });
+  const firstIndexByKey = $derived(
+    new Map(items.map(({ key }, index) => [key, index] as const).reverse()),
+  );
+
+  const uniqueItems = $derived(
+    items.filter(
+      ({ key }, index) =>
+        !promotedKeys.has(key) && firstIndexByKey.get(key) === index,
+    ),
+  );
 
   type ItemGroup = { id: string; key: string; groupItems: T[] };
 

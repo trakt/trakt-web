@@ -25,26 +25,24 @@
 </script>
 
 <YirScene {id} {index} kicker={m.yir_2024_thanks_intro()} title={m.yir_2024_thanks_title()}>
-  {#snippet children()}
-    <div class="yir-thanks-copy" data-reveal style:--d="calc(var(--yir-beat) * 2)">
-      <p>
-        <MessageWithBold
-          message={m.yir_2024_thanks_copy_directed({ year, nextYear: year + 1 })}
-        />
-      </p>
-      <p>{m.yir_2024_thanks_copy_recommend()}</p>
-    </div>
+  <div class="yir-thanks-copy" data-reveal style:--d="calc(var(--yir-beat) * 2)">
+    <p>
+      <MessageWithBold
+        message={m.yir_2024_thanks_copy_directed({ year, nextYear: year + 1 })}
+      />
+    </p>
+    <p>{m.yir_2024_thanks_copy_recommend()}</p>
+  </div>
 
-    <ul class="yir-thanks-posters">
-      {#each posters as entry, position (entry.key)}
-        <li data-reveal style:--d="calc(var(--yir-beat) * {position} * 0.8)" style:--i={position}>
-          <Link href={UrlBuilder.media(entry.type, entry.slug)} color="inherit">
-            <CrossOriginImage src={entry.poster.url.medium} alt={entry.title} />
-          </Link>
-        </li>
-      {/each}
-    </ul>
-  {/snippet}
+  <ul class="yir-thanks-posters">
+    {#each posters as entry, position (entry.key)}
+      <li data-reveal style:--d="calc(var(--yir-beat) * {position} * 0.8)" style:--i={position}>
+        <Link href={UrlBuilder.media(entry.type, entry.slug)} color="inherit">
+          <CrossOriginImage src={entry.poster.url.medium} alt={entry.title} />
+        </Link>
+      </li>
+    {/each}
+  </ul>
 </YirScene>
 
 <style lang="scss">

@@ -79,7 +79,6 @@
     onChange(option.value);
 
     const resolvedHref = (event.currentTarget as HTMLAnchorElement).href;
-    // eslint-disable-next-line svelte/no-navigation-without-resolve
     goto(resolvedHref, {
       replaceState: true,
       keepFocus: true,

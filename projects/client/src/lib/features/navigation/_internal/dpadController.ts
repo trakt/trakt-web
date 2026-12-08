@@ -30,7 +30,7 @@ const handler = ({ ev, enterNavbar, leaveNavbar }: HandlerProps) => {
     case 'ArrowLeft':
     case 'ArrowRight':
       if (isInNavbar()) {
-        ev.key === 'ArrowRight' && leaveNavbar();
+        if (ev.key === 'ArrowRight') leaveNavbar();
         return;
       }
 

@@ -39,7 +39,7 @@
     href={UrlBuilder.people(person.slug)}
     onclick={() => {
       onclick?.(person);
-      source &&
+      if (source)
         track({ source, type: "person", ...(position && { position }) });
     }}
   >

@@ -18,6 +18,7 @@
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
   import { distinctUntilChanged, map } from "rxjs";
   import { onMount } from "svelte";
+  import { SvelteMap } from "svelte/reactivity";
   import { markAsWatchedDrawerStore } from "../markAsWatchedDrawerStore.ts";
   import {
     useMarkAsWatched,
@@ -87,7 +88,7 @@
   );
   const currentSeason = $derived(upNext?.season ?? firstUnfinishedSeason);
 
-  let expandedOverrides = $state<ReadonlyMap<number, boolean>>(new Map());
+  const expandedOverrides = new SvelteMap<number, boolean>();
   let hasUserScrolled = false;
 
   const scrollToSeason = (season: number | Nil) => (list: HTMLElement) => {
@@ -129,7 +130,7 @@
 
   const toggleSeason = (season: number) => {
     const next = !isExpanded(season);
-    expandedOverrides = new Map(expandedOverrides).set(season, next);
+    expandedOverrides.set(season, next);
 
     if (next) {
       track({ source: "watch-state", type: "season" });

@@ -25,13 +25,11 @@
 </script>
 
 <YirScene {id} {index} kicker={m.yir_2026_credits_kicker()} title={m.yir_2024_people_label()}>
-  {#snippet children()}
-    <div class="yir-credits">
-      {#each roles as { type, role } (type)}
-        <YirCreditsColumn {slug} {year} {type} role={role()} />
-      {/each}
-    </div>
-  {/snippet}
+  <div class="yir-credits">
+    {#each roles as { type, role } (type)}
+      <YirCreditsColumn {slug} {year} {type} role={role()} />
+    {/each}
+  </div>
 </YirScene>
 
 <style>

@@ -24,7 +24,7 @@
   </button>
 
   <ul use:scrollObserver>
-    {#each items as item}
+    {#each items as item, index (index)}
       <li>
         {@render item()}
       </li>

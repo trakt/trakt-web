@@ -8,7 +8,6 @@ const DAY_PARAM = 'day';
 function replaceParam(key: string, value: string) {
   const url = new URL(page.url);
   url.searchParams.set(key, value);
-  // eslint-disable-next-line svelte/no-navigation-without-resolve -- resolve() only maps route ids; this replaces the query of the current page
   goto(url, { replaceState: true, noScroll: true, keepFocus: true });
 }
 

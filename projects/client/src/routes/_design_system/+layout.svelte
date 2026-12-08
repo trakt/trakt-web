@@ -35,7 +35,7 @@
 <div class="trakt-design-system-route">
   <div class="trakt-design-system-shell">
     <nav class="trakt-design-system-menu" aria-label="Design system pages">
-      {#each DESIGN_SYSTEM_GROUPS as group}
+      {#each DESIGN_SYSTEM_GROUPS as group (group.id)}
         <div
           class="trakt-design-system-menu-section"
           aria-labelledby={`${group.id}-design-system-section`}
@@ -48,7 +48,7 @@
           </p>
 
           <div class="trakt-design-system-menu-links">
-            {#each group.pages as designSystemPage}
+            {#each group.pages as designSystemPage (designSystemPage.href)}
               <a
                 href={designSystemPage.href}
                 class:is-active={designSystemPage.href === page.url.pathname}

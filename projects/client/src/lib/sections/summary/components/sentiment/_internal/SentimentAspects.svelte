@@ -35,7 +35,7 @@
         <div class="trakt-sentiment-aspects">
           <SentimentIcon {sentiment} />
           <ul>
-            {#each aspects as aspect}
+            {#each aspects as aspect, index (index)}
               <li><p class="capitalize">{aspect}</p></li>
             {/each}
           </ul>

@@ -34,7 +34,7 @@
         message={mainCredit.text}
         href={UrlBuilder.people(mainCredit.key, mainCredit.positions)}
         target="_self"
-      />{#if mainCredit.others?.[0]}{", "}<Link
+      />{#if mainCredit.others?.[0]}, <Link
           href={UrlBuilder.people(
             mainCredit.others[0].key,
             mainCredit.positions,

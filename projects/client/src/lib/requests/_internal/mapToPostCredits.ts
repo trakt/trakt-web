@@ -11,8 +11,8 @@ export function mapToPostCredits(
     return postCredits;
   }
 
-  response.during_credits && postCredits.push('during');
-  response.after_credits && postCredits.push('after');
+  if (response.during_credits) postCredits.push('during');
+  if (response.after_credits) postCredits.push('after');
 
   return postCredits;
 }

@@ -14,22 +14,23 @@
   import NavbarEntryStack from "./NavbarEntryStack.svelte";
   import NavbarHeader from "./NavbarHeader.svelte";
 
-  const { state } = useNavbarState();
+  const { state: navbarState } = useNavbarState();
 
   const { isEditMode } = useEditMode();
 </script>
 
 <div
   class="trakt-navbar-actions"
-  class:is-hidden={$state.mode === "minimal" && !$isEditMode}
-  class:has-actions={Boolean($state.actions) || Boolean($state.contentToggle)}
+  class:is-hidden={$navbarState.mode === "minimal" && !$isEditMode}
+  class:has-actions={Boolean($navbarState.actions) ||
+    Boolean($navbarState.contentToggle)}
   use:trackElementBottom={"--navbar-actions-bottom"}
   use:trackWindowScroll={"trakt-navbar-actions-scroll"}
 >
   <div class="trakt-navbar-actions-left">
     <NavbarHeader />
     {#if !$isEditMode}
-      {@render $state.leadingActions?.()}
+      {@render $navbarState.leadingActions?.()}
     {/if}
   </div>
 
@@ -37,23 +38,23 @@
     {#if $isEditMode}
       <EditModeBar />
     {:else}
-      {#if $state.contentToggle}
-        <NavbarContentToggle surface={$state.contentToggle} />
+      {#if $navbarState.contentToggle}
+        <NavbarContentToggle surface={$navbarState.contentToggle} />
       {/if}
-      {@render $state.actions?.()}
+      {@render $navbarState.actions?.()}
     {/if}
   </div>
 
   <div class="trakt-navbar-actions-right">
     <RenderFor audience="authenticated">
       {#if !$isEditMode}
-        {@render $state.entryLeadingActions?.()}
+        {@render $navbarState.entryLeadingActions?.()}
         <NavbarEntryStack />
-        {@render $state.headerActions?.()}
-        {#if $state.showFilters}
+        {@render $navbarState.headerActions?.()}
+        {#if $navbarState.showFilters}
           <FilterButton
-            isDisabled={!$state.hasFilters}
-            smartListTarget={$state.smartListTarget}
+            isDisabled={!$navbarState.hasFilters}
+            smartListTarget={$navbarState.smartListTarget}
           />
         {/if}
       {/if}
@@ -71,15 +72,15 @@
 
 <div
   class="trakt-navbar-actions-spacer"
-  class:is-hidden={$state.mode === "minimal"}
+  class:is-hidden={$navbarState.mode === "minimal"}
 ></div>
 
-{#if $state.toastActions || $state.contextualActions}
+{#if $navbarState.toastActions || $navbarState.contextualActions}
   <Toast>
-    {#if $state.contextualActions}
-      {@render $state.contextualActions()}
+    {#if $navbarState.contextualActions}
+      {@render $navbarState.contextualActions()}
     {:else}
-      {@render $state.toastActions?.()}
+      {@render $navbarState.toastActions?.()}
     {/if}
   </Toast>
 {/if}

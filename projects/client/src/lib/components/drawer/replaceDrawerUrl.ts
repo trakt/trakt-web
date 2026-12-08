@@ -18,7 +18,6 @@ export function replaceDrawerUrl(
   options: ReplaceDrawerUrlOptions = {},
 ) {
   const replace = (state?: App.PageState) =>
-    // eslint-disable-next-line svelte/no-navigation-without-resolve
     goto(url, { noScroll: true, ...options, replaceState: true, state });
 
   if (!drawerHistoryTrap.isTrapped()) return replace();

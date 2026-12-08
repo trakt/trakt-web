@@ -301,7 +301,6 @@
   function onSourceChange(value: string) {
     const url = new URL(page.url);
     url.searchParams.set("source", value);
-    // eslint-disable-next-line svelte/no-navigation-without-resolve
     goto(url, { replaceState: true, noScroll: true, keepFocus: true });
   }
 

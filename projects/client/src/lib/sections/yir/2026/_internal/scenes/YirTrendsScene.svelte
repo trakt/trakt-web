@@ -36,29 +36,27 @@
     ? m.yir_2024_trends_subtitle_shows({ year })
     : m.yir_2024_trends_subtitle_movies({ year })}
 >
-  {#snippet children()}
-    <ol class="yir-trends">
-      {#each ordered as item, position (item.month)}
-        <li class:is-watched={item.watched} data-reveal style:--d="calc(var(--yir-beat) * {position} * 0.5)">
-          <Link href={UrlBuilder.media(item.entry.type, item.entry.slug)} color="inherit">
-            <span class="yir-trend-month">
-              {toHumanMonth(new Date(year, item.month - 1, 1), languageTag(), "short")}
+  <ol class="yir-trends">
+    {#each ordered as item, position (item.month)}
+      <li class:is-watched={item.watched} data-reveal style:--d="calc(var(--yir-beat) * {position} * 0.5)">
+        <Link href={UrlBuilder.media(item.entry.type, item.entry.slug)} color="inherit">
+          <span class="yir-trend-month">
+            {toHumanMonth(new Date(year, item.month - 1, 1), languageTag(), "short")}
+          </span>
+          <div class="yir-trend-poster">
+            <CrossOriginImage src={item.entry.poster.url.medium} alt="" />
+            <span class="yir-trend-stamp">
+              {item.watched ? m.yir_2024_trend_watched() : m.yir_2026_trend_missed()}
             </span>
-            <div class="yir-trend-poster">
-              <CrossOriginImage src={item.entry.poster.url.medium} alt="" />
-              <span class="yir-trend-stamp">
-                {item.watched ? m.yir_2024_trend_watched() : m.yir_2026_trend_missed()}
-              </span>
-            </div>
-            <span data-hover-line class="yir-trend-title">{item.entry.title}</span>
-            <span class="yir-trend-watchers">
-              {m.yir_2024_trend_watchers({ count: formatNumber(item.watchers) })}
-            </span>
-          </Link>
-        </li>
-      {/each}
-    </ol>
-  {/snippet}
+          </div>
+          <span data-hover-line class="yir-trend-title">{item.entry.title}</span>
+          <span class="yir-trend-watchers">
+            {m.yir_2024_trend_watchers({ count: formatNumber(item.watchers) })}
+          </span>
+        </Link>
+      </li>
+    {/each}
+  </ol>
 </YirScene>
 
 <style lang="scss">

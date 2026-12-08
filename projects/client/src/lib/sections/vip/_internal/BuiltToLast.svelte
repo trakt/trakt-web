@@ -22,7 +22,7 @@
   <div class="trakt-vip-cost-descriptions">
     <p>{m.text_vip_costs()}</p>
     <ul>
-      {#each costDescriptions as description}
+      {#each costDescriptions as description, index (index)}
         <li>{description}</li>
       {/each}
     </ul>

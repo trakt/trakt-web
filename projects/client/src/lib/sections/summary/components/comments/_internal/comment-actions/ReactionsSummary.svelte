@@ -10,7 +10,7 @@
 
 <div class="trakt-reactions-summary">
   <div class="trakt-reaction-emojis">
-    {#each summary.top as reaction, index}
+    {#each summary.top as reaction, index (reaction)}
       <ReactionEmoji
         code={REACTIONS_CODE_MAP[reaction]}
         label={reaction}

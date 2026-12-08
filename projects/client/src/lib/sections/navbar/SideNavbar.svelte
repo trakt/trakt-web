@@ -14,14 +14,14 @@
   import UserMenu from "./components/UserMenu.svelte";
   import { useNavbarState } from "./useNavbarState";
 
-  const { state } = useNavbarState();
+  const { state: navbarState } = useNavbarState();
   const { isCollapsed: storedIsCollapsed, toggle } = useCollapsedSection(
     "side-navbar",
     true,
   );
 
   const isCollapsed = $derived(
-    $state.sidebar?.mode === "fixed" ? true : $storedIsCollapsed,
+    $navbarState.sidebar?.mode === "fixed" ? true : $storedIsCollapsed,
   );
 
   $effect(() => {
@@ -36,7 +36,7 @@
   });
 </script>
 
-{#if $state.mode !== "hidden"}
+{#if $navbarState.mode !== "hidden"}
   <NavbarActions />
 
   <header>
@@ -45,7 +45,7 @@
       data-dpad-navigation={DpadNavigationType.Navbar}
     >
       <div class="trakt-side-navbar-top" class:is-expanded={!isCollapsed}>
-        {#if $state.sidebar?.mode === "fixed"}
+        {#if $navbarState.sidebar?.mode === "fixed"}
           <TraktLogo />
         {:else}
           <button

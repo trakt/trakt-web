@@ -128,7 +128,6 @@
     if (!url) return;
 
     close();
-    // eslint-disable-next-line svelte/no-navigation-without-resolve
     goto(url);
   }
 

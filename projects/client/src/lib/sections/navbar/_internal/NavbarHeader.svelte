@@ -2,11 +2,11 @@
   import CaretLeftIcon from "$lib/components/icons/CaretLeftIcon.svelte";
   import { useNavbarState } from "../useNavbarState";
 
-  const { state } = useNavbarState();
+  const { state: navbarState } = useNavbarState();
 </script>
 
-{#if $state.header?.title}
-  {@const header = $state.header}
+{#if $navbarState.header?.title}
+  {@const header = $navbarState.header}
   <div class="trakt-navbar-header">
     {#snippet titleContent()}
       {#if header?.back}

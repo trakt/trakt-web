@@ -220,12 +220,12 @@
     <h2>Palettes</h2>
 
     <div class="color-groups">
-      {#each paletteGroups as group}
+      {#each paletteGroups as group (group.title)}
         <article class="color-group">
           <h3>{group.title}</h3>
 
           <div class="swatch-grid">
-            {#each group.tokens as color}
+            {#each group.tokens as color (color.token)}
               <div class="swatch" style:--swatch-color={`var(${color.token})`}>
                 <span class="swatch-preview"></span>
                 <span class="bold">{color.name}</span>
@@ -242,12 +242,12 @@
     <h2>Semantic Tokens</h2>
 
     <div class="color-groups semantic-groups">
-      {#each semanticGroups as group}
+      {#each semanticGroups as group (group.title)}
         <article class="color-group">
           <h3>{group.title}</h3>
 
           <div class="swatch-grid semantic-grid">
-            {#each group.tokens as color}
+            {#each group.tokens as color (color.token)}
               <div class="swatch" style:--swatch-color={`var(${color.token})`}>
                 <span class="swatch-preview"></span>
                 <span class="bold">{color.name}</span>

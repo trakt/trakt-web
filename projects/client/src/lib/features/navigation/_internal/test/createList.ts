@@ -11,7 +11,7 @@ export function createList(isEmpty = false) {
   const list = document.createElement('div');
   list.setAttribute('data-dpad-navigation', DpadNavigationType.List);
 
-  !isEmpty && addItemsToList(list);
+  if (!isEmpty) addItemsToList(list);
 
   return list;
 }

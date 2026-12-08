@@ -163,26 +163,24 @@
         ? m.yir_free_split_title_shows()
         : m.yir_free_split_title_movies()}
     >
-      {#snippet children()}
-        <dl class="yir-free-facts" data-reveal>
-          <div>
-            <dt>{m.yir_free_label_episodes()}</dt>
-            <dd>{formatNumber(watched.episodes)}</dd>
-          </div>
-          <div>
-            <dt>{m.month_review_label_shows()}</dt>
-            <dd>{formatNumber(watched.shows)}</dd>
-          </div>
-          <div>
-            <dt>{m.yir_free_label_movie_plays()}</dt>
-            <dd>{formatNumber(moviePlays)}</dd>
-          </div>
-          <div>
-            <dt>{m.month_review_label_movies()}</dt>
-            <dd>{formatNumber(watched.movies)}</dd>
-          </div>
-        </dl>
-      {/snippet}
+      <dl class="yir-free-facts" data-reveal>
+        <div>
+          <dt>{m.yir_free_label_episodes()}</dt>
+          <dd>{formatNumber(watched.episodes)}</dd>
+        </div>
+        <div>
+          <dt>{m.month_review_label_shows()}</dt>
+          <dd>{formatNumber(watched.shows)}</dd>
+        </div>
+        <div>
+          <dt>{m.yir_free_label_movie_plays()}</dt>
+          <dd>{formatNumber(moviePlays)}</dd>
+        </div>
+        <div>
+          <dt>{m.month_review_label_movies()}</dt>
+          <dd>{formatNumber(watched.movies)}</dd>
+        </div>
+      </dl>
     </YirScene>
 
     <YirScene
@@ -191,14 +189,12 @@
       kicker={m.yir_free_top_kicker()}
       title={m.yir_free_top_title()}
     >
-      {#snippet children()}
-        <div class="yir-free-top" data-reveal>
-          <PosterRow titles={topTitles} />
-          {#if unrated.length > 0}
-            <RateNudge titles={unrated} period="year" />
-          {/if}
-        </div>
-      {/snippet}
+      <div class="yir-free-top" data-reveal>
+        <PosterRow titles={topTitles} />
+        {#if unrated.length > 0}
+          <RateNudge titles={unrated} period="year" />
+        {/if}
+      </div>
     </YirScene>
   {/if}
 

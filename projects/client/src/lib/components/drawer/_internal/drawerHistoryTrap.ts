@@ -32,7 +32,6 @@ const keepLatestUrl = async () => {
   if (page.url.href === latestUrl.href) return;
 
   markOwnNavigation(latestUrl);
-  // eslint-disable-next-line svelte/no-navigation-without-resolve
   await goto(latestUrl, {
     replaceState: true,
     noScroll: true,

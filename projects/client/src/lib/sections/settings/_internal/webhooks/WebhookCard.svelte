@@ -78,9 +78,16 @@
   onDestroy(() => clearTimeout(resetTimer));
 </script>
 
+{#snippet noDetails()}{/snippet}
+
 <div class="trakt-webhook-card">
   <SettingsGroupCard>
-    <SettingsGroupRow {title} {description} variant="custom">
+    <SettingsGroupRow
+      {title}
+      {description}
+      variant="custom"
+      children={noDetails}
+    >
       {#snippet icon()}{@render logo()}{/snippet}
       {#snippet tag()}
         <SettingsPill
@@ -91,7 +98,6 @@
               })}
         />
       {/snippet}
-      {#snippet children()}{/snippet}
     </SettingsGroupRow>
     <div class="webhook-field">
       <code class="value small">
