@@ -2720,6 +2720,8 @@
   "text_share_thread_empty": "Intet delt med {name} endnu",
   "text_share_thread_new_count": "{count} nye",
   "text_share_title_received_from": "Fra {names}",
+  "text_share_titles_empty_received_description": "Titler, dine venner deler med dig, vises her",
+  "text_share_titles_empty_received_title": "Intet delt med dig endnu",
   "text_shared_with_you": "Delt med dig",
   "text_show_lore_empty": "Intet at tilføje for denne serie.",
   "text_show_lore_no_spoilers": "Ingen spoilere til denne serie",

@@ -2720,6 +2720,8 @@
   "text_share_thread_empty": "{name}とのシェアはまだありません",
   "text_share_thread_new_count": "{count}件の新着",
   "text_share_title_received_from": "{names}から",
+  "text_share_titles_empty_received_description": "フレンドがあなたに共有した作品がここに表示されます",
+  "text_share_titles_empty_received_title": "まだ何も共有されていません",
   "text_shared_with_you": "あなたと共有済み",
   "text_show_lore_empty": "この作品に関する補足情報はありません。",
   "text_show_lore_no_spoilers": "本作のネタバレなし",

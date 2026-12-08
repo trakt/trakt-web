@@ -2720,6 +2720,8 @@
   "text_share_thread_empty": "Nimic partajat cu {name} încă",
   "text_share_thread_new_count": "{count} noi",
   "text_share_title_received_from": "De la {names}",
+  "text_share_titles_empty_received_description": "Titlurile pe care prietenii le partajează cu tine vor apărea aici",
+  "text_share_titles_empty_received_title": "Nimic partajat cu tine încă",
   "text_shared_with_you": "Partajat cu tine",
   "text_show_lore_empty": "Nimic de adăugat pentru acest serial.",
   "text_show_lore_no_spoilers": "Fără spoilere pentru acest serial",

@@ -2720,6 +2720,8 @@
   "text_share_thread_empty": "Még semmi sincs megosztva vele: {name}",
   "text_share_thread_new_count": "{count} új",
   "text_share_title_received_from": "Feladó: {names}",
+  "text_share_titles_empty_received_description": "A barátaid által veled megosztott címek itt fognak megjelenni",
+  "text_share_titles_empty_received_title": "Még semmi sincs megosztva veled",
   "text_shared_with_you": "Veled megosztva",
   "text_show_lore_empty": "Nincs megjeleníthető tartalom ehhez a sorozathoz.",
   "text_show_lore_no_spoilers": "Nem tartalmaz spoilert ehhez a sorozathoz",

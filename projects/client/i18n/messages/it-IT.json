@@ -2720,6 +2720,8 @@
   "text_share_thread_empty": "Ancora nessuna condivisione con {name}",
   "text_share_thread_new_count": "{count} nuovi",
   "text_share_title_received_from": "Da {names}",
+  "text_share_titles_empty_received_description": "I titoli che i tuoi amici condividono con te appariranno qui",
+  "text_share_titles_empty_received_title": "Ancora nulla condiviso con te",
   "text_shared_with_you": "Condiviso con te",
   "text_show_lore_empty": "Nulla da aggiungere per questa serie.",
   "text_show_lore_no_spoilers": "Nessuno spoiler su questa serie",

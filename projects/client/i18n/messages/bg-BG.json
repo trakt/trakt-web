@@ -2720,6 +2720,8 @@
   "text_share_thread_empty": "Все още няма нищо споделено с {name}",
   "text_share_thread_new_count": "{count} нови",
   "text_share_title_received_from": "От {names}",
+  "text_share_titles_empty_received_description": "Заглавията, които приятелите ви споделят с вас, ще се показват тук",
+  "text_share_titles_empty_received_title": "Все още няма нищо споделено с вас",
   "text_shared_with_you": "Споделено с вас",
   "text_show_lore_empty": "Няма какво да се добави за този сериал.",
   "text_show_lore_no_spoilers": "Без спойлери за този сериал",

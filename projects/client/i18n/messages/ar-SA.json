@@ -2720,6 +2720,8 @@
   "text_share_thread_empty": "لم تتم مشاركة أي شيء مع {name} بعد",
   "text_share_thread_new_count": "{count} جديد",
   "text_share_title_received_from": "من {names}",
+  "text_share_titles_empty_received_description": "ستظهر هنا العناوين التي يشاركها أصدقاؤك معك",
+  "text_share_titles_empty_received_title": "لم تتم مشاركة أي شيء معك بعد",
   "text_shared_with_you": "تمت مشاركتها معك",
   "text_show_lore_empty": "لا يوجد شيء لإضافته لهذا المسلسل.",
   "text_show_lore_no_spoilers": "دون حرق لهذا المسلسل",

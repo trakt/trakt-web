@@ -2720,6 +2720,8 @@
   "text_share_thread_empty": "Belum ada yang dibagikan dengan {name}",
   "text_share_thread_new_count": "{count} baru",
   "text_share_title_received_from": "Dari {names}",
+  "text_share_titles_empty_received_description": "Judul yang dibagikan teman kepada Anda akan muncul di sini",
+  "text_share_titles_empty_received_title": "Belum ada yang dibagikan kepada Anda",
   "text_shared_with_you": "Dibagikan kepada Anda",
   "text_show_lore_empty": "Tidak ada yang bisa ditambahkan untuk serial ini.",
   "text_show_lore_no_spoilers": "Tanpa spoiler untuk serial ini",

@@ -2720,6 +2720,8 @@
   "text_share_thread_empty": "尚无与 {name} 的分享内容",
   "text_share_thread_new_count": "{count} 条新内容",
   "text_share_title_received_from": "来自 {names}",
+  "text_share_titles_empty_received_description": "好友分享给你的影视将显示在这里",
+  "text_share_titles_empty_received_title": "暂无与你分享的内容",
   "text_shared_with_you": "与你分享",
   "text_show_lore_empty": "本剧暂无补充内容。",
   "text_show_lore_no_spoilers": "本剧无剧透",

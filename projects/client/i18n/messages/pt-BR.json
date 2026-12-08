@@ -2720,6 +2720,8 @@
   "text_share_thread_empty": "Nada compartilhado com {name} ainda",
   "text_share_thread_new_count": "{count} novo(s)",
   "text_share_title_received_from": "De {names}",
+  "text_share_titles_empty_received_description": "Os títulos que seus amigos compartilharem com você aparecerão aqui",
+  "text_share_titles_empty_received_title": "Nada compartilhado com você ainda",
   "text_shared_with_you": "Compartilhado com você",
   "text_show_lore_empty": "Nada a adicionar para esta série.",
   "text_show_lore_no_spoilers": "Sem spoilers desta série",

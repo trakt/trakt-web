@@ -2720,6 +2720,8 @@
   "text_share_thread_empty": "Nothing shared with {name} yet",
   "text_share_thread_new_count": "{count} new",
   "text_share_title_received_from": "From {names}",
+  "text_share_titles_empty_received_description": "Titles your friends share with you will show up here",
+  "text_share_titles_empty_received_title": "Nothing shared with you yet",
   "text_shared_with_you": "Shared with you",
   "text_show_lore_empty": "Nothing to add for this show.",
   "text_show_lore_no_spoilers": "No spoilers for this show",

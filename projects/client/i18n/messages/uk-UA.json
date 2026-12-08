@@ -2720,6 +2720,8 @@
   "text_share_thread_empty": "З {name} ще нічим не ділилися",
   "text_share_thread_new_count": "{count} нових",
   "text_share_title_received_from": "Від {names}",
+  "text_share_titles_empty_received_description": "Тайтли, якими з вами діляться друзі, з'являться тут",
+  "text_share_titles_empty_received_title": "З вами ще нічим не ділилися",
   "text_shared_with_you": "Поділилися з вами",
   "text_show_lore_empty": "Нічого додати для цього серіалу.",
   "text_show_lore_no_spoilers": "Без спойлерів до цього серіалу",

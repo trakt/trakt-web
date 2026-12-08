@@ -2720,6 +2720,8 @@
   "text_share_thread_empty": "هنوز چیزی با {name} به اشتراک گذاشته نشده است",
   "text_share_thread_new_count": "{count} جدید",
   "text_share_title_received_from": "از طرف {names}",
+  "text_share_titles_empty_received_description": "عناوینی که دوستانتان با شما به اشتراک می‌گذارند اینجا نمایش داده می‌شوند",
+  "text_share_titles_empty_received_title": "هنوز چیزی با شما به اشتراک گذاشته نشده است",
   "text_shared_with_you": "به اشتراک گذاشته شده با شما",
   "text_show_lore_empty": "چیزی برای افزودن به این سریال وجود ندارد.",
   "text_show_lore_no_spoilers": "بدون لو رفتن داستان این سریال",

@@ -2720,6 +2720,8 @@
   "text_share_thread_empty": "{name} ile henüz hiçbir şey paylaşılmadı",
   "text_share_thread_new_count": "{count} yeni",
   "text_share_title_received_from": "Gönderen: {names}",
+  "text_share_titles_empty_received_description": "Arkadaşlarının seninle paylaştığı yapımlar burada görünecek",
+  "text_share_titles_empty_received_title": "Seninle henüz hiçbir şey paylaşılmadı",
   "text_shared_with_you": "Sizinle paylaşılan",
   "text_show_lore_empty": "Bu dizi için eklenecek bir şey yok.",
   "text_show_lore_no_spoilers": "Bu dizi için spoiler içermez",

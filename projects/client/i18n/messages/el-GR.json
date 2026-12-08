@@ -2720,6 +2720,8 @@
   "text_share_thread_empty": "Δεν έχει κοινοποιηθεί τίποτα με {name} ακόμα",
   "text_share_thread_new_count": "{count} νέα",
   "text_share_title_received_from": "Από {names}",
+  "text_share_titles_empty_received_description": "Οι τίτλοι που κοινοποιούν οι φίλοι σας μαζί σας θα εμφανίζονται εδώ",
+  "text_share_titles_empty_received_title": "Δεν έχει κοινοποιηθεί τίποτα μαζί σας ακόμα",
   "text_shared_with_you": "Κοινοποιήθηκε σε εσάς",
   "text_show_lore_empty": "Τίποτα προς προσθήκη για αυτή τη σειρά.",
   "text_show_lore_no_spoilers": "Χωρίς spoilers για αυτή τη σειρά",

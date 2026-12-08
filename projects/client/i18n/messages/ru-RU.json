@@ -2720,6 +2720,8 @@
   "text_share_thread_empty": "Вы пока ничем не делились с {name}",
   "text_share_thread_new_count": "Новых: {count}",
   "text_share_title_received_from": "От {names}",
+  "text_share_titles_empty_received_description": "Здесь появятся фильмы и сериалы, которыми с вами поделятся друзья",
+  "text_share_titles_empty_received_title": "С вами пока ничем не делились",
   "text_shared_with_you": "Поделились с вами",
   "text_show_lore_empty": "Для этого сериала нечего добавить.",
   "text_show_lore_no_spoilers": "Без спойлеров к этому сериалу",

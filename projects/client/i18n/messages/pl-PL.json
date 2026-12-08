@@ -2720,6 +2720,8 @@
   "text_share_thread_empty": "Jeszcze nic nie udostępniono z: {name}",
   "text_share_thread_new_count": "{count} nowych",
   "text_share_title_received_from": "Od {names}",
+  "text_share_titles_empty_received_description": "Tytuły, które udostępnią Ci znajomi, pojawią się tutaj",
+  "text_share_titles_empty_received_title": "Jeszcze nic Ci nie udostępniono",
   "text_shared_with_you": "Udostępnione Tobie",
   "text_show_lore_empty": "Brak dodatkowych informacji dla tego serialu.",
   "text_show_lore_no_spoilers": "Bez spoilerów do tego serialu",
