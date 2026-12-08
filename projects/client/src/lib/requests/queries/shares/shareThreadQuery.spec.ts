@@ -64,7 +64,13 @@ describe('shareThreadQuery', () => {
 
     expect(
       entries.find(({ key }) => key === 'received-movie-285613')?.opinion,
-    ).to.deep.equal({ watched: true, rating: 8, reaction: null, note: null });
+    ).to.deep.equal({
+      watched: true,
+      watchlisted: false,
+      rating: 8,
+      reaction: null,
+      note: null,
+    });
     expect(
       entries.find(({ key }) => key === 'sent-movie-16662')?.opinion?.note,
     ).to.deep.equal({
