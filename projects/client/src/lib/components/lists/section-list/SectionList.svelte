@@ -82,7 +82,7 @@
   const {
     isHidden,
     toggle: toggleHidden,
-    action: editModeAction,
+    attach: attachEditMode,
   } = $derived(section(id.scope));
 
   const listId = $derived(id.key ? `${id.scope}-${id.key}` : id.scope);
@@ -190,7 +190,7 @@
           disabled={items.length === 0 && drilldown?.mode !== "always"}
         />
       {/if}
-      <div class="section-list" use:editModeAction>
+      <div class="section-list" {@attach attachEditMode}>
         <Crossfade showA={items.length > 0}>
           {#snippet childrenA()}
             <div

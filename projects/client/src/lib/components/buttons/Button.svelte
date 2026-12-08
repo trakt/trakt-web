@@ -3,6 +3,7 @@
   import { clickOutside } from "$lib/utils/actions/clickOutside";
   import { disableTransitionOn } from "$lib/utils/actions/disableTransitionOn";
   import { Button } from "bits-ui";
+  import { type Attachment, fromAction } from "svelte/attachments";
   import { useGuardedHref } from "../../features/auth/stores/useGuardedHref";
   import { createButtonHost } from "./_internal/createButtonHost.svelte";
   import type { TraktButtonProps } from "./TraktButtonProps";
@@ -55,6 +56,9 @@
       .join(" "),
   );
 
+  const disableTouchTransition: Attachment<HTMLElement> = (node) =>
+    disableTransitionOn(node, "touch").destroy;
+
   const host = createButtonHost({
     getProps: () => props,
     getHref: () => href,
@@ -72,13 +76,10 @@
       "data-dpad-navigation": navigationType,
       "data-testid": dataTestId,
     }),
-    get commonActions() {
+    get commonAttachments() {
       return hasClickOutside
-        ? [
-          (node: HTMLElement) => disableTransitionOn(node, "touch"),
-          (node: HTMLElement) => clickOutside(node),
-        ]
-        : [(node: HTMLElement) => disableTransitionOn(node, "touch")];
+        ? [disableTouchTransition, fromAction(clickOutside)]
+        : [disableTouchTransition];
     },
   });
 </script>

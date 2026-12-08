@@ -58,7 +58,7 @@
     {#snippet trigger(attach)}
       <button
         class="trakt-react-button"
-        use:attach
+        {@attach attach}
         disabled={isDisabled}
         aria-label={m.button_label_popup_reactions()}
         class:is-current={$currentReaction}

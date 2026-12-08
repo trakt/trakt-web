@@ -1,8 +1,8 @@
 import type { Snippet } from 'svelte';
-import type { Action } from 'svelte/action';
+import type { Attachment } from 'svelte/attachments';
 
 export type ReactionsPopupProps = {
-  trigger: Snippet<[attach: Action<HTMLElement>, isOpened: boolean]>;
+  trigger: Snippet<[attach: Attachment<HTMLElement>, isOpened: boolean]>;
   children: Snippet<[close: () => void]>;
   reserve: string;
   offset?: string;

@@ -43,13 +43,14 @@
     ...typeProps
   }: CommentThreadCardProps = $props();
 
-  const scrollIntoView = (node: HTMLElement) => {
-    if (!shouldScrollIntoView) {
-      return;
-    }
+  const scrollIntoView = (node: HTMLElement) =>
+    untrack(() => {
+      if (!shouldScrollIntoView) {
+        return;
+      }
 
-    return scrollActiveCommentIntoView(node, scrollContainerClass);
-  };
+      return scrollActiveCommentIntoView(node, scrollContainerClass)?.destroy;
+    });
 
   let areRepliesExpanded = $state(untrack(() => showReplies));
 
@@ -67,7 +68,7 @@
   --width-card="100%"
   --height-card="fit-content"
   classList="trakt-comment-thread-card"
-  action={scrollIntoView}
+  {@attach scrollIntoView}
 >
   <div class="trakt-comment-thread-container">
     {#if header}

@@ -3,27 +3,25 @@
   import { useNavigation } from "$lib/features/navigation/useNavigation";
   import { appendClassList } from "$lib/utils/actions/appendClassList";
   import { whenInViewport } from "$lib/utils/actions/whenInViewport";
-  import { NOOP_FN } from "$lib/utils/constants";
   import { writable } from "$lib/utils/store/WritableSubject";
+  import type { Attachment } from "svelte/attachments";
   import { dPadTrigger } from "./_internal/dPadTrigger";
 
   const {
     children,
     variant = "opaque",
     classList = "",
-    action,
     eager = false,
+    ...attachments
   }: ChildrenProps & {
     variant?: "transparent" | "opaque";
     classList?: string;
-    action?: (element: HTMLElement) => void;
     eager?: boolean;
+    [key: symbol]: Attachment<HTMLElement> | Nil;
   } = $props();
 
   const isVisible = writable(false);
   const { navigation } = useNavigation();
-
-  const customAction = $derived(action ? action : NOOP_FN);
 
   const isRendered = $derived(eager || $isVisible);
 </script>
@@ -38,7 +36,7 @@
   data-navigation-type={$navigation}
   data-dpad-navigation={DpadNavigationType.Item}
   use:appendClassList={classList}
-  use:customAction
+  {...attachments}
 >
   <div
     class="trakt-card-content"

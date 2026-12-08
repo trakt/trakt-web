@@ -33,7 +33,7 @@
     <button
       type="button"
       class="trakt-reactions-popover-trigger"
-      use:attach
+      {@attach attach}
       aria-label={m.button_label_popup_reactions()}
       aria-expanded={isOpened}
     >

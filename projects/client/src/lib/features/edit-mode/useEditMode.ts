@@ -1,5 +1,6 @@
 import { BehaviorSubject, Observable } from 'rxjs';
 import { getContext } from 'svelte';
+import type { Attachment } from 'svelte/attachments';
 import { useCollapsedSection } from '../../stores/useCollapsedSection.ts';
 import { NOOP_FN } from '../../utils/constants.ts';
 import {
@@ -16,7 +17,7 @@ const editModeHiddenClass = 'is-hidden';
 type EditModeSection = {
   toggle: () => void;
   isHidden: Observable<boolean>;
-  action: (node: HTMLElement) => { destroy: () => void };
+  attach: Attachment<HTMLElement>;
 };
 
 type UseEditModeReturn = {
@@ -36,7 +37,7 @@ export function useEditMode(): UseEditModeReturn {
       toggle: NOOP_FN,
       exit: NOOP_FN,
       section: () => ({
-        action: () => ({ destroy: NOOP_FN }),
+        attach: NOOP_FN,
         toggle: NOOP_FN,
         isHidden: falseSubject,
       }),
@@ -63,21 +64,17 @@ export function useEditMode(): UseEditModeReturn {
       return {
         toggle: section.toggle,
         isHidden: section.isCollapsed,
-        action: (node: HTMLElement) => {
-          const isHidden = section.isCollapsed;
-
+        attach: (node) => {
           const editModeSubscription = isEditMode.subscribe((value) =>
             node.classList.toggle(editModeClass, value),
           );
-          const hiddenSubscription = isHidden.subscribe((value) =>
+          const hiddenSubscription = section.isCollapsed.subscribe((value) =>
             node.classList.toggle(editModeHiddenClass, value),
           );
 
-          return {
-            destroy() {
-              editModeSubscription.unsubscribe();
-              hiddenSubscription.unsubscribe();
-            },
+          return () => {
+            editModeSubscription.unsubscribe();
+            hiddenSubscription.unsubscribe();
           };
         },
       };

@@ -12,7 +12,6 @@
     metaInfo?: Snippet;
     promotedItems?: T[];
     leadingItem?: Snippet;
-    dimensionObserver?: (node: HTMLElement) => void;
     listActions?: Snippet;
     sizing?: "default" | "auto" | "cover";
     groupBy?: (item: T) => string;
@@ -28,15 +27,12 @@
     ctaItem,
     actions,
     empty,
-    dimensionObserver,
     metaInfo,
     listActions,
     sizing = "default",
     groupBy,
     groupHeader,
   }: PageListProps<T> = $props();
-
-  const customAction = (node: HTMLElement) => dimensionObserver?.(node);
 
   const isMounted = writable(false);
 
@@ -80,7 +76,6 @@
     <div
       class="trakt-list-item-container trakt-list-items"
       role={groupBy ? "none" : "list"}
-      use:customAction
     >
       {@render leadingItem?.()}
       {#each promotedItems as i (i.key)}
