@@ -1,5 +1,6 @@
 import { HOARD_TIER_NIGHTS } from './HOARD_TIER_NIGHTS.ts';
 import { toHoardNights } from './toHoardNights.ts';
+import { WATCHLIST_ITEM_LIMIT } from './WATCHLIST_ITEM_LIMIT.ts';
 
 export type HoardTier =
   | 'cozy'
@@ -7,8 +8,6 @@ export type HoardTier =
   | 'marathoner'
   | 'sabbatical'
   | 'legendary';
-
-const WATCHLIST_ITEM_LIMIT = 5000;
 
 export function toHoardTier({
   minutes,

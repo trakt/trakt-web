@@ -103,4 +103,41 @@ describe('component: WatchlistHoardBanner', () => {
     expect(screen.queryByText('nonstop')).toBeNull();
     expect(screen.getByText(/ · 2 h a night$/)).toBeInTheDocument();
   });
+  it('should count the nights of watching to drop a level', async () => {
+    renderComponent(WatchlistHoardBanner, {
+      props: { ...base, minutes: 473 * 120, pace: 120 },
+    });
+
+    expect(
+      await screen.findByText('109 nights of watching to drop to Binger'),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('progressbar')).toHaveAttribute(
+      'aria-label',
+      'Watching progress towards Binger',
+    );
+  });
+
+  it('should aim a cozy list at an empty list', async () => {
+    renderComponent(WatchlistHoardBanner, {
+      props: { ...base, minutes: 18 * 120, pace: 120 },
+    });
+
+    expect(
+      await screen.findByText('18 nights to an empty list'),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Empty')).toBeInTheDocument();
+  });
+
+  it('should count titles without a bar for a list over the item limit', async () => {
+    renderComponent(WatchlistHoardBanner, {
+      props: { ...base, itemCount: 5312 },
+    });
+
+    expect(
+      await screen.findByText(
+        'Watch or remove 313 titles to leave Legendary hoarder',
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('progressbar')).toBeNull();
+  });
 });
