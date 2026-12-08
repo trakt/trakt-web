@@ -28,7 +28,7 @@
         "@tiptap/pm": "3.35.1",
         "@tiptap/starter-kit": "3.35.1",
         "@tiptap/suggestion": "3.35.1",
-        "@trakt/api": "npm:@jsr/trakt__api@0.10.0",
+        "@trakt/api": "npm:@jsr/trakt__api@0.11.0",
         "@ts-rest/core": "3.52.1",
         "@use-gesture/vanilla": "10.3.1",
         "bits-ui": "2.22.0",
@@ -985,7 +985,7 @@
 
     "@tiptap/suggestion": ["@tiptap/suggestion@3.35.1", "", { "peerDependencies": { "@floating-ui/dom": "^1.0.0", "@tiptap/core": "3.35.1", "@tiptap/pm": "3.35.1" } }, "sha512-qxA3GmJrDVSUqnI71tG//cgMqsA6pniVlQp/ISg1PRnm+V8cVk+P38WneD3QBn+SML2vlkzqsjLJvx+vjSEPWQ=="],
 
-    "@trakt/api": ["@jsr/trakt__api@0.10.0", "https://npm.jsr.io/~/11/@jsr/trakt__api/0.10.0.tgz", { "dependencies": { "@anatine/zod-openapi": "^2.2.6", "@ts-rest/core": "^3.52.1", "zod": "^3.24.1" } }, "sha512-qCRI8AO/rBbRuePaiwJa+Z1ydl5he5L5lBk7TDf/5S9uxE1UPC1Sg4bFEFPxQk8OBRmJ/3KUJWSki05vR7jX3g=="],
+    "@trakt/api": ["@jsr/trakt__api@0.11.0", "https://npm.jsr.io/~/11/@jsr/trakt__api/0.11.0.tgz", { "dependencies": { "@anatine/zod-openapi": "^2.2.6", "@ts-rest/core": "^3.52.1", "zod": "^3.24.1" } }, "sha512-TrlK/QZynqcENqcwWubOwdgxE7GNFg571dLzv9Xn86cFh7ZL3DYlCqkOnb8PjIfJT7WNvVeJUTPefhaHF2uVHg=="],
 
     "@trickfilm400/rollup-plugin-off-main-thread": ["@trickfilm400/rollup-plugin-off-main-thread@3.0.0-pre1", "", { "dependencies": { "ejs": "^3.1.10", "json5": "^2.2.3", "magic-string": "^0.30.21", "string.prototype.matchall": "^4.0.12" } }, "sha512-/67zpWDBLV+oYAEL682s1ktXL0HgqX76f6gaVGkGnVZlBbm1zd0v4Bz8MFF2GGhoX9rvfq3KSQHubFHwa6w6/Q=="],
 

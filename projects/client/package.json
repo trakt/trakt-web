@@ -91,7 +91,7 @@
     "@tiptap/pm": "3.35.1",
     "@tiptap/starter-kit": "3.35.1",
     "@tiptap/suggestion": "3.35.1",
-    "@trakt/api": "npm:@jsr/trakt__api@0.10.0",
+    "@trakt/api": "npm:@jsr/trakt__api@0.11.0",
     "@ts-rest/core": "3.52.1",
     "@use-gesture/vanilla": "10.3.1",
     "bits-ui": "2.22.0",
