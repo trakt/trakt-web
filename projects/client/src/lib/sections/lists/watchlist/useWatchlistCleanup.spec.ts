@@ -71,6 +71,24 @@ describe('useWatchlistCleanup', () => {
     expect(requests).toEqual(['POST /sync/watchlist']);
   });
 
+  it('should add every title back in one request without a toast', async () => {
+    const { restoreAll } = await renderStore(() => useWatchlistCleanup());
+
+    const requests = await captureRequests(() => restoreAll([MOVIE, SHOW]));
+
+    expect(requests).toEqual(['POST /sync/watchlist']);
+    expect(notify).not.toHaveBeenCalled();
+  });
+
+  it('should drop one title without a toast', async () => {
+    const { dropTitle } = await renderStore(() => useWatchlistCleanup());
+
+    const requests = await captureRequests(() => dropTitle(MOVIE));
+
+    expect(requests).toEqual(['POST /sync/watchlist/remove']);
+    expect(notify).not.toHaveBeenCalled();
+  });
+
   it('should do nothing for an empty list', async () => {
     const { removeAll } = await renderStore(() => useWatchlistCleanup());
 

@@ -2165,7 +2165,6 @@
   "text_calendar_up_next": "Up next",
   "text_checkin_failed_message": "Check your connection and try again.",
   "text_checkin_failed_title": "Couldn't check in",
-  "text_cleanup_bar_note": "Reasons shown under each title",
   "text_cleanup_reason_age_one": "On your list {years} year",
   "text_cleanup_reason_age_other": "On your list {years} years",
   "text_cleanup_reason_canceled_one": "Cancelled after {count} season",

@@ -107,6 +107,10 @@ interface ConfirmationParamsMap {
     count: number;
     keeps: 'oldest' | 'newest';
   };
+  [ConfirmationType.CleanUpWatchlist]: {
+    type: ConfirmationType.CleanUpWatchlist;
+    count: number;
+  };
   [ConfirmationType.HideRecommendation]: {
     type: ConfirmationType.HideRecommendation;
     title: string;

@@ -2165,7 +2165,6 @@
   "text_calendar_up_next": "A seguir",
   "text_checkin_failed_message": "Verifica a tua ligação e tenta novamente.",
   "text_checkin_failed_title": "Não foi possível registar a visualização",
-  "text_cleanup_bar_note": "Motivos apresentados por baixo de cada título",
   "text_cleanup_reason_age_one": "Na tua lista há {years} ano",
   "text_cleanup_reason_age_other": "Na tua lista há {years} anos",
   "text_cleanup_reason_canceled_one": "Cancelada após {count} temporada",

@@ -1,21 +1,24 @@
 <script lang="ts">
   import FlipCard from "$lib/components/card/FlipCard.svelte";
   import InfoIcon from "$lib/components/icons/InfoIcon.svelte";
-  import * as m from "$lib/features/i18n/messages.ts";
   import CrossOriginImage from "$lib/features/image/components/CrossOriginImage.svelte";
-  import TodayPosterDetails from "$lib/sections/today/TodayPosterDetails.svelte";
-  import MixtapeMatchTag from "./MixtapeMatchTag.svelte";
-  import type { MixtapeSwipeCardProps } from "./MixtapeSwipeCardProps.ts";
+  import type { SwipeCardProps } from "./SwipeCardProps.ts";
   import { SWIPE_COMMIT_DISTANCE } from "./SWIPE_COMMIT_DISTANCE.ts";
 
   const {
-    slot,
+    poster,
+    alt,
     dx,
     leaving,
     isDragging,
     isFlipped,
     isHinting,
-  }: MixtapeSwipeCardProps = $props();
+    leftStamp,
+    rightStamp,
+    hintLabel,
+    badge,
+    back: backFace,
+  }: SwipeCardProps = $props();
 
   const strength = $derived(Math.min(Math.abs(dx) / SWIPE_COMMIT_DISTANCE, 1));
   const rightStrength = $derived(
@@ -25,7 +28,7 @@
 </script>
 
 <div
-  class="trakt-mixtape-swipe-card"
+  class="trakt-swipe-card"
   class:is-dragging={isDragging}
   class:is-hinting={isHinting}
   data-leaving={leaving}
@@ -42,42 +45,41 @@
     >
       {#snippet front()}
         <div class="card-face">
-          <CrossOriginImage
-            src={slot.media.poster.url.medium}
-            alt={m.image_alt_media_poster({ title: slot.media.title })}
-          />
+          <CrossOriginImage src={poster} {alt} />
           <div class="card-tint is-right"></div>
           <div class="card-tint is-left"></div>
-          {#if isHinting}
+          {#if isHinting && hintLabel}
             <div class="card-chip">
               <InfoIcon />
-              <span>{m.tag_mixtape_tap_details()}</span>
+              <span>{hintLabel}</span>
             </div>
           {/if}
-          <div class="card-match">
-            <MixtapeMatchTag match={slot.match} />
-          </div>
+          {#if badge}
+            <div class="card-badge">
+              {@render badge()}
+            </div>
+          {/if}
         </div>
       {/snippet}
       {#snippet back()}
         <div class="card-face is-back">
           {#if isFlipped}
-            <TodayPosterDetails media={slot.media} />
+            {@render backFace()}
           {/if}
         </div>
       {/snippet}
     </FlipCard>
     <div class="card-stamp is-right" aria-hidden="true">
-      {m.button_text_watchlist()}
+      {rightStamp}
     </div>
     <div class="card-stamp is-left" aria-hidden="true">
-      {m.button_text_mixtape_not_this()}
+      {leftStamp}
     </div>
   </div>
 </div>
 
 <style lang="scss">
-  .trakt-mixtape-swipe-card {
+  .trakt-swipe-card {
     --leave-distance: calc(var(--ni-320) * 1.6);
 
     position: absolute;
@@ -112,7 +114,7 @@
     }
 
     .is-hinting & {
-      animation: mixtape-nudge 2.6s ease-in-out 0.7s 2;
+      animation: swipe-nudge 2.6s ease-in-out 0.7s 2;
     }
   }
 
@@ -151,7 +153,11 @@
       opacity: var(--right-strength);
       background: linear-gradient(
         270deg,
-        color-mix(in srgb, var(--purple-500) 70%, transparent),
+        color-mix(
+          in srgb,
+          var(--swipe-card-right-tint, var(--purple-500)) 70%,
+          transparent
+        ),
         transparent 70%
       );
     }
@@ -160,7 +166,11 @@
       opacity: var(--left-strength);
       background: linear-gradient(
         90deg,
-        color-mix(in srgb, var(--shade-940) 75%, transparent),
+        color-mix(
+          in srgb,
+          var(--swipe-card-left-tint, var(--shade-940)) 75%,
+          transparent
+        ),
         transparent 70%
       );
     }
@@ -188,7 +198,7 @@
     }
   }
 
-  .card-match {
+  .card-badge {
     position: absolute;
     inset-block-end: var(--gap-s);
     inset-inline-end: var(--gap-s);
@@ -210,36 +220,36 @@
 
     &.is-right {
       inset-inline-start: var(--ni-18);
-      color: var(--purple-200);
+      color: var(--swipe-card-right-stamp, var(--purple-200));
       transform: rotate(-12deg);
       opacity: var(--right-strength);
     }
 
     &.is-left {
       inset-inline-end: var(--ni-18);
-      color: var(--shade-50);
+      color: var(--swipe-card-left-stamp, var(--shade-50));
       transform: rotate(12deg);
       opacity: var(--left-strength);
     }
 
     .is-hinting &.is-right {
-      animation: mixtape-hint-right 2.6s ease-in-out 0.7s 2;
+      animation: swipe-hint-right 2.6s ease-in-out 0.7s 2;
     }
 
     .is-hinting &.is-left {
-      animation: mixtape-hint-left 2.6s ease-in-out 0.7s 2;
+      animation: swipe-hint-left 2.6s ease-in-out 0.7s 2;
     }
   }
 
   .is-hinting .card-tint.is-right {
-    animation: mixtape-hint-right 2.6s ease-in-out 0.7s 2;
+    animation: swipe-hint-right 2.6s ease-in-out 0.7s 2;
   }
 
   .is-hinting .card-tint.is-left {
-    animation: mixtape-hint-left 2.6s ease-in-out 0.7s 2;
+    animation: swipe-hint-left 2.6s ease-in-out 0.7s 2;
   }
 
-  @keyframes mixtape-nudge {
+  @keyframes swipe-nudge {
     0%,
     30%,
     60%,
@@ -254,7 +264,7 @@
     }
   }
 
-  @keyframes mixtape-hint-right {
+  @keyframes swipe-hint-right {
     0%,
     30%,
     100% {
@@ -265,7 +275,7 @@
     }
   }
 
-  @keyframes mixtape-hint-left {
+  @keyframes swipe-hint-left {
     0%,
     30%,
     60%,

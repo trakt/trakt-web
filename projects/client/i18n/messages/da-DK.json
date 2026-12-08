@@ -2165,7 +2165,6 @@
   "text_calendar_up_next": "Snart",
   "text_checkin_failed_message": "Tjek din forbindelse, og prøv igen.",
   "text_checkin_failed_title": "Kunne ikke tjekke ind",
-  "text_cleanup_bar_note": "Årsager vises under hver titel",
   "text_cleanup_reason_age_one": "På din liste i {years} år",
   "text_cleanup_reason_age_other": "På din liste i {years} år",
   "text_cleanup_reason_canceled_one": "Aflyst efter {count} sæson",

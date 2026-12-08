@@ -2165,7 +2165,6 @@
   "text_calendar_up_next": "Prossimamente",
   "text_checkin_failed_message": "Controlla la tua connessione e riprova.",
   "text_checkin_failed_title": "Impossibile effettuare il check-in",
-  "text_cleanup_bar_note": "Motivi mostrati sotto ogni titolo",
   "text_cleanup_reason_age_one": "Nella tua lista da {years} anno",
   "text_cleanup_reason_age_other": "Nella tua lista da {years} anni",
   "text_cleanup_reason_canceled_one": "Cancellata dopo {count} stagione",

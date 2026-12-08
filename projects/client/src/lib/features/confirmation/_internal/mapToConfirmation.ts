@@ -203,6 +203,12 @@ const CONFIRMATION_BUILDERS: ConfirmationBuilders = {
     operation: 'destructive',
     preflight: props.isCustomLibrary ? undefined : toExportFirstPreflight(),
   }),
+  [ConfirmationType.CleanUpWatchlist]: (props) => ({
+    title: m.confirmation_title_clean_up_watchlist(),
+    buttonText: m.button_text_remove(),
+    message: m.warning_prompt_clean_up_watchlist({ count: props.count }),
+    operation: 'destructive',
+  }),
   [ConfirmationType.CleanUpHistory]: (props) => ({
     title: m.confirmation_title_clean_up_history(),
     buttonText: m.button_text_remove(),

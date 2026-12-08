@@ -17645,10 +17645,6 @@
         }
       }
     },
-    "text_cleanup_bar_note": {
-      "default": "Reasons shown under each title",
-      "description": "Short note in the bar above the watchlist in the clean up view, explaining the tags under each title."
-    },
     "button_text_cleanup_remove_all": {
       "default": "Remove all {count} shown",
       "description": "Button above the watchlist in the clean up view that removes every title shown with a reason.",
@@ -17656,6 +17652,21 @@
         "count": {
           "type": "number",
           "description": "Number of titles shown.",
+          "required": true
+        }
+      }
+    },
+    "confirmation_title_clean_up_watchlist": {
+      "default": "Remove from watchlist?",
+      "description": "Title of the confirmation dialog shown before removing every title shown in the watchlist clean up view."
+    },
+    "warning_prompt_clean_up_watchlist": {
+      "default": "Remove all {count} titles shown from your watchlist?",
+      "description": "Message of the confirmation dialog shown before removing every title shown in the watchlist clean up view.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "Number of titles that will be removed.",
           "required": true
         }
       }
@@ -17711,6 +17722,125 @@
     "action_toast_label_cleanup_undo": {
       "default": "Put the removed titles back on your watchlist",
       "description": "Accessible label for the Undo action on the toast shown after removing titles in the clean up view."
+    },
+    "button_text_cleanup_review": {
+      "default": "Review one by one",
+      "description": "Button above the watchlist in the clean up view that opens a full-screen deck showing the titles with a reason one at a time, to keep or drop each."
+    },
+    "button_label_cleanup_review": {
+      "default": "Review the titles shown one by one, keeping or dropping each",
+      "description": "Accessible label for the button above the watchlist in the clean up view that opens the one by one deck."
+    },
+    "header_cleanup_deck": {
+      "default": "Clean up",
+      "description": "Heading of the full-screen deck that shows watchlist titles worth removing one at a time."
+    },
+    "text_cleanup_deck_count": {
+      "default": "{current} of {total}",
+      "description": "Progress under the heading of the clean up deck. {current} is the position of the title shown, {total} is how many titles are in the deck.",
+      "variables": {
+        "current": {
+          "type": "number",
+          "description": "Position of the title shown, starting at 1.",
+          "required": true
+        },
+        "total": {
+          "type": "number",
+          "description": "Titles in the deck.",
+          "required": true
+        }
+      }
+    },
+    "button_text_cleanup_deck_drop": {
+      "default": "Drop",
+      "description": "Label under the left button of a clean up deck card and stamp on the card while swiping left. Removes the title from the watchlist."
+    },
+    "button_label_cleanup_deck_drop": {
+      "default": "Drop {title} from your watchlist",
+      "description": "Accessible label for the left button of a clean up deck card, which removes the title from the watchlist.",
+      "variables": {
+        "title": {
+          "type": "string",
+          "description": "Movie or show title.",
+          "required": true
+        }
+      }
+    },
+    "button_text_cleanup_deck_keep": {
+      "default": "Keep",
+      "description": "Label under the right button of a clean up deck card and stamp on the card while swiping right. Leaves the title on the watchlist."
+    },
+    "button_label_cleanup_deck_keep": {
+      "default": "Keep {title} on your watchlist",
+      "description": "Accessible label for the right button of a clean up deck card, which leaves the title on the watchlist.",
+      "variables": {
+        "title": {
+          "type": "string",
+          "description": "Movie or show title.",
+          "required": true
+        }
+      }
+    },
+    "text_cleanup_deck_or_swipe": {
+      "default": "or swipe",
+      "description": "Text between the two clean up deck card buttons, saying the card can also be swiped."
+    },
+    "tag_cleanup_deck_tap_details": {
+      "default": "Tap for details",
+      "description": "One-time chip on the first clean up deck card saying a tap flips it to show details."
+    },
+    "header_cleanup_deck_dropped_none": {
+      "default": "Nothing dropped",
+      "description": "Heading of the clean up deck end screen when no title was dropped."
+    },
+    "header_cleanup_deck_dropped_one": {
+      "default": "Dropped {count} title",
+      "description": "Heading of the clean up deck end screen, singular.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "Number of titles dropped, always 1.",
+          "required": true
+        }
+      }
+    },
+    "header_cleanup_deck_dropped_other": {
+      "default": "Dropped {count} titles",
+      "description": "Heading of the clean up deck end screen, plural.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "Number of titles dropped.",
+          "required": true
+        }
+      }
+    },
+    "text_cleanup_deck_kept": {
+      "default": "Kept {count}",
+      "description": "Line under the heading of the clean up deck end screen saying how many titles stayed on the watchlist.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "Number of titles kept.",
+          "required": true
+        }
+      }
+    },
+    "header_cleanup_deck_restored": {
+      "default": "Put back on your watchlist",
+      "description": "Heading of the clean up deck end screen after the dropped titles were put back."
+    },
+    "button_text_cleanup_deck_undo_all": {
+      "default": "Undo all",
+      "description": "Button on the clean up deck end screen that puts every dropped title back on the watchlist."
+    },
+    "button_label_cleanup_deck_undo_all": {
+      "default": "Put every dropped title back on your watchlist",
+      "description": "Accessible label for the button on the clean up deck end screen that puts every dropped title back on the watchlist."
+    },
+    "button_text_cleanup_deck_back": {
+      "default": "Back to watchlist",
+      "description": "Button on the clean up deck end screen that closes the deck."
     },
     "preview_feature_title_social_hub": {
       "default": "Social hub",

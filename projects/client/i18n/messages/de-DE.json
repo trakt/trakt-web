@@ -2165,7 +2165,6 @@
   "text_calendar_up_next": "Als Nächstes",
   "text_checkin_failed_message": "Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
   "text_checkin_failed_title": "Konnte nicht einchecken",
-  "text_cleanup_bar_note": "Gründe werden unter jedem Titel angezeigt",
   "text_cleanup_reason_age_one": "{years} Jahr auf deiner Liste",
   "text_cleanup_reason_age_other": "{years} Jahre auf deiner Liste",
   "text_cleanup_reason_canceled_one": "Nach {count} Staffel abgesetzt",
