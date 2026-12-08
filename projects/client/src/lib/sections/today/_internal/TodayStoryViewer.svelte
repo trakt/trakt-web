@@ -1,6 +1,7 @@
 <script lang="ts">
   import { shortcut } from "@svelte-put/shortcut";
   import ActionButton from "$lib/components/buttons/ActionButton.svelte";
+  import { replaceDrawerUrl } from "$lib/components/drawer/replaceDrawerUrl.ts";
   import CaretLeftIcon from "$lib/components/icons/CaretLeftIcon.svelte";
   import CaretRightIcon from "$lib/components/icons/CaretRightIcon.svelte";
   import type { SwipeDirection } from "$lib/components/gestures/models/SwipeDirection";
@@ -32,6 +33,7 @@
   import type { TodayStoryViewerProps } from "./TodayStoryViewerProps.ts";
   import { toFrameMedia } from "./toFrameMedia.ts";
   import { toOpenState } from "./toOpenState.ts";
+  import { todayStoryNavigation } from "./todayStoryNavigation.ts";
 
   const FRAME_DURATION = time.seconds(10);
   const FLIP_HINT_SEEN_KEY = "trakt-today-flip-hint-seen";
@@ -53,6 +55,8 @@
   const openedAt = Date.now();
   let viewed = NOTHING_SHOWN;
   let isTracking = false;
+
+  const { storyUrl } = todayStoryNavigation();
 
   let groupKey = $state(untrack(() => startKey));
   let frameIndex = $state(0);
@@ -233,6 +237,7 @@
     frameIndex = frame;
     enterGroup(shown);
     noteShown(shown, shown.frames.at(frame));
+    replaceDrawerUrl(storyUrl(shown.key), { keepFocus: true });
   };
 
   const next = () => {
