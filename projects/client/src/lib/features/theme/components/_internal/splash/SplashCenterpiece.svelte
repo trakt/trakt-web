@@ -32,12 +32,6 @@
       --centerpiece-glow-edge: var(--orange-700);
     }
 
-    &[data-season="christmas"] {
-      --centerpiece-size: min(var(--ni-160), 24vh);
-      --centerpiece-glow-color: var(--red-400);
-      --centerpiece-glow-edge: var(--yellow-600);
-    }
-
     &[data-season="new-year"] {
       --centerpiece-size: min(var(--ni-176), 26vh);
       --centerpiece-glow-color: var(--yellow-400);

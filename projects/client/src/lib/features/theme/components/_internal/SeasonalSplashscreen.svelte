@@ -6,11 +6,8 @@
   import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
   import SeasonalParticles from "./ambient/SeasonalParticles.svelte";
   import BaseSplashscreen from "./BaseSplashscreen.svelte";
-  import ChristmasBauble from "./christmas/ChristmasBauble.svelte";
-  import ChristmasHills from "./christmas/ChristmasHills.svelte";
-  import ChristmasSnowflake from "./christmas/ChristmasSnowflake.svelte";
+  import ChristmasSquare from "./christmas/ChristmasSquare.svelte";
   import SeasonalGarland from "./decor/SeasonalGarland.svelte";
-  import SantaSleigh from "./christmas/SantaSleigh.svelte";
   import HalloweenFog from "./halloween/HalloweenFog.svelte";
   import HalloweenJackOLantern from "./halloween/HalloweenJackOLantern.svelte";
   import HalloweenMoon from "./halloween/HalloweenMoon.svelte";
@@ -62,6 +59,10 @@
 
 {#if greeting}
   <BaseSplashscreen {hasSplashScreen} {onDismiss}>
+    {#if themeId === "christmas"}
+      <ChristmasSquare />
+    {/if}
+
     {#if !$isReducedMotion}
       {#key themeId}
         <SeasonalParticles {themeId} hasFireworks />
@@ -74,10 +75,6 @@
 
     {#if themeId === "christmas"}
       <SeasonalGarland variant="lights" />
-      <ChristmasHills />
-      {#if !$isReducedMotion}
-        <SantaSleigh delaySeconds={1} --sleigh-color="var(--shade-200)" />
-      {/if}
     {/if}
 
     {#if themeId === "new-year"}
@@ -104,35 +101,29 @@
         </svg>
       {/if}
 
-      <SplashCenterpiece {themeId}>
-        {#snippet backdrop()}
-          {#if themeId === "halloween"}
-            <HalloweenMoon />
-          {/if}
+      {#if themeId !== "christmas"}
+        <SplashCenterpiece {themeId}>
+          {#snippet backdrop()}
+            {#if themeId === "halloween"}
+              <HalloweenMoon />
+            {/if}
 
-          {#if themeId === "christmas"}
-            <ChristmasSnowflake />
-          {/if}
+            {#if themeId === "new-year"}
+              <NewYearRays />
+            {/if}
+          {/snippet}
 
-          {#if themeId === "new-year"}
-            <NewYearRays />
-          {/if}
-        {/snippet}
+          {#snippet emblem()}
+            {#if themeId === "halloween"}
+              <HalloweenJackOLantern />
+            {/if}
 
-        {#snippet emblem()}
-          {#if themeId === "halloween"}
-            <HalloweenJackOLantern />
-          {/if}
-
-          {#if themeId === "christmas"}
-            <ChristmasBauble />
-          {/if}
-
-          {#if themeId === "new-year"}
-            <NewYearMedallion />
-          {/if}
-        {/snippet}
-      </SplashCenterpiece>
+            {#if themeId === "new-year"}
+              <NewYearMedallion />
+            {/if}
+          {/snippet}
+        </SplashCenterpiece>
+      {/if}
 
       <div class="greeting-copy">
         {#if themeId === "new-year"}
@@ -141,11 +132,6 @@
         {/if}
 
         <div class="greeting-banner">
-          {#if themeId === "christmas"}
-            <span class="ribbon-tail is-start"></span>
-            <span class="ribbon-tail is-end"></span>
-          {/if}
-
           <h1 class="greeting-title">{greeting.title}</h1>
         </div>
 
@@ -269,71 +255,53 @@
 
     &[data-season="christmas"] {
       --title-gradient: linear-gradient(
-        110deg,
-        var(--yellow-100) 0%,
-        var(--shade-10) 35%,
-        var(--yellow-50) 50%,
-        var(--shade-10) 65%,
-        var(--yellow-200) 100%
+        175deg,
+        var(--yellow-50) 0%,
+        var(--yellow-100) 35%,
+        var(--yellow-300) 62%,
+        var(--yellow-50) 100%
       );
-      --title-glow: var(--red-900);
-      --greeting-text-color: var(--shade-50);
-      --greeting-signoff-color: var(--yellow-300);
+      --title-glow: color-mix(in srgb, var(--orange-300) 45%, transparent);
+      --greeting-text-color: var(--shade-10);
+      --greeting-signoff-color: var(--yellow-200);
 
-      margin-top: min(var(--ni-64), 6vh);
-
-      .greeting-banner {
-        padding: var(--ni-8) var(--ni-16);
-        margin-block-end: var(--ni-16);
-        margin-inline: var(--ni-32);
-
-        border-radius: var(--border-radius-xs);
-        background: linear-gradient(
-          180deg,
-          var(--red-400) 0%,
-          var(--red-600) 55%,
-          var(--red-800) 100%
-        );
-        box-shadow:
-          inset 0 var(--ni-2) 0 var(--yellow-300),
-          inset 0 calc(var(--ni-2) * -1) 0 var(--yellow-300),
-          0 var(--ni-12) var(--ni-24)
-            color-mix(in srgb, var(--shade-1000) 60%, transparent);
-
-        animation: greeting-unfurl 700ms cubic-bezier(0.22, 1, 0.36, 1) 800ms
-          both;
-      }
-
-      .ribbon-tail {
-        position: absolute;
-        top: var(--ni-16);
-        bottom: calc(var(--ni-16) * -1);
-
-        width: var(--ni-32);
-        scale: var(--rtl-sign) 1;
-
-        background: linear-gradient(180deg, var(--red-700), var(--red-900));
-        box-shadow:
-          inset 0 var(--ni-2) 0 var(--yellow-600),
-          inset 0 calc(var(--ni-2) * -1) 0 var(--yellow-600);
-
-        &.is-start {
-          inset-inline-start: calc(var(--ni-32) * -1);
-          clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 36% 50%);
-        }
-
-        &.is-end {
-          inset-inline-end: calc(var(--ni-32) * -1);
-          clip-path: polygon(0 0, 100% 0, 64% 50%, 100% 100%, 0 100%);
-        }
-      }
+      align-self: flex-start;
+      gap: var(--gap-s);
+      margin-top: calc(
+        env(safe-area-inset-top, 0px) + clamp(var(--ni-64), 10vh, var(--ni-112))
+      );
+      margin-bottom: 0;
 
       .greeting-title {
-        font-size: clamp(var(--ni-24), min(7.5vw, 8vh), var(--ni-56));
-        font-style: italic;
-        padding-inline: 0.12em;
+        padding-inline: 0.1em;
 
-        filter: blur(0) drop-shadow(0 var(--ni-2) 0 var(--title-glow));
+        font-family: "Trakt Christmas Display", Georgia, serif;
+        font-size: clamp(var(--ni-40), min(10vw, 9vh), var(--ni-80));
+        font-style: italic;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        line-height: 1.1;
+
+        background-size: 100% 100%;
+        filter: blur(0)
+          drop-shadow(
+            0 var(--ni-2) var(--ni-2)
+              color-mix(in srgb, var(--shade-1000) 60%, transparent)
+          )
+          drop-shadow(0 0 var(--ni-24) var(--title-glow));
+
+        animation: greeting-focus 900ms cubic-bezier(0.22, 1, 0.36, 1) 500ms
+          backwards;
+      }
+
+      .greeting-text,
+      .greeting-signoff {
+        text-shadow: 0 var(--ni-1) var(--ni-8)
+          color-mix(in srgb, var(--shade-1000) 80%, transparent);
+      }
+
+      .greeting-text {
+        max-width: min(var(--ni-440), 86vw);
       }
     }
 
