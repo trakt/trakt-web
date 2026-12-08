@@ -3,7 +3,7 @@
   import { matchLevel } from "./matchLevel.ts";
   import { matchTiers } from "./matchTiers.ts";
 
-  const { score, kind }: { score: number; kind: MatchKind } = $props();
+  const { score, kind }: { score: number | null; kind: MatchKind } = $props();
 
   const level = $derived(matchLevel(score, kind));
   const steps = $derived(
