@@ -45,15 +45,6 @@ describe('WhereToWatchList', () => {
     setAuthorization(false);
   });
 
-  it('should stay hidden for an unreleased movie outside the insights card preview', async () => {
-    const { container } = renderComponent(WhereToWatchList, {
-      props: { type: 'movie', media: unreleasedMovie },
-    });
-
-    await new Promise((resolve) => setTimeout(resolve, 50));
-    expect(container.querySelector('.trakt-where-to-watch-list')).toBeNull();
-  });
-
   it('should keep its slot with the release date for an unreleased movie', async () => {
     asDirector();
     const { container } = renderComponent(WhereToWatchList, {

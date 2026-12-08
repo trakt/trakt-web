@@ -21,7 +21,6 @@
   import WhereToWatchItem from "./_internal/WhereToWatchItem.svelte";
   import WhereToWatchSkeletonItems from "./_internal/WhereToWatchSkeletonItems.svelte";
   import WhereToWatchUnreleased from "./_internal/WhereToWatchUnreleased.svelte";
-  import { useInsightsCard } from "$lib/sections/summary/components/sentiment/useInsightsCard.ts";
 
   const {
     streamOn,
@@ -80,10 +79,7 @@
     }
   });
 
-  const { isInsightsCard } = useInsightsCard();
-  const isShown = $derived(
-    isAired || ($isInsightsCard && target.type !== "episode"),
-  );
+  const isShown = $derived(isAired || target.type !== "episode");
 </script>
 
 {#snippet metaInfo()}

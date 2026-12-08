@@ -1,10 +1,8 @@
 import BookIcon from '$lib/components/icons/BookIcon.svelte';
-import BroomIcon from '$lib/components/icons/BroomIcon.svelte';
 import EditModeIcon from '$lib/components/icons/EditModeIcon.svelte';
 import FastRewindIcon from '$lib/components/icons/FastRewindIcon.svelte';
 import LaurelIcon from '$lib/components/icons/LaurelIcon.svelte';
 import HourglassIcon from '$lib/components/icons/HourglassIcon.svelte';
-import MatchIcon from '$lib/components/icons/MatchIcon.svelte';
 import PeopleIcon from '$lib/components/icons/PeopleIcon.svelte';
 import FriendsIcon from '$lib/components/icons/FriendsIcon.svelte';
 import SparkleIcon from '$lib/components/icons/SparkleIcon.svelte';
@@ -65,26 +63,12 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
     description: () => m.preview_feature_description_season_recap(),
     audience: 'vip',
   },
-  [FeatureFlag.PersonalizedRelated]: {
-    icon: SparkleStarIcon,
-    title: () => m.preview_feature_title_personalized_related(),
-    addedAt: new Date('2026-11-02'),
-    description: () => m.preview_feature_description_personalized_related(),
-    audience: 'director',
-  },
   [FeatureFlag.AnticipatedRecommendations]: {
     icon: HourglassIcon,
     title: () => m.preview_feature_title_anticipated_recommendations(),
     addedAt: new Date('2026-11-08'),
     description: () =>
       m.preview_feature_description_anticipated_recommendations(),
-    audience: 'director',
-  },
-  [FeatureFlag.InsightsCard]: {
-    icon: MatchIcon,
-    title: () => m.preview_feature_title_insights_card(),
-    addedAt: new Date('2026-11-08'),
-    description: () => m.preview_feature_description_insights_card(),
     audience: 'director',
   },
   [FeatureFlag.Awards]: {
@@ -124,13 +108,6 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
       href: UrlBuilder.social.home(),
       label: () => m.link_label_open_social_hub(),
     }),
-    audience: 'vip',
-  },
-  [FeatureFlag.WatchlistCleanUp]: {
-    icon: BroomIcon,
-    title: () => m.preview_feature_title_watchlist_clean_up(),
-    addedAt: new Date('2026-12-07'),
-    description: () => m.preview_feature_description_watchlist_clean_up(),
     audience: 'vip',
   },
 };

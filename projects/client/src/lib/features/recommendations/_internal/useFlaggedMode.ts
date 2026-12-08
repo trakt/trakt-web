@@ -7,7 +7,7 @@ import { useUser } from '../../auth/stores/useUser.ts';
 import type { FeatureFlag } from '../../feature-flag/models/FeatureFlag.ts';
 import { useFeatureFlag } from '../../feature-flag/useFeatureFlag.ts';
 
-type FlaggedModeId = 'recommendedMode' | 'relatedMode';
+type FlaggedModeId = 'recommendedMode';
 
 type ModeValue<T extends FlaggedModeId> = Parameters<
   ReturnType<typeof useToggler<T>>['set']
@@ -15,9 +15,7 @@ type ModeValue<T extends FlaggedModeId> = Parameters<
 
 type FlaggedModeParams<T extends FlaggedModeId> = {
   togglerId: T;
-  event:
-    | typeof AnalyticsEvent.RecommendedMode
-    | typeof AnalyticsEvent.RelatedMode;
+  event: typeof AnalyticsEvent.RecommendedMode;
   flag: FeatureFlag;
   activeValue: ModeValue<T>;
 };
