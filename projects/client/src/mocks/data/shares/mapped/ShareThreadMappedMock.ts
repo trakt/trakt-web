@@ -9,7 +9,8 @@ export const ShareThreadMappedMock: ShareThreadItem[] = [
     openedAt: null,
     shareCode: SHARE_FRIEND_CODE,
     opinion: {
-      watched: false, watchlisted: false,
+      watched: false,
+      watchlisted: false,
       rating: null,
       reaction: null,
       note: { text: 'The finale is wild, no spoilers here.', spoiler: true },
@@ -26,7 +27,13 @@ export const ShareThreadMappedMock: ShareThreadItem[] = [
     sentAt: new Date('2024-12-06T09:15:00.000Z'),
     openedAt: null,
     shareCode: SHARE_FRIEND_CODE,
-    opinion: { watched: true, watchlisted: false, rating: 8, reaction: null, note: null },
+    opinion: {
+      watched: true,
+      watchlisted: false,
+      rating: 8,
+      reaction: null,
+      note: null,
+    },
     target: {
       type: 'movie',
       id: 285613,
@@ -41,7 +48,13 @@ export const ShareThreadMappedMock: ShareThreadItem[] = [
     sentAt: new Date('2024-12-02T20:10:00.000Z'),
     openedAt: null,
     shareCode: SHARE_FRIEND_CODE,
-    opinion: { watched: false, watchlisted: false, rating: null, reaction: null, note: null },
+    opinion: {
+      watched: false,
+      watchlisted: false,
+      rating: null,
+      reaction: null,
+      note: null,
+    },
     target: {
       type: 'show',
       id: 1388,
@@ -57,7 +70,8 @@ export const ShareThreadMappedMock: ShareThreadItem[] = [
     openedAt: new Date('2024-12-03T08:00:00.000Z'),
     shareCode: SHARE_FRIEND_CODE,
     opinion: {
-      watched: true, watchlisted: false,
+      watched: true,
+      watchlisted: false,
       rating: 9,
       reaction: { type: 'heart_eyes', emoji: '\u{1F60D}' },
       note: null,
@@ -90,7 +104,13 @@ export const ShareThreadMappedMock: ShareThreadItem[] = [
     sentAt: new Date('2024-11-18T12:00:00.000Z'),
     openedAt: new Date('2024-11-19T12:00:00.000Z'),
     shareCode: SHARE_FRIEND_CODE,
-    opinion: { watched: false, watchlisted: false, rating: null, reaction: null, note: null },
+    opinion: {
+      watched: false,
+      watchlisted: false,
+      rating: null,
+      reaction: null,
+      note: null,
+    },
     target: {
       type: 'list',
       id: 6571190,
@@ -120,7 +140,13 @@ export const ShareThreadMappedMock: ShareThreadItem[] = [
     sentAt: new Date('2024-11-16T12:00:00.000Z'),
     openedAt: new Date('2024-11-16T18:00:00.000Z'),
     shareCode: SHARE_FRIEND_CODE,
-    opinion: { watched: true, watchlisted: false, rating: null, reaction: null, note: null },
+    opinion: {
+      watched: true,
+      watchlisted: false,
+      rating: null,
+      reaction: null,
+      note: null,
+    },
     target: {
       type: 'movie',
       id: 350291,
@@ -136,7 +162,8 @@ export const ShareThreadMappedMock: ShareThreadItem[] = [
     openedAt: new Date('2024-11-15T18:00:00.000Z'),
     shareCode: SHARE_FRIEND_CODE,
     opinion: {
-      watched: true, watchlisted: false,
+      watched: true,
+      watchlisted: false,
       rating: 7,
       reaction: null,
       note: { text: 'The ending changes everything.', spoiler: true },
@@ -156,7 +183,8 @@ export const ShareThreadMappedMock: ShareThreadItem[] = [
     openedAt: new Date('2024-11-14T18:00:00.000Z'),
     shareCode: SHARE_FRIEND_CODE,
     opinion: {
-      watched: false, watchlisted: true,
+      watched: false,
+      watchlisted: true,
       rating: null,
       reaction: null,
       note: { text: 'Adding this to my weekend plans.', spoiler: false },
