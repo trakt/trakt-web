@@ -4,6 +4,8 @@
   import { SEASONAL_THEMES } from "$lib/features/theme/constants";
   import { resolveSeasonalWindow } from "$lib/features/theme/utils/resolveSeasonalWindow";
   import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
+  import ParticleBackground from "./ambient/ParticleBackground.svelte";
+  import { snowfallPainter } from "./ambient/painters/snowfallPainter";
   import SeasonalParticles from "./ambient/SeasonalParticles.svelte";
   import BaseSplashscreen from "./BaseSplashscreen.svelte";
   import ChristmasSquare from "./christmas/ChristmasSquare.svelte";
@@ -65,7 +67,11 @@
 
     {#if !$isReducedMotion}
       {#key themeId}
-        <SeasonalParticles {themeId} hasFireworks />
+        {#if themeId === "christmas"}
+          <ParticleBackground painter={snowfallPainter} />
+        {:else}
+          <SeasonalParticles {themeId} hasFireworks />
+        {/if}
       {/key}
     {/if}
 
