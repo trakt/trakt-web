@@ -7,10 +7,10 @@ import {
   setLocale,
 } from '$lib/features/i18n/index.ts';
 import { BehaviorSubject, type PartialObserver, type Subscription } from 'rxjs';
-import { getContext, setContext } from 'svelte';
+import { defineContext } from '$lib/utils/context/defineContext.ts';
 import { NOOP_FN } from '$lib/utils/constants.ts';
 
-const LOCALE_CONTEXT_KEY = 'locale';
+const localeContext = defineContext<BehaviorSubject<AvailableLocale>>();
 
 type LocaleStore = {
   subscribe: (
@@ -29,14 +29,12 @@ export function useLocale(): LocaleStore {
       set: NOOP_FN,
     };
   }
-  const locale =
-    getContext<BehaviorSubject<AvailableLocale>>(LOCALE_CONTEXT_KEY) ??
-    setContext(
-      LOCALE_CONTEXT_KEY,
+  const locale = localeContext.provide(
+    () =>
       new BehaviorSubject(
         setLocale(globalThis?.document?.documentElement?.lang ?? defaultLocale),
       ),
-    );
+  );
 
   return {
     subscribe: locale.subscribe.bind(locale),

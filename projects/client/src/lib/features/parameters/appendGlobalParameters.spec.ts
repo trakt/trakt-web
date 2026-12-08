@@ -3,11 +3,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FilterKey } from '$lib/features/filters/models/Filter.ts';
 import { filterScopeStore } from '$lib/features/filters/filterScopeStore.ts';
 import { appendGlobalParameters } from './appendGlobalParameters.ts';
-import {
-  PARAMETER_CONTEXT_KEY,
-  PARAMETER_SETTER_CONTEXT_KEY,
-  type ParameterType,
-} from './_internal/createParameterContext.ts';
+import type { ParameterType } from './_internal/createParameterContext.ts';
+import { parameterContextAccessors } from './_internal/parameterContextAccessors.ts';
+import { parameterSetterContextAccessors } from './_internal/parameterSetterContextAccessors.ts';
 
 let pageUrl = new URL('https://app.trakt.tv/profile/userA');
 let urlSubject = new BehaviorSubject(pageUrl);
@@ -23,19 +21,25 @@ vi.mock('$app/state', () => ({
   },
 }));
 
-const mockSvelteContextStore = new Map();
+const mockSvelteContextStore = new Map<symbol, unknown>();
 
-vi.mock('svelte', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('svelte')>();
-  return {
-    ...actual,
-    setContext: (key: symbol, value: unknown) => {
+vi.mock('$lib/utils/context/defineContext.ts', () => ({
+  defineContext: <T>() => {
+    const key = Symbol('context');
+    const find = () => mockSvelteContextStore.get(key) as T | undefined;
+    const set = (value: T) => {
       mockSvelteContextStore.set(key, value);
       return value;
-    },
-    getContext: (key: symbol) => mockSvelteContextStore.get(key),
-  };
-});
+    };
+
+    return {
+      get: find,
+      set,
+      find,
+      provide: (create: () => T) => set(find() ?? create()),
+    };
+  },
+}));
 
 /**
  * Mimics a navigation: moves jsdom's location and publishes the new URL on the
@@ -59,7 +63,7 @@ function makeAnchor(href: string): HTMLAnchorElement {
  * filters, mimicking filters currently applied to the page.
  */
 function seedLiveParams(params: Record<string, ParameterType> = {}) {
-  mockSvelteContextStore.set(PARAMETER_CONTEXT_KEY, {
+  parameterContextAccessors.set({
     parameters: new BehaviorSubject(new Map(Object.entries(params))),
     url: urlSubject,
   });
@@ -203,10 +207,7 @@ describe('appendGlobalParameters', () => {
   });
 
   it('picks up local sort params applied after mount (same-path mode toggle)', () => {
-    mockSvelteContextStore.set(
-      PARAMETER_SETTER_CONTEXT_KEY,
-      new BehaviorSubject('mode'),
-    );
+    parameterSetterContextAccessors.set(new BehaviorSubject('mode'));
 
     const anchor = makeAnchor('?mode=movie');
     appendGlobalParameters(anchor, '?mode=movie');

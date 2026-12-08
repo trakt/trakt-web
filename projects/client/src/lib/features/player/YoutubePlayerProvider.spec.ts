@@ -2,12 +2,9 @@ import { render, waitFor } from '@testing-library/svelte';
 import { BehaviorSubject } from 'rxjs';
 import { createRawSnippet } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import PlayerContextHost from '$test/beds/player/PlayerContextHost.svelte';
 import { createPlyr } from './_internal/createPlyr.ts';
-import {
-  PLAYER_CONTEXT_KEY,
-  type PlayerContextType,
-} from './_internal/createYoutubePlayerContext.ts';
-import YoutubePlayerProvider from './YoutubePlayerProvider.svelte';
+import type { PlayerContextType } from './_internal/createYoutubePlayerContext.ts';
 
 vi.mock('./_internal/createPlyr.ts', () => ({ createPlyr: vi.fn() }));
 
@@ -49,10 +46,7 @@ describe('component: YoutubePlayerProvider', () => {
     } as unknown as Plyr);
     const context = buildContext();
 
-    render(YoutubePlayerProvider, {
-      props: { children },
-      context: new Map([[PLAYER_CONTEXT_KEY, context]]),
-    });
+    render(PlayerContextHost, { props: { children, context } });
 
     await waitFor(() => expect(handlers.has('ready')).toBe(true));
     handlers.get('ready')?.();

@@ -1,16 +1,12 @@
-import { assertDefined } from '$lib/utils/assert/assertDefined.ts';
 import type { QueryClient } from '@tanstack/query-core';
-import { getContext, setContext } from 'svelte';
+import { defineContext } from '$lib/utils/context/defineContext.ts';
 
-const QUERY_CLIENT_KEY = Symbol('query-client');
+const queryClientContext = defineContext<QueryClient>();
 
 export function setQueryClient(client: QueryClient): QueryClient {
-  return setContext(QUERY_CLIENT_KEY, client);
+  return queryClientContext.set(client);
 }
 
 export function useQueryClient(): QueryClient {
-  return assertDefined(
-    getContext<QueryClient | undefined>(QUERY_CLIENT_KEY),
-    'No QueryClient found in context - wrap the app with QueryClientProvider.',
-  );
+  return queryClientContext.get();
 }

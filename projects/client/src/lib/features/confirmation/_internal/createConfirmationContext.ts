@@ -1,11 +1,9 @@
 import { BehaviorSubject } from 'rxjs';
-import { getContext, setContext } from 'svelte';
+import { confirmationContextAccessors } from './confirmationContextAccessors.ts';
 import type {
   ConfirmationContext,
   ConfirmationRequest,
 } from './ConfirmationContext.ts';
-
-export const CONFIRMATION_CONTEXT_KEY = Symbol('confirmation');
 
 export function createConfirmationContext(): ConfirmationContext {
   const activeConfirmation = new BehaviorSubject<ConfirmationRequest | Nil>(
@@ -20,12 +18,9 @@ export function createConfirmationContext(): ConfirmationContext {
     activeConfirmation.next(null);
   };
 
-  return setContext(
-    CONFIRMATION_CONTEXT_KEY,
-    getContext<ConfirmationContext>(CONFIRMATION_CONTEXT_KEY) ?? {
-      showConfirmation,
-      hideConfirmation,
-      activeConfirmation,
-    },
-  );
+  return confirmationContextAccessors.provide(() => ({
+    showConfirmation,
+    hideConfirmation,
+    activeConfirmation,
+  }));
 }

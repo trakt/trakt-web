@@ -1,7 +1,5 @@
 import { BehaviorSubject } from 'rxjs';
-import { getContext, setContext } from 'svelte';
-
-export const PLAYER_CONTEXT_KEY = Symbol('video_player');
+import { playerContextAccessors } from './playerContextAccessors.ts';
 
 export type PlayerContextType = {
   embedId: BehaviorSubject<string | Nil>;
@@ -16,15 +14,12 @@ export function createPlayerContext() {
   const isPreloaded = new BehaviorSubject<boolean>(false);
   const shouldAutoplay = new BehaviorSubject<boolean>(false);
 
-  const ctx = setContext(
-    PLAYER_CONTEXT_KEY,
-    getContext<PlayerContextType>(PLAYER_CONTEXT_KEY) ?? {
-      embedId,
-      isLoading,
-      isPreloaded,
-      shouldAutoplay,
-    },
-  );
+  const ctx = playerContextAccessors.provide(() => ({
+    embedId,
+    isLoading,
+    isPreloaded,
+    shouldAutoplay,
+  }));
 
   return ctx;
 }

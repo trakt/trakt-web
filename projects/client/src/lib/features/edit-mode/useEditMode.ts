@@ -1,12 +1,8 @@
 import { BehaviorSubject, Observable } from 'rxjs';
-import { getContext } from 'svelte';
 import type { Attachment } from 'svelte/attachments';
 import { useCollapsedSection } from '../../stores/useCollapsedSection.ts';
 import { NOOP_FN } from '../../utils/constants.ts';
-import {
-  EDIT_MODE_CONTEXT_KEY,
-  type EditModeContext,
-} from './_internal/EditModeContext.ts';
+import { editModeContextAccessors } from './_internal/editModeContextAccessors.ts';
 
 const hiddenSectionPrefix = 'hidden_section';
 
@@ -28,7 +24,7 @@ type UseEditModeReturn = {
 };
 
 export function useEditMode(): UseEditModeReturn {
-  const context = getContext<EditModeContext>(EDIT_MODE_CONTEXT_KEY);
+  const context = editModeContextAccessors.find();
 
   if (!context) {
     const falseSubject = new BehaviorSubject<boolean>(false);

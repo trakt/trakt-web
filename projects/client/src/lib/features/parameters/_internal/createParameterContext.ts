@@ -1,32 +1,23 @@
 import { page } from '$app/state';
 import { BehaviorSubject } from 'rxjs';
-import { getContext, setContext } from 'svelte';
-import type { ParameterContextData } from '../useParameters.ts';
+import { parameterContextAccessors } from './parameterContextAccessors.ts';
+import { parameterEscapeContextAccessors } from './parameterEscapeContextAccessors.ts';
+import { parameterSetterContextAccessors } from './parameterSetterContextAccessors.ts';
 
 export type ParameterType = string | number | boolean;
-export const PARAMETER_CONTEXT_KEY = Symbol('parameters');
-export const PARAMETER_SETTER_CONTEXT_KEY = Symbol('parameters_setter');
-export const PARAMETER_ESCAPE_KEY = Symbol('parameters_escape');
 
 export function createParameterContext() {
-  const ctx = setContext(
-    PARAMETER_CONTEXT_KEY,
-    getContext<ParameterContextData>(PARAMETER_CONTEXT_KEY) ?? {
-      parameters: new BehaviorSubject(new Map<string, ParameterType>()),
-      url: new BehaviorSubject(page.url),
-    },
+  const ctx = parameterContextAccessors.provide(() => ({
+    parameters: new BehaviorSubject(new Map<string, ParameterType>()),
+    url: new BehaviorSubject<URL>(page.url),
+  }));
+
+  const override = parameterSetterContextAccessors.provide(
+    () => new BehaviorSubject(''),
   );
 
-  const override = setContext(
-    PARAMETER_SETTER_CONTEXT_KEY,
-    getContext<BehaviorSubject<string>>(PARAMETER_SETTER_CONTEXT_KEY) ??
-      new BehaviorSubject(''),
-  );
-
-  const isEscaped = setContext(
-    PARAMETER_ESCAPE_KEY,
-    getContext<BehaviorSubject<boolean>>(PARAMETER_ESCAPE_KEY) ??
-      new BehaviorSubject(false),
+  const isEscaped = parameterEscapeContextAccessors.provide(
+    () => new BehaviorSubject(false),
   );
 
   return { ...ctx, override, isEscaped };

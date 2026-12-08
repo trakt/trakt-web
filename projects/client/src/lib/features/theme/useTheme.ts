@@ -2,9 +2,8 @@ import { browser } from '$app/environment';
 import { computeVariable } from '$lib/stores/css/computeVariable.ts';
 import { retry } from '$lib/utils/retry/retry.ts';
 import { BehaviorSubject, combineLatest, map } from 'rxjs';
-import { getContext } from 'svelte';
-import { THEME_COOKIE_NAME } from './constants.ts';
 import { Theme } from './models/Theme.ts';
+import { themeContextAccessors } from './themeContextAccessors.ts';
 import { ThemeEndpoint } from './ThemeEndpoint.ts';
 
 /*
@@ -23,7 +22,7 @@ if (browser) {
 }
 
 export function useTheme() {
-  const theme: BehaviorSubject<Theme> = getContext(THEME_COOKIE_NAME);
+  const theme = themeContextAccessors.get();
 
   async function set(value: Theme) {
     globalThis.document.documentElement.dataset.theme = value;

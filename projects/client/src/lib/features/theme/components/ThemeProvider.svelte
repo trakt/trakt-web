@@ -2,9 +2,8 @@
   import { useUser } from "$lib/features/auth/stores/useUser";
   import { iffy } from "$lib/utils/function/iffy";
   import { BehaviorSubject } from "rxjs";
-  import { setContext } from "svelte";
-  import { THEME_COOKIE_NAME } from "../constants";
   import type { Theme } from "../models/Theme";
+  import { themeContextAccessors } from "../themeContextAccessors";
   import { useTheme } from "../useTheme";
   import { coerceTheme } from "../utils/coerceTheme";
 
@@ -14,7 +13,7 @@
   iffy(() => {
     const seed = globalThis.document?.documentElement.dataset.theme ?? initial;
     const themeStore = new BehaviorSubject(coerceTheme(seed));
-    setContext(THEME_COOKIE_NAME, themeStore);
+    themeContextAccessors.set(themeStore);
   });
 
   const { color, set, theme } = useTheme();

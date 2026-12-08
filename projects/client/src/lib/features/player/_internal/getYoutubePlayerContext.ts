@@ -1,15 +1,5 @@
-import { getContext } from 'svelte';
-import { assertDefined } from '$lib/utils/assert/assertDefined.ts';
-import {
-  PLAYER_CONTEXT_KEY,
-  type PlayerContextType,
-} from './createYoutubePlayerContext.ts';
+import { playerContextAccessors } from './playerContextAccessors.ts';
 
 export function getPlayerContext() {
-  const ctx = assertDefined<PlayerContextType>(
-    getContext(PLAYER_CONTEXT_KEY),
-    'Video player can only be used within the PlayerProvider context!',
-  );
-
-  return ctx;
+  return playerContextAccessors.get();
 }

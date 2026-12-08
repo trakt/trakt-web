@@ -1,8 +1,7 @@
 <script lang="ts">
   import { iffy } from "$lib/utils/function/iffy";
   import { BehaviorSubject } from "rxjs";
-  import { setContext } from "svelte";
-  import { PARAMETER_SETTER_CONTEXT_KEY } from "./_internal/createParameterContext";
+  import { parameterSetterContextAccessors } from "./_internal/parameterSetterContextAccessors";
   import { useParameters } from "./useParameters";
 
   useParameters();
@@ -11,10 +10,7 @@
     $props();
 
   iffy(() => {
-    setContext<BehaviorSubject<string>>(
-      PARAMETER_SETTER_CONTEXT_KEY,
-      new BehaviorSubject(parameter),
-    );
+    parameterSetterContextAccessors.set(new BehaviorSubject(parameter));
   });
 </script>
 
