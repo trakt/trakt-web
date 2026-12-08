@@ -12,15 +12,18 @@
   import YirThanksScene from "./scenes/YirThanksScene.svelte";
   import YirTopScene from "./scenes/YirTopScene.svelte";
   import YirTrendsScene from "./scenes/YirTrendsScene.svelte";
+  import YirShareScene from "./share/YirShareScene.svelte";
 
   const {
     detail,
     slug,
     year,
+    isMe,
   }: {
     detail: YirDetail | null;
     slug: string;
     year: number;
+    isMe: boolean;
   } = $props();
 
   const scenes = $derived(buildYirScenes(detail));
@@ -38,19 +41,51 @@
         : m.yir_2024_last_play()}
     />
   {:else if scene.kind === "stats"}
-    <YirStatsScene id={scene.id} {index} type={scene.type} stats={scene.stats} {year} />
+    <YirStatsScene
+      id={scene.id}
+      {index}
+      type={scene.type}
+      stats={scene.stats}
+      {year}
+    />
   {:else if scene.kind === "top"}
     <YirTopScene id={scene.id} {index} type={scene.type} items={scene.items} />
   {:else if scene.kind === "companies"}
-    <YirCompaniesScene id={scene.id} {index} type={scene.type} companies={scene.companies} />
+    <YirCompaniesScene
+      id={scene.id}
+      {index}
+      type={scene.type}
+      companies={scene.companies}
+    />
   {:else if scene.kind === "genres"}
-    <YirGenresScene id={scene.id} {index} type={scene.type} group={scene.group} />
+    <YirGenresScene
+      id={scene.id}
+      {index}
+      type={scene.type}
+      group={scene.group}
+    />
   {:else if scene.kind === "rated"}
-    <YirRatedScene id={scene.id} {index} type={scene.type} items={scene.items} />
+    <YirRatedScene
+      id={scene.id}
+      {index}
+      type={scene.type}
+      items={scene.items}
+    />
   {:else if scene.kind === "countries"}
-    <YirCountriesScene id={scene.id} {index} type={scene.type} group={scene.group} />
+    <YirCountriesScene
+      id={scene.id}
+      {index}
+      type={scene.type}
+      group={scene.group}
+    />
   {:else if scene.kind === "trends"}
-    <YirTrendsScene id={scene.id} {index} type={scene.type} items={scene.items} {year} />
+    <YirTrendsScene
+      id={scene.id}
+      {index}
+      type={scene.type}
+      items={scene.items}
+      {year}
+    />
   {:else if scene.kind === "credits"}
     <YirCreditsScene id={scene.id} {index} {slug} {year} />
   {:else if scene.kind === "thanks"}
@@ -63,3 +98,7 @@
     />
   {/if}
 {/each}
+
+{#if isMe && detail}
+  <YirShareScene id="share" index={scenes.length + 1} {year} />
+{/if}

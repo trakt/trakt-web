@@ -13412,6 +13412,77 @@
       "default": "Play reel",
       "description": "Button that plays the reel again. Shown in the internal persona preview panel on the 2026 Year in Review, used by staff to try out personas."
     },
+    "yir_2026_share_kicker": {
+      "default": "Share",
+      "description": "Short kicker label of the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link."
+    },
+    "yir_2026_share_title": {
+      "default": "Take your year with you",
+      "description": "Title of the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link."
+    },
+    "yir_2026_share_lead": {
+      "default": "Your {year} persona, ready for your story, your feed or a link.",
+      "description": "Intro text of the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link.",
+      "variables": {
+        "year": {
+          "type": "string"
+        }
+      }
+    },
+    "yir_2026_share_format_story": {
+      "default": "Story",
+      "description": "Label of the tall share card made for stories, in the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link."
+    },
+    "yir_2026_share_format_feed": {
+      "default": "Post",
+      "description": "Label of the square share card made for feed posts, in the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link."
+    },
+    "yir_2026_share_format_link": {
+      "default": "Link",
+      "description": "Label of the wide card that previews how the shared link looks, in the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link."
+    },
+    "yir_2026_share_card_alt": {
+      "default": "{format} card of your {year} Year in Review persona",
+      "description": "Alt text of a share card image, in the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link. format is the card label, e.g. Story.",
+      "variables": {
+        "format": {
+          "type": "string"
+        },
+        "year": {
+          "type": "string"
+        }
+      }
+    },
+    "yir_2026_share_text": {
+      "default": "My {year} on Trakt",
+      "description": "Title passed to the system share sheet when sharing a card, in the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link.",
+      "variables": {
+        "year": {
+          "type": "string"
+        }
+      }
+    },
+    "yir_2026_share_download": {
+      "default": "Download",
+      "description": "Button that saves a share card image to the device, in the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link."
+    },
+    "yir_2026_share_load_failed": {
+      "default": "This card didn't load",
+      "description": "Shown in place of a share card image that failed to load, next to a retry button, in the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link."
+    },
+    "yir_2026_share_carousel_label": {
+      "default": "Share cards",
+      "description": "Accessible label of the swipeable list of share cards, in the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link."
+    },
+    "yir_2026_share_go_to": {
+      "default": "Show the {format} card",
+      "description": "Accessible label of a dot that scrolls to one share card in the swipeable list, in the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link.",
+      "variables": {
+        "format": {
+          "type": "string"
+        }
+      }
+    },
     "preview_feature_title_vip_veteran": {
       "default": "VIP veteran status",
       "description": "Product feature name for the preview feature that marks members who have kept VIP without a break for years."
