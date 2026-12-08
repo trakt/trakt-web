@@ -2113,6 +2113,98 @@
       "default": "to go",
       "description": "Small label after the big time left to watch the whole watchlist, e.g. '16 months' followed by 'to go'."
     },
+    "text_hoard_quip_sabbatical_1": {
+      "default": "You don't need a vacation. You need a sabbatical.",
+      "description": "Playful line for a huge watchlist (Sabbatical level)."
+    },
+    "text_hoard_quip_sabbatical_2": {
+      "default": "Tell your boss it's research.",
+      "description": "Playful line for a huge watchlist (Sabbatical level)."
+    },
+    "text_hoard_quip_sabbatical_3": {
+      "default": "This watchlist has a retirement plan.",
+      "description": "Playful line for a huge watchlist (Sabbatical level)."
+    },
+    "text_hoard_quip_legendary_1": {
+      "default": "You will never finish this in one lifetime.",
+      "description": "Playful line for an enormous watchlist (Legendary level)."
+    },
+    "text_hoard_quip_legendary_2": {
+      "default": "Put it in your will.",
+      "description": "Playful line for an enormous watchlist (Legendary level)."
+    },
+    "text_hoard_quip_legendary_3": {
+      "default": "Your grandkids will inherit this watchlist.",
+      "description": "Playful line for an enormous watchlist (Legendary level)."
+    },
+    "text_hoard_drop_nights_one": {
+      "default": "1 night of watching to drop to {tier}",
+      "description": "Line under the watchlist level bar when one more night of watching moves the list down to the smaller level named by {tier}, e.g. 'Binger'.",
+      "variables": {
+        "tier": {
+          "type": "string"
+        }
+      }
+    },
+    "text_hoard_drop_nights_other": {
+      "default": "{count} nights of watching to drop to {tier}",
+      "description": "Line under the watchlist level bar: how many nights of watching move the list down to the smaller level named by {tier}, e.g. '109 nights of watching to drop to Binger'.",
+      "variables": {
+        "count": {
+          "type": "string"
+        },
+        "tier": {
+          "type": "string"
+        }
+      }
+    },
+    "text_hoard_empty_nights_one": {
+      "default": "1 night to an empty list",
+      "description": "Line under the watchlist level bar on the smallest level when one night of watching would finish the whole watchlist."
+    },
+    "text_hoard_empty_nights_other": {
+      "default": "{count} nights to an empty list",
+      "description": "Line under the watchlist level bar on the smallest level: nights of watching left to finish the whole watchlist, e.g. '18 nights to an empty list'.",
+      "variables": {
+        "count": {
+          "type": "string"
+        }
+      }
+    },
+    "text_hoard_drop_titles_one": {
+      "default": "Watch or remove 1 title to leave {tier}",
+      "description": "Line on the watchlist level banner for a list at the item limit: one title less moves it off the top level named by {tier}.",
+      "variables": {
+        "tier": {
+          "type": "string"
+        }
+      }
+    },
+    "text_hoard_drop_titles_other": {
+      "default": "Watch or remove {count} titles to leave {tier}",
+      "description": "Line on the watchlist level banner for a list over the item limit: how many titles to watch or remove to leave the top level named by {tier}, e.g. 'Watch or remove 313 titles to leave Legendary hoarder'.",
+      "variables": {
+        "count": {
+          "type": "string"
+        },
+        "tier": {
+          "type": "string"
+        }
+      }
+    },
+    "text_hoard_empty": {
+      "default": "Empty",
+      "description": "Short tag at the end of the watchlist level bar on the smallest level, meaning the goal is an empty watchlist."
+    },
+    "label_hoard_level_down": {
+      "default": "Watching progress towards {tier}",
+      "description": "Screen reader label for the watchlist level bar, which fills as the member watches titles and moves down to the smaller level named by {tier}.",
+      "variables": {
+        "tier": {
+          "type": "string"
+        }
+      }
+    },
     "text_hoard_to_go_days_one": {
       "default": "1 day",
       "description": "Big headline number on the watchlist level banner when exactly 1 day of watching is left."

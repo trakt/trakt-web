@@ -17,8 +17,11 @@
   import { FilterKey } from "$lib/features/filters/models/Filter.ts";
   import GlobalParameterSetter from "$lib/features/parameters/GlobalParameterSetter.svelte";
   import { toHumanDuration } from "$lib/utils/formatting/date/toHumanDuration.ts";
+  import { HOARD_QUIPS } from "./_internal/HOARD_QUIPS.ts";
+  import type { HoardLevelDown } from "./_internal/HoardLevelDown.ts";
   import { MINUTES_PER_NIGHT } from "./_internal/MINUTES_PER_NIGHT.ts";
   import { toHoardFinishDate } from "./_internal/toHoardFinishDate.ts";
+  import { toHoardLevelDown } from "./_internal/toHoardLevelDown.ts";
   import { toHoardNights } from "./_internal/toHoardNights.ts";
   import type { HoardSortSegment } from "./_internal/HoardSortSegment.ts";
   import { toHoardSortSegment } from "./_internal/toHoardSortSegment.ts";
@@ -81,9 +84,54 @@
     }
   };
 
-  const headline = $derived(
-    toGoText(toHoardTimeToGo(toHoardNights(minutes, minutesPerNight))),
+  const nights = $derived(toHoardNights(minutes, minutesPerNight));
+
+  const headline = $derived(toGoText(toHoardTimeToGo(nights)));
+
+  const levelDown = $derived(toHoardLevelDown({ tier, nights, itemCount }));
+
+  const formatCount = (count: number) =>
+    new Intl.NumberFormat(getIntlLocale(locale)).format(count);
+
+  const toLevelDownText = (level: HoardLevelDown | null) => {
+    if (level == null) return "";
+
+    if (level.unit === "titles") {
+      return level.count === 1
+        ? m.text_hoard_drop_titles_one({ tier: TIER_NAMES[tier] })
+        : m.text_hoard_drop_titles_other({
+            count: formatCount(level.count),
+            tier: TIER_NAMES[tier],
+          });
+    }
+
+    if (level.target === "empty") {
+      return level.count === 1
+        ? m.text_hoard_empty_nights_one()
+        : m.text_hoard_empty_nights_other({ count: formatCount(level.count) });
+    }
+
+    return level.count === 1
+      ? m.text_hoard_drop_nights_one({ tier: TIER_NAMES[level.target] })
+      : m.text_hoard_drop_nights_other({
+          count: formatCount(level.count),
+          tier: TIER_NAMES[level.target],
+        });
+  };
+
+  const levelDownText = $derived(toLevelDownText(levelDown));
+
+  const targetName = $derived(
+    levelDown?.unit === "nights" && levelDown.target !== "empty"
+      ? TIER_NAMES[levelDown.target]
+      : m.text_hoard_empty(),
   );
+
+  const pick = Math.random();
+  const quip = $derived.by(() => {
+    const quips = HOARD_QUIPS[tier] ?? [];
+    return quips[Math.floor(pick * quips.length)]?.() ?? "";
+  });
 
   const finishDate = $derived(
     new Intl.DateTimeFormat(getIntlLocale(locale), {
@@ -209,6 +257,36 @@
         {headline}<small>{m.text_hoard_to_go_label()}</small>
       </p>
       <p class="hoard-done secondary">{doneLabel}</p>
+      {#if levelDown?.unit === "nights" && levelDown.progress != null}
+        <div class="hoard-level">
+          <span class="hoard-level-tag">{TIER_NAMES[tier]}</span>
+          <div
+            class="hoard-level-track"
+            role="progressbar"
+            aria-label={m.label_hoard_level_down({ tier: targetName })}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(levelDown.progress * 100)}
+            style:--hoard-progress={levelDown.progress}
+          >
+            <span class="hoard-level-fill"></span>
+          </div>
+          <span
+            class="hoard-level-tag"
+            data-target={levelDown.target}
+          >
+            {targetName}
+          </span>
+        </div>
+      {/if}
+      {#if levelDownText || quip}
+        <p class="hoard-next">
+          {levelDownText}
+          {#if quip}
+            <span class="hoard-quip secondary">{quip}</span>
+          {/if}
+        </p>
+      {/if}
       <div class="hoard-switch">
         {#if keepsStatusForShortest}
           <GlobalParameterSetter parameter={FilterKey.Status}>
@@ -234,7 +312,9 @@
     display: grid;
     grid-template-areas:
       "tier runtime switch"
-      "done done switch";
+      "done done switch"
+      "level level level"
+      "next next next";
     grid-template-columns: auto 1fr auto;
     align-items: center;
     column-gap: var(--gap-m);
@@ -290,7 +370,9 @@
       grid-template-areas:
         "tier switch"
         "runtime runtime"
-        "done done";
+        "done done"
+        "level level"
+        "next next";
       grid-template-columns: auto 1fr;
       row-gap: var(--gap-xs);
       padding: var(--gap-s) var(--gap-m);
@@ -341,6 +423,94 @@
     grid-area: done;
 
     font-size: var(--font-size-tag);
+  }
+
+  .hoard-level {
+    grid-area: level;
+
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--gap-xs);
+
+    margin-block-start: var(--gap-micro);
+  }
+
+  .hoard-level-tag {
+    padding: var(--ni-1) var(--ni-6);
+
+    border-radius: var(--border-radius-pill);
+    background: var(--hoard-accent);
+    color: var(--shade-940);
+
+    font-size: var(--font-size-tag);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    &[data-target="cozy"] {
+      background: var(--green-400);
+    }
+
+    &[data-target="binger"] {
+      background: var(--blue-400);
+    }
+
+    &[data-target="marathoner"] {
+      background: var(--yellow-400);
+    }
+
+    &[data-target="sabbatical"] {
+      background: var(--orange-400);
+    }
+
+    &[data-target="empty"] {
+      background: transparent;
+      color: var(--color-text-secondary);
+      outline: var(--ni-1) dashed var(--color-text-secondary);
+      outline-offset: calc(-1 * var(--ni-1));
+    }
+  }
+
+  .hoard-level-track {
+    position: relative;
+    overflow: hidden;
+
+    height: var(--ni-4);
+
+    border-radius: var(--border-radius-pill);
+    background: color-mix(in srgb, var(--color-foreground) 12%, transparent);
+  }
+
+  .hoard-level-fill {
+    position: absolute;
+    inset: 0;
+
+    border-radius: inherit;
+    background: var(--hoard-accent);
+
+    transform: scaleX(var(--hoard-progress));
+    transform-origin: left;
+
+    :global([dir="rtl"]) & {
+      transform-origin: right;
+    }
+  }
+
+  .hoard-next {
+    grid-area: next;
+
+    font-size: var(--font-size-tag);
+    font-weight: 600;
+  }
+
+  .hoard-quip {
+    display: block;
+
+    font-size: var(--font-size-tag);
+    font-style: italic;
+    font-weight: 400;
   }
 
   .hoard-switch {

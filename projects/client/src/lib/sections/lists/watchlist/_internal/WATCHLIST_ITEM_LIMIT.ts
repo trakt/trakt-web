@@ -1,0 +1,1 @@
+export const WATCHLIST_ITEM_LIMIT = 5000;
