@@ -55,10 +55,6 @@
         : undefined,
   });
 
-  const options = $derived([
-    { value: "shares", text: m.tab_text_social_shares() },
-  ]);
-
   const view = $derived<SocialView>(
     page.url.searchParams.get(VIEW_PARAM) === "titles" ? "titles" : "friends",
   );
@@ -94,13 +90,6 @@
 {/if}
 
 <div class="trakt-social-hub" data-layout={$isSplit ? "split" : "single"}>
-  <SegmentedSelect
-    {options}
-    value="shares"
-    ariaLabel={m.label_social_hub_sections()}
-    onChange={() => undefined}
-  />
-
   {#if isEmpty}
     <SocialEmpty />
   {:else}

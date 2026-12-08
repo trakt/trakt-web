@@ -25,7 +25,7 @@ describe('mapToShareTitle', () => {
     expect(mapToShareTitle(parse(3)).shareCode).toBe(SHARE_TITLE_KIM_CODE);
   });
 
-  it('should have no share code for a title that was only sent', () => {
+  it('should have no share code for a title opened from a link', () => {
     expect(mapToShareTitle(parse(2)).shareCode).toBeNull();
   });
 

@@ -17693,10 +17693,6 @@
       "default": "Shares",
       "description": "Label of the tab in the Social hub that lists the titles shared between friends. This should be as short as possible."
     },
-    "label_social_hub_sections": {
-      "default": "Social sections",
-      "description": "Accessible label for the group of tabs at the top of the Social hub."
-    },
     "label_social_hub_views": {
       "default": "Social views",
       "description": "Accessible label for the switch in the Social hub that changes the list between friends and shared titles."
@@ -17718,22 +17714,13 @@
         }
       }
     },
-    "text_share_title_sent_to": {
-      "default": "To {names}",
-      "description": "Secondary line on a shared title in the Social hub that lists the friends you sent it to. {names} is a list of friend names, for example \"Alex and Sam\".",
-      "variables": {
-        "names": {
-          "type": "string"
-        }
-      }
+    "text_share_titles_empty_received_title": {
+      "default": "Nothing shared with you yet",
+      "description": "Title of the empty state of the Titles list in the Social hub, shown when no friend has shared a title with you."
     },
-    "text_share_titles_empty_title": {
-      "default": "No shared titles yet",
-      "description": "Title of the empty state of the Titles list in the Social hub."
-    },
-    "text_share_titles_empty_description": {
-      "default": "Titles you and your friends send each other will show up here",
-      "description": "Explains what the empty Titles list in the Social hub will show once friends share something."
+    "text_share_titles_empty_received_description": {
+      "default": "Titles your friends share with you will show up here",
+      "description": "Explains what the empty Titles list in the Social hub will show once a friend shares something with you."
     },
     "label_share_response_rating": {
       "default": "Rated {rating}",
@@ -17872,10 +17859,6 @@
           "type": "number"
         }
       }
-    },
-    "text_send_to_friends_vip_note": {
-      "default": "Only VIP friends can receive",
-      "description": "Note under the Send to friends heading that only friends with a VIP membership are listed. Keep it short."
     },
     "text_send_to_friends_none": {
       "default": "None of your friends can receive shares yet. Only VIP friends can.",

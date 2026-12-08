@@ -8,7 +8,6 @@ export const ShareTitleResponseSchema = z.intersection(
     unread_count: z.number(),
     share_code: z.string().nullable(),
     received_from: z.array(SocialUserResponseSchema),
-    sent_to: z.array(SocialUserResponseSchema),
   }),
   ShareTargetResponseSchema,
 );

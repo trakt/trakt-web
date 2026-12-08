@@ -5,7 +5,6 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import type { ShareTitle } from "$lib/requests/models/ShareTitle";
   import UserAvatar from "$lib/sections/lists/components/UserAvatar.svelte";
-  import { dedupe } from "$lib/utils/array/dedupe";
   import { toHumanTimeSince } from "$lib/utils/formatting/date/toHumanTimeSince";
   import { toShareUrl } from "$lib/utils/url/toShareUrl";
   import ShareTargetCover from "./ShareTargetCover.svelte";
@@ -24,12 +23,7 @@
       : view.href,
   );
 
-  const friends = $derived(
-    dedupe(({ id }) => id, [...title.receivedFrom, ...title.sentTo]).slice(
-      0,
-      MAX_AVATARS,
-    ),
-  );
+  const friends = $derived(title.receivedFrom.slice(0, MAX_AVATARS));
   const isPart = $derived(view.kind === "season" || view.kind === "episode");
   const kind = $derived(
     view.subtitle

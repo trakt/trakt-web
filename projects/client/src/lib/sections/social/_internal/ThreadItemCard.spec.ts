@@ -61,4 +61,33 @@ describe('ThreadItemCard', () => {
       expect(screen.getByLabelText(/^Opened /)).toBeInTheDocument();
     });
   });
+
+  it('should date a received link share by when it was opened', async () => {
+    const item = {
+      ...itemWhere(({ direction }) => direction === 'received'),
+      sentAt: null,
+      openedAt: new Date('2024-11-20T13:00:00.000Z'),
+    };
+
+    renderComponent(ThreadItemCard, { props: { item, friend } });
+
+    await waitFor(() => {
+      expect(screen.getByText(/ · Nov 20/)).toBeInTheDocument();
+    });
+  });
+
+  it('should have no date for a share that was never sent or opened', async () => {
+    const item = {
+      ...itemWhere(({ direction }) => direction === 'received'),
+      sentAt: null,
+      openedAt: null,
+    };
+
+    renderComponent(ThreadItemCard, { props: { item, friend } });
+
+    await waitFor(() => {
+      expect(screen.getByText(/ sent/)).toBeInTheDocument();
+    });
+    expect(screen.queryByText(/ · /)).toBeNull();
+  });
 });
