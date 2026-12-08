@@ -1,11 +1,9 @@
-import { getContext } from 'svelte';
 import type { DropNoteContext } from './DropNoteContext.ts';
-
-const CONTEXT_KEY = 'drop-note-prompt';
+import { dropNoteContextAccessors } from './dropNoteContextAccessors.ts';
 
 export function useDropNotePrompt(): DropNoteContext | undefined {
   try {
-    return getContext<DropNoteContext>(CONTEXT_KEY);
+    return dropNoteContextAccessors.find();
   } catch {
     return undefined;
   }

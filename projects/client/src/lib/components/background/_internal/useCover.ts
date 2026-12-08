@@ -1,8 +1,6 @@
 import type { MediaType } from '$lib/requests/models/MediaType.ts';
 import { BehaviorSubject } from 'rxjs';
-import { getContext, setContext } from 'svelte';
-
-const COVER_CONTEXT_KEY = Symbol('cover');
+import { defineContext } from '$lib/utils/context/defineContext.ts';
 
 type CoverData = {
   src: string;
@@ -24,18 +22,15 @@ type CoverContextData = {
   cover: BehaviorSubject<Cover>;
 };
 
+const coverContext = defineContext<CoverContextData>();
+
 export function useCover() {
-  const { cover } =
-    getContext<CoverContextData>(COVER_CONTEXT_KEY) ??
-    setContext(
-      COVER_CONTEXT_KEY,
-      getContext<CoverContextData>(COVER_CONTEXT_KEY) ?? {
-        cover: new BehaviorSubject<Cover>({
-          data: undefined,
-          state: 'no-cover',
-        }),
-      },
-    );
+  const { cover } = coverContext.provide(() => ({
+    cover: new BehaviorSubject<Cover>({
+      data: undefined,
+      state: 'no-cover',
+    }),
+  }));
 
   return { cover };
 }

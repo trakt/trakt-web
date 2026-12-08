@@ -6,7 +6,7 @@ import { blockedUsersQuery } from '$lib/requests/queries/users/blockedUsersQuery
 import { userLimitsQuery } from '$lib/requests/queries/vip/userLimitsQuery.ts';
 import { multicast } from '$lib/utils/store/multicast.ts';
 import { distinctUntilChanged, map, of, switchMap } from 'rxjs';
-import { getContext, setContext } from 'svelte';
+import { defineContext } from '$lib/utils/context/defineContext.ts';
 import { currentUserClientStateQuery } from '../queries/currentUserClientStateQuery.ts';
 import { toSettledClientState } from '../queries/toSettledClientState.ts';
 import {
@@ -119,7 +119,7 @@ function definedData<T>(data: T | undefined): T {
   return data as T;
 }
 
-const USE_USER_CONTEXT_KEY = Symbol('use-user');
+const userContext = defineContext<UseUserInstance>();
 
 type UseUserInstance = ReturnType<typeof createUseUserInstance>;
 
@@ -300,12 +300,5 @@ function createUseUserInstance() {
 // returns the same set of observables instead of spawning fresh
 // `useQuery(...)` setups.
 export function useUser(): UseUserInstance {
-  const existing = getContext<UseUserInstance | undefined>(
-    USE_USER_CONTEXT_KEY,
-  );
-  if (existing) return existing;
-
-  const instance = createUseUserInstance();
-  setContext(USE_USER_CONTEXT_KEY, instance);
-  return instance;
+  return userContext.provide(createUseUserInstance);
 }

@@ -1,9 +1,9 @@
 <script lang="ts">
   import { useUser } from "$lib/features/auth/stores/useUser";
-  import { onDestroy, setContext } from "svelte";
+  import { onDestroy } from "svelte";
+  import { analyticsContextAccessors } from "./analyticsContextAccessors";
   import { createHalEngine } from "./_internal/createHalEngine";
   import { getUserAnalyticsData } from "./_internal/getUserAnalyticsData";
-  import { ANALYTICS_CONTEXT } from "./useAnalytics";
 
   const { children }: ChildrenProps = $props();
 
@@ -15,7 +15,7 @@
     enrich: () => getUserAnalyticsData($user),
   });
 
-  setContext(ANALYTICS_CONTEXT, engine);
+  analyticsContextAccessors.set(engine);
 
   onDestroy(engine.destroy);
 </script>

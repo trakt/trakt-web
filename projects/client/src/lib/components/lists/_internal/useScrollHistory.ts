@@ -1,7 +1,5 @@
 import { safeSessionStorage } from '$lib/utils/storage/safeStorage.ts';
-import { getContext, setContext } from 'svelte';
-
-const SCROLL_HISTORY_CONTEXT_KEY = Symbol('scroll-history');
+import { defineContext } from '$lib/utils/context/defineContext.ts';
 
 const SCROLL_HISTORY_PREFIX = 'scroll-history-';
 type EventType = 'restore' | 'snapshot';
@@ -37,26 +35,21 @@ type ScrollHistoryData = {
   event: EventBus;
 };
 
-export function useScrollHistory() {
-  const history =
-    getContext<ScrollHistoryData>(SCROLL_HISTORY_CONTEXT_KEY) ??
-    setContext(
-      SCROLL_HISTORY_CONTEXT_KEY,
-      getContext<ScrollHistoryData>(SCROLL_HISTORY_CONTEXT_KEY) ?? {
-        readScrollState: (id: string) => {
-          return parseInt(
-            safeSessionStorage.getItem(`${SCROLL_HISTORY_PREFIX}-${id}`) ?? '0',
-          );
-        },
-        writeScrollState: (id: string, value: number) => {
-          safeSessionStorage.setItem(
-            `${SCROLL_HISTORY_PREFIX}-${id}`,
-            value.toString(),
-          );
-        },
-        event: new EventBus(),
-      },
-    );
+const scrollHistoryContext = defineContext<ScrollHistoryData>();
 
-  return history;
+export function useScrollHistory() {
+  return scrollHistoryContext.provide(() => ({
+    readScrollState: (id: string) => {
+      return parseInt(
+        safeSessionStorage.getItem(`${SCROLL_HISTORY_PREFIX}-${id}`) ?? '0',
+      );
+    },
+    writeScrollState: (id: string, value: number) => {
+      safeSessionStorage.setItem(
+        `${SCROLL_HISTORY_PREFIX}-${id}`,
+        value.toString(),
+      );
+    },
+    event: new EventBus(),
+  }));
 }

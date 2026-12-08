@@ -1,14 +1,14 @@
-import { getContext, setContext } from 'svelte';
+import { defineContext } from '$lib/utils/context/defineContext.ts';
 
-const BOT_CONTEXT_KEY = Symbol('botContext');
+const botContext = defineContext<boolean>();
 
 export function setBotContext(isLegitimateBot: boolean) {
-  setContext(BOT_CONTEXT_KEY, isLegitimateBot);
+  botContext.set(isLegitimateBot);
 }
 
 export function useBotContext(): boolean {
   try {
-    return getContext<boolean>(BOT_CONTEXT_KEY) ?? false;
+    return botContext.find() ?? false;
   } catch {
     return false;
   }

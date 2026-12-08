@@ -1,8 +1,6 @@
 import { BehaviorSubject } from 'rxjs';
-import { getContext, setContext } from 'svelte';
 import type { SpotlightContext } from './SpotlightContext.ts';
-
-export const SPOTLIGHT_CONTEXT_KEY = Symbol('spotlight');
+import { spotlightContextAccessors } from './spotlightContextAccessors.ts';
 
 export function createSpotlightContext(): SpotlightContext {
   const isOpen = new BehaviorSubject<boolean>(false);
@@ -11,13 +9,10 @@ export function createSpotlightContext(): SpotlightContext {
   const close = () => isOpen.next(false);
   const toggle = () => isOpen.next(!isOpen.value);
 
-  return setContext(
-    SPOTLIGHT_CONTEXT_KEY,
-    getContext<SpotlightContext>(SPOTLIGHT_CONTEXT_KEY) ?? {
-      isOpen,
-      open,
-      close,
-      toggle,
-    },
-  );
+  return spotlightContextAccessors.provide(() => ({
+    isOpen,
+    open,
+    close,
+    toggle,
+  }));
 }

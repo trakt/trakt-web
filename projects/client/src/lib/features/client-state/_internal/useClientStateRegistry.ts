@@ -4,11 +4,9 @@ import { useMutation } from '$lib/features/query/useMutation.ts';
 import { saveClientStateRequest } from '$lib/requests/queries/users/saveClientStateRequest.ts';
 import { safeLocalStorage } from '$lib/utils/storage/safeStorage.ts';
 import { map } from 'rxjs';
-import { getContext, setContext } from 'svelte';
+import { defineContext } from '$lib/utils/context/defineContext.ts';
 import type { ClientStateDefinition } from '../models/ClientStateDefinition.ts';
 import { createClientStateStore } from './createClientStateStore.ts';
-
-const CLIENT_STATE_CONTEXT_KEY = Symbol('client-state');
 
 type ClientStateStore<T> = ReturnType<typeof createClientStateStore<T>>;
 
@@ -42,13 +40,8 @@ function createClientStateRegistry() {
 
 type ClientStateRegistry = ReturnType<typeof createClientStateRegistry>;
 
-export function useClientStateRegistry(): ClientStateRegistry {
-  const existing = getContext<ClientStateRegistry | undefined>(
-    CLIENT_STATE_CONTEXT_KEY,
-  );
-  if (existing) return existing;
+const clientStateContext = defineContext<ClientStateRegistry>();
 
-  const registry = createClientStateRegistry();
-  setContext(CLIENT_STATE_CONTEXT_KEY, registry);
-  return registry;
+export function useClientStateRegistry(): ClientStateRegistry {
+  return clientStateContext.provide(createClientStateRegistry);
 }
