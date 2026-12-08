@@ -17816,7 +17816,7 @@
     },
     "label_share_response_rating": {
       "default": "Rated {rating}",
-      "description": "Accessible label of the rating a friend gave to a title you sent them. {rating} is a number of stars, for example \"4.5\".",
+      "description": "Accessible label of the rating the person who shared a title gave it. {rating} is a number of stars, for example \"4.5\".",
       "variables": {
         "rating": {
           "type": "string"

@@ -3,11 +3,20 @@ import { ShareFriendsMappedMock } from '$mocks/data/shares/mapped/ShareFriendsMa
 import { ShareThreadMappedMock } from '$mocks/data/shares/mapped/ShareThreadMappedMock.ts';
 import { renderComponent } from '$test/beds/component/renderComponent.ts';
 import { setAuthorization } from '$test/beds/store/renderStore.ts';
+import { SPOILER_CLASS_NAME } from '$lib/features/spoilers/constants.ts';
 import { screen, waitFor } from '@testing-library/svelte';
+import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 import ThreadItemCard from './ThreadItemCard.svelte';
 
 const friend = ShareFriendsMappedMock[0]!.user;
+
+const itemWithKey = (key: string): ShareThreadItem => {
+  const item = ShareThreadMappedMock.find((candidate) => candidate.key === key);
+  if (!item) throw new Error(`No item ${key} in the thread mock`);
+
+  return item;
+};
 
 const itemWhere = (predicate: (item: ShareThreadItem) => boolean) => {
   const item = ShareThreadMappedMock.find(predicate);
@@ -89,5 +98,77 @@ describe('ThreadItemCard', () => {
       expect(screen.getByText(/ sent/)).toBeInTheDocument();
     });
     expect(screen.queryByText(/ · /)).toBeNull();
+  });
+
+  it('should show the full take of the sharer on a sent title', async () => {
+    const item = itemWithKey('sent-episode-183593-3-1');
+
+    renderComponent(ThreadItemCard, { props: { item, friend } });
+
+    await waitFor(() => {
+      expect(screen.getByLabelText('Watched')).toBeInTheDocument();
+    });
+    expect(screen.getByLabelText('Rated 4.5')).toBeInTheDocument();
+    expect(screen.getAllByAltText('Heart eyes').length).toBeGreaterThan(0);
+  });
+
+  it('should show the take of the sharer on a received title', async () => {
+    const item = itemWithKey('received-movie-285613');
+
+    renderComponent(ThreadItemCard, { props: { item, friend } });
+
+    await waitFor(() => {
+      expect(screen.getByLabelText('Watched')).toBeInTheDocument();
+    });
+    expect(screen.getByLabelText('Rated 4')).toBeInTheDocument();
+  });
+
+  it('should show nothing when the sharer did nothing with the title', async () => {
+    const item = itemWithKey('sent-show-1388');
+
+    renderComponent(ThreadItemCard, { props: { item, friend } });
+
+    await waitFor(() => {
+      expect(screen.getByText('Not opened yet')).toBeInTheDocument();
+    });
+    expect(screen.queryByLabelText('Watched')).toBeNull();
+    expect(screen.queryByLabelText(/^Rated /)).toBeNull();
+  });
+
+  it('should show nothing for a share without an opinion', async () => {
+    const item = { ...itemWithKey('sent-show-1388'), opinion: null };
+
+    renderComponent(ThreadItemCard, { props: { item, friend } });
+
+    await waitFor(() => {
+      expect(screen.getByText('Not opened yet')).toBeInTheDocument();
+    });
+    expect(screen.queryByLabelText('Watched')).toBeNull();
+  });
+
+  it('should show a plain note as it is', async () => {
+    const item = itemWithKey('sent-movie-205098');
+
+    renderComponent(ThreadItemCard, { props: { item, friend } });
+
+    const note = await screen.findByText('Adding this to my weekend plans.');
+
+    expect(note.parentElement?.classList).not.toContain(SPOILER_CLASS_NAME);
+  });
+
+  it('should hide a spoiler note until it is tapped', async () => {
+    const item = itemWithKey('received-season-154997-2');
+
+    renderComponent(ThreadItemCard, { props: { item, friend } });
+
+    const note = await screen.findByText(
+      'The finale is wild, no spoilers here.',
+    );
+
+    expect(note.parentElement?.classList).toContain(SPOILER_CLASS_NAME);
+
+    await userEvent.click(note);
+
+    expect(note.parentElement?.classList).not.toContain(SPOILER_CLASS_NAME);
   });
 });

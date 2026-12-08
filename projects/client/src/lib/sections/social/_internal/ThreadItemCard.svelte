@@ -9,6 +9,7 @@
   import { toShareUrl } from "$lib/utils/url/toShareUrl";
   import ShareTargetCover from "./ShareTargetCover.svelte";
   import ThreadItemFooter from "./ThreadItemFooter.svelte";
+  import ThreadItemOpinion from "./ThreadItemOpinion.svelte";
   import { toShareTargetView } from "./toShareTargetView";
 
   type ThreadItemCardProps = {
@@ -56,19 +57,27 @@
       <span class="unread-dot" aria-hidden="true"></span>
     {/if}
 
-    <Link {href} label={view.title} underline="none">
-      <div class="card-main">
-        <ShareTargetCover {view} />
-
-        <div class="card-body">
-          <span class="tag secondary">{view.tag}</span>
-          <h4 class="bold ellipsis">{view.title}</h4>
-          {#if view.subtitle}
-            <p class="small secondary ellipsis">{view.subtitle}</p>
-          {/if}
-        </div>
+    <div class="card-main">
+      <div class="card-cover" aria-hidden="true">
+        <Link {href} underline="none" focusable={false}>
+          <ShareTargetCover {view} />
+        </Link>
       </div>
-    </Link>
+
+      <div class="card-body">
+        <Link {href} label={view.title} underline="none">
+          <div class="card-title">
+            <span class="tag secondary">{view.tag}</span>
+            <h4 class="bold ellipsis">{view.title}</h4>
+            {#if view.subtitle}
+              <p class="small secondary ellipsis">{view.subtitle}</p>
+            {/if}
+          </div>
+        </Link>
+
+        <ThreadItemOpinion opinion={item.opinion} />
+      </div>
+    </div>
 
     {#if !isReceived}
       <ThreadItemFooter {item} {friend} />
@@ -129,16 +138,28 @@
       .card-main {
         display: flex;
         align-items: center;
-        gap: var(--gap-s);
+        gap: var(--gap-m);
 
-        padding: var(--ni-8) var(--ni-14) var(--ni-8) var(--ni-8);
+        padding: var(--gap-s);
+      }
+
+      .card-cover {
+        display: flex;
+        flex-shrink: 0;
       }
 
       .card-body {
         display: flex;
         flex-direction: column;
-        gap: var(--gap-micro);
+        gap: var(--gap-s);
+        flex: 1;
         min-width: 0;
+      }
+
+      .card-title {
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-micro);
 
         .tag {
           text-transform: uppercase;
