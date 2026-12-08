@@ -10,7 +10,7 @@
   import RealityTierPillSkeleton from "$lib/sections/components/reality-check/RealityTierPillSkeleton.svelte";
   import { stripMarkdownLinks } from "$lib/utils/markdown/stripMarkdownLinks.ts";
   import { isDocumentaryCheck } from "$lib/utils/reality/isDocumentaryCheck.ts";
-  import { clampItemsToFit } from "./clampItemsToFit.ts";
+  import { clampItemsToFit } from "$lib/components/text/clampItemsToFit.ts";
   import MatchTierHeading from "./MatchTierHeading.svelte";
   import { mapToSentimentSummary } from "./mapToSentimentSummary";
 
