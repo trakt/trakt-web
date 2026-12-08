@@ -27,6 +27,7 @@
     year,
     name,
     isMe,
+    shareOwner,
     fallback,
     onview,
     slurm,
@@ -115,7 +116,7 @@
             onreplay={() => setReel(true)}
           />
         {/key}
-        <Yir2026Scenes {detail} result={$persona} {slug} {year} />
+        <Yir2026Scenes {detail} result={$persona} {slug} {shareOwner} {year} />
         <YirUpgradeSection {slug} source="yir" />
       </ReviewPageShell>
     </div>

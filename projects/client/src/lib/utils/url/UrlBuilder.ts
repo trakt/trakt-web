@@ -419,8 +419,18 @@ export const UrlBuilder = {
       year: number;
       month: number;
     }) => `/users/${slug}/mir.jpg?year=${year}&month=${month}&shape=og`,
-    yirShareableImage: ({ slug, year }: { slug: string; year: number }) =>
-      `/users/${slug}/yir.jpg?year=${year}&shape=og`,
+    yirShareableImage: ({
+      slug,
+      year,
+      shape = 'og',
+      slurm,
+    }: {
+      slug: string;
+      year: number;
+      shape?: 'og' | 'cover' | 'story';
+      slurm?: string;
+    }) =>
+      `/users/${slug}/yir.jpg?year=${year}&shape=${shape}${slurm ? `&slurm=${encodeURIComponent(slurm)}` : ''}`,
     trendingShareableImage: (type: 'movie' | 'show') => {
       const basePath = `${TRENDING_SHAREABLE_IMAGE_PATH}?type=${type}`;
       return {

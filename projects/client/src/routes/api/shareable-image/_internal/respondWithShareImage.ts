@@ -13,6 +13,8 @@ import { renderShareCard } from './renderShareCard.ts';
 
 type ServerTiming = ReturnType<typeof createServerTiming>;
 
+const PRIVATE_CACHE = 'private, no-store';
+
 type ShareCardInput = {
   html: string;
   images: ImageSource[];
@@ -32,6 +34,7 @@ type RespondWithShareImageProps<T> = {
   cacheControl: string;
   isFresh?: (cachedAt: Date) => boolean;
   toRedirect?: (data: T) => string | null;
+  isPrivate?: (data: T) => boolean;
   loadData: (props: {
     fetch: typeof globalThis.fetch;
     timing: ServerTiming;
@@ -46,6 +49,7 @@ export async function respondWithShareImage<T>({
   cacheControl,
   isFresh,
   toRedirect,
+  isPrivate,
   loadData,
   prepare,
 }: RespondWithShareImageProps<T>): Promise<Response> {
@@ -55,17 +59,17 @@ export async function respondWithShareImage<T>({
     return new Response('Server configuration error', { status: 500 });
   }
 
-  const imageHeaders = {
+  const toImageHeaders = (control: string) => ({
     'Content-Type': 'image/jpeg',
-    'Cache-Control': cacheControl,
-  };
+    'Cache-Control': control,
+  });
 
   const timing = createServerTiming();
   const isTimed = url.searchParams.get('timing') === 'true';
-  const responseHeaders = () =>
+  const responseHeaders = (control = cacheControl) =>
     isTimed
-      ? { ...imageHeaders, 'Server-Timing': timing.toHeader() }
-      : imageHeaders;
+      ? { ...toImageHeaders(control), 'Server-Timing': timing.toHeader() }
+      : toImageHeaders(control);
 
   const bucket = !IS_DEV && imagePath ? platform?.env?.R2_WALTER : null;
 
@@ -133,8 +137,12 @@ export async function respondWithShareImage<T>({
     });
   }
 
-  const resolvedPath =
-    typeof imagePath === 'function' ? await imagePath(data) : imagePath;
+  const isPrivateImage = isPrivate?.(data) ?? false;
+  const resolvedPath = isPrivateImage
+    ? null
+    : typeof imagePath === 'function'
+      ? await imagePath(data)
+      : imagePath;
 
   const cachedByData =
     typeof imagePath === 'function' && resolvedPath
@@ -185,7 +193,9 @@ export async function respondWithShareImage<T>({
       }
     }
 
-    return new Response(buffer, { headers: responseHeaders() });
+    return new Response(buffer, {
+      headers: responseHeaders(isPrivateImage ? PRIVATE_CACHE : cacheControl),
+    });
   } catch (e) {
     error('ImageResponse error:', e);
     return new Response('Failed to generate image', { status: 500 });
