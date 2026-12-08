@@ -3,6 +3,7 @@
   import { useDimensionObserver } from "$lib/stores/css/useDimensionObserver";
   import { useVarToPixels } from "$lib/stores/css/useVarToPixels";
   import { hierarchy, pack } from "d3";
+  import { SvelteSet } from "svelte/reactivity";
   import { nextVizId } from "./_internal/nextVizId.ts";
   import type {
     BubbleChartItem,
@@ -45,7 +46,7 @@
 
   let hovered = $state<PackedNode | null>(null);
   let pointer = $state({ x: 0, y: 0 });
-  let failedImages = $state<Set<number>>(new Set());
+  const failedImages = new SvelteSet<number>();
 
   const nodes = $derived.by<PackedNode[]>(() => {
     const width = $observedWidth;
