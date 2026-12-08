@@ -3,8 +3,6 @@
   import PopupMenu from "$lib/components/buttons/popup/PopupMenu.svelte";
   import { useIsMe } from "$lib/features/auth/stores/useIsMe.ts";
   import { useUser } from "$lib/features/auth/stores/useUser.ts";
-  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag.ts";
-  import { useFeatureFlag } from "$lib/features/feature-flag/useFeatureFlag.ts";
   import { useDiscover } from "$lib/features/filters/useDiscover";
   import { useFilter } from "$lib/features/filters/useFilter.ts";
   import * as m from "$lib/features/i18n/messages.ts";
@@ -36,16 +34,11 @@
 
   const hasVipSorts = $derived($isMe && $user.isVip);
 
-  const { isEnabled } = useFeatureFlag();
-  const isCleanUpEnabled = isEnabled(FeatureFlag.WatchlistCleanUp);
-  const hasCleanupSort = $derived(hasVipSorts && $isCleanUpEnabled);
-
   const { current, options, urlBuilder } = $derived(
     useListSorting({
       type: "watchlist",
       intent: "default",
       hasVipSorts,
-      hasCleanupSort,
     }),
   );
 
@@ -88,7 +81,7 @@
   );
 
   const cleanUpUrl = $derived(
-    hasCleanupSort
+    hasVipSorts
       ? urlBuilder({ sortBy: "cleanup", sortHow: "desc" })
       : undefined,
   );

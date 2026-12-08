@@ -2924,30 +2924,9 @@
       "default": "Match",
       "description": "Tab label in the Insights drawer for the personal match score of a movie or show."
     },
-    "header_match_reasons": {
-      "default": "Why it fits you",
-      "description": "Heading above the titles that explain the viewer's personal match score."
-    },
-    "header_match_taste": {
-      "default": "Your taste",
-      "description": "Heading above the subgenres that the viewer's taste and the title share."
-    },
-    "text_match_better_than": {
-      "default": "Better match for you than {percent}% of titles",
-      "description": "Headline of the personal match score: the share of titles that this movie or show matches the viewer better than.",
-      "variables": {
-        "percent": {
-          "type": "number"
-        }
-      }
-    },
     "text_match_basis": {
       "default": "From what you watched, rated and favorited. Nothing to rate.",
       "description": "Subtitle under the personal match score explaining what it is based on."
-    },
-    "text_match_basis_free": {
-      "default": "Your score is free. The reasons behind it are a VIP feature.",
-      "description": "Subtitle under the personal match score for non-VIP viewers, before the VIP upsell."
     },
     "text_match_not_enough_data": {
       "default": "Not enough data to match this to you yet.",
@@ -15634,14 +15613,6 @@
       "default": "Jellyfin sync is a VIP beta for now.",
       "description": "Error when a free member tries to connect a Jellyfin server."
     },
-    "preview_feature_title_personalized_related": {
-      "default": "Related titles for you",
-      "description": "Product feature name for the preview feature that re-orders related titles on movie and show pages toward the user's taste."
-    },
-    "preview_feature_description_personalized_related": {
-      "default": "Sorts the related titles on movie and show pages toward what you like. Switch between For you and Standard above the list.",
-      "description": "Description of the personalized related titles preview feature. For you and Standard are the toggle option names."
-    },
     "preview_feature_title_anticipated_recommendations": {
       "default": "Coming soon recommendations",
       "description": "Product feature name for the preview feature that recommends titles that are not out yet."
@@ -15649,14 +15620,6 @@
     "preview_feature_description_anticipated_recommendations": {
       "default": "Recommends titles that are not out yet, picked for you. Switch between Out now and Coming soon above the Recommended list.",
       "description": "Description of the coming soon recommendations preview feature. Out now and Coming soon are the toggle option names."
-    },
-    "preview_feature_title_insights_card": {
-      "default": "Hype and match meters",
-      "description": "Product feature name for the preview feature that shows a hype meter and a taste match meter in the Insights section of movie and show pages."
-    },
-    "preview_feature_description_insights_card": {
-      "default": "Shows how hyped a title is and how well it matches your taste in the Insights section of movie and show pages.",
-      "description": "Description of the hype and match meters preview feature."
     },
     "preview_feature_title_season_recap": {
       "default": "Season recap",
@@ -16480,10 +16443,6 @@
     "list_title_recent_lists": {
       "default": "Recent",
       "description": "Title for the lists the user added items to most recently, shown first in the drawer for adding an item to lists. This title should be as short and concise as possible."
-    },
-    "text_match_basis_history": {
-      "default": "From what you watched, rated and favorited.",
-      "description": "Explains what the user's match with a title is based on, under the match tier in the match panel."
     },
     "match_tier_top_pick": {
       "default": "Top pick",
@@ -17760,14 +17719,6 @@
     "preview_feature_description_social_hub": {
       "default": "Send titles, people and lists straight to friends and see what they sent you. Only VIP friends can receive. Shares from friends wait for you here until you turn this on.",
       "description": "Description of the Social hub preview feature."
-    },
-    "preview_feature_title_watchlist_clean_up": {
-      "default": "Watchlist clean up",
-      "description": "Product feature name for the preview feature that sorts your own watchlist by titles worth removing, each with a short reason and a remove button."
-    },
-    "preview_feature_description_watchlist_clean_up": {
-      "default": "Adds Clean up to your watchlist: titles you're least likely to watch come first, each with a reason, so you can remove them in a tap.",
-      "description": "Description of the watchlist clean up preview feature."
     },
     "link_label_open_social_hub": {
       "default": "Open the Social hub",

@@ -502,14 +502,8 @@ describe('SentimentDrawer', () => {
 
     await user.click(await screen.findByRole('tab', { name: 'Match' }));
 
-    expect(
-      await screen.findByText('Better match for you than 91% of titles'),
-    ).toBeVisible();
-    expect(
-      screen.getByText('From what you watched, rated and favorited.'),
-    ).toBeVisible();
-    expect(await screen.findByText('Why it fits you')).toBeVisible();
-    expect(requested).toHaveBeenCalled();
+    expect(await screen.findByText('Why it fits')).toBeVisible();
+    await waitFor(() => expect(requested).toHaveBeenCalled());
   });
 
   it('should show the tier ladder instead of a percentage for directors', async () => {
@@ -565,7 +559,7 @@ describe('SentimentDrawer', () => {
     expect(requested).not.toHaveBeenCalled();
   });
 
-  it('should show the shared subgenres as chips above the reasons', async () => {
+  it('should show the shared subgenres as the taste story', async () => {
     const user = userEvent.setup();
     serveMatch(91);
     serveReasons();
@@ -582,15 +576,13 @@ describe('SentimentDrawer', () => {
 
     await user.click(await screen.findByRole('tab', { name: 'Match' }));
 
-    expect(await screen.findByText('Your taste')).toBeVisible();
+    expect(await screen.findByText('Fits your taste')).toBeVisible();
     expect(
-      screen.getAllByRole('listitem').map((item) => item.textContent),
-    ).toEqual(
-      expect.arrayContaining(['World War II', 'Biopic', 'Top Secret Project']),
-    );
+      screen.getByText(/World War II · Biopic · Top Secret Project/),
+    ).toBeVisible();
   });
 
-  it('should show the chips to free users above the upsell', async () => {
+  it('should show the taste to free users above the upsell', async () => {
     const user = userEvent.setup();
     serveFreeUser();
     serveMatch(91);
@@ -607,7 +599,7 @@ describe('SentimentDrawer', () => {
 
     await user.click(await screen.findByRole('tab', { name: 'Match' }));
 
-    expect(await screen.findByText('World War II')).toBeVisible();
+    expect(await screen.findByText('Fits your taste')).toBeVisible();
     expect(
       screen.getByText('Upgrade to VIP to unlock more insights.'),
     ).toBeVisible();
@@ -630,8 +622,8 @@ describe('SentimentDrawer', () => {
 
     await user.click(await screen.findByRole('tab', { name: 'Match' }));
 
-    expect(await screen.findByText('Why it fits you')).toBeVisible();
-    expect(screen.queryByText('Your taste')).not.toBeInTheDocument();
+    expect(await screen.findByText('Why it fits')).toBeVisible();
+    expect(screen.queryByText('Fits your taste')).not.toBeInTheDocument();
   });
 
   it('should hide the reasons below the low score threshold', async () => {
@@ -651,14 +643,11 @@ describe('SentimentDrawer', () => {
 
     await user.click(await screen.findByRole('tab', { name: 'Match' }));
 
-    expect(
-      await screen.findByText('Better match for you than 12% of titles'),
-    ).toBeVisible();
-    expect(screen.queryByText('Why it fits you')).not.toBeInTheDocument();
+    await screen.findByText('Fits your taste');
     expect(requested).not.toHaveBeenCalled();
   });
 
-  it('should show the score and the upsell instead of the reasons for free users', async () => {
+  it('should show the upsell instead of the reasons for free users', async () => {
     const user = userEvent.setup();
     serveFreeUser();
     serveMatch(91);
@@ -677,17 +666,8 @@ describe('SentimentDrawer', () => {
     await user.click(await screen.findByRole('tab', { name: 'Match' }));
 
     expect(
-      await screen.findByText('Better match for you than 91% of titles'),
+      await screen.findByText('Upgrade to VIP to unlock more insights.'),
     ).toBeVisible();
-    expect(
-      await screen.findByText(
-        'Your score is free. The reasons behind it are a VIP feature.',
-      ),
-    ).toBeVisible();
-    expect(
-      screen.getByText('Upgrade to VIP to unlock more insights.'),
-    ).toBeVisible();
-    expect(screen.queryByText('Why it fits you')).not.toBeInTheDocument();
     expect(requested).not.toHaveBeenCalled();
   });
 

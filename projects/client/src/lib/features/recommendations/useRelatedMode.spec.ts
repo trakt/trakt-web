@@ -34,12 +34,12 @@ describe('store: useRelatedMode', () => {
     expect(await waitForValue(isPersonalized, true)).toBe(true);
   });
 
-  it('should not personalize for VIPs while the flag is director only', async () => {
+  it('should personalize by default for VIPs', async () => {
     mockUser({ vip: true, director: false });
 
     const { isPersonalized } = await renderStore(() => useRelatedMode());
 
-    expect(await waitForValue(isPersonalized, false)).toBe(false);
+    expect(await waitForValue(isPersonalized, true)).toBe(true);
   });
 
   it('should not personalize for free users', async () => {
