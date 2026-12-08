@@ -35,13 +35,15 @@
     {@attach revealOnceShown}
   >
     {@render children()}
-    <AutoCloseButton
-      onclick={onDismiss}
-      label={m.button_label_close()}
-      style="flat"
-      color="purple"
-      --color-progress-ring="var(--shade-10)"
-    />
+    <div class="splash-close">
+      <AutoCloseButton
+        onclick={onDismiss}
+        label={m.button_label_close()}
+        style="flat"
+        color="purple"
+        --color-progress-ring="var(--shade-10)"
+      />
+    </div>
   </div>
 {/if}
 
@@ -67,11 +69,20 @@
       ),
       color-mix(in srgb, var(--shade-1000) 92%, transparent);
 
-    :global(.trakt-auto-close-button) {
+    .splash-close {
       position: absolute;
       left: 50%;
       transform: translateX(-50%);
       bottom: calc(env(safe-area-inset-bottom, 0) + var(--ni-48));
+
+      display: flex;
+      padding: var(--ni-6);
+
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--shade-1000) 55%, transparent);
+      backdrop-filter: blur(var(--ni-8));
+      box-shadow: 0 var(--ni-4) var(--ni-16)
+        color-mix(in srgb, var(--shade-1000) 45%, transparent);
     }
   }
 </style>
