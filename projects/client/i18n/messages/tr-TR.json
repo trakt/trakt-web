@@ -2165,7 +2165,6 @@
   "text_calendar_up_next": "Sırada",
   "text_checkin_failed_message": "Bağlantınızı kontrol edin ve tekrar deneyin.",
   "text_checkin_failed_title": "Check-in yapılamadı",
-  "text_cleanup_bar_note": "Nedenler her başlığın altında gösterilir",
   "text_cleanup_reason_age_one": "{years} yıldır listenizde",
   "text_cleanup_reason_age_other": "{years} yıldır listenizde",
   "text_cleanup_reason_canceled_one": "{count} sezon sonra iptal edildi",

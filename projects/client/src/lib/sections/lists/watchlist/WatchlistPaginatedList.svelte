@@ -1,6 +1,5 @@
 <script lang="ts">
   import type { DiscoverMode } from "$lib/features/filters/models/DiscoverMode";
-  import type { ListItem } from "$lib/requests/models/ListItem";
   import { useOfflineActions } from "$lib/features/offline/useOfflineActions.ts";
   import { useLargeScreenCards } from "$lib/features/large-screen-cards/useLargeScreenCards.ts";
   import { useFilter } from "$lib/features/filters/useFilter";
@@ -13,14 +12,18 @@
   import SortValue from "../user/_internal/SortValue.svelte";
   import type { ListSortProps } from "../user/models/ListSortProps";
   import { useSort } from "../user/useSort";
-  import type { CleanupTarget } from "./_internal/CleanupTarget";
+  import type { CleanupDeckItem } from "./_internal/CleanupDeckItem";
   import { isPendingRemoval } from "./_internal/isPendingRemoval";
+  import { toCleanupDeckItems } from "./_internal/toCleanupDeckItems";
   import { toCleanupTarget } from "./_internal/toCleanupTarget";
+  import CleanupDeck from "./_internal/CleanupDeck.svelte";
   import WatchListItem from "./_internal/WatchListItem.svelte";
   import WatchlistCleanupBar from "./WatchlistCleanupBar.svelte";
   import { toRecommendedByKey } from "./toRecommendedByKey";
   import { useWatchList } from "./useWatchList";
   import { useWatchlistCleanup } from "./useWatchlistCleanup";
+  import { useConfirm } from "$lib/features/confirmation/useConfirm.ts";
+  import { ConfirmationType } from "$lib/features/confirmation/models/ConfirmationType.ts";
   import { useWatchlistRecommendedBy } from "./useWatchlistRecommendedBy";
 
   type WatchListProps = {
@@ -52,15 +55,11 @@
 
   const { actions: offlineActions } = useOfflineActions();
   const cleanup = useWatchlistCleanup();
+  const { confirm } = useConfirm();
   const isCleanup = $derived(sortBy === "cleanup");
-  const removable = writable<CleanupTarget[]>([]);
-
-  function toRemovable(items: ListItem[]) {
-    return items
-      .filter((item) => item.cleanupReasons?.length)
-      .map(toCleanupTarget)
-      .filter((target) => target != null);
-  }
+  const reviewable = writable<CleanupDeckItem[]>([]);
+  const removable = $derived($reviewable.map(({ target }) => target));
+  let deckItems = $state<CleanupDeckItem[] | null>(null);
 
   function useWatchListWithRecommendedBy(
     params: Parameters<typeof useWatchList>[0],
@@ -93,7 +92,7 @@
                 : undefined,
           })),
         ),
-        tap(($items) => removable.set(toRemovable($items))),
+        tap(($items) => reviewable.set(toCleanupDeckItems($items))),
       ),
     };
   }
@@ -102,10 +101,29 @@
   const sort = $derived(useSort(sortBy));
 </script>
 
-{#if isCleanup && $removable.length > 0}
+{#if isCleanup && removable.length > 0}
   <WatchlistCleanupBar
-    count={$removable.length}
-    onRemoveAll={() => cleanup.removeAll($removable)}
+    count={removable.length}
+    onRemoveAll={confirm({
+      type: ConfirmationType.CleanUpWatchlist,
+      count: removable.length,
+      onConfirm: () => cleanup.removeAll(removable),
+    })}
+    onReview={() => {
+      cleanup.openReview();
+      deckItems = $reviewable;
+    }}
+  />
+{/if}
+
+{#if deckItems}
+  <CleanupDeck
+    items={deckItems}
+    onDrop={cleanup.dropTitle}
+    onKeep={cleanup.keepTitle}
+    onDone={cleanup.finishReview}
+    onUndoAll={cleanup.restoreAll}
+    onClose={() => (deckItems = null)}
   />
 {/if}
 

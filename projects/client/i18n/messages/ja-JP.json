@@ -2165,7 +2165,6 @@
   "text_calendar_up_next": "次に公開",
   "text_checkin_failed_message": "接続を確認して、もう一度お試しください。",
   "text_checkin_failed_title": "チェックインできませんでした",
-  "text_cleanup_bar_note": "各タイトルの下に理由を表示",
   "text_cleanup_reason_age_one": "リスト登録から{years}年",
   "text_cleanup_reason_age_other": "リスト登録から{years}年",
   "text_cleanup_reason_canceled_one": "{count}シーズンで打ち切り",

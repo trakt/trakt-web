@@ -2,9 +2,9 @@ import { languageTag } from '$lib/features/i18n/index.ts';
 import type { MovieEntry } from '$lib/requests/models/MovieEntry.ts';
 import type { ShowEntry } from '$lib/requests/models/ShowEntry.ts';
 import { toHumanDuration } from '$lib/utils/formatting/date/toHumanDuration.ts';
-import { toTranslatedGenre } from '$lib/utils/formatting/string/toTranslatedGenre.ts';
+import { toTranslatedGenre } from './toTranslatedGenre.ts';
 
-export function toMixtapeMeta(media: MovieEntry | ShowEntry): string {
+export function toMediaMetaLine(media: MovieEntry | ShowEntry): string {
   const genre = media.genres.at(0);
 
   return [

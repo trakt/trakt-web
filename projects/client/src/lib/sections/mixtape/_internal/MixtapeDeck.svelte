@@ -6,6 +6,10 @@
   import CloseIcon from "$lib/components/icons/CloseIcon.svelte";
   import Link from "$lib/components/link/Link.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
+  import { createSwipeGesture } from "$lib/components/swipe-deck/createSwipeGesture.svelte.ts";
+  import SwipeCard from "$lib/components/swipe-deck/SwipeCard.svelte";
+  import { SWIPE_COMMIT_DISTANCE } from "$lib/components/swipe-deck/SWIPE_COMMIT_DISTANCE.ts";
+  import type { SwipeDirection } from "$lib/components/swipe-deck/SwipeDirection.ts";
   import CrossOriginImage from "$lib/features/image/components/CrossOriginImage.svelte";
   import { portalToBody } from "$lib/utils/actions/portalToBody.ts";
   import { safeLocalStorage } from "$lib/utils/storage/safeStorage.ts";
@@ -13,14 +17,13 @@
   import MixtapeDone from "./MixtapeDone.svelte";
   import MixtapeGoalSlots from "./MixtapeGoalSlots.svelte";
   import type { MixtapeResultsProps } from "./MixtapeResultsProps.ts";
-  import MixtapeSwipeCard from "./MixtapeSwipeCard.svelte";
-  import { SWIPE_COMMIT_DISTANCE } from "./SWIPE_COMMIT_DISTANCE.ts";
-  import { toMixtapeMeta } from "./toMixtapeMeta.ts";
+  import MixtapeMatchTag from "./MixtapeMatchTag.svelte";
+  import TodayPosterDetails from "$lib/sections/today/TodayPosterDetails.svelte";
+  import { toMediaMetaLine } from "$lib/utils/formatting/string/toMediaMetaLine.ts";
   import { MIXTAPE_SLOT_COUNT } from "./MIXTAPE_SLOT_COUNT.ts";
 
   const LEAVE_DURATION = 260;
   const TOAST_DURATION = 2200;
-  const TAP_TOLERANCE = 6;
   const HINT_SEEN_KEY = "trakt-mixtape-swipe-hint-seen";
 
   const {
@@ -39,10 +42,7 @@
     onMoved,
   }: Omit<MixtapeResultsProps, "isLoading" | "onUndo"> = $props();
 
-  let dx = $state(0);
-  let dragStart = $state<number | null>(null);
-  let hasMoved = false;
-  let leavingFor = $state<{ id: number; direction: "left" | "right" } | null>(
+  let leavingFor = $state<{ id: number; direction: SwipeDirection } | null>(
     null,
   );
   let hasEntered = $state(false);
@@ -70,13 +70,22 @@
   const entrance = $derived(
     leavingFor && !leaving && !hasEntered ? leavingFor.direction : null,
   );
+  const gesture = createSwipeGesture({
+    isLocked: () => leaving != null,
+    onStart: () => markHintSeen(),
+    onCommit: (direction) => commit(direction),
+    onTap: () => flip(),
+  });
+
   const isSkipping = $derived(
     leaving === "left" ||
       entrance === "left" ||
-      (dragStart != null && dx < 0),
+      (gesture.isDragging && gesture.dx < 0),
   );
   const isHinting = $derived(!isHintSeen && position === 0 && !isDone);
-  const strength = $derived(Math.min(Math.abs(dx) / SWIPE_COMMIT_DISTANCE, 1));
+  const strength = $derived(
+    Math.min(Math.abs(gesture.dx) / SWIPE_COMMIT_DISTANCE, 1),
+  );
 
   const markHintSeen = () => {
     if (isHintSeen) return;
@@ -91,7 +100,7 @@
     toastTimer = setTimeout(() => (toast = null), TOAST_DURATION);
   };
 
-  const commit = (direction: "left" | "right") => {
+  const commit = (direction: SwipeDirection) => {
     const slot = current;
     if (!slot || leaving) return;
 
@@ -100,7 +109,7 @@
     hasEntered = false;
 
     leaveTimer = setTimeout(() => {
-      dx = 0;
+      gesture.reset();
       isFlipped = false;
 
       if (direction === "right") {
@@ -121,30 +130,6 @@
     markHintSeen();
     isFlipped = !isFlipped;
     if (isFlipped) onResult("open", position + 1);
-  };
-
-  const onpointerdown = (event: PointerEvent) => {
-    if (leaving) return;
-    (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
-    markHintSeen();
-    dragStart = event.clientX;
-    hasMoved = false;
-  };
-
-  const onpointermove = (event: PointerEvent) => {
-    if (dragStart == null) return;
-    dx = event.clientX - dragStart;
-    hasMoved = hasMoved || Math.abs(dx) > TAP_TOLERANCE;
-  };
-
-  const onpointerup = () => {
-    if (dragStart == null) return;
-    dragStart = null;
-
-    if (dx > SWIPE_COMMIT_DISTANCE) return commit("right");
-    if (dx < -SWIPE_COMMIT_DISTANCE) return commit("left");
-    if (!hasMoved) flip();
-    dx = 0;
   };
 
   const showMore = () => {
@@ -209,10 +194,10 @@
           class="deck-card-box"
           role="group"
           aria-label={current.media.title}
-          {onpointerdown}
-          {onpointermove}
-          {onpointerup}
-          onpointercancel={onpointerup}
+          onpointerdown={gesture.onpointerdown}
+          onpointermove={gesture.onpointermove}
+          onpointerup={gesture.onpointerup}
+          onpointercancel={gesture.onpointerup}
         >
           {#if next || isSkipping}
             <div
@@ -236,14 +221,25 @@
                 if (event.target === event.currentTarget) hasEntered = true;
               }}
             >
-              <MixtapeSwipeCard
-                slot={current}
-                {dx}
+              <SwipeCard
+                poster={current.media.poster.url.medium}
+                alt={m.image_alt_media_poster({ title: current.media.title })}
+                dx={gesture.dx}
                 {leaving}
-                isDragging={dragStart != null}
+                isDragging={gesture.isDragging}
                 {isFlipped}
                 {isHinting}
-              />
+                leftStamp={m.button_text_mixtape_not_this()}
+                rightStamp={m.button_text_watchlist()}
+                hintLabel={m.tag_mixtape_tap_details()}
+              >
+                {#snippet badge()}
+                  <MixtapeMatchTag match={current.match} />
+                {/snippet}
+                {#snippet back()}
+                  <TodayPosterDetails media={current.media} />
+                {/snippet}
+              </SwipeCard>
             </div>
           {/key}
         </div>
@@ -256,7 +252,7 @@
           </p>
         {/if}
         <h2 class="ellipsis">{current.media.title}</h2>
-        <p class="small secondary">{toMixtapeMeta(current.media)}</p>
+        <p class="small secondary">{toMediaMetaLine(current.media)}</p>
       </div>
 
       <div class="deck-actions">
@@ -265,7 +261,7 @@
             type="button"
             class="deck-button is-skip"
             aria-label={m.button_label_mixtape_another()}
-            style:--button-scale={dx < 0 ? 1 + strength * 0.2 : 1}
+            style:--button-scale={gesture.dx < 0 ? 1 + strength * 0.2 : 1}
             onclick={() => commit("left")}
           >
             <CloseIcon />
@@ -286,7 +282,7 @@
             type="button"
             class="deck-button is-keep"
             aria-label={m.button_text_watchlist()}
-            style:--button-scale={dx > 0 ? 1 + strength * 0.2 : 1}
+            style:--button-scale={gesture.dx > 0 ? 1 + strength * 0.2 : 1}
             onclick={() => commit("right")}
           >
             <BookmarkIcon state="added" size="normal" />

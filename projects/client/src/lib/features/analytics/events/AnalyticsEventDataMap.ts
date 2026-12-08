@@ -129,7 +129,15 @@ type GettingStartedEndType = {
 };
 type SortType = { sortBy: string; sortHow: string };
 type WatchlistCleanupType = {
-  action: 'open' | 'remove' | 'remove-all' | 'undo';
+  action:
+    | 'open'
+    | 'remove'
+    | 'remove-all'
+    | 'undo'
+    | 'review'
+    | 'drop'
+    | 'keep'
+    | 'review-done';
 };
 type LikeType = { action: 'like' | 'unlike' };
 type VipUpsellType = { source: VipUpsellSource };

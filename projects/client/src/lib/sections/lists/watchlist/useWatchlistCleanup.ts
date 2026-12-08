@@ -61,16 +61,25 @@ export function useWatchlistCleanup() {
     await restoration.mutate(targets);
   };
 
-  const remove = async (
-    targets: CleanupTarget[],
-    action: 'remove' | 'remove-all',
-  ) => {
+  const remove = async ({
+    targets,
+    action,
+    isSilent = false,
+  }: {
+    targets: CleanupTarget[];
+    action: 'remove' | 'remove-all' | 'drop';
+    isSilent?: boolean;
+  }) => {
     if (targets.length === 0) {
       return;
     }
 
     track({ action });
     await removal.mutate(targets);
+
+    if (isSilent) {
+      return;
+    }
 
     notify({
       message: toRemovedMessage(targets),
@@ -84,7 +93,15 @@ export function useWatchlistCleanup() {
   };
 
   return {
-    removeTitle: (target: CleanupTarget) => remove([target], 'remove'),
-    removeAll: (targets: CleanupTarget[]) => remove(targets, 'remove-all'),
+    removeTitle: (target: CleanupTarget) =>
+      remove({ targets: [target], action: 'remove' }),
+    dropTitle: (target: CleanupTarget) =>
+      remove({ targets: [target], action: 'drop', isSilent: true }),
+    keepTitle: () => track({ action: 'keep' }),
+    openReview: () => track({ action: 'review' }),
+    finishReview: () => track({ action: 'review-done' }),
+    removeAll: (targets: CleanupTarget[]) =>
+      remove({ targets, action: 'remove-all' }),
+    restoreAll: undo,
   };
 }

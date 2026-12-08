@@ -9,7 +9,7 @@
   import { toPercentage } from "$lib/utils/formatting/number/toPercentage.ts";
   import type { MixtapeDoneWideProps } from "./MixtapeDoneWideProps.ts";
   import MixtapeSavedTo from "./MixtapeSavedTo.svelte";
-  import { toMixtapeMeta } from "./toMixtapeMeta.ts";
+  import { toMediaMetaLine } from "$lib/utils/formatting/string/toMediaMetaLine.ts";
   import { toMixtapeTotals } from "./toMixtapeTotals.ts";
   import { toNewestRounds } from "./toNewestRounds.ts";
   import { toPickedLine } from "./toPickedLine.ts";
@@ -163,7 +163,7 @@
               <span class="wide-row-text">
                 <span class="bold ellipsis">{item.title}</span>
                 <span class="small secondary ellipsis">
-                  {toMixtapeMeta(item)}
+                  {toMediaMetaLine(item)}
                 </span>
               </span>
               {#if isMultiRound && index === 0}

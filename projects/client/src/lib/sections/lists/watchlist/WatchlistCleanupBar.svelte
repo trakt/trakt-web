@@ -5,18 +5,28 @@
   const {
     count,
     onRemoveAll,
+    onReview,
   }: {
     count: number;
     onRemoveAll: () => void;
+    onReview: () => void;
   } = $props();
 </script>
 
 <div class="trakt-watchlist-cleanup-bar">
-  <p class="secondary ellipsis">{m.text_cleanup_bar_note()}</p>
+  <Button
+    size="small"
+    color="purple"
+    label={m.button_label_cleanup_review()}
+    onclick={onReview}
+  >
+    {m.button_text_cleanup_review()}
+  </Button>
 
   <Button
     size="small"
     color="red"
+    style="ghost"
     label={m.button_label_cleanup_remove_all({ count })}
     onclick={onRemoveAll}
   >
@@ -29,8 +39,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--gap-m);
+    gap: var(--gap-s);
 
-    padding: var(--gap-s) var(--layout-distance-side);
+    padding: var(--gap-xs) var(--layout-distance-side);
   }
 </style>

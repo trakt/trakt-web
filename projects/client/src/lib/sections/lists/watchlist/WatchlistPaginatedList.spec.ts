@@ -3,18 +3,39 @@ import { MovieMatrixMappedMock } from '$mocks/data/summary/movies/matrix/MovieMa
 import { ShowSiloMappedMock } from '$mocks/data/summary/shows/silo/mapped/ShowSiloMappedMock.ts';
 import { renderComponent } from '$test/beds/component/renderComponent.ts';
 import { setAuthorization } from '$test/beds/store/renderStore.ts';
-import { screen } from '@testing-library/svelte';
+import { fireEvent, screen } from '@testing-library/svelte';
 import { of } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import WatchlistPaginatedList from './WatchlistPaginatedList.svelte';
 
-const { removeTitle, removeAll } = vi.hoisted(() => ({
+const {
+  removeTitle,
+  dropTitle,
+  removeAll,
+  restoreAll,
+  keepTitle,
+  openReview,
+  finishReview,
+} = vi.hoisted(() => ({
   removeTitle: vi.fn(),
+  dropTitle: vi.fn(),
   removeAll: vi.fn(),
+  restoreAll: vi.fn(),
+  keepTitle: vi.fn(),
+  openReview: vi.fn(),
+  finishReview: vi.fn(),
 }));
 
 vi.mock('./useWatchlistCleanup.ts', () => ({
-  useWatchlistCleanup: () => ({ removeTitle, removeAll }),
+  useWatchlistCleanup: () => ({
+    removeTitle,
+    dropTitle,
+    removeAll,
+    restoreAll,
+    keepTitle,
+    openReview,
+    finishReview,
+  }),
 }));
 
 const ITEMS = [
@@ -53,7 +74,10 @@ describe('component: WatchlistPaginatedList', () => {
   beforeEach(() => {
     setAuthorization(true);
     removeTitle.mockReset();
+    dropTitle.mockReset();
+    dropTitle.mockResolvedValue(undefined);
     removeAll.mockReset();
+    restoreAll.mockReset();
   });
 
   it('should remove the title of the row whose button was pressed', async () => {
@@ -74,7 +98,7 @@ describe('component: WatchlistPaginatedList', () => {
     });
   });
 
-  it('should remove every shown title from the bar', async () => {
+  it('should remove every shown title from the bar after confirming', async () => {
     renderComponent(WatchlistPaginatedList, {
       props: { type: 'media', sortBy: 'cleanup', sortHow: 'desc' },
     });
@@ -84,7 +108,11 @@ describe('component: WatchlistPaginatedList', () => {
     });
     bar.click();
 
-    expect(removeAll).toHaveBeenCalledOnce();
+    expect(removeAll).not.toHaveBeenCalled();
+    await screen.findByText('Remove all 2 titles shown from your watchlist?');
+    (await screen.findByRole('button', { name: /^Remove$/ })).click();
+
+    await vi.waitFor(() => expect(removeAll).toHaveBeenCalledOnce());
     expect(removeAll.mock.calls[0]?.[0]).toHaveLength(2);
   });
 
@@ -160,5 +188,104 @@ describe('component: WatchlistPaginatedList', () => {
     expect(
       screen.queryByRole('button', { name: /from your watchlist/ }),
     ).toBeNull();
+  });
+
+  it('should review the titles with a reason one at a time', async () => {
+    renderComponent(WatchlistPaginatedList, {
+      props: { type: 'media', sortBy: 'cleanup', sortHow: 'desc' },
+    });
+
+    (
+      await screen.findByRole('button', {
+        name: /^Review the titles shown one by one/,
+      })
+    ).click();
+
+    const deck = await screen.findByRole('dialog');
+    expect(deck.textContent).toContain('1 of 2');
+    expect(deck.textContent).toContain(MovieMatrixMappedMock.title);
+  });
+
+  it('should drop the card shown and keep the next one', async () => {
+    renderComponent(WatchlistPaginatedList, {
+      props: { type: 'media', sortBy: 'cleanup', sortHow: 'desc' },
+    });
+    (
+      await screen.findByRole('button', {
+        name: /^Review the titles shown one by one/,
+      })
+    ).click();
+
+    (
+      await screen.findByRole('button', {
+        name: `Drop ${MovieMatrixMappedMock.title} from your watchlist`,
+      })
+    ).click();
+    await vi.waitFor(() => expect(dropTitle).toHaveBeenCalledOnce());
+    (
+      await screen.findByRole('button', {
+        name: `Keep ${ShowSiloMappedMock.title} on your watchlist`,
+      })
+    ).click();
+
+    expect(dropTitle.mock.calls[0]?.[0]).toMatchObject({
+      id: MovieMatrixMappedMock.id,
+    });
+    expect(await screen.findByText('Dropped 1 title')).toBeDefined();
+    expect(dropTitle).toHaveBeenCalledOnce();
+  });
+
+  it('should drop and keep with the arrow keys', async () => {
+    renderComponent(WatchlistPaginatedList, {
+      props: { type: 'media', sortBy: 'cleanup', sortHow: 'desc' },
+    });
+    (
+      await screen.findByRole('button', {
+        name: /^Review the titles shown one by one/,
+      })
+    ).click();
+    await screen.findByRole('dialog');
+
+    await fireEvent.keyDown(window, { key: 'ArrowLeft' });
+    await vi.waitFor(() => expect(dropTitle).toHaveBeenCalledOnce());
+    await screen.findByRole('button', {
+      name: `Keep ${ShowSiloMappedMock.title} on your watchlist`,
+    });
+    await fireEvent.keyDown(window, { key: 'ArrowRight' });
+
+    expect(await screen.findByText('Dropped 1 title')).toBeDefined();
+    expect(dropTitle).toHaveBeenCalledOnce();
+  });
+
+  it('should put every dropped title back from the end screen', async () => {
+    restoreAll.mockResolvedValue(undefined);
+    renderComponent(WatchlistPaginatedList, {
+      props: { type: 'media', sortBy: 'cleanup', sortHow: 'desc' },
+    });
+    (
+      await screen.findByRole('button', {
+        name: /^Review the titles shown one by one/,
+      })
+    ).click();
+    (
+      await screen.findByRole('button', {
+        name: `Drop ${MovieMatrixMappedMock.title} from your watchlist`,
+      })
+    ).click();
+    (
+      await screen.findByRole('button', {
+        name: `Drop ${ShowSiloMappedMock.title} from your watchlist`,
+      })
+    ).click();
+
+    (
+      await screen.findByRole('button', {
+        name: 'Put every dropped title back on your watchlist',
+      })
+    ).click();
+
+    await vi.waitFor(() => expect(restoreAll).toHaveBeenCalledOnce());
+    expect(restoreAll.mock.calls[0]?.[0]).toHaveLength(2);
+    expect(await screen.findByText('Put back on your watchlist')).toBeDefined();
   });
 });

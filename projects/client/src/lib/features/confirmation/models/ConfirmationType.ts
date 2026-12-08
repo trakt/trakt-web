@@ -35,4 +35,5 @@ export enum ConfirmationType {
   SetCoverImage = 'set-cover-image',
   ProceedAfterPartialExport = 'proceed-after-partial-export',
   CancelExport = 'cancel-export',
+  CleanUpWatchlist = 'clean-up-watchlist',
 }
