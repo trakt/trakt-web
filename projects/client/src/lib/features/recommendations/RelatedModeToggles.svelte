@@ -1,5 +1,5 @@
 <script lang="ts">
-  import BrainIcon from "$lib/components/icons/BrainIcon.svelte";
+  import FingerprintIcon from "$lib/components/icons/FingerprintIcon.svelte";
   import RecentIcon from "$lib/components/icons/RecentIcon.svelte";
   import Toggler from "$lib/components/toggles/Toggler.svelte";
   import { useRelatedMode } from "./useRelatedMode";
@@ -13,7 +13,7 @@
 </script>
 
 {#snippet personalIcon()}
-  <BrainIcon />
+  <FingerprintIcon />
 {/snippet}
 
 {#snippet standardIcon()}
