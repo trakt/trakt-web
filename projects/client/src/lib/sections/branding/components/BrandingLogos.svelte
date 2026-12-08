@@ -53,7 +53,6 @@
   const changeBackdrop = (value: BrandingBackdrop) => {
     const url = new URL(page.url);
     url.searchParams.set(BACKDROP_PARAM, value);
-    // eslint-disable-next-line svelte/no-navigation-without-resolve
     goto(url, { replaceState: true, keepFocus: true, noScroll: true });
   };
 

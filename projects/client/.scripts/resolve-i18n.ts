@@ -9,7 +9,7 @@ export function resolveJSONConflicts(input: string): Record<string, string> {
   let resolved = input;
 
   while (CONFLICT_RE.test(resolved)) {
-    resolved = resolved.replace(CONFLICT_RE, (match, mine, theirs) => {
+    resolved = resolved.replace(CONFLICT_RE, (_match, mine, theirs) => {
       let m = mine.trim();
       let t = theirs.trim();
 

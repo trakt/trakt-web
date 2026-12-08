@@ -21,7 +21,6 @@ export function calendarDateParam() {
       if (value) url.searchParams.set(DATE_PARAM, value);
       else url.searchParams.delete(DATE_PARAM);
 
-      // eslint-disable-next-line svelte/no-navigation-without-resolve
       replaceState(url, page.state);
     },
   };

@@ -63,7 +63,6 @@
     const serviceId = page.url.searchParams.get(SERVICE_PARAM);
 
     // Strip the result params so a refresh doesn't re-trigger the banner.
-    // eslint-disable-next-line svelte/no-navigation-without-resolve
     await goto(UrlBuilder.settings.streamingServices(), {
       replaceState: true,
       noScroll: true,

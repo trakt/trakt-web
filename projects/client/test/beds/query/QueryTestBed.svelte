@@ -11,8 +11,8 @@
   }: {
     factory: () => Observable<unknown>;
     output: (value: unknown) => void;
-    mapper?: (response: any) => unknown;
-    waitFor?: (response: any) => boolean;
+    mapper?: (response: unknown) => unknown;
+    waitFor?: (response: unknown) => boolean;
   } = $props();
 </script>
 

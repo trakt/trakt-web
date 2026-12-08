@@ -62,10 +62,7 @@ export function useDrawerHistoryTrap({
       return;
     }
 
-    drawerHistoryTrap
-      .release()
-      // eslint-disable-next-line svelte/no-navigation-without-resolve
-      .then(() => goto(target.url));
+    drawerHistoryTrap.release().then(() => goto(target.url));
   });
 
   afterNavigate((navigation) => {

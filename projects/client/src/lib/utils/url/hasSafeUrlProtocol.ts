@@ -1,11 +1,15 @@
 const SAFE_PROTOCOLS = new Set(['http:', 'https:', 'mailto:']);
-const CONTROL_AND_SPACE_CHARACTERS = /[\u0000-\u0020]/gu;
+const LAST_CONTROL_OR_SPACE_CODE_POINT = 0x20;
 const PATH_SEPARATORS = /[/?]/u;
 const AUTHORITY_SEPARATORS = /[/?#]/u;
 const CHARACTER_REFERENCE_START = '&';
 
 const stripControlCharacters = (url: string) =>
-  url.replace(CONTROL_AND_SPACE_CHARACTERS, '');
+  Array.from(url)
+    .filter(
+      (char) => (char.codePointAt(0) ?? 0) > LAST_CONTROL_OR_SPACE_CODE_POINT,
+    )
+    .join('');
 
 const hasEncodedScheme = (url: string) => {
   const authorityEnd = url.search(AUTHORITY_SEPARATORS);

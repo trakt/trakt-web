@@ -189,7 +189,7 @@
     <h2>Fonts</h2>
 
     <div class="font-grid">
-      {#each fonts as font}
+      {#each fonts as font (font.name)}
         <article class="sample-panel">
           <div>
             <h3>{font.name}</h3>
@@ -211,7 +211,7 @@
     <h2>Type Scale</h2>
 
     <div class="scale-grid">
-      {#each typeTokens as token}
+      {#each typeTokens as token (token.token)}
         <article
           class="scale-row"
           style:--sample-font-size={`var(${token.token})`}
@@ -261,7 +261,7 @@
     <h2>Utility Classes</h2>
 
     <div class="utility-grid">
-      {#each utilityClasses as utility}
+      {#each utilityClasses as utility (utility.className)}
         <article class="utility-row">
           <div class="utility-meta">
             <span class="bold"><code>{utility.name}</code></span>
@@ -285,7 +285,7 @@
     <h2>Common Combinations</h2>
 
     <div class="combination-grid">
-      {#each combinations as combination}
+      {#each combinations as combination (combination.className)}
         <article class="sample-panel">
           <div>
             <span class="bold"><code>{combination.className}</code></span>

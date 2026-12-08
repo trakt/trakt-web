@@ -58,7 +58,7 @@
         </TableRow>
       </TableHead>
       <TableBody>
-        {#each numbers as num}
+        {#each numbers as num (num.value)}
           <TableRow>
             <TableCell>{num.description}</TableCell>
             <TableCell>{num.value.toLocaleString()}</TableCell>
@@ -82,7 +82,7 @@
         </TableRow>
       </TableHead>
       <TableBody>
-        {#each percentages as pct}
+        {#each percentages as pct (pct.value)}
           <TableRow>
             <TableCell>{pct.description}</TableCell>
             <TableCell>{pct.value}</TableCell>

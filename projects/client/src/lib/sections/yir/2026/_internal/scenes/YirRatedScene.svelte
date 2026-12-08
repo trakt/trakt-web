@@ -34,45 +34,43 @@
     ? m.yir_2024_highest_rated_shows()
     : m.yir_2024_highest_rated_movies()}
 >
-  {#snippet children()}
-    <div class="yir-rated">
-      {#if active}
-        <div class="yir-rated-poster" data-reveal style:--d="calc(var(--yir-beat) * 2)">
-          {#key active.entry.key}
-            <CrossOriginImage src={active.entry.poster.url.medium} alt="" />
-            <span
-              class="yir-rated-score"
-              aria-label={m.yir_2026_top_rated_rating({ rating: active.rating })}
-            >
-              <StarIcon fill="full" />
-              {toUserRating(active.rating, getLocale())}
-            </span>
-          {/key}
-        </div>
-      {/if}
-
-      <ol class="yir-rated-list">
-        {#each items.slice(0, 10) as item, position (item.entry.key)}
-          <li
-            class:is-active={position === activeIndex}
-            data-reveal
-            style:--d="calc(var(--yir-beat) * {position} * 0.5)"
-            onpointerenter={() => (activeIndex = position)}
-            onfocusin={() => (activeIndex = position)}
+  <div class="yir-rated">
+    {#if active}
+      <div class="yir-rated-poster" data-reveal style:--d="calc(var(--yir-beat) * 2)">
+        {#key active.entry.key}
+          <CrossOriginImage src={active.entry.poster.url.medium} alt="" />
+          <span
+            class="yir-rated-score"
+            aria-label={m.yir_2026_top_rated_rating({ rating: active.rating })}
           >
-            <span class="yir-rated-rank">{String(position + 1).padStart(2, "0")}</span>
-            <Link
-              href={UrlBuilder.media(item.entry.type, item.entry.slug)}
-              color="inherit"
-            >
-              <span data-hover-line class="yir-rated-title">{item.entry.title}</span>
-            </Link>
-            <YirStars rating={item.rating} />
-          </li>
-        {/each}
-      </ol>
-    </div>
-  {/snippet}
+            <StarIcon fill="full" />
+            {toUserRating(active.rating, getLocale())}
+          </span>
+        {/key}
+      </div>
+    {/if}
+
+    <ol class="yir-rated-list">
+      {#each items.slice(0, 10) as item, position (item.entry.key)}
+        <li
+          class:is-active={position === activeIndex}
+          data-reveal
+          style:--d="calc(var(--yir-beat) * {position} * 0.5)"
+          onpointerenter={() => (activeIndex = position)}
+          onfocusin={() => (activeIndex = position)}
+        >
+          <span class="yir-rated-rank">{String(position + 1).padStart(2, "0")}</span>
+          <Link
+            href={UrlBuilder.media(item.entry.type, item.entry.slug)}
+            color="inherit"
+          >
+            <span data-hover-line class="yir-rated-title">{item.entry.title}</span>
+          </Link>
+          <YirStars rating={item.rating} />
+        </li>
+      {/each}
+    </ol>
+  </div>
 </YirScene>
 
 <style lang="scss">

@@ -2,6 +2,7 @@ import { goto } from '$app/navigation';
 import { page } from '$app/state';
 import { languageTag } from '$lib/features/i18n/index.ts';
 import { safeLocalStorage } from '$lib/utils/storage/safeStorage.ts';
+import { SvelteURL } from 'svelte/reactivity';
 import { COMMENT_LANGUAGE_ALL } from './commentLanguageAll.ts';
 import { commentLanguageCodes } from './commentLanguageCodes.ts';
 
@@ -41,7 +42,7 @@ export function useCommentLanguage() {
     preference = next;
     safeLocalStorage.setItem(STORAGE_KEY, next);
 
-    const url = new URL(page.url);
+    const url = new SvelteURL(page.url);
     url.searchParams.set(REVIEW_LANGUAGE_PARAM, next);
     goto(url, { replaceState: true, noScroll: true, keepFocus: true });
   }

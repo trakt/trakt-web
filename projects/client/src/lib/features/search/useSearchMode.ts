@@ -10,7 +10,6 @@ export function useSearchMode() {
     const url = new URL(page.url.href);
     url.searchParams.set('m', value);
 
-    // eslint-disable-next-line svelte/no-navigation-without-resolve
     goto(url, {
       replaceState: page.url.pathname === pathName,
       keepFocus: true,

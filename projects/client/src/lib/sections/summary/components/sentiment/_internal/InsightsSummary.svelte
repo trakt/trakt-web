@@ -62,7 +62,7 @@
 
     <div class="trakt-sentiment-aspects">
       <ul use:clampItemsToFit={summary.aspects}>
-        {#each summary.aspects as aspect}
+        {#each summary.aspects as aspect, index (index)}
           <li><p class="capitalize">{aspect}</p></li>
         {/each}
       </ul>

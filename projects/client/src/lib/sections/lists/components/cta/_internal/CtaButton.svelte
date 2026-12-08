@@ -38,7 +38,7 @@
     disabled: cta.type === "personal-list" ? cta.action.disabled : false,
     onclick: () => {
       track({ type: cta.type });
-      cta.type === "personal-list" && cta.action.onClick();
+      if (cta.type === "personal-list") cta.action.onClick();
     },
   });
 </script>

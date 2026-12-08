@@ -32,10 +32,10 @@
 
 <main>
   <div class="button-display">
-    {#each styles as style}
+    {#each styles as style (style)}
       <section>
         <h2 class="capitalize">{style}</h2>
-        {#each colors as color}
+        {#each colors as color (color)}
           <Button label={`This is the primary {style} button`} {style} {color}>
             {style} Icon
             {#snippet icon()}
@@ -48,7 +48,7 @@
               {/if}
             {/snippet}
           </Button>
-          {#each variants as variant}
+          {#each variants as variant (variant)}
             <Button
               label={`This is the ${variant} ${style} ${color} button`}
               {variant}
@@ -95,11 +95,11 @@
     <section>
       <h2>Action</h2>
 
-      {#each actionButtonStyles as actionStyle}
+      {#each actionButtonStyles as actionStyle (actionStyle)}
         <h3 class="capitalize">{actionStyle}</h3>
-        {#each colors as color}
+        {#each colors as color (color)}
           <div class="action-button-demo">
-            {#each variants as variant}
+            {#each variants as variant (variant)}
               <ActionButton
                 label={`${color} ${actionStyle} action button`}
                 {color}

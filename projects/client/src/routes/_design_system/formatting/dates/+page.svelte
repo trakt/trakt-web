@@ -15,64 +15,69 @@
   // Svelte 5 runes
   const today = $state(new Date());
 
+  type DateParts = { year?: number; month?: number; day?: number };
+
+  function withDateParts(
+    date: Date,
+    {
+      year = date.getFullYear(),
+      month = date.getMonth(),
+      day = date.getDate(),
+    }: DateParts,
+  ): Date {
+    return new Date(
+      year,
+      month,
+      day,
+      date.getHours(),
+      date.getMinutes(),
+      date.getSeconds(),
+      date.getMilliseconds(),
+    );
+  }
+
   // Create dates for nearby days (past and future)
   const nearPastDates = $derived(
     Array.from({ length: 3 }, (_, i) => {
-      const date = new Date(today);
-      date.setDate(today.getDate() - (i + 1));
-      return date;
+      return withDateParts(today, { day: today.getDate() - (i + 1) });
     }),
   );
 
   const nearFutureDates = $derived(
     Array.from({ length: 3 }, (_, i) => {
-      const date = new Date(today);
-      date.setDate(today.getDate() + (i + 1));
-      return date;
+      return withDateParts(today, { day: today.getDate() + (i + 1) });
     }),
   );
 
   // Week markers
   const oneWeekAgo = $derived.by(() => {
-    const date = new Date(today);
-    date.setDate(today.getDate() - 7);
-    return date;
+    return withDateParts(today, { day: today.getDate() - 7 });
   });
 
   const oneWeekLater = $derived.by(() => {
-    const date = new Date(today);
-    date.setDate(today.getDate() + 7);
-    return date;
+    return withDateParts(today, { day: today.getDate() + 7 });
   });
 
   // Create dates for month increments (past and future)
   const pastMonthDates = $derived(
     Array.from({ length: 11 }, (_, i) => {
-      const date = new Date(today);
-      date.setMonth(today.getMonth() - (i + 1));
-      return date;
+      return withDateParts(today, { month: today.getMonth() - (i + 1) });
     }),
   );
 
   const futureMonthDates = $derived(
     Array.from({ length: 11 }, (_, i) => {
-      const date = new Date(today);
-      date.setMonth(today.getMonth() + (i + 1));
-      return date;
+      return withDateParts(today, { month: today.getMonth() + (i + 1) });
     }),
   );
 
   // Create a date for next year and last year
   const nextYearDate = $derived.by(() => {
-    const date = new Date(today);
-    date.setFullYear(today.getFullYear() + 1);
-    return date;
+    return withDateParts(today, { year: today.getFullYear() + 1 });
   });
 
   const lastYearDate = $derived.by(() => {
-    const date = new Date(today);
-    date.setFullYear(today.getFullYear() - 1);
-    return date;
+    return withDateParts(today, { year: today.getFullYear() - 1 });
   });
 
   // Create durations for demonstration with media-related scenarios
@@ -202,7 +207,7 @@
         </TableRow>
       </TableHead>
       <TableBody>
-        {#each testDates as date}
+        {#each testDates as date, index (index)}
           <TableRow highlight={isToday(date)}>
             <TableCell>{getDateLabel(date)}</TableCell>
             <TableCell>{toHumanDate(today, date, getLocale())}</TableCell>
@@ -232,7 +237,7 @@
         </TableRow>
       </TableHead>
       <TableBody>
-        {#each durations as duration}
+        {#each durations as duration (duration.scenario)}
           <TableRow>
             <TableCell><strong>{duration.scenario}</strong></TableCell>
             <TableCell>

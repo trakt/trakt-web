@@ -8,6 +8,8 @@ type RunQueryProps<T> = {
   waitFor?: (response: T) => boolean;
 };
 
+type UntypedResponseHandler<R> = ((response: unknown) => R) | undefined;
+
 export function runQuery<T>({
   factory,
   mapper,
@@ -17,8 +19,8 @@ export function runQuery<T>({
     render(QueryTestBed, {
       props: {
         factory,
-        mapper,
-        waitFor,
+        mapper: mapper as UntypedResponseHandler<unknown>,
+        waitFor: waitFor as UntypedResponseHandler<boolean>,
         output: (value: unknown) => resolve(value as T),
       },
     }),

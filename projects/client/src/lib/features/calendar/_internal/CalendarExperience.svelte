@@ -211,9 +211,7 @@
     return start ? toWeekTimelineName(start) : undefined;
   });
 
-  const closeToHome = () =>
-    // eslint-disable-next-line svelte/no-navigation-without-resolve
-    goto(UrlBuilder.home());
+  const closeToHome = () => goto(UrlBuilder.home());
 </script>
 
 {#snippet episodeTypeFilters()}

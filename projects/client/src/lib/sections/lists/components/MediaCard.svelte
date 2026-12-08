@@ -93,7 +93,7 @@
     {...linkProps}
     onclick={() => {
       rest.onclick?.(media);
-      source &&
+      if (source)
         track({
           source,
           type: media.type,

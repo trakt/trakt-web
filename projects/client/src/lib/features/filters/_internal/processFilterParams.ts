@@ -9,6 +9,6 @@ export function processFilterParams(
 ) {
   Array.from(params).forEach(([key, value]) => {
     const isValidKey = FILTERS.some((filter) => filter.key === key);
-    isValidKey && callback(key, value);
+    if (isValidKey) callback(key, value);
   });
 }

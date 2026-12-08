@@ -19,12 +19,14 @@ const UserListsResponseSchema = z.object({
   id: z.number(),
   name: z.string(),
   count: z.number(),
-  type: z.string(),
-  display_order: z.number(),
   owner_id: z.number(),
 });
 
 type UserListsResponse = z.infer<typeof UserListsResponseSchema>;
+
+const UserListsBodySchema = z
+  .array(UserListsResponseSchema.nullable().catch(null))
+  .catch([]);
 
 const mapToUserList = (response: UserListsResponse): UserList => {
   return {
@@ -38,10 +40,14 @@ const mapToUserList = (response: UserListsResponse): UserList => {
 const userListsRequest = async ({ fetch }: UserListsParams) => {
   const response = await rawApiFetch({ fetch, path: '/v3/users/me/lists' });
 
-  const body = response.ok ? await response.json() : [];
+  const body = response.ok
+    ? UserListsBodySchema.parse(await response.json()).filter(
+        (list) => list != null,
+      )
+    : [];
 
   return {
-    body: body as UserListsResponse[],
+    body,
     status: response.status,
   };
 };

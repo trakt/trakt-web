@@ -37,50 +37,48 @@
     ? m.yir_2024_most_watched_shows()
     : m.yir_2024_most_watched_movies()}
 >
-  {#snippet children()}
-    {#if lead}
-      <Link href={url(lead)} color="inherit">
-        <article class="yir-top-lead" data-reveal style:--d="calc(var(--yir-beat) * 2)">
-          <div class="yir-top-cover">
-            <CrossOriginImage src={lead.entry.cover.url.medium} alt="" />
-          </div>
-          <span class="yir-top-rank is-lead" aria-hidden="true">1</span>
-          <div class="yir-top-lead-copy">
-            <span data-hover-line class="yir-top-lead-title">{lead.entry.title}</span>
-            <dl>
-              <div>
-                <dt>{m.yir_2024_plays_label()}</dt>
-                <dd>{formatNumber(lead.plays)}</dd>
-              </div>
-              <div>
-                <dt>{m.yir_2024_time_watched_label()}</dt>
-                <dd>{toHumanDuration({ minutes: lead.minutes }, languageTag())}</dd>
-              </div>
-            </dl>
-          </div>
-        </article>
-      </Link>
-    {/if}
+  {#if lead}
+    <Link href={url(lead)} color="inherit">
+      <article class="yir-top-lead" data-reveal style:--d="calc(var(--yir-beat) * 2)">
+        <div class="yir-top-cover">
+          <CrossOriginImage src={lead.entry.cover.url.medium} alt="" />
+        </div>
+        <span class="yir-top-rank is-lead" aria-hidden="true">1</span>
+        <div class="yir-top-lead-copy">
+          <span data-hover-line class="yir-top-lead-title">{lead.entry.title}</span>
+          <dl>
+            <div>
+              <dt>{m.yir_2024_plays_label()}</dt>
+              <dd>{formatNumber(lead.plays)}</dd>
+            </div>
+            <div>
+              <dt>{m.yir_2024_time_watched_label()}</dt>
+              <dd>{toHumanDuration({ minutes: lead.minutes }, languageTag())}</dd>
+            </div>
+          </dl>
+        </div>
+      </article>
+    </Link>
+  {/if}
 
-    {#if rest.length > 0}
-      <ol class="yir-top-rail">
-        {#each rest as item, position (item.entry.key)}
-          <li data-reveal style:--d="calc(var(--yir-beat) * {position} * 0.6)">
-            <Link href={url(item)} color="inherit">
-              <div class="yir-top-poster">
-                <CrossOriginImage src={item.entry.poster.url.medium} alt="" />
-                <span class="yir-top-rank" aria-hidden="true">{position + 2}</span>
-              </div>
-              <span data-hover-line class="yir-top-title">{item.entry.title}</span>
-              <span class="yir-top-plays">
-                {m.yir_2024_stats_card_plays({ count: formatNumber(item.plays) })}
-              </span>
-            </Link>
-          </li>
-        {/each}
-      </ol>
-    {/if}
-  {/snippet}
+  {#if rest.length > 0}
+    <ol class="yir-top-rail">
+      {#each rest as item, position (item.entry.key)}
+        <li data-reveal style:--d="calc(var(--yir-beat) * {position} * 0.6)">
+          <Link href={url(item)} color="inherit">
+            <div class="yir-top-poster">
+              <CrossOriginImage src={item.entry.poster.url.medium} alt="" />
+              <span class="yir-top-rank" aria-hidden="true">{position + 2}</span>
+            </div>
+            <span data-hover-line class="yir-top-title">{item.entry.title}</span>
+            <span class="yir-top-plays">
+              {m.yir_2024_stats_card_plays({ count: formatNumber(item.plays) })}
+            </span>
+          </Link>
+        </li>
+      {/each}
+    </ol>
+  {/if}
 </YirScene>
 
 <style lang="scss">

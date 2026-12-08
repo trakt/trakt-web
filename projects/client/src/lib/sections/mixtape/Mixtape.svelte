@@ -144,7 +144,6 @@
       savedTo: params.savedTo,
       ...overrides,
     });
-    // eslint-disable-next-line svelte/no-navigation-without-resolve
     return goto(url, { replaceState: true, noScroll: true, keepFocus: true });
   };
 

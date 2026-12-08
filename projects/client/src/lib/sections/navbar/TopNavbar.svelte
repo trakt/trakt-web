@@ -12,16 +12,16 @@
   import JoinTraktButton from "./components/JoinTraktButton.svelte";
   import { useNavbarState } from "./useNavbarState";
 
-  const { state } = useNavbarState();
+  const { state: navbarState } = useNavbarState();
 
   const { isEditMode } = useEditMode();
 </script>
 
-{#if $state.mode !== "hidden" || $isEditMode}
+{#if $navbarState.mode !== "hidden" || $isEditMode}
   <header>
     <nav
       class="trakt-navbar"
-      class:is-hidden={$state.mode === "minimal" && !$isEditMode}
+      class:is-hidden={$navbarState.mode === "minimal" && !$isEditMode}
       class:is-edit-mode={$isEditMode}
       use:trackWindowScroll={"trakt-navbar-scroll"}
     >
@@ -30,10 +30,10 @@
         {#if $isEditMode}
           <EditModeBar />
         {:else}
-          {#if $state.contentToggle === "discover"}
+          {#if $navbarState.contentToggle === "discover"}
             <DiscoverToggles />
           {/if}
-          {@render $state.actions?.()}
+          {@render $navbarState.actions?.()}
         {/if}
       </div>
 
@@ -47,13 +47,13 @@
         </RenderFor>
         <RenderFor audience="authenticated">
           {#if !$isEditMode}
-            {@render $state.entryLeadingActions?.()}
+            {@render $navbarState.entryLeadingActions?.()}
             <NavbarEntryStack />
-            {@render $state.headerActions?.()}
-            {#if $state.showFilters}
+            {@render $navbarState.headerActions?.()}
+            {#if $navbarState.showFilters}
               <FilterButton
-                isDisabled={!$state.hasFilters}
-                smartListTarget={$state.smartListTarget}
+                isDisabled={!$navbarState.hasFilters}
+                smartListTarget={$navbarState.smartListTarget}
               />
             {/if}
           {/if}
@@ -64,7 +64,7 @@
 
     <div
       class="trakt-navbar-spacer"
-      class:is-hidden={$state.mode === "minimal" && !$isEditMode}
+      class:is-hidden={$navbarState.mode === "minimal" && !$isEditMode}
     ></div>
   </header>
 {/if}

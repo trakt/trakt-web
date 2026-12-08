@@ -18,7 +18,7 @@
   import ProfileLink from "./components/ProfileLink.svelte";
   import { useNavbarState } from "./useNavbarState";
 
-  const { state } = useNavbarState();
+  const { state: navbarState } = useNavbarState();
   const isDev = import.meta.env.DEV;
 
   // FIXME: remove when we have well defined dimensions for navbar contextual content
@@ -26,26 +26,26 @@
     useDimensionObserver("height");
 
   const hasContextualActions = $derived(
-    !!$state.contextualActions || !!$state.toastActions,
+    !!$navbarState.contextualActions || !!$navbarState.toastActions,
   );
 </script>
 
-{#if $state.mode !== "hidden"}
+{#if $navbarState.mode !== "hidden"}
   <div
     class="trakt-mobile-navbar"
     class:has-contextual-content={hasContextualActions}
     style="--contextual-height: {$observedDimension}px;"
   >
-    {#if $state.toastActions || $state.contextualActions}
+    {#if $navbarState.toastActions || $navbarState.contextualActions}
       <div
         class="trakt-mobile-navbar-actions"
         use:observeDimension
         in:fade={{ duration: 150, delay: 150 }}
       >
-        {#if $state.contextualActions}
-          {@render $state.contextualActions()}
+        {#if $navbarState.contextualActions}
+          {@render $navbarState.contextualActions()}
         {:else}
-          {@render $state.toastActions?.()}
+          {@render $navbarState.toastActions?.()}
         {/if}
       </div>
     {/if}

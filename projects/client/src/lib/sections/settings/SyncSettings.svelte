@@ -21,7 +21,6 @@
   function onChange(to: string) {
     const url = new URL(page.url);
     url.searchParams.set(TAB_PARAM, to);
-    // eslint-disable-next-line svelte/no-navigation-without-resolve
     goto(url, { replaceState: true, noScroll: true, keepFocus: true });
   }
 </script>

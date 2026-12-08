@@ -12,7 +12,7 @@
     const isNavigationToAnotherPage =
       ["link", "goto"].includes(nav.type) && nav.willUnload === false;
 
-    isNavigationToAnotherPage && event.emit("snapshot", undefined);
+    if (isNavigationToAnotherPage) event.emit("snapshot", undefined);
   });
 
   const debouncedEmit = debounce(

@@ -68,7 +68,6 @@
     confirm({
       type: ConfirmationType.SimpleFilters,
       onConfirm: () => {
-        // eslint-disable-next-line svelte/no-navigation-without-resolve
         goto(page.url.pathname, { replaceState: true });
       },
       onCancel: () => setActiveMode(from),

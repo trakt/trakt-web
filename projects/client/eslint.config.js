@@ -16,19 +16,43 @@ export default ts.config(
     },
   },
   {
-    files: ['**/*.svelte'],
+    files: ['**/*.svelte', '**/*.svelte.ts'],
 
     languageOptions: {
       parserOptions: {
         parser: ts.parser,
       },
     },
+
+    rules: {
+      'no-undef': 'off',
+    },
   },
   {
-    ignores: ['build/', '.svelte-kit/', 'dist/', 'node_modules/'],
+    files: [
+      'src/lib/sections/components/markdown/InlineMarkdown.svelte',
+      'src/lib/sections/components/markdown/MarkdownText.svelte',
+      'src/lib/sections/layout/TraktPage.svelte',
+      'src/lib/sections/settings/_internal/GenreCard.svelte',
+      'src/routes/_design_system/_internal/table/FormatSection.svelte',
+    ],
+
+    rules: {
+      'svelte/no-at-html-tags': 'off',
+    },
+  },
+  {
+    ignores: [
+      'build/',
+      '.svelte-kit/',
+      'dist/',
+      'node_modules/',
+      'src/lib/paraglide/',
+    ],
   },
   {
     rules: {
+      'svelte/no-navigation-without-resolve': 'off',
       '@typescript-eslint/no-unused-vars': [
         'error',
         {

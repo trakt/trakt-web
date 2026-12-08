@@ -117,7 +117,7 @@
       }
     }
 
-    $isOpen && onClose();
+    if ($isOpen) onClose();
   }
 
   const isDirty = $derived(

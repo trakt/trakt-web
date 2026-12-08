@@ -25,7 +25,6 @@
   );
 
   const onPositionChange = (value: string) => {
-    // eslint-disable-next-line svelte/no-navigation-without-resolve
     goto(buildPositionHref(value as CrewPosition), { noScroll: true });
   };
 </script>

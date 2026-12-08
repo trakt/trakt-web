@@ -29,7 +29,7 @@
     {@render children()}
   </div>
   <div class="trakt-collapsable-values-content">
-    {#each displayableValues as v, index}
+    {#each displayableValues as v, index (index)}
       <div class="trakt-displayable-value">
         {@render value(v)}
 
@@ -52,7 +52,7 @@
         class="trakt-collapsable-values-content"
         class:is-hidden={!$expanded}
       >
-        {#each omittedValues as v}
+        {#each omittedValues as v, index (index)}
           <div class="trakt-displayable-value">
             {@render value(v)}
           </div>
