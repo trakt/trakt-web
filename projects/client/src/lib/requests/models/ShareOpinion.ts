@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const ShareResponseSchema = z.object({
+export const ShareOpinionSchema = z.object({
   watched: z.boolean(),
   rating: z.number().nullable(),
   reaction: z.object({ type: z.string(), emoji: z.string() }).nullable(),
@@ -9,4 +9,4 @@ export const ShareResponseSchema = z.object({
     .nullable(),
 });
 
-export type ShareResponse = z.infer<typeof ShareResponseSchema>;
+export type ShareOpinion = z.infer<typeof ShareOpinionSchema>;

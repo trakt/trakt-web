@@ -1,4 +1,4 @@
-import { ShareResponseSchema } from '$lib/requests/models/ShareResponse.ts';
+import { ShareOpinionSchema } from '$lib/requests/models/ShareOpinion.ts';
 import type { ShareThreadItem } from '$lib/requests/models/ShareThreadItem.ts';
 import { z } from 'zod';
 import { mapToShareTarget } from './mapToShareTarget.ts';
@@ -9,7 +9,7 @@ const BaseSchema = z.object({
   direction: z.enum(['sent', 'received']),
   sent_at: z.string().nullable(),
   opened_at: z.string().nullable(),
-  response: ShareResponseSchema.optional(),
+  opinion: ShareOpinionSchema.optional(),
 });
 
 export const ShareThreadItemResponseSchema = z.intersection(
@@ -33,7 +33,7 @@ export function mapToShareThreadItem(
     direction: item.direction,
     sentAt: toDate(item.sent_at),
     openedAt: toDate(item.opened_at),
-    response: item.response ?? null,
+    opinion: item.opinion ?? null,
     target,
   };
 }

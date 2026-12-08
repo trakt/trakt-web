@@ -10,7 +10,7 @@ const itemSentAt = (key: string, sentAt: Date | null): ShareThreadItem => ({
   sentAt,
   openedAt: null,
   shareCode: null,
-  response: null,
+  opinion: null,
   target: { type: 'person', id: 1, slug: 'p', name: 'P' },
 });
 

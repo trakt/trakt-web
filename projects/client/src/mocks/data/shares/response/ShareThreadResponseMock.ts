@@ -9,6 +9,12 @@ export const ShareThreadResponseMock: ShareThreadResponseInput = {
       direction: 'received',
       sent_at: '2024-12-06T18:42:00.000Z',
       opened_at: null,
+      opinion: {
+        watched: false,
+        rating: null,
+        reaction: null,
+        note: { text: 'The finale is wild, no spoilers here.', spoiler: true },
+      },
       type: 'season',
       season: {
         number: 2,
@@ -19,6 +25,7 @@ export const ShareThreadResponseMock: ShareThreadResponseInput = {
       direction: 'received',
       sent_at: '2024-12-06T09:15:00.000Z',
       opened_at: null,
+      opinion: { watched: true, rating: 8, reaction: null, note: null },
       type: 'movie',
       movie: {
         title: 'Dune',
@@ -30,7 +37,7 @@ export const ShareThreadResponseMock: ShareThreadResponseInput = {
       direction: 'sent',
       sent_at: '2024-12-02T20:10:00.000Z',
       opened_at: null,
-      response: { watched: false, rating: null, reaction: null, note: null },
+      opinion: { watched: false, rating: null, reaction: null, note: null },
       type: 'show',
       show: {
         title: 'Breaking Bad',
@@ -42,7 +49,7 @@ export const ShareThreadResponseMock: ShareThreadResponseInput = {
       direction: 'sent',
       sent_at: '2024-12-01T19:30:00.000Z',
       opened_at: '2024-12-03T08:00:00.000Z',
-      response: {
+      opinion: {
         watched: true,
         rating: 9,
         reaction: { type: 'heart_eyes', emoji: '\u{1F60D}' },
@@ -70,7 +77,7 @@ export const ShareThreadResponseMock: ShareThreadResponseInput = {
       direction: 'sent',
       sent_at: '2024-11-18T12:00:00.000Z',
       opened_at: '2024-11-19T12:00:00.000Z',
-      response: { watched: false, rating: null, reaction: null, note: null },
+      opinion: { watched: false, rating: null, reaction: null, note: null },
       type: 'list',
       list: {
         name: 'Best of A24',
@@ -93,7 +100,7 @@ export const ShareThreadResponseMock: ShareThreadResponseInput = {
       direction: 'sent',
       sent_at: '2024-11-16T12:00:00.000Z',
       opened_at: '2024-11-16T18:00:00.000Z',
-      response: { watched: true, rating: null, reaction: null, note: null },
+      opinion: { watched: true, rating: null, reaction: null, note: null },
       type: 'movie',
       movie: {
         title: 'Parasite',
@@ -105,7 +112,7 @@ export const ShareThreadResponseMock: ShareThreadResponseInput = {
       direction: 'sent',
       sent_at: '2024-11-15T12:00:00.000Z',
       opened_at: '2024-11-15T18:00:00.000Z',
-      response: {
+      opinion: {
         watched: true,
         rating: 7,
         reaction: null,
@@ -122,7 +129,7 @@ export const ShareThreadResponseMock: ShareThreadResponseInput = {
       direction: 'sent',
       sent_at: '2024-11-14T12:00:00.000Z',
       opened_at: '2024-11-14T18:00:00.000Z',
-      response: {
+      opinion: {
         watched: false,
         rating: null,
         reaction: null,

@@ -1,4 +1,4 @@
-import { ShareResponseSchema } from '$lib/requests/models/ShareResponse.ts';
+import { ShareOpinionSchema } from '$lib/requests/models/ShareOpinion.ts';
 import { ShareTargetSchema } from '$lib/requests/models/ShareTarget.ts';
 import { z } from 'zod';
 
@@ -8,7 +8,7 @@ export const ShareThreadItemSchema = z.object({
   sentAt: z.date().nullable(),
   openedAt: z.date().nullable(),
   shareCode: z.string().nullable(),
-  response: ShareResponseSchema.nullable(),
+  opinion: ShareOpinionSchema.nullable(),
   target: ShareTargetSchema,
 });
 

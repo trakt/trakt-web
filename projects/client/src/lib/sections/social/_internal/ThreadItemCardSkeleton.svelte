@@ -25,6 +25,7 @@
         <Skeleton width="var(--ni-40)" height="var(--ni-12)" />
         <Skeleton width="var(--ni-120)" height="var(--ni-16)" />
         <Skeleton width="var(--ni-80)" height="var(--ni-12)" />
+        <Skeleton width="var(--ni-80)" height="var(--ni-20)" />
       </div>
     </div>
 
@@ -66,9 +67,9 @@
       .card-main {
         display: flex;
         align-items: center;
-        gap: var(--gap-s);
+        gap: var(--gap-m);
 
-        padding: var(--ni-8) var(--ni-14) var(--ni-8) var(--ni-8);
+        padding: var(--gap-s);
       }
 
       .card-text {
@@ -83,7 +84,7 @@
         align-items: center;
         gap: var(--gap-xs);
 
-        padding: var(--ni-6) var(--ni-14) var(--ni-6) var(--ni-8);
+        padding: var(--gap-xs) var(--gap-s);
       }
     }
   }
