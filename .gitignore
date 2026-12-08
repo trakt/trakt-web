@@ -30,6 +30,7 @@ vite.config.ts.timestamp-*
 
 # Vitest
 coverage
+.eslintcache
 
 # ai junk
 .todos

@@ -16,7 +16,7 @@
     "preview": "vite preview",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --tsgo --incremental",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
-    "lint": "eslint .",
+    "lint": "eslint --cache --concurrency auto .",
     "pretest:unit": "bun run prebuild",
     "test:unit": "vitest",
     "test:doctor": "vitest --run --reporter=dot",
