@@ -133,6 +133,7 @@
 
       border-radius: var(--border-radius-l);
       background-color: var(--color-card-background);
+      box-shadow: var(--shadow-base);
       transition: box-shadow var(--transition-increment) ease-in-out;
 
       .card-main {
@@ -140,7 +141,7 @@
         align-items: center;
         gap: var(--gap-m);
 
-        padding: var(--gap-s);
+        padding: var(--gap-m);
       }
 
       .card-cover {
@@ -168,8 +169,8 @@
 
       .unread-dot {
         position: absolute;
-        inset-block-start: var(--ni-6);
-        inset-inline-start: var(--ni-6);
+        inset-block-start: var(--gap-xs);
+        inset-inline-start: var(--gap-xs);
 
         width: var(--ni-8);
         height: var(--ni-8);
