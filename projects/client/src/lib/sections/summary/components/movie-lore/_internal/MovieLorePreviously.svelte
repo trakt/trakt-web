@@ -17,6 +17,7 @@
   import MovieLoreTitleMenu from "./MovieLoreTitleMenu.svelte";
   import { toLorePreviously } from "./toLorePreviously.ts";
   import { useTimelineOpenState } from "../../_internal/useTimelineOpenState.svelte.ts";
+  import { SvelteSet } from "svelte/reactivity";
   import type { MovieLorePreviouslyProps } from "./MovieLorePreviouslyProps.ts";
 
   const { previously, previouslyShows, media, titleState, onReveal }:
@@ -37,7 +38,7 @@
 
   const { isSpoilerHidden } = useSpoiler();
 
-  let revealed = $state(new Set<string>());
+  const revealed = new SvelteSet<string>();
 
   const isGuarded = (entry: Entry) =>
     isLoreFilmGuarded({
@@ -52,7 +53,7 @@
   });
 
   function reveal({ key }: Entry) {
-    revealed = new Set([...revealed, key]);
+    revealed.add(key);
     timeline.open(key);
     onReveal();
   }
