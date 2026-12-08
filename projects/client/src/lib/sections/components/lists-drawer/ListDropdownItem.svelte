@@ -12,7 +12,6 @@
     type BackgroundFlash,
     backgroundFlash,
   } from "$lib/utils/attachments/backgroundFlash";
-  import { createAttachmentKey } from "svelte/attachments";
   import { ListDropdownItemIntlProvider } from "./ListDropdownItemIntlProvider";
   import type { ListDropdownItemProps } from "./ListDropdownItemProps";
   import { useList } from "./useList";
@@ -72,7 +71,6 @@
     onclick: handler,
     disabled: $isListUpdating || (!isListed && !isBelowLimit),
     ...events,
-    [createAttachmentKey()]: backgroundFlash(flash),
   });
 </script>
 
@@ -80,7 +78,11 @@
   <StemTag text={m.tag_text_owned_list()} />
 {/snippet}
 
-<DropdownItem {...itemProps} end={isOwned ? ownedTag : undefined}>
+<DropdownItem
+  {...itemProps}
+  end={isOwned ? ownedTag : undefined}
+  {@attach backgroundFlash(flash)}
+>
   {i18n.text({ isListed, listName: list.name, title })}
 
   {#snippet icon()}

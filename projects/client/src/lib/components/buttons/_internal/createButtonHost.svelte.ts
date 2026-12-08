@@ -2,16 +2,10 @@ import { appendGlobalParameters } from '$lib/features/parameters/appendGlobalPar
 import { triggerWithKeyboard } from '$lib/utils/actions/triggerWithKeyboard.ts';
 import { Button } from 'bits-ui';
 import type { Attachment } from 'svelte/attachments';
-import { createAttachmentKey } from 'svelte/attachments';
+import { createAttachmentKey, fromAction } from 'svelte/attachments';
 
-// A Svelte action invoked node-only; its `destroy` becomes the attachment
-// cleanup. bits-ui's Button.Root exposes no `child` snippet, so `use:` directives
-// can't reach the rendered element — actions are forwarded as attachments.
-type ButtonAction = (node: HTMLElement) => { destroy?: () => void } | void;
-
-function toAttachment(run: ButtonAction): Attachment<HTMLElement> {
-  return (node) => run(node)?.destroy;
-}
+// bits-ui's Button.Root exposes no `child` snippet, so `use:` directives can't
+// reach the rendered element; behaviour is forwarded as attachments instead.
 
 type ButtonHostConfig = {
   /** The remaining `...props` bag to spread onto the element. */
@@ -25,8 +19,8 @@ type ButtonHostConfig = {
   getAttrs: () => Record<string, unknown>;
   getNoscroll: () => boolean | undefined;
   getReplacestate: () => boolean | undefined;
-  /** Non-anchor actions a component always wants (e.g. clickOutside). */
-  commonActions?: ButtonAction[];
+  /** Non-anchor attachments a component always wants (e.g. clickOutside). */
+  commonAttachments?: Attachment<HTMLElement>[];
 };
 
 export function createButtonHost(config: ButtonHostConfig) {
@@ -36,17 +30,20 @@ export function createButtonHost(config: ButtonHostConfig) {
   // aria-disabled/tabindex), so no disableNavigation action is needed.
   const attachments = $derived.by(() => {
     const href = config.getHref();
-    const runs: ButtonAction[] = [...(config.commonActions ?? [])];
-
-    if (href != null) {
-      runs.push(
-        (node) => triggerWithKeyboard(node),
-        (node) => appendGlobalParameters(node as HTMLAnchorElement, href),
-      );
-    }
+    const common = config.commonAttachments ?? [];
+    const anchor: Attachment<HTMLElement>[] =
+      href == null
+        ? []
+        : [
+            fromAction(triggerWithKeyboard),
+            fromAction(
+              appendGlobalParameters,
+              () => href,
+            ) as Attachment<HTMLElement>,
+          ];
 
     return Object.fromEntries(
-      runs.map((run) => [createAttachmentKey(), toAttachment(run)]),
+      [...common, ...anchor].map((attach) => [createAttachmentKey(), attach]),
     );
   });
 

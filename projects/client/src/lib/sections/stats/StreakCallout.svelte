@@ -26,7 +26,7 @@
   const {
     isHidden,
     toggle: toggleHidden,
-    action: editModeAction,
+    attach: attachEditMode,
   } = $derived(section(id));
 
   const { streakCount, isLoading, milestone } = $derived(
@@ -74,7 +74,7 @@
     >
       <trakt-streak-callout>
         <Link {...drilldownLink} disabled={$isEditMode}>
-          <div class="trakt-streak-callout" use:editModeAction>
+          <div class="trakt-streak-callout" {@attach attachEditMode}>
             <div class="trakt-streak-left">
               <div class="trakt-streak-flame">
                 {#key $milestone}

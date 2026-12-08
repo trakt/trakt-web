@@ -2,6 +2,7 @@
   import { usePortal } from "$lib/features/portal/usePortal.ts";
   import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia.ts";
   import { time } from "$lib/utils/timing/time.ts";
+  import { fromAction } from "svelte/attachments";
   import { cubicOut } from "svelte/easing";
   import { scale } from "svelte/transition";
   import type { ReactionsPopupProps } from "./ReactionsPopupProps.ts";
@@ -19,6 +20,8 @@
     type: "persistent",
   });
 
+  const attachTrigger = fromAction(portalTrigger);
+
   $effect(() => onOpenChange?.($isOpened));
 
   const isReducedMotion = useMedia(WellKnownMediaQuery.reducedMotion);
@@ -30,7 +33,7 @@
   });
 </script>
 
-{@render trigger(portalTrigger, $isOpened)}
+{@render trigger(attachTrigger, $isOpened)}
 
 {#if $isOpened}
   <div
