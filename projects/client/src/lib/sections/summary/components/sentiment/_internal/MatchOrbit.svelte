@@ -12,7 +12,7 @@
   }: {
     score: number | null;
     kind?: MatchKind;
-    size?: "card" | "drawer";
+    size?: "small" | "card" | "drawer";
   } = $props();
 
   const TRAIL_SPARKS = ["trail-1", "trail-2", "trail-3"] as const;
@@ -94,6 +94,10 @@
 
     animation: match-orbit-sweep calc(8 * var(--transition-increment))
       cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+    &[data-size="small"] {
+      --match-orbit-size: var(--ni-44);
+    }
 
     &[data-size="drawer"] {
       margin-block: var(--ni-10);

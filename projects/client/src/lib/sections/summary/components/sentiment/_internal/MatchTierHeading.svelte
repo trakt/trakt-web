@@ -13,7 +13,7 @@
     score: number | null;
     kind: MatchKind;
     headline?: string | null;
-    size?: "card" | "drawer";
+    size?: "small" | "card" | "drawer";
   } = $props();
 
   const level = $derived(matchLevel(score, kind));
@@ -29,7 +29,7 @@
       {tier.label()}
     </b>
     {#if headline}
-      <p class="secondary">{headline}</p>
+      <p class="secondary" class:small={size === "small"}>{headline}</p>
     {/if}
   {:else}
     <p class="bold">{m.text_match_not_enough_data()}</p>
@@ -46,6 +46,10 @@
     p {
       margin: 0;
     }
+
+    &[data-size="small"] {
+      gap: 0;
+    }
   }
 
   .trakt-match-tier-eyebrow {
@@ -59,6 +63,10 @@
   .trakt-match-tier-name {
     font-size: var(--font-size-title);
     line-height: 1.1;
+
+    [data-size="small"] & {
+      font-size: var(--font-size-text);
+    }
 
     [data-size="drawer"] & {
       font-size: var(--ni-28);
