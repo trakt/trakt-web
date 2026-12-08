@@ -37,6 +37,7 @@
   .flip-card-face {
     grid-area: 1 / 1;
     position: relative;
+    min-height: 0;
 
     backface-visibility: hidden;
     transform: var(--flip-card-surface) rotateY(var(--flip-card-angle));

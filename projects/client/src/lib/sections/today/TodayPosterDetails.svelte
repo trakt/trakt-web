@@ -4,8 +4,12 @@
   import RealityTierPillSkeleton from "$lib/sections/components/reality-check/RealityTierPillSkeleton.svelte";
   import SentimentIcon from "$lib/components/icons/SentimentIcon.svelte";
   import RatingList from "$lib/components/summary/RatingList.svelte";
+  import { clampItemsToFit } from "$lib/components/text/clampItemsToFit.ts";
   import { lineClamp } from "$lib/components/text/lineClamp.ts";
   import * as m from "$lib/features/i18n/messages.ts";
+  import MatchProfile from "$lib/sections/summary/components/sentiment/MatchProfile.svelte";
+  import MatchProfileSkeleton from "$lib/sections/summary/components/sentiment/MatchProfileSkeleton.svelte";
+  import RenderFor from "$lib/guards/RenderFor.svelte";
   import CrossOriginImage from "$lib/features/image/components/CrossOriginImage.svelte";
   import { stripMarkdownLinks } from "$lib/utils/markdown/stripMarkdownLinks.ts";
   import { toSentimentAspects } from "$lib/utils/sentiment/toSentimentAspects.ts";
@@ -14,6 +18,7 @@
   import { useTodayDetails } from "./useTodayDetails.ts";
   import { toMediaMeta } from "./_internal/toMediaMeta.ts";
   import TodaySentimentVerdict from "./_internal/TodaySentimentVerdict.svelte";
+  import TodayPosterMatch from "./_internal/TodayPosterMatch.svelte";
 
   const ASPECTS_LIMIT = 4;
 
@@ -43,6 +48,16 @@
         ].filter((aspect) => aspect.items.length > 0)
       : [],
   );
+  const aspectItems = $derived(
+    aspects.flatMap((aspect) =>
+      aspect.items.map((text, index) => ({
+        key: `${aspect.key}-${index}`,
+        sentiment: aspect.key,
+        text,
+        isGroupStart: index === 0,
+      })),
+    ),
+  );
 </script>
 
 <div class="trakt-today-poster-details">
@@ -66,12 +81,14 @@
           isLoading={$isRatingsLoading}
         />
       {:else if $isRatingsLoading}
-        <Skeleton height="var(--ni-32)" />
+        <Skeleton height="var(--details-ratings-height)" />
       {/if}
     </div>
 
     {#if media.overview}
-      <p class="small" use:lineClamp={{ lines: 5 }}>{media.overview}</p>
+      <p class="small details-overview" use:lineClamp={{ lines: 5 }}>
+        {media.overview}
+      </p>
     {/if}
 
     {#if $sentiment}
@@ -84,20 +101,27 @@
             <TodaySentimentVerdict {verdict} />
           {/if}
         </div>
-        <p class="small" use:lineClamp={{ lines: 3 }}>
-          {stripMarkdownLinks($sentiment.highlight)}
-        </p>
-
-        {#each aspects as aspect (aspect.key)}
-          <div class="details-aspects" data-sentiment={aspect.key}>
-            <SentimentIcon sentiment={aspect.key} />
-            <ul>
-              {#each aspect.items as item, index (index)}
-                <li><p class="small capitalize ellipsis">{item}</p></li>
-              {/each}
-            </ul>
+        <div
+          class="details-sentiment-items"
+          use:clampItemsToFit={[$sentiment.highlight, aspectItems]}
+        >
+          <div class="details-highlight">
+            <p class="small">{stripMarkdownLinks($sentiment.highlight)}</p>
           </div>
-        {/each}
+
+          {#each aspectItems as item (item.key)}
+            <div
+              class="details-aspect"
+              data-sentiment={item.sentiment}
+              class:is-group-start={item.isGroupStart}
+            >
+              <p class="small capitalize ellipsis">{item.text}</p>
+              {#if item.isGroupStart}
+                <SentimentIcon sentiment={item.sentiment} />
+              {/if}
+            </div>
+          {/each}
+        </div>
       </div>
     {/if}
 
@@ -113,10 +137,27 @@
         {/if}
       </div>
     {/if}
+
+    <RenderFor audience="vip">
+      <TodayPosterMatch {media}>
+        {#snippet content(match)}
+          <div class="details-match">
+            <p class="tag uppercase bold details-kicker">{m.header_match()}</p>
+            {#if match}
+              <MatchProfile {...match} {media} size="small" />
+            {:else}
+              <MatchProfileSkeleton size="small" />
+            {/if}
+          </div>
+        {/snippet}
+      </TodayPosterMatch>
+    </RenderFor>
   </div>
 </div>
 
 <style lang="scss">
+  @use "$style/scss/mixins/index" as *;
+
   .trakt-today-poster-details {
     box-sizing: border-box;
     display: flex;
@@ -127,7 +168,8 @@
 
     .details-header {
       position: relative;
-      flex: 0 0 max(var(--ni-120), 35%);
+      flex: 0 1000 max(var(--ni-120), 35%);
+      min-height: var(--ni-120);
 
       :global(img) {
         position: absolute;
@@ -165,25 +207,66 @@
     }
 
     .details-body {
+      --details-gap: var(--gap-m);
+      --details-divider-gap: var(--gap-m);
+
       display: flex;
       flex-direction: column;
-      gap: var(--gap-s);
-      flex-shrink: 0;
+      gap: var(--details-gap);
+      flex: 1 1 auto;
+      min-height: 0;
 
       padding: var(--gap-s) var(--gap-m) var(--gap-m);
+
+      @include for-mobile {
+        --details-gap: var(--gap-xs);
+        --details-divider-gap: var(--gap-s);
+      }
     }
 
     .details-ratings {
-      min-height: var(--ni-32);
+      --details-ratings-height: var(--ni-32);
+
+      min-height: var(--details-ratings-height);
+
+      @include for-mobile {
+        --details-ratings-height: var(--ni-24);
+      }
+    }
+
+    .details-match,
+    .details-sentiment,
+    .details-reality-check {
+      position: relative;
+
+      margin-top: calc(var(--details-divider-gap) - var(--details-gap));
+      padding-top: var(--details-divider-gap);
+
+      &::before {
+        @include fading-divider(var(--ni-2));
+      }
+    }
+
+    .details-ratings,
+    .details-overview,
+    .details-match,
+    .details-reality-check,
+    .details-sentiment-header {
+      flex-shrink: 0;
     }
 
     .details-sentiment {
       display: flex;
       flex-direction: column;
       gap: var(--gap-xs);
+      min-height: 0;
+      overflow: hidden;
+    }
 
-      padding-top: var(--gap-s);
-      border-top: var(--border-thickness-xxs) solid var(--color-border);
+    .details-match {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap-xs);
     }
 
     .details-reality-check {
@@ -193,8 +276,6 @@
       gap: var(--gap-xs);
 
       min-height: var(--ni-24);
-      padding-top: var(--gap-s);
-      border-top: var(--border-thickness-xxs) solid var(--color-border);
     }
 
     .details-sentiment-header {
@@ -208,10 +289,29 @@
       color: var(--color-text-emphasis);
     }
 
-    .details-aspects {
+    .details-sentiment-items {
       display: flex;
-      align-items: flex-start;
-      gap: var(--gap-xs);
+      flex-direction: column;
+      gap: var(--gap-xxs);
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .details-highlight {
+      p {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+        overflow: hidden;
+      }
+    }
+
+    .details-aspect {
+      display: grid;
+      grid-template-columns: var(--ni-16) minmax(0, 1fr);
+      column-gap: var(--gap-xs);
+      align-items: center;
 
       color: var(--color-sentiment-good);
 
@@ -219,26 +319,21 @@
         color: var(--color-sentiment-bad);
       }
 
+      &.is-group-start {
+        margin-top: var(--gap-xxs);
+      }
+
+      p {
+        grid-column: 2;
+        grid-row: 1;
+        color: var(--color-text-primary);
+      }
+
       :global(svg) {
-        flex-shrink: 0;
+        grid-column: 1;
+        grid-row: 1;
         width: var(--ni-16);
         height: var(--ni-16);
-      }
-
-      ul {
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-xxs);
-        min-width: 0;
-
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      li {
-        min-width: 0;
-        color: var(--color-text-primary);
       }
     }
   }
