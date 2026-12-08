@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Skeleton from "$lib/components/skeleton/Skeleton.svelte";
   import type { DiscoverMode } from "$lib/features/filters/models/DiscoverMode";
   import { useFilter } from "$lib/features/filters/useFilter";
   import * as m from "$lib/features/i18n/messages.ts";
@@ -30,9 +31,9 @@
   }: WatchListProps = $props();
   const { filterMap } = useFilter();
 
+  const hasFilters = $derived(Object.keys($filterMap ?? {}).length > 0);
   const isWholeWatchlist = $derived(
-    (type ?? "media") === "media" &&
-      Object.keys($filterMap ?? {}).length === 0,
+    (type ?? "media") === "media" && !hasFilters,
   );
 
   const { itemCount } = $derived(
@@ -72,12 +73,18 @@
 </script>
 
 {#snippet metaInfo()}
-  <ListMeta
-    itemCount={$itemCount}
-    runtime={isWholeWatchlist ? $runtime : undefined}
-    {type}
-    showOwner={false}
-  />
+  {#if $itemCount == null && intent === "default" && !hasFilters}
+    <p class="small">
+      <Skeleton width="var(--ni-104)" height="1lh" />
+    </p>
+  {:else}
+    <ListMeta
+      itemCount={$itemCount}
+      runtime={isWholeWatchlist ? $runtime : undefined}
+      {type}
+      showOwner={false}
+    />
+  {/if}
 {/snippet}
 
 <DrillableMediaList
