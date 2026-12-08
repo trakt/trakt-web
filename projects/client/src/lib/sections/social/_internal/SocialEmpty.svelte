@@ -8,8 +8,8 @@
 <div class="trakt-social-empty">
   <span class="empty-mark"><FriendsIcon /></span>
   {#if variant === "titles"}
-    <h2>{m.text_share_titles_empty_title()}</h2>
-    <p class="secondary">{m.text_share_titles_empty_description()}</p>
+    <h2>{m.text_share_titles_empty_received_title()}</h2>
+    <p class="secondary">{m.text_share_titles_empty_received_description()}</p>
   {:else}
     <h2>{m.text_share_empty_title()}</h2>
     <p class="secondary">{m.text_share_empty_description()}</p>

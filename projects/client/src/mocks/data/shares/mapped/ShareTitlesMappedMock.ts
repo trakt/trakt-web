@@ -19,7 +19,6 @@ export const ShareTitlesMappedMock: ShareTitle[] = [
     unreadCount: 2,
     shareCode: SHARE_FRIEND_CODE,
     receivedFrom: [harry!, kim!],
-    sentTo: [],
   },
   {
     key: 'season-154997-2',
@@ -32,7 +31,6 @@ export const ShareTitlesMappedMock: ShareTitle[] = [
     unreadCount: 1,
     shareCode: SHARE_FRIEND_CODE,
     receivedFrom: [harry!],
-    sentTo: [],
   },
   {
     key: 'episode-183593-3-1',
@@ -46,8 +44,7 @@ export const ShareTitlesMappedMock: ShareTitle[] = [
     lastSharedAt: new Date('2024-12-01T19:30:00.000Z'),
     unreadCount: 0,
     shareCode: null,
-    receivedFrom: [],
-    sentTo: [harry!, kim!],
+    receivedFrom: [harry!],
   },
   {
     key: 'movie-350291',
@@ -61,7 +58,6 @@ export const ShareTitlesMappedMock: ShareTitle[] = [
     lastSharedAt: new Date('2024-11-16T12:00:00.000Z'),
     unreadCount: 0,
     shareCode: SHARE_TITLE_KIM_CODE,
-    receivedFrom: [kim!],
-    sentTo: [harry!],
+    receivedFrom: [kim!, harry!],
   },
 ];

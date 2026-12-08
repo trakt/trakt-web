@@ -41,8 +41,11 @@
   };
 
   const shareVia = async () => {
-    onClose();
-    await share({ title, url, image });
+    try {
+      await share({ title, url, image });
+    } finally {
+      onClose();
+    }
   };
 
   const sendEmail = () => {

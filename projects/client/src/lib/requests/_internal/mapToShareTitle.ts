@@ -17,8 +17,5 @@ export function mapToShareTitle(item: ShareTitleResponse): ShareTitle {
     receivedFrom: item.received_from.map((user) =>
       mapToUserProfile(user as ProfileResponse),
     ),
-    sentTo: item.sent_to.map((user) =>
-      mapToUserProfile(user as ProfileResponse),
-    ),
   };
 }

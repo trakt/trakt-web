@@ -9,7 +9,6 @@ export const ShareTitleSchema = z.object({
   unreadCount: z.number(),
   shareCode: z.string().nullable(),
   receivedFrom: z.array(UserProfileSchema),
-  sentTo: z.array(UserProfileSchema),
 });
 
 export type ShareTitle = z.infer<typeof ShareTitleSchema>;

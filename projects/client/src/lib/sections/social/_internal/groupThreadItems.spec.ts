@@ -50,6 +50,17 @@ describe('groupThreadItems', () => {
     ).toEqual(['earlier']);
   });
 
+  it('groups a link share by when it was opened', () => {
+    const linkShare = {
+      ...itemSentAt('a', null),
+      openedAt: new Date('2024-12-07T10:00:00'),
+    };
+
+    expect(groupThreadItems([linkShare], NOW).map(({ id }) => id)).toEqual([
+      'today',
+    ]);
+  });
+
   it('omits empty groups', () => {
     expect(groupThreadItems([], NOW)).toEqual([]);
   });

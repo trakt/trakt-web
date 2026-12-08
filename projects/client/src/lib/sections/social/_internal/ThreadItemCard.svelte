@@ -34,10 +34,12 @@
       : m.text_share_sent_by_you(),
   );
 
+  const date = $derived(item.sentAt ?? item.openedAt);
+
   const meta = $derived(
-    item.sentAt == null
+    date == null
       ? sender
-      : `${sender} · ${toHumanShortDate(item.sentAt, languageTag())}`,
+      : `${sender} · ${toHumanShortDate(date, languageTag())}`,
   );
 </script>
 
@@ -80,7 +82,7 @@
     flex-direction: column;
     gap: var(--gap-micro);
 
-    max-width: min(84%, var(--ni-440));
+    width: min(84%, var(--ni-440));
     min-width: 0;
 
     &[data-direction="received"] {
@@ -117,7 +119,7 @@
 
     .card-surface {
       position: relative;
-      max-width: 100%;
+      width: 100%;
       overflow: hidden;
 
       border-radius: var(--border-radius-l);

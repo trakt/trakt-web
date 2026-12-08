@@ -1,5 +1,6 @@
 <script lang="ts">
   import Drawer from "$lib/components/drawer/Drawer.svelte";
+  import StemTag from "$lib/components/tags/StemTag.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
   import SendToFriends from "./_internal/SendToFriends.svelte";
   import ShareOutsideOptions from "./_internal/ShareOutsideOptions.svelte";
@@ -17,11 +18,20 @@
   const sendablePath = $derived(toSendablePath(url));
 </script>
 
+{#snippet badge()}
+  <StemTag
+    --color-background-stem-tag="var(--color-background-preview-tag)"
+    --color-foreground-stem-tag="var(--color-text-preview-tag)"
+    text={m.badge_text_beta()}
+  />
+{/snippet}
+
 <Drawer
   {onClose}
   title={m.header_send_to_friends()}
   metaInfo={title}
   size="auto"
+  {badge}
 >
   <div class="trakt-share-sheet">
     {#if sendablePath}

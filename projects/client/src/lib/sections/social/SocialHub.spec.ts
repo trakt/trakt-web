@@ -161,7 +161,9 @@ describe('SocialHub', () => {
     renderComponent(SocialHub, { props: {} });
 
     await waitFor(() => {
-      expect(screen.getByText('No shared titles yet')).toBeInTheDocument();
+      expect(
+        screen.getByText('Nothing shared with you yet'),
+      ).toBeInTheDocument();
     });
   });
 });

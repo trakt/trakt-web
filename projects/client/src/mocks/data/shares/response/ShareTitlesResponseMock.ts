@@ -18,7 +18,6 @@ export const ShareTitlesResponseMock: ShareTitlesResponseInput = [
     unread_count: 2,
     share_code: SHARE_FRIEND_CODE,
     received_from: [harry!, kim!],
-    sent_to: [],
   },
   {
     type: 'season',
@@ -30,7 +29,6 @@ export const ShareTitlesResponseMock: ShareTitlesResponseInput = [
     unread_count: 1,
     share_code: SHARE_FRIEND_CODE,
     received_from: [harry!],
-    sent_to: [],
   },
   {
     type: 'episode',
@@ -43,8 +41,7 @@ export const ShareTitlesResponseMock: ShareTitlesResponseInput = [
     last_shared_at: '2024-12-01T19:30:00.000Z',
     unread_count: 0,
     share_code: null,
-    received_from: [],
-    sent_to: [harry!, kim!],
+    received_from: [harry!],
   },
   {
     type: 'movie',
@@ -56,7 +53,6 @@ export const ShareTitlesResponseMock: ShareTitlesResponseInput = [
     last_shared_at: '2024-11-16T12:00:00.000Z',
     unread_count: 0,
     share_code: SHARE_TITLE_KIM_CODE,
-    received_from: [kim!],
-    sent_to: [harry!],
+    received_from: [kim!, harry!],
   },
 ];

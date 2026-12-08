@@ -37,17 +37,14 @@
 
 <section class="trakt-send-to-friends">
   {#if hasPicker}
-    <div class="send-header">
-      <p class="secondary">
-        {#if !$isLoading}
-          {m.text_send_to_friends_selected({
-            count: selected.length,
-            total: candidates.length,
-          })}
-        {/if}
-      </p>
-      <p class="secondary small">{m.text_send_to_friends_vip_note()}</p>
-    </div>
+    <p class="secondary">
+      {#if !$isLoading}
+        {m.text_send_to_friends_selected({
+          count: selected.length,
+          total: candidates.length,
+        })}
+      {/if}
+    </p>
   {/if}
 
   <FriendPicker
@@ -84,11 +81,5 @@
     display: flex;
     flex-direction: column;
     gap: var(--gap-s);
-
-    .send-header {
-      display: flex;
-      flex-direction: column;
-      gap: var(--gap-micro);
-    }
   }
 </style>
