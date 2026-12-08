@@ -6,7 +6,6 @@
   "scripts": {
     "pre:dev": "bun run i18n:web:watch",
     "dev": "concurrently 'bun run pre:dev' 'vite dev'",
-    "dev:staging": "concurrently 'bun run pre:dev' 'cross-env IS_STAGING=true vite dev'",
     "dev:contrib": "concurrently 'bun run pre:dev' 'cross-env  IS_CONTRIB=true vite dev'",
     "dev:local": "concurrently 'bun run pre:dev' 'cross-env IS_LOCAL=true vite dev'",
     "prebuild": "bun run i18n:web",
