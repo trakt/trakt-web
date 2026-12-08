@@ -122,5 +122,6 @@ export function useShare(source: DrilldownSource) {
     share,
     shareOnApp,
     copyLink,
+    trackShare,
   };
 }

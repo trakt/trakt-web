@@ -1,18 +1,9 @@
 import { NOOP_FN } from '$lib/utils/constants.ts';
+import { whenIdle } from '../whenIdle.ts';
 
 const BATCH_SIZE = 4;
 
 type Cancel = () => void;
-
-function whenIdle(callback: () => void): Cancel {
-  if (typeof globalThis.requestIdleCallback === 'function') {
-    const handle = globalThis.requestIdleCallback(callback, { timeout: 1200 });
-    return () => globalThis.cancelIdleCallback(handle);
-  }
-
-  const handle = setTimeout(callback, 200);
-  return () => clearTimeout(handle);
-}
 
 function load(url: string): Promise<void> {
   return new Promise((resolve) => {

@@ -17,16 +17,20 @@
   import YirThanksScene from "./scenes/YirThanksScene.svelte";
   import YirTopScene from "./scenes/YirTopScene.svelte";
   import YirTrendsScene from "./scenes/YirTrendsScene.svelte";
+  import YirShareScene from "./share/YirShareScene.svelte";
+  import type { YirShareOwner } from "./share/YirShareOwner";
 
   const {
     detail,
     result,
     slug,
+    shareOwner,
     year,
   }: {
     detail: YirDetail | null;
     result: YirPersonaResult;
     slug: string;
+    shareOwner?: YirShareOwner;
     year: number;
   } = $props();
 
@@ -77,3 +81,12 @@
     />
   {/if}
 {/each}
+
+{#if voice.isMe && detail && shareOwner}
+  <YirShareScene
+    id="share"
+    index={scenes.length + 1}
+    owner={shareOwner}
+    {year}
+  />
+{/if}

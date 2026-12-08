@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { YirShareOwner } from "./_internal/share/YirShareOwner";
   import { page } from "$app/state";
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
   import { useTrack } from "$lib/features/analytics/useTrack.ts";
@@ -45,6 +46,11 @@
     return profile ? toDisplayableName(profile) : slug;
   });
 
+  const shareOwner = $derived.by((): YirShareOwner | undefined => {
+    if (!isOwner || !profile?.slug) return undefined;
+    return { slug: profile.slug, isPrivate: profile.private, slurm };
+  });
+
   const isFreePreview = $derived(parseTierPreview(page.url.searchParams));
   const isFree = $derived(isFreePreview || (isTierKnown && !canBeVip));
 
@@ -83,6 +89,7 @@
     {year}
     {name}
     isMe={isOwner}
+    {shareOwner}
     {fallback}
     {slurm}
     onview={() => trackView("vip")}
