@@ -4,6 +4,7 @@
   import LifetimeStatColumn from "./LifetimeStatColumn.svelte";
   import MonthStatColumn from "./MonthStatColumn.svelte";
   import NewFavesStatColumn from "./NewFavesStatColumn.svelte";
+  import SocialStatColumn from "./SocialStatColumn.svelte";
 
   const { slug, hasStats }: { slug: string; hasStats: boolean } = $props();
 </script>
@@ -17,6 +18,7 @@
   <RenderFor audience="authenticated">
     <LeaderboardStatColumn {slug} />
   </RenderFor>
+  <SocialStatColumn {slug} />
 </div>
 
 <style lang="scss">

@@ -18347,6 +18347,18 @@
         }
       }
     },
+    "stat_label_comments": {
+      "default": "comments",
+      "description": "Label after a number of comments in a profile stat row."
+    },
+    "stat_label_followers": {
+      "default": "followers",
+      "description": "Label after the number of followers in a profile stat row."
+    },
+    "stat_label_following": {
+      "default": "following",
+      "description": "Label after the number of people a member follows in a profile stat row."
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."

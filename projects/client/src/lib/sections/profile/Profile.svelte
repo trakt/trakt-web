@@ -80,7 +80,12 @@
   <LibraryList mode={$mode} />
 {/if}
 
-<ProfilesList {slug} />
+<!-- The new header's Social column already opens following and followers, so
+     the row is hidden (not removed) while the header is on. -->
+<RenderForFeature flag={FeatureFlag.ProfileHeader} audience="director">
+  {#snippet enabled()}{/snippet}
+  <ProfilesList {slug} />
+</RenderForFeature>
 
 <ProfileDrawer {slug} {profile} />
 

@@ -6,13 +6,14 @@
   import LifetimeStatColumn from "./LifetimeStatColumn.svelte";
   import MonthStatColumn from "./MonthStatColumn.svelte";
   import NewFavesStatColumn from "./NewFavesStatColumn.svelte";
+  import SocialStatColumn from "./SocialStatColumn.svelte";
 
-  type StatPage = "stats" | "circle";
+  type StatPage = "stats" | "circle" | "social";
 
   const { slug, hasStats }: { slug: string; hasStats: boolean } = $props();
 
   const pages = $derived<StatPage[]>(
-    hasStats ? ["stats", "circle"] : ["circle"],
+    hasStats ? ["stats", "circle", "social"] : ["circle", "social"],
   );
 </script>
 
@@ -31,6 +32,8 @@
           <RenderFor audience="authenticated">
             <LeaderboardStatColumn {slug} />
           </RenderFor>
+        {:else}
+          <SocialStatColumn {slug} />
         {/if}
       </div>
     {/snippet}
