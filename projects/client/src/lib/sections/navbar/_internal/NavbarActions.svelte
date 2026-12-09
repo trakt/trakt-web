@@ -3,6 +3,10 @@
   import EditModeBar from "$lib/features/edit-mode/EditModeBar.svelte";
   import { useEditMode } from "$lib/features/edit-mode/useEditMode";
   import RenderFor from "$lib/guards/RenderFor.svelte";
+  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag.ts";
+  import { useFeatureFlag } from "$lib/features/feature-flag/useFeatureFlag.ts";
+  import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
+  import { map, switchMap } from "rxjs";
   import { trackElementBottom } from "$lib/utils/actions/trackElementBottom";
   import { trackWindowScroll } from "$lib/utils/actions/trackWindowScroll";
   import { useIsWindowScrolled } from "$lib/utils/scroll/useIsWindowScrolled.ts";
@@ -17,7 +21,9 @@
   import NavbarDockedHeader from "./NavbarDockedHeader.svelte";
   import NavbarEntryStack from "./NavbarEntryStack.svelte";
   import NavbarHeader from "./NavbarHeader.svelte";
+  import { holdWhileUnset } from "./holdWhileUnset.ts";
   import { toDockedHeaderPlan } from "./toDockedHeaderPlan.ts";
+  import { toFlipTranslateX } from "./toFlipTranslateX.ts";
 
   const { state: navbarState } = useNavbarState();
 
@@ -28,12 +34,75 @@
   const dockedPlan = $derived(
     toDockedHeaderPlan({ variant: $navbarState.pageHeader, isScrolled: $isScrolled }),
   );
+
+  const { isEnabled } = useFeatureFlag();
+  const isReducedMotion = useMedia(WellKnownMediaQuery.reducedMotion);
+
+  const TOGGLE_HOLD_MS = 60;
+  const FLIP_MS = 420;
+
+  const toggleSlice = navbarState.pipe(
+    map(({ contentToggle, pageHeader, contentCounts }) => ({
+      contentToggle,
+      pageHeader,
+      contentCounts,
+    })),
+  );
+
+  const togglePlacement = isEnabled(FeatureFlag.SeeAll3).pipe(
+    switchMap((isSeeAll3) =>
+      holdWhileUnset({
+        source: toggleSlice,
+        isUnset: ({ contentToggle }) => !contentToggle,
+        holdMs: isSeeAll3 ? TOGGLE_HOLD_MS : 0,
+      }),
+    ),
+  );
+
+  const isBarMode = $derived($togglePlacement?.pageHeader === "bar");
+  const heldToggle = $derived($togglePlacement?.contentToggle);
+  const hasToggle = $derived(
+    Boolean(heldToggle) && $togglePlacement?.pageHeader !== "row",
+  );
+
+  let surfaces: HTMLElement | undefined;
+  let rectBefore: DOMRect | null = null;
+
+  const flipKey = $derived(
+    `${isBarMode}|${hasToggle}|${$navbarState.header?.title ?? ""}`,
+  );
+
+  $effect.pre(() => {
+    void flipKey;
+    rectBefore = surfaces?.getBoundingClientRect() ?? null;
+  });
+
+  $effect(() => {
+    void flipKey;
+    if (!surfaces) return;
+
+    surfaces.getAnimations().forEach((animation) => animation.cancel());
+
+    const delta = toFlipTranslateX({
+      before: rectBefore,
+      after: surfaces.getBoundingClientRect(),
+    });
+    rectBefore = null;
+
+    if (delta === 0 || $isReducedMotion) return;
+
+    surfaces.animate(
+      [{ transform: `translateX(${delta}px)` }, { transform: "none" }],
+      { duration: FLIP_MS, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+    );
+  });
 </script>
 
 <div
   class="trakt-navbar-actions"
   class:is-hidden={$navbarState.mode === "minimal" && !$isEditMode}
   class:is-docked={hasPageHeader && $isScrolled}
+  class:is-page-bar={isBarMode}
   class:has-actions={Boolean($navbarState.actions) || Boolean($navbarState.contentToggle)}
   use:trackElementBottom={"--navbar-actions-bottom"}
   use:trackWindowScroll={"trakt-navbar-actions-scroll"}
@@ -56,9 +125,14 @@
     {#if $isEditMode}
       <EditModeBar />
     {:else}
-      {#if $navbarState.contentToggle && !hasPageHeader}
-        <NavbarContentToggle surface={$navbarState.contentToggle} />
-      {/if}
+      <div class="navbar-content-surfaces" bind:this={surfaces}>
+        {#if heldToggle && hasToggle}
+          <NavbarContentToggle
+            surface={heldToggle}
+            counts={isBarMode ? $togglePlacement?.contentCounts : undefined}
+          />
+        {/if}
+      </div>
       {@render $navbarState.actions?.()}
     {/if}
   </div>
@@ -232,7 +306,34 @@
     gap: var(--gap-s);
   }
 
-  .trakt-navbar-actions.has-actions {
+  .navbar-content-surfaces {
+    display: grid;
+    justify-items: center;
+  }
+
+  /*
+    The page title takes the left, the content toggle follows it, the actions
+    stay at the end. The toggle is the same node in the centre and here, only
+    the layout around it changes, so it can slide between the two.
+  */
+  .trakt-navbar-actions.is-page-bar {
+    .trakt-navbar-actions-left {
+      flex: 0 1 auto;
+    }
+
+    .trakt-navbar-actions-center {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .trakt-navbar-actions-right {
+      flex: 0 0 auto;
+    }
+  }
+
+  .trakt-navbar-actions.has-actions:not(.is-page-bar) {
     .trakt-navbar-actions-left {
       flex: 1;
     }
