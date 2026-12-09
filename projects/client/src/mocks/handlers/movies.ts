@@ -2,6 +2,7 @@ import { http, HttpResponse } from 'msw';
 
 import { OfficialListsResponseMock } from '$mocks/data/lists/response/OfficialListsResponseMock.ts';
 import { UserMovieListIdsResponseMock } from '$mocks/data/lists/response/UserMovieListIdsResponseMock.ts';
+import { MovieHereticReleasesResponseMock } from '$mocks/data/summary/movies/heretic/response/MovieHereticReleasesResponseMock.ts';
 import { MovieHereticReactionsSummaryResponseMock } from '$mocks/data/summary/movies/heretic/response/MovieHereticReactionsSummaryResponseMock.ts';
 import { MovieHereticUserReactionsResponseMock } from '$mocks/data/summary/movies/heretic/response/MovieHereticUserReactionsResponseMock.ts';
 import { MovieHereticCommentsResponseMock } from '$mocks/data/summary/movies/heretic/response/MovieHereticCommentsResponseMock.ts';
@@ -87,6 +88,12 @@ export const movies = [
     `http://localhost/movies/${MovieHereticResponseMock.ids.slug}/watchnow/*`,
     () => {
       return HttpResponse.json(MovieHereticWatchNowResponseMock);
+    },
+  ),
+  http.get(
+    `http://localhost/movies/${MovieHereticResponseMock.ids.slug}/releases/*`,
+    () => {
+      return HttpResponse.json(MovieHereticReleasesResponseMock);
     },
   ),
   http.get('http://localhost/movies/trending*', () => {
