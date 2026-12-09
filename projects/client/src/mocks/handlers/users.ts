@@ -11,6 +11,7 @@ import { UserProfileHarryMappedMock } from '$mocks/data/users/mapped/UserProfile
 import { ClientStateResponseMock } from '$mocks/data/users/response/ClientStateResponseMock.ts';
 import { CollaborationListsResponseMock } from '$mocks/data/users/response/CollaborationListsResponseMock.ts';
 import { EmailSettingsResponseMock } from '$mocks/data/users/response/EmailSettingsResponseMock.ts';
+import { FollowingWatchingResponseMock } from '$mocks/data/users/response/FollowingWatchingResponseMock.ts';
 import { ExtendedUserProfileHarryResponseMock } from '$mocks/data/users/response/ExtendedUserProfileHarryResponseMock.ts';
 import { PersonalListsResponseMock } from '$mocks/data/users/response/PersonalListsResponseMock.ts';
 import { RatedShowsResponseMock } from '$mocks/data/users/response/RatedShowsResponseMock.ts';
@@ -50,6 +51,9 @@ import { WatchlistMoviesResponseMock } from '../data/users/response/WatchlistMov
 import { WatchlistShowsResponseMock } from '../data/users/response/WatchlistShowsResponseMock.ts';
 
 export const users = [
+  http.get('http://localhost/v3/users/me/following/watching', () => {
+    return HttpResponse.json(FollowingWatchingResponseMock);
+  }),
   http.get('http://localhost/users/settings', () => {
     return HttpResponse.json(ExtendedUsersResponseMock);
   }),
