@@ -10,6 +10,7 @@
   import SearchPlaceHolder from "$lib/features/search/SearchPlaceHolder.svelte";
   import SearchResultsGrid from "$lib/features/search/SearchResultsGrid.svelte";
   import { useSearch } from "$lib/features/search/useSearch";
+  import SkeletonList from "$lib/components/lists/SkeletonList.svelte";
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import SearchReport from "$lib/sections/search/SearchReport.svelte";
   import TraktPage from "$lib/sections/layout/TraktPage.svelte";
@@ -59,6 +60,12 @@
   };
 </script>
 
+{#snippet noResults()}
+  <p class="trakt-search-no-results">
+    {m.spotlight_no_results({ query: query ?? "" })}
+  </p>
+{/snippet}
+
 {#snippet gameCard()}
   <GameSearchCard />
 {/snippet}
@@ -97,12 +104,18 @@
   <TraktPageCoverSetter src={$coverSrc} />
 
   <div class="trakt-search-results-container">
-    {#if $results}
+    {#if $isSearching && query}
+      <SkeletonList
+        id="search"
+        variant={$mode === "lists" ? "landscape" : "portrait"}
+      />
+    {:else if $results}
       <SearchResultsGrid
         items={$results.items}
         type={$results.type}
         onclick={onResultClick}
         leadingItem={hasGameCard ? gameCard : undefined}
+        empty={noResults}
       />
       {#if query && !$isSearching}
         <RenderFor audience="vip">
@@ -134,6 +147,11 @@
     @include for-tablet-sm-and-below {
       padding-top: var(--gap-s);
     }
+  }
+
+  .trakt-search-no-results {
+    text-align: center;
+    color: var(--color-text-secondary);
   }
 
   .trakt-search-container {
