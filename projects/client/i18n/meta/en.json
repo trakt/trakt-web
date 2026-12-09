@@ -18143,6 +18143,22 @@
       "default": "Share via...",
       "description": "Text of the share menu option that opens the share options of the device."
     },
+    "button_label_view_all_genres": {
+      "default": "View all genres",
+      "description": "Aria-label for the button that allows users to view all genres."
+    },
+    "list_title_browse_by_genre": {
+      "default": "Browse by genre",
+      "description": "Title of the row of genre tiles at the bottom of the Discover page. This should be as short and concise as possible."
+    },
+    "preview_feature_description_browse_by_genre": {
+      "default": "Discover ends on a row of genres. Pick one to see its trending or popular titles, with the filters open.",
+      "description": "Description of the browse by genre preview feature."
+    },
+    "preview_feature_title_browse_by_genre": {
+      "default": "Browse by genre",
+      "description": "Product feature name for the preview feature that adds a row of genre tiles to the Discover page, each opening a page of titles in that genre."
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."

@@ -7,6 +7,7 @@ import PeopleIcon from '$lib/components/icons/PeopleIcon.svelte';
 import FriendsIcon from '$lib/components/icons/FriendsIcon.svelte';
 import SparkleIcon from '$lib/components/icons/SparkleIcon.svelte';
 import SparkleStarIcon from '$lib/components/icons/SparkleStarIcon.svelte';
+import GridIcon from '$lib/components/icons/GridIcon.svelte';
 import { m } from '$lib/features/i18n/messages.ts';
 import { UrlBuilder } from '$lib/utils/url/UrlBuilder.ts';
 import type { Component } from 'svelte';
@@ -109,5 +110,12 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
       label: () => m.link_label_open_social_hub(),
     }),
     audience: 'vip',
+  },
+  [FeatureFlag.BrowseByGenre]: {
+    icon: GridIcon,
+    title: () => m.preview_feature_title_browse_by_genre(),
+    addedAt: new Date('2026-12-04'),
+    description: () => m.preview_feature_description_browse_by_genre(),
+    audience: 'director',
   },
 };

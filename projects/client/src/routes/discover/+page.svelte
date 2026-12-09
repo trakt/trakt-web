@@ -1,11 +1,14 @@
 <script lang="ts">
+  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag";
   import { useDiscover } from "$lib/features/filters/useDiscover";
   import * as m from "$lib/features/i18n/messages.ts";
   import SeasonalDiscoverDelight from "$lib/features/theme/components/SeasonalDiscoverDelight.svelte";
   import SeasonalToggle from "$lib/features/theme/components/SeasonalToggle.svelte";
+  import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
   import TraktPage from "$lib/sections/layout/TraktPage.svelte";
   import TraktPageCoverSetter from "$lib/sections/layout/TraktPageCoverSetter.svelte";
   import AnticipatedList from "$lib/sections/lists/anticipated/AnticipatedList.svelte";
+  import BrowseByGenreList from "$lib/sections/lists/genres/BrowseByGenreList.svelte";
   import PopularList from "$lib/sections/lists/popular/PopularList.svelte";
   import ReleasesList from "$lib/sections/lists/ReleasesList.svelte";
   import TrendingList from "$lib/sections/lists/trending/TrendingList.svelte";
@@ -85,4 +88,10 @@
     type={$type}
     {theme}
   />
+
+  <RenderForFeature flag={FeatureFlag.BrowseByGenre} audience="director">
+    {#snippet enabled()}
+      <BrowseByGenreList />
+    {/snippet}
+  </RenderForFeature>
 </TraktPage>
