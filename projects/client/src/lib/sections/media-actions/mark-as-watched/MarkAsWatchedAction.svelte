@@ -3,6 +3,7 @@
   import { ConfirmationType } from "$lib/features/confirmation/models/ConfirmationType";
   import { useConfirm } from "$lib/features/confirmation/useConfirm";
   import { markAsWatchedDrawerStore } from "./_internal/markAsWatchedDrawerStore";
+  import { getInlineTrackHost } from "./getInlineTrackHost.ts";
   import type { MarkAsWatchedActionProps } from "./MarkAsWatchedActionProps";
   import { useMarkAsWatched } from "./useMarkAsWatched";
 
@@ -50,12 +51,16 @@
     }),
   );
 
+  const inlineTrackHost = getInlineTrackHost();
+
   const onAsk = $derived(() => {
-    markAsWatchedDrawerStore.open({
-      title,
-      mediaStore: { ...target },
-      onWatched,
-    });
+    const request = { title, mediaStore: { ...target }, onWatched };
+
+    if (inlineTrackHost?.open(request)) {
+      return;
+    }
+
+    markAsWatchedDrawerStore.open(request);
   });
 </script>
 

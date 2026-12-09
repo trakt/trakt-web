@@ -13,4 +13,5 @@ export type BaseItemProps = {
   details?: Snippet;
   leadingAction?: Snippet;
   coverWrapper?: Snippet<[Snippet]>;
+  actionsWrapper?: Snippet<[Snippet]>;
 };

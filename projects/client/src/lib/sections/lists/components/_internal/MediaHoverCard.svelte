@@ -7,6 +7,7 @@
   import type { Snippet } from "svelte";
   import SummaryCardBackgroundImage from "./SummaryCardBackgroundImage.svelte";
   import SummaryCardRating from "../SummaryCardRating.svelte";
+  import MediaHoverActions from "./MediaHoverActions.svelte";
   import MediaHoverVeil from "./MediaHoverVeil.svelte";
   import type { MediaHoverCardProps } from "./MediaHoverCardProps.ts";
 
@@ -25,6 +26,7 @@
 
   const { isEnabled } = useFeatureFlag();
   const isVeil = isEnabled(FeatureFlag.PosterHoverVeil);
+  const isActions = isEnabled(FeatureFlag.PosterHoverActions);
 
   let isFlipped = $state(false);
   let hasFlipped = $state(false);
@@ -176,7 +178,21 @@
   </div>
 {/snippet}
 
-{#if $isVeil}
+{#if $isActions}
+  <MediaHoverActions
+    {children}
+    {media}
+    {title}
+    {tag}
+    {subtitle}
+    {bottomTag}
+    {runtime}
+    {ratingTag}
+    {hasRating}
+    {hasOverview}
+    hasDetails={$isVeil}
+  />
+{:else if $isVeil}
   <MediaHoverVeil
     {children}
     {media}

@@ -86,11 +86,15 @@
   {/if}
 {/snippet}
 
-{#snippet mediaCard(coverWrapper?: Snippet<[Snippet]>)}
+{#snippet mediaCard(
+  coverWrapper?: Snippet<[Snippet]>,
+  actionsWrapper?: Snippet<[Snippet]>,
+)}
   <MediaCard
     {...props}
     {coverTag}
     {coverWrapper}
+    {actionsWrapper}
     style={resolvedStyle}
     action={props.action}
     popupActions={props.badge ? undefined : props.popupActions}

@@ -12,4 +12,5 @@ export enum FeatureFlag {
   SocialHub = 'social-hub',
   BrowseByGenre = 'browse-by-genre',
   PosterHoverVeil = 'poster-hover-veil',
+  PosterHoverActions = 'poster-hover-actions',
 }

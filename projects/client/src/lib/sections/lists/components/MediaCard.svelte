@@ -32,6 +32,7 @@
     position,
     indicators,
     coverWrapper,
+    actionsWrapper,
     leadingAction,
     ...rest
   }: MediaCardProps = $props();
@@ -86,6 +87,10 @@
         {/if}
       {/snippet}
     </CardActionBar>
+
+    {#if popupActions}
+      {@render actionsWrapper?.(popupActions)}
+    {/if}
   {/if}
 
   <Link

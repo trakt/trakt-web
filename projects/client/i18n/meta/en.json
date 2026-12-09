@@ -18167,6 +18167,14 @@
       "default": "Poster hover details",
       "description": "Product feature name for the preview feature that replaces the flip on poster hover with a panel that fades up over the poster and shows the synopsis, tagline and key facts."
     },
+    "preview_feature_description_poster_hover_actions": {
+      "default": "Rest on a poster to track it, add it to your watchlist or lists and more, right on the card, instead of the card flipping over.",
+      "description": "Description of the poster hover actions preview feature."
+    },
+    "preview_feature_title_poster_hover_actions": {
+      "default": "Poster hover actions",
+      "description": "Product feature name for the preview feature that replaces the flip on poster hover with the card's menu actions laid over the poster."
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."

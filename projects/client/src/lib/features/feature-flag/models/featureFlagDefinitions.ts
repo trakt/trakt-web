@@ -9,6 +9,7 @@ import SparkleIcon from '$lib/components/icons/SparkleIcon.svelte';
 import SparkleStarIcon from '$lib/components/icons/SparkleStarIcon.svelte';
 import GridIcon from '$lib/components/icons/GridIcon.svelte';
 import CoverImageIcon from '$lib/components/icons/CoverImageIcon.svelte';
+import MoreIcon from '$lib/components/icons/MoreIcon.svelte';
 import { m } from '$lib/features/i18n/messages.ts';
 import { UrlBuilder } from '$lib/utils/url/UrlBuilder.ts';
 import type { Component } from 'svelte';
@@ -124,6 +125,13 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
     title: () => m.preview_feature_title_poster_hover_veil(),
     addedAt: new Date('2026-12-02'),
     description: () => m.preview_feature_description_poster_hover_veil(),
+    audience: 'director',
+  },
+  [FeatureFlag.PosterHoverActions]: {
+    icon: MoreIcon,
+    title: () => m.preview_feature_title_poster_hover_actions(),
+    addedAt: new Date('2026-12-07'),
+    description: () => m.preview_feature_description_poster_hover_actions(),
     audience: 'director',
   },
 };
