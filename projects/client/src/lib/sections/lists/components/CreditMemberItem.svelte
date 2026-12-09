@@ -2,6 +2,7 @@
   import MoreButton from "$lib/components/buttons/more/MoreButton.svelte";
   import { MoreButtonIntlProvider } from "$lib/components/buttons/more/MoreButtonIntlProvider";
   import Card from "$lib/components/card/Card.svelte";
+  import CaretRightIcon from "$lib/components/icons/CaretRightIcon.svelte";
   import Link from "$lib/components/link/Link.svelte";
   import EpisodeCountTag from "$lib/components/media/tags/EpisodeCountTag.svelte";
   import { TagIntlProvider } from "$lib/components/media/tags/TagIntlProvider";
@@ -12,16 +13,27 @@
   import type { ExtendedMediaStoreProps } from "$lib/models/MediaStoreProps.ts";
   import type { ExtendedMediaType } from "$lib/requests/models/ExtendedMediaType";
   import type { CreditMember } from "$lib/sections/lists/models/CreditMember";
+  import { PORTRAIT_CONTEXT_PARAM } from "$lib/sections/summary/constants.ts";
   import { PLACEHOLDERS } from "$lib/utils/assets";
+  import { toInitials } from "$lib/utils/string/toInitials.ts";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
 
   type CreditMemberItemProps = {
     member: CreditMember;
     type?: ExtendedMediaType;
+    // card: the shipped card with its expandable roles. row: one light line
+    // per person - round headshot, name over role, a caret - for a list that
+    // already sits on a surface.
+    variant?: "card" | "row";
     spoiler?: ExtendedMediaStoreProps;
   };
 
-  const { member, type, spoiler }: CreditMemberItemProps = $props();
+  const {
+    member,
+    type,
+    variant = "card",
+    spoiler,
+  }: CreditMemberItemProps = $props();
   const maxDescriptionItems = 1;
   const { isSpoilerHidden } = $derived(useCreditSpoiler(spoiler));
 
@@ -39,7 +51,12 @@
   const cardHeight = $derived(
     headshotUrl ? "var(--height-summary-card-compact)" : "fit-content",
   );
-  const personHref = $derived(UrlBuilder.people(member.key, member.positions));
+  const personHref = $derived(
+    UrlBuilder.people(member.key, {
+      ...member.positions,
+      [PORTRAIT_CONTEXT_PARAM]: member.portraitOf,
+    }),
+  );
   const descriptionItems = $derived(member.descriptionItems ?? []);
   const hasCollapsableDescription = $derived(
     descriptionItems.length > maxDescriptionItems,
@@ -69,13 +86,15 @@
 {#snippet tags()}
   {#if episodeCount != null}
     <div class="credit-member-tags">
-      <SpoilerBlur {isSpoilerHidden}>
-        <EpisodeCountTag
-          count={episodeCount}
-          i18n={TagIntlProvider}
-          type="tag"
-        />
-      </SpoilerBlur>
+      {#if episodeCount != null}
+        <SpoilerBlur {isSpoilerHidden}>
+          <EpisodeCountTag
+            count={episodeCount}
+            i18n={TagIntlProvider}
+            type="tag"
+          />
+        </SpoilerBlur>
+      {/if}
     </div>
   {/if}
 {/snippet}
@@ -128,6 +147,35 @@
   </div>
 {/snippet}
 
+{#if variant === "row"}
+  <div class="trakt-credit-member-item" role="listitem" data-variant="row">
+    <Link href={personHref} color="inherit">
+      <div class="credit-member-row">
+        {#if headshotUrl}
+          <div class="credit-member-row-avatar">
+            <CrossOriginImage
+              src={headshotUrl}
+              alt={m.image_alt_person_headshot({ person: member.name })}
+            />
+          </div>
+        {:else}
+          <span class="credit-member-row-initials" aria-hidden="true">
+            {toInitials(member.name)}
+          </span>
+        {/if}
+
+        <div class="credit-member-row-text">
+          <p class="bold ellipsis">{member.name}</p>
+          {#if member.description}
+            <p class="small secondary ellipsis">{member.description}</p>
+          {/if}
+        </div>
+
+        <CaretRightIcon />
+      </div>
+    </Link>
+  </div>
+{:else}
 <div class="trakt-credit-member-item" role="listitem">
   <Card
     classList="trakt-credit-member-card"
@@ -166,6 +214,7 @@
     {/if}
   </Card>
 </div>
+{/if}
 
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;
@@ -309,5 +358,91 @@
 
   :global(.trakt-credit-member-card .trakt-link .trakt-credit-member-description) {
     color: var(--color-text-secondary);
+  }
+
+  /* The row bleeds into the gutter so its hover wash frames the text, which
+     stays flush with the list's edges. */
+  .trakt-credit-member-item[data-variant="row"] {
+    width: auto;
+    margin-inline: calc(-1 * var(--gap-xs));
+
+    :global(.trakt-link) {
+      display: block;
+      border-radius: var(--border-radius-m);
+      color: inherit;
+      text-decoration: none;
+      transition: background-color var(--transition-increment) ease-in-out;
+    }
+
+    @include for-mouse() {
+      :global(.trakt-link:hover) {
+        background-color: color-mix(
+          in srgb,
+          var(--color-foreground) 4%,
+          transparent
+        );
+      }
+    }
+  }
+
+  .credit-member-row {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-s);
+
+    min-height: var(--ni-60);
+    padding-inline: var(--gap-xs);
+    box-sizing: border-box;
+
+    > :global(svg) {
+      flex-shrink: 0;
+      width: var(--ni-14);
+      height: var(--ni-14);
+      color: var(--color-text-secondary);
+    }
+  }
+
+  .credit-member-row-avatar,
+  .credit-member-row-initials {
+    flex-shrink: 0;
+    width: var(--ni-44);
+    height: var(--ni-44);
+    border-radius: 50%;
+    overflow: hidden;
+  }
+
+  .credit-member-row-avatar {
+    background-color: var(--color-card-background);
+
+    :global(img) {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 20%;
+    }
+  }
+
+  .credit-member-row-initials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: color-mix(in srgb, var(--color-foreground) 6%, transparent);
+    color: var(--color-text-secondary);
+    font-weight: 600;
+  }
+
+  .credit-member-row-text {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--ni-1);
+
+    p {
+      margin: 0;
+    }
   }
 </style>

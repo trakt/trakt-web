@@ -1,9 +1,6 @@
 <script lang="ts">
   import { page } from "$app/state";
   import Drawer from "$lib/components/drawer/Drawer.svelte";
-  import CommentIcon from "$lib/components/icons/CommentIcon.svelte";
-  import InfoIcon from "$lib/components/icons/InfoIcon.svelte";
-  import PlayIcon from "$lib/components/icons/PlayIcon.svelte";
   import SectionList from "$lib/components/lists/section-list/SectionList.svelte";
   import TabView from "$lib/components/tabs/TabView.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
@@ -14,6 +11,9 @@
   import { summaryDrawerNavigation } from "$lib/sections/summary/summaryDrawerNavigation.ts";
   import { hasSeasonTitles } from "$lib/utils/media/hasSeasonTitles.ts";
   import { fade } from "svelte/transition";
+  import { useIsRevampedSummaryHeader } from "../media/header/useIsRevampedSummaryHeader.ts";
+  import { hasSeasonPills } from "./_internal/hasSeasonPills.ts";
+  import SeasonPills from "$lib/sections/lists/season/SeasonPills.svelte";
   import ReviewsTab from "../_internal/ReviewsTab.svelte";
   import SeasonDrawerItem from "./_internal/SeasonDrawerItem.svelte";
   import SeasonEpisodesTab from "./SeasonEpisodesTab.svelte";
@@ -46,6 +46,39 @@
 
   const hasTitles = $derived(hasSeasonTitles(seasons));
 
+  // A short run of seasons sits as pills beside the title, each a tap away,
+  // instead of a menu for two; the title already says Seasons.
+  const isRevampedHeader = useIsRevampedSummaryHeader();
+  const showsSeasonPills = $derived(
+    $isRevampedHeader && seasons.length > 1 && hasSeasonPills(seasons),
+  );
+
+  // The episode drawer reads Info, Reviews, Episodes; under the gate the
+  // seasons drawer follows the same order so the two toggles read alike.
+  const overviewTab = $derived({
+    value: "overview",
+    label: m.tab_text_seasons_info(),
+    content: overviewContent,
+    keepMounted: true,
+  });
+  const reviewsTab = $derived({
+    value: "reviews",
+    label: m.tab_text_seasons_reviews(),
+    content: reviewsContent,
+  });
+  const episodesTab = $derived({
+    value: "episodes",
+    label: m.tab_text_seasons_episodes(),
+    count: $isRevampedHeader ? currentSeasonData?.episodes.count : undefined,
+    content: episodesContent,
+  });
+
+  const tabList = $derived(
+    $isRevampedHeader
+      ? [overviewTab, reviewsTab, episodesTab]
+      : [episodesTab, overviewTab, reviewsTab],
+  );
+
   const buildSeasonLink = (seasonNumber: number) => {
     const url = new URL(page.url);
     url.searchParams.set("season", String(seasonNumber));
@@ -56,24 +89,22 @@
 </script>
 
 {#snippet badge()}
-  <SeasonDropdown
-    showSlug={show.slug}
-    {seasons}
-    {currentSeason}
-    urlBuilder={buildSeasonLink}
-  />
-{/snippet}
-
-{#snippet episodesIcon()}
-  <PlayIcon />
-{/snippet}
-
-{#snippet overviewIcon()}
-  <InfoIcon />
-{/snippet}
-
-{#snippet reviewsIcon()}
-  <CommentIcon />
+  {#if showsSeasonPills}
+    <SeasonPills
+      showSlug={show.slug}
+      {seasons}
+      {currentSeason}
+      urlBuilder={buildSeasonLink}
+    />
+  {:else}
+    <SeasonDropdown
+      showSlug={show.slug}
+      {seasons}
+      {currentSeason}
+      urlBuilder={buildSeasonLink}
+      variant="pill"
+    />
+  {/if}
 {/snippet}
 
 {#snippet episodesContent()}
@@ -111,10 +142,14 @@
   {badge}
   onOpened={() => (isOpen = true)}
   title={m.list_title_seasons()}
-  size="large"
+  size="tall"
 >
   {#if isOpen}
-    <div class="seasons-drawer-content" transition:fade={{ duration: 150 }}>
+    <div
+      class="seasons-drawer-content"
+      class:is-revamped={$isRevampedHeader}
+      transition:fade={{ duration: 150 }}
+    >
       {#if seasons.length > 1}
         <div class="seasons-section" class:has-season-titles={hasTitles}>
           <SectionList
@@ -141,27 +176,7 @@
       <TabView
         value={activeTab}
         onChange={(value) => (activeTab = value)}
-        tabs={[
-          {
-            value: "episodes",
-            label: m.tab_text_seasons_episodes(),
-            icon: episodesIcon,
-            content: episodesContent,
-          },
-          {
-            value: "overview",
-            label: m.tab_text_seasons_info(),
-            icon: overviewIcon,
-            content: overviewContent,
-            keepMounted: true,
-          },
-          {
-            value: "reviews",
-            label: m.tab_text_seasons_reviews(),
-            icon: reviewsIcon,
-            content: reviewsContent,
-          },
-        ]}
+        tabs={tabList}
       />
     </div>
   {/if}
@@ -176,6 +191,10 @@
     gap: var(--gap-l);
 
     padding-bottom: var(--ni-8);
+
+    &.is-revamped :global(.trakt-tabs-root) {
+      gap: var(--gap-l);
+    }
 
     :global(.trakt-list-item-container) {
       padding-inline: 0;

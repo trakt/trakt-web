@@ -18269,6 +18269,18 @@
       "default": "Masthead header",
       "description": "Product feature name for the masthead summary header preview feature."
     },
+    "tag_text_airs_in_days": {
+      "default": "Airs in {count} days",
+      "description": "Pill in the episode drawer for an episode that airs in two or more days."
+    },
+    "tag_text_airs_today": {
+      "default": "Airs today",
+      "description": "Pill in the episode drawer for an episode that airs later today."
+    },
+    "tag_text_airs_tomorrow": {
+      "default": "Airs tomorrow",
+      "description": "Pill in the episode drawer for an episode that airs tomorrow."
+    },
     "tag_text_watch_slot_in_theaters": {
       "default": "In theaters",
       "description": "Where-to-watch slot in the Summary header action tray, shown when nothing streams in the viewer's country. Small caps label above the date for a film that is playing in cinemas. Keep it short.",
@@ -18320,6 +18332,10 @@
           "description": "Always 1."
         }
       }
+    },
+    "text_episode_number_label": {
+      "default": "Episode {number}",
+      "description": "Kicker above the episode title in the episode drawer, e.g. Episode 10."
     },
     "text_included": {
       "default": "included",
@@ -18439,6 +18455,10 @@
           "type": "string"
         }
       }
+    },
+    "text_season_progress_watched_count": {
+      "default": "{watched} of {total} watched",
+      "description": "Season progress standing in the drawers, e.g. 5 of 8 watched."
     },
     "text_sentiment_the_verdict": {
       "default": "The verdict",
@@ -18831,6 +18851,30 @@
     "tooltip_rate_requires_watch": {
       "default": "Mark as watched before rating / adding to favorites",
       "description": "Tooltip on the disabled rating star and favorite heart in the summary header, explaining that both need the title to be watched first."
+    },
+    "text_season_progress_all_watched_one": {
+      "default": "1 episode · {duration} watched",
+      "description": "Season progress detail when a one-episode season is fully watched."
+    },
+    "text_season_progress_all_watched_other": {
+      "default": "{count} episodes · {duration} watched",
+      "description": "Season progress detail when a finished season is fully watched."
+    },
+    "text_season_progress_left_one": {
+      "default": "1 left to catch up",
+      "description": "Season progress detail when one aired episode is unwatched."
+    },
+    "text_season_progress_left_other": {
+      "default": "{count} left to catch up",
+      "description": "Season progress detail when several aired episodes are unwatched."
+    },
+    "text_season_progress_next_episode": {
+      "default": "Next episode {when}",
+      "description": "Season progress detail when caught up and an episode is still to air; {when} is a relative day."
+    },
+    "text_season_progress_next_one": {
+      "default": "next one {when}",
+      "description": "Appended to the season progress detail while behind; {when} is a relative day such as tomorrow or next Friday."
     },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",

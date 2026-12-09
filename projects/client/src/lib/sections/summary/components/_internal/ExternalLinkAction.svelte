@@ -25,6 +25,7 @@
     | "youtube"
     | "wikidata"
     | "imdb-media"
+    | "imdb-person"
     | "homepage";
 
   type ExternalLinkActionProps = {
@@ -60,6 +61,8 @@
         return UrlBuilder.external.wikipedia(id, rest.language ?? undefined);
       case "imdb-media":
         return UrlBuilder.external.imdb.media(id);
+      case "imdb-person":
+        return UrlBuilder.external.imdb.person(id);
       case "tmdb-media":
         return UrlBuilder.external.tmdb.media(
           id,
@@ -89,6 +92,7 @@
       case "wikipedia":
         return "Wikipedia";
       case "imdb-media":
+      case "imdb-person":
         return "IMDb";
       case "tmdb-media":
         return "TMDB";
@@ -127,7 +131,7 @@
     <WikipediaIcon />
   {/if}
 
-  {#if type === "imdb-media"}
+  {#if type === "imdb-media" || type === "imdb-person"}
     <IMDBSquareIcon />
   {/if}
 

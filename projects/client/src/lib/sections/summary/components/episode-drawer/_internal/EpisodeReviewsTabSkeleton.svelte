@@ -47,7 +47,7 @@
     padding: var(--ni-16);
 
     background: var(--color-card-background);
-    border-radius: var(--border-radius-xl);
+    border-radius: var(--border-radius-l);
   }
 
   .skeleton-comment-header {

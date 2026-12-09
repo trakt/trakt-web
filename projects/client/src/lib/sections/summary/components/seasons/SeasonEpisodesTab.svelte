@@ -1,12 +1,11 @@
 <script lang="ts">
-  import LoadingIndicator from "$lib/components/icons/LoadingIndicator.svelte";
+  import ListMetaInfo from "$lib/sections/components/ListMetaInfo.svelte";
   import GridList from "$lib/components/lists/grid-list/GridList.svelte";
   import { useUser } from "$lib/features/auth/stores/useUser";
   import * as m from "$lib/features/i18n/messages.ts";
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import type { Season } from "$lib/requests/models/Season";
   import type { ShowEntry } from "$lib/requests/models/ShowEntry.ts";
-  import ListMetaInfo from "$lib/sections/components/ListMetaInfo.svelte";
   import SeasonDropdown from "$lib/sections/lists/season/SeasonDropdown.svelte";
   import SeasonEpisodeItem from "$lib/sections/lists/season/_internal/SeasonEpisodeItem.svelte";
   import { useShowWatchedEpisodes } from "$lib/sections/lists/season/_internal/useShowWatchedEpisodes";
@@ -16,6 +15,10 @@
   import { countWatchedEpisodes } from "$lib/utils/media/countWatchedEpisodes";
   import { sumRemainingRuntime } from "$lib/utils/media/sumRemainingRuntime.ts";
   import DrawerTabTitle from "$lib/sections/summary/components/_internal/DrawerTabTitle.svelte";
+  import { useIsRevampedSummaryHeader } from "../media/header/useIsRevampedSummaryHeader.ts";
+  import SeasonEpisodesSkeleton from "./_internal/SeasonEpisodesSkeleton.svelte";
+  import SeasonPickerRow from "./_internal/SeasonPickerRow.svelte";
+  import SeasonProgressBar from "./_internal/SeasonProgressBar.svelte";
 
   const {
     show,
@@ -24,6 +27,7 @@
     currentEpisode,
     scrollToEpisode,
     showSeasonSelector = false,
+    hasProgress = true,
   }: {
     show: ShowEntry;
     seasons: Season[];
@@ -31,9 +35,14 @@
     currentEpisode?: number;
     scrollToEpisode?: number;
     showSeasonSelector?: boolean;
+    hasProgress?: boolean;
   } = $props();
 
   const { buildEpisodeDrawerLink } = summaryDrawerNavigation();
+
+  // The redesign: seasons as pills beside a caps label, progress as a row of
+  // episode ticks. Everyone else keeps the menu and the progress card.
+  const isRevampedHeader = useIsRevampedSummaryHeader();
 
   // Selecting a season jumps to its first episode, keeping the episode drawer
   // open while the list and progress card follow along.
@@ -77,8 +86,16 @@
 </script>
 
 <div class="season-episodes-tab">
+  {#if showSeasonSelector || hasProgress}
   <div class="season-episodes-tab-section">
-    {#if showSeasonSelector}
+    {#if showSeasonSelector && $isRevampedHeader}
+      <SeasonPickerRow
+        {show}
+        {seasons}
+        {currentSeason}
+        urlBuilder={buildSeasonLink}
+      />
+    {:else if showSeasonSelector}
       <DrawerTabTitle title={m.list_title_seasons()}>
         {#snippet actions()}
           <SeasonDropdown
@@ -92,17 +109,28 @@
     {/if}
 
     <RenderFor audience="authenticated">
-      {#if currentSeasonData && currentSeasonData.episodes.count > 0}
-        <SeasonProgressCard
-          seasonNumber={currentSeason}
-          watched={currentSeasonWatched}
-          total={currentSeasonData.episodes.aired}
-          minutesLeft={currentSeasonMinutesLeft}
-          loading={$isWatchedLoading}
-        />
+      {#if hasProgress && currentSeasonData && currentSeasonData.episodes.count > 0}
+        {#if $isRevampedHeader}
+          <SeasonProgressBar
+            seasonNumber={currentSeason}
+            episodes={$episodes}
+            airedCount={currentSeasonData.episodes.aired}
+            watchedEpisodeNumbers={currentSeasonWatchedNumbers}
+            loading={$isWatchedLoading || $isLoading}
+          />
+        {:else}
+          <SeasonProgressCard
+            seasonNumber={currentSeason}
+            watched={currentSeasonWatched}
+            total={currentSeasonData.episodes.aired}
+            minutesLeft={currentSeasonMinutesLeft}
+            loading={$isWatchedLoading}
+          />
+        {/if}
       {/if}
     </RenderFor>
   </div>
+  {/if}
 
   <div class="season-episodes-tab-section">
     <DrawerTabTitle title={m.tab_text_seasons_episodes()}>
@@ -116,7 +144,7 @@
     </DrawerTabTitle>
 
     {#if $isLoading}
-      <LoadingIndicator size="large" />
+      <SeasonEpisodesSkeleton count={currentSeasonData?.episodes.count ?? 0} />
     {:else}
       <GridList
         id={`season-episodes-${show.slug}-${currentSeason}`}

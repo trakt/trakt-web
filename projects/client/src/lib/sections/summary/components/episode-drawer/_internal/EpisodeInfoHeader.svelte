@@ -37,6 +37,7 @@
   import { of } from "rxjs";
   import { fade, slide } from "svelte/transition";
   import EpisodeInfoPoster from "./EpisodeInfoPoster.svelte";
+  import { toEpisodeNeighbours } from "./toEpisodeNeighbours.ts";
   import { useEpisodeRating } from "./useEpisodeRating.ts";
 
   const {
@@ -97,48 +98,9 @@
 
   const { buildEpisodeDrawerLink } = summaryDrawerNavigation();
 
-  // Seasons that actually have episodes, ordered so previous/next can
-  // cross season boundaries instead of clamping to the current season.
-  const orderedSeasons = $derived(
-    seasons
-      .filter((s) => s.episodes.count > 0)
-      .sort((a, b) => a.number - b.number),
+  const { previous: previousTarget, next: nextTarget } = $derived(
+    toEpisodeNeighbours({ season, episode, seasons }),
   );
-
-  const currentIndex = $derived(
-    orderedSeasons.findIndex((s) => s.number === season),
-  );
-
-  const currentSeasonCount = $derived(
-    orderedSeasons.find((s) => s.number === season)?.episodes.count ?? 0,
-  );
-
-  const previousTarget = $derived.by(() => {
-    if (episode > 1) {
-      return { season, episode: episode - 1 };
-    }
-
-    const previousSeason =
-      currentIndex > 0 ? orderedSeasons.at(currentIndex - 1) : undefined;
-
-    return previousSeason
-      ? {
-          season: previousSeason.number,
-          episode: previousSeason.episodes.count,
-        }
-      : undefined;
-  });
-
-  const nextTarget = $derived.by(() => {
-    if (episode < currentSeasonCount) {
-      return { season, episode: episode + 1 };
-    }
-
-    const nextSeason =
-      currentIndex >= 0 ? orderedSeasons.at(currentIndex + 1) : undefined;
-
-    return nextSeason ? { season: nextSeason.number, episode: 1 } : undefined;
-  });
 
   const previousEpisodeLink = $derived(
     previousTarget ? buildEpisodeDrawerLink(previousTarget) : undefined,

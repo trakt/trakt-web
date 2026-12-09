@@ -5,7 +5,10 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import type { Season } from "$lib/requests/models/Season";
   import type { ShowEntry } from "$lib/requests/models/ShowEntry.ts";
+  import DrawerTabTitle from "$lib/sections/summary/components/_internal/DrawerTabTitle.svelte";
+  import { useIsRevampedSummaryHeader } from "$lib/sections/summary/components/media/header/useIsRevampedSummaryHeader.ts";
   import RateNow from "$lib/sections/summary/components/rating/RateNow.svelte";
+  import RatingBadge from "$lib/sections/summary/components/rating/RatingBadge.svelte";
   import { toTraktRating } from "$lib/utils/formatting/number/toTraktRating.ts";
 
   type SeasonInfoSectionProps = {
@@ -15,6 +18,8 @@
 
   const { season, show }: SeasonInfoSectionProps = $props();
 
+  const isRevampedHeader = useIsRevampedSummaryHeader();
+
   const traktRating = $derived(
     season.rating != null
       ? toTraktRating(season.rating, getLocale())
@@ -22,17 +27,37 @@
   );
 </script>
 
-<div class="season-info-section">
-  <div class="season-rating-row">
-    {#if traktRating}
-      <div class="season-rating">
-        <RatingIcon style="rated" />
-        <p class="bold">{traktRating}</p>
-      </div>
-    {/if}
+{#snippet communityRating()}
+  {#if traktRating}
+    <div class="season-rating">
+      <RatingIcon style="rated" />
+      <p class="bold">{traktRating}</p>
+    </div>
+  {/if}
+{/snippet}
 
-    <RateNow type="season" media={season} {show} />
-  </div>
+{#snippet ratings()}
+  {@render communityRating()}
+  <!-- The episode drawer's mark: one empty star until rated, your score
+       after, the stars in a popover above it. -->
+  <RatingBadge target={{ type: "season", media: season, show }} />
+{/snippet}
+
+<div class="season-info-section" class:is-revamped={$isRevampedHeader}>
+  {#if $isRevampedHeader}
+    <!-- The score and the mark ride the label's row, so the overview starts
+         straight under its title instead of under a row of two glyphs. -->
+    <DrawerTabTitle
+      title={m.section_title_seasons_overview()}
+      actions={ratings}
+    />
+  {:else}
+    <DrawerTabTitle title={m.section_title_seasons_overview()} />
+    <div class="season-rating-row">
+      {@render communityRating()}
+      <RateNow type="season" media={season} {show} />
+    </div>
+  {/if}
 
   {#if season.overview}
     <ClampedText
@@ -48,7 +73,25 @@
   .season-info-section {
     display: flex;
     flex-direction: column;
-    gap: var(--gap-m);
+    gap: var(--gap-s);
+
+    /* Revamped: the overview reads from the start edge at a book's measure,
+       and the expand chip sits under the text instead of off its last line. */
+    &.is-revamped {
+      :global(.drawer-tab-title) {
+        gap: var(--gap-m);
+      }
+
+      :global(.drawer-tab-title-actions) {
+        gap: var(--gap-s);
+      }
+
+      :global(.trakt-clamped-text) {
+        flex-direction: column;
+        align-items: flex-start;
+        max-inline-size: 42rem;
+      }
+    }
   }
 
   .season-rating-row {

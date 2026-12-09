@@ -248,7 +248,14 @@
     emphasis colour so the card stays distinct while a neighbour is hovered.
   */
   .trakt-season-episode-item.is-current-episode {
-    --color-override-card-outline: var(--color-card-border-hover);
+    --color-override-card-outline: var(
+      --up-next-ring-color,
+      var(--color-card-border-hover)
+    );
     --color-override-card-title: var(--color-text-emphasis);
+
+    :global(.trakt-card-cover) {
+      outline-offset: var(--up-next-ring-offset, 0);
+    }
   }
 </style>

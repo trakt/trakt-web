@@ -15,6 +15,7 @@
   import WhereToWatchListSkeleton from "$lib/sections/lists/where-to-watch/WhereToWatchListSkeleton.svelte";
   import ReviewsTab from "$lib/sections/summary/components/_internal/ReviewsTab.svelte";
   import DrawerCastSection from "$lib/sections/summary/components/_internal/DrawerCastSection.svelte";
+  import DrawerPeopleSection from "$lib/sections/summary/components/_internal/DrawerPeopleSection.svelte";
   import MediaStats from "$lib/sections/summary/components/details/_internal/MediaStats.svelte";
   import MediaStatsSkeleton from "$lib/sections/summary/components/details/_internal/MediaStatsSkeleton.svelte";
   import HistoryDrawerHost from "$lib/sections/summary/components/history/HistoryDrawerHost.svelte";
@@ -28,6 +29,8 @@
   import { writable } from "$lib/utils/store/WritableSubject.ts";
   import { onMount } from "svelte";
   import { fade } from "svelte/transition";
+  import { useIsRevampedSummaryHeader } from "../media/header/useIsRevampedSummaryHeader.ts";
+  import EpisodeDetailsHeader from "./_internal/EpisodeDetailsHeader.svelte";
   import EpisodeInfoHeader from "./_internal/EpisodeInfoHeader.svelte";
   import EpisodeReviewsTabSkeleton from "./_internal/EpisodeReviewsTabSkeleton.svelte";
   import { useEpisodeAired } from "./_internal/useEpisodeAired.ts";
@@ -48,6 +51,15 @@
     episode: number;
     onClose: () => void;
   } = $props();
+
+  // The redesigned drawer travels with the revamped summary header: the still
+  // carries the title, the facts sit in one block, the stats are a band.
+  const isRevampedHeader = useIsRevampedSummaryHeader();
+  const statsLayout = $derived($isRevampedHeader ? "band" : "panel");
+
+  const seasonEpisodeCount = $derived(
+    seasons.find((entry) => entry.number === season)?.episodes.count,
+  );
 
   let isOpen = $state(false);
   let activeTab = $state("info");
@@ -162,6 +174,10 @@
   </Tooltip>
 {/snippet}
 
+{#snippet episodeCode()}
+  <span class="episode-drawer-code">{numberLabel}</span>
+{/snippet}
+
 {#snippet infoIcon()}
   <InfoIcon />
 {/snippet}
@@ -177,9 +193,15 @@
 {#snippet infoContent()}
   <div class="episode-info-content">
     {#if $episodeEntry}
-      <MediaStats type="episode" episode={$episodeEntry} {show} crew={$crew} />
+      <MediaStats
+        type="episode"
+        episode={$episodeEntry}
+        {show}
+        crew={$crew}
+        layout={statsLayout}
+      />
     {:else}
-      <MediaStatsSkeleton />
+      <MediaStatsSkeleton layout={statsLayout} />
     {/if}
 
     {#if $episodeEntry}
@@ -202,14 +224,22 @@
       />
     {/if}
 
-    <DrawerCastSection
-      crew={$crew}
-      type="episode"
-      spoiler={$episodeEntry
-        ? { type: "episode", media: $episodeEntry, show }
-        : undefined}
-      isLoading={$isPeopleLoading}
-    />
+    {#if $isRevampedHeader}
+      <DrawerPeopleSection
+        crew={$crew}
+        type="episode"
+        isLoading={$isPeopleLoading}
+      />
+    {:else}
+      <DrawerCastSection
+        crew={$crew}
+        type="episode"
+        spoiler={$episodeEntry
+          ? { type: "episode", media: $episodeEntry, show }
+          : undefined}
+        isLoading={$isPeopleLoading}
+      />
+    {/if}
   </div>
 {/snippet}
 
@@ -244,30 +274,53 @@
   {onClose}
   onOpened={() => (isOpen = true)}
   title={show.title}
-  metaInfo={episodeMetaInfo}
-  size="large"
+  metaInfo={$isRevampedHeader ? undefined : episodeMetaInfo}
+  badge={$isRevampedHeader ? episodeCode : undefined}
+  size="tall"
   classList="trakt-episode-drawer"
 >
   {#if isOpen}
-    <div class="episode-drawer-content" transition:fade={{ duration: 150 }}>
+    <div
+      class="episode-drawer-content"
+      class:is-revamped={$isRevampedHeader}
+      transition:fade={{ duration: 150 }}
+    >
       {#key `${season}-${episode}`}
         <div class="episode-scroll-anchor" {@attach scrollToTop}></div>
       {/key}
 
-      <EpisodeInfoHeader
-        {show}
-        {seasons}
-        {season}
-        {episode}
-        entry={$episodeEntry}
-        crew={$crew}
-        isCrewLoading={$isPeopleLoading}
-        {socialTarget}
-        {socialTitle}
-        onRatingsOpen={() => openStacked("ratings")}
-        onSocialOpen={() => openStacked("social")}
-        onHistoryOpen={() => openStacked("history")}
-      />
+      {#if $isRevampedHeader}
+        <EpisodeDetailsHeader
+          slug={show.slug}
+          {show}
+          {seasons}
+          {season}
+          {episode}
+          entry={$episodeEntry}
+          crew={$crew}
+          isCrewLoading={$isPeopleLoading}
+          {socialTarget}
+          {socialTitle}
+          onRatingsOpen={() => openStacked("ratings")}
+          onSocialOpen={() => openStacked("social")}
+          onHistoryOpen={() => openStacked("history")}
+        />
+      {:else}
+        <EpisodeInfoHeader
+          {show}
+          {seasons}
+          {season}
+          {episode}
+          entry={$episodeEntry}
+          crew={$crew}
+          isCrewLoading={$isPeopleLoading}
+          {socialTarget}
+          {socialTitle}
+          onRatingsOpen={() => openStacked("ratings")}
+          onSocialOpen={() => openStacked("social")}
+          onHistoryOpen={() => openStacked("history")}
+        />
+      {/if}
 
       <TabView
         value={activeTab}
@@ -276,19 +329,20 @@
           {
             value: "info",
             label: m.tab_text_seasons_info(),
-            icon: infoIcon,
+            icon: $isRevampedHeader ? undefined : infoIcon,
             content: infoContent,
           },
           {
             value: "reviews",
             label: m.tab_text_seasons_reviews(),
-            icon: reviewsIcon,
+            icon: $isRevampedHeader ? undefined : reviewsIcon,
             content: reviewsContent,
           },
           {
             value: "episodes",
             label: m.tab_text_seasons_episodes(),
-            icon: episodesIcon,
+            icon: $isRevampedHeader ? undefined : episodesIcon,
+            count: $isRevampedHeader ? seasonEpisodeCount : undefined,
             content: episodesContent,
           },
         ]}
@@ -340,6 +394,8 @@
 {/if}
 
 <style lang="scss">
+  @use "$style/scss/mixins/index" as *;
+
   :global(.trakt-drawer.trakt-episode-drawer) {
     gap: var(--ni-0);
   }
@@ -360,12 +416,36 @@
     gap: var(--gap-l);
   }
 
+  /* Set on the span itself: the global sheet sizes every bare span. */
+  .episode-drawer-code {
+    @include label;
+    flex-shrink: 0;
+
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-secondary);
+  }
+
   .episode-drawer-content {
     display: flex;
     flex-direction: column;
     gap: var(--gap-l);
 
     padding-bottom: var(--ni-8);
+
+    /* The redesign's rhythm: 20px from the facts to the tabs, 24px from the
+       tabs to the first block, 16px between the blocks. */
+    &.is-revamped {
+      gap: var(--ni-20);
+
+      :global(.trakt-tabs-root) {
+        gap: var(--gap-l);
+      }
+
+      .episode-info-content {
+        gap: var(--gap-m);
+      }
+    }
 
     :global(.trakt-list-item-container) {
       padding-inline: 0;
