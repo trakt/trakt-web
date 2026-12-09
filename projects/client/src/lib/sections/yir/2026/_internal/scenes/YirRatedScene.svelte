@@ -31,8 +31,8 @@
   {index}
   kicker={m.yir_unit_ratings()}
   title={type === "shows"
-    ? m.yir_2024_highest_rated_shows()
-    : m.yir_2024_highest_rated_movies()}
+    ? m.yir_2026_scene_rated_title_shows()
+    : m.yir_2026_scene_rated_title_movies()}
 >
   <div class="yir-rated">
     {#if active}
@@ -121,7 +121,7 @@
     align-items: center;
     gap: var(--ni-6);
     padding: var(--ni-10) var(--ni-16);
-    border-radius: var(--border-radius-xxl);
+    border-radius: var(--border-radius-xl);
     background: var(--color-yir-accent);
     color: var(--color-yir-background);
     font-family: var(--yir-font-display);
@@ -245,6 +245,24 @@
 
     .yir-rated-list li::after {
       transition: none;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (min-width: 1024px) and (min-height: 600px) {
+    .yir-rated {
+      gap: clamp(var(--ni-24), 3svh, var(--ni-48));
+    }
+
+    .yir-rated-poster {
+      width: min(100%, calc(52svh * 2 / 3));
+    }
+
+    .yir-rated-list li {
+      padding-block: clamp(var(--ni-4), 0.8svh, var(--ni-16));
+    }
+
+    .yir-rated-title {
+      font-size: clamp(var(--ni-20), min(2.6vw, 3.1svh), var(--ni-32));
     }
   }
 </style>

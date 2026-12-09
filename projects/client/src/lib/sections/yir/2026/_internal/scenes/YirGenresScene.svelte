@@ -38,8 +38,8 @@
   {index}
   kicker={m.yir_label_top_genres()}
   title={type === "shows"
-    ? m.yir_2024_most_watched_show_genres()
-    : m.yir_2024_most_watched_movie_genres()}
+    ? m.yir_2026_scene_genres_title_shows()
+    : m.yir_2026_scene_genres_title_movies()}
 >
   {#snippet children(isInView)}
     {#if top}
@@ -81,7 +81,7 @@
 
   .yir-genre-top-name {
     font-family: var(--yir-font-display);
-    font-size: clamp(var(--ni-36), 9cqi, var(--ni-200));
+    font-size: clamp(var(--ni-36), min(9cqi, 8svh), var(--ni-200));
     line-height: 0.9;
     color: var(--color-yir-accent);
     overflow-wrap: break-word;
@@ -166,6 +166,16 @@
     .yir-genre-facts div::before {
       transform: scaleX(1);
       transition: none;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (min-width: 1024px) and (min-height: 600px) {
+    .yir-genres {
+      gap: clamp(var(--ni-12), 2svh, var(--ni-48));
+    }
+
+    .yir-genre-facts {
+      gap: clamp(var(--ni-16), 3svh, var(--ni-32));
     }
   }
 </style>

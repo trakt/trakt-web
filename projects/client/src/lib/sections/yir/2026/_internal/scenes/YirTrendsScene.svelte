@@ -37,7 +37,7 @@
     : m.yir_2024_trends_subtitle_movies({ year })}
 >
   <ol class="yir-trends">
-    {#each ordered as item, position (item.month)}
+    {#each ordered as item, position (`${item.month}-${item.entry.key}`)}
       <li class:is-watched={item.watched} data-reveal style:--d="calc(var(--yir-beat) * {position} * 0.5)">
         <Link href={UrlBuilder.media(item.entry.type, item.entry.slug)} color="inherit">
           <span class="yir-trend-month">
@@ -45,13 +45,13 @@
           </span>
           <div class="yir-trend-poster">
             <CrossOriginImage src={item.entry.poster.url.medium} alt="" />
-            <span class="yir-trend-stamp">
-              {item.watched ? m.yir_2024_trend_watched() : m.yir_2026_trend_missed()}
-            </span>
           </div>
           <span data-hover-line class="yir-trend-title">{item.entry.title}</span>
           <span class="yir-trend-watchers">
-            {m.yir_2024_trend_watchers({ count: formatNumber(item.watchers) })}
+            <span class="yir-trend-state" class:is-watched={item.watched}>
+              {item.watched ? m.yir_2024_trend_watched() : m.yir_2026_trend_missed()}
+            </span>
+            · {m.yir_2024_trend_watchers({ count: formatNumber(item.watchers) })}
           </span>
         </Link>
       </li>
@@ -128,27 +128,6 @@
     }
   }
 
-  .yir-trend-stamp {
-    position: absolute;
-    top: var(--ni-8);
-    inset-inline-end: var(--ni-8);
-    padding: var(--ni-2) var(--ni-8);
-    border-radius: var(--border-radius-xs);
-    border: var(--ni-1) solid var(--color-yir-text-primary);
-    background: var(--color-yir-background);
-    color: var(--color-yir-text-primary);
-    font-family: var(--yir-font-mono);
-    font-size: var(--font-size-tag);
-    text-transform: uppercase;
-    transform: rotate(6deg);
-  }
-
-  .is-watched .yir-trend-stamp {
-    border-color: var(--color-yir-accent);
-    background: var(--color-yir-accent);
-    color: var(--color-yir-background);
-  }
-
   .yir-trend-title {
     font-weight: 600;
     overflow: hidden;
@@ -161,16 +140,16 @@
     color: var(--color-yir-text-muted);
   }
 
-  .yir-trend-stamp {
-    transition:
-      transform calc(var(--yir-beat) * 4.5) cubic-bezier(0.3, 1.6, 0.5, 1),
-      opacity calc(var(--yir-beat) * 2) ease;
-    transition-delay: calc(var(--d, 0ms) + var(--yir-beat) * 7);
+  .yir-trend-state {
+    font-size: var(--font-size-tag);
+    font-family: var(--yir-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
-  :global(.trakt-yir-scene:not(.is-in)) .yir-trend-stamp {
-    opacity: 0;
-    transform: rotate(-10deg) scale(1.8);
+  // Link sets spans to inherit at (0,2,1).
+  :global(.trakt-link) .yir-trend-state.is-watched {
+    color: var(--color-yir-text-accent);
   }
 
   .yir-trend-poster :global(img) {
@@ -188,12 +167,19 @@
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .yir-trend-stamp,
-    :global(.trakt-yir-scene:not(.is-in)) .yir-trend-stamp {
-      opacity: 1;
-      transform: rotate(6deg);
-      transition: none;
+
+  @media (hover: hover) and (pointer: fine) and (min-width: 1024px) and (min-height: 600px) {
+    .yir-trends {
+      gap: clamp(var(--ni-8), 2svh, var(--ni-20));
+      padding-block-end: 0;
+    }
+
+    .yir-trends :global(a) {
+      gap: clamp(var(--ni-4), 0.8svh, var(--ni-8));
+    }
+
+    .yir-trend-poster {
+      width: min(100%, calc(21svh * 2 / 3));
     }
   }
 </style>

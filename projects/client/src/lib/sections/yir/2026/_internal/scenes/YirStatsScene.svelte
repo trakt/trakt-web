@@ -10,6 +10,7 @@
   import { toHumanShortDate } from "$lib/utils/formatting/date/toHumanShortDate";
   import { setMonth } from "date-fns/setMonth";
   import { yirMediaUnit } from "$lib/sections/yir/_internal/yirMediaUnit";
+  import { compareYirYears } from "../extended/compareYirYears";
   import { yirWeekRange } from "$lib/sections/yir/_internal/yirWeekRange";
   import { peakHour } from "./peakHour";
   import { peakWeek } from "./peakWeek";
@@ -23,12 +24,14 @@
     type,
     stats,
     year,
+    previous = null,
   }: {
     id: string;
     index: number;
     type: "shows" | "movies";
     stats: YirStatsCategory;
     year: number;
+    previous?: YirStatsCategory | null;
   } = $props();
 
   const hours = $derived(Math.round(stats.minutes.total / 60));
@@ -101,6 +104,25 @@
     { key: "day", label: m.yir_2024_stats_per_day(), hours: stats.minutes.daily / 60, plays: stats.playCounts.daily },
   ]);
 
+  const signed = (delta: number) =>
+    `${delta < 0 ? "−" : "+"}${formatNumber(Math.abs(delta))}`;
+
+  const deltas = $derived.by(() => {
+    const { hours: hoursDelta, plays: playsDelta } = compareYirYears({
+      current: stats,
+      previous,
+    });
+    const chip = (delta: number | null, message: typeof m.yir_2026_report_compare_hours) =>
+      delta === null
+        ? []
+        : [{ isUp: delta >= 0, text: message({ delta: signed(delta), year: String(year - 1) }) }];
+
+    return [
+      ...chip(hoursDelta, m.yir_2026_report_compare_hours),
+      ...chip(playsDelta, m.yir_2026_report_compare_plays),
+    ];
+  });
+
   const unit = $derived(
     type === "shows" ? m.yir_unit_episode() : m.yir_unit_movie(),
   );
@@ -117,6 +139,8 @@
 
 <YirScene {id} {index} {kicker} {title}>
   {#snippet children(isInView)}
+    <div class="yir-stats">
+    <div class="yir-stats-lead">
     <div class="yir-stats-hero" data-reveal style:--d="calc(var(--yir-beat) * 2)">
       <span class="yir-stats-hours">
         <YirCountUp value={hours} active={isInView} format={(value) => formatNumber(Math.round(value))} />
@@ -126,10 +150,24 @@
       </span>
     </div>
 
+    {#if deltas.length > 0}
+      <ul class="yir-stats-deltas" data-reveal style:--d="calc(var(--yir-beat) * 2.4)">
+        {#each deltas as delta (delta.text)}
+          <li class:is-up={delta.isUp}>{delta.text}</li>
+        {/each}
+      </ul>
+    {/if}
+    </div>
+
     {#if weekly.length > 0}
-      <div class="yir-stats-chart" data-reveal style:--d="calc(var(--yir-beat) * 2.8)">
+      <div class="yir-stats-chart is-weekly" data-reveal style:--d="calc(var(--yir-beat) * 2.8)">
         <span class="yir-stats-label">{m.yir_label_plays_by_week({ type: unit })}</span>
-        <YirBars bars={weekly} active={isInView} labelEvery={4} height="clamp(var(--ni-120), 22vw, var(--ni-240))" />
+        <YirBars
+          bars={weekly}
+          active={isInView}
+          labelEvery={4}
+          height="var(--yir-stats-weekly, clamp(var(--ni-120), 22vw, var(--ni-240)))"
+        />
       </div>
     {/if}
 
@@ -153,13 +191,13 @@
       {#if monthly.length > 0}
         <div class="yir-stats-chart" data-reveal>
           <span class="yir-stats-label">{m.yir_2026_hours_by_month()}</span>
-          <YirBars bars={monthly} active={isInView} />
+          <YirBars bars={monthly} active={isInView} height="var(--yir-stats-bars, var(--ni-160))" />
         </div>
       {/if}
       {#if weekdays.length > 0}
         <div class="yir-stats-chart" data-reveal style:--d="calc(var(--yir-beat) * 1.2)">
           <span class="yir-stats-label">{m.yir_label_plays_by_day({ type: unit })}</span>
-          <YirBars bars={weekdays} active={isInView} />
+          <YirBars bars={weekdays} active={isInView} height="var(--yir-stats-bars, var(--ni-160))" />
         </div>
       {/if}
     </div>
@@ -182,11 +220,18 @@
         {/each}
       </tbody>
     </table>
+    </div>
   {/snippet}
 </YirScene>
 
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;
+
+  // Scrolling screens stack every block in the scene's own column.
+  .yir-stats,
+  .yir-stats-lead {
+    display: contents;
+  }
 
   .yir-stats-hero {
     display: flex;
@@ -206,6 +251,31 @@
     font-family: var(--yir-font-display);
     font-size: clamp(var(--ni-24), 3.4vw, var(--ni-48));
     line-height: 1.05;
+  }
+
+  .yir-stats-deltas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ni-12);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      padding: var(--ni-6) var(--ni-12);
+      border-radius: var(--border-radius-xl);
+      background: var(--color-yir-surface-chip);
+      font-family: var(--yir-font-mono);
+      font-size: var(--font-size-tag);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      color: var(--color-yir-text-muted);
+    }
+
+    li.is-up {
+      color: var(--color-yir-text-accent);
+    }
   }
 
   .yir-stats-chart {
@@ -335,6 +405,88 @@
   @media (hover: hover) {
     .yir-stats-rates tbody tr:hover td {
       color: var(--color-yir-text-accent);
+    }
+  }
+
+  // Keyboard screens page one screen at a time, so the scene becomes a
+  // dashboard: the total beside the peaks, the weekly chart across, then the
+  // month and weekday charts beside the averages.
+  @media (hover: hover) and (pointer: fine) and (min-width: 1024px) and (min-height: 600px) {
+    :global(html[data-yir-paging]) {
+      .yir-stats {
+        --yir-stats-weekly: clamp(var(--ni-64), 10svh, var(--ni-240));
+        --yir-stats-bars: clamp(var(--ni-64), 10svh, var(--ni-160));
+
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-areas:
+          "lead lead lead facts facts facts"
+          "weekly weekly weekly weekly weekly weekly"
+          "split split split split rates rates";
+        align-items: end;
+        gap: clamp(var(--ni-16), 3svh, var(--ni-48)) var(--ni-48);
+      }
+
+      .yir-stats-lead {
+        grid-area: lead;
+        display: flex;
+        flex-direction: column;
+        gap: var(--ni-12);
+      }
+
+      .yir-stats-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        row-gap: var(--ni-8);
+      }
+
+      .yir-stats-hours {
+        font-size: clamp(var(--ni-72), min(20vw, 12svh), var(--ni-240));
+      }
+
+      .yir-stats-of {
+        font-size: clamp(var(--ni-20), min(3.4vw, 4svh), var(--ni-48));
+      }
+
+      .yir-stats-chart {
+        gap: var(--ni-12);
+      }
+
+      .yir-stats-chart.is-weekly {
+        grid-area: weekly;
+      }
+
+      .yir-stats-facts {
+        grid-area: facts;
+        grid-template-columns: repeat(2, minmax(min-content, auto));
+
+        div {
+          padding-top: var(--ni-12);
+        }
+
+        dd {
+          font-size: clamp(var(--ni-24), min(3vw, 4svh), var(--ni-48));
+          text-wrap: balance;
+        }
+      }
+
+      .yir-stats-split {
+        grid-area: split;
+        gap: var(--ni-32);
+      }
+
+      .yir-stats-rates {
+        grid-area: rates;
+
+        th,
+        td {
+          padding-block: var(--ni-6);
+        }
+
+        td {
+          font-size: clamp(var(--ni-20), min(3vw, 3.6svh), var(--ni-40));
+        }
+      }
     }
   }
 </style>

@@ -49,6 +49,7 @@
     : m.yir_2024_most_watched_movie_countries()}
 >
   {#snippet children(isInView)}
+    <div class="yir-countries-stage">
     <div
       class="yir-map"
       role="presentation"
@@ -89,6 +90,7 @@
       </div>
       <YirRankBars {rows} active={isInView} />
     </div>
+    </div>
   {/snippet}
 </YirScene>
 
@@ -113,7 +115,7 @@
     width: 100%;
     aspect-ratio: 2.26;
     padding: clamp(var(--ni-12), 3%, var(--ni-40));
-    border-radius: var(--border-radius-xl);
+    border-radius: var(--border-radius-l);
     overflow: hidden;
     background: radial-gradient(
       50% 50% at 50% 50%,
@@ -248,6 +250,50 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--color-yir-text-muted);
+    }
+  }
+
+  .yir-countries-stage {
+    display: contents;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (min-width: 1024px) and (min-height: 600px) {
+    .yir-countries-stage {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(var(--ni-24), min(5vw, 4.5svh), var(--ni-64));
+    }
+
+    .yir-countries {
+      gap: clamp(var(--ni-16), 3svh, var(--ni-48));
+    }
+
+    .yir-countries-count b {
+      font-size: clamp(var(--ni-72), min(16cqi, 20svh), var(--ni-200));
+    }
+
+    .yir-map {
+      width: min(100%, calc(46svh * 2.26));
+      margin-inline: auto;
+    }
+
+    @container (min-width: 960px) {
+      .yir-countries-stage {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+        align-items: center;
+        gap: var(--ni-48);
+      }
+
+      .yir-map {
+        width: 100%;
+        margin-inline: 0;
+      }
+
+      .yir-countries {
+        grid-template-columns: minmax(0, 1fr);
+        gap: clamp(var(--ni-12), 2svh, var(--ni-24));
+      }
     }
   }
 </style>

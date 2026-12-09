@@ -13416,6 +13416,46 @@
       "default": "Play reel",
       "description": "Button that plays the reel again. Shown in the internal persona preview panel on the 2026 Year in Review, used by staff to try out personas."
     },
+    "yir_2026_scene_genres_title_shows": {
+      "default": "Most Watched\nShow Genres",
+      "description": "Year in Review 2026 scene headline above the user's show genres. Keep the line break after the first phrase if your language allows it."
+    },
+    "yir_2026_scene_genres_title_movies": {
+      "default": "Most Watched\nMovie Genres",
+      "description": "Year in Review 2026 scene headline above the user's movie genres. Keep the line break after the first phrase if your language allows it."
+    },
+    "yir_2026_scene_rated_title_movies": {
+      "default": "Highest Rated\nMovies",
+      "description": "Year in Review 2026 scene headline above the user's highest rated movies. Keep the line break after the first phrase if your language allows it."
+    },
+    "yir_2026_scene_rated_title_shows": {
+      "default": "Highest Rated\nTV Shows",
+      "description": "Year in Review 2026 scene headline above the user's highest rated TV shows. Keep the line break after the first phrase if your language allows it."
+    },
+    "yir_2026_report_compare_plays": {
+      "default": "{delta} plays vs {year}",
+      "description": "Year in Review totals: chip comparing plays with the previous year; delta is signed (+12 or −12), year is the previous year"
+    },
+    "yir_2026_report_compare_hours": {
+      "default": "{delta} h vs {year}",
+      "description": "Year in Review totals: chip comparing hours watched with the previous year; delta is signed, h = hours"
+    },
+    "yir_2026_scene_top_title_shows": {
+      "default": "Most Watched\nShows",
+      "description": "Year in Review 2026 scene headline above the user's shows ranked by time watched. Keep the line break after the first phrase if your language allows it."
+    },
+    "yir_2026_scene_top_meta": {
+      "default": "{duration} · {plays}",
+      "description": "Year in Review 2026 line under each most watched poster. {duration} is the time watched, like 18h 56m; {plays} is the play count with its unit, like 40 plays."
+    },
+    "yir_2026_scene_top_title_movies": {
+      "default": "Most Watched\nMovies",
+      "description": "Year in Review 2026 scene headline above the user's movies ranked by time watched. Keep the line break after the first phrase if your language allows it."
+    },
+    "yir_2026_scene_top_kicker": {
+      "default": "Ranked by time watched",
+      "description": "Year in Review 2026 kicker above the most watched shows or movies: says the ranking is by total time watched, not by number of plays."
+    },
     "preview_feature_title_vip_veteran": {
       "default": "VIP veteran status",
       "description": "Product feature name for the preview feature that marks members who have kept VIP without a break for years."

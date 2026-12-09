@@ -12,16 +12,23 @@
     rows,
     active,
     leading,
+    split = false,
   }: {
     rows: ReadonlyArray<Row>;
     active: boolean;
     leading?: Snippet<[Row]>;
+    split?: boolean;
   } = $props();
 
   const max = $derived(Math.max(1, ...rows.map((row) => row.value)));
 </script>
 
-<ol class="trakt-yir-rank-bars" class:is-active={active}>
+<ol
+  class="trakt-yir-rank-bars"
+  class:is-active={active}
+  class:is-split={split}
+  style:--rows={Math.ceil(rows.length / 2)}
+>
   {#each rows as row, index (row.key)}
     <li style:--v={row.value / max} style:--d="calc(var(--yir-beat) * {index} * 0.7)" data-reveal>
       <span class="yir-rank">{String(index + 1).padStart(2, "0")}</span>
@@ -180,6 +187,26 @@
 
     .yir-rank-name {
       transition: none;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (min-width: 1024px) and (min-height: 600px) {
+    .trakt-yir-rank-bars {
+      gap: clamp(var(--ni-6), 1svh, var(--ni-16));
+    }
+
+    .yir-rank-name {
+      font-size: clamp(var(--ni-18), min(2.4vw, 3.2svh), var(--ni-28));
+    }
+
+    @container (min-width: 960px) {
+      .is-split {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(var(--rows), auto);
+        grid-auto-flow: column;
+        column-gap: var(--ni-48);
+      }
     }
   }
 </style>

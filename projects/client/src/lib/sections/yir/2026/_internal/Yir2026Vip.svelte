@@ -12,6 +12,7 @@
   import { parsePersonaPreview } from "./parsePersonaPreview";
   import YirPersonaTheme from "./persona/YirPersonaTheme.svelte";
   import { yirBeats } from "./persona/yirBeats";
+  import YirPaging from "./YirPaging.svelte";
   import YirReel from "./reel/YirReel.svelte";
   import { useReelSeen } from "./useReelSeen";
   import { useYirPersona } from "./useYirPersona";
@@ -99,6 +100,7 @@
         {/key}
         <Yir2026Scenes {detail} {slug} {year} />
         <YirUpgradeSection {slug} source="yir" />
+        <YirPaging isActive={!isReelOpen} />
       </ReviewPageShell>
     </div>
 

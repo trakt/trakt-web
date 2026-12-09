@@ -59,7 +59,7 @@
         </span>
       </div>
 
-      <YirRankBars {rows} active={isInView}>
+      <YirRankBars {rows} active={isInView} split>
         {#snippet leading(row)}
           {@const logo = logos.get(row.key)}
           <span class="yir-company-logo" aria-hidden="true">
@@ -125,6 +125,22 @@
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (min-width: 1024px) and (min-height: 600px) {
+    .yir-companies {
+      gap: clamp(var(--ni-16), 3svh, var(--ni-48));
+    }
+
+    @container (min-width: 960px) {
+      .yir-companies {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .yir-companies-count b {
+      font-size: clamp(var(--ni-72), min(16cqi, 15svh), var(--ni-200));
     }
   }
 </style>

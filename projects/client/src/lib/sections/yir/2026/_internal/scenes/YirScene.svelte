@@ -51,7 +51,9 @@
 
   .trakt-yir-scene {
     width: 100%;
-    padding-block: clamp(var(--ni-72), 11vw, var(--ni-160));
+    // Scales with the screen height, so a scene fits one page on tall and
+    // short displays alike.
+    padding-block: clamp(var(--ni-48), 8svh, var(--ni-120));
     border-top: var(--ni-1) solid var(--color-yir-separator);
     background: var(--color-yir-background);
     color: var(--color-yir-text-primary);
@@ -78,6 +80,14 @@
     }
   }
 
+  // Keyboard screens page one screen at a time, so the gap under the header
+  // shrinks with the screen height too.
+  @media (hover: hover) and (pointer: fine) and (min-width: 1024px) and (min-height: 600px) {
+    :global(html[data-yir-paging]) .yir-scene-inner {
+      gap: clamp(var(--ni-24), min(5vw, 4.5svh), var(--ni-64));
+    }
+  }
+
   .yir-scene-header {
     display: flex;
     flex-direction: column;
@@ -95,10 +105,12 @@
   .yir-scene-title {
     margin: 0;
     font-family: var(--yir-font-display);
-    font-size: clamp(var(--ni-32), 8cqi, var(--ni-96));
+    // Shorter screens get a shorter title, so the scene still fits one page.
+    font-size: clamp(var(--ni-32), min(8cqi, 8svh), var(--ni-96));
     line-height: 0.95;
     max-width: 16ch;
     overflow-wrap: break-word;
+    white-space: pre-line;
   }
 
   .yir-scene-lead {

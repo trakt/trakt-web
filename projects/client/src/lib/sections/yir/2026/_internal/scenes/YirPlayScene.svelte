@@ -56,6 +56,8 @@
 </YirScene>
 
 <style lang="scss">
+  $page-mode: "(hover: hover) and (pointer: fine) and (min-width: 1024px) and (min-height: 600px)";
+
   .yir-play {
     display: flex;
     flex-direction: column;
@@ -121,6 +123,25 @@
       font-size: var(--font-size-text);
       color: var(--color-yir-text-primary);
       margin-inline-end: var(--ni-8);
+    }
+  }
+
+  // Page mode: the frame is only as tall as the screen allows.
+  @media #{$page-mode} {
+    .yir-play {
+      gap: clamp(var(--ni-12), 2.5svh, var(--ni-24));
+    }
+
+    .yir-play-frame {
+      inline-size: min(100%, calc(34svh * 2.39));
+    }
+
+    figcaption {
+      gap: clamp(var(--ni-8), 1.8svh, var(--ni-20));
+    }
+
+    .yir-play-title {
+      font-size: clamp(var(--ni-32), min(5vw, 6svh), var(--ni-72));
     }
   }
 
