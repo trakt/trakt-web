@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Card from "$lib/components/card/Card.svelte";
+  import StatsBentoTile from "$lib/components/kpi/StatsBentoTile.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
   import type { PulseGraphItem } from "./models/PulseGraphItem";
   import type { PulseGraphType } from "./models/PulseGraphType";
@@ -16,34 +16,21 @@
   const title = $derived(titles[item.kind]);
 </script>
 
-<Card
-  --width-card="calc(2 * var(--width-pulse-card) + var(--list-gap))"
-  --height-card="var(--height-pulse-card)"
->
-  <div class="trakt-pulse-graph">
-    <p class="small secondary">{title}</p>
+{#snippet graph()}
+  {#if item.isEmpty}
+    <p class="graph-empty small secondary">{m.text_stats_no_screen_time()}</p>
+  {:else if item.kind === "peakHours"}
+    <PulseGraphPeakHours data={item.data} />
+  {:else if item.kind === "screenTimeDaily"}
+    <PulseGraphScreenTimeDaily data={item.data} />
+  {/if}
+{/snippet}
 
-    {#if item.isEmpty}
-      <p class="graph-empty small secondary">{m.text_stats_no_screen_time()}</p>
-    {:else if item.kind === "peakHours"}
-      <PulseGraphPeakHours data={item.data} />
-    {:else if item.kind === "screenTimeDaily"}
-      <PulseGraphScreenTimeDaily data={item.data} />
-    {/if}
-  </div>
-</Card>
+<StatsBentoTile span="full" chart={graph}>
+  <p class="caption secondary">{title}</p>
+</StatsBentoTile>
 
 <style lang="scss">
-  .trakt-pulse-graph {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-xs);
-    padding: var(--ni-16);
-    overflow: hidden;
-    height: 100%;
-    box-sizing: border-box;
-  }
-
   .graph-empty {
     flex: 1;
     display: flex;

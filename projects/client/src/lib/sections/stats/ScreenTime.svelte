@@ -48,9 +48,16 @@
           tooltip={entry.tooltip}
           delta={entry.delta}
           deltaKind={entry.deltaKind}
+          --width-bento-tile="var(--width-pulse-card)"
+          --height-bento-tile="var(--height-pulse-card)"
+          --kpi-delta-offset="auto"
         />
       {:else if entry.type === "graph"}
-        <PulseGraph item={entry} />
+        <PulseGraph
+          item={entry}
+          --width-bento-tile="calc(2 * var(--width-pulse-card) + var(--list-gap))"
+          --height-bento-tile="var(--height-pulse-card)"
+        />
       {/if}
     {/snippet}
 

@@ -13,8 +13,20 @@
   const { mode } = useDiscover();
   const { items, dateRange } = $derived(useWeeklyPulse({ mode: $mode }));
 
+  /*
+    The stats drawers' bento: the week's hours lead, full width, then the
+    day-by-day bars; the rest pair up, and peak hours closes the drawer.
+  */
+  const LEAD_STAT = "screenTimeTotal";
+
   const graphs = $derived($items.filter((e) => e.type === "graph"));
   const stats = $derived($items.filter((e) => e.type === "stat"));
+  const lead = $derived(stats.filter((e) => e.key === LEAD_STAT));
+  const rest = $derived(stats.filter((e) => e.key !== LEAD_STAT));
+  const daily = $derived(graphs.filter((e) => e.kind === "screenTimeDaily"));
+  const otherGraphs = $derived(
+    graphs.filter((e) => e.kind !== "screenTimeDaily"),
+  );
 
   let isOpen = $state(false);
 </script>
@@ -27,28 +39,43 @@
   {onClose}
   onOpened={() => (isOpen = true)}
   title={m.header_screen_time()}
-  size="large"
+  size="tall"
   {metaInfo}
 >
   {#if isOpen}
-    <div class="screen-time-drawer-content" transition:fade={{ duration: 150 }}>
-      <div class="pulse-graphs">
-        {#each graphs as entry (entry.key)}
-          <PulseGraph item={entry} />
-        {/each}
-      </div>
+    <div class="screen-time-bento" transition:fade={{ duration: 150 }}>
+      {#each lead as entry (entry.key)}
+        <PulseCell
+          span="full"
+          size="large"
+          value={entry.value}
+          label={entry.label}
+          tooltip={entry.tooltip}
+          delta={entry.delta}
+          deltaKind={entry.deltaKind}
+        />
+      {/each}
 
-      <div class="pulse-stats">
-        {#each stats as entry (entry.key)}
-          <PulseCell
-            value={entry.value}
-            label={entry.label}
-            tooltip={entry.tooltip}
-            delta={entry.delta}
-            deltaKind={entry.deltaKind}
-          />
-        {/each}
-      </div>
+      {#each daily as entry (entry.key)}
+        <PulseGraph item={entry} />
+      {/each}
+
+      {#each rest as entry, index (entry.key)}
+        <PulseCell
+          span={rest.length % 2 === 1 && index === rest.length - 1
+            ? "full"
+            : "half"}
+          value={entry.value}
+          label={entry.label}
+          tooltip={entry.tooltip}
+          delta={entry.delta}
+          deltaKind={entry.deltaKind}
+        />
+      {/each}
+
+      {#each otherGraphs as entry (entry.key)}
+        <PulseGraph item={entry} />
+      {/each}
     </div>
   {/if}
 </Drawer>
@@ -56,31 +83,10 @@
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;
 
-  .screen-time-drawer-content {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-s);
-
-    --width-pulse-card: 100%;
-    --width-card: 100%;
-  }
-
-  .pulse-graphs {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-s);
-
-    --list-gap: 0px;
-    --width-override-card: 100%;
-  }
-
-  .pulse-stats {
+  /* The same grid the This Month and Lifetime drawers lay their tiles on. */
+  .screen-time-bento {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--gap-s);
-
-    @include for-mobile {
-      grid-template-columns: repeat(2, 1fr);
-    }
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ni-8);
   }
 </style>

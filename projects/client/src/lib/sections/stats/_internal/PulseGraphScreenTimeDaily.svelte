@@ -109,12 +109,16 @@
     position: relative;
     display: grid;
     grid-template-columns: repeat(var(--column-count), 1fr);
+    grid-template-rows: minmax(0, 1fr);
     gap: var(--ni-8);
 
     // Reserve one line above the bars for the sliding value label.
     padding-block-start: calc(1lh + var(--ni-4));
 
+    // A fixed-height tile gives the chart what is left under its caption;
+    // the bars take the cut, so the day labels stay inside the tile.
     flex: 1;
+    min-height: 0;
   }
 
   // Overlay spanning the bars, so the single value label can sit over any
@@ -157,6 +161,7 @@
     gap: var(--ni-4);
 
     min-width: 0;
+    min-height: 0;
 
     // Reset native button chrome; the column stays a plain interactive stack.
     appearance: none;
@@ -179,7 +184,8 @@
   // boxing the whole column. Rings on hover / tap (is-active) and keyboard focus.
   .screen-time-bar-container {
     width: 64%;
-    height: var(--ni-80);
+    flex: 0 1 var(--ni-80);
+    min-height: 0;
     box-sizing: border-box;
 
     border-radius: var(--viz-bar-radius);
@@ -193,7 +199,9 @@
     outline-color: var(--viz-1);
   }
 
+  // Its ellipsis box would otherwise shrink with the bar and crop the name.
   .screen-time-label {
+    flex: none;
     width: 100%;
     text-align: center;
   }

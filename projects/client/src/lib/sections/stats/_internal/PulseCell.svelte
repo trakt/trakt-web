@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Card from "$lib/components/card/Card.svelte";
   import KpiTile from "$lib/components/kpi/KpiTile.svelte";
+  import StatsBentoTile from "$lib/components/kpi/StatsBentoTile.svelte";
   import type { PulseDeltaKind } from "./models/PulseDeltaKind";
   import PulseDeltaTag from "./PulseDeltaTag.svelte";
   import { splitDuration } from "./utils/splitDuration.ts";
@@ -11,6 +11,8 @@
     tooltip: string;
     delta: number;
     deltaKind: PulseDeltaKind;
+    span?: "half" | "full";
+    size?: "normal" | "large";
   };
 
   const {
@@ -19,6 +21,8 @@
     tooltip,
     delta: deltaValue,
     deltaKind,
+    span = "half",
+    size = "normal",
   }: PulseCellProps = $props();
 
   const value = $derived(
@@ -26,28 +30,14 @@
   );
 </script>
 
-<Card
-  --width-card="var(--width-pulse-card)"
-  --height-card="var(--height-pulse-card)"
->
-  <div class="trakt-pulse-cell">
-    <KpiTile {label} {tooltip}>
-      {#each value as part, index (index)}
-        <span class="ellipsis">{part}</span>
-      {/each}
+<StatsBentoTile {span}>
+  <KpiTile {label} {tooltip} {size} variant="figure">
+    {#each value as part, index (index)}
+      <span class="ellipsis">{part}</span>
+    {/each}
 
-      {#snippet delta()}
-        <PulseDeltaTag delta={deltaValue} {deltaKind} />
-      {/snippet}
-    </KpiTile>
-  </div>
-</Card>
-
-<style lang="scss">
-  .trakt-pulse-cell {
-    height: 100%;
-    padding: var(--ni-16);
-    box-sizing: border-box;
-    overflow: hidden;
-  }
-</style>
+    {#snippet delta()}
+      <PulseDeltaTag delta={deltaValue} {deltaKind} />
+    {/snippet}
+  </KpiTile>
+</StatsBentoTile>
