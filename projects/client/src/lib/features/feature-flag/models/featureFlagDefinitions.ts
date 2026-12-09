@@ -1,3 +1,4 @@
+import BrainIcon from '$lib/components/icons/BrainIcon.svelte';
 import BookIcon from '$lib/components/icons/BookIcon.svelte';
 import EditModeIcon from '$lib/components/icons/EditModeIcon.svelte';
 import FastRewindIcon from '$lib/components/icons/FastRewindIcon.svelte';
@@ -109,5 +110,12 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
       label: () => m.link_label_open_social_hub(),
     }),
     audience: 'vip',
+  },
+  [FeatureFlag.SmartListsSection]: {
+    icon: BrainIcon,
+    title: () => m.preview_feature_title_smart_lists_section(),
+    addedAt: new Date('2026-11-26'),
+    description: () => m.preview_feature_description_smart_lists_section(),
+    audience: 'director',
   },
 };

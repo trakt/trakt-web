@@ -1,4 +1,5 @@
 <script lang="ts" generics="T">
+  import CircularLogo from "$lib/components/icons/CircularLogo.svelte";
   import BrainIcon from "$lib/components/icons/BrainIcon.svelte";
   import CastIcon from "$lib/components/icons/CastIcon.svelte";
   import CommentIcon from "$lib/components/icons/CommentIcon.svelte";
@@ -148,4 +149,12 @@
 
 {#if option.value === "shared"}
   <SocialIcon />
+{/if}
+
+{#if option.value === "yours"}
+  <ProfileIcon />
+{/if}
+
+{#if option.value === "official"}
+  <CircularLogo />
 {/if}

@@ -18143,6 +18143,22 @@
       "default": "Share via...",
       "description": "Text of the share menu option that opens the share options of the device."
     },
+    "button_text_smart_lists_yours": {
+      "default": "Yours",
+      "description": "Text for the toggle option that shows the smart lists the user created. Keep it as short as possible."
+    },
+    "button_text_smart_lists_official": {
+      "default": "Trakt Official",
+      "description": "Text for the toggle option that shows the official smart lists made by Trakt. Keep it as short as possible."
+    },
+    "preview_feature_title_smart_lists_section": {
+      "default": "Smart lists section",
+      "description": "Product feature name for the preview feature that gives smart lists their own section, with your lists and Trakt's official ones, on the Lists page."
+    },
+    "preview_feature_description_smart_lists_section": {
+      "default": "Smart lists move out of the toggle into their own section with your lists and Trakt's official ones.",
+      "description": "Description of the smart lists section preview feature."
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."

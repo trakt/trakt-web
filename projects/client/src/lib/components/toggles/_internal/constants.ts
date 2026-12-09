@@ -4,6 +4,7 @@ import * as m from '$lib/features/i18n/messages.ts';
 import type { CommentSortType } from '$lib/requests/models/CommentSortType.ts';
 import type { RecommendedMode } from '$lib/requests/models/RecommendedMode.ts';
 import type { RelatedMode } from '$lib/requests/models/RelatedMode.ts';
+import type { SmartListsOption } from '$lib/sections/lists/smart/models/SmartListsOption.ts';
 import type { ToggleOption } from '../ToggleOption.ts';
 
 export type TogglerId =
@@ -16,6 +17,7 @@ export type TogglerId =
   | 'library'
   | 'episodeType'
   | 'myLists'
+  | 'smartLists'
   | 'recommendedMode'
   | 'relatedMode';
 
@@ -28,6 +30,7 @@ type ActivityToggleType = 'reviews' | 'ratings';
 type LibraryToggleType = 'plex' | 'other';
 type EpisodeTypeToggleType = EpisodeTypeFilter;
 type MyListsToggleType = 'smart' | 'personal' | 'liked' | 'shared';
+type SmartListsToggleType = SmartListsOption;
 type RecommendedModeToggleType = RecommendedMode;
 type RelatedModeToggleType = RelatedMode;
 
@@ -47,6 +50,7 @@ export type TogglerValueMap = {
   library: LibraryToggleType;
   episodeType: EpisodeTypeToggleType;
   myLists: MyListsToggleType;
+  smartLists: SmartListsToggleType;
   recommendedMode: RecommendedModeToggleType;
   relatedMode: RelatedModeToggleType;
 };
@@ -241,6 +245,23 @@ const myLists: ToggleDefinition<'myLists'> = {
   ],
 };
 
+const smartLists: ToggleDefinition<'smartLists'> = {
+  id: 'smartLists',
+  default: 'yours',
+  options: [
+    {
+      value: 'yours',
+      text: m.button_text_smart_lists_yours,
+      label: m.button_text_smart_lists_yours,
+    },
+    {
+      value: 'official',
+      text: m.button_text_smart_lists_official,
+      label: m.button_text_smart_lists_official,
+    },
+  ],
+};
+
 const recommendedMode: ToggleDefinition<'recommendedMode'> = {
   id: 'recommendedMode',
   default: 'out-now',
@@ -287,6 +308,7 @@ export const TOGGLERS: {
   library,
   episodeType,
   myLists,
+  smartLists,
   recommendedMode,
   relatedMode,
 } as const;

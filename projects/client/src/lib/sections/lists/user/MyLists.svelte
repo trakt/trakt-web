@@ -19,10 +19,19 @@
   import SaveListDrawer from "./_internal/SaveListDrawer.svelte";
   import { useMyLists } from "./useMyLists.ts";
 
-  const { slug, mode }: { slug: string; mode: DiscoverMode } = $props();
+  const {
+    slug,
+    mode,
+    withSmart = true,
+  }: { slug: string; mode: DiscoverMode; withSmart?: boolean } = $props();
 
-  const { current, options, set } = useToggler("myLists");
-  const type = $derived($current.value);
+  const { current, options: allOptions, set } = useToggler("myLists");
+  const options = $derived(
+    withSmart ? allOptions : allOptions.filter(({ value }) => value !== "smart"),
+  );
+  const type = $derived(
+    !withSmart && $current.value === "smart" ? "personal" : $current.value,
+  );
 
   const { items, isLoading } = $derived(useMyLists({ type, slug, mode }));
 
@@ -33,7 +42,7 @@
     hide: hideTemplates,
   } = useSmartListTemplates(fromRune(() => mode));
 
-  const hasTemplates = $derived(type === "smart" && $templates.length > 0);
+  const hasTemplates = $derived(withSmart && type === "smart" && $templates.length > 0);
   const hasStrip = $derived(hasTemplates && $presentation === "strip");
   const hasLink = $derived(hasTemplates && $presentation === "link");
 
