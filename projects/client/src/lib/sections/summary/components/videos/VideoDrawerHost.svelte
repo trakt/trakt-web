@@ -28,7 +28,7 @@
   {onClose}
   onOpened={() => (isOpen = true)}
   title={m.list_title_extras()}
-  size="large"
+  size="tall"
 >
   {#snippet badge()}
     <VideoTypeDropdown

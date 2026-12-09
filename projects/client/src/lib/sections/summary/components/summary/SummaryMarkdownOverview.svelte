@@ -6,14 +6,19 @@
   type SummaryMarkdownOverviewProps = {
     title: string;
     overview: string;
+    lineCount?: number;
   };
 
-  const { title, overview }: SummaryMarkdownOverviewProps = $props();
+  const {
+    title,
+    overview,
+    lineCount = 6,
+  }: SummaryMarkdownOverviewProps = $props();
 </script>
 
 <ClampedText
   label={m.button_label_expand_media_overview({ title })}
-  lineCount={6}
+  {lineCount}
 >
   <InlineMarkdown text={overview} />
 </ClampedText>
