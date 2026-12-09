@@ -28,7 +28,6 @@ export const TagIntlProvider: TagIntl = {
       ? m.button_text_mark_as_watched_unknown_date()
       : toRelativeHumanDay(new Date(), activityDate, getLocale()),
   tbaLabel: () => m.tag_text_tba(),
-  toAnticipatedCount: (count) => toHumanNumber(count, languageTag()),
   watchCountLabel: () => m.tag_text_watch_count(),
   trendLabel: (delta) =>
     delta ? toHumanNumber(Math.abs(delta), languageTag()) : '—',

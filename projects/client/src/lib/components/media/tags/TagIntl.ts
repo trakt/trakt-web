@@ -6,7 +6,6 @@ export type TagIntl = {
   toReleaseEstimate: (airDate: Date) => string;
   toActivityDate: (activityDate: Date) => string;
   tbaLabel: () => string;
-  toAnticipatedCount: (count: number) => string;
   watchCountLabel: () => string;
   trendLabel: (delta: number) => string;
   postCredits: (count: number) => string;
