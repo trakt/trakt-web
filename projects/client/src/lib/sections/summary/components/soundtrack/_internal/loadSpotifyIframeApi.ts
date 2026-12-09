@@ -1,3 +1,11 @@
+export type SpotifyPlaybackUpdate = {
+  isPaused: boolean;
+  // Both in milliseconds. A preview reports its own length, not the track's.
+  position?: number;
+  duration?: number;
+  playingURI?: string;
+};
+
 export type SpotifyEmbedController = {
   loadUri: (uri: string) => void;
   play: () => void;
@@ -6,7 +14,7 @@ export type SpotifyEmbedController = {
   destroy: () => void;
   addListener: (
     event: 'ready' | 'playback_update',
-    handler: (payload: { data: { isPaused: boolean } }) => void,
+    handler: (payload: { data: SpotifyPlaybackUpdate }) => void,
   ) => void;
 };
 
