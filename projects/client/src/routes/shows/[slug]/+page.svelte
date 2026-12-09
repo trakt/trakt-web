@@ -13,6 +13,7 @@
   import type { PageProps } from "./$types";
   import { useShow } from "./useShow";
   import { useShowVideos } from "./useShowVideos";
+  import SummaryPageStage from "$lib/sections/summary/SummaryPageStage.svelte";
 
   const { params }: PageProps = $props();
 
@@ -98,23 +99,23 @@
     <NavbarStateSetter mode="minimal" />
   </RenderFor>
 
-  {#if isReady}
-    <ShowSummary
-      media={$show!}
-      intl={$intl!}
-      studios={$studios!}
-      crew={$crew!}
-      seasons={$seasons!}
-      streamOn={$streamOn}
-      videos={$videos}
-      sentiment={$sentiment}
-      realityCheck={$realityCheck}
-      currentSeason={effectiveSeason}
-    />
-  {:else}
-    <!-- TODO: remove this when we have empty state, currently prevents content jumps -->
-    <RenderFor audience="all" device={["tablet-sm", "tablet-lg", "desktop"]}>
-      <div style="height: 100dvh; display:flex"></div>
-    </RenderFor>
-  {/if}
+  <!-- Keyed by title: opening the next one holds again until it is ready. -->
+  {#key params.slug}
+    <SummaryPageStage type="show" isLoaded={isReady}>
+      {#if isReady}
+        <ShowSummary
+          media={$show!}
+          intl={$intl!}
+          studios={$studios!}
+          crew={$crew!}
+          seasons={$seasons!}
+          streamOn={$streamOn}
+          videos={$videos}
+          sentiment={$sentiment}
+          realityCheck={$realityCheck}
+          currentSeason={effectiveSeason}
+        />
+      {/if}
+    </SummaryPageStage>
+  {/key}
 </TraktPage>

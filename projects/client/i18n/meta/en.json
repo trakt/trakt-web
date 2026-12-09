@@ -18167,6 +18167,10 @@
       "default": "View all social activity",
       "description": "Aria-label for the button that allows users to view all social activity of the profiles they follow."
     },
+    "button_label_view_progress_seasons": {
+      "default": "View your season progress for {title}",
+      "description": "Aria-label for the Progress header control that opens the seasons drawer when no recap is available yet."
+    },
     "button_label_view_recap": {
       "default": "View your progress for {title}",
       "description": "Aria-label for the control that opens the recap drawer."
@@ -18195,6 +18199,10 @@
       "default": "What's real",
       "description": "Small caps label in the Insights drawer above the comparison of a story with real events, on the Reality check tab. Sentence case; it is shown in capitals."
     },
+    "header_recap": {
+      "default": "Progress",
+      "description": "Section label for the viewer's own progress through a show - last seen episode, standing and time left."
+    },
     "header_sentiment_not_working": {
       "default": "Cons",
       "description": "Band label over what reviewers criticize, in the sentiment drawer."
@@ -18206,6 +18214,14 @@
     "header_sentiment_working": {
       "default": "Pros",
       "description": "Band label over what reviewers praise, in the sentiment drawer."
+    },
+    "header_strip_social": {
+      "default": "Social",
+      "description": "Short column title in the summary page header for what the people the user follows did with a movie or show. Shown in capitals in a narrow column: keep it to one word, 14 characters at most."
+    },
+    "header_strip_trivia": {
+      "default": "Trivia",
+      "description": "Short column title in the summary page header for fun facts about a movie or show. Shown in capitals in a narrow column: keep it to one word, 14 characters at most."
     },
     "header_watching_now": {
       "default": "Watching Now",
@@ -18252,15 +18268,6 @@
       "default": "as {character}",
       "description": "Small caption on a person's photo when it shows them in costume as a character. It is followed by the title of the movie or show, e.g. 'as Juliette Nichols · Silo'. {character} is the name of the character."
     },
-    "preview_feature_description_many_faces": {
-      "default": "On the page of an actor who has died, their photo becomes a hand of the characters they played. Tap it to fan out their career.",
-      "description": "Description of the Many Faces preview feature in the preview features list.",
-      "exclude": ["android", "ios"]
-    },
-    "preview_feature_description_people_header_masthead": {
-      "default": "Rebuilds the person page as a magazine cover, with the headshot centre stage and their birth, age, height and socials centred beneath.",
-      "description": "Description for the masthead people header preview feature."
-    },
     "preview_feature_description_poster_gradient_backdrop": {
       "default": "Swaps the artwork behind the masthead's poster for a gradient drawn from the poster's own two dominant colours - and behind a person, from the poster of the title they are best known for - so the band always matches what stands in front of it.",
       "description": "Description for the poster-colour backdrop preview feature."
@@ -18272,15 +18279,6 @@
     "preview_feature_description_summary_header_masthead": {
       "default": "Rebuilds the movie and show header as a magazine cover, with a backdrop band and centred title over a strip of credits, scores and listings.",
       "description": "Description for the masthead summary header preview feature."
-    },
-    "preview_feature_title_many_faces": {
-      "default": "The Many Faces",
-      "description": "Name of a preview feature: on the page of an actor who has died, their photo becomes a hand of the characters they played.",
-      "exclude": ["android", "ios"]
-    },
-    "preview_feature_title_people_header_masthead": {
-      "default": "Masthead person header",
-      "description": "Product feature name for the masthead people header preview feature."
     },
     "preview_feature_title_poster_gradient_backdrop": {
       "default": "Poster-colour backdrop",
@@ -18418,6 +18416,19 @@
       "default": "Sentiment",
       "description": "Quiet line under the sentiment verdict (e.g. MIXED) in the phone Summary header's Insights row, beside its ring. Names where the verdict comes from. Keep it short.",
       "exclude": ["android", "ios"]
+    },
+    "text_just_watch": {
+      "default": "JustWatch",
+      "description": "Lead term of the where-to-watch column's subline in the masthead summary header. 'JustWatch' is the data provider's brand name and must not be translated."
+    },
+    "text_just_watch_chart_rank": {
+      "default": "<b>#{rank}</b> on JustWatch",
+      "description": "Subline of the where-to-watch column in the summary header: the title's position in JustWatch's streaming chart. Keep the <b></b> tags around the rank. 'JustWatch' is a brand name and must not be translated.",
+      "variables": {
+        "rank": {
+          "description": "Chart position, such as 12."
+        }
+      }
     },
     "text_not_available_to_stream": {
       "default": "Not available to stream",
@@ -18631,6 +18642,10 @@
       "default": "Reality check · {detail}",
       "description": "Quiet line under the reality check row title in the Insights column. {detail} is the first sentence of the check, e.g. Reality check · The silo is invented."
     },
+    "text_signal_releases": {
+      "default": "Releases {date}.",
+      "description": "Last fact in the Insights column for an unreleased title. {date} is the release date, e.g. December 18, 2026."
+    },
     "text_signal_sentiment_analysis": {
       "default": "Sentiment analysis",
       "description": "Quiet line under the community verdict on an Insights tile: the verdict comes from an analysis of viewers' reviews."
@@ -18684,6 +18699,24 @@
       "variables": {
         "count": {
           "description": "Number of plans, 2 or more."
+        }
+      }
+    },
+    "text_trivia_facts_count": {
+      "default": "{count} facts",
+      "description": "Lead term of the trivia column's subline in the masthead summary header: how many spoiler-free trivia facts the title has. Plural form.",
+      "variables": {
+        "count": {
+          "description": "Number of trivia facts."
+        }
+      }
+    },
+    "text_trivia_facts_count_one": {
+      "default": "{count} fact",
+      "description": "Singular form of text_trivia_facts_count, used when the title has exactly one trivia fact.",
+      "variables": {
+        "count": {
+          "description": "Always 1."
         }
       }
     },

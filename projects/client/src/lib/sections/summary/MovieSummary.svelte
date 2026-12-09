@@ -18,14 +18,15 @@
   import WhereToWatchList from "../lists/where-to-watch/WhereToWatchList.svelte";
   import Comments from "./components/comments/Comments.svelte";
   import Lists from "./components/lists/Lists.svelte";
-  import MediaSummary from "./components/media/MediaSummary.svelte";
-  import MediaSummaryV2 from "./components/media/v2/MediaSummary.svelte";
+  import MediaSummaryHeader from "./components/media/header/MediaSummaryHeader.svelte";
   import MovieLorePill from "./components/movie-lore/MovieLorePill.svelte";
   import Sentiment from "./components/sentiment/Sentiment.svelte";
   import SoundtrackList from "./components/soundtrack/SoundtrackList.svelte";
   import TriviaList from "./components/trivia/TriviaList.svelte";
   import type { CommonMediaSummaryProps } from "./models/CommonMediaSummaryProps";
   import SummaryDrawer from "./SummaryDrawer.svelte";
+  import SummarySection from "./components/SummarySection.svelte";
+  import { useIsRevampedSummaryHeader } from "./components/media/header/useIsRevampedSummaryHeader.ts";
 
   const {
     media,
@@ -45,6 +46,13 @@
     realityCheck: RealityCheckVariant | null | undefined;
     youtubeSpecial: YouTubeSpecial | Nil;
   } & CommonMediaSummaryProps = $props();
+
+  /*
+    The revamped headers carry trivia themselves, at desktop only. Rendering the
+    section as well showed a title's trivia twice, so it stands down exactly where
+    the header covers it - see useIsRevampedSummaryHeader.
+  */
+  const isRevampedHeader = useIsRevampedSummaryHeader();
 
   const relatedLink = $derived(UrlBuilder.related.movie(media.slug));
   const listsLink = $derived(UrlBuilder.popularLists.movie(media.slug));
@@ -69,63 +77,60 @@
   type="movie"
 />
 
-<RenderFor audience="all" device={["mobile", "tablet-sm"]}>
-  <MediaSummaryV2
-    {media}
-    {crew}
-    {intl}
-    type="movie"
-    socialContent={lorePill}
-  />
-</RenderFor>
+<MediaSummaryHeader
+  {media}
+  {intl}
+  {streamOn}
+  {crew}
+  {studios}
+  {sentiment}
+  {realityCheck}
+  type="movie"
+  socialContent={lorePill}
+>
+  {#snippet contextualContent()}
+    <RenderFor audience="all" device={["desktop"]}>
+      <WhereToWatchList
+        type="movie"
+        {media}
+        {streamOn}
+        {youtubeSpecial}
+        variant="inline"
+      />
+      <Sentiment
+        {sentiment}
+        {realityCheck}
+        slug={media.slug}
+        id={media.id}
+        variant="inline"
+        type="movie"
+      />
+    </RenderFor>
+  {/snippet}
+</MediaSummaryHeader>
 
-<RenderFor audience="all" device={["tablet-lg", "desktop"]}>
-  <MediaSummary
-    {media}
-    {intl}
-    {streamOn}
-    {crew}
-    type="movie"
-    socialContent={lorePill}
-  >
-    {#snippet contextualContent()}
-      <RenderFor audience="all" device={["desktop"]}>
-        <WhereToWatchList
-          type="movie"
-          {media}
-          {streamOn}
-          {youtubeSpecial}
-          variant="inline"
-        />
-        <Sentiment
-          {sentiment}
-          {realityCheck}
-          slug={media.slug}
-          id={media.id}
-          variant="inline"
-          type="movie"
-        />
-      </RenderFor>
-    {/snippet}
-  </MediaSummary>
-</RenderFor>
+{#if !$isRevampedHeader}
+  <!-- The masthead carries where-to-watch and insights at every width. -->
+  <RenderFor audience="all" device={["mobile", "tablet-sm", "tablet-lg"]}>
+    <WhereToWatchList type="movie" {media} {streamOn} {youtubeSpecial} />
+    <Sentiment
+      {sentiment}
+      {realityCheck}
+      slug={media.slug}
+      id={media.id}
+      type="movie"
+    />
+  </RenderFor>
+{/if}
 
-<RenderFor audience="all" device={["mobile", "tablet-sm", "tablet-lg"]}>
-  <WhereToWatchList type="movie" {media} {streamOn} {youtubeSpecial} />
-  <Sentiment
-    {sentiment}
-    {realityCheck}
+<SummarySection card="person">
+  <CastList
+    title={m.list_title_actors()}
+    cast={crew.cast}
     slug={media.slug}
-    id={media.id}
-    type="movie" />
-</RenderFor>
-
-<CastList
-  title={m.list_title_actors()}
-  cast={crew.cast}
-  slug={media.slug}
-  type={media.type}
-/>
+    type={media.type}
+  />
+</SummarySection>
 
 <RenderForFeature flag={FeatureFlag.Awards} audience="director">
   {#snippet enabled()}
@@ -133,18 +138,24 @@
   {/snippet}
 </RenderForFeature>
 
-<Comments {media} type="movie" />
+<SummarySection>
+  <Comments {media} type="movie" />
+</SummarySection>
 
-<VideoList slug={media.slug} {videos} type="movie" />
+<SummarySection card="landscape" hasFullViewAll>
+  <VideoList slug={media.slug} {videos} type="movie" />
+</SummarySection>
 
 <SoundtrackList {media} />
 
-<RelatedList
-  title={m.list_title_related_movies()}
-  slug={media.slug}
-  type="movie"
-  drilldownLink={relatedLink}
-/>
+<SummarySection card="poster">
+  <RelatedList
+    title={m.list_title_related_movies()}
+    slug={media.slug}
+    type="movie"
+    drilldownLink={relatedLink}
+  />
+</SummarySection>
 
 <!-- TODO: move back to designed position when we have faster queries -->
 <Lists
@@ -154,4 +165,6 @@
   drilldownLink={listsLink}
 />
 
-<TriviaList {media} />
+{#if !$isRevampedHeader}
+  <TriviaList {media} />
+{/if}

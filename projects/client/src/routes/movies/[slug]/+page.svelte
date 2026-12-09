@@ -6,6 +6,7 @@
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
   import type { PageProps } from "./$types";
   import { useMovie } from "./useMovie";
+  import SummaryPageStage from "$lib/sections/summary/SummaryPageStage.svelte";
 
   const { params }: PageProps = $props();
 
@@ -35,22 +36,25 @@
     <NavbarStateSetter mode="minimal" />
   </RenderFor>
 
-  {#if !$isLoading && $movie && $studios && $crew && $intl}
-    <MovieSummary
-      media={$movie}
-      studios={$studios}
-      crew={$crew}
-      intl={$intl}
-      streamOn={$streamOn}
-      videos={$videos}
-      sentiment={$sentiment}
-      realityCheck={$realityCheck}
-      youtubeSpecial={$youtubeSpecial}
-    />
-  {:else}
-    <!-- TODO: remove this when we have empty state, currently prevents content jumps -->
-    <RenderFor audience="all" device={["tablet-sm", "tablet-lg", "desktop"]}>
-      <div style="height: 100dvh; display:flex"></div>
-    </RenderFor>
-  {/if}
+  <!-- Keyed by title: opening the next one holds again until it is ready. -->
+  {#key params.slug}
+    <SummaryPageStage
+      type="movie"
+      isLoaded={Boolean(!$isLoading && $movie && $studios && $crew && $intl)}
+    >
+      {#if $movie && $studios && $crew && $intl}
+        <MovieSummary
+          media={$movie}
+          studios={$studios}
+          crew={$crew}
+          intl={$intl}
+          streamOn={$streamOn}
+          videos={$videos}
+          sentiment={$sentiment}
+          realityCheck={$realityCheck}
+          youtubeSpecial={$youtubeSpecial}
+        />
+      {/if}
+    </SummaryPageStage>
+  {/key}
 </TraktPage>

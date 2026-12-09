@@ -43,10 +43,10 @@ describe('SummaryDrawer', () => {
     });
 
     expect(
-      await screen.findByRole('tab', { name: 'Reality Check' }),
+      await screen.findByRole('tab', { name: 'Sentiment', selected: true }),
     ).toBeInTheDocument();
     expect(
-      baseElement.querySelector('.trakt-reality-check-skeleton'),
+      baseElement.querySelector('.trakt-sentiment-content-skeleton'),
     ).toBeInTheDocument();
   });
 
