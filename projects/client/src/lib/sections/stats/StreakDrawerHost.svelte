@@ -1,15 +1,13 @@
 <script lang="ts">
   import Drawer from "$lib/components/drawer/Drawer.svelte";
-  import LoadingIndicator from "$lib/components/icons/LoadingIndicator.svelte";
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
   import { useTrack } from "$lib/features/analytics/useTrack.ts";
   import { useDiscover } from "$lib/features/filters/useDiscover";
-  import { languageTag } from "$lib/features/i18n/index.ts";
   import * as m from "$lib/features/i18n/messages.ts";
   import { toGroupedNumber } from "$lib/utils/formatting/number/toGroupedNumber.ts";
-  import { toHumanNumber } from "$lib/utils/formatting/number/toHumanNumber.ts";
   import { toPercentage } from "$lib/utils/formatting/number/toPercentage.ts";
   import ActivityHeatmap from "./ActivityHeatmap.svelte";
+  import StreakStatTile from "./StreakStatTile.svelte";
   import { useMonthlyStats } from "./_internal/useMonthlyStats.ts";
   import { onMount } from "svelte";
 
@@ -43,19 +41,9 @@
           value: number,
           label: string,
           sub: string,
-          format: (value: number, locale: string) => string = toHumanNumber,
+          format?: (value: number, locale: string) => string,
         )}
-          <div class="trakt-monthly-stat-card">
-            {#if $isLoading}
-              <LoadingIndicator size="small" />
-            {:else}
-              <p class="trakt-monthly-stat-value bold">
-                {format(value, languageTag())}
-              </p>
-            {/if}
-            <p class="bold">{label}</p>
-            <p class="secondary">{sub}</p>
-          </div>
+          <StreakStatTile {value} {label} {sub} {format} isLoading={$isLoading} />
         {/snippet}
 
         <div class="trakt-monthly-stats-grid">
@@ -126,23 +114,5 @@
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: var(--gap-s);
-  }
-
-  .trakt-monthly-stat-card {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--gap-micro);
-
-    padding: var(--ni-12);
-
-    border-radius: var(--border-radius-l);
-    background: var(--color-card-background);
-    box-shadow: var(--shadow-base);
-  }
-
-  .trakt-monthly-stat-value {
-    font-size: var(--ni-22);
-    color: var(--color-text-emphasis);
   }
 </style>
