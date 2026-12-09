@@ -59,6 +59,7 @@
   isIndexable={!isMissing}
 >
   <ResponsiveNavbarStateSetter contentToggle="discover"
+    contentCounts={$list ? { media: $list.count } : {}}
     hasFilters
     header={{
       title: listName,
