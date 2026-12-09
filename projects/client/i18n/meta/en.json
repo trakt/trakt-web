@@ -18297,6 +18297,18 @@
       "default": "Follow back",
       "description": "Button on a follower's row that follows them back."
     },
+    "text_lifetime": {
+      "default": "Lifetime",
+      "description": "Title of the profile stat column with a member's all-time totals."
+    },
+    "text_new_faves": {
+      "default": "New faves",
+      "description": "Title of the profile stat column and drawer showing the titles a member favorited most recently."
+    },
+    "text_profile_tabs_label": {
+      "default": "Profile stats",
+      "description": "Accessible name for the row of tabs in the profile stats drawer."
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."
