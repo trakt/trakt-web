@@ -14016,6 +14016,46 @@
       "default": "Return date",
       "description": "Year in Review 2026 coming back scene: small label under the lead show's return date, or under TBA when there is none yet."
     },
+    "yir_2026_report_card_share_text": {
+      "default": "I'm {persona} this year. See my 2026 on Trakt.",
+      "description": "Share sheet text. Variable: persona"
+    },
+    "yir_2026_report_card_copy": {
+      "default": "Copy link",
+      "description": "Button text: copies the page link when sharing is unavailable"
+    },
+    "yir_2026_report_card_kicker": {
+      "default": "The one card",
+      "description": "Kicker of the closing card tile"
+    },
+    "yir_2026_report_card_share_label": {
+      "default": "Share your Year in Review card",
+      "description": "Accessible label of the share button"
+    },
+    "yir_2026_report_card_copy_label": {
+      "default": "Copy link to your Year in Review",
+      "description": "Accessible label of the copy link button"
+    },
+    "yir_2026_report_card_share": {
+      "default": "Share card",
+      "description": "Button text"
+    },
+    "yir_2026_report_card_share_title": {
+      "default": "My 2026 on Trakt: {persona}",
+      "description": "Share sheet title. Variable: persona"
+    },
+    "yir_2026_report_card_copied": {
+      "default": "Link copied",
+      "description": "Button text after the link was copied"
+    },
+    "yir_2026_report_card_caption": {
+      "default": "Everything the year said about you, in a single card.",
+      "description": "Closing card tile caption"
+    },
+    "yir_2026_report_card_heading": {
+      "default": "Your 2026, on one card",
+      "description": "Closing card tile heading"
+    },
     "preview_feature_title_vip_veteran": {
       "default": "VIP veteran status",
       "description": "Product feature name for the preview feature that marks members who have kept VIP without a break for years."

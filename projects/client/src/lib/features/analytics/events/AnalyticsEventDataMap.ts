@@ -1,4 +1,5 @@
 import type { ShareApp } from '$lib/components/buttons/share/models/ShareApp.ts';
+import type { YirPersonaId } from '$lib/requests/models/YirPersonaId.ts';
 import type { IssueReportTrackingType } from '$lib/features/issue-report/models/IssueReportTrackingType.ts';
 import type { LivingPosterTiltOutcome } from '$lib/features/living-poster/models/LivingPosterTiltOutcome.ts';
 import type { LoginSource } from '$lib/features/auth/models/LoginSource.ts';
@@ -371,6 +372,7 @@ export type AnalyticsEventDataMap = {
   [AnalyticsEvent.YearReviewView]: ReviewViewType;
   [AnalyticsEvent.YirGuess]: { result: 'correct' | 'wrong' };
   [AnalyticsEvent.YirResume]: { scene: 'unfinished' | 'coming-back' };
+  [AnalyticsEvent.YirShareCard]: { persona: YirPersonaId };
   [AnalyticsEvent.RecapOpen]: never;
   [AnalyticsEvent.RecapTab]: RecapTabType;
   [AnalyticsEvent.RecapReveal]: never;
