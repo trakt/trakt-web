@@ -18143,6 +18143,48 @@
       "default": "Share via...",
       "description": "Text of the share menu option that opens the share options of the device."
     },
+    "preview_feature_description_many_faces": {
+      "default": "On the page of an actor who has died, their photo becomes a hand of the characters they played. Tap it to fan out their career.",
+      "description": "Description of the Many Faces preview feature in the preview features list.",
+      "exclude": ["android", "ios"]
+    },
+    "preview_feature_description_people_header_masthead": {
+      "default": "Rebuilds the person page as a magazine cover, with the headshot centre stage and their birth, age, height and socials centred beneath.",
+      "description": "Description for the masthead people header preview feature."
+    },
+    "preview_feature_description_poster_gradient_backdrop": {
+      "default": "Swaps the artwork behind the masthead's poster for a gradient drawn from the poster's own two dominant colours - and behind a person, from the poster of the title they are best known for - so the band always matches what stands in front of it.",
+      "description": "Description for the poster-colour backdrop preview feature."
+    },
+    "preview_feature_description_summary_glance_strip": {
+      "default": "Folds the masthead's credits, listings, sentiment, awards, reactions and trivia columns into one compact pill that opens a drill-down drawer. Turn off to keep the full columns in the header.",
+      "description": "Description for the glance strip preview feature."
+    },
+    "preview_feature_description_summary_header_masthead": {
+      "default": "Rebuilds the movie and show header as a magazine cover, with a backdrop band and centred title over a strip of credits, scores and listings.",
+      "description": "Description for the masthead summary header preview feature."
+    },
+    "preview_feature_title_many_faces": {
+      "default": "The Many Faces",
+      "description": "Name of a preview feature: on the page of an actor who has died, their photo becomes a hand of the characters they played.",
+      "exclude": ["android", "ios"]
+    },
+    "preview_feature_title_people_header_masthead": {
+      "default": "Masthead person header",
+      "description": "Product feature name for the masthead people header preview feature."
+    },
+    "preview_feature_title_poster_gradient_backdrop": {
+      "default": "Poster-colour backdrop",
+      "description": "Product feature name for the preview that paints the masthead summary header's backdrop from the poster's colours instead of the artwork."
+    },
+    "preview_feature_title_summary_glance_strip": {
+      "default": "At-a-glance strip",
+      "description": "Product feature name for the compact glance strip in the masthead summary header."
+    },
+    "preview_feature_title_summary_header_masthead": {
+      "default": "Masthead header",
+      "description": "Product feature name for the masthead summary header preview feature."
+    },
     "text_recap_behind": {
       "default": "{count} behind",
       "description": "How many aired episodes the viewer has not watched yet."

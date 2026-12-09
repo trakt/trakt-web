@@ -113,4 +113,25 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
     }),
     audience: 'vip',
   },
+  [FeatureFlag.SummaryHeaderMasthead]: {
+    icon: CoverImageIcon,
+    title: () => m.preview_feature_title_summary_header_masthead(),
+    addedAt: new Date('2026-10-28'),
+    description: () => m.preview_feature_description_summary_header_masthead(),
+    audience: 'director',
+  },
+  [FeatureFlag.SummaryGlanceStrip]: {
+    icon: SparkleStarIcon,
+    title: () => m.preview_feature_title_summary_glance_strip(),
+    addedAt: new Date('2026-10-28'),
+    description: () => m.preview_feature_description_summary_glance_strip(),
+    audience: 'director',
+  },
+  [FeatureFlag.PosterGradientBackdrop]: {
+    icon: DropIcon,
+    title: () => m.preview_feature_title_poster_gradient_backdrop(),
+    addedAt: new Date('2026-10-28'),
+    description: () => m.preview_feature_description_poster_gradient_backdrop(),
+    audience: 'director',
+  },
 };
