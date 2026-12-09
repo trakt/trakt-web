@@ -56,6 +56,7 @@
     onCommentPost={() => (isPostReviewOpen = false)}
     mode="post"
     media={show}
+    elevated
     {...target}
   />
 {/if}

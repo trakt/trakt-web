@@ -40,11 +40,18 @@
   type AddReviewDrawerProps = {
     onClose: () => void;
     onCommentPost: (comment: ActiveComment) => void;
+    /* Opened from inside another drawer: that one steps back behind it. */
+    elevated?: boolean;
   } & CommentsProps &
     (PostMode | EditMode);
 
-  const { onClose, onCommentPost, media, ...rest }: AddReviewDrawerProps =
-    $props();
+  const {
+    onClose,
+    onCommentPost,
+    media,
+    elevated = false,
+    ...rest
+  }: AddReviewDrawerProps = $props();
 
   const isEditing = $derived(rest.mode === "edit");
 
@@ -176,6 +183,7 @@
   title={m.dialog_title_comment()}
   classList="trakt-add-review-drawer"
   {badge}
+  {elevated}
 >
   <Form
     onSubmit={handleSubmit}
