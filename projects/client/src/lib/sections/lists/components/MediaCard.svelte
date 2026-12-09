@@ -9,6 +9,9 @@
   import IndicatorTags from "$lib/components/tags/IndicatorTags.svelte";
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent";
   import { useTrack } from "$lib/features/analytics/useTrack";
+  import { useIsInGridList } from "$lib/components/lists/grid-list/useIsInGridList";
+  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag";
+  import { useFeatureFlag } from "$lib/features/feature-flag/useFeatureFlag";
   import { languageTag } from "$lib/features/i18n";
   import * as m from "$lib/features/i18n/messages.ts";
   import { useDefaultCardVariant } from "$lib/stores/useDefaultCardVariant";
@@ -37,6 +40,10 @@
   }: MediaCardProps = $props();
 
   const { track } = useTrack(AnalyticsEvent.SummaryDrilldown);
+
+  const { isEnabled } = useFeatureFlag();
+  const isSeeAll3 = isEnabled(FeatureFlag.SeeAll3);
+  const isInGridList = useIsInGridList();
 
   const defaultVariant = $derived(useDefaultCardVariant(type));
   const variant = $derived(rest.variant ?? $defaultVariant);
@@ -115,7 +122,27 @@
   </Link>
 {/snippet}
 
-{#if variant === "portrait"}
+{#if variant === "portrait" && $isSeeAll3 && isInGridList}
+  <PortraitCard
+    --height-override-card="calc(var(--height-portrait-card-cover) + var(--height-card-footer-titled))"
+    --height-override-card-cover="var(--height-portrait-card-cover)"
+  >
+    {@render content(media.poster.url.thumb, undefined, MEDIA_POSTER_PLACEHOLDER)}
+    <CardFooter
+      {action}
+      {tag}
+      align="start"
+      --color-text-tag="var(--color-text-secondary)"
+      --font-weight-bold="400"
+    >
+      {#snippet title()}
+        <Link {...linkProps}>
+          <p class="trakt-card-grid-title ellipsis">{media.title}</p>
+        </Link>
+      {/snippet}
+    </CardFooter>
+  </PortraitCard>
+{:else if variant === "portrait"}
   <PortraitCard>
     {@render content(media.poster.url.thumb, undefined, MEDIA_POSTER_PLACEHOLDER)}
     <CardFooter {action} {tag} />
@@ -208,6 +235,12 @@
 
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;
+
+  .trakt-card-grid-title {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-text);
+    font-weight: 600;
+  }
 
   .trakt-card-start-footer {
     :global(.trakt-media-icon-tag),

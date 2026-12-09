@@ -2,6 +2,7 @@
   import { writable } from "$lib/utils/store/WritableSubject";
   import { onMount, type Snippet } from "svelte";
   import "../_internal/list.css";
+  import { gridListContext } from "./_internal/gridListContext.ts";
   import ListHeader from "../ListHeader.svelte";
   import LetterGroupHeader from "../LetterGroupHeader.svelte";
   import type { ListProps } from "../ListProps";
@@ -33,6 +34,8 @@
     groupBy,
     groupHeader,
   }: PageListProps<T> = $props();
+
+  gridListContext.set(true);
 
   const isMounted = writable(false);
 

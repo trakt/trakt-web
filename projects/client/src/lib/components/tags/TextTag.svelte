@@ -23,7 +23,7 @@
 
     min-width: 0;
 
-    color: var(--color-text-primary);
+    color: var(--color-text-tag, var(--color-text-primary));
 
     :global(svg) {
       width: var(--ni-12);

@@ -1,16 +1,34 @@
 <script lang="ts">
   import { useEditMode } from "$lib/features/edit-mode/useEditMode";
   import RenderFor from "$lib/guards/RenderFor.svelte";
+  import type { Snippet } from "svelte";
   import type { CardFooterProps } from "./CardFooterProps";
 
-  const { children, action, tag, align = "center" }: CardFooterProps = $props();
+  const {
+    children,
+    action,
+    tag,
+    title,
+    align = "center",
+  }: CardFooterProps = $props();
 
   const { isEditMode } = useEditMode();
 </script>
 
+{#snippet tagArea(render: Snippet)}
+  <div class="trakt-card-footer-tag">{@render render()}</div>
+{/snippet}
+
 <div class="trakt-card-footer" data-align={align}>
-  {#if tag}
-    <div class="trakt-card-footer-tag">{@render tag()}</div>
+  {#if title}
+    <div class="trakt-card-footer-stack">
+      <div class="trakt-card-footer-title">{@render title()}</div>
+      {#if tag}
+        {@render tagArea(tag)}
+      {/if}
+    </div>
+  {:else if tag}
+    {@render tagArea(tag)}
   {/if}
 
   {#if children}
@@ -56,6 +74,20 @@
 
     :global(.trakt-link) {
       text-decoration: none;
+    }
+
+    .trakt-card-footer-stack {
+      width: 100%;
+      min-width: 0;
+      overflow: hidden;
+
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap-micro);
+    }
+
+    .trakt-card-footer-title {
+      min-width: 0;
     }
 
     .trakt-card-footer-tag {
