@@ -20,6 +20,7 @@
   @use "$style/scss/mixins/index" as *;
 
   span.tag.beta {
+    @include caption;
     @include tag-box;
 
     background-color: color-mix(
@@ -29,7 +30,5 @@
     );
     color: var(--color-link-active);
 
-    font-size: var(--font-size-tag);
-    text-transform: uppercase;
   }
 </style>

@@ -54,7 +54,7 @@
   .segment {
     flex: 1;
     height: var(--ni-4);
-    border-radius: var(--border-radius-xl);
+    border-radius: var(--border-radius-l);
 
     background: color-mix(in srgb, var(--purple-500) 20%, transparent);
     transition: background-color var(--transition-increment) ease-in-out;

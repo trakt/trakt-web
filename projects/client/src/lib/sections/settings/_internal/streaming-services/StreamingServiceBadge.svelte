@@ -41,7 +41,7 @@
       loading="lazy"
     />
   {:else}
-    <span class="bold uppercase">{name}</span>
+    <span class="caption">{name}</span>
   {/if}
 </div>
 
@@ -73,7 +73,6 @@
     }
 
     span {
-      font-size: var(--font-size-tag);
       text-align: center;
       color: var(--color-text-primary);
     }

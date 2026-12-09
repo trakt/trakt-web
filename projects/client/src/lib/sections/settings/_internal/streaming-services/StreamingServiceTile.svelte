@@ -267,12 +267,11 @@
   }
 
   span.tag {
+    @include caption;
     flex-shrink: 0;
 
     @include tag-box;
 
-    font-size: var(--font-size-tag);
-    text-transform: uppercase;
 
     &.inactive {
       background-color: color-mix(

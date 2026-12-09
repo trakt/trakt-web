@@ -53,7 +53,7 @@
   </div>
 {/snippet}
 
-<Drawer {onClose} {title} size="large" onOpened={() => (isOpen = true)}>
+<Drawer {onClose} {title} size="tall" onOpened={() => (isOpen = true)}>
   {#if isOpen}
     <div class="guidelines-content">
       <section class="guidelines-section">
@@ -121,7 +121,7 @@
     font-size: var(--font-size-tag);
 
     border: var(--ni-1) solid var(--color-border);
-    border-radius: var(--border-radius-xs);
+    border-radius: var(--border-radius-s);
 
     padding: var(--ni-2) var(--ni-6);
   }

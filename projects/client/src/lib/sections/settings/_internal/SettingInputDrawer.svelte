@@ -106,6 +106,7 @@
     isCancelDisabled={isSaving}
     confirmButtonText={m.button_text_apply()}
     confirmButtonLabel={m.button_label_apply()}
+    stickyActions
   >
     <div class="trakt-setting-input-content">
       {#if rest.type === "textarea"}

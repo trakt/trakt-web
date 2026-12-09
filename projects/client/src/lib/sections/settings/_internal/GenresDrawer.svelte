@@ -101,7 +101,6 @@
   {/if}
   <ActionButton
     label={m.button_label_apply()}
-    color="purple"
     disabled={isSaving || !hasChanges}
     onclick={handleSave}
   >
@@ -112,14 +111,14 @@
 <Drawer
   onClose={handleClose}
   {title}
-  size="large"
+  size="tall"
   classList="trakt-genres-drawer"
   {actions}
 >
   <div class="drawer-content" style="--genre-columns: {GENRE_LIMIT}">
     <p class="secondary">{subtitle}</p>
     <div class="selections-sticky">
-      <p class="section-label">{m.label_genres_drawer_selected()}</p>
+      <p class="label secondary">{m.label_genres_drawer_selected()}</p>
       <div class="selections-row">
         {#each selectedSorted as genre (genre)}
           <GenreCard {genre} isSelected onclick={() => toggle(genre)} />
@@ -130,7 +129,7 @@
       </div>
     </div>
 
-    <p class="section-label catalog-label">{m.label_genres_drawer_all()}</p>
+    <p class="label secondary catalog-label">{m.label_genres_drawer_all()}</p>
     <div class="genre-catalog">
       {#each catalogGenres as genre (genre)}
         <GenreCard
@@ -162,10 +161,6 @@
     gap: var(--gap-xs);
     flex: 1;
     min-height: 0;
-  }
-
-  .section-label {
-    color: var(--color-foreground);
   }
 
   .catalog-label {

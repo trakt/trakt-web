@@ -100,7 +100,6 @@
 {#snippet actions()}
   <ActionButton
     label={m.button_label_apply()}
-    color="purple"
     disabled={isSaving || !hasChanges}
     onclick={onSave}
   >
@@ -116,7 +115,7 @@
     total: ($countrySources ?? []).length,
     country: countryName,
   })}
-  size="large"
+  size="tall"
   classList="trakt-favorite-services-drawer-host"
   {actions}
 >

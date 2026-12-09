@@ -23,8 +23,8 @@
     <header class="settings-section-header">
       <div class="header-text">
         {#if title || crumb}
-          <p
-            class="settings-title bold"
+          <h2
+            class="settings-title label"
             class:has-prefix={Boolean(crumb)}
             class:has-badge={Boolean(badge)}
           >
@@ -32,7 +32,7 @@
                 href={crumb.href}
                 label={crumb.label}
               />{/if}{title}{#if badge}{@render badge()}{/if}
-          </p>
+          </h2>
         {/if}
         {#if description}
           <p class="secondary">{description}</p>
@@ -87,8 +87,6 @@
   }
 
   .settings-title {
-    font-size: var(--font-size-title);
-
     &.has-prefix {
       display: flex;
       align-items: baseline;

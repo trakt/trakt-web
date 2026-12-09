@@ -1,6 +1,7 @@
 <script lang="ts">
   import Button from "$lib/components/buttons/Button.svelte";
   import Drawer from "$lib/components/drawer/Drawer.svelte";
+  import DrawerDock from "$lib/components/drawer/DrawerDock.svelte";
   import LoadingIndicator from "$lib/components/icons/LoadingIndicator.svelte";
   import ServerIcon from "$lib/components/icons/ServerIcon.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
@@ -141,48 +142,6 @@
 </script>
 
 <Drawer {onClose} title={m.header_media_sync_connect()} size="auto">
-  {#snippet footer()}
-    {#if flow.step !== "expired" && flow.step !== "failed"}
-      <div class="wizard-actions">
-        {#if step !== "sign-in" && step !== "server"}
-          <Button
-            size="small"
-            variant="secondary"
-            color="default"
-            label={m.button_label_media_sync_back()}
-            disabled={flow.step === "connecting"}
-            onclick={() => goTo(-1)}
-          >
-            {m.button_media_sync_back()}
-          </Button>
-          {#if step === steps.at(-1)}
-            <Button
-              size="small"
-              variant="primary"
-              color="purple"
-              label={m.button_label_media_sync_connect_server()}
-              disabled={!canConnect || flow.step === "connecting"}
-              onclick={onConnect}
-            >
-              {m.button_media_sync_connect_server()}
-            </Button>
-          {:else}
-            <Button
-              size="small"
-              variant="primary"
-              color="purple"
-              label={m.button_label_media_sync_next()}
-              disabled={!isServerReady}
-              onclick={() => goTo(1)}
-            >
-              {m.button_media_sync_next()}
-            </Button>
-          {/if}
-        {/if}
-      </div>
-    {/if}
-  {/snippet}
-
   {#if flow.step === "expired" || flow.step === "failed"}
     <SyncLoadError
       variant="plain"
@@ -323,6 +282,43 @@
         {/if}
       </div>
 
+      {#if step !== "sign-in" && step !== "server"}
+        <DrawerDock>
+          <Button
+            size="small"
+            variant="secondary"
+            color="default"
+            label={m.button_label_media_sync_back()}
+            disabled={flow.step === "connecting"}
+            onclick={() => goTo(-1)}
+          >
+            {m.button_media_sync_back()}
+          </Button>
+          {#if step === steps.at(-1)}
+            <Button
+              size="small"
+              variant="primary"
+              color="purple"
+              label={m.button_label_media_sync_connect_server()}
+              disabled={!canConnect || flow.step === "connecting"}
+              onclick={onConnect}
+            >
+              {m.button_media_sync_connect_server()}
+            </Button>
+          {:else}
+            <Button
+              size="small"
+              variant="primary"
+              color="purple"
+              label={m.button_label_media_sync_next()}
+              disabled={!isServerReady}
+              onclick={() => goTo(1)}
+            >
+              {m.button_media_sync_next()}
+            </Button>
+          {/if}
+        </DrawerDock>
+      {/if}
     </div>
   {/if}
 </Drawer>
@@ -342,13 +338,6 @@
     display: flex;
     flex-direction: column;
     gap: var(--gap-m);
-  }
-
-  .wizard-actions {
-    min-height: var(--ni-40);
-    display: flex;
-    justify-content: flex-end;
-    gap: var(--gap-s);
   }
 
   .loading-container {

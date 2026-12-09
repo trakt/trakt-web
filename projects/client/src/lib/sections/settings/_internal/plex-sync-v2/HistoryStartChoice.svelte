@@ -121,7 +121,7 @@
   .today-marker {
     width: var(--ni-4);
     height: var(--ni-16);
-    border-radius: var(--border-radius-xl);
+    border-radius: var(--border-radius-l);
     background: var(--purple-500);
   }
 </style>
