@@ -9,7 +9,7 @@
     {#snippet icon()}
       <BlockIcon />
     {/snippet}
-    <span class="tag bold uppercase">{m.tag_text_blocked_user()}</span>
+    <span class="caption">{m.tag_text_blocked_user()}</span>
   </TextTag>
 </div>
 

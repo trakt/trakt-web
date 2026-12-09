@@ -15,10 +15,10 @@
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import type { DisplayableProfileProps } from "../profile/DisplayableProfileProps";
-  import BlockedUserTag from "./_internal/BlockedUserTag.svelte";
-  import PendingFollowTag from "./_internal/PendingFollowTag.svelte";
-  import ProfileOverflowMenu from "./_internal/ProfileOverflowMenu.svelte";
-  import { useFollowUserRequest } from "./_internal/useFollowUser";
+  import BlockedUserTag from "./BlockedUserTag.svelte";
+  import PendingFollowTag from "./PendingFollowTag.svelte";
+  import ProfileOverflowMenu from "./ProfileOverflowMenu.svelte";
+  import { useFollowUserRequest } from "./useFollowUserRequest.ts";
   import ProfileImage from "./ProfileImage.svelte";
 
   type ProfilePageBannerProps = DisplayableProfileProps & {

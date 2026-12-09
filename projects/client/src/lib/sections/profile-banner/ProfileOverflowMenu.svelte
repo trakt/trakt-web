@@ -17,8 +17,8 @@
   import ModerateAction from "$lib/sections/components/admin/ModerateAction.svelte";
   import type { DisplayableProfileProps } from "$lib/sections/profile/DisplayableProfileProps";
   import { toDisplayableName } from "$lib/utils/profile/toDisplayableName";
-  import { useBlockUser } from "../useBlockUser.ts";
-  import { useFollowUserRequest } from "./useFollowUser";
+  import { useBlockUser } from "./useBlockUser.ts";
+  import { useFollowUserRequest } from "./useFollowUserRequest.ts";
 
   const { profile, slug }: DisplayableProfileProps = $props();
 

@@ -9,7 +9,7 @@
     {#snippet icon()}
       <HourglassIcon />
     {/snippet}
-    <span class="tag bold uppercase">{m.tag_text_follow_request_pending()}</span>
+    <span class="caption">{m.tag_text_follow_request_pending()}</span>
   </TextTag>
 </div>
 
