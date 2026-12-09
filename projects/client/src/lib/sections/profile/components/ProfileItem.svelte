@@ -8,7 +8,7 @@
   import { toDisplayableName } from "$lib/utils/profile/toDisplayableName";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
 
-  const { profile }: { profile: UserProfile } = $props();
+  const { profile, href }: { profile: UserProfile; href?: string } = $props();
   const { navigation } = useNavigation();
 </script>
 
@@ -22,7 +22,7 @@
 >
   <Link
     focusable={false}
-    href={UrlBuilder.profile.user(profile.slug ?? "")}
+    href={href ?? UrlBuilder.profile.user(profile.slug ?? "")}
     color="inherit"
   >
     <ProfileImage

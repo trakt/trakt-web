@@ -1,0 +1,92 @@
+<script lang="ts">
+  import AvatarStack from "$lib/components/avatar-stack/AvatarStack.svelte";
+  import CountBadge from "$lib/components/badge/CountBadge.svelte";
+  import CardCover from "$lib/components/card/CardCover.svelte";
+  import CardFooter from "$lib/components/card/CardFooter.svelte";
+  import Link from "$lib/components/link/Link.svelte";
+  import PortraitCard from "$lib/components/media/card/PortraitCard.svelte";
+  import StemTag from "$lib/components/tags/StemTag.svelte";
+  import { getLocale } from "$lib/features/i18n/index.ts";
+  import * as m from "$lib/features/i18n/messages.ts";
+  import type { ShareTitle } from "$lib/requests/models/ShareTitle";
+  import { toShareTargetView } from "$lib/sections/social/toShareTargetView";
+  import { MEDIA_POSTER_PLACEHOLDER } from "$lib/utils/assets";
+  import { toDisplayableName } from "$lib/utils/profile/toDisplayableName";
+  import { toHumanTimeSince } from "$lib/utils/formatting/date/toHumanTimeSince";
+  import { toShareUrl } from "$lib/utils/url/toShareUrl";
+
+  const MAX_AVATARS = 2;
+
+  const { title }: { title: ShareTitle } = $props();
+
+  const view = $derived(toShareTargetView(title.target));
+  const href = $derived(
+    title.shareCode
+      ? toShareUrl({ url: view.href, shareCode: title.shareCode })
+      : view.href,
+  );
+  const avatars = $derived(
+    title.receivedFrom
+      .slice(0, MAX_AVATARS)
+      .map((user) => ({ key: user.key, user })),
+  );
+  const sender = $derived(title.receivedFrom.at(0));
+  const extraCount = $derived(title.receivedFrom.length - 1);
+  const sharedAgo = $derived(
+    toHumanTimeSince(new Date(), title.lastSharedAt, getLocale()),
+  );
+</script>
+
+{#snippet senderTag()}
+  <div class="share-sender-tag">
+    <StemTag>
+      <span class="sender-avatars">
+        <AvatarStack {avatars} size="tiny" linked={false} />
+      </span>
+      <p class="bold ellipsis">
+        {sender ? toDisplayableName(sender) : ""}
+      </p>
+      {#if extraCount > 0}
+        <p class="bold no-wrap">+{extraCount}</p>
+      {/if}
+    </StemTag>
+  </div>
+{/snippet}
+
+{#snippet unreadBadge()}
+  <CountBadge count={title.unreadCount} label={m.label_share_new_count()} />
+{/snippet}
+
+<PortraitCard>
+  <Link focusable={false} {href}>
+    <CardCover
+      title={view.title}
+      src={view.image ?? MEDIA_POSTER_PLACEHOLDER}
+      fallback={MEDIA_POSTER_PLACEHOLDER}
+      alt={view.title}
+      badge={title.unreadCount > 0 ? unreadBadge : undefined}
+      tag={sender ? senderTag : undefined}
+    />
+  </Link>
+
+  <CardFooter>
+    <p class="trakt-card-title ellipsis">{view.title}</p>
+    <p class="trakt-card-subtitle ellipsis">{sharedAgo}</p>
+  </CardFooter>
+</PortraitCard>
+
+<style>
+  .share-sender-tag {
+    --color-background-stem-tag: var(--color-background-cover-tag);
+    --shadow-stem-tag: var(--shadow-cover-tag);
+
+    min-width: 0;
+
+    .sender-avatars {
+      display: inline-flex;
+
+      margin-block: calc((var(--ni-12) - var(--ni-18)) / 2);
+      margin-inline-start: calc(var(--ni-1) - var(--ni-8));
+    }
+  }
+</style>

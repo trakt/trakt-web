@@ -6,6 +6,7 @@
   import CustomLibraryIcon from "$lib/components/icons/CustomLibraryIcon.svelte";
   import DropIcon from "$lib/components/icons/DropIcon.svelte";
   import FinaleIcon from "$lib/components/icons/FinaleIcon.svelte";
+  import FriendsIcon from "$lib/components/icons/FriendsIcon.svelte";
   import FollowersIcon from "$lib/components/icons/FollowersIcon.svelte";
   import FollowingIcon from "$lib/components/icons/FollowingIcon.svelte";
   import HourglassIcon from "$lib/components/icons/HourglassIcon.svelte";
@@ -56,6 +57,14 @@
 
 {#if option.value === "followers"}
   <FollowersIcon />
+{/if}
+
+{#if option.value === "friends"}
+  <FriendsIcon />
+{/if}
+
+{#if option.value === "titles"}
+  <MediaIcon />
 {/if}
 
 {#if option.value === "requests"}

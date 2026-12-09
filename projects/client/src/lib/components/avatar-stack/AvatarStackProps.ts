@@ -7,7 +7,7 @@ export type AvatarStackUser = Pick<
 
 export type AvatarStackProps = {
   avatars: ReadonlyArray<{ key: string; user: AvatarStackUser }>;
-  size?: 'small' | 'medium' | 'normal';
+  size?: 'tiny' | 'small' | 'medium' | 'normal';
   variant?: 'default' | 'cutout';
   linked?: boolean;
   mobileLimit?: number;

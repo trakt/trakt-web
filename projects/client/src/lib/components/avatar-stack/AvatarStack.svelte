@@ -41,6 +41,10 @@
     align-items: center;
     flex: 0 0 auto;
 
+    &[data-size="tiny"] {
+      --avatar-stack-base-size: var(--ni-18);
+    }
+
     &[data-size="small"] {
       --avatar-stack-base-size: var(--ni-22);
     }
