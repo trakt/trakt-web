@@ -18199,6 +18199,26 @@
         }
       }
     },
+    "button_label_reveal_taste_match": {
+      "default": "Reveal how alike your taste is",
+      "description": "Accessible label for the sealed taste match ring button on another member's profile."
+    },
+    "text_taste_match": {
+      "default": "Taste match",
+      "description": "Small caps label above the taste match score between the viewer and the profile they are visiting."
+    },
+    "text_taste_match_basis": {
+      "default": "Based on your ratings",
+      "description": "Explains under the taste match verdict that the score compares both members' ratings."
+    },
+    "text_taste_match_reveal_hint": {
+      "default": "Tap to reveal",
+      "description": "Hint under the sealed taste match ring, inviting the viewer to reveal the score."
+    },
+    "text_taste_match_sealed": {
+      "default": "How alike are you?",
+      "description": "Shown in place of the taste match verdict before the viewer reveals the score."
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."

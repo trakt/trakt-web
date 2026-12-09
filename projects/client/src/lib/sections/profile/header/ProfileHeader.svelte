@@ -18,6 +18,7 @@
   import ProfileHeaderBackdrop from "./_internal/ProfileHeaderBackdrop.svelte";
   import ProfileTierAvatar from "./_internal/ProfileTierAvatar.svelte";
   import ProfileTierTag from "./_internal/ProfileTierTag.svelte";
+  import TasteMatch from "./_internal/TasteMatch.svelte";
   import { toProfileTier } from "./_internal/toProfileTier.ts";
   import { useVipVeteranEnabled } from "$lib/features/vip-veteran/stores/useVipVeteranEnabled.ts";
   import { toProfileTierStyle } from "./_internal/toProfileTierStyle.ts";
@@ -106,6 +107,16 @@
   </RenderFor>
 {/snippet}
 
+{#snippet tasteMatch(size: "ring" | "capsule")}
+  {#if $isMe === false && !isBlocked}
+    <RenderFor audience="authenticated">
+      <div class="profile-header-match reveal" style:--reveal-index={5}>
+        <TasteMatch {slug} {size} />
+      </div>
+    </RenderFor>
+  {/if}
+{/snippet}
+
 <section
   class="trakt-profile-header"
   style={tierStyle}
@@ -172,8 +183,13 @@
       {/if}
     </div>
 
+    <RenderFor audience="all" device={["tablet-lg", "desktop"]}>
+      {@render tasteMatch("ring")}
+    </RenderFor>
+
     <RenderFor audience="all" device={["mobile", "tablet-sm"]}>
       <div class="profile-header-action-row reveal" style:--reveal-index={4}>
+        {@render tasteMatch("capsule")}
         <div class="profile-header-action-pill">
           <ProfileHeaderActions {profile} {slug} />
         </div>
@@ -239,6 +255,15 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+    }
+  }
+
+  // On tablets the ring drops under the name so the name keeps its room.
+  .profile-header-match {
+    @include for-tablet-lg {
+      grid-column: 2;
+      grid-row: 2;
+      margin-block-start: var(--ni-16);
     }
   }
 
