@@ -97,6 +97,7 @@ const ANONYMOUS_USER: UserSettings = {
     isSpoilerHidden: false,
     hasWatchAgain: false,
     showRatingPrompt: true,
+    is24Hour: false,
   },
   genres: { loved: [], disliked: [] },
   services: {

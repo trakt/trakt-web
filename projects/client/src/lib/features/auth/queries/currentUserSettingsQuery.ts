@@ -55,6 +55,7 @@ export const UserSettingsSchema = z.object({
     isSpoilerHidden: z.boolean().optional(),
     hasWatchAgain: z.boolean(),
     showRatingPrompt: z.boolean(),
+    is24Hour: z.boolean(),
   }),
   genres: z.object({
     loved: genreOptionSchema.array(),
@@ -145,6 +146,7 @@ function mapUserSettingsResponse(response: SettingsResponse): UserSettings {
       },
       hasWatchAgain: !(browsing?.watch_only_once ?? true),
       showRatingPrompt: browsing?.show_rating_prompt ?? true,
+      is24Hour: account.time_24hr,
       progress: {
         sort: {
           by: 'added',

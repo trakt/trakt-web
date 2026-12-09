@@ -40,6 +40,7 @@ export const ExtendedUserMappedMock: UserSettings = {
     isSpoilerHidden: false,
     hasWatchAgain: true,
     showRatingPrompt: false,
+    is24Hour: true,
   },
   services: {
     country: 'us',
