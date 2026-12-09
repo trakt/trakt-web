@@ -15641,6 +15641,10 @@
       "default": "Catch up",
       "description": "Bold first part of a small pill near the top of a show page that opens a recap of the seasons the user has finished. Followed by the seasons it covers, for example Season 1. Keep it to one or two short words."
     },
+    "text_recap_unavailable": {
+      "default": "This season has no recap yet.",
+      "description": "Shown in the season recap drawer when the season has no recap, for example when the drawer is opened from an old link."
+    },
     "text_recap_scope_seasons": {
       "default": "Seasons 1-{number}",
       "description": "Seasons a recap covers, shown in the Catch up pill on a show page. {number} is the last season the user finished, always 2 or more.",

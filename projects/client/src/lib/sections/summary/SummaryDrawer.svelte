@@ -330,13 +330,15 @@
   <RatingsDrawer {...details} {seasons} onClose={close} />
 {/if}
 
-{#if drawer === SummaryDrawers.Rewatching && showEntry}
-  <RenderForFeature flag={FeatureFlag.Rewatching}>
-    {#snippet enabled()}
+<!-- Gates wrap the drawer's block, never the drawer itself: a drawer created
+     inside a gate that is just mounting skips its slide. -->
+<RenderForFeature flag={FeatureFlag.Rewatching}>
+  {#snippet enabled()}
+    {#if drawer === SummaryDrawers.Rewatching && showEntry}
       <RewatchingDrawerHost show={showEntry} onClose={close} />
-    {/snippet}
-  </RenderForFeature>
-{/if}
+    {/if}
+  {/snippet}
+</RenderForFeature>
 
 {#if loreEntry}
   <RenderForFeature flag={FeatureFlag.MovieLore}>
@@ -346,10 +348,10 @@
   </RenderForFeature>
 {/if}
 
-{#if drawer === SummaryDrawers.SeasonRecap && details.type === "show" && seasons && showEntry}
-  <RenderForFeature flag={FeatureFlag.SeasonRecap}>
-    {#snippet enabled()}
+<RenderForFeature flag={FeatureFlag.SeasonRecap}>
+  {#snippet enabled()}
+    {#if drawer === SummaryDrawers.SeasonRecap && details.type === "show" && seasons && showEntry}
       <SeasonRecapDrawerHost show={showEntry} {seasons} onClose={close} />
-    {/snippet}
-  </RenderForFeature>
-{/if}
+    {/if}
+  {/snippet}
+</RenderForFeature>

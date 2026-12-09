@@ -141,7 +141,8 @@
   <LockIcon />
 {/snippet}
 
-{#if $recap !== null && season > 0}
+<!-- No block around the drawer: one created inside a block that is itself
+     just mounting skips its slide. A season without a recap says so inside. -->
   <RecapDrawerShell
     {onClose}
     {isVip}
@@ -155,41 +156,50 @@
     })}
     {duration}
   >
-    {#if duration}
-      <RecapStoryProgress {progress} {duration} />
-    {/if}
-
-    <RecapSpoilerGuard
-      {isGuarded}
-      message={spoilerMessage}
-      {onReveal}
-    >
-      {#if isLoading}
-        <RecapSkeleton hasTabs={expectsTabs} />
-      {:else if hasTabs}
-        <div class="recap-tabs">
-          <TabView
-            value={shownTab}
-            onChange={drawerTab.onTabChange}
-            tabs={[
-              { value: RECAP_TAB, label: m.tab_text_season_recap(), content: recapView },
-              {
-                value: STORY_TAB,
-                label: m.tab_text_recap_story(),
-                content: storyView,
-                icon: isVip ? undefined : lockedIcon,
-              },
-            ]}
-          />
-        </div>
-      {:else}
-        {@render recapView()}
+    {#if $recap === null || season <= 0}
+      <p class="recap-unavailable secondary">{m.text_recap_unavailable()}</p>
+    {:else}
+      {#if duration}
+        <RecapStoryProgress {progress} {duration} />
       {/if}
-    </RecapSpoilerGuard>
+
+      <RecapSpoilerGuard
+        {isGuarded}
+        message={spoilerMessage}
+        {onReveal}
+      >
+        {#if isLoading}
+          <RecapSkeleton hasTabs={expectsTabs} />
+        {:else if hasTabs}
+          <div class="recap-tabs">
+            <TabView
+              value={shownTab}
+              onChange={drawerTab.onTabChange}
+              tabs={[
+                { value: RECAP_TAB, label: m.tab_text_season_recap(), content: recapView },
+                {
+                  value: STORY_TAB,
+                  label: m.tab_text_recap_story(),
+                  content: storyView,
+                  icon: isVip ? undefined : lockedIcon,
+                },
+              ]}
+            />
+          </div>
+        {:else}
+          {@render recapView()}
+        {/if}
+      </RecapSpoilerGuard>
+    {/if}
   </RecapDrawerShell>
-{/if}
 
 <style lang="scss">
+  .recap-unavailable {
+    margin: 0;
+    padding-block: var(--ni-32);
+    text-align: center;
+  }
+
   .recap-tabs :global(.recap-panel) {
     margin-inline: calc(-1 * var(--ni-8));
   }
