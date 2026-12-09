@@ -5,7 +5,7 @@ Feature: SEO meta tags
     Then the page should meet core SEO requirements
     And the page should not be blocked from indexing
     And the og:type should be "website"
-    And the page title should be "Trakt Web: Home"
+    And the page title should be "Home - Trakt Web"
     And the og:title should be "Trakt Web: Track Your Shows & Movies"
     And the description should be "Track your shows and movies with Trakt Web — discover what's trending, get personalized recommendations, and never miss what's next."
     And the canonical path should be "/"
@@ -17,8 +17,8 @@ Feature: SEO meta tags
     Then the page should meet core SEO requirements
     And the page should not be blocked from indexing
     And the og:type should be "website"
-    And the page title should be "Trakt Web: Shows"
-    And the og:title should be "Trakt Web: Shows"
+    And the page title should be "Shows - Trakt Web"
+    And the og:title should be "Shows - Trakt Web"
     And the description should be "Discover trending, popular, and highly anticipated TV shows on Trakt Web. Find your next binge-worthy series and track every episode."
     And the canonical path should be "/discover"
 
@@ -27,8 +27,8 @@ Feature: SEO meta tags
     Then the page should meet core SEO requirements
     And the page should not be blocked from indexing
     And the og:type should be "website"
-    And the page title should be "Trakt Web: Movies"
-    And the og:title should be "Trakt Web: Movies"
+    And the page title should be "Movies - Trakt Web"
+    And the og:title should be "Movies - Trakt Web"
     And the description should be "Browse trending, popular, and highly anticipated movies on Trakt Web. Find your next watch and keep track of everything you've seen."
     And the canonical path should be "/discover"
 
