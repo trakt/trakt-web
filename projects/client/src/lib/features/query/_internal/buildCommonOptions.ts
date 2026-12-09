@@ -1,4 +1,5 @@
 import type { ApiParams } from '$lib/requests/api.ts';
+import { retryUnlessRateLimited } from '$lib/utils/retry/retryUnlessRateLimited.ts';
 
 export function buildCommonOptions<TRequestParams extends ApiParams>(
   params: {
@@ -14,7 +15,11 @@ export function buildCommonOptions<TRequestParams extends ApiParams>(
     staleTime: params.ttl == null ? undefined : params.ttl,
     refetchOnWindowFocus: params.refetchOnWindowFocus,
     refetchInterval: params.refetchInterval,
-    retry: params.retry,
+    // Left out when unset: an explicit undefined would shadow the client's
+    // default retry, rate-limit guard included.
+    ...(params.retry == null
+      ? {}
+      : { retry: retryUnlessRateLimited(params.retry) }),
     enabled: params.enabled?.(requestParams) ?? true,
   };
 }
