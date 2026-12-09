@@ -75,15 +75,14 @@
   {metaInfo}
   {actions}
 >
-  <RenderFor audience="vip">
-    <SoundtrackBoard
-      {media}
-      tracks={shownTracks}
-      {summary}
-      source="soundtrack-drawer"
-      layout="stacked"
-    />
-  </RenderFor>
+      <RenderFor audience="vip">
+        <SoundtrackBoard
+          {media}
+          tracks={shownTracks}
+          {summary}
+          source="soundtrack-drawer"
+        />
+      </RenderFor>
 
   <RenderFor audience="free">
     {@render upsell()}

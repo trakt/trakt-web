@@ -1,16 +1,15 @@
 <script lang="ts">
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent";
   import { useTrack } from "$lib/features/analytics/useTrack";
+  import * as m from "$lib/features/i18n/messages.ts";
   import type { MediaEntry } from "$lib/requests/models/MediaEntry";
   import type { SoundtrackTrack } from "$lib/requests/models/SoundtrackTrack";
   import { whenInViewport } from "$lib/utils/actions/whenInViewport.ts";
-  import SoundtrackPanel from "./SoundtrackPanel.svelte";
+  import type { SpotifyPlaybackUpdate } from "./loadSpotifyIframeApi.ts";
+  import SoundtrackStage from "./SoundtrackStage.svelte";
   import SoundtrackTrackRow from "./SoundtrackTrackRow.svelte";
   import type { SoundtrackSummary } from "./toSoundtrackSummary.ts";
 
-  // The player needs more height than a short tracklist provides, so the split
-  // board is floored at this many rows rather than dropping the player.
-  const panelMinimumRows = 5;
   // A show aggregates every episode, so this list runs to several hundred
   // rows. Reveal it in chunks as the reader reaches the end of one.
   const chunkSize = 50;
@@ -20,22 +19,18 @@
     tracks,
     summary,
     source,
-    layout = "split",
   }: {
     media: MediaEntry;
     tracks: ReadonlyArray<SoundtrackTrack>;
-    // Describes the whole soundtrack, not the rows on screen - the page only
-    // lists the first few, and a count of those would read as the total.
     summary: SoundtrackSummary;
     source: string;
-    layout?: "split" | "stacked";
   } = $props();
 
   const { track: trackEvent } = useTrack(AnalyticsEvent.Soundtrack);
 
   let selectedKey = $state<string | null>(null);
   let playToken = $state(0);
-  let isPlaying = $state(false);
+  let playback = $state<SpotifyPlaybackUpdate>({ isPaused: true });
   let revealedCount = $state(chunkSize);
 
   const visibleTracks = $derived(tracks.slice(0, revealedCount));
@@ -45,16 +40,23 @@
     revealedCount = Math.min(revealedCount + chunkSize, tracks.length);
   }
 
-  // Only the rows on screen are clickable, so a match further down the full
-  // list does not earn a player.
   const hasPlayableRow = $derived(
     tracks.some((track) => Boolean(track.spotifyId)),
   );
   const selected = $derived(
     tracks.find((track) => track.key === selectedKey) ?? null,
   );
+  const progress = $derived(
+    playback.duration
+      ? Math.min((playback.position ?? 0) / playback.duration, 1)
+      : 0,
+  );
 
   function onPlay(track: SoundtrackTrack) {
+    if (track.key !== selectedKey) {
+      playback = { isPaused: true };
+    }
+
     selectedKey = track.key;
     playToken += 1;
 
@@ -68,22 +70,19 @@
   }
 </script>
 
-<div
-  class="trakt-soundtrack-board"
-  class:has-player={hasPlayableRow}
-  data-layout={layout}
-  style="--rows-shown: {visibleTracks.length}; --min-rows: {panelMinimumRows}"
->
+<div class="trakt-soundtrack-board">
   {#if hasPlayableRow}
-    <SoundtrackPanel
+    <SoundtrackStage
       {media}
-      credit={summary.credit}
-      total={summary.total}
-      playable={summary.playable}
+      title={summary.credit ?? media.title}
+      subtitle={m.text_soundtrack_playable_ratio({
+        playable: summary.playable,
+        total: summary.total,
+      })}
       track={selected}
       {playToken}
-      {layout}
-      onPlayingChange={(value) => (isPlaying = value)}
+      isSticky
+      onPlaybackChange={(update) => (playback = update)}
     />
   {/if}
 
@@ -92,8 +91,9 @@
       <SoundtrackTrackRow
         {track}
         number={index + 1}
-        isPlaying={isPlaying && selectedKey === track.key}
-        isSelected={selectedKey === track.key}
+        isActive={selectedKey === track.key}
+        isPaused={playback.isPaused}
+        progress={selectedKey === track.key ? progress : 0}
         {onPlay}
       />
     {/each}
@@ -110,10 +110,6 @@
 </div>
 
 <style lang="scss">
-  @use "$style/scss/mixins/index" as *;
-
-  /* Flex rather than grid so the sticky panel's containing block is the whole
-     board: a sticky grid item cannot leave its own row. */
   .trakt-soundtrack-board {
     display: flex;
     flex-direction: column;
@@ -129,11 +125,8 @@
     display: flex;
     flex-direction: column;
 
-    box-sizing: border-box;
-    height: calc(var(--rows-shown) * var(--height-soundtrack-row));
     margin: 0;
-    padding: 0;
-    overflow: hidden;
+    padding: var(--ni-6);
 
     list-style: none;
 
@@ -142,31 +135,5 @@
     /* Same lift every card gets - without it the surface is invisible against
        the light-theme page. */
     box-shadow: var(--shadow-base);
-  }
-
-  /* Side by side, and only here: one token sizes both columns so the list and
-     the player beside it can never disagree on height. */
-  .trakt-soundtrack-board[data-layout="split"] {
-    @include for-desktop {
-      display: grid;
-      grid-auto-rows: auto;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--ni-12);
-      align-items: stretch;
-
-      height: calc(
-        max(var(--rows-shown), var(--min-rows)) * var(--height-soundtrack-row)
-      );
-
-      /* Nothing resolved: the panel is dropped and the credit list runs the
-         full width. */
-      &.has-player {
-        grid-template-columns: var(--width-soundtrack-panel) minmax(0, 1fr);
-      }
-
-      .board-list {
-        height: 100%;
-      }
-    }
   }
 </style>

@@ -8,12 +8,7 @@
 <div class="trakt-soundtrack-upsell">
   <ul class="upsell-list" aria-hidden="true">
     {#each teaserTracks as track, index (track.key)}
-      <SoundtrackTrackRow
-        {track}
-        number={index + 1}
-        isPlaying={false}
-        onPlay={() => {}}
-      />
+      <SoundtrackTrackRow {track} number={index + 1} onPlay={() => {}} />
     {/each}
   </ul>
 
@@ -31,7 +26,7 @@
 
   .upsell-list {
     margin: 0;
-    padding: 0;
+    padding: var(--ni-6);
     overflow: hidden;
 
     list-style: none;

@@ -591,9 +591,17 @@
     var(--shade-20) 0%,
     color-mix(in srgb, var(--purple-950) 10%, var(--shade-10)) 100%
   );
-  --color-soundtrack-row-active-background: var(--purple-50);
-  --color-soundtrack-play-background: var(--purple-600);
+  // Ink on the light theme where the dark theme uses white: the section
+  // follows Spotify's monochrome controls rather than the brand accent.
+  --color-soundtrack-row-active-background: color-mix(
+    in srgb,
+    var(--color-foreground) 7%,
+    transparent
+  );
+  --color-soundtrack-play-background: var(--shade-900);
   --color-soundtrack-play-foreground: var(--shade-10);
+  --color-soundtrack-accent: var(--shade-900);
+  --color-soundtrack-title-active: var(--shade-900);
 
   --color-vip-popular-tag: #fdc700;
   --color-user-tier-vip-ring: var(--user-tier-vip);
@@ -1504,11 +1512,13 @@
   );
   --color-soundtrack-row-active-background: color-mix(
     in srgb,
-    var(--purple-950) 45%,
+    var(--color-foreground) 10%,
     transparent
   );
-  --color-soundtrack-play-background: var(--purple-500);
-  --color-soundtrack-play-foreground: var(--shade-10);
+  --color-soundtrack-play-background: var(--shade-10);
+  --color-soundtrack-play-foreground: var(--shade-900);
+  --color-soundtrack-accent: var(--shade-10);
+  --color-soundtrack-title-active: var(--shade-10);
 
   --color-vip-popular-tag: #fdc700;
   --color-user-tier-vip-ring: var(--user-tier-vip);
