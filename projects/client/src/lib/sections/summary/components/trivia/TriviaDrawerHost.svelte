@@ -1,29 +1,31 @@
 <script lang="ts">
   import SingleSelect from "$lib/components/select/SingleSelect.svelte";
   import FadeInDrawer from "$lib/components/drawer/FadeInDrawer.svelte";
-  import Toggler from "$lib/components/toggles/Toggler.svelte";
+  import ListLabel from "$lib/components/lists/ListLabel.svelte";
   import { useToggler } from "$lib/components/toggles/useToggler";
   import * as m from "$lib/features/i18n/messages.ts";
+  import SpoilerSwitch from "$lib/features/spoilers/components/SpoilerSwitch.svelte";
   import UpsellCta from "$lib/features/upsell/UpsellCta.svelte";
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import type { MediaEntry } from "$lib/requests/models/MediaEntry";
   import type { TriviaCategory } from "$lib/requests/models/MediaTrivia";
-  import ListMetaInfo from "$lib/sections/components/ListMetaInfo.svelte";
+  import { useIsRevampedSummaryHeader } from "../media/header/useIsRevampedSummaryHeader.ts";
+  import TriviaBand from "./_internal/TriviaBand.svelte";
   import TriviaCard from "./_internal/TriviaCard.svelte";
+  import { toTriviaGroups } from "./_internal/toTriviaGroups.ts";
   import { useTrivia } from "./useTrivia";
-
-  const characterWidthFactor = 0.85;
 
   const { media, onClose }: { media: MediaEntry; onClose: () => void } =
     $props();
-
+  /* Behind the revamped headers, each fact is a band in their language. */
+  const isRevampedHeader = useIsRevampedSummaryHeader();
   let activeCategory = $state<TriviaCategory | "all">("all");
 
-  const { current: triviaType, set, options } = useToggler("trivia");
+  const { current: triviaType, set } = useToggler("trivia");
 
-  const longestOptionLength = $derived(
-    Math.max(...options.map((option) => option.text().length)),
-  );
+  /* Spoilers on shows only the spoiler facts; the category menu stays in
+     place, dimmed, rather than vanishing under it. */
+  const isSpoilers = $derived($triviaType.value === "spoilers");
 
   const { list, hasSpoilers, categories } = $derived(
     useTrivia({
@@ -40,10 +42,15 @@
   );
 
   const filteredList = $derived(
-    effectiveCategory === "all"
+    effectiveCategory === "all" || isSpoilers
       ? $list
       : $list.filter((trivia) => trivia.category === effectiveCategory),
   );
+
+  const triviaGroups = $derived(toTriviaGroups(filteredList));
+
+  /* One category picked: the menu already names it, so the list does not. */
+  const isSingleCategory = $derived(effectiveCategory !== "all" && !isSpoilers);
 
   const categoryOptions = $derived([
     { value: "all", label: m.option_text_trivia_category_all() },
@@ -71,32 +78,28 @@
   }
 </script>
 
-{#snippet metaInfo()}
-  <ListMetaInfo
-    text={$triviaType.text()}
-    --meta-info-width={`${longestOptionLength * characterWidthFactor}ch`}
-  />
+<!-- Beside the close button, where the review composer keeps the same switch. -->
+{#snippet actions()}
+  {#if $hasSpoilers}
+    <SpoilerSwitch
+      isChecked={isSpoilers}
+      label={m.button_label_trivia_spoilers()}
+      onclick={() => set(isSpoilers ? "no-spoilers" : "spoilers")}
+    />
+  {/if}
 {/snippet}
 
-{#snippet badge()}
-  {#if $hasSpoilers || $categories.length > 1}
-    <div class="trivia-controls">
-      {#if $hasSpoilers}
-        <Toggler value={$triviaType.value} onChange={set} {options} />
-      {/if}
-      {#if $categories.length > 1}
-        <div class="category-filter">
-          <SingleSelect
-            options={categoryOptions}
-            value={effectiveCategory === "all" ? null : effectiveCategory}
-            placeholder={m.option_text_trivia_category_all()}
-            autoWidth
-            onChange={(value) =>
-              (activeCategory = value as TriviaCategory | "all")}
-          />
-        </div>
-      {/if}
-    </div>
+{#snippet categoryMenu()}
+  {#if $categories.length > 1}
+    <SingleSelect
+      options={categoryOptions}
+      value={effectiveCategory === "all" ? null : effectiveCategory}
+      placeholder={m.option_text_trivia_category_all()}
+      autoWidth
+      variant="pill"
+      disabled={isSpoilers}
+      onChange={(value) => (activeCategory = value as TriviaCategory | "all")}
+    />
   {/if}
 {/snippet}
 
@@ -105,44 +108,89 @@
   title={m.list_title_trivia()}
   variant="vip"
   size="auto"
-  metaInfo={$hasSpoilers ? metaInfo : undefined}
-  {badge}
+  count={$list.length}
+  {actions}
 >
-  <RenderFor audience="vip">
-    <div class="trivia-drawer-list">
-      {#each filteredList as trivia (trivia.key)}
-        <TriviaCard {trivia} {media} />
-      {/each}
-    </div>
-  </RenderFor>
+      <RenderFor audience="vip">
+        <div class="trivia-filters">
+          {@render categoryMenu()}
+        </div>
 
-  <RenderFor audience="free">
-    <UpsellCta source="trivia">
-      {m.vip_feature_description_trivia()}
-    </UpsellCta>
-  </RenderFor>
+        {#if $isRevampedHeader}
+          <!-- Each category named once, above its facts, when the menu
+               shows them all. -->
+          <div class="trivia-drawer-groups">
+            {#each triviaGroups as group (group.category)}
+              {@const label = categoryLabel(group.category)}
+              <section class="trivia-group" aria-label={label}>
+                {#if !isSingleCategory}
+                  <ListLabel title={label} />
+                {/if}
+                <div class="trivia-group-facts">
+                  {#each group.facts as trivia (trivia.key)}
+                    <TriviaBand {trivia} {media} />
+                  {/each}
+                </div>
+              </section>
+            {/each}
+          </div>
+        {:else}
+          <div class="trivia-drawer-list">
+            {#each filteredList as trivia (trivia.key)}
+              <TriviaCard {trivia} {media} />
+            {/each}
+          </div>
+        {/if}
+      </RenderFor>
+
+      <RenderFor audience="free">
+        <UpsellCta source="trivia">
+          {m.vip_feature_description_trivia()}
+        </UpsellCta>
+      </RenderFor>
 </FadeInDrawer>
 
-<style>
-  .trivia-controls {
+<style lang="scss">
+  .trivia-filters {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--gap-xs);
-    flex: 1;
-    min-width: 0;
-  }
 
-  .category-filter {
-    display: flex;
-    margin-inline-start: auto;
-    min-width: 0;
+    padding-block-end: var(--ni-16);
   }
 
   .trivia-drawer-list {
     display: flex;
     flex-direction: column;
-    gap: var(--gap-m);
+    gap: var(--ni-20);
 
-    padding: var(--ni-2);
+    padding-block-end: var(--gap-s);
+  }
+
+  /* A hairline between categories; facts inside one are set apart by space. */
+  .trivia-drawer-groups {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ni-24);
+
+    padding-block-end: var(--gap-s);
+  }
+
+  .trivia-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ni-12);
+
+    & + & {
+      padding-top: var(--ni-24);
+      border-top: var(--ni-1) solid var(--color-hairline);
+    }
+  }
+
+  .trivia-group-facts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ni-16);
   }
 </style>

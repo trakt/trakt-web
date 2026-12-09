@@ -34,7 +34,7 @@
 <Drawer
   onClose={() => activeCommentState.discardDraftThen(onClose)}
   title={m.dialog_title_comment()}
-  size="large"
+  size="tall"
   metaInfo={$sortType.text()}
   onOpened={() => isOpened.set(true)}
 >

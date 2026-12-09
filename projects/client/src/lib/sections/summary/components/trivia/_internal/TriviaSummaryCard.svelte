@@ -66,7 +66,7 @@
 
     :global(.trakt-card-content) {
       height: auto;
-      border-radius: var(--border-radius-xl);
+      border-radius: var(--border-radius-l);
     }
 
     @include for-mobile() {
@@ -85,7 +85,7 @@
     padding: var(--ni-20);
 
     background: var(--background-vip-drawer);
-    border-radius: var(--border-radius-xl);
+    border-radius: var(--border-radius-l);
   }
 
   .trakt-trivia-summary-list {
