@@ -177,6 +177,14 @@
       (sentiment !== null || realityCheck !== null || $match !== null),
   );
 
+  const castHeroTitle = $derived(
+    details.type === "episode" ? details.show : details.media,
+  );
+  const castHero = $derived({
+    src: castHeroTitle.cover.url.medium,
+    alt: castHeroTitle.title,
+  });
+
   const socialTitle = $derived.by(() =>
     details.type === "episode"
       ? episodeActivityTitle(details.episode, details.show)
@@ -204,6 +212,7 @@
       slug={mediaSlug}
       crew={details.crew}
       spoiler={{ type: "show", media: details.media }}
+      hero={castHero}
       onClose={close}
     />
   {:else}
@@ -213,6 +222,7 @@
       spoiler={details.type === "episode"
         ? { type: "episode", media: details.episode, show: details.show }
         : undefined}
+      hero={castHero}
       onClose={close}
     />
   {/if}

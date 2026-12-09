@@ -198,6 +198,13 @@
       grid-row-gap: var(--gap-s);
     }
 
+    @container stage-main (min-width: 40rem) {
+      :global(.trakt-list-items) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-column-gap: var(--gap-l);
+      }
+    }
+
     :global(.trakt-summary-card-minimal) {
       --poster-aspect-ratio: 1.778;
     }

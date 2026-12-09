@@ -1,7 +1,8 @@
 <script lang="ts">
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
   import { page } from "$app/state";
-  import FadeInDrawer from "$lib/components/drawer/FadeInDrawer.svelte";
+  import StageDrawer from "$lib/components/drawer/StageDrawer.svelte";
+  import { useIsStageSheet } from "$lib/components/drawer/useIsStageSheet.ts";
   import TabView from "$lib/components/tabs/TabView.svelte";
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
   import { useTrack } from "$lib/features/analytics/useTrack.ts";
@@ -9,6 +10,7 @@
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import { useAuth } from "$lib/features/auth/stores/useAuth";
   import { useUser } from "$lib/features/auth/stores/useUser";
+  import { isDocumentaryCheck } from "$lib/utils/reality/isDocumentaryCheck.ts";
   import { TAB_PARAM } from "$lib/sections/summary/constants.ts";
   import { toSummarySentiment } from "../header-kit/toSummarySentiment.ts";
   import { useIsRevampedSummaryHeader } from "../media/header/useIsRevampedSummaryHeader.ts";
@@ -17,7 +19,12 @@
   import type { InsightsTab } from "./models/InsightsTab.ts";
   import InsightsTabHeader from "./_internal/InsightsTabHeader.svelte";
   import SentimentBands from "./_internal/SentimentBands.svelte";
-  import { toSentimentTabHeader } from "./_internal/toInsightsTabHeader.ts";
+  import SignalChip from "../_internal/SignalChip.svelte";
+  import {
+    toMatchTabHeader,
+    toRealityTabHeader,
+    toSentimentTabHeader,
+  } from "./_internal/toInsightsTabHeader.ts";
   import MatchTab from "./_internal/MatchTab.svelte";
   import SentimentContent from "./_internal/SentimentContent.svelte";
   import SentimentContentSkeleton from "./_internal/SentimentContentSkeleton.svelte";
@@ -117,18 +124,40 @@
   const { user } = useUser();
   const isVip = $derived($isAuthorized && Boolean($user?.isVip));
 
+  const isStageSheet = useIsStageSheet();
+
   const verdict = $derived(toSummarySentiment(sentiment));
   const sentimentHeader = $derived(
-    verdict && $isRevampedHeader && isVip
+    verdict && ($isRevampedHeader || $isStageSheet) && isVip
       ? toSentimentTabHeader(verdict)
       : null,
   );
+
+  const chipHeader = $derived.by(() => {
+    if (shownTab === MATCH_TAB && $match !== null) {
+      return toMatchTabHeader({ score: $match, kind: $kind, headline: null });
+    }
+
+    if (shownTab === SENTIMENT_TAB) {
+      return sentimentHeader;
+    }
+
+    if (
+      shownTab === REALITY_CHECK_TAB &&
+      realityCheck &&
+      !isDocumentaryCheck(realityCheck)
+    ) {
+      return toRealityTabHeader(realityCheck.verdict);
+    }
+
+    return null;
+  });
 </script>
 
 {#snippet sentimentView()}
   {#if sentiment !== null}
     <RenderFor audience="vip">
-      {#if sentiment && $isRevampedHeader}
+      {#if sentiment && ($isRevampedHeader || $isStageSheet)}
         {#if sentimentHeader}
           <InsightsTabHeader header={sentimentHeader} />
         {/if}
@@ -156,14 +185,53 @@
   {/if}
 {/snippet}
 
-<FadeInDrawer {onClose} title={m.header_insights()} variant="vip" size="auto">
-  {#if hasTabs}
-    <TabView value={shownTab} onChange={drawerTab.onTabChange} {tabs} />
-  {:else if shownTab === SENTIMENT_TAB}
+{#snippet pinnedTabs()}
+  <TabView
+    value={shownTab}
+    onChange={drawerTab.onTabChange}
+    tabs={tabs.map(({ value, label }) => ({ value, label }))}
+  />
+{/snippet}
+
+{#snippet verdictChip()}
+  {#if chipHeader}
+    <SignalChip signal={chipHeader.signal} label={chipHeader.signal.title} />
+  {/if}
+{/snippet}
+
+{#snippet activeView()}
+  {#if shownTab === SENTIMENT_TAB}
     {@render sentimentView()}
   {:else if shownTab === MATCH_TAB}
     {@render matchView()}
   {:else}
     {@render realityCheckView()}
   {/if}
-</FadeInDrawer>
+{/snippet}
+
+<StageDrawer
+  {onClose}
+  title={m.header_insights()}
+  variant="vip"
+  stageVariant="default"
+  size="auto"
+  fadeIn
+  hero={{ src: media.cover.url.medium, alt: media.title }}
+  heading={media.title}
+  pinned={hasTabs ? pinnedTabs : undefined}
+  chip={verdictChip}
+  scrollResetKey={shownTab}
+>
+  {#if $isStageSheet}
+    <div
+      role={hasTabs ? "tabpanel" : undefined}
+      aria-label={tabs.find((tab) => tab.value === shownTab)?.label}
+    >
+      {@render activeView()}
+    </div>
+  {:else if hasTabs}
+    <TabView value={shownTab} onChange={drawerTab.onTabChange} {tabs} />
+  {:else}
+    {@render activeView()}
+  {/if}
+</StageDrawer>

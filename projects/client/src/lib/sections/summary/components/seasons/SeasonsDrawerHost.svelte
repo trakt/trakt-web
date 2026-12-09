@@ -1,6 +1,7 @@
 <script lang="ts">
   import { page } from "$app/state";
-  import Drawer from "$lib/components/drawer/Drawer.svelte";
+  import StageDrawer from "$lib/components/drawer/StageDrawer.svelte";
+  import { useIsStageSheet } from "$lib/components/drawer/useIsStageSheet.ts";
   import SectionList from "$lib/components/lists/section-list/SectionList.svelte";
   import TabView from "$lib/components/tabs/TabView.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
@@ -16,6 +17,9 @@
   import SeasonPills from "$lib/sections/lists/season/SeasonPills.svelte";
   import ReviewsTab from "../_internal/ReviewsTab.svelte";
   import SeasonDrawerItem from "./_internal/SeasonDrawerItem.svelte";
+  import SeasonProgressBand from "./_internal/SeasonProgressBand.svelte";
+  import SeasonsStageList from "./_internal/SeasonsStageList.svelte";
+  import SeasonStageChip from "./_internal/SeasonStageChip.svelte";
   import SeasonEpisodesTab from "./SeasonEpisodesTab.svelte";
   import SeasonOverviewTab from "./_internal/SeasonOverviewTab.svelte";
 
@@ -30,6 +34,8 @@
     currentSeason: number;
     onClose: () => void;
   } = $props();
+
+  const isStageSheet = useIsStageSheet();
 
   let isOpen = $state(false);
   let activeTab = $state("episodes");
@@ -79,6 +85,9 @@
       : [episodesTab, overviewTab, reviewsTab],
   );
 
+  const hasSeasonList = $derived(seasons.length > 1);
+  const airedCount = $derived(currentSeasonData?.episodes.aired ?? 0);
+
   const buildSeasonLink = (seasonNumber: number) => {
     const url = new URL(page.url);
     url.searchParams.set("season", String(seasonNumber));
@@ -113,6 +122,7 @@
     {seasons}
     {currentSeason}
     scrollToEpisode={sourceEpisode}
+    hasProgress={!$isStageSheet}
   />
 {/snippet}
 
@@ -137,14 +147,68 @@
   {/if}
 {/snippet}
 
-<Drawer
+{#snippet pinnedTabs()}
+  <TabView
+    value={activeTab}
+    onChange={(value) => (activeTab = value)}
+    tabs={tabList.map((tab) => ({
+      value: tab.value,
+      label: tab.label,
+      count: tab === episodesTab ? episodesTab.count : undefined,
+    }))}
+  />
+{/snippet}
+
+{#snippet seasonChip()}
+  <SeasonStageChip {show} {currentSeason} {airedCount} />
+{/snippet}
+
+{#snippet stageBody()}
+  <div class="seasons-stage" data-has-list={hasSeasonList}>
+    {#if hasSeasonList}
+      <aside class="seasons-stage-aside">
+        <SeasonsStageList
+          {show}
+          {seasons}
+          {currentSeason}
+          urlBuilder={buildSeasonLink}
+        />
+      </aside>
+    {/if}
+
+    <div class="seasons-stage-main">
+      <SeasonProgressBand {show} {currentSeason} {airedCount} />
+      <div
+        role="tabpanel"
+        data-stage-swap
+        aria-label={tabList.find((tab) => tab.value === activeTab)?.label}
+      >
+        {@render tabList.find((tab) => tab.value === activeTab)?.content?.()}
+      </div>
+    </div>
+  </div>
+{/snippet}
+
+<StageDrawer
   {onClose}
-  {badge}
+  badge={$isStageSheet ? undefined : badge}
   onOpened={() => (isOpen = true)}
-  title={m.list_title_seasons()}
+  title={$isStageSheet && !hasSeasonList
+    ? m.tab_text_seasons_episodes()
+    : m.list_title_seasons()}
+  count={$isStageSheet && !hasSeasonList
+    ? currentSeasonData?.episodes.count
+    : undefined}
   size="tall"
+  hero={{ src: show.cover.url.medium, alt: show.title }}
+  heading={show.title}
+  pinned={$isStageSheet ? pinnedTabs : undefined}
+  chip={seasonChip}
+  scrollResetKey={activeTab}
 >
-  {#if isOpen}
+  {#if isOpen && $isStageSheet}
+    {@render stageBody()}
+  {:else if isOpen}
     <div
       class="seasons-drawer-content"
       class:is-revamped={$isRevampedHeader}
@@ -180,10 +244,50 @@
       />
     </div>
   {/if}
-</Drawer>
+</StageDrawer>
 
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;
+
+  .seasons-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    &[data-has-list="true"] {
+      grid-template-columns: var(--ni-272) minmax(0, 1fr);
+      column-gap: var(--ni-32);
+      align-items: start;
+    }
+
+    :global(.trakt-list-item-container) {
+      padding-inline: 0;
+    }
+
+    :global(.trakt-grid-list-container) {
+      overflow-x: visible;
+    }
+  }
+
+  .seasons-stage-aside {
+    position: sticky;
+    inset-block-start: var(--stage-sheet-sticky-offset, 7.5rem);
+    max-block-size: calc(
+      var(--stage-sheet-frame-max, 47.5rem) -
+        var(--stage-sheet-sticky-offset, 7.5rem) - var(--ni-48)
+    );
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .seasons-stage-main {
+    container-type: inline-size;
+    container-name: stage-main;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--ni-24);
+    min-inline-size: 0;
+  }
 
   .seasons-drawer-content {
     display: flex;
@@ -228,6 +332,11 @@
     --height-list: calc(
       var(--height-override-card) + var(--layout-scrollbar-width)
     );
+
+    @container stage-sheet (width > 0) {
+      --column-count: 7;
+      --container-width: 100cqw;
+    }
 
     @include for-mobile {
       --column-count: 3;

@@ -378,6 +378,10 @@
       "default": "Finale",
       "description": "Text for the tag that indicates the finale of a season or a show. This should be as short as possible."
     },
+    "tag_text_caught_up": {
+      "default": "Caught up",
+      "description": "Text for the tag on a Continue Watching card once every episode of the show has been watched. This should be as short as possible."
+    },
     "tag_text_new": {
       "default": "New",
       "description": "Text for the tag that indicates a recently released episode (within the last 7 days). This should be as short as possible."

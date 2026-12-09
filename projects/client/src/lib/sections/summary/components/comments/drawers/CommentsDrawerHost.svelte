@@ -1,5 +1,6 @@
 <script lang="ts">
-  import Drawer from "$lib/components/drawer/Drawer.svelte";
+  import StageDrawer from "$lib/components/drawer/StageDrawer.svelte";
+  import { useIsStageSheet } from "$lib/components/drawer/useIsStageSheet.ts";
   import Toggler from "$lib/components/toggles/Toggler.svelte";
   import { useToggler } from "$lib/components/toggles/useToggler";
   import { useConfirm } from "$lib/features/confirmation/useConfirm.ts";
@@ -26,17 +27,31 @@
   const commentLanguage = useCommentLanguage();
 
   const isOpened = writable(false);
+  const isStageSheet = useIsStageSheet();
 
   const { confirm } = useConfirm();
   const activeCommentState = $derived(useActiveComment({ source, confirm }));
 </script>
 
-<Drawer
+{#snippet controls()}
+  <Toggler value={$sortType.value} onChange={set} {options} />
+  <CommentLanguageSelect
+    value={commentLanguage.value}
+    onChange={commentLanguage.set}
+  />
+{/snippet}
+
+<StageDrawer
   onClose={() => activeCommentState.discardDraftThen(onClose)}
-  title={m.dialog_title_comment()}
+  title={$isStageSheet ? m.list_title_comments() : m.dialog_title_comment()}
   size="tall"
-  metaInfo={$sortType.text()}
+  metaInfo={$isStageSheet ? undefined : $sortType.text()}
   onOpened={() => isOpened.set(true)}
+  badge={$isStageSheet ? undefined : controls}
+  hero={{ src: media.cover.url.medium, alt: media.title }}
+  heading={media.title}
+  controls={$isStageSheet ? controls : undefined}
+  scrollResetKey={`${$sortType.value}-${commentLanguage.filter}`}
 >
   {#if $isOpened}
     <ReviewsDrawerShell
@@ -52,14 +67,7 @@
         })}
       {media}
       {...props}
+      isStage={$isStageSheet}
     />
   {/if}
-
-  {#snippet badge()}
-    <Toggler value={$sortType.value} onChange={set} {options} />
-    <CommentLanguageSelect
-      value={commentLanguage.value}
-      onChange={commentLanguage.set}
-    />
-  {/snippet}
-</Drawer>
+</StageDrawer>

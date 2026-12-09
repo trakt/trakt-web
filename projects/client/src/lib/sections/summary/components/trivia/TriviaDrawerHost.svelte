@@ -1,6 +1,6 @@
 <script lang="ts">
   import SingleSelect from "$lib/components/select/SingleSelect.svelte";
-  import FadeInDrawer from "$lib/components/drawer/FadeInDrawer.svelte";
+  import StageDrawer from "$lib/components/drawer/StageDrawer.svelte";
   import ListLabel from "$lib/components/lists/ListLabel.svelte";
   import { useToggler } from "$lib/components/toggles/useToggler";
   import * as m from "$lib/features/i18n/messages.ts";
@@ -14,11 +14,14 @@
   import TriviaCard from "./_internal/TriviaCard.svelte";
   import { toTriviaGroups } from "./_internal/toTriviaGroups.ts";
   import { useTrivia } from "./useTrivia";
+  import { useIsStageSheet } from "$lib/components/drawer/useIsStageSheet.ts";
 
   const { media, onClose }: { media: MediaEntry; onClose: () => void } =
     $props();
+
   /* Behind the revamped headers, each fact is a band in their language. */
   const isRevampedHeader = useIsRevampedSummaryHeader();
+  const isStageSheet = useIsStageSheet();
   let activeCategory = $state<TriviaCategory | "all">("all");
 
   const { current: triviaType, set } = useToggler("trivia");
@@ -103,18 +106,30 @@
   {/if}
 {/snippet}
 
-<FadeInDrawer
+{#snippet stageCategoryMenu()}
+  <RenderFor audience="vip">
+    {@render categoryMenu()}
+  </RenderFor>
+{/snippet}
+
+<StageDrawer
   {onClose}
+  badge={$isStageSheet ? stageCategoryMenu : undefined}
   title={m.list_title_trivia()}
   variant="vip"
   size="auto"
   count={$list.length}
   {actions}
+  fadeIn
+  hero={{ src: media.cover.url.medium, alt: media.title }}
+  heading={media.title}
 >
       <RenderFor audience="vip">
-        <div class="trivia-filters">
-          {@render categoryMenu()}
-        </div>
+        {#if !$isStageSheet}
+          <div class="trivia-filters">
+            {@render categoryMenu()}
+          </div>
+        {/if}
 
         {#if $isRevampedHeader}
           <!-- Each category named once, above its facts, when the menu
@@ -148,7 +163,7 @@
           {m.vip_feature_description_trivia()}
         </UpsellCta>
       </RenderFor>
-</FadeInDrawer>
+</StageDrawer>
 
 <style lang="scss">
   .trivia-filters {
@@ -192,5 +207,19 @@
     display: flex;
     flex-direction: column;
     gap: var(--ni-16);
+  }
+
+  @container stage-sheet (min-width: 40rem) {
+    .trivia-group-facts,
+    .trivia-drawer-list {
+      display: block;
+      columns: 2;
+      column-gap: var(--gap-xl);
+
+      > :global(*) {
+        break-inside: avoid;
+        margin-block-end: var(--ni-16);
+      }
+    }
   }
 </style>

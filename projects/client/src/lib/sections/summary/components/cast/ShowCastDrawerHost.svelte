@@ -9,7 +9,7 @@
   import CastDrawerHost from "./CastDrawerHost.svelte";
   import type { ShowCastDrawerHostProps } from "./ShowCastDrawerHostProps.ts";
 
-  const { slug, crew, spoiler, onClose }: ShowCastDrawerHostProps = $props();
+  const { slug, crew, spoiler, hero, onClose }: ShowCastDrawerHostProps = $props();
 
   const isPortraitsEnabled = useFeatureFlag().isEnabled(
     FeatureFlag.CharacterPortraits,
@@ -27,6 +27,7 @@
   crew={$people.data ?? crew}
   type="show"
   {spoiler}
+  {hero}
   isLoading={toLoadingState($people)}
   {onClose}
 />

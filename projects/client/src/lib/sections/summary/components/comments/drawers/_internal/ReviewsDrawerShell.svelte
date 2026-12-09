@@ -5,7 +5,7 @@
   import type { ActiveComment } from "../../_internal/models/ActiveComment";
   import type { CommentsProps } from "../../CommentsProps";
   import CommentThreadCard from "../CommentThreadCard.svelte";
-  import { THREAD_LIST_CLASS } from "../constants";
+  import { STAGE_SCROLL_CLASS, THREAD_LIST_CLASS } from "../constants";
   import { isReplyingTo } from "../isReplyingTo";
   import type { useActiveComment } from "../useActiveComment";
 
@@ -13,6 +13,8 @@
     source?: ActiveComment;
     useList: PaginatableStore<MediaComment, string>;
     activeCommentState: ReturnType<typeof useActiveComment>;
+    /** On the stage sheet the sheet itself is the only scroller. */
+    isStage?: boolean;
   } & CommentsProps;
 
   const {
@@ -20,6 +22,7 @@
     useList,
     activeCommentState,
     media,
+    isStage = false,
     ...props
   }: ReviewsDrawerShellProps = $props();
 
@@ -27,8 +30,12 @@
     $derived(activeCommentState);
 </script>
 
-<div class={THREAD_LIST_CLASS}>
-  <PaginatedList type="reviews" target="parent" {useList}>
+<div class={THREAD_LIST_CLASS} data-stage={isStage}>
+  <PaginatedList
+    type="reviews"
+    target={isStage ? "scroller" : "parent"}
+    {useList}
+  >
     {#snippet items(items)}
       {#each items as comment (comment.id)}
         <CommentThreadCard
@@ -38,6 +45,7 @@
           {setReplying}
           {registerDraft}
           {...props}
+          scrollContainerClass={isStage ? STAGE_SCROLL_CLASS : THREAD_LIST_CLASS}
           isReplying={isReplyingTo($activeComment, comment.id)}
           shouldScrollIntoView={comment.id === source?.id}
           showReplies={comment.id === source?.id && source.showReplies}
@@ -54,6 +62,12 @@
     position: relative;
 
     padding: var(--ni-4);
+
+    &[data-stage="true"] {
+      overflow-y: visible;
+      overscroll-behavior: auto;
+      padding: 0;
+    }
 
     :global(.trakt-paginated-list) {
       display: flex;
