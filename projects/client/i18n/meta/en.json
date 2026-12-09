@@ -18200,6 +18200,14 @@
       "default": "Couldn't copy the link. Please try again.",
       "description": "Error toast shown when the Share button fails to copy a link to the clipboard."
     },
+    "preview_feature_description_share_everywhere": {
+      "default": "Adds Share and Manage lists to the menu on every movie, show, season and episode, and a Share button to the Now playing toast. Lists can be shared by anyone who can see them.",
+      "description": "Description of the Share everywhere preview feature."
+    },
+    "preview_feature_title_share_everywhere": {
+      "default": "Share everywhere",
+      "description": "Product feature name for the preview feature that adds Share and Manage lists to every title menu."
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."

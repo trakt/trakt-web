@@ -8,6 +8,7 @@
   import type { MovieEntry } from "$lib/requests/models/MovieEntry";
   import type { ShowEntry } from "$lib/requests/models/ShowEntry";
   import MarkAsWatchedAction from "$lib/sections/media-actions/mark-as-watched/MarkAsWatchedAction.svelte";
+  import CoreMenuActions from "$lib/sections/media-actions/share/CoreMenuActions.svelte";
   import WatchlistAction from "$lib/sections/media-actions/watchlist/WatchlistAction.svelte";
   import type { Snippet } from "svelte";
   import { useLargeScreenCards } from "$lib/features/large-screen-cards/useLargeScreenCards.ts";
@@ -78,6 +79,12 @@
     {...markAsWatchedTarget}
   />
   <WatchlistAction {...commonActionProps} type={entry.type} media={entry} />
+  <CoreMenuActions
+    title={entry.title}
+    source="start-watching-menu"
+    listTarget={{ type: entry.type, media: entry }}
+    shareTarget={{ type: entry.type, slug: entry.slug }}
+  />
 {/snippet}
 
 {#snippet metaTags(hasDuration: boolean, hasRecommendedBy: boolean)}

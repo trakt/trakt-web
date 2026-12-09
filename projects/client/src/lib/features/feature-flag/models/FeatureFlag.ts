@@ -13,4 +13,5 @@ export enum FeatureFlag {
   BrowseByGenre = 'browse-by-genre',
   PosterHoverVeil = 'poster-hover-veil',
   PosterHoverActions = 'poster-hover-actions',
+  ShareEverywhere = 'share-everywhere',
 }

@@ -9,6 +9,8 @@
   import DropAction from "$lib/sections/media-actions/drop/DropAction.svelte";
   import { useIsDropped } from "$lib/sections/media-actions/drop/useIsDropped";
   import MarkAsWatchedAction from "$lib/sections/media-actions/mark-as-watched/MarkAsWatchedAction.svelte";
+  import CoreMenuActions from "$lib/sections/media-actions/share/CoreMenuActions.svelte";
+  import { episodeMetaInfo } from "$lib/utils/intl/episodeMetaInfo";
   import { hasAired } from "$lib/utils/media/hasAired";
   import type { Snippet } from "svelte";
   import type { CalendarItem } from "./_internal/useCalendar";
@@ -54,6 +56,19 @@
               mode="hybrid"
             />
           {/if}
+
+          <CoreMenuActions
+            title={item.title}
+            metaInfo={episodeMetaInfo(item, item.show.title)}
+            source={`${source}-menu`}
+            listTarget={{ type: "episode", media: item }}
+            shareTarget={{
+              type: "episode",
+              showSlug: item.show.slug,
+              season: item.season,
+              episode: item.number,
+            }}
+          />
 
           {#if !$isDropped}
             <DropAction

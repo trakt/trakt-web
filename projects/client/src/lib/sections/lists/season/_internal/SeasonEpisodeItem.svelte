@@ -22,6 +22,7 @@
   import { countSkippedEpisodes } from "$lib/sections/media-actions/mark-as-watched/_internal/watch-until-here/countSkippedEpisodes.ts";
   import { useWatchUntilHereEpisodes } from "$lib/sections/media-actions/mark-as-watched/_internal/watch-until-here/useWatchUntilHereEpisodes.ts";
   import { useMarkAsWatched } from "$lib/sections/media-actions/mark-as-watched/useMarkAsWatched";
+  import ShareAction from "$lib/sections/media-actions/share/ShareAction.svelte";
   import { scrollActiveItemIntoView } from "$lib/utils/actions/scrollActiveItemIntoView";
   import { episodeMetaInfo } from "$lib/utils/intl/episodeMetaInfo";
   import { onDestroy } from "svelte";
@@ -185,6 +186,16 @@
           title: episode.title,
           metaInfo: listMetaInfo,
         })}
+    />
+    <ShareAction
+      title={episode.title}
+      source="episode-rail-menu"
+      target={{
+        type: "episode",
+        showSlug: show.slug,
+        season: episode.season,
+        episode: episode.number,
+      }}
     />
   </RenderFor>
 {/snippet}

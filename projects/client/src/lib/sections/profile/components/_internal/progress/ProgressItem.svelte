@@ -8,6 +8,7 @@
   import DropAction from "$lib/sections/media-actions/drop/DropAction.svelte";
   import { useIsDropped } from "$lib/sections/media-actions/drop/useIsDropped";
   import MarkAsWatchedAction from "$lib/sections/media-actions/mark-as-watched/MarkAsWatchedAction.svelte";
+  import CoreMenuActions from "$lib/sections/media-actions/share/CoreMenuActions.svelte";
   import type { Snippet } from "svelte";
 
   type ProgressItemProps = {
@@ -39,6 +40,12 @@
       type="show"
       title={entry.show.title}
       media={entry.show}
+    />
+    <CoreMenuActions
+      title={entry.show.title}
+      source="progress-menu"
+      listTarget={{ type: "show", media: entry.show }}
+      shareTarget={{ type: "show", slug: entry.show.slug }}
     />
     {#if !$isDropped}
       <DropAction

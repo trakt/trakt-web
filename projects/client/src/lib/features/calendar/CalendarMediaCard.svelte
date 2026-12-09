@@ -12,6 +12,7 @@
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import type { MediaCardProps } from "$lib/sections/lists/components/models/MediaCardProps";
   import MarkAsWatchedAction from "$lib/sections/media-actions/mark-as-watched/MarkAsWatchedAction.svelte";
+  import CoreMenuActions from "$lib/sections/media-actions/share/CoreMenuActions.svelte";
   import WatchlistAction from "$lib/sections/media-actions/watchlist/WatchlistAction.svelte";
   import { toTranslatedType } from "$lib/utils/formatting/string/toTranslatedType";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
@@ -50,17 +51,23 @@
   {#if externalPopupActions}
     {@render externalPopupActions()}
   {:else}
+    <MarkAsWatchedAction
+      style="dropdown-item"
+      title={media.title}
+      type={media.type}
+      {media}
+    />
     <WatchlistAction
       style="dropdown-item"
       title={media.title}
       type={media.type}
       {media}
     />
-    <MarkAsWatchedAction
-      style="dropdown-item"
+    <CoreMenuActions
       title={media.title}
-      type={media.type}
-      {media}
+      source={`${source}-menu`}
+      listTarget={{ type: media.type, media }}
+      shareTarget={{ type: media.type, slug: media.slug }}
     />
   {/if}
 {/snippet}

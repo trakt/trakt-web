@@ -3,6 +3,7 @@
   import ListAction from "$lib/sections/components/lists-drawer/ListAction.svelte";
   import { manageListsDrawerStore } from "$lib/sections/components/lists-drawer/manageListsDrawerStore";
   import MarkAsWatchedAction from "$lib/sections/media-actions/mark-as-watched/MarkAsWatchedAction.svelte";
+  import ShareAction from "$lib/sections/media-actions/share/ShareAction.svelte";
   import type { SeasonActionsProps } from "./SeasonActionsProps.ts";
 
   const {
@@ -31,4 +32,10 @@
   {title}
   onClick={() =>
     manageListsDrawerStore.open({ target, title, metaInfo: show.title })}
+/>
+
+<ShareAction
+  {title}
+  source="season-menu"
+  target={{ type: "season", showSlug: show.slug, season: season.number }}
 />

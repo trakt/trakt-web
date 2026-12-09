@@ -5,7 +5,10 @@
   import { manageListsDrawerStore } from "$lib/sections/components/lists-drawer/manageListsDrawerStore";
   import ListAction from "$lib/sections/components/lists-drawer/ListAction.svelte";
   import MarkAsWatchedAction from "$lib/sections/media-actions/mark-as-watched/MarkAsWatchedAction.svelte";
+  import ShareAction from "$lib/sections/media-actions/share/ShareAction.svelte";
+  import type { ShareTarget } from "$lib/sections/media-actions/share/ShareTarget";
   import WatchlistAction from "$lib/sections/media-actions/watchlist/WatchlistAction.svelte";
+  import { episodeMetaInfo } from "$lib/utils/intl/episodeMetaInfo";
   import { hasAired } from "$lib/utils/media/hasAired";
   import CalendarItem from "./CalendarItem.svelte";
 
@@ -19,22 +22,29 @@
     variant = "default",
   }: ReleasesCalendarItemProps = $props();
 
-  const listTarget = $derived("show" in item ? item.show : item);
-  const target = $derived<ListTarget>({
-    type: listTarget.type,
-    media: listTarget,
-  });
+  const watchlistMedia = $derived("show" in item ? item.show : item);
+  const target = $derived<ListTarget>(
+    "show" in item
+      ? { type: "episode", media: item }
+      : { type: item.type, media: item },
+  );
+  const listMetaInfo = $derived(
+    "show" in item ? episodeMetaInfo(item, item.show.title) : item.title,
+  );
+  const shareTarget = $derived<ShareTarget>(
+    "show" in item
+      ? {
+          type: "episode",
+          showSlug: item.show.slug,
+          season: item.season,
+          episode: item.number,
+        }
+      : { type: item.type, slug: item.slug },
+  );
 </script>
 
 {#snippet popupActions()}
   <RenderFor audience="authenticated">
-    <WatchlistAction
-      style="dropdown-item"
-      title={listTarget.title}
-      type={listTarget.type}
-      media={listTarget}
-    />
-
     {#if hasAired(item)}
       {#if "show" in item}
         <MarkAsWatchedAction
@@ -55,16 +65,29 @@
       {/if}
     {/if}
 
+    <WatchlistAction
+      style="dropdown-item"
+      title={watchlistMedia.title}
+      type={watchlistMedia.type}
+      media={watchlistMedia}
+    />
+
     <ListAction
       style="dropdown-item"
       {target}
-      title={listTarget.title}
+      title={item.title}
       onClick={() =>
         manageListsDrawerStore.open({
           target,
-          title: listTarget.title,
-          metaInfo: listTarget.title,
+          title: item.title,
+          metaInfo: listMetaInfo,
         })}
+    />
+
+    <ShareAction
+      target={shareTarget}
+      title={item.title}
+      source="releases-menu"
     />
   </RenderFor>
 {/snippet}

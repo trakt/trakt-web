@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { MovieProgressEntry } from "$lib/requests/models/MovieProgressEntry";
   import DropAction from "$lib/sections/media-actions/drop/DropAction.svelte";
+  import CoreMenuActions from "$lib/sections/media-actions/share/CoreMenuActions.svelte";
   import MediaItem from "../../components/MediaItem.svelte";
   import MarkAsCompletedAction from "./MarkAsCompletedAction.svelte";
   import UpNextMovieSwipe from "./UpNextMovieSwipe.svelte";
@@ -27,6 +28,13 @@
 
 {#snippet popupActions()}
   <MarkAsCompletedAction style="dropdown-item" media={movie} {playbackId} />
+
+  <CoreMenuActions
+    title={movie.title}
+    source="up-next-menu"
+    listTarget={{ type: "movie", media: movie }}
+    shareTarget={{ type: "movie", slug: movie.slug }}
+  />
 
   <DropAction
     style="dropdown-item"

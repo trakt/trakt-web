@@ -8,6 +8,7 @@
   import ListAction from "$lib/sections/components/lists-drawer/ListAction.svelte";
   import { manageListsDrawerStore } from "$lib/sections/components/lists-drawer/manageListsDrawerStore";
   import MarkAsWatchedAction from "$lib/sections/media-actions/mark-as-watched/MarkAsWatchedAction.svelte";
+  import ShareAction from "$lib/sections/media-actions/share/ShareAction.svelte";
   import WatchlistAction from "$lib/sections/media-actions/watchlist/WatchlistAction.svelte";
 
   type DefaultMediaPopupActionsProps = {
@@ -17,13 +18,13 @@
   const { media }: DefaultMediaPopupActionsProps = $props();
 </script>
 
-<WatchlistAction
+<MarkAsWatchedAction
   style="dropdown-item"
   title={media.title}
   type={media.type}
   {media}
 />
-<MarkAsWatchedAction
+<WatchlistAction
   style="dropdown-item"
   title={media.title}
   type={media.type}
@@ -39,6 +40,11 @@
       title: media.title,
       metaInfo: media.title,
     })}
+/>
+<ShareAction
+  target={{ type: media.type, slug: media.slug }}
+  title={media.title}
+  source="card-menu"
 />
 <RenderFor audience="authenticated">
   <DropdownItem

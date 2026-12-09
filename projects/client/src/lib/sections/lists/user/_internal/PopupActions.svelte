@@ -7,6 +7,8 @@
   import ListAction from "$lib/sections/components/lists-drawer/ListAction.svelte";
   import { manageListsDrawerStore } from "$lib/sections/components/lists-drawer/manageListsDrawerStore";
   import MarkAsWatchedAction from "$lib/sections/media-actions/mark-as-watched/MarkAsWatchedAction.svelte";
+  import CoreMenuActions from "$lib/sections/media-actions/share/CoreMenuActions.svelte";
+  import ShareAction from "$lib/sections/media-actions/share/ShareAction.svelte";
   import WatchlistAction from "$lib/sections/media-actions/watchlist/WatchlistAction.svelte";
   import { episodeNumberLabel } from "$lib/utils/intl/episodeNumberLabel";
   import { seasonLabel } from "$lib/utils/intl/seasonLabel";
@@ -53,8 +55,35 @@
 </script>
 
 <RenderFor audience="authenticated">
-  {#if isMyList && target}
-    <RemoveFromListAction {list} {target} />
+  {#if target && listedItem.type === "episode"}
+    <MarkAsWatchedAction
+      style="dropdown-item"
+      type="episode"
+      title={target.title}
+      media={listedItem.entry.episode}
+      show={listedItem.entry.show}
+    />
+  {/if}
+
+  {#if listedItem.type === "movie" || listedItem.type === "show"}
+    <MarkAsWatchedAction
+      style="dropdown-item"
+      title={listedItem.entry.title}
+      type={listedItem.entry.type}
+      media={listedItem.entry}
+    />
+    <WatchlistAction
+      style="dropdown-item"
+      title={listedItem.entry.title}
+      type={listedItem.entry.type}
+      media={listedItem.entry}
+    />
+    <CoreMenuActions
+      title={listedItem.entry.title}
+      source="list-item-menu"
+      listTarget={{ type: listedItem.entry.type, media: listedItem.entry }}
+      shareTarget={{ type: listedItem.entry.type, slug: listedItem.entry.slug }}
+    />
   {/if}
 
   {#if target && (listedItem.type === "season" || listedItem.type === "episode")}
@@ -68,27 +97,31 @@
   {/if}
 
   {#if target && listedItem.type === "episode"}
-    <MarkAsWatchedAction
-      style="dropdown-item"
-      type="episode"
+    <ShareAction
       title={target.title}
-      media={listedItem.entry.episode}
-      show={listedItem.entry.show}
+      source="list-item-menu"
+      target={{
+        type: "episode",
+        showSlug: listedItem.entry.show.slug,
+        season: listedItem.entry.episode.season,
+        episode: listedItem.entry.episode.number,
+      }}
     />
   {/if}
 
-  {#if listedItem.type === "movie" || listedItem.type === "show"}
-    <WatchlistAction
-      style="dropdown-item"
-      title={listedItem.entry.title}
-      type={listedItem.entry.type}
-      media={listedItem.entry}
+  {#if target && listedItem.type === "season"}
+    <ShareAction
+      title={target.title}
+      source="list-item-menu"
+      target={{
+        type: "season",
+        showSlug: listedItem.entry.show.slug,
+        season: listedItem.entry.season.number,
+      }}
     />
-    <MarkAsWatchedAction
-      style="dropdown-item"
-      title={listedItem.entry.title}
-      type={listedItem.entry.type}
-      media={listedItem.entry}
-    />
+  {/if}
+
+  {#if isMyList && target}
+    <RemoveFromListAction {list} {target} />
   {/if}
 </RenderFor>

@@ -10,6 +10,8 @@
   import { of } from "rxjs";
   import DropAction from "$lib/sections/media-actions/drop/DropAction.svelte";
   import MarkAsWatchedAction from "$lib/sections/media-actions/mark-as-watched/MarkAsWatchedAction.svelte";
+  import CoreMenuActions from "$lib/sections/media-actions/share/CoreMenuActions.svelte";
+  import { episodeMetaInfo } from "$lib/utils/intl/episodeMetaInfo";
   import EpisodeItem from "../../components/EpisodeItem.svelte";
   import ContinueWatchingCard from "./ContinueWatchingCard.svelte";
   import MovieProgressItem from "./MovieProgressItem.svelte";
@@ -58,11 +60,17 @@
         media={props.episode}
       />
 
-      <DropAction
-        style="dropdown-item"
-        title={props.show.title}
-        id={props.show.id}
-        type="show"
+      <CoreMenuActions
+        title={$spoilerFreeTitle}
+        metaInfo={episodeMetaInfo(props.episode, props.show.title)}
+        source="up-next-menu"
+        listTarget={{ type: "episode", media: props.episode }}
+        shareTarget={{
+          type: "episode",
+          showSlug: props.show.slug,
+          season: props.episode.season,
+          episode: props.episode.number,
+        }}
       />
 
       {#if props.status === "hidden"}
@@ -72,6 +80,13 @@
           id={props.show.id}
         />
       {/if}
+
+      <DropAction
+        style="dropdown-item"
+        title={props.show.title}
+        id={props.show.id}
+        type="show"
+      />
     </RenderFor>
   {/snippet}
 
