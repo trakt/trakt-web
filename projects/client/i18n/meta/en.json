@@ -13504,6 +13504,74 @@
       "default": "Your #1 was no secret. Tap the poster you think came next.",
       "description": "Year in Review 2026 guess scene: line under the headline. #1 is the user's most played title of the year, already shown in the intro."
     },
+    "yir_2026_scene_milestones_short": {
+      "default": "{count} short of {target}",
+      "description": "Year in Review 2026 milestones scene, for a year that is over: how many plays the year ended short of the next milestone, like 149 short of 500."
+    },
+    "yir_2026_report_fastest_days": {
+      "default": "days",
+      "description": "Year in Review 2026 report, fastest finish tile: plural unit after the big number of days it took to finish a season."
+    },
+    "yir_2026_report_fastest_day": {
+      "default": "day",
+      "description": "Year in Review 2026 report, fastest finish tile: singular unit after the big number of days it took to finish a season."
+    },
+    "yir_2026_scene_milestones_final": {
+      "default": "Final count",
+      "description": "Year in Review 2026 milestones scene: small label above the user's play count for a year that is over."
+    },
+    "yir_2026_scene_milestones_today": {
+      "default": "Today · {count}",
+      "description": "Year in Review 2026 milestones scene: marker on the January to December track at today's date. {count} is the user's plays so far, like 363."
+    },
+    "yir_2026_report_milestones_season": {
+      "default": "Season {number}",
+      "description": "Year in Review 2026 report, Extended Cut tiles (VIP only): small label on a milestone row when the play was an episode. {number} is the season number."
+    },
+    "yir_2026_scene_milestones_pace_day": {
+      "default": "About {count} a day gets you there by {date}.",
+      "description": "Year in Review 2026 milestones scene: plays a day needed to reach the next milestone by the end of the year. {count} is a number like 3, {date} the year's last day like Dec 31."
+    },
+    "yir_2026_report_milestones_ordinal": {
+      "default": "No. {number}",
+      "description": "Year in Review 2026 report, Extended Cut tiles (VIP only): label on a milestone row: the position of that play among all plays of the year, e.g. 'No. 100'. {number} is a formatted number."
+    },
+    "yir_2026_scene_milestones_now": {
+      "default": "Where you stand",
+      "description": "Year in Review 2026 milestones scene: small label above the user's play count so far this year."
+    },
+    "yir_2026_scene_milestones_title": {
+      "default": "{count} plays by {date}",
+      "description": "Year in Review 2026 milestones scene headline (VIP only). {count} is the biggest round number of plays the user reached this year, e.g. 1,000; {date} is the short date they reached it, e.g. 9 Sep."
+    },
+    "yir_2026_scene_milestones_to_go": {
+      "default": "{count} to go to {target}",
+      "description": "Year in Review 2026 milestones scene: plays left before the next milestone. {count} is the plays left, {target} the milestone, like 137 to go to 500."
+    },
+    "yir_2026_scene_milestones_pace_date": {
+      "default": "At your pace, you get there around {date}.",
+      "description": "Year in Review 2026 milestones scene: when the user's average plays a day so far reach the next milestone. {date} is a short date like Dec 12."
+    },
+    "yir_2026_scene_milestones_since": {
+      "default": "+{count} since {milestone}",
+      "description": "Year in Review 2026 milestones scene: plays since the last milestone reached, shown as a key next to the hatched part of the progress bar. {count} like 113, {milestone} like 250."
+    },
+    "yir_2026_scene_milestones_pace_week": {
+      "default": "About {count} a week gets you there by {date}.",
+      "description": "Year in Review 2026 milestones scene: plays a week needed to reach the next milestone by the end of the year. {count} is a number like 6, {date} the year's last day like Dec 31."
+    },
+    "yir_2026_scene_milestones_cleared": {
+      "default": "Past every milestone on the board.",
+      "description": "Year in Review 2026 milestones scene: shown when the user's plays are past the biggest milestone (5,000)."
+    },
+    "yir_2026_scene_milestones_lead": {
+      "default": "Play {count} was {title}, {days} into the year.",
+      "description": "Year in Review 2026 milestones scene line under the headline. {count} is the round number, e.g. 1,000; {title} the show or movie of that play; {days} a number plus unit, e.g. 252 days."
+    },
+    "yir_2026_report_milestones_kicker": {
+      "default": "Milestones",
+      "description": "Year in Review 2026 report, Extended Cut tiles (VIP only): kicker on the tile that lists the plays that hit round numbers (1st, 100th, 250th...) of the year. Own profile only."
+    },
     "preview_feature_title_vip_veteran": {
       "default": "VIP veteran status",
       "description": "Product feature name for the preview feature that marks members who have kept VIP without a break for years."
