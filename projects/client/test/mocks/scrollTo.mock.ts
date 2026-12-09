@@ -5,3 +5,9 @@ Object.defineProperty(window, 'scrollTo', {
   writable: true,
   configurable: true,
 });
+
+Object.defineProperty(Element.prototype, 'scrollTo', {
+  value: vi.fn(),
+  writable: true,
+  configurable: true,
+});

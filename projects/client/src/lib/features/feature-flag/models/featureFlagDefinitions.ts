@@ -148,4 +148,11 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
     description: () => m.preview_feature_description_many_faces(),
     audience: 'director',
   },
+  [FeatureFlag.StageSheet]: {
+    icon: CoverImageIcon,
+    title: () => m.preview_feature_title_stage_sheet(),
+    addedAt: new Date('2026-11-16'),
+    description: () => m.preview_feature_description_stage_sheet(),
+    audience: 'director',
+  },
 };

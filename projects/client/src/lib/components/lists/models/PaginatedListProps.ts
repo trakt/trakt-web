@@ -6,5 +6,5 @@ export type PaginatedListProps<T extends { key: string }, M> = {
   useList: PaginatableStore<T, M>;
   type: M;
   items: Snippet<[T[], boolean]>;
-  target?: 'default' | 'parent';
+  target?: 'default' | 'parent' | 'scroller';
 } & FilterParams;

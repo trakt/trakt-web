@@ -18346,6 +18346,16 @@
       "description": "Name of a preview feature: on the page of an actor who has died, their photo becomes a hand of the characters they played.",
       "exclude": ["android", "ios"]
     },
+    "preview_feature_title_stage_sheet": {
+      "default": "Stage sheet",
+      "description": "Name of a preview feature: trivia, progress, reviews, insights and the cast open as a wide centred sheet on desktop instead of a side drawer.",
+      "exclude": ["android", "ios"]
+    },
+    "preview_feature_description_stage_sheet": {
+      "default": "Trivia, progress, reviews, insights and the cast open as a wide centred sheet on desktop instead of a side drawer.",
+      "description": "Description of the stage sheet preview feature.",
+      "exclude": ["android", "ios"]
+    },
     "preview_feature_title_people_header_masthead": {
       "default": "Masthead person header",
       "description": "Product feature name for the masthead people header preview feature."

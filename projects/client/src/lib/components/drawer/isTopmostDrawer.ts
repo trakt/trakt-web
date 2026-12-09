@@ -1,4 +1,4 @@
-const DRAWER_SELECTOR = '.trakt-drawer';
+const DRAWER_SELECTOR = '.trakt-drawer, .trakt-stage-sheet';
 
 const zIndexOf = (drawer: HTMLElement) =>
   Number.parseInt(getComputedStyle(drawer).zIndex, 10) || 0;

@@ -2,6 +2,7 @@
   import LoadingIndicator from "$lib/components/icons/LoadingIndicator.svelte";
   import { useLazyLoader } from "$lib/sections/lists/drilldown/_internal/useLazyLoader";
   import { DEFAULT_DRILL_SIZE } from "$lib/utils/constants";
+  import { resolveScrollTarget } from "./_internal/resolveScrollTarget";
   import type { PaginatedListProps } from "./models/PaginatedListProps";
 
   const {
@@ -30,7 +31,7 @@
 
   let listElement = $state<HTMLDivElement | null>(null);
   const parentElement = $derived<HTMLElement | Nil>(
-    target === "parent" ? listElement?.parentElement : null,
+    resolveScrollTarget({ target, element: listElement }),
   );
 
   const { observeDimension } = $derived(

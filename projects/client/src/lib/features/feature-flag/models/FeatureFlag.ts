@@ -15,4 +15,5 @@ export enum FeatureFlag {
   SummaryGlanceStrip = 'summary-glance-strip',
   PosterGradientBackdrop = 'poster-gradient-backdrop',
   ManyFaces = 'many-faces',
+  StageSheet = 'stage-sheet',
 }
