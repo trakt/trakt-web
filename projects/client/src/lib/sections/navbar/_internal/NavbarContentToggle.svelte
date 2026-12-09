@@ -11,11 +11,16 @@
   import SearchInput from "$lib/features/search/SearchInput.svelte";
   import { searchModeOptions } from "$lib/features/search/searchModeOptions.ts";
   import { useSearchMode } from "$lib/features/search/useSearchMode";
+  import { withContentCounts } from "$lib/sections/discover/withContentCounts.ts";
   import { buildParamString } from "$lib/utils/url/buildParamString";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
+  import type { ContentCounts } from "../models/ContentCounts.ts";
   import type { ContentToggleSurface } from "./ContentToggleSurface.ts";
 
-  const { surface }: { surface: ContentToggleSurface } = $props();
+  const {
+    surface,
+    counts,
+  }: { surface: ContentToggleSurface; counts?: ContentCounts } = $props();
 
   const {
     mode: discoverMode,
@@ -38,7 +43,7 @@
     }
 
     return [
-      ...discoverModeOptions(discoverOptions),
+      ...withContentCounts(discoverModeOptions(discoverOptions), counts),
       ...searchModeOptions()
         .filter(({ value }) => value === "people" || value === "lists")
         .map((option) => ({

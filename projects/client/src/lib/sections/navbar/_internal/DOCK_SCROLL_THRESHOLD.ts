@@ -1,0 +1,1 @@
+export const DOCK_SCROLL_THRESHOLD = 40;

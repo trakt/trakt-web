@@ -69,6 +69,7 @@
   id={`smart-list-preview-${target}-${type}`}
   {title}
   {type}
+  hasPageHeader={false}
   {actions}
   useList={(params) =>
     usePaginatedListQuery(

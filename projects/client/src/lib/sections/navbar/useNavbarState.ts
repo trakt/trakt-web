@@ -11,6 +11,8 @@ import type { ListTarget } from '$lib/sections/smart-lists/models/ListTarget.ts'
 import type { NavbarEntry } from './models/NavbarEntry.ts';
 import type { NavbarHeaderState } from './models/NavbarHeaderState.ts';
 import type { ContentToggleSurface } from './_internal/ContentToggleSurface.ts';
+import type { ContentCounts } from './models/ContentCounts.ts';
+import type { SeeAllHeaderVariant } from './models/SeeAllHeaderVariant.ts';
 
 export type NavbarMode = 'full' | 'minimal' | 'hidden';
 
@@ -18,6 +20,8 @@ type NavbarState = {
   actions: Snippet | undefined;
   contextualActions: Snippet | undefined;
   contentToggle: ContentToggleSurface | Nil;
+  contentCounts?: ContentCounts;
+  pageHeader: SeeAllHeaderVariant | null;
   hasFilters: boolean;
   showFilters: boolean;
   smartListTarget: ListTarget | Nil;
@@ -46,6 +50,8 @@ const initialNavbarState: NavbarState = {
   actions: undefined,
   contextualActions: undefined,
   contentToggle: undefined,
+  contentCounts: undefined,
+  pageHeader: null,
   hasFilters: false,
   showFilters: true,
   smartListTarget: undefined,

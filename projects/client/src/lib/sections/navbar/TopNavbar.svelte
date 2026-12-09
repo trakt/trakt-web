@@ -4,9 +4,14 @@
   import { useEditMode } from "$lib/features/edit-mode/useEditMode";
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import { trackWindowScroll } from "$lib/utils/actions/trackWindowScroll";
+  import { useIsWindowScrolled } from "$lib/utils/scroll/useIsWindowScrolled.ts";
   import DiscoverToggles from "$lib/sections/discover/DiscoverToggles.svelte";
+  import { DOCK_SCROLL_THRESHOLD } from "./_internal/DOCK_SCROLL_THRESHOLD.ts";
+  import NavbarDockedActions from "./_internal/NavbarDockedActions.svelte";
+  import NavbarDockedHeader from "./_internal/NavbarDockedHeader.svelte";
   import NavbarEntryStack from "./_internal/NavbarEntryStack.svelte";
   import NavbarHeader from "./_internal/NavbarHeader.svelte";
+  import { toDockedHeaderPlan } from "./_internal/toDockedHeaderPlan.ts";
   import FilterButton from "./components/filter/FilterButton.svelte";
   import GetVIPLink from "./components/GetVIPLink.svelte";
   import JoinTraktButton from "./components/JoinTraktButton.svelte";
@@ -15,6 +20,12 @@
   const { state: navbarState } = useNavbarState();
 
   const { isEditMode } = useEditMode();
+
+  const isScrolled = useIsWindowScrolled(DOCK_SCROLL_THRESHOLD);
+  const hasPageHeader = $derived($navbarState.pageHeader);
+  const dockedPlan = $derived(
+    toDockedHeaderPlan({ variant: $navbarState.pageHeader, isScrolled: $isScrolled }),
+  );
 </script>
 
 {#if $navbarState.mode !== "hidden" || $isEditMode}
@@ -23,14 +34,22 @@
       class="trakt-navbar"
       class:is-hidden={$navbarState.mode === "minimal" && !$isEditMode}
       class:is-edit-mode={$isEditMode}
+      class:is-docked={hasPageHeader && $isScrolled}
       use:trackWindowScroll={"trakt-navbar-scroll"}
     >
       <div class="trakt-navbar-left">
-        <NavbarHeader />
+        {#if !hasPageHeader}
+          <NavbarHeader />
+        {:else if dockedPlan.header !== "none"}
+          <NavbarDockedHeader
+            mode={dockedPlan.header}
+            showPills={$navbarState.pageHeader === "row"}
+          />
+        {/if}
         {#if $isEditMode}
           <EditModeBar />
         {:else}
-          {#if $navbarState.contentToggle === "discover"}
+          {#if $navbarState.contentToggle === "discover" && !hasPageHeader}
             <DiscoverToggles />
           {/if}
           {@render $navbarState.actions?.()}
@@ -49,12 +68,16 @@
           {#if !$isEditMode}
             {@render $navbarState.entryLeadingActions?.()}
             <NavbarEntryStack />
-            {@render $navbarState.headerActions?.()}
-            {#if $navbarState.showFilters}
-              <FilterButton
-                isDisabled={!$navbarState.hasFilters}
-                smartListTarget={$navbarState.smartListTarget}
-              />
+            {#if !hasPageHeader}
+              {@render $navbarState.headerActions?.()}
+              {#if $navbarState.showFilters}
+                <FilterButton
+                  isDisabled={!$navbarState.hasFilters}
+                  smartListTarget={$navbarState.smartListTarget}
+                />
+              {/if}
+            {:else if dockedPlan.hasActions}
+              <NavbarDockedActions />
             {/if}
           {/if}
         </RenderFor>
@@ -129,6 +152,16 @@
     &:global(.trakt-navbar-scroll) {
       background-color: var(--color-background-navbar);
       box-shadow: var(--shadow-navbar);
+    }
+
+    &.is-docked {
+      background-color: color-mix(
+        in srgb,
+        var(--color-background) 85%,
+        transparent
+      );
+      border-block-end: var(--border-thickness-xxs) solid var(--color-border);
+      backdrop-filter: blur(var(--ni-20));
     }
 
     &.is-hidden {

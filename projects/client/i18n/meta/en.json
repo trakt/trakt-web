@@ -19111,6 +19111,14 @@
       "default": "next one {when}",
       "description": "Appended to the season progress detail while behind; {when} is a relative day such as tomorrow or next Friday."
     },
+    "preview_feature_title_see_all_3": {
+      "default": "See-all pages 3.0",
+      "description": "Product feature name for the preview feature that gives Watchlist, Favorites, lists, Trending and the other see-all pages the 3.0 header, titled cards and list mastheads."
+    },
+    "preview_feature_description_see_all_3": {
+      "default": "See-all pages get the 3.0 header, titles under every poster, and lists get a proper masthead.",
+      "description": "Description of the see-all pages 3.0 preview feature."
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."

@@ -31,6 +31,7 @@
   id={`smart-list-draft-${listId}`}
   {title}
   {type}
+  hasPageHeader={false}
   {actions}
   useList={(params) =>
     usePaginatedListQuery(

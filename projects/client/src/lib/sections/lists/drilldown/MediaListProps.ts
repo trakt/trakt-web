@@ -29,6 +29,9 @@ export type DrilledMediaListProps<T, M> = Omit<
   useList: PaginatableStore<T, M>;
   actions?: Snippet<[]>;
   listActions?: Snippet;
+  /** Replaces the page title in the in-page header row only. */
+  headerLabel?: string;
+  hasPageHeader?: boolean;
   groupBy?: (item: T) => string;
   groupHeader?: Snippet<[string]>;
 };

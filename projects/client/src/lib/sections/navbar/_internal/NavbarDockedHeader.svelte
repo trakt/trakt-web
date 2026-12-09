@@ -1,0 +1,97 @@
+<script lang="ts">
+  import ListLabel from "$lib/components/lists/ListLabel.svelte";
+  import DiscoverPills from "$lib/sections/discover/DiscoverPills.svelte";
+  import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
+  import { fade } from "svelte/transition";
+  import { useNavbarState } from "../useNavbarState";
+  import type { DockedHeaderPlan } from "./toDockedHeaderPlan.ts";
+
+  const {
+    mode,
+    showPills,
+  }: { mode: Exclude<DockedHeaderPlan["header"], "none">; showPills: boolean } =
+    $props();
+
+  const { state: navbarState } = useNavbarState();
+
+  const isReducedMotion = useMedia(WellKnownMediaQuery.reducedMotion);
+  const fadeOptions = $derived({ duration: $isReducedMotion ? 0 : 150 });
+  const isTitle = $derived(mode === "title");
+</script>
+
+{#if $navbarState.header?.title}
+  <div class="trakt-navbar-docked-header" in:fade|global={fadeOptions}>
+    <div class="docked-header-title" class:is-title={isTitle}>
+      {#if !showPills}
+        <h1 class="docked-header-page-title ellipsis">
+          {$navbarState.header.title}
+        </h1>
+      {/if}
+      <span class="docked-header-label" aria-hidden="true">
+        <ListLabel title={$navbarState.header.title} />
+      </span>
+    </div>
+    {#if showPills && $navbarState.contentToggle === "discover"}
+      <DiscoverPills counts={$navbarState.contentCounts} />
+    {/if}
+  </div>
+{/if}
+
+<style lang="scss">
+  @use "$style/scss/mixins/index" as *;
+
+  .trakt-navbar-docked-header {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-s);
+    min-width: 0;
+  }
+
+  .docked-header-title {
+    display: grid;
+    align-items: center;
+    min-width: 0;
+  }
+
+  /*
+    Both layers stay in the cell so its width never changes between the title
+    and the label: whatever sits after it does not jump when the bar docks.
+  */
+  .docked-header-page-title,
+  .docked-header-label {
+    grid-area: 1 / 1;
+    transition: opacity var(--transition-increment) ease-in-out;
+  }
+
+  .docked-header-label {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .docked-header-title:not(.is-title) .docked-header-page-title,
+  .docked-header-title.is-title .docked-header-label {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .docked-header-page-title,
+    .docked-header-label {
+      transition: none;
+    }
+  }
+
+  /* Set on the heading itself: the global sheet sizes every bare heading. */
+  .docked-header-page-title {
+    font-size: var(--ni-24);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: var(--tracking-title-document);
+    color: var(--color-text-primary);
+
+    @include for-mobile {
+      font-size: var(--ni-20);
+    }
+  }
+</style>

@@ -3,6 +3,7 @@ import CoverImageIcon from '$lib/components/icons/CoverImageIcon.svelte';
 import CrewIcon from '$lib/components/icons/CrewIcon.svelte';
 import DropIcon from '$lib/components/icons/DropIcon.svelte';
 import EditModeIcon from '$lib/components/icons/EditModeIcon.svelte';
+import GridIcon from '$lib/components/icons/GridIcon.svelte';
 import FastRewindIcon from '$lib/components/icons/FastRewindIcon.svelte';
 import LaurelIcon from '$lib/components/icons/LaurelIcon.svelte';
 import HourglassIcon from '$lib/components/icons/HourglassIcon.svelte';
@@ -146,6 +147,13 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
     title: () => m.preview_feature_title_many_faces(),
     addedAt: new Date('2026-12-04'),
     description: () => m.preview_feature_description_many_faces(),
+    audience: 'director',
+  },
+  [FeatureFlag.SeeAll3]: {
+    icon: GridIcon,
+    title: () => m.preview_feature_title_see_all_3(),
+    addedAt: new Date('2026-11-24'),
+    description: () => m.preview_feature_description_see_all_3(),
     audience: 'director',
   },
 };
