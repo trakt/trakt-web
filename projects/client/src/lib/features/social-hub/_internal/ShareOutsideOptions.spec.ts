@@ -43,6 +43,21 @@ describe('ShareOutsideOptions', () => {
     expect(calls).toEqual(['share', 'close']);
   });
 
+  it('should open WhatsApp with the title and link, then close the sheet', async () => {
+    const open = vi.fn();
+    vi.stubGlobal('open', open);
+    renderComponent(ShareOutsideOptions, { props: { ...props, onClose } });
+
+    await userEvent.click(await screen.findByText('WhatsApp'));
+
+    expect(open).toHaveBeenCalledWith(
+      'https://wa.me/?text=Dune%20https%3A%2F%2Fapp.trakt.tv%2Fmovies%2Fdune-2021%3Fshare%3DXk3mPq2Bf9aQ',
+      '_blank',
+      'noopener',
+    );
+    expect(onClose).toHaveBeenCalledOnce();
+  });
+
   it('should still close the sheet when the native share is dismissed', async () => {
     share.mockRejectedValueOnce(
       Object.assign(new Error('dismissed'), { name: 'AbortError' }),

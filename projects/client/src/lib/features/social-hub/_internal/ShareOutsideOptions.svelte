@@ -2,9 +2,9 @@
   import { browser } from "$app/environment";
   import DropdownGroup from "$lib/components/dropdown/DropdownGroup.svelte";
   import DropdownItem from "$lib/components/dropdown/DropdownItem.svelte";
-  import EmailIcon from "$lib/components/icons/EmailIcon.svelte";
   import LinkIcon from "$lib/components/icons/LinkIcon.svelte";
   import ShareIcon from "$lib/components/icons/ShareIcon.svelte";
+  import WhatsAppIcon from "$lib/components/icons/WhatsAppIcon.svelte";
   import { useShare } from "$lib/components/buttons/share/useShare";
   import { useActionToast } from "$lib/features/action-toast/useActionToast";
   import * as m from "$lib/features/i18n/messages.ts";
@@ -19,7 +19,7 @@
     onClose,
   }: ShareSheetProps & { onClose: () => void } = $props();
 
-  const { share, toLink } = $derived(useShare(source));
+  const { share, shareOnWhatsApp, toLink } = $derived(useShare(source));
   const { notify } = useActionToast();
 
   const isNativeShareAvailable = $derived(
@@ -48,10 +48,8 @@
     }
   };
 
-  const sendEmail = () => {
-    const subject = encodeURIComponent(title);
-    const body = encodeURIComponent(toLink(url));
-    window.location.assign(`mailto:?subject=${subject}&body=${body}`);
+  const sendWhatsApp = () => {
+    shareOnWhatsApp({ title, url });
     onClose();
   };
 </script>
@@ -60,6 +58,13 @@
   <h2 class="small bold secondary">{m.header_share_sheet_share()}</h2>
 
   <DropdownGroup>
+    <DropdownItem onclick={sendWhatsApp}>
+      {m.button_text_share_whatsapp()}
+      {#snippet icon()}
+        <WhatsAppIcon />
+      {/snippet}
+    </DropdownItem>
+
     <DropdownItem onclick={copyLink}>
       {m.button_text_copy_link()}
       {#snippet icon()}
@@ -75,13 +80,6 @@
         {/snippet}
       </DropdownItem>
     {/if}
-
-    <DropdownItem onclick={sendEmail}>
-      {m.button_text_share_email()}
-      {#snippet icon()}
-        <EmailIcon />
-      {/snippet}
-    </DropdownItem>
   </DropdownGroup>
 </section>
 

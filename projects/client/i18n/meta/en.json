@@ -18131,9 +18131,9 @@
       "default": "Share via...",
       "description": "Text of the share menu option that opens the share options of the device."
     },
-    "button_text_share_email": {
-      "default": "Email",
-      "description": "Text of the share menu option that opens an email with the link of the current page."
+    "button_text_share_whatsapp": {
+      "default": "WhatsApp",
+      "description": "Text of the share menu option that opens WhatsApp with the link of the current page."
     }
   }
 }
