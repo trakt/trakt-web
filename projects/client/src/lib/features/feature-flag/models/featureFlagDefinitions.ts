@@ -4,6 +4,7 @@ import FastRewindIcon from '$lib/components/icons/FastRewindIcon.svelte';
 import LaurelIcon from '$lib/components/icons/LaurelIcon.svelte';
 import HourglassIcon from '$lib/components/icons/HourglassIcon.svelte';
 import PeopleIcon from '$lib/components/icons/PeopleIcon.svelte';
+import ProfileIcon from '$lib/components/icons/ProfileIcon.svelte';
 import FriendsIcon from '$lib/components/icons/FriendsIcon.svelte';
 import SparkleIcon from '$lib/components/icons/SparkleIcon.svelte';
 import SparkleStarIcon from '$lib/components/icons/SparkleStarIcon.svelte';
@@ -110,4 +111,12 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
     }),
     audience: 'vip',
   },
+  [FeatureFlag.ProfileHeader]: {
+    icon: ProfileIcon,
+    title: () => m.preview_feature_title_profile_header(),
+    addedAt: new Date('2026-10-08'),
+    description: () => m.preview_feature_description_profile_header(),
+    audience: 'director',
+  },
+
 };

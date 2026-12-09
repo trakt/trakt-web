@@ -18182,6 +18182,23 @@
         }
       }
     },
+    "preview_feature_description_profile_header": {
+      "default": "Puts the member's cover art behind their name and tier, adds a taste match ring on other people's profiles, and gathers the profile stats into one strip where each column opens a drawer.",
+      "description": "Description for the profile header preview feature."
+    },
+    "preview_feature_title_profile_header": {
+      "default": "Profile header",
+      "description": "Product feature name for the preview feature that redesigns the header at the top of a profile page."
+    },
+    "text_profile_vip_since": {
+      "default": "Since {year}",
+      "description": "Kicker next to a member's VIP tier tag on their profile. The year their current unbroken VIP membership started.",
+      "variables": {
+        "year": {
+          "type": "string"
+        }
+      }
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."

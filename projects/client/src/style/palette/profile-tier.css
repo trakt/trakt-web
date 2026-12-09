@@ -1,0 +1,33 @@
+:root {
+  --profile-tier-director-facets: conic-gradient(
+    from 0deg,
+    #5e7f9c 0deg 12.86deg,
+    #a9d3e6 12.86deg 25.71deg,
+    #b9a7d9 25.71deg 38.57deg,
+    #f4faff 38.57deg 51.43deg,
+    #7e9db8 51.43deg 64.29deg,
+    #6f8fab 64.29deg 77.14deg,
+    #8fb0c9 77.14deg 90deg,
+    #eef0ff 90deg 102.86deg,
+    #dceff8 102.86deg 115.71deg,
+    #ffffff 115.71deg 128.57deg,
+    #5e7f9c 128.57deg 141.43deg,
+    #a9d3e6 141.43deg 154.29deg,
+    #b9a7d9 154.29deg 167.14deg,
+    #f4faff 167.14deg 180deg,
+    #7e9db8 180deg 192.86deg,
+    #6f8fab 192.86deg 205.71deg,
+    #8fb0c9 205.71deg 218.57deg,
+    #eef0ff 218.57deg 231.43deg,
+    #dceff8 231.43deg 244.29deg,
+    #ffffff 244.29deg 257.14deg,
+    #5e7f9c 257.14deg 270deg,
+    #a9d3e6 270deg 282.86deg,
+    #b9a7d9 282.86deg 295.71deg,
+    #f4faff 295.71deg 308.57deg,
+    #7e9db8 308.57deg 321.43deg,
+    #6f8fab 321.43deg 334.29deg,
+    #8fb0c9 334.29deg 347.14deg,
+    #eef0ff 347.14deg 360deg
+  );
+}

@@ -886,6 +886,12 @@
   --color-month-review-panel-glow: color-mix(in srgb, var(--purple-200) 55%, transparent);
   --color-month-review-card: var(--shade-10);
   --month-review-ambient-opacity: 0.22;
+
+  // Profile header: the tier kicker blends between its on-dark and on-light
+  // shades (both set per tier on the header), so this share picks the light
+  // one. The fanart is lifted instead of dimmed so the pale scrim stays clean.
+  --profile-tier-kicker-dark-share: 0%;
+  --profile-header-fanart-filter: grayscale(1) brightness(1.18) contrast(0.7);
 }
 
 // Define theme variables for dark mode
@@ -1765,6 +1771,9 @@
   --color-month-review-panel-glow: color-mix(in srgb, var(--purple-700) 55%, transparent);
   --color-month-review-card: var(--shade-930);
   --month-review-ambient-opacity: 0.1;
+
+  --profile-tier-kicker-dark-share: 100%;
+  --profile-header-fanart-filter: grayscale(1) brightness(0.62) contrast(0.78);
 }
 
 // Apply themes to selectors

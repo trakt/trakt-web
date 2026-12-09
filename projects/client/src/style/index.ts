@@ -2,6 +2,7 @@ import './palette/blue.css';
 import './palette/green.css';
 import './palette/user-tier.css';
 import './palette/orange.css';
+import './palette/profile-tier.css';
 import './palette/purple.css';
 import './palette/red.css';
 import './palette/shade.css';

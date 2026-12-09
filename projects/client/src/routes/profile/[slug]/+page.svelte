@@ -2,8 +2,10 @@
   import CoverImageSetter from "$lib/components/background/CoverImageSetter.svelte";
   import { useIsFollowing } from "$lib/features/auth/stores/useIsFollowing.ts";
   import { useIsMe } from "$lib/features/auth/stores/useIsMe.ts";
+  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag.ts";
   import * as m from "$lib/features/i18n/messages.ts";
   import RenderFor from "$lib/guards/RenderFor.svelte";
+  import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
   import TraktPage from "$lib/sections/layout/TraktPage.svelte";
   import NavbarStateSetter from "$lib/sections/navbar/NavbarStateSetter.svelte";
   import PrivateProfile from "$lib/sections/profile/PrivateProfile.svelte";
@@ -48,7 +50,13 @@
   </RenderFor>
 
   {#if !$isLoading && $user}
-    <CoverImageSetter src={$user.cover?.url} type="main" resetOnDestroy />
+    <!-- The new profile header shows the cover inside its own card. -->
+    <RenderForFeature flag={FeatureFlag.ProfileHeader} audience="director">
+      {#snippet enabled()}
+        <CoverImageSetter src={null} type="main" resetOnDestroy />
+      {/snippet}
+      <CoverImageSetter src={$user.cover?.url} type="main" resetOnDestroy />
+    </RenderForFeature>
     {#if isPrivateProfile}
       <PrivateProfile profile={$user} slug={$user.slug ?? ""} />
     {:else if isProfileVisible}

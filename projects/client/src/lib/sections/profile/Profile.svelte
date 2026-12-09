@@ -1,9 +1,11 @@
 <script lang="ts">
   import { useIsMe } from "$lib/features/auth/stores/useIsMe.ts";
   import { useDiscover } from "$lib/features/filters/useDiscover.ts";
+  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag.ts";
   import { m } from "$lib/features/i18n/messages.ts";
   import { useVipVeteran } from "$lib/features/vip-veteran/stores/useVipVeteran.ts";
   import { useVipVeteranMoments } from "$lib/features/vip-veteran/stores/useVipVeteranMoments.ts";
+  import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
   import FavoritesList from "../lists/favorites/FavoritesList.svelte";
   import PersonalHistoryList from "../lists/history/PersonalHistoryList.svelte";
@@ -17,6 +19,7 @@
   import ProfilesList from "./components/ProfilesList.svelte";
   import ProgressList from "./components/ProgressList.svelte";
   import type { DisplayableProfileProps } from "./DisplayableProfileProps.ts";
+  import ProfileHeader from "./header/ProfileHeader.svelte";
   import ProfileDrawer from "./ProfileDrawer.svelte";
   import VipStreakAnniversaryDialog from "./vip-streak/VipStreakAnniversaryDialog.svelte";
   import VipStreakGraceBanner from "./vip-streak/VipStreakGraceBanner.svelte";
@@ -42,9 +45,14 @@
   <VipStreakGraceBanner years={$veteran.years} daysLeft={$graceDaysLeft} />
 {/if}
 
-<ProfileContainer {profile} {slug}>
-  <ProfileDetails {slug} {profile} {promotion} />
-</ProfileContainer>
+<RenderForFeature flag={FeatureFlag.ProfileHeader} audience="director">
+  {#snippet enabled()}
+    <ProfileHeader {profile} {slug} />
+  {/snippet}
+  <ProfileContainer {profile} {slug}>
+    <ProfileDetails {slug} {profile} {promotion} />
+  </ProfileContainer>
+</RenderForFeature>
 
 <FavoritesList {slug} title={m.list_title_favorites()} mode={$mode} />
 
