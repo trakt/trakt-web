@@ -10,11 +10,18 @@ function toBadgeLabel({ isVip, isDirector }: UserProfile) {
   return toVipBadgeLabel({ isDirector });
 }
 
+function toPhotoUrl({ avatar }: UserProfile) {
+  if (avatar.url === avatar.fallback) return null;
+
+  return resolvePosterSource(avatar.url);
+}
+
 export function toShareUser(profile: UserProfile): ShareUser {
   return {
     name: toDisplayableName(profile),
     username: profile.name.full ? profile.username : null,
-    avatarUrl: resolvePosterSource(profile.avatar.url),
+    avatarUrl: toPhotoUrl(profile),
+    avatarFallback: profile.avatar.fallback,
     isVip: profile.isVip,
     badgeLabel: toBadgeLabel(profile),
   };

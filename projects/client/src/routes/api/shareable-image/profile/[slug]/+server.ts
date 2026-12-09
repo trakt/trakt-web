@@ -6,6 +6,7 @@ import type { RequestHandler } from '@sveltejs/kit';
 import { render } from 'svelte/server';
 import { loadImageSources } from '../../_internal/loadImageSources.ts';
 import { respondWithShareImage } from '../../_internal/respondWithShareImage.ts';
+import { withAvatarFallback } from '../../_internal/withAvatarFallback.ts';
 import { toProfileImagePath } from '../_internal/toProfileImagePath.ts';
 import { toProfileShareData } from '../_internal/toProfileShareData.ts';
 
@@ -37,9 +38,8 @@ export const GET: RequestHandler = (event) => {
       };
     },
     prepare: async ({ data: { data }, timing }) => {
-      const { avatarUrl } = data.user;
-      const urls = [avatarUrl, data.coverUrl].filter((url): url is string =>
-        Boolean(url),
+      const urls = [data.user.avatarUrl, data.coverUrl].filter(
+        (url): url is string => Boolean(url),
       );
       const images = await timing.measure('images', () =>
         loadImageSources({ urls, fetch: globalThis.fetch }),
@@ -52,7 +52,7 @@ export const GET: RequestHandler = (event) => {
           data: {
             ...data,
             coverUrl: toLoaded(data.coverUrl),
-            user: { ...data.user, avatarUrl: toLoaded(avatarUrl) },
+            user: withAvatarFallback({ user: data.user, loaded }),
           },
         },
       });

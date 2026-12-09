@@ -1,6 +1,7 @@
 import type { MirShareData } from '$lib/features/share/models/MirShareData.ts';
 import { MEDIA_POSTER_PLACEHOLDER } from '$lib/utils/assets.ts';
 import { isHttpUrl } from '$lib/utils/url/isHttpUrl.ts';
+import { withAvatarFallback } from '../../_internal/withAvatarFallback.ts';
 import { resolvePosterSource } from '../../_internal/resolvePosterSource.ts';
 
 type WithImageFallbacksProps = {
@@ -20,17 +21,9 @@ export function withImageFallbacks({
     posterUrl: toPoster(item.posterUrl),
   });
 
-  const avatarUrl = data.user.avatarUrl;
-
   return {
     ...data,
-    user: {
-      ...data.user,
-      avatarUrl:
-        avatarUrl && isHttpUrl(avatarUrl) && loaded.has(avatarUrl)
-          ? avatarUrl
-          : null,
-    },
+    user: withAvatarFallback({ user: data.user, loaded }),
     firstWatched: data.firstWatched && withPoster(data.firstWatched),
     lastWatched: data.lastWatched && withPoster(data.lastWatched),
     shows: data.shows.map(withPoster),
