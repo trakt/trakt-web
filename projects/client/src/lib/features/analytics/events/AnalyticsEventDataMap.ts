@@ -101,7 +101,7 @@ type DeleteAccountType = {
   action: 'start' | 'confirm' | 'complete' | 'fail';
   exportFirst?: 'yes' | 'no';
 };
-type ShareType = DrilldownType;
+type ShareType = DrilldownType & { method?: 'whatsapp' };
 type CoverImageType = { type: ExtendedMediaType };
 type DiscoverType = SourceType & { mode: DiscoverMode };
 type RecommendedModeType = SourceType & { mode: RecommendedMode };
