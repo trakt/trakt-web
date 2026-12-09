@@ -1,4 +1,5 @@
 <script lang="ts">
+  import * as m from "$lib/features/i18n/messages.ts";
   import type { TieredUser } from "$lib/features/vip-veteran/TieredUser.ts";
   import type { UserProfile } from "$lib/requests/models/UserProfile.ts";
   import ProfileImage from "$lib/sections/profile-banner/ProfileImage.svelte";
@@ -10,6 +11,7 @@
     isEditable,
     isFaceted = false,
     member = null,
+    liveTone = null,
     badge,
   }: {
     name: string;
@@ -19,17 +21,29 @@
     // The member whose tier ring frames the face, while tier rings are on;
     // otherwise the header draws its own ring.
     member?: TieredUser | null;
+    // Set while the member is watching something right now: the ring turns
+    // the live colour, haloed, with a LIVE tag on its bottom edge.
+    liveTone?: "green" | "purple" | null;
     badge?: Snippet;
   } = $props();
+
+  const ringMember = $derived(liveTone ? null : member);
 </script>
 
 <!-- The ring is drawn here, a hairline of space off the photo, so
      ProfileImage's own stroke and glow are switched off (border 0, no VIP). -->
-<div class="trakt-profile-tier-avatar" data-has-ring={member != null}>
-  {#if member == null}
+<div
+  class="trakt-profile-tier-avatar"
+  data-has-ring={ringMember != null}
+  data-live-tone={liveTone}
+>
+  {#if liveTone}
+    <span class="tier-avatar-halo" aria-hidden="true"></span>
+  {/if}
+  {#if ringMember == null}
     <span
       class="tier-avatar-ring"
-      class:is-faceted={isFaceted}
+      class:is-faceted={isFaceted && !liveTone}
       aria-hidden="true"
     ></span>
   {/if}
@@ -38,13 +52,16 @@
       {name}
       src={avatar.url}
       {isEditable}
-      {member}
+      member={ringMember}
       ringMotion="live"
       --image-size="var(--tier-avatar-photo-size)"
       --border-width="0px"
       {badge}
     />
   </span>
+  {#if liveTone}
+    <span class="tier-avatar-live-tag">{m.tag_text_live()}</span>
+  {/if}
 </div>
 
 <style lang="scss">
@@ -106,6 +123,60 @@
     to {
       transform: rotate(360deg);
     }
+  }
+
+  // Live: the ring takes the live colour at 3px with a soft halo, steady
+  // rather than pulsing; the LIVE tag sits on its bottom edge.
+  .trakt-profile-tier-avatar[data-live-tone] {
+    --tier-avatar-live: var(--color-watching-live);
+    --tier-avatar-live-ink: var(--color-watching-chip-text);
+    --tier-avatar-ring-width: var(--ni-3);
+    --tier-ring: var(--tier-avatar-live);
+    --tier-avatar-live-tag-size: var(--ni-12);
+
+    @include for-tablet-sm-and-below {
+      --tier-avatar-live-tag-size: var(--ni-10);
+    }
+  }
+
+  .trakt-profile-tier-avatar[data-live-tone="purple"] {
+    --tier-avatar-live: var(--color-background-purple);
+    --tier-avatar-live-ink: var(--color-tint-foreground-purple);
+  }
+
+  .tier-avatar-halo {
+    position: absolute;
+    inset: 0;
+
+    border-radius: 50%;
+    box-shadow: 0 0 0 calc(var(--ni-4) * 2)
+      color-mix(in srgb, var(--tier-avatar-live) 18%, transparent);
+  }
+
+  .tier-avatar-live-tag {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: calc(100% - var(--ni-4) - var(--ni-3));
+    inset-inline-start: 50%;
+    translate: calc(var(--rtl-sign, 1) * -50%) 0;
+
+    padding-block: var(--ni-2);
+    padding-inline: calc(var(--ni-4) + var(--ni-3));
+    border-radius: var(--border-radius-pill);
+    background-color: color-mix(
+      in srgb,
+      var(--tier-avatar-live) 14%,
+      var(--color-background)
+    );
+    box-shadow: 0 0 0 var(--ni-3) var(--color-background);
+
+    font-size: var(--tier-avatar-live-tag-size);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--tier-avatar-live-ink);
+    white-space: nowrap;
   }
 
   .tier-avatar-photo {

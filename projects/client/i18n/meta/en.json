@@ -18359,6 +18359,90 @@
       "default": "following",
       "description": "Label after the number of people a member follows in a profile stat row."
     },
+    "link_label_profile_last_watched_episode": {
+      "default": "{name} last watched {title}, season {season} episode {episode}, {time}",
+      "description": "Accessible name of the link on a profile to the episode the member finished or stopped within the last hour. {time} is how long ago, e.g. \"12 minutes ago\".",
+      "variables": {
+        "name": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "season": {
+          "type": "string"
+        },
+        "episode": {
+          "type": "string"
+        },
+        "time": {
+          "type": "string"
+        }
+      }
+    },
+    "link_label_profile_last_watched_movie": {
+      "default": "{name} last watched {title}, {time}",
+      "description": "Accessible name of the link on a profile to the movie the member finished or stopped within the last hour. {time} is how long ago, e.g. \"12 minutes ago\".",
+      "variables": {
+        "name": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "time": {
+          "type": "string"
+        }
+      }
+    },
+    "link_label_profile_watching_episode": {
+      "default": "{name} is watching {title}, season {season} episode {episode}, {time} left",
+      "description": "Accessible name of the link on a profile to the episode the member is watching right now. {time} is the time left, e.g. \"38 minutes\".",
+      "variables": {
+        "name": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "season": {
+          "type": "string"
+        },
+        "episode": {
+          "type": "string"
+        },
+        "time": {
+          "type": "string"
+        }
+      }
+    },
+    "link_label_profile_watching_movie": {
+      "default": "{name} is watching {title}, {time} left",
+      "description": "Accessible name of the link on a profile to the movie the member is watching right now. {time} is the time left, e.g. \"1 hour 12 minutes\".",
+      "variables": {
+        "name": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "time": {
+          "type": "string"
+        }
+      }
+    },
+    "tag_text_live": {
+      "default": "Live",
+      "description": "Tag on the edge of a profile photo while the member is watching something right now. Shown in capitals; keep it to one short word."
+    },
+    "text_profile_last_watched": {
+      "default": "Last watched",
+      "description": "Lead-in on a profile, before the title the member finished or stopped watching within the last hour, e.g. \"Last watched The Rings of Power\"."
+    },
+    "text_social_watching_status": {
+      "default": "Watching",
+      "description": "Live status under a friend's card in the phone Social scroller when they are watching the title right now. One word, preceded by a red dot."
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."

@@ -9,6 +9,8 @@
   import BlockedUserTag from "$lib/sections/profile-banner/BlockedUserTag.svelte";
   import PendingFollowTag from "$lib/sections/profile-banner/PendingFollowTag.svelte";
   import { useFollowUserRequest } from "$lib/sections/profile-banner/useFollowUserRequest.ts";
+  import WatchingNowProfileStatus from "$lib/sections/watching-now/WatchingNowProfileStatus.svelte";
+  import { useProfileWatchStatus } from "$lib/sections/watching-now/useProfileWatchStatus.ts";
   import { toDisplayableName } from "$lib/utils/profile/toDisplayableName";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
   import type { DisplayableProfileProps } from "../DisplayableProfileProps.ts";
@@ -48,6 +50,17 @@
   );
 
   const name = $derived(toDisplayableName(profile));
+
+  // What they are watching right now, or for an hour after, what they last
+  // watched: the Watching now panel's own poll, so both agree.
+  const { status: watchStatus } = useProfileWatchStatus(fromRune(() => slug));
+  const liveTone = $derived(
+    $watchStatus.kind === "live"
+      ? $watchStatus.nowPlaying.action === "checkin"
+        ? "purple"
+        : "green"
+      : null,
+  );
   const hasStats = $derived(profile.isVip || $isMe === true);
   const isBlocked = $derived($blocked.has(slug));
   const isPending = $derived($followStatus === "pending");
@@ -110,6 +123,12 @@
   </RenderFor>
 {/snippet}
 
+{#snippet watchStatusLine()}
+  {#if $watchStatus.kind !== "none"}
+    <WatchingNowProfileStatus status={$watchStatus} {name} />
+  {/if}
+{/snippet}
+
 {#snippet tasteMatch(size: "ring" | "capsule")}
   {#if $isMe === false && !isBlocked}
     <RenderFor audience="authenticated">
@@ -140,6 +159,7 @@
         isEditable={$isMe === true}
         isFaceted={tier?.tone === "director"}
         member={ringMember}
+        {liveTone}
         badge={statusTag}
       />
     </div>
@@ -174,7 +194,29 @@
             {/if}
             <span class="kicker-location">{profile.location}</span>
           {/if}
+          {#if $watchStatus.kind !== "none"}
+            <RenderFor audience="all" device={["tablet-lg", "desktop"]}>
+              <span class="kicker-status">{@render watchStatusLine()}</span>
+            </RenderFor>
+          {/if}
         </div>
+      {/if}
+
+      {#if !hasKicker && $watchStatus.kind !== "none"}
+        <RenderFor audience="all" device={["tablet-lg", "desktop"]}>
+          <div class="profile-header-kicker reveal" style:--reveal-index={2}>
+            <span class="kicker-status">{@render watchStatusLine()}</span>
+          </div>
+        </RenderFor>
+      {/if}
+
+      <!-- Phones give the status its own row, so only the title shortens. -->
+      {#if $watchStatus.kind !== "none"}
+        <RenderFor audience="all" device={["mobile", "tablet-sm"]}>
+          <div class="profile-header-status reveal" style:--reveal-index={2}>
+            {@render watchStatusLine()}
+          </div>
+        </RenderFor>
       {/if}
 
       {#if profile.about}
@@ -432,6 +474,31 @@
     block-size: var(--ni-3);
     border-radius: 50%;
     background: var(--color-text-secondary);
+  }
+
+  // The status gives way before the role and location do: on desktop its
+  // title shortens in the row, on tablets it wraps under them.
+  .kicker-status {
+    display: flex;
+    flex: 0 1000 auto;
+    min-inline-size: 0;
+  }
+
+  .profile-header-kicker {
+    @include for-tablet-lg {
+      flex-wrap: wrap;
+      row-gap: calc(var(--ni-4) * 2);
+    }
+  }
+
+  .profile-header-status {
+    display: flex;
+    justify-content: center;
+
+    inline-size: 100%;
+    box-sizing: border-box;
+    margin-block-start: var(--ni-14);
+    padding-inline: var(--ni-20);
   }
 
   .profile-header-bio {
