@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { useIs24HourClock } from "$lib/features/auth/stores/useIs24HourClock.ts";
   import Button from "$lib/components/buttons/Button.svelte";
   import PlayIcon from "$lib/components/icons/PlayIcon.svelte";
   import WatchedTag from "$lib/components/media/tags/WatchedTag.svelte";
@@ -15,6 +16,8 @@
   import { toFriendActionText } from "./toFriendActionText.ts";
 
   const { story }: { story: TodayTitleStory } = $props();
+
+  const { is24Hour } = useIs24HourClock();
 
   const { history } = useUser();
   const { storyLink } = todayStoryNavigation();
@@ -36,7 +39,7 @@
     if (story.users.length > 1) {
       return m.text_today_friends_watched({ count: story.users.length });
     }
-    return latest ? toFriendActionText(latest) : "";
+    return latest ? toFriendActionText(latest, new Date(), $is24Hour) : "";
   });
 </script>
 

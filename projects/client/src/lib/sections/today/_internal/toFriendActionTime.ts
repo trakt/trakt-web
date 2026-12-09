@@ -4,8 +4,12 @@ import { getDayKey } from '$lib/utils/date/getDayKey.ts';
 import { toHumanClockTime } from '$lib/utils/formatting/date/toHumanClockTime.ts';
 import { toRelativeHumanDay } from '$lib/utils/formatting/date/toRelativeHumanDay.ts';
 
-export function toFriendActionTime(activityAt: Date, now = new Date()): string {
-  const time = toHumanClockTime(activityAt, languageTag());
+export function toFriendActionTime(
+  activityAt: Date,
+  now = new Date(),
+  is24Hour?: boolean,
+): string {
+  const time = toHumanClockTime(activityAt, languageTag(), is24Hour);
 
   if (getDayKey(activityAt) === getDayKey(now)) return time;
 

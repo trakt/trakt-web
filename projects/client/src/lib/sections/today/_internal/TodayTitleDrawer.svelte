@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { useIs24HourClock } from "$lib/features/auth/stores/useIs24HourClock.ts";
   import Drawer from "$lib/components/drawer/Drawer.svelte";
   import Link from "$lib/components/link/Link.svelte";
   import PlayIcon from "$lib/components/icons/PlayIcon.svelte";
@@ -23,6 +24,8 @@
 
   const { story, onClose }: { story: TodayTitleStory; onClose: () => void } =
     $props();
+
+  const { is24Hour } = useIs24HourClock();
 
   const { storyLink } = todayStoryNavigation();
   const link = $derived(storyLink(story.key));
@@ -62,7 +65,7 @@
         <TodayActionRow
           title={toDisplayableName(action.user)}
           action={toFriendActionLabel(action)}
-          time={toFriendActionTime(action.activityAt)}
+          time={toFriendActionTime(action.activityAt, new Date(), $is24Hour)}
           rating={action.rating}
         >
           {#snippet lead()}

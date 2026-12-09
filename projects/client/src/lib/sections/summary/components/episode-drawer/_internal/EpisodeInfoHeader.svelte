@@ -10,6 +10,7 @@
   import Skeleton from "$lib/components/skeleton/Skeleton.svelte";
   import RatingList from "$lib/components/summary/RatingList.svelte";
   import ClampedText from "$lib/components/text/ClampedText.svelte";
+  import { useIs24HourClock } from "$lib/features/auth/stores/useIs24HourClock.ts";
   import { getLocale, languageTag } from "$lib/features/i18n";
   import * as m from "$lib/features/i18n/messages.ts";
   import { useSpoilerFreeEpisodeTitle } from "$lib/features/spoilers/useSpoilerFreeEpisodeTitle.ts";
@@ -71,6 +72,8 @@
 
   // The ratings query only needs the slug/season/episode numbers, so it can
   // resolve independently of the episode summary entry.
+  const { is24Hour } = useIs24HourClock();
+
   const params$ = fromRune(() => ({
     slug: show.slug,
     season,
@@ -153,7 +156,7 @@
   const subtitle = $derived(
     entry
       ? [
-          toHumanDate(new Date(), entry.airDate, getLocale()),
+          toHumanDate(new Date(), entry.airDate, getLocale(), $is24Hour),
           toHumanDuration({ minutes: entry.runtime }, languageTag()),
           show.certification,
           genre ? toTranslatedGenre(genre) : undefined,

@@ -5,6 +5,13 @@ export function toHumanDate(
   today: Date,
   date: Date,
   localeKey: AvailableLocale,
+  is24Hour?: boolean,
 ): string {
-  return toRelativeOrFormattedDate({ today, date, localeKey, pattern: 'PPPp' });
+  return toRelativeOrFormattedDate({
+    today,
+    date,
+    localeKey,
+    pattern: 'PPPp',
+    is24Hour,
+  });
 }

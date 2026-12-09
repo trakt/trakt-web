@@ -11,6 +11,7 @@
   import RenameIcon from "$lib/components/icons/RenameIcon.svelte";
   import TrackIcon from "$lib/components/icons/TrackIcon.svelte";
   import TextTag from "$lib/components/tags/TextTag.svelte";
+  import { useIs24HourClock } from "$lib/features/auth/stores/useIs24HourClock.ts";
   import * as m from "$lib/features/i18n/messages.ts";
   import type { ShowEntry } from "$lib/requests/models/ShowEntry.ts";
   import { toHumanClockTime } from "$lib/utils/formatting/date/toHumanClockTime.ts";
@@ -39,6 +40,8 @@
     isResolvingEpisodes,
     onClose,
   }: WatchedUntilHereDrawerProps = $props();
+
+  const { is24Hour } = useIs24HourClock();
 
   let mode = $state<WatchUntilMode>("just-now");
   let anchorKind = $state<"start" | "end">("end");
@@ -220,7 +223,7 @@
               <p>
                 {watchedAt === "unknown"
                   ? m.button_text_mark_as_watched_unknown_date()
-                  : `${toHumanShortDate(watchedAt)} · ${toHumanClockTime(watchedAt)}`}
+                  : `${toHumanShortDate(watchedAt)} · ${toHumanClockTime(watchedAt, undefined, $is24Hour)}`}
               </p>
             </TextTag>
           </li>

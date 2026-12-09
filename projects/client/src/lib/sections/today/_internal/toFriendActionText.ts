@@ -42,8 +42,9 @@ function toCommentText(action: TodayFriendAction, time: string): string {
 export function toFriendActionText(
   action: TodayFriendAction,
   now = new Date(),
+  is24Hour?: boolean,
 ): string {
-  const time = toFriendActionTime(action.activityAt, now);
+  const time = toFriendActionTime(action.activityAt, now, is24Hour);
 
   switch (action.kind) {
     case 'watch':

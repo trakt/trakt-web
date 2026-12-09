@@ -77,4 +77,30 @@ describe('toHumanDayTime', () => {
 
     expect(result).toBeUndefined();
   });
+
+  it('shows a 24-hour time when the account asks for it', () => {
+    const result = toHumanDayTime({
+      day: 'Monday',
+      time: '21:00',
+      timezone: 'UTC',
+      locale: 'en',
+      now,
+      is24Hour: true,
+    });
+
+    expect(result).toEqual({ day: 'Monday', time: '21:00' });
+  });
+
+  it('shows a 12-hour time when the account asks for it', () => {
+    const result = toHumanDayTime({
+      day: 'Monday',
+      time: '21:00',
+      timezone: 'UTC',
+      locale: 'de-DE',
+      now,
+      is24Hour: false,
+    });
+
+    expect(result?.time.replace(/\s/g, ' ')).toMatch(/^9:00 PM$/i);
+  });
 });

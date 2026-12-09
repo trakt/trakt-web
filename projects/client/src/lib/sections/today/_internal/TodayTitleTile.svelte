@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { useIs24HourClock } from "$lib/features/auth/stores/useIs24HourClock.ts";
   import IndicatorTags from "$lib/components/tags/IndicatorTags.svelte";
   import WatchedTag from "$lib/components/media/tags/WatchedTag.svelte";
   import CardCover from "$lib/components/card/CardCover.svelte";
@@ -31,12 +32,13 @@
     ].filter((part) => part != null).join(", "),
   );
 
+  const { is24Hour } = useIs24HourClock();
   const latest = $derived(story.actions.at(0));
   const subtitle = $derived.by(() => {
     if (story.users.length > 1) {
       return m.text_today_friends_other({ count: story.users.length });
     }
-    return latest ? toFriendActionText(latest) : "";
+    return latest ? toFriendActionText(latest, new Date(), $is24Hour) : "";
   });
 </script>
 

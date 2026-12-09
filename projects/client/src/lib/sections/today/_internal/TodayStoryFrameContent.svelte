@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { useIs24HourClock } from "$lib/features/auth/stores/useIs24HourClock.ts";
   import { episodeNumberLabel } from "$lib/utils/intl/episodeNumberLabel.ts";
   import WatchedTag from "$lib/components/media/tags/WatchedTag.svelte";
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
@@ -42,6 +43,8 @@
     onPressStart,
     onPressEnd,
   }: TodayStoryFrameContentProps = $props();
+
+  const { is24Hour } = useIs24HourClock();
 
   const { history } = useUser();
   const { track: trackAction } = useTrack(AnalyticsEvent.TodayAction);
@@ -222,7 +225,7 @@
             <p class="bold ellipsis">{toDisplayableName(frame.action.user)}</p>
             <p class="small ellipsis">{toFriendActionLabel(frame.action)}</p>
             <p class="small secondary ellipsis">
-              {toFriendActionTime(frame.action.activityAt)}
+              {toFriendActionTime(frame.action.activityAt, new Date(), $is24Hour)}
             </p>
           </div>
           {#if frame.action.milestone}

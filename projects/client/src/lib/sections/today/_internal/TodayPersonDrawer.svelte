@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { useIs24HourClock } from "$lib/features/auth/stores/useIs24HourClock.ts";
   import Drawer from "$lib/components/drawer/Drawer.svelte";
   import Link from "$lib/components/link/Link.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
@@ -16,6 +17,8 @@
 
   const { group, onClose }: { group: TodayPersonGroup; onClose: () => void } =
     $props();
+
+  const { is24Hour } = useIs24HourClock();
 
   const name = $derived(toDisplayableName(group.user));
   const latest = $derived(group.actions.at(0));
@@ -48,7 +51,7 @@
         <TodayActionRow
           title={action.media.title}
           action={toFriendActionLabel(action)}
-          time={toFriendActionTime(action.activityAt)}
+          time={toFriendActionTime(action.activityAt, new Date(), $is24Hour)}
           rating={action.rating}
         >
           {#snippet lead()}

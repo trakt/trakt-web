@@ -93,7 +93,7 @@ function episodeType(episode: EpisodeEntry): MediaDetail {
   };
 }
 
-function episodeAirDate(episode: EpisodeEntry) {
+function episodeAirDate(episode: EpisodeEntry, is24Hour?: boolean) {
   const isUpcomingItem = isUpcoming(episode);
   const isTba = isMaxDate(episode.effectiveReleaseDate);
 
@@ -107,6 +107,7 @@ function episodeAirDate(episode: EpisodeEntry) {
             date: episode.effectiveReleaseDate,
             locale: getLocale(),
             format: 'long-with-time',
+            is24Hour,
           }),
     ],
   };
@@ -128,12 +129,16 @@ function networks(entries: MediaNetwork[] | undefined) {
   };
 }
 
-function showAirs(show: ShowEntry, now: Date): MediaDetail {
+function showAirs(show: ShowEntry, now: Date, is24Hour?: boolean): MediaDetail {
   if (!show.airs || !isCurrentlyAiring(show, now)) {
     return { key: 'airs', title: m.header_airs() };
   }
 
-  const local = toHumanDayTime({ ...show.airs, locale: languageTag() });
+  const local = toHumanDayTime({
+    ...show.airs,
+    locale: languageTag(),
+    is24Hour,
+  });
   if (!local) {
     return { key: 'airs', title: m.header_airs() };
   }
@@ -269,10 +274,13 @@ type MediaDetail = {
   values?: Array<string | { label: string; link: string }>;
 };
 
-export function useMediaDetails(props: MediaDetailsProps): MediaDetail[] {
+export function useMediaDetails(
+  props: MediaDetailsProps,
+  is24Hour?: boolean,
+): MediaDetail[] {
   if (props.type === 'episode') {
     return [
-      episodeAirDate(props.episode),
+      episodeAirDate(props.episode, is24Hour),
       networks(props.networks),
       runtime(props.episode),
       episodeType(props.episode),
@@ -283,7 +291,7 @@ export function useMediaDetails(props: MediaDetailsProps): MediaDetail[] {
 
   const now = new Date();
   const showAirsDetails =
-    props.type === 'show' ? [showAirs(props.media, now)] : [];
+    props.type === 'show' ? [showAirs(props.media, now, is24Hour)] : [];
   const totalRuntimeDetails =
     props.type === 'show' ? [totalRuntime(props.media)] : [];
   const endingDetails = props.type === 'show' ? [showEnding(props.media)] : [];

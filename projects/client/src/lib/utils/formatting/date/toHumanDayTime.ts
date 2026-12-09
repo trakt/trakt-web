@@ -8,6 +8,7 @@ const DAYS_INDEX: Record<string, number> = {
   Saturday: 6,
 };
 import { getIntlLocale } from '$lib/features/i18n/index.ts';
+import { toHourCycle } from './toHourCycle.ts';
 import type {
   AvailableLanguage,
   AvailableLocale,
@@ -19,6 +20,7 @@ type ToHumanDayTimeProps = {
   timezone: string;
   locale: AvailableLocale | AvailableLanguage | string;
   now?: Date;
+  is24Hour?: boolean;
 };
 
 /**
@@ -46,6 +48,7 @@ export function toHumanDayTime({
   timezone,
   locale,
   now = new Date(),
+  is24Hour,
 }: ToHumanDayTimeProps): { day: string; time: string } | undefined {
   const dayIndex = DAYS_INDEX[day];
   if (dayIndex == null) return;
@@ -98,6 +101,7 @@ export function toHumanDayTime({
     {
       hour: 'numeric',
       minute: '2-digit',
+      hourCycle: toHourCycle(is24Hour),
     },
   ).format(utcDate);
 

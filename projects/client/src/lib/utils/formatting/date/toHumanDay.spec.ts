@@ -39,4 +39,30 @@ describe('toHumanDay', () => {
       toHumanDay({ date: day, locale: 'en', format: 'long-with-time' }),
     ).toBe('September 19th, 2023 9:00 PM');
   });
+
+  it('will display the time in 24 hours when asked', () => {
+    const day = new Date('December 17, 1995 15:24:00');
+
+    expect(
+      toHumanDay({
+        date: day,
+        locale: 'en',
+        format: 'long-with-time',
+        is24Hour: true,
+      }),
+    ).toBe('December 17th, 1995 15:24');
+  });
+
+  it('will display the time in 12 hours when asked', () => {
+    const day = new Date('December 17, 1995 15:24:00');
+
+    expect(
+      toHumanDay({
+        date: day,
+        locale: 'nl-NL',
+        format: 'short-with-time',
+        is24Hour: false,
+      }),
+    ).toMatch(/3:24 PM$/i);
+  });
 });

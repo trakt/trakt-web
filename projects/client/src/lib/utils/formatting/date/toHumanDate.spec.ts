@@ -96,4 +96,29 @@ describe('toHumanDate', () => {
       'October 21st, 2023 at 12:00 AM',
     );
   });
+
+  it('will display the clock in 24 hours when the account asks for it', () => {
+    const today = stripTime(new Date());
+    const tomorrow = addHours(addDays(today, 1), 15);
+
+    expect(toHumanDate(today, tomorrow, 'en', true)).toBe('tomorrow at 15:00');
+  });
+
+  it('will display the clock in 12 hours when the account asks for it', () => {
+    const today = stripTime(new Date());
+    const tomorrow = addHours(addDays(today, 1), 15);
+
+    expect(toHumanDate(today, tomorrow, 'en', false)).toBe(
+      'tomorrow at 3:00 PM',
+    );
+  });
+
+  it('will display a far date with a 24-hour clock', () => {
+    const wednesday = stripTime(new Date('2023-12-20'));
+    const later = addHours(addDays(wednesday, 7), 15);
+
+    expect(toHumanDate(wednesday, later, 'en', true)).toBe(
+      'December 27th, 2023 at 15:00',
+    );
+  });
 });

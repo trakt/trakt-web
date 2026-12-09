@@ -15,4 +15,10 @@ describe('util: toFriendActionTime', () => {
       'yesterday, 9:15 PM',
     );
   });
+
+  it('should follow a 24-hour account setting', () => {
+    expect(toFriendActionTime(new Date(2026, 8, 28, 21, 30), now, true)).toBe(
+      '21:30',
+    );
+  });
 });

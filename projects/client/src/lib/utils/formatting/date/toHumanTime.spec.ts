@@ -28,4 +28,18 @@ describe('toHumanTime', () => {
 
     expect(result).toBe('00:00');
   });
+
+  it('forces 24h on a 12h locale', () => {
+    const result = toHumanTime({ date, locale: 'en', is24Hour: true });
+
+    expect(result).toBe(
+      new Date(date).getHours().toString().padStart(2, '0') + ':00',
+    );
+  });
+
+  it('forces 12h on a 24h locale', () => {
+    const result = toHumanTime({ date, locale: 'nl-NL', is24Hour: false });
+
+    expect(result).toMatch(/^\d{1,2}:00 (AM|PM)$/i);
+  });
 });

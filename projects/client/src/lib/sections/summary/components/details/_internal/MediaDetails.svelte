@@ -1,5 +1,6 @@
 <script lang="ts">
   import Link from "$lib/components/link/Link.svelte";
+  import { useIs24HourClock } from "$lib/features/auth/stores/useIs24HourClock.ts";
   import type { MediaDetailsProps } from "../MediaDetailsProps";
   import CollapsableValues from "./CollapsableValues.svelte";
   import DetailsGrid from "./DetailsGrid.svelte";
@@ -7,7 +8,9 @@
 
   const { title, ...props }: { title?: string } & MediaDetailsProps = $props();
 
-  const mediaDetails = $derived(useMediaDetails(props));
+  const { is24Hour } = useIs24HourClock();
+
+  const mediaDetails = $derived(useMediaDetails(props, $is24Hour));
 </script>
 
 <DetailsGrid>

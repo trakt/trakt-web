@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { useIs24HourClock } from "$lib/features/auth/stores/useIs24HourClock";
   import { languageTag } from "$lib/features/i18n";
   import * as m from "$lib/features/i18n/messages.ts";
   import { useNowPlaying } from "$lib/features/toast/useNowPlaying";
@@ -15,10 +16,11 @@
   const { nowPlaying }: { nowPlaying: NowPlayingItem } = $props();
 
   const { remainingMinutes, progress } = useNowPlaying();
+  const { is24Hour } = useIs24HourClock();
 
   const title = $derived(getToastTitle(nowPlaying));
   const endsAt = $derived(
-    toHumanClockTime(nowPlaying.expiresAt, languageTag()),
+    toHumanClockTime(nowPlaying.expiresAt, languageTag(), $is24Hour),
   );
   const remainingDuration = $derived(
     toHumanDuration({ minutes: $remainingMinutes }, languageTag()),
