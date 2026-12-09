@@ -232,6 +232,7 @@ type HistoryDrawerToggleType = { state: 'open' | 'closed' };
 type HistoryToRateToggleType = { state: 'on' | 'off' };
 type HistoryDayJumpType = { source: 'month-calendar' | 'streak-drawer' };
 type HistoryGroupToggleType = { state: 'on' | 'off' };
+type HistoryViewToggleType = { view: 'list' | 'cards' };
 
 type OnboardingStepType = {
   step: 'intro' | 'import' | 'outro';
@@ -389,6 +390,7 @@ export type AnalyticsEventDataMap = {
   [AnalyticsEvent.HistoryToRateToggle]: HistoryToRateToggleType;
   [AnalyticsEvent.HistoryDayJump]: HistoryDayJumpType;
   [AnalyticsEvent.HistoryGroupToggle]: HistoryGroupToggleType;
+  [AnalyticsEvent.HistoryViewToggle]: HistoryViewToggleType;
 
   [AnalyticsEvent.Favorite]: ActionType;
   [AnalyticsEvent.Rewatching]: { action: 'start' | 'stop' };

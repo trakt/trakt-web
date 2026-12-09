@@ -13,6 +13,7 @@
     onToRateChange: (isToRate: boolean) => void;
     isDrawerOpen: boolean;
     groupToggle: Snippet;
+    viewToggle: Snippet;
     onOpenDrawer: () => void;
   };
 
@@ -24,6 +25,7 @@
     onToRateChange,
     isDrawerOpen,
     groupToggle,
+    viewToggle,
     onOpenDrawer,
   }: HistoryWebHeaderProps = $props();
 </script>
@@ -42,6 +44,7 @@
 
     {#snippet actions()}
       {@render groupToggle()}
+      {@render viewToggle()}
       {#if !isDrawerOpen}
         <HistoryPanelButton onOpen={onOpenDrawer} />
       {/if}

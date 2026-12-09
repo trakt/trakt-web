@@ -30,7 +30,9 @@
   import { tick, untrack } from "svelte";
   import HistoryFilterChips from "./_internal/shell/HistoryFilterChips.svelte";
   import HistoryGroupToggle from "./_internal/shell/HistoryGroupToggle.svelte";
+  import HistoryViewToggle from "./_internal/shell/HistoryViewToggle.svelte";
   import type { HistoryLayout } from "./_internal/models/HistoryLayout.ts";
+  import { useHistoryView } from "./_internal/useHistoryView.ts";
   import HistoryDrawer from "./_internal/shell/HistoryDrawer.svelte";
   import HistoryCompactHeader from "./_internal/shell/HistoryCompactHeader.svelte";
   import HistoryMonthView from "./_internal/shell/HistoryMonthView.svelte";
@@ -77,6 +79,7 @@
     isRated,
   } = useHistoryToRate();
   const { isGrouped, setGrouped } = useHistoryGrouping();
+  const { isList, setList } = useHistoryView();
   const live = useHistoryLive();
   const { track: trackDayJump } = useTrack(AnalyticsEvent.HistoryDayJump);
 
@@ -206,6 +209,7 @@
     live: $live,
     isGrouped: $isGrouped,
     layout,
+    isList: $isList,
     compactActions,
     compactFilters,
     columns,
@@ -278,11 +282,16 @@
   <HistoryGroupToggle isGrouped={$isGrouped} onChange={setGrouped} />
 {/snippet}
 
+{#snippet viewToggle()}
+  <HistoryViewToggle isList={$isList} onChange={setList} />
+{/snippet}
+
 {#snippet compactActions()}
   <div class="history-compact-actions">
     {#if layout === "tablet"}
       {@render groupToggle()}
     {/if}
+    {@render viewToggle()}
   </div>
 {/snippet}
 
@@ -335,6 +344,7 @@
         onToRateChange={setToRate}
         {isDrawerOpen}
         {groupToggle}
+        {viewToggle}
         onOpenDrawer={open}
       />
     {:else}

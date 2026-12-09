@@ -9,6 +9,9 @@
   import { groupHistoryDayPlays } from "../grouping/groupHistoryDayPlays.ts";
   import HistoryStackCard from "./HistoryStackCard.svelte";
   import HistoryTimelineCard from "./HistoryTimelineCard.svelte";
+  import type { HistoryLayout } from "../models/HistoryLayout.ts";
+  import HistoryListRow from "../list/HistoryListRow.svelte";
+  import HistoryListStackRow from "../list/HistoryListStackRow.svelte";
   import { toOpenStackColumns } from "./toOpenStackColumns.ts";
   import type { OpenStacks } from "./openStacks.svelte.ts";
   import type { HistoryTimelineDay } from "./models/HistoryTimelineDay.ts";
@@ -21,6 +24,8 @@
     cardStyle,
     isGrouped,
     stacks,
+    isList,
+    layout,
     columns,
   }: {
     day: HistoryTimelineDay;
@@ -29,6 +34,8 @@
     cardStyle: "summary" | "cover";
     isGrouped: boolean;
     stacks: OpenStacks;
+    isList: boolean;
+    layout: HistoryLayout;
     columns: number;
   } = $props();
 
@@ -109,7 +116,7 @@
     {/if}
   </header>
 
-  <div class="history-day-grid">
+  <div class="history-day-grid" class:is-list={isList}>
     {#if day.hasLive && live}
       <div class="history-day-live">
         <HistoryTimelineCard entry={live.entry} style={cardStyle} {live} />
@@ -118,6 +125,26 @@
     {#each dayItems as dayItem (dayItem.key)}
       {#if dayItem.type === "play"}
         {@render item(dayItem.entry)}
+      {:else if isList}
+        {@const isOpen = stacks.isOpen(dayItem.key)}
+        <HistoryListStackRow
+          entries={dayItem.entries}
+          stackKey={dayItem.key}
+          {isOpen}
+          {layout}
+          onToggle={(event) => toggleStack({ key: dayItem.key, event })}
+        />
+        {#if isOpen}
+          <div class="history-list-group" data-layout={layout}>
+            {#each dayItem.entries as entry (entry.key)}
+              <HistoryListRow
+                {entry}
+                {layout}
+                isInGroup
+              />
+            {/each}
+          </div>
+        {/if}
       {:else if stacks.isOpen(dayItem.key)}
         <div
           class="history-card-group"
@@ -192,6 +219,12 @@
       minmax(0, 1fr)
     );
     gap: var(--ni-24) var(--ni-18);
+
+    &.is-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
   }
 
   .history-day-live {
@@ -209,5 +242,27 @@
 
     border-radius: var(--border-radius-l);
     background-color: var(--color-history-group-bar-background);
+  }
+
+  .history-list-group {
+    --history-group-indent: var(--ni-22);
+
+    position: relative;
+    padding-inline-start: var(--history-group-indent);
+
+    &::before {
+      content: "";
+
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: var(--ni-4);
+      width: var(--ni-2);
+
+      background-color: var(--color-history-chip-badge-background);
+    }
+  }
+
+  .history-list-group[data-layout="phone"] {
+    --history-group-indent: var(--ni-12);
   }
 </style>

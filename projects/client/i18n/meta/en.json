@@ -18509,6 +18509,99 @@
         }
       }
     },
+    "label_history_row_comments": {
+      "default": "Comments on {title}",
+      "description": "Aria-label of the comment count button on a history list row. Opens the comments of that movie or episode.",
+      "variables": {
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "label_history_view_cards": {
+      "default": "Cards",
+      "description": "Label of the cards option in the history layout switch. Shown as a tooltip and aria-label on an icon button."
+    },
+    "label_history_view_list": {
+      "default": "List",
+      "description": "Label of the list option in the history layout switch. Shown as a tooltip and aria-label on an icon button."
+    },
+    "label_history_view_switch": {
+      "default": "History layout",
+      "description": "Aria-label of the Cards / List switch in the history page header."
+    },
+    "text_history_friends_many": {
+      "default": "{first}, {second} and {count} more watched it too",
+      "description": "Line under a history row naming two followed people and how many more watched it too. Count is 2 or more.",
+      "variables": {
+        "first": {
+          "type": "string"
+        },
+        "second": {
+          "type": "string"
+        },
+        "count": {
+          "type": "number"
+        }
+      }
+    },
+    "text_history_friends_one": {
+      "default": "{name} watched it too",
+      "description": "Line under a history row naming the one followed person who also watched it. {name} is a link to their profile.",
+      "variables": {
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "text_history_friends_short_many": {
+      "default": "{name} +{count} watched too",
+      "description": "Short form of the friends line on phones: the first name and how many others also watched it. Count is 1 or more.",
+      "variables": {
+        "name": {
+          "type": "string"
+        },
+        "count": {
+          "type": "number"
+        }
+      }
+    },
+    "text_history_friends_short_one": {
+      "default": "{name} watched too",
+      "description": "Short form of the friends line on phones when exactly one followed person watched it too.",
+      "variables": {
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "text_history_friends_three": {
+      "default": "{first}, {second} and {third} watched it too",
+      "description": "Line under a history row naming three followed people who also watched it. All names are links to profiles.",
+      "variables": {
+        "first": {
+          "type": "string"
+        },
+        "second": {
+          "type": "string"
+        },
+        "third": {
+          "type": "string"
+        }
+      }
+    },
+    "text_history_friends_two": {
+      "default": "{first} and {second} watched it too",
+      "description": "Line under a history row naming two followed people who also watched it. Both names are links to profiles.",
+      "variables": {
+        "first": {
+          "type": "string"
+        },
+        "second": {
+          "type": "string"
+        }
+      }
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."

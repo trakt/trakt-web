@@ -9,6 +9,7 @@
   import { getStartOfWeek } from "$lib/utils/date/getStartOfWeek.ts";
   import { isSameDay } from "date-fns/isSameDay";
   import type { Snippet } from "svelte";
+  import HistoryListRow from "../list/HistoryListRow.svelte";
   import type { HistoryLayout } from "../models/HistoryLayout.ts";
   import HistoryTimelineCard from "./HistoryTimelineCard.svelte";
   import HistoryTimelineWeekSection from "./HistoryTimelineWeekSection.svelte";
@@ -27,6 +28,7 @@
     live: HistoryLivePlay | Nil;
     isGrouped: boolean;
     layout: HistoryLayout;
+    isList: boolean;
     compactActions: Snippet;
     compactFilters: Snippet;
     columns: 2 | 3 | 4 | 5;
@@ -45,6 +47,7 @@
     live,
     isGrouped,
     layout,
+    isList,
     compactActions,
     compactFilters,
     columns,
@@ -70,7 +73,14 @@
 </script>
 
 {#snippet item(entry: HistoryEntry)}
-  <HistoryTimelineCard {entry} style={cardStyle} />
+  {#if isList}
+    <HistoryListRow
+      {entry}
+      {layout}
+    />
+  {:else}
+    <HistoryTimelineCard {entry} style={cardStyle} />
+  {/if}
 {/snippet}
 
 {#snippet week(model: (typeof weeks)[number])}
@@ -89,6 +99,8 @@
     headingFooter={layout !== "web" && model.key === firstWeekKey
       ? compactFilters
       : undefined}
+    {isList}
+    {layout}
     {columns}
   />
 {/snippet}

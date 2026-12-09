@@ -23,6 +23,8 @@
     hasHeading,
     headingAction,
     headingFooter,
+    isList,
+    layout,
     columns,
   }: {
     week: HistoryTimelineWeek;
@@ -35,6 +37,8 @@
     hasHeading: boolean;
     headingAction?: Snippet;
     headingFooter?: Snippet;
+    isList: boolean;
+    layout: HistoryLayout;
     columns: number;
   } = $props();
 
@@ -75,6 +79,8 @@
       {cardStyle}
       {isGrouped}
       {stacks}
+      {isList}
+      {layout}
       {columns}
     />
   {/each}

@@ -167,6 +167,7 @@ export const AnalyticsEvent = {
   HistoryToRateToggle: buildEventKey(HISTORY_PREFIX, 'to-rate-toggle'),
   HistoryDayJump: buildEventKey(HISTORY_PREFIX, 'day-jump'),
   HistoryGroupToggle: buildEventKey(HISTORY_PREFIX, 'group-toggle'),
+  HistoryViewToggle: buildEventKey(HISTORY_PREFIX, 'view-toggle'),
 
   Favorite: buildEventKey(MEDIA_ACTION_PREFIX, 'favorite'),
   Rewatching: buildEventKey(MEDIA_ACTION_PREFIX, 'rewatching'),
