@@ -111,7 +111,7 @@
     );
     border: var(--border-thickness-xxs) solid
       color-mix(in srgb, var(--color-border) 50%, transparent);
-    border-radius: var(--border-radius-xl);
+    border-radius: var(--border-radius-l);
 
     transition: var(--transition-increment) ease-in-out;
     transition-property: padding, gap;

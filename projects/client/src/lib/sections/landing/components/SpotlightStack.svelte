@@ -184,7 +184,7 @@
       object-fit: cover;
       pointer-events: none;
 
-      border-radius: var(--border-radius-xl);
+      border-radius: var(--border-radius-l);
       box-shadow:
         0 var(--ni-24) var(--ni-64)
           color-mix(in srgb, var(--shade-1000) 55%, transparent),
@@ -197,7 +197,7 @@
       display: block;
       height: 100%;
 
-      border-radius: var(--border-radius-xl);
+      border-radius: var(--border-radius-l);
       background: var(--shade-900);
       box-shadow: inset 0 0 0 var(--ni-1) var(--landing-color-border);
       animation: none;
@@ -219,7 +219,7 @@
       inset: 0;
       z-index: var(--layer-background);
 
-      border-radius: var(--border-radius-xl);
+      border-radius: var(--border-radius-l);
       box-shadow: 0 var(--ni-40) var(--ni-120)
         color-mix(in srgb, var(--purple-500) 45%, transparent);
 

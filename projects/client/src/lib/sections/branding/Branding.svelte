@@ -46,6 +46,6 @@
     width: 100%;
     height: var(--border-thickness-xxs);
     background: color-mix(in srgb, var(--color-border) 60%, transparent);
-    border-radius: var(--border-radius-xs);
+    border-radius: var(--border-radius-s);
   }
 </style>

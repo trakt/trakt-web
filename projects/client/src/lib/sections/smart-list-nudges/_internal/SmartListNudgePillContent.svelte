@@ -72,7 +72,7 @@
 
     color: var(--color-smart-list-nudge-foreground);
     background: var(--color-smart-list-nudge-background);
-    border-radius: var(--ni-24);
+    border-radius: var(--border-radius-pill);
     box-shadow: var(--shadow-floating);
 
     @include for-mobile {

@@ -27,7 +27,7 @@
     requiresObserver: true,
   }}
 >
-  <h1 class="welcome-intro-heading">{heading}</h1>
+  <h1 class="welcome-intro-heading title-document">{heading}</h1>
   <p class="secondary welcome-intro-description">{m.welcome_intro()}</p>
 </section>
 
@@ -49,19 +49,6 @@
 
     @include for-mobile {
       padding-inline: var(--gap-m);
-    }
-  }
-
-  .welcome-intro-heading {
-    font-size: var(--ni-32);
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-
-    transition: font-size var(--transition-increment) ease-in-out;
-
-    @include for-mobile {
-      font-size: var(--ni-28);
     }
   }
 

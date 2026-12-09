@@ -104,7 +104,7 @@
       var(--color-card-background) 80%,
       transparent
     );
-    border-radius: var(--border-radius-xl);
+    border-radius: var(--border-radius-l);
     box-shadow: var(--shadow-floating);
 
     &::before {

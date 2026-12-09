@@ -328,7 +328,7 @@
       gap: var(--ni-10);
       padding-block: var(--ni-10);
       padding-inline: var(--ni-10) var(--ni-20);
-      border-radius: var(--border-radius-xxl);
+      border-radius: var(--border-radius-xl);
 
       background: var(--game-glass);
       border: var(--ni-1) solid var(--game-glass-line);

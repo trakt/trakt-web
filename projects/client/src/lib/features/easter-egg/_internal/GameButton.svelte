@@ -76,7 +76,7 @@
     &[data-shape="pill"] {
       padding-block: var(--ni-14);
       padding-inline: var(--ni-32);
-      border-radius: var(--border-radius-xxl);
+      border-radius: var(--border-radius-xl);
     }
 
     &[data-shape="round"] {

@@ -287,7 +287,7 @@
         margin-block-end: var(--ni-16);
         margin-inline: var(--ni-32);
 
-        border-radius: var(--border-radius-xs);
+        border-radius: var(--border-radius-s);
         background: linear-gradient(
           180deg,
           var(--red-400) 0%,

@@ -7,5 +7,5 @@
 <Skeleton
   width={variant === "card" ? "var(--ni-112)" : "var(--ni-96)"}
   height="var(--ni-24)"
-  radius="var(--border-radius-xxl)"
+  radius="var(--border-radius-xl)"
 />

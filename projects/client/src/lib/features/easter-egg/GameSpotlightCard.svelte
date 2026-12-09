@@ -115,7 +115,7 @@
       gap: var(--gap-xxs);
       padding-block: var(--ni-6);
       padding-inline: var(--ni-10) var(--ni-14);
-      border-radius: var(--border-radius-xxl);
+      border-radius: var(--border-radius-xl);
       background: var(--color-background-purple);
       color: var(--color-foreground-purple);
 
