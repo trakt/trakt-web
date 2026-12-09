@@ -1,3 +1,4 @@
+import type { ShareApp } from '$lib/components/buttons/share/models/ShareApp.ts';
 import type { IssueReportTrackingType } from '$lib/features/issue-report/models/IssueReportTrackingType.ts';
 import type { LivingPosterTiltOutcome } from '$lib/features/living-poster/models/LivingPosterTiltOutcome.ts';
 import type { LoginSource } from '$lib/features/auth/models/LoginSource.ts';
@@ -101,7 +102,7 @@ type DeleteAccountType = {
   action: 'start' | 'confirm' | 'complete' | 'fail';
   exportFirst?: 'yes' | 'no';
 };
-type ShareType = DrilldownType & { method?: 'whatsapp' };
+type ShareType = DrilldownType & { method?: ShareApp };
 type CoverImageType = { type: ExtendedMediaType };
 type DiscoverType = SourceType & { mode: DiscoverMode };
 type RecommendedModeType = SourceType & { mode: RecommendedMode };

@@ -3,8 +3,10 @@ import { take } from 'rxjs';
 import { AnalyticsEvent } from '$lib/features/analytics/events/AnalyticsEvent.ts';
 import { useTrack } from '$lib/features/analytics/useTrack.ts';
 import { useUser } from '$lib/features/auth/stores/useUser.ts';
+import type { ShareApp } from './models/ShareApp.ts';
 import type { DrilldownSource } from '$lib/sections/lists/components/models/DrilldownSource.ts';
 import { toShareUrl } from '$lib/utils/url/toShareUrl.ts';
+import { toTelegramShareUrl } from '$lib/utils/url/toTelegramShareUrl.ts';
 import { toWhatsAppShareUrl } from '$lib/utils/url/toWhatsAppShareUrl.ts';
 
 type ShareData = {
@@ -20,6 +22,13 @@ function warmImage(image: string | Nil) {
 
   fetch(image, { priority: 'low' }).catch(() => undefined);
 }
+
+const AppShareUrls: Readonly<
+  Record<ShareApp, (data: { title: string; url: string }) => string>
+> = {
+  whatsapp: toWhatsAppShareUrl,
+  telegram: toTelegramShareUrl,
+};
 
 const IgnoredShareErrors: ReadonlySet<string> = new Set([
   // User dismissed the share sheet.
@@ -70,18 +79,22 @@ export function useShare(source: DrilldownSource) {
     }
   };
 
-  const shareOnWhatsApp = ({ title, url }: Omit<ShareData, 'image'>) => {
+  const shareOnApp = ({
+    title,
+    url,
+    app,
+  }: Omit<ShareData, 'image'> & { app: ShareApp }) => {
     window.open(
-      toWhatsAppShareUrl({ title, url: toLink(url) }),
+      AppShareUrls[app]({ title, url: toLink(url) }),
       '_blank',
       'noopener',
     );
-    track({ source: source.id, type: source.type, method: 'whatsapp' });
+    track({ source: source.id, type: source.type, method: app });
   };
 
   return {
     share,
-    shareOnWhatsApp,
+    shareOnApp,
     toLink,
   };
 }
