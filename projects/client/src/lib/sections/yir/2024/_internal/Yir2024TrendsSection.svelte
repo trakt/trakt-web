@@ -62,7 +62,7 @@
     box-sizing: border-box;
     width: 100%;
     color: var(--shade-10);
-    border-radius: var(--border-radius-xxl);
+    border-radius: var(--border-radius-xl);
     padding: var(--ni-44);
     background: linear-gradient(
       19.44deg,
@@ -72,7 +72,7 @@
     );
 
     @include for-mobile {
-      border-radius: var(--border-radius-xl);
+      border-radius: var(--border-radius-l);
       padding: var(--ni-20);
     }
   }

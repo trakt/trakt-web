@@ -19,7 +19,7 @@
 
   <div class="trakt-yir-stat">
     <p class="bold">{toHumanNumber(value, languageTag())}</p>
-    <p class="tag uppercase">{label}</p>
+    <p class="caption">{label}</p>
   </div>
 </div>
 

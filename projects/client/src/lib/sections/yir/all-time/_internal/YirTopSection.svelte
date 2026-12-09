@@ -312,7 +312,7 @@
   .yir-top-card {
     box-sizing: border-box;
     background-color: color-mix(in srgb, var(--color-yir-poster-surface) 92%, transparent);
-    border-radius: var(--border-radius-xl);
+    border-radius: var(--border-radius-l);
     padding: var(--ni-24);
     // Clips the full-width rows to the card's rounded corners.
     overflow: hidden;

@@ -96,7 +96,7 @@
     width: 100%;
     height: var(--ni-640);
     overflow: hidden;
-    border-radius: var(--border-radius-xxl);
+    border-radius: var(--border-radius-xl);
 
     @include for-tablet-sm-and-below {
       // Stacked: let the height follow the map's natural aspect so there's no
@@ -107,7 +107,7 @@
     }
 
     @include for-mobile {
-      border-radius: var(--border-radius-xl);
+      border-radius: var(--border-radius-l);
     }
   }
 

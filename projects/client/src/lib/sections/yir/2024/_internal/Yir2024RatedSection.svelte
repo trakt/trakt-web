@@ -96,14 +96,14 @@
   .yir-2024-rated-panel {
     position: relative;
     width: 100%;
-    min-height: var(--ni-560);
+    min-height: calc(var(--ni-520) + var(--ni-40));
     overflow: hidden;
-    border-radius: var(--border-radius-xxl);
+    border-radius: var(--border-radius-xl);
     color: var(--shade-10);
 
     @include for-mobile {
       min-height: 0;
-      border-radius: var(--border-radius-xl);
+      border-radius: var(--border-radius-l);
     }
   }
 
@@ -283,7 +283,7 @@
     aspect-ratio: 2 / 3;
     overflow: hidden;
     // Matches the summary-page poster corner (SummaryPoster.svelte).
-    border-radius: var(--border-radius-xxl);
+    border-radius: var(--border-radius-xl);
     box-shadow: 0 var(--ni-16) var(--ni-48)
       color-mix(in srgb, var(--shade-1000) 50%, transparent);
     transition: transform 0.25s var(--transition-increment) ease-out;

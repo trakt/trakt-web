@@ -24,7 +24,7 @@
   :global(.trakt-yir-tooltip) {
     background: var(--color-yir-tooltip-background);
     border: var(--border-thickness-xxs) solid var(--color-yir-separator);
-    border-radius: var(--border-radius-xs);
+    border-radius: var(--border-radius-s);
     padding: var(--ni-8) var(--ni-12);
     color: var(--color-yir-text-primary);
     font-family: inherit;

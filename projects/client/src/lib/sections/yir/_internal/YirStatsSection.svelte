@@ -356,7 +356,7 @@
 
     &::-webkit-scrollbar-thumb {
       background: var(--color-yir-separator);
-      border-radius: var(--border-radius-xs);
+      border-radius: var(--border-radius-s);
     }
   }
 </style>

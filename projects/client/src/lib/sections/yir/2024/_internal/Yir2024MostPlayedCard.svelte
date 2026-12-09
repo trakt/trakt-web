@@ -88,7 +88,7 @@
     width: 90%;
     height: var(--ni-640);
     overflow: hidden;
-    border-radius: var(--border-radius-xxl);
+    border-radius: var(--border-radius-xl);
     color: var(--shade-10);
 
     &[data-rank-position="0"] {
@@ -106,7 +106,7 @@
 
     @include for-tablet-sm-and-below {
       width: 100%;
-      height: var(--ni-560);
+      height: calc(var(--ni-520) + var(--ni-40));
 
       // Stop alternating once the cards span full width; align-self has
       // nothing left to position.
@@ -116,7 +116,7 @@
     }
 
     @include for-mobile {
-      border-radius: var(--border-radius-xl);
+      border-radius: var(--border-radius-l);
     }
   }
 
@@ -272,7 +272,7 @@
     overflow: hidden;
     // Matches the summary-page poster corner (SummaryPoster.svelte), shared
     // with the highest-rated section poster.
-    border-radius: var(--border-radius-xxl);
+    border-radius: var(--border-radius-xl);
     box-shadow: 0 var(--ni-16) var(--ni-48)
       color-mix(in srgb, var(--shade-1000) 50%, transparent);
     transition: transform 0.25s var(--transition-increment) ease-out;

@@ -87,7 +87,7 @@
     position: relative;
     width: 100%;
     aspect-ratio: 5 / 7;
-    border-radius: var(--border-radius-xl);
+    border-radius: var(--border-radius-l);
     overflow: hidden;
     box-shadow: 0 var(--ni-24) var(--ni-48) calc(-1 * var(--ni-22))
       color-mix(in srgb, var(--color-shadow) 55%, transparent);

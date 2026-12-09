@@ -294,7 +294,7 @@
 
     li {
       padding: var(--ni-4) var(--ni-12);
-      border-radius: var(--border-radius-xxl);
+      border-radius: var(--border-radius-xl);
       border: var(--ni-1) solid var(--color-yir-border-subtle);
       font-size: var(--font-size-tag);
     }
@@ -309,7 +309,7 @@
     margin-top: var(--ni-8);
     padding: var(--ni-12) var(--ni-24);
     border: 0;
-    border-radius: var(--border-radius-xxl);
+    border-radius: var(--border-radius-xl);
     background: var(--color-yir-accent);
     color: var(--color-yir-background);
     font: inherit;

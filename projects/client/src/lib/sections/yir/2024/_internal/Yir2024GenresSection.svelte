@@ -150,7 +150,7 @@
   // Stat list rendered by Yir2024StatSummary (its own scope), reached with
   // :global to constrain its column width on desktop.
   .yir-2024-genres-top :global(.trakt-yir-2024-stat-summary) {
-    flex: 0 1 var(--ni-360);
+    flex: 0 1 calc(var(--ni-320) + var(--ni-40));
     min-width: 0;
 
     @include for-tablet-sm-and-below {

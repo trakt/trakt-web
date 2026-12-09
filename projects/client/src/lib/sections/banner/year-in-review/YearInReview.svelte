@@ -35,8 +35,8 @@
             </RenderFor>
             <RenderFor audience="all" device={["desktop", "tablet-lg"]}>
               <div class="title-labels">
-                <p class="bold uppercase tag">Year in</p>
-                <p class="bold uppercase tag">Review</p>
+                <p class="caption">Year in</p>
+                <p class="caption">Review</p>
               </div>
             </RenderFor>
           </div>

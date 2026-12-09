@@ -63,7 +63,7 @@
     position: relative;
     overflow: hidden;
 
-    border-radius: var(--border-radius-xxl);
+    border-radius: var(--border-radius-xl);
     border: var(--ni-1) solid
       color-mix(in srgb, var(--color-vip-border-accent) 60%, transparent);
     padding: var(--ni-52) var(--ni-32);
@@ -87,7 +87,7 @@
     box-shadow: 0 0 var(--ni-52) var(--color-yir-upgrade-glow);
 
     @include for-mobile {
-      border-radius: var(--border-radius-xl);
+      border-radius: var(--border-radius-l);
       padding: var(--ni-32) var(--ni-20);
     }
   }

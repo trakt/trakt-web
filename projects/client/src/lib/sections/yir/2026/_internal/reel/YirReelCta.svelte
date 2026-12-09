@@ -56,7 +56,7 @@
     width: min(100%, var(--ni-520));
     padding: var(--ni-16) var(--ni-24);
     border: 0;
-    border-radius: var(--border-radius-xxl);
+    border-radius: var(--border-radius-xl);
     background: var(--color-yir-accent);
     color: var(--color-yir-background);
     font: inherit;

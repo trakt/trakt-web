@@ -82,7 +82,7 @@
     aspect-ratio: 16 / 9;
     min-height: var(--ni-380);
     max-height: var(--ni-640);
-    border-radius: var(--border-radius-xxl);
+    border-radius: var(--border-radius-xl);
     overflow: hidden;
     color: var(--shade-10);
     display: flex;
@@ -90,7 +90,7 @@
 
     @include for-mobile {
       min-height: 0;
-      border-radius: var(--border-radius-xl);
+      border-radius: var(--border-radius-l);
     }
   }
 

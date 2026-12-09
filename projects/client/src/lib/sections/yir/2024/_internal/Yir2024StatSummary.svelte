@@ -94,12 +94,12 @@
   }
 
   // Pill-shaped count badge with white background + dark text — matches the
-  // v2 design. `--border-radius-xxl` is the established v3 token for
+  // v2 design. `--border-radius-xl` is the established v3 token for
   // pill-shaped tags; `.tag` utility class handles font sizing.
   .yir-2024-stat-count {
     background: var(--color-yir-badge-background);
     color: var(--color-yir-badge-foreground);
-    border-radius: var(--border-radius-xxl);
+    border-radius: var(--border-radius-xl);
     padding: var(--ni-4) var(--ni-10);
     white-space: nowrap;
   }

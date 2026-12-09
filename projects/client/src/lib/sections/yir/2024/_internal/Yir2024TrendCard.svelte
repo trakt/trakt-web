@@ -107,7 +107,7 @@
     align-items: center;
     gap: var(--ni-4);
     padding: var(--ni-4) var(--ni-12);
-    border-radius: var(--border-radius-xl);
+    border-radius: var(--border-radius-l);
     background-color: var(--purple-500);
     color: var(--shade-10);
     font-size: var(--font-size-tag);

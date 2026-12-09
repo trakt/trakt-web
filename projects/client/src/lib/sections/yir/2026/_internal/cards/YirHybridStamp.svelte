@@ -15,7 +15,7 @@
     align-items: center;
     gap: var(--gap-xs);
     padding: var(--ni-6) var(--ni-12) var(--ni-6) var(--ni-6);
-    border-radius: var(--border-radius-xxl);
+    border-radius: var(--border-radius-xl);
     border: var(--ni-1) solid var(--color-yir-accent);
     background: color-mix(in srgb, var(--color-yir-accent) 14%, transparent);
     color: var(--color-yir-text-primary);

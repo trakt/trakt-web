@@ -94,10 +94,10 @@
     // definite box to resolve its height against.
     aspect-ratio: 2.26;
     overflow: hidden;
-    border-radius: var(--border-radius-xxl);
+    border-radius: var(--border-radius-xl);
 
     @include for-mobile {
-      border-radius: var(--border-radius-xl);
+      border-radius: var(--border-radius-l);
     }
   }
 </style>

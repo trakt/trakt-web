@@ -539,7 +539,7 @@
     inset-inline-end: var(--ni-16);
     z-index: var(--layer-raised);
     padding: var(--ni-8) var(--ni-16);
-    border-radius: var(--border-radius-xxl);
+    border-radius: var(--border-radius-xl);
     border: var(--ni-1) solid var(--color-yir-border-subtle);
     background: var(--color-yir-scrim);
     color: var(--color-yir-text-primary);
@@ -713,7 +713,7 @@
 
     li {
       padding: var(--ni-4) var(--ni-12);
-      border-radius: var(--border-radius-xxl);
+      border-radius: var(--border-radius-xl);
       border: var(--ni-1) solid var(--color-yir-border-subtle);
       font-size: var(--font-size-tag);
     }
@@ -773,7 +773,7 @@
     button {
       padding: var(--ni-4) var(--ni-12);
       -webkit-tap-highlight-color: transparent;
-      border-radius: var(--border-radius-xxl);
+      border-radius: var(--border-radius-xl);
       border: var(--ni-1) solid var(--color-yir-border-subtle);
       background: none;
       color: var(--color-yir-text-secondary);
