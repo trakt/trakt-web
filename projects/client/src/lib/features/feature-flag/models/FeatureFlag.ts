@@ -11,4 +11,5 @@ export enum FeatureFlag {
   MovieLore = 'movie-lore',
   SocialHub = 'social-hub',
   ProfileHeader = 'profile-header',
+  VipAchievements = 'vip-achievements',
 }

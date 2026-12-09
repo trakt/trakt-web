@@ -2,9 +2,12 @@
   import ClampedText from "$lib/components/text/ClampedText.svelte";
   import { useIsMe } from "$lib/features/auth/stores/useIsMe";
   import { useUser } from "$lib/features/auth/stores/useUser";
+  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag.ts";
   import * as m from "$lib/features/i18n/messages.ts";
+  import AchievementsAnchorHost from "$lib/features/vip-achievements/AchievementsAnchorHost.svelte";
   import { useVipVeteran } from "$lib/features/vip-veteran/stores/useVipVeteran.ts";
   import RenderFor from "$lib/guards/RenderFor.svelte";
+  import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
   import { useNavbarState } from "$lib/sections/navbar/useNavbarState.ts";
   import BlockedUserTag from "$lib/sections/profile-banner/BlockedUserTag.svelte";
   import PendingFollowTag from "$lib/sections/profile-banner/PendingFollowTag.svelte";
@@ -198,6 +201,17 @@
             <RenderFor audience="all" device={["tablet-lg", "desktop"]}>
               <span class="kicker-status">{@render watchStatusLine()}</span>
             </RenderFor>
+          {/if}
+          {#if $isMe === true}
+            <RenderForFeature
+              flag={FeatureFlag.VipAchievements}
+              audience="director"
+            >
+              {#snippet enabled()}
+                <span class="kicker-dot" aria-hidden="true"></span>
+                <AchievementsAnchorHost />
+              {/snippet}
+            </RenderForFeature>
           {/if}
         </div>
       {/if}
@@ -430,6 +444,15 @@
 
       .kicker-dot {
         display: none;
+      }
+
+      // The achievements link needs the whole line, so the kicker becomes
+      // one centred row that wraps instead of the tag-centred grid.
+      &:has(:global(.trakt-achievements-anchor)) {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        row-gap: var(--ni-6);
       }
     }
   }

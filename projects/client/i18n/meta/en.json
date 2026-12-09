@@ -19027,6 +19027,102 @@
       "default": "???",
       "description": "Title shown on a secret achievement the member hasn't found yet. Keep it as question marks unless your language uses a different convention for an unknown name."
     },
+    "vip_achievements_anchor_label": {
+      "default": "{unlocked}/{total}",
+      "description": "Compact count of unlocked achievements out of the total, shown on the profile header's achievements link and on each section heading in the achievements drawer, e.g. '5/12'.",
+      "variables": {
+        "unlocked": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        }
+      }
+    },
+    "vip_achievements_count": {
+      "default": "{unlocked} / {total} unlocked",
+      "description": "Count pill in the VIP achievements header showing how many achievements the member has unlocked out of the total available.",
+      "variables": {
+        "unlocked": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        }
+      }
+    },
+    "vip_achievements_earned_summary": {
+      "default": "{earned} of {total} earned",
+      "description": "Summary at the top of the achievements drawer, e.g. '8 of 12 earned'.",
+      "variables": {
+        "earned": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        }
+      }
+    },
+    "vip_achievements_empty": {
+      "default": "Nothing here yet.",
+      "description": "Empty-state message shown in a VIP achievements bucket that currently has no achievements to display."
+    },
+    "vip_achievements_locked": {
+      "default": "Locked",
+      "description": "Status on an achievement the member has not unlocked yet. Displayed in uppercase."
+    },
+    "vip_achievements_new": {
+      "default": "New",
+      "description": "Tag on an achievement the member earned (or reached a higher tier of) since they last opened the achievements drawer. Keep very short."
+    },
+    "vip_achievements_next_tier": {
+      "default": "Next tier",
+      "description": "Label before the instruction for an unlocked achievement's next tier, e.g. 'Next tier: Finish 50 shows'. Displayed in uppercase."
+    },
+    "vip_achievements_open_label": {
+      "default": "View achievements",
+      "description": "Accessible label for the profile header link that opens the achievements drawer."
+    },
+    "vip_achievements_secret_status": {
+      "default": "Secret",
+      "description": "Status on a secret achievement the member hasn't found yet. Displayed in uppercase."
+    },
+    "vip_achievements_section_title": {
+      "default": "Achievements",
+      "description": "Heading for the VIP achievements section on the member's own profile page."
+    },
+    "vip_achievements_show_locked": {
+      "default": "Show locked achievements",
+      "description": "Label for the switch in the achievements drawer that reveals achievements the member has not unlocked yet (they are hidden by default, showing only completed ones)."
+    },
+    "vip_achievements_status_completed": {
+      "default": "Completed",
+      "description": "Status on an achievement whose every tier the member has earned. Displayed in uppercase."
+    },
+    "vip_achievements_tier_label": {
+      "default": "Tier {tier} / {total}",
+      "description": "Tier reached on an earned achievement out of its total tiers, e.g. 'Tier 2 / 4'. Displayed in uppercase.",
+      "variables": {
+        "tier": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        }
+      }
+    },
+    "vip_achievements_to_unlock": {
+      "default": "To unlock",
+      "description": "Label before the instruction on a locked achievement, e.g. 'To unlock: Finish 10 shows'. Displayed in uppercase."
+    },
+    "preview_feature_description_vip_achievements": {
+      "default": "Earn achievements on your profile for what you watch, rate and create.",
+      "description": "Description for the VIP Achievements preview feature, shown under its title in the preview features settings list."
+    },
+    "preview_feature_title_vip_achievements": {
+      "default": "Achievements",
+      "description": "Title for the VIP Achievements preview feature, shown in the preview features settings list. This feature adds loyalty badges and an achievements grid to the VIP member's own profile."
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."
