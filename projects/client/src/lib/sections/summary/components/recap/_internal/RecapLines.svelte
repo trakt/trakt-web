@@ -21,7 +21,7 @@
 
 <section class="trakt-recap-lines">
   <div class="lines-header">
-    <h3>{m.header_recap_where_things_stand()}</h3>
+    <h3 class="label secondary">{m.header_recap_where_things_stand()}</h3>
     <span class="small secondary">{caption}</span>
   </div>
 

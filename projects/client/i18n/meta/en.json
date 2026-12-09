@@ -18246,6 +18246,28 @@
         }
       }
     },
+    "text_recap_previously": {
+      "default": "Previously · {episode}",
+      "description": "Small caps label above the last episode the user watched in the Progress column of the summary header, followed by its name and synopsis. 'episode' is the season and episode label, e.g. 'S2 • E3'.",
+      "variables": {
+        "episode": {
+          "type": "string"
+        }
+      }
+    },
+    "text_recap_start_with": {
+      "default": "Start with",
+      "description": "Small caps label above the first episode in the Progress column of the summary header, when the viewer has not started the show."
+    },
+    "text_recap_start_with_episode": {
+      "default": "Start with · {episode}",
+      "description": "Small caps label above the name of the first episode in the Progress column of the summary header, when the viewer has not started the show. 'episode' is the season and episode label, e.g. 'S1 • E1'.",
+      "variables": {
+        "episode": {
+          "type": "string"
+        }
+      }
+    },
     "text_recap_time_left": {
       "default": "{duration} left",
       "description": "Remaining watch time for the show, e.g. 8h 20m left."
@@ -18256,6 +18278,19 @@
       "variables": {
         "duration": {
           "description": "A short duration, such as 7h 12m."
+        }
+      }
+    },
+    "text_recap_up_next": {
+      "default": "Up next",
+      "description": "Small caps label above the next episode to watch in the Progress column of the summary header."
+    },
+    "text_recap_up_next_episode": {
+      "default": "Up next · {episode}",
+      "description": "Small caps label above the name of the next episode to watch in the Progress column of the summary header. 'episode' is the season and episode label, e.g. 'S2 • E3'.",
+      "variables": {
+        "episode": {
+          "type": "string"
         }
       }
     },

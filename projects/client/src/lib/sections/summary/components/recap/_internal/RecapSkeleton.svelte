@@ -13,7 +13,7 @@
 
 <div class="trakt-recap-skeleton" aria-hidden="true">
   {#if hasTabs}
-    <Skeleton height="var(--ni-40)" radius="var(--border-radius-pill)" />
+    <Skeleton height="var(--ni-48)" radius="var(--border-radius-pill)" />
   {/if}
 
   <div class="skeleton-summary">

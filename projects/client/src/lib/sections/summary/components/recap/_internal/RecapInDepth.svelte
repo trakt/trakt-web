@@ -38,7 +38,7 @@
 {#snippet section(content: Snippet)}
   <section class="trakt-recap-in-depth">
     <div class="in-depth-header">
-      <h3>{m.header_recap_in_depth()}</h3>
+      <h3 class="label secondary">{m.header_recap_in_depth()}</h3>
       <VipBadge />
     </div>
 
