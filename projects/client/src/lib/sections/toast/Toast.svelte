@@ -41,7 +41,8 @@
 
     bottom: max(
       var(--toast-bottom-distance),
-      var(--footer-height) - var(--distance-from-bottom)
+      var(--footer-height) - var(--distance-from-bottom) +
+        var(--toast-bottom-distance)
     );
     left: 50%;
     transform: translateX(-50%);

@@ -6,15 +6,22 @@
   <Logo />
 </div>
 
-<style>
+<style lang="scss">
+  @use "$style/scss/mixins/index" as *;
+
   .trakt-footer-logo {
-    height: var(--ni-38);
-    width: var(--ni-136);
+    --footer-logo-height: var(--ni-24);
+
+    height: var(--footer-logo-height);
     display: flex;
 
+    @include for-mobile {
+      --footer-logo-height: var(--ni-22);
+    }
+
     :global(svg) {
-      width: 100%;
       height: 100%;
+      width: auto;
     }
   }
 </style>

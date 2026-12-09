@@ -7,7 +7,12 @@
 </script>
 
 <div>
-  <Link href={UrlBuilder.vip("footer")} onclick={trackClick}>
+  <Link
+    color="inherit"
+    underline="none"
+    href={UrlBuilder.vip("footer")}
+    onclick={trackClick}
+  >
     <span class="bold">VIP</span>
   </Link>
 </div>

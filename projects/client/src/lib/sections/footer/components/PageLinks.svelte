@@ -10,62 +10,57 @@
 </script>
 
 {#snippet vipLink()}
-  <Link href={UrlBuilder.vip("footer-link")}>
+  <Link color="inherit" underline="none" href={UrlBuilder.vip("footer-link")}>
     <span class="bold">VIP</span>
   </Link>
 {/snippet}
 
 <div class="trakt-page-links">
-  <div class="trakt-link-group">
-    <span class="secondary">{m.text_footer_category_platform()}</span>
-    <RenderFor audience="free"><FooterVipLink /></RenderFor>
-    <RenderFor audience="public">{@render vipLink()}</RenderFor>
-    <RenderFor audience="vip">{@render vipLink()}</RenderFor>
-    <Link href={UrlBuilder.about()}>
-      <span class="bold">{m.link_text_about()}</span>
-    </Link>
-    <Link href={UrlBuilder.branding()}>
-      <span class="bold">{m.link_text_branding()}</span>
-    </Link>
-  </div>
-
-  <div class="trakt-link-group">
-    <span class="secondary">{m.text_footer_category_community()}</span>
-    <Link
-      href={UrlBuilder.og.support($user?.slug)}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <span class="bold">{m.link_text_support()}</span>
-    </Link>
-    <Link
-      href={UrlBuilder.feedback()}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <span class="bold">{m.link_text_feedback()}</span>
-    </Link>
-    <Link
-      href={UrlBuilder.developer.home()}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <span class="bold">{m.link_text_developer()}</span>
-    </Link>
-  </div>
-
-  <div class="trakt-link-group">
-    <span class="secondary">{m.text_footer_category_legal()}</span>
-    <Link href={UrlBuilder.terms()}>
-      <span class="bold">{m.link_text_terms()}</span>
-    </Link>
-    <Link href={UrlBuilder.privacy()}>
-      <span class="bold">{m.link_text_privacy()}</span>
-    </Link>
-    <Link href={UrlBuilder.dataSources()}>
-      <span class="bold">{m.link_text_data()}</span>
-    </Link>
-  </div>
+  <RenderFor audience="free"><FooterVipLink /></RenderFor>
+  <RenderFor audience="public">{@render vipLink()}</RenderFor>
+  <RenderFor audience="vip">{@render vipLink()}</RenderFor>
+  <Link color="inherit" underline="none" href={UrlBuilder.about()}>
+    <span class="bold">{m.link_text_about()}</span>
+  </Link>
+  <Link color="inherit" underline="none" href={UrlBuilder.branding()}>
+    <span class="bold">{m.link_text_branding()}</span>
+  </Link>
+  <Link
+    color="inherit"
+    underline="none"
+    href={UrlBuilder.og.support($user?.slug)}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <span class="bold">{m.link_text_support()}</span>
+  </Link>
+  <Link
+    color="inherit"
+    underline="none"
+    href={UrlBuilder.feedback()}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <span class="bold">{m.link_text_feedback()}</span>
+  </Link>
+  <Link
+    color="inherit"
+    underline="none"
+    href={UrlBuilder.developer.home()}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <span class="bold">{m.link_text_developer()}</span>
+  </Link>
+  <Link color="inherit" underline="none" href={UrlBuilder.terms()}>
+    <span class="bold">{m.link_text_terms()}</span>
+  </Link>
+  <Link color="inherit" underline="none" href={UrlBuilder.privacy()}>
+    <span class="bold">{m.link_text_privacy()}</span>
+  </Link>
+  <Link color="inherit" underline="none" href={UrlBuilder.dataSources()}>
+    <span class="bold">{m.link_text_data()}</span>
+  </Link>
 </div>
 
 <style lang="scss">
@@ -73,20 +68,25 @@
 
   .trakt-page-links {
     display: flex;
-    gap: var(--gap-xxl);
+    flex-wrap: wrap;
+    gap: var(--gap-xs) clamp(var(--gap-m), calc(4vw - 1.625rem), var(--gap-l));
 
-    @include for-mobile() {
-      gap: var(--gap-l);
+    color: var(--color-text-secondary);
+
+    @include for-mobile {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gap-xs) var(--gap-m);
     }
-  }
 
-  .trakt-link-group {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-m);
-  }
+    @include for-mouse {
+      :global(.trakt-link:hover) {
+        color: var(--color-text-primary);
+      }
+    }
 
-  .trakt-link-group :global(.trakt-link) {
-    text-decoration: none;
+    :global(.trakt-link:focus-visible) {
+      color: var(--color-text-primary);
+    }
   }
 </style>

@@ -9728,6 +9728,10 @@
       "default": "Branding",
       "description": "Text for the branding link in the footer."
     },
+    "link_text_web_app": {
+      "default": "Web app",
+      "description": "Text for the footer link that installs Trakt as a web app (PWA). Shown after 'Get the apps', next to the iOS and Android links. This should be as short as possible (as short or shorter than the English version). If there is no common short term for it, keep the English 'Web app'."
+    },
     "link_text_data": {
       "default": "Data",
       "description": "Text for the footer link to the page that credits the services Trakt gets data from."
@@ -11219,6 +11223,10 @@
     "link_label_android_app": {
       "default": "Android App",
       "description": "Text for the link to the Trakt Android app page."
+    },
+    "text_footer_get_the_apps": {
+      "default": "Get the apps",
+      "description": "Short lead-in shown in the footer before the links to the iOS, Android and web apps."
     },
     "text_footer_category_platform": {
       "default": "Platform",

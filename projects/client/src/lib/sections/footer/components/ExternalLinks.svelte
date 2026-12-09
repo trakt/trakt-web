@@ -1,135 +1,104 @@
 <script lang="ts">
-  import AndroidIcon from "$lib/components/icons/AndroidIcon.svelte";
-  import AppleIcon from "$lib/components/icons/AppleIcon.svelte";
   import GithubIcon from "$lib/components/icons/GithubIcon.svelte";
-  import InstallIcon from "$lib/components/icons/InstallIcon.svelte";
   import RedditIcon from "$lib/components/icons/RedditIcon.svelte";
   import StatusIcon from "$lib/components/icons/StatusIcon.svelte";
   import XLogoIcon from "$lib/components/icons/XLogoIcon.svelte";
   import YouTubeLogoIcon from "$lib/components/icons/YouTubeLogoIcon.svelte";
 
   import Link from "$lib/components/link/Link.svelte";
-  import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent";
-  import { useTrack } from "$lib/features/analytics/useTrack";
+  import Tooltip from "$lib/components/tooltip/Tooltip.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
-  import { print, PrintTarget } from "$lib/utils/console/print";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
-  import { useInstallPrompt } from "../stores/useInstallPrompt";
+  import { useTrackFooterLink } from "../stores/useTrackFooterLink";
 
-  const { track } = useTrack(AnalyticsEvent.Link);
-
-  const trackLink = (target: string) => {
-    track({ target, source: "footer" });
-  };
-
-  const install = useInstallPrompt();
-
-  async function handleInstall(ev: MouseEvent) {
-    ev.preventDefault();
-
-    trackLink("pwa-install");
-    const installed = await install.prompt();
-
-    if (installed) {
-      print(PrintTarget.PWA, "info", "Installation was successful!");
-    }
-  }
+  const trackLink = useTrackFooterLink();
 </script>
 
 <div class="trakt-external-links">
-  {#if $install}
-    <Link href="#" label={m.link_label_install_pwa()} onclick={handleInstall}>
-      <InstallIcon />
+  <Tooltip content={m.link_label_reddit()} variant="compact">
+    <Link
+      href={UrlBuilder.socialMedia.reddit()}
+      target="_blank"
+      label={m.link_label_reddit()}
+      onclick={() => trackLink("reddit")}
+    >
+      <RedditIcon />
     </Link>
-  {/if}
+  </Tooltip>
 
-  <Link
-    href={UrlBuilder.app.ios()}
-    target="_blank"
-    label={m.link_label_ios_app()}
-    onclick={() => trackLink("ios-app")}
-  >
-    <AppleIcon />
-  </Link>
+  <Tooltip content={m.link_label_x()} variant="compact">
+    <Link
+      href={UrlBuilder.socialMedia.x()}
+      target="_blank"
+      label={m.link_label_x()}
+      onclick={() => trackLink("x")}
+    >
+      <XLogoIcon />
+    </Link>
+  </Tooltip>
 
-  <Link
-    href={UrlBuilder.app.android()}
-    target="_blank"
-    label={m.link_label_android_app()}
-    onclick={() => trackLink("android-app")}
-  >
-    <AndroidIcon />
-  </Link>
+  <Tooltip content={m.link_label_youtube()} variant="compact">
+    <Link
+      href={UrlBuilder.socialMedia.youtube()}
+      target="_blank"
+      label={m.link_label_youtube()}
+      onclick={() => trackLink("youtube")}
+    >
+      <YouTubeLogoIcon />
+    </Link>
+  </Tooltip>
 
-  <Link
-    href={UrlBuilder.socialMedia.reddit()}
-    target="_blank"
-    label={m.link_label_reddit()}
-    onclick={() => trackLink("reddit")}
-  >
-    <RedditIcon />
-  </Link>
+  <Tooltip content={m.link_label_github()} variant="compact">
+    <Link
+      href={UrlBuilder.github.web()}
+      target="_blank"
+      label={m.link_label_github()}
+      onclick={() => trackLink("github-web")}
+    >
+      <GithubIcon />
+    </Link>
+  </Tooltip>
 
-  <Link
-    href={UrlBuilder.socialMedia.x()}
-    target="_blank"
-    label={m.link_label_x()}
-    onclick={() => trackLink("x")}
-  >
-    <XLogoIcon />
-  </Link>
-
-  <Link
-    href={UrlBuilder.socialMedia.youtube()}
-    target="_blank"
-    label={m.link_label_youtube()}
-    onclick={() => trackLink("youtube")}
-  >
-    <YouTubeLogoIcon />
-  </Link>
-
-  <Link
-    href={UrlBuilder.github.web()}
-    target="_blank"
-    label={m.link_label_github()}
-    onclick={() => trackLink("github-web")}
-  >
-    <GithubIcon />
-  </Link>
-
-  <Link
-    href={UrlBuilder.status()}
-    target="_blank"
-    label={m.link_label_status()}
-    onclick={() => trackLink("status")}
-  >
-    <StatusIcon />
-  </Link>
+  <Tooltip content={m.link_label_status()} variant="compact">
+    <Link
+      href={UrlBuilder.status()}
+      target="_blank"
+      label={m.link_label_status()}
+      onclick={() => trackLink("status")}
+    >
+      <StatusIcon />
+    </Link>
+  </Tooltip>
 </div>
 
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;
 
   .trakt-external-links {
-    --external-link-size: var(--ni-30);
+    --external-link-size: var(--ni-36);
 
     display: flex;
     align-items: center;
-    gap: var(--gap-s);
-    flex-wrap: wrap;
-    justify-content: flex-end;
+    gap: var(--gap-micro);
+
+    @include for-mobile {
+      --external-link-size: var(--ni-32);
+    }
 
     :global(.trakt-link) {
       height: var(--external-link-size);
       width: var(--external-link-size);
+      border-radius: 50%;
 
       display: flex;
       justify-content: center;
       align-items: center;
+
+      transition: background-color var(--transition-increment) ease;
     }
 
     :global(.trakt-link svg) {
-      height: var(--ni-24);
+      height: var(--ni-18);
       width: auto;
 
       color: var(--color-text-secondary);
@@ -137,6 +106,14 @@
     }
 
     @include for-mouse {
+      :global(.trakt-link:hover) {
+        background-color: color-mix(
+          in srgb,
+          var(--color-text-primary) 8%,
+          transparent
+        );
+      }
+
       :global(.trakt-link:hover svg) {
         color: var(--color-text-primary);
       }

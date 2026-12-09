@@ -11,13 +11,11 @@ export function useFooterHeight() {
       return;
     }
 
-    footerHeight.next(footer.clientHeight);
-
-    const observer = new MutationObserver(() => {
+    const observer = new ResizeObserver(() => {
       footerHeight.next(footer.clientHeight);
     });
 
-    observer.observe(footer, { childList: true, subtree: true });
+    observer.observe(footer);
 
     return () => {
       observer.disconnect();

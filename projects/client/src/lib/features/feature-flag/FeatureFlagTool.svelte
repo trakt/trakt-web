@@ -58,6 +58,11 @@
     position: relative;
     display: flex;
 
+    :global(svg) {
+      width: var(--ni-18);
+      height: var(--ni-18);
+    }
+
     .unread-badge {
       position: absolute;
       top: 0;

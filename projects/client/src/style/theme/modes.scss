@@ -53,6 +53,7 @@
   );
   --color-foreground-navbar: var(--color-foreground);
   --color-border: var(--shade-200);
+  --color-footer-divider: color-mix(in srgb, var(--shade-920) 8%, transparent);
   --color-snackbar-action-stroke: var(--purple-500);
   --color-background-side-navbar: var(--color-background-navbar-base);
 
@@ -788,6 +789,7 @@
   );
   --color-foreground-navbar: var(--shade-10);
   --color-border: var(--shade-700);
+  --color-footer-divider: color-mix(in srgb, var(--shade-10) 8%, transparent);
   --color-snackbar-action-stroke: var(--purple-300);
   --color-background-side-navbar: var(--color-background-navbar-base);
 
