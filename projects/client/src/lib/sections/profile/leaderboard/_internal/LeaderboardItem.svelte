@@ -10,7 +10,10 @@
   import { toStatLabel } from "./toStatLabel.ts";
   import { toLeaderboardStats } from "./toLeaderboardStats.ts";
 
-  const { entry }: { entry: LeaderboardEntry } = $props();
+  const {
+    entry,
+    variant = "card",
+  }: { entry: LeaderboardEntry; variant?: "card" | "plain" } = $props();
 
   const locale = $derived(languageTag());
   const displayName = $derived(toDisplayableName(entry.user));
@@ -57,6 +60,7 @@
   class="trakt-leaderboard-item"
   class:is-viewer={entry.isViewer}
   class:is-free={isLockedFollow}
+  data-variant={variant}
 >
   <div class="item-grid">
     <div
@@ -84,7 +88,11 @@
         {/if}
       </div>
 
-      {#if stats}
+      {#if stats && variant === "plain"}
+        <span class="item-meta ellipsis" class:is-blurred={isLockedFollow}>
+          {stats}
+        </span>
+      {:else if stats}
         <div class="item-tags">
           <span class="item-stats" class:is-blurred={isLockedFollow}>
             <StemTag>
@@ -165,7 +173,7 @@
       padding: var(--ni-2) var(--ni-8);
       box-sizing: border-box;
 
-      border-radius: var(--border-radius-xxl);
+      border-radius: var(--border-radius-xl);
       color: var(--medal-color);
 
       @include flair-chip(var(--medal-color));
@@ -199,7 +207,7 @@
     flex: 0 0 auto;
 
     padding: 0 var(--ni-6);
-    border-radius: var(--border-radius-xxl);
+    border-radius: var(--border-radius-xl);
 
     background: color-mix(in srgb, var(--purple-500) 35%, transparent);
     color: var(--color-text-primary);
@@ -215,6 +223,71 @@
 
   .item-stats :global(.trakt-stem-tag p) {
     font-size: var(--font-size-text-small);
+  }
+
+  // Plain: an open row like the social list's, no card behind it. Rank turns
+  // to text (medal colour for the podium), stats to a quiet second line.
+  .trakt-leaderboard-item[data-variant="plain"] {
+    --font-size-person-name: var(--ni-16);
+    --font-size-person-meta: calc(var(--ni-12) + var(--ni-1));
+
+    padding: var(--ni-10) var(--ni-12);
+    border: none;
+    border-radius: var(--border-radius-l);
+    background: none;
+
+    transition: background-color var(--transition-increment) ease;
+
+    &:hover {
+      background: color-mix(in srgb, var(--color-foreground) 4%, transparent);
+    }
+
+    .item-grid {
+      column-gap: var(--gap-m);
+    }
+
+    // Ordinary ranks step back so the podium leads.
+    .item-rank .rank-badge {
+      font-weight: 600;
+      color: var(--color-rank-quiet);
+    }
+
+    .item-rank[data-medal="1"] {
+      --medal-color: var(--color-podium-gold);
+    }
+
+    .item-rank[data-medal="2"] {
+      --medal-color: var(--color-podium-silver);
+    }
+
+    .item-rank[data-medal="3"] {
+      --medal-color: var(--color-podium-bronze);
+    }
+
+    .item-rank[data-medal] .rank-badge {
+      min-width: 0;
+      padding: 0;
+      border: none;
+      background: none;
+      box-shadow: none;
+      font-weight: 700;
+      color: var(--medal-color);
+    }
+
+    .item-copy {
+      gap: var(--ni-3);
+    }
+
+    .item-copy :global(.trakt-card-title) {
+      font-size: var(--font-size-person-name);
+      font-weight: 700;
+    }
+
+    .item-meta {
+      display: block;
+      font-size: var(--font-size-person-meta);
+      color: var(--color-text-secondary);
+    }
   }
 
   .is-blurred {
