@@ -18159,6 +18159,14 @@
       "default": "Browse by genre",
       "description": "Product feature name for the preview feature that adds a row of genre tiles to the Discover page, each opening a page of titles in that genre."
     },
+    "preview_feature_description_poster_hover_veil": {
+      "default": "Rest on a poster to see its synopsis, tagline, year, rating and runtime fade up over it, instead of the card flipping over.",
+      "description": "Description of the poster hover details preview feature."
+    },
+    "preview_feature_title_poster_hover_veil": {
+      "default": "Poster hover details",
+      "description": "Product feature name for the preview feature that replaces the flip on poster hover with a panel that fades up over the poster and shows the synopsis, tagline and key facts."
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."

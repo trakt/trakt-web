@@ -291,6 +291,7 @@
         media={props.media}
         title={isListItem ? props.media.title : undefined}
         subtitle={isListItem ? hoverSubtitle : undefined}
+        hasOverview={false}
         bottomTag={props.variant === "next"
           ? tag
           : undefined}

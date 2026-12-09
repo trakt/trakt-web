@@ -2,10 +2,13 @@
   import FlipCard from "$lib/components/card/FlipCard.svelte";
   import { TagIntlProvider } from "$lib/components/media/tags/TagIntlProvider";
   import GenreList from "$lib/components/summary/GenreList.svelte";
-  import type { MediaInputDefault } from "$lib/models/MediaInput";
+  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag.ts";
+  import { useFeatureFlag } from "$lib/features/feature-flag/useFeatureFlag.ts";
   import type { Snippet } from "svelte";
   import SummaryCardBackgroundImage from "./SummaryCardBackgroundImage.svelte";
   import SummaryCardRating from "../SummaryCardRating.svelte";
+  import MediaHoverVeil from "./MediaHoverVeil.svelte";
+  import type { MediaHoverCardProps } from "./MediaHoverCardProps.ts";
 
   const {
     children,
@@ -17,17 +20,11 @@
     runtime,
     ratingTag,
     hasRating = true,
-  }: {
-    children: Snippet<[Snippet<[Snippet]>]>;
-    media: MediaInputDefault;
-    title?: string;
-    tag?: Snippet;
-    subtitle?: string;
-    bottomTag?: Snippet;
-    runtime?: number;
-    ratingTag?: Snippet;
-    hasRating?: boolean;
-  } = $props();
+    hasOverview = true,
+  }: MediaHoverCardProps = $props();
+
+  const { isEnabled } = useFeatureFlag();
+  const isVeil = isEnabled(FeatureFlag.PosterHoverVeil);
 
   let isFlipped = $state(false);
   let hasFlipped = $state(false);
@@ -179,13 +176,28 @@
   </div>
 {/snippet}
 
-<div
-  class="trakt-media-hover-card"
-  class:is-flipped={isFlipped}
-  use:hoverFlip
->
-  {@render children(flip)}
-</div>
+{#if $isVeil}
+  <MediaHoverVeil
+    {children}
+    {media}
+    {title}
+    {tag}
+    {subtitle}
+    {bottomTag}
+    {runtime}
+    {ratingTag}
+    {hasRating}
+    {hasOverview}
+  />
+{:else}
+  <div
+    class="trakt-media-hover-card"
+    class:is-flipped={isFlipped}
+    use:hoverFlip
+  >
+    {@render children(flip)}
+  </div>
+{/if}
 
 <style>
   .trakt-media-hover-card {

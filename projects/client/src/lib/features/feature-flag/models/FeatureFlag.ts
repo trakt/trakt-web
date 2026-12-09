@@ -11,4 +11,5 @@ export enum FeatureFlag {
   MovieLore = 'movie-lore',
   SocialHub = 'social-hub',
   BrowseByGenre = 'browse-by-genre',
+  PosterHoverVeil = 'poster-hover-veil',
 }
