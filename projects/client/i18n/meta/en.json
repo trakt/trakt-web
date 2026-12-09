@@ -13456,6 +13456,54 @@
       "default": "Ranked by time watched",
       "description": "Year in Review 2026 kicker above the most watched shows or movies: says the ranking is by total time watched, not by number of plays."
     },
+    "yir_2026_report_busiest_title": {
+      "default": "They never stopped working",
+      "description": "Year in Review 2026 report, \"Meanwhile, on Trakt\" chapter (picks that are the same for every viewer): title of the busiest actors tile."
+    },
+    "yir_2026_report_busiest_shows": {
+      "default": "On TV",
+      "description": "Year in Review 2026 report, \"Meanwhile, on Trakt\" chapter (picks that are the same for every viewer): label above the actors who were regulars on the most shows this year."
+    },
+    "yir_2026_report_busiest_kicker": {
+      "default": "The year's busiest",
+      "description": "Year in Review 2026 report, \"Meanwhile, on Trakt\" chapter (picks that are the same for every viewer): kicker on the tile listing the actors who appeared in the most of this year's films and shows."
+    },
+    "yir_2026_report_seen_count": {
+      "default": "You saw {count} of {total}",
+      "description": "Year in Review 2026 report, \"Meanwhile, on Trakt\" chapter (picks that are the same for every viewer): pill showing how many of the titles on a tile (or in the whole chapter) the user watched this year. {count} and {total} are formatted numbers."
+    },
+    "yir_2026_report_busiest_movies": {
+      "default": "In films",
+      "description": "Year in Review 2026 report, \"Meanwhile, on Trakt\" chapter (picks that are the same for every viewer): label above the actors with the most leading film roles this year."
+    },
+    "yir_2026_report_seen_none": {
+      "default": "None seen yet",
+      "description": "Year in Review 2026 report, \"Meanwhile, on Trakt\" chapter (picks that are the same for every viewer): pill shown instead of the count when the user watched none of the titles on a tile this year."
+    },
+    "yir_2026_scene_guess_wrong": {
+      "default": "Not quite. It was {title}.",
+      "description": "Year in Review 2026 guess scene: line shown when the user guessed wrong. {title} is the name of their second most played title."
+    },
+    "yir_2026_scene_guess_right": {
+      "default": "Spot on. {title} was your runner-up.",
+      "description": "Year in Review 2026 guess scene: line shown when the user guessed right. {title} is the name of their second most played title."
+    },
+    "yir_2026_scene_guess_group_label": {
+      "default": "Pick the title you watched second most",
+      "description": "Year in Review 2026 guess scene: accessible label for the group of three poster buttons, read by screen readers."
+    },
+    "yir_2026_scene_guess_title": {
+      "default": "Who came second?",
+      "description": "Year in Review 2026 guess scene: headline. The intro already revealed the user's most played title, so the game asks them to pick their runner-up from three posters."
+    },
+    "yir_2026_scene_guess_kicker": {
+      "default": "Quick game",
+      "description": "Year in Review 2026 guess scene: kicker above the question."
+    },
+    "yir_2026_scene_guess_lead": {
+      "default": "Your #1 was no secret. Tap the poster you think came next.",
+      "description": "Year in Review 2026 guess scene: line under the headline. #1 is the user's most played title of the year, already shown in the intro."
+    },
     "preview_feature_title_vip_veteran": {
       "default": "VIP veteran status",
       "description": "Product feature name for the preview feature that marks members who have kept VIP without a break for years."

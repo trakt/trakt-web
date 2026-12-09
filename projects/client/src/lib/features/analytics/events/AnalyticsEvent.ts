@@ -24,6 +24,7 @@ const BRANDING_PREFIX = 'branding';
 const ISSUE_REPORT_PREFIX = 'issue-report';
 const MONTH_REVIEW_PREFIX = 'month-review';
 const YEAR_REVIEW_PREFIX = 'year-review';
+const YIR_ACTION_PREFIX = 'yir-action';
 const LIVING_POSTER_PREFIX = 'living-poster';
 
 function buildEventKey<T extends string, K extends string>(
@@ -160,6 +161,7 @@ export const AnalyticsEvent = {
   ShowLoreReveal: buildEventKey(SHOW_LORE_PREFIX, 'reveal'),
   MonthReviewView: buildEventKey(MONTH_REVIEW_PREFIX, 'view'),
   YearReviewView: buildEventKey(YEAR_REVIEW_PREFIX, 'view'),
+  YirGuess: buildEventKey(YIR_ACTION_PREFIX, 'guess'),
 
   BrandingDownload: buildEventKey(BRANDING_PREFIX, 'download'),
 
