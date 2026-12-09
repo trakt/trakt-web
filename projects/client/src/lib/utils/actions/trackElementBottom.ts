@@ -29,11 +29,19 @@ export function trackElementBottom(node: HTMLElement, cssVarName: string) {
   });
   resizeObserver.observe(node);
 
+  /*
+    A transform moves the rect without resizing it, so the observer never
+    hears about it. The navbar's actions row slides off the top edge exactly
+    that way, and its published bottom would keep describing where it was.
+  */
+  node.addEventListener('transitionend', update);
+
   return {
     destroy() {
       cancelAnimationFrame(frame);
       unregisterScroll();
       resizeObserver.disconnect();
+      node.removeEventListener('transitionend', update);
       document.documentElement.style.removeProperty(cssVarName);
     },
   };

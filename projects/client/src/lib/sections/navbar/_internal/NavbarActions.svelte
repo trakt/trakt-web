@@ -5,6 +5,7 @@
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import { trackElementBottom } from "$lib/utils/actions/trackElementBottom";
   import { trackWindowScroll } from "$lib/utils/actions/trackWindowScroll";
+  import { holdForExit } from "$lib/utils/transitions/holdForExit.ts";
   import Toast from "../../toast/Toast.svelte";
   import FilterButton from "../components/filter/FilterButton.svelte";
   import GetVIPLink from "../components/GetVIPLink.svelte";
@@ -13,61 +14,96 @@
   import NavbarContentToggle from "./NavbarContentToggle.svelte";
   import NavbarEntryStack from "./NavbarEntryStack.svelte";
   import NavbarHeader from "./NavbarHeader.svelte";
+  import { navbarSurfaceTransition } from "./navbarSurfaceTransition.ts";
+  import { useNavbarForecast } from "./useNavbarForecast.svelte.ts";
 
   const { state: navbarState } = useNavbarState();
 
   const { isEditMode } = useEditMode();
+
+  const navbarForecast = useNavbarForecast(() => ({
+    isMinimal: $navbarState.mode === "minimal",
+    hasToggle: Boolean($navbarState.contentToggle),
+  }));
+
+  /*
+    Hidden as soon as the next page is known to want it hidden, not once that
+    page has painted, so the row is already on its way out while it loads.
+  */
+  const isRowHidden = $derived(
+    !$isEditMode &&
+      ($navbarState.mode === "minimal" || Boolean(navbarForecast.forecast?.isMinimal)),
+  );
+  const hasToggle = $derived(
+    Boolean($navbarState.contentToggle) &&
+      navbarForecast.forecast?.hasToggle !== false,
+  );
 </script>
 
 <div
   class="trakt-navbar-actions"
-  class:is-hidden={$navbarState.mode === "minimal" && !$isEditMode}
-  class:has-actions={Boolean($navbarState.actions) ||
-    Boolean($navbarState.contentToggle)}
+  class:is-hidden={isRowHidden}
+  class:has-actions={Boolean($navbarState.actions) || Boolean($navbarState.contentToggle)}
   use:trackElementBottom={"--navbar-actions-bottom"}
   use:trackWindowScroll={"trakt-navbar-actions-scroll"}
 >
-  <div class="trakt-navbar-actions-left">
-    <NavbarHeader />
-    {#if !$isEditMode}
-      {@render $navbarState.leadingActions?.()}
-    {/if}
-  </div>
-
-  <div class="trakt-navbar-actions-center">
-    {#if $isEditMode}
-      <EditModeBar />
-    {:else}
-      {#if $navbarState.contentToggle}
-        <NavbarContentToggle surface={$navbarState.contentToggle} />
-      {/if}
-      {@render $navbarState.actions?.()}
-    {/if}
-  </div>
-
-  <div class="trakt-navbar-actions-right">
-    <RenderFor audience="authenticated">
+  <!--
+    Held, frozen, until the row has finished sliding away: the page that hid
+    the row cleared its toggle and actions in the same breath, and without the
+    hold the row travelled empty. `display: contents` keeps the three columns
+    direct flex items of the row.
+  -->
+  {#if !isRowHidden}
+    <div class="trakt-navbar-actions-held" out:holdForExit>
+    <div class="trakt-navbar-actions-left">
+      <NavbarHeader />
       {#if !$isEditMode}
-        {@render $navbarState.entryLeadingActions?.()}
-        <NavbarEntryStack />
-        {@render $navbarState.headerActions?.()}
-        {#if $navbarState.showFilters}
-          <FilterButton
-            isDisabled={!$navbarState.hasFilters}
-            smartListTarget={$navbarState.smartListTarget}
-          />
-        {/if}
+        {@render $navbarState.leadingActions?.()}
       {/if}
-    </RenderFor>
-    <RenderFor audience="free"><GetVIPLink source="navbar-mobile" /></RenderFor>
-    <RenderFor audience="public">
-      <JoinTraktButton size="small">
-        {#snippet icon()}
-          <CircularLogo />
-        {/snippet}
-      </JoinTraktButton>
-    </RenderFor>
-  </div>
+    </div>
+
+    <div class="trakt-navbar-actions-center">
+      {#if $isEditMode}
+        <EditModeBar />
+      {:else}
+        {#if $navbarState.contentToggle && hasToggle}
+          <div
+            class="navbar-content-surface"
+            in:navbarSurfaceTransition
+            out:navbarSurfaceTransition={{ isLeaving: true }}
+          >
+            <NavbarContentToggle surface={$navbarState.contentToggle} />
+          </div>
+        {/if}
+        {@render $navbarState.actions?.()}
+      {/if}
+    </div>
+
+    <div class="trakt-navbar-actions-right">
+      <RenderFor audience="authenticated">
+        {#if !$isEditMode}
+          {@render $navbarState.entryLeadingActions?.()}
+          <NavbarEntryStack />
+          {@render $navbarState.headerActions?.()}
+          {#if $navbarState.showFilters}
+            <FilterButton
+              isDisabled={!$navbarState.hasFilters}
+              smartListTarget={$navbarState.smartListTarget}
+            />
+          {/if}
+        {/if}
+      </RenderFor>
+      <RenderFor audience="free"><GetVIPLink source="navbar-mobile" /></RenderFor>
+      <RenderFor audience="public">
+        <JoinTraktButton size="small">
+          {#snippet icon()}
+            <CircularLogo />
+          {/snippet}
+        </JoinTraktButton>
+      </RenderFor>
+    </div>
+    </div>
+  {/if}
 </div>
 
 <div
@@ -98,8 +134,18 @@
   }
 
   .trakt-navbar-actions {
-    transition: var(--transition-increment) ease-in-out;
-    transition-property: opacity;
+    /*
+      The row lifts off the top edge rather than blinking out, on two curves:
+      leaving accelerates, because it is getting out of the way, and arriving
+      decelerates into place. Both come off --transition-increment, which the
+      transitions sheet zeroes under prefers-reduced-motion.
+    */
+    --navbar-actions-arrive: calc(var(--transition-increment) * 1.6);
+    --navbar-actions-leave: calc(var(--transition-increment) * 1.2);
+
+    transition-property: opacity, transform;
+    transition-duration: var(--navbar-actions-arrive);
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
     position: fixed;
     top: 0;
     inset-inline: 0;
@@ -171,16 +217,32 @@
       opacity: 1;
     }
 
+    /*
+      No height collapse: a box with no height has nothing to translate, and
+      the row is fixed, so its height costs the page nothing. The spacer is
+      what content is offset by.
+    */
     &.is-hidden {
-      height: 0;
+      transform: translateY(calc(-100% - env(safe-area-inset-top, 0px)));
       opacity: 0;
-      padding-block: 0;
       pointer-events: none;
+      transition-duration: var(--navbar-actions-leave);
+      transition-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
     }
   }
 
   .trakt-navbar-actions-spacer.is-hidden {
     height: 0;
+  }
+
+  .trakt-navbar-actions-held {
+    display: contents;
+  }
+
+  .navbar-content-surface {
+    display: flex;
+    align-items: center;
+    min-width: 0;
   }
 
   .trakt-navbar-actions-left {
