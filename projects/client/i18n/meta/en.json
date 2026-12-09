@@ -13660,6 +13660,170 @@
       "default": "Oldest: {title}, {year}",
       "description": "Year in Review 2026 report, Extended Cut tiles (VIP only): pill naming the oldest title among the most played. {title} is a title, {year} its release year."
     },
+    "yir_2026_report_awards_stat_rating": {
+      "default": "{value} on Trakt",
+      "description": "Awards stat line. Variable: value"
+    },
+    "yir_2026_report_awards_cat_most_watched_movie": {
+      "default": "Most watched film",
+      "description": "Award category"
+    },
+    "yir_2026_report_awards_cat_most_anticipated": {
+      "default": "Most anticipated of 2027",
+      "description": "Award category"
+    },
+    "yir_2026_report_awards_cat_highest_rated_show": {
+      "default": "Highest rated show",
+      "description": "Award category"
+    },
+    "yir_2026_report_awards_tally": {
+      "default": "You saw {count} of {total} winners",
+      "description": "Pill: how many awards winners the viewer watched. Variables: count, total"
+    },
+    "yir_2026_report_awards_stat_anticipation": {
+      "default": "{count} people waiting",
+      "description": "Awards stat line. Variable: count"
+    },
+    "yir_2026_report_awards_cat_loved_anyway": {
+      "default": "Loved anyway",
+      "description": "Award category: well rated despite mixed reception"
+    },
+    "yir_2026_report_awards_title": {
+      "default": "The year's winners, by the numbers",
+      "description": "Awards tile headline"
+    },
+    "yir_2026_report_awards_cat_most_rewatched": {
+      "default": "Most rewatched",
+      "description": "Award category"
+    },
+    "yir_2026_report_awards_stat_spread": {
+      "default": "Ratings all over the place: ±{value}",
+      "description": "Awards stat line for the most divisive title. Variable: value"
+    },
+    "yir_2026_report_awards_cat_most_watched_show": {
+      "default": "Most watched show",
+      "description": "Award category"
+    },
+    "yir_2026_report_awards_stat_plays": {
+      "default": "{count} plays per viewer",
+      "description": "Awards stat line. Variable: count"
+    },
+    "yir_2026_report_awards_stat_watchers": {
+      "default": "{count} watchers",
+      "description": "Awards stat line. Variable: count"
+    },
+    "yir_2026_report_awards_cat_highest_rated_movie": {
+      "default": "Highest rated film",
+      "description": "Award category"
+    },
+    "yir_2026_report_awards_cat_most_divisive": {
+      "default": "Most divisive",
+      "description": "Award category"
+    },
+    "yir_2026_report_awards_stat_season_jump": {
+      "default": "Season {season}: {previous} → {value}",
+      "description": "Awards stat line for comeback season. Variables: season, previous, value"
+    },
+    "yir_2026_report_awards_kicker": {
+      "default": "The Trakt Awards",
+      "description": "Kicker above the awards tile"
+    },
+    "yir_2026_report_awards_cat_most_binged": {
+      "default": "Most binged",
+      "description": "Award category"
+    },
+    "yir_2026_report_awards_tv": {
+      "default": "TV",
+      "description": "Marker on awards only a show can win"
+    },
+    "yir_2026_report_awards_cat_best_comeback": {
+      "default": "Best comeback season",
+      "description": "Award category"
+    },
+    "yir_2026_report_trend_twins_caption": {
+      "default": "4 pairs of different films share a name. None did last year.",
+      "description": "Year in Review 2026 report, \"Meanwhile, on Trakt\" chapter (picks that are the same for every viewer): one-line caption under the same-name film pairs trend."
+    },
+    "yir_2026_report_trend_story": {
+      "default": "Story trend",
+      "description": "Year in Review 2026 report, \"Meanwhile, on Trakt\" chapter (picks that are the same for every viewer): kicker on a trend tile about what this year's films are about."
+    },
+    "yir_2026_report_trend_title": {
+      "default": "Title trend",
+      "description": "Year in Review 2026 report, \"Meanwhile, on Trakt\" chapter (picks that are the same for every viewer): kicker on a trend tile about how this year's films are named."
+    },
+    "yir_2026_report_trend_grey_caption": {
+      "default": "Black and white posters nearly doubled, from 4.5% to 8.3% of the year's films.",
+      "description": "Year in Review 2026 report, \"Meanwhile, on Trakt\" chapter (picks that are the same for every viewer): one-line caption under the black-and-white poster trend."
+    },
+    "yir_2026_poster_trends_title": {
+      "default": "{count} trends took over",
+      "description": "Big title of the themed 2026 Year in Review scene showing the poster and title trends of the year; count is the number of trends."
+    },
+    "yir_2026_report_trend_bw_caption": {
+      "default": "9 of 46 documentary and concert posters went monochrome, against none last year.",
+      "description": "Year in Review 2026 report, \"Meanwhile, on Trakt\" chapter (picks that are the same for every viewer): one-line caption under the black-and-white documentary and concert poster trend. 9 of 46 posters this year, 0 of 39 last year."
+    },
+    "yir_2026_report_trend_bossy_caption": {
+      "default": "11 titles gave orders this year, against 4 last year.",
+      "description": "Year in Review 2026 report, \"Meanwhile, on Trakt\" chapter (picks that are the same for every viewer): one-line caption under the bossy titles trend."
+    },
+    "yir_2026_poster_trends_kicker": {
+      "default": "This year's trends",
+      "description": "Mono kicker of the themed 2026 Year in Review scene about poster and title trends across the year's releases."
+    },
+    "yir_2026_report_trend_twins_title": {
+      "default": "Double Feature",
+      "description": "Year in Review 2026 report, \"Meanwhile, on Trakt\" chapter (picks that are the same for every viewer): title of the trend about four pairs of different films released under the same name (e.g. two films called The Odyssey). Playful; adapt freely."
+    },
+    "yir_2026_scene_trends_next": {
+      "default": "Next trend",
+      "description": "Year in Review 2026 poster trends scene: accessible label of the button that shows the next trend."
+    },
+    "yir_2026_report_trend_bossy_title": {
+      "default": "Do As You're Told",
+      "description": "Year in Review 2026 report, \"Meanwhile, on Trakt\" chapter (picks that are the same for every viewer): title of the trend about film titles that give orders (e.g. \"Send Help\", \"Do Not Enter\"). Playful; adapt freely."
+    },
+    "yir_2026_report_trend_boat_title": {
+      "default": "We're Gonna Need a Bigger Boat",
+      "description": "Year in Review 2026 report, \"Meanwhile, on Trakt\" chapter (picks that are the same for every viewer): title of the trend about films with killer sea creatures. A famous line from Jaws; adapt freely."
+    },
+    "yir_2026_scene_trends_show": {
+      "default": "Show trend {number}: {title}",
+      "description": "Year in Review 2026 poster trends scene: accessible label of each step in the row that picks a trend. {number} is its position, {title} its name."
+    },
+    "yir_2026_report_trend_killing_title": {
+      "default": "Killing It",
+      "description": "Year in Review 2026 report, \"Meanwhile, on Trakt\" chapter (picks that are the same for every viewer): title of the trend about film titles with kill, killer, dead or death in them. A pun; adapt freely."
+    },
+    "yir_2026_report_trend_bw_title": {
+      "default": "The Black and White Album",
+      "description": "Year in Review 2026 report, \"Meanwhile, on Trakt\" chapter (picks that are the same for every viewer): title of the trend about documentary and concert posters going black and white. A playful pun on The White Album; adapt freely."
+    },
+    "yir_2026_report_trend_killing_caption": {
+      "default": "16 titles with kill, killer, dead or death in them, against 11 last year.",
+      "description": "Year in Review 2026 report, \"Meanwhile, on Trakt\" chapter (picks that are the same for every viewer): one-line caption under the deadly titles trend."
+    },
+    "yir_2026_report_trend_poster": {
+      "default": "Poster trend",
+      "description": "Year in Review 2026 report, \"Meanwhile, on Trakt\" chapter (picks that are the same for every viewer): kicker on a trend tile about how this year's posters look."
+    },
+    "yir_2026_scene_trends_position": {
+      "default": "{current} of {total}",
+      "description": "Year in Review 2026 poster trends scene: which trend is showing, like 2 of 6."
+    },
+    "yir_2026_scene_trends_previous": {
+      "default": "Previous trend",
+      "description": "Year in Review 2026 poster trends scene: accessible label of the button that shows the previous trend."
+    },
+    "yir_2026_report_trend_grey_title": {
+      "default": "Fifty Shades of Grey",
+      "description": "Year in Review 2026 report, \"Meanwhile, on Trakt\" chapter (picks that are the same for every viewer): title of the trend about black-and-white posters. A playful pun on a film title; adapt freely."
+    },
+    "yir_2026_report_trend_boat_caption": {
+      "default": "8 films with a killer sea creature, up from 2 last year. Sharks, an orca, a kraken and a very angry hippo.",
+      "description": "Year in Review 2026 report, \"Meanwhile, on Trakt\" chapter (picks that are the same for every viewer): one-line caption under the killer sea creature trend."
+    },
     "preview_feature_title_vip_veteran": {
       "default": "VIP veteran status",
       "description": "Product feature name for the preview feature that marks members who have kept VIP without a break for years."
