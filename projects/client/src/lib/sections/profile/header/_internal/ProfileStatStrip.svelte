@@ -1,4 +1,6 @@
 <script lang="ts">
+  import RenderFor from "$lib/guards/RenderFor.svelte";
+  import LeaderboardStatColumn from "./LeaderboardStatColumn.svelte";
   import LifetimeStatColumn from "./LifetimeStatColumn.svelte";
   import MonthStatColumn from "./MonthStatColumn.svelte";
   import NewFavesStatColumn from "./NewFavesStatColumn.svelte";
@@ -12,6 +14,9 @@
     <LifetimeStatColumn {slug} />
   {/if}
   <NewFavesStatColumn {slug} />
+  <RenderFor audience="authenticated">
+    <LeaderboardStatColumn {slug} />
+  </RenderFor>
 </div>
 
 <style lang="scss">

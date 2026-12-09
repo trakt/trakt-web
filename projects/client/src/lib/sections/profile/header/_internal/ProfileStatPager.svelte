@@ -1,6 +1,8 @@
 <script lang="ts">
   import SnapPager from "$lib/components/carousel/SnapPager.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
+  import RenderFor from "$lib/guards/RenderFor.svelte";
+  import LeaderboardStatColumn from "./LeaderboardStatColumn.svelte";
   import LifetimeStatColumn from "./LifetimeStatColumn.svelte";
   import MonthStatColumn from "./MonthStatColumn.svelte";
   import NewFavesStatColumn from "./NewFavesStatColumn.svelte";
@@ -24,8 +26,11 @@
         {#if page === "stats"}
           <MonthStatColumn {slug} />
           <LifetimeStatColumn {slug} />
-        {:else}
+        {:else if page === "circle"}
           <NewFavesStatColumn {slug} />
+          <RenderFor audience="authenticated">
+            <LeaderboardStatColumn {slug} />
+          </RenderFor>
         {/if}
       </div>
     {/snippet}

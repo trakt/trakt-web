@@ -18334,6 +18334,19 @@
       "default": "watched",
       "description": "Label after a watch time (for example 14h 10m) in a profile stat row."
     },
+    "stat_label_among_friends": {
+      "default": "among friends",
+      "description": "Label after a leaderboard rank (for example #2) showing the position among the people the viewer follows."
+    },
+    "text_leaderboard_rank": {
+      "default": "#{rank}",
+      "description": "A position on the leaderboard, for example #2.",
+      "variables": {
+        "rank": {
+          "type": "number"
+        }
+      }
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."
