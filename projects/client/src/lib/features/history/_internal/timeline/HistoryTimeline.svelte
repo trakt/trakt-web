@@ -10,6 +10,7 @@
   import { isSameDay } from "date-fns/isSameDay";
   import type { Snippet } from "svelte";
   import HistoryListRow from "../list/HistoryListRow.svelte";
+  import type { HistoryRowActions } from "../list/HistoryRowActions.ts";
   import type { HistoryLayout } from "../models/HistoryLayout.ts";
   import HistoryTimelineCard from "./HistoryTimelineCard.svelte";
   import HistoryTimelineWeekSection from "./HistoryTimelineWeekSection.svelte";
@@ -29,6 +30,7 @@
     isGrouped: boolean;
     layout: HistoryLayout;
     isList: boolean;
+    rowActions: HistoryRowActions;
     compactActions: Snippet;
     compactFilters: Snippet;
     columns: 2 | 3 | 4 | 5;
@@ -48,6 +50,7 @@
     isGrouped,
     layout,
     isList,
+    rowActions,
     compactActions,
     compactFilters,
     columns,
@@ -77,6 +80,9 @@
     <HistoryListRow
       {entry}
       {layout}
+      note={rowActions.noteFor(entry)}
+      onEditNote={rowActions.onEditNote}
+      menu={rowActions.menu}
     />
   {:else}
     <HistoryTimelineCard {entry} style={cardStyle} />
@@ -102,6 +108,7 @@
     {isList}
     {layout}
     {columns}
+    {rowActions}
   />
 {/snippet}
 

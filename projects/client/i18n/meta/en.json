@@ -18602,6 +18602,144 @@
         }
       }
     },
+    "button_label_change_date_confirm": {
+      "default": "Change when {title} was watched",
+      "description": "Aria-label for the button that confirms a new watch date and time.",
+      "variables": {
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "button_label_change_history_date": {
+      "default": "Change date and time of {title}",
+      "description": "Aria-label for the menu item that changes when a movie or episode was watched.",
+      "variables": {
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "button_label_delete_history_note": {
+      "default": "Delete note on {title}",
+      "description": "Aria-label for the button that deletes a private note on a watch.",
+      "variables": {
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "button_label_save_history_note": {
+      "default": "Save note on {title}",
+      "description": "Aria-label for the button that saves a private note on a watch.",
+      "variables": {
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "button_text_change_date_confirm": {
+      "default": "Change date",
+      "description": "Button in the date drawer that confirms a new watch date and time."
+    },
+    "button_text_history_menu_add_note": {
+      "default": "Add note",
+      "description": "Menu item that opens the private note editor for one watch in the user's history."
+    },
+    "button_text_history_menu_change_date": {
+      "default": "Change date & time",
+      "description": "Menu item that lets the user change when they watched something."
+    },
+    "button_text_history_menu_comment": {
+      "default": "Comment",
+      "description": "Menu item that opens the comments for the movie or episode of a watch in the user's history."
+    },
+    "button_text_history_menu_edit_note": {
+      "default": "Edit note",
+      "description": "Menu item that opens the private note editor for a watch that already has a note."
+    },
+    "button_text_save_note": {
+      "default": "Save",
+      "description": "Button that saves a note. Keep it as short as possible."
+    },
+    "input_placeholder_history_note": {
+      "default": "What did you think of this watch?",
+      "description": "Placeholder of the private note field on a watch in the user's history."
+    },
+    "label_history_row_note_add": {
+      "default": "Add a note to {title}",
+      "description": "Aria-label of the note button on a history list row that has no note yet.",
+      "variables": {
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "label_history_row_note_edit": {
+      "default": "Edit the note on {title}",
+      "description": "Aria-label of the note button on a history list row that has a note.",
+      "variables": {
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "text_history_date_change_failed": {
+      "default": "Could not change the watch date. Try again.",
+      "description": "Error toast shown when changing the date of a watch fails."
+    },
+    "text_history_date_changed": {
+      "default": "Watch date changed.",
+      "description": "Toast shown after the date and time of a watch was changed."
+    },
+    "text_history_date_note_not_moved": {
+      "default": "Watch date changed, but the note could not be moved.",
+      "description": "Toast shown when the date of a watch changed but its private note could not move to the new watch."
+    },
+    "text_history_note_counter": {
+      "default": "{count} / {limit}",
+      "description": "Character counter under a note: how many characters were typed out of the maximum.",
+      "variables": {
+        "count": {
+          "type": "number"
+        },
+        "limit": {
+          "type": "number"
+        }
+      }
+    },
+    "text_history_note_failed": {
+      "default": "Could not save your note. Try again.",
+      "description": "Error toast shown when saving a private note fails."
+    },
+    "text_history_note_limit_free": {
+      "default": "You have reached the free limit for notes. VIP lets you write more.",
+      "description": "Error toast shown when a free account has used up all of its notes."
+    },
+    "text_history_note_limit_vip": {
+      "default": "You have reached your limit for notes.",
+      "description": "Error toast shown when a VIP account has used up all of its notes."
+    },
+    "text_history_note_only_you": {
+      "default": "Only you",
+      "description": "Tag telling the user that a note is private and only they can see it. Keep it as short as possible."
+    },
+    "text_history_note_subtitle": {
+      "default": "{title} · {date}",
+      "description": "Sub-line of the note editor: the title of what was watched, a dot, then the short date of the watch.",
+      "variables": {
+        "title": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        }
+      }
+    },
+    "text_history_note_title": {
+      "default": "Note",
+      "description": "Title of the editor where users write a private note on one of their watches. Keep it as short as possible."
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."

@@ -1,0 +1,30 @@
+<script lang="ts">
+  import type { HistoryEntry } from "$lib/sections/lists/stores/models/HistoryEntry.ts";
+  import type { HistoryPlayMenuActions } from "../notes/HistoryPlayMenuActions.ts";
+  import { historyPlayMenuContextAccessors } from "../notes/historyPlayMenuContextAccessors.ts";
+  import { useHistoryNotes } from "../notes/useHistoryNotes.ts";
+  import HistoryPlayMenu from "./HistoryPlayMenu.svelte";
+
+  const NOOP_ACTIONS: HistoryPlayMenuActions = {
+    editNote: () => {},
+  };
+
+  const {
+    entries,
+    isLive = false,
+  }: { entries: ReadonlyArray<HistoryEntry>; isLive?: boolean } = $props();
+
+  const actions = historyPlayMenuContextAccessors.find() ?? NOOP_ACTIONS;
+  const notes = useHistoryNotes();
+
+  const entry = $derived(entries.at(0));
+</script>
+
+{#if entry}
+  <HistoryPlayMenu
+    {entries}
+    {isLive}
+    note={$notes.get(entry.id)}
+    onEditNote={() => actions.editNote(entry)}
+  />
+{/if}

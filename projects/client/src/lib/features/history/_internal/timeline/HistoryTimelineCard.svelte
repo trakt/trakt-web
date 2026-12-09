@@ -2,6 +2,9 @@
   import RecentlyWatchedItem from "$lib/sections/lists/history/RecentlyWatchedItem.svelte";
   import type { HistoryEntry } from "$lib/sections/lists/stores/models/HistoryEntry.ts";
   import type { HistoryLivePlay } from "../models/HistoryLivePlay.ts";
+  import { popupMenuHeadingContextAccessors } from "$lib/components/buttons/popup/popupMenuHeadingContextAccessors.ts";
+  import HistoryPlayMenuHeading from "../menu/HistoryPlayMenuHeading.svelte";
+  import HistoryPlayMenuHost from "../menu/HistoryPlayMenuHost.svelte";
   import HistoryCardFrame from "./HistoryCardFrame.svelte";
   import HistoryLiveProgress from "./HistoryLiveProgress.svelte";
   import HistoryLiveRemaining from "./HistoryLiveRemaining.svelte";
@@ -17,7 +20,13 @@
     style: "summary" | "cover";
     live?: HistoryLivePlay;
   } = $props();
+
+  popupMenuHeadingContextAccessors.set(menuHeading);
 </script>
+
+{#snippet menuHeading()}
+  <HistoryPlayMenuHeading entries={[entry]} />
+{/snippet}
 
 {#snippet timeTag()}
   <WatchTimeTag date={entry.watchedAt} />
@@ -25,6 +34,10 @@
 
 {#snippet liveTag()}
   <HistoryLiveTag />
+{/snippet}
+
+{#snippet playMenu()}
+  <HistoryPlayMenuHost entries={[entry]} isLive={!!live} />
 {/snippet}
 
 {#snippet remaining()}
@@ -42,6 +55,7 @@
       isLive
       activityTag={liveTag}
       trailing={remaining}
+      popupActionsOverride={playMenu}
       subtitleFormat="dots"
     />
     <HistoryLiveProgress {live} />
@@ -52,6 +66,7 @@
       isActionable
       activityTag={timeTag}
       subtitleFormat="dots"
+      popupActionsOverride={playMenu}
     />
   {/if}
 </HistoryCardFrame>

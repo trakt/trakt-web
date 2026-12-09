@@ -168,6 +168,9 @@ export const AnalyticsEvent = {
   HistoryDayJump: buildEventKey(HISTORY_PREFIX, 'day-jump'),
   HistoryGroupToggle: buildEventKey(HISTORY_PREFIX, 'group-toggle'),
   HistoryViewToggle: buildEventKey(HISTORY_PREFIX, 'view-toggle'),
+  HistoryNoteSave: buildEventKey(HISTORY_PREFIX, 'note-save'),
+  HistoryNoteDelete: buildEventKey(HISTORY_PREFIX, 'note-delete'),
+  HistoryPlayDateChange: buildEventKey(HISTORY_PREFIX, 'play-date-change'),
 
   Favorite: buildEventKey(MEDIA_ACTION_PREFIX, 'favorite'),
   Rewatching: buildEventKey(MEDIA_ACTION_PREFIX, 'rewatching'),

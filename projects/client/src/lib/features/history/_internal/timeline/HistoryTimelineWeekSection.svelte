@@ -9,6 +9,7 @@
   import { toPlaysSummaryLabel } from "../toPlaysSummaryLabel.ts";
   import HistoryTimelineDaySection from "./HistoryTimelineDaySection.svelte";
   import type { HistoryLayout } from "../models/HistoryLayout.ts";
+  import type { HistoryRowActions } from "../list/HistoryRowActions.ts";
   import type { OpenStacks } from "./openStacks.svelte.ts";
   import type { HistoryTimelineWeek } from "./models/HistoryTimelineWeek.ts";
 
@@ -26,6 +27,7 @@
     isList,
     layout,
     columns,
+    rowActions,
   }: {
     week: HistoryTimelineWeek;
     now: Date;
@@ -40,6 +42,7 @@
     isList: boolean;
     layout: HistoryLayout;
     columns: number;
+    rowActions: HistoryRowActions;
   } = $props();
 
   const title = $derived(
@@ -82,6 +85,7 @@
       {isList}
       {layout}
       {columns}
+      {rowActions}
     />
   {/each}
 </section>

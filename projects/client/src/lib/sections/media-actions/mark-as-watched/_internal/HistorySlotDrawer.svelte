@@ -16,6 +16,7 @@
     metaInfo?: string;
     onConfirm: (watchedAt: Date) => void;
     elevated?: boolean;
+    confirm?: { text: string; label: string };
   };
 
   const {
@@ -24,6 +25,7 @@
     metaInfo,
     onConfirm,
     elevated = false,
+    confirm,
   }: HistorySlotDrawerProps = $props();
 
   const now = new Date();
@@ -69,14 +71,14 @@
           size="small"
           variant="primary"
           color="purple"
-          label={m.button_label_mark_as_watched({ title })}
+          label={confirm?.label ?? m.button_label_mark_as_watched({ title })}
           disabled={!selectedDate}
           onclick={() => {
             if (!selectedDate) return;
             onConfirm(selectedDate);
           }}
         >
-          {m.button_text_mark_as_watched()}
+          {confirm?.text ?? m.button_text_mark_as_watched()}
         </Button>
       </div>
     </div>

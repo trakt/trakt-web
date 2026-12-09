@@ -5,12 +5,15 @@
   import type { EpisodeActivityHistory } from "$lib/requests/queries/users/episodeActivityHistoryQuery.ts";
   import { EPISODE_COVER_PLACEHOLDER } from "$lib/utils/assets";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
+  import type { Snippet } from "svelte";
   import { toEpisodeRangeLabel } from "../grouping/toEpisodeRangeLabel.ts";
   import type { HistoryLayout } from "../models/HistoryLayout.ts";
   import HistoryStackCountButton from "../timeline/HistoryStackCountButton.svelte";
   import HistoryStackPeek from "../timeline/HistoryStackPeek.svelte";
+  import type { HistoryMenuTarget } from "./HistoryMenuTarget.ts";
   import HistoryRowFriends from "./HistoryRowFriends.svelte";
   import HistoryRowImage from "./HistoryRowImage.svelte";
+  import HistoryRowMenu from "./HistoryRowMenu.svelte";
   import HistoryRowShell from "./HistoryRowShell.svelte";
   import HistoryRowTime from "./HistoryRowTime.svelte";
   import { toSocialTarget } from "./toSocialTarget.ts";
@@ -21,12 +24,14 @@
     isOpen,
     layout,
     onToggle,
+    menu,
   }: {
     entries: ReadonlyArray<EpisodeActivityHistory>;
     stackKey: string;
     isOpen: boolean;
     layout: HistoryLayout;
     onToggle: (event: MouseEvent) => void;
+    menu?: Snippet<[HistoryMenuTarget]>;
   } = $props();
 
   const newest = $derived(entries.at(0));
@@ -52,6 +57,8 @@
   const targets = $derived(
     entries.flatMap((entry) => toSocialTarget(entry) ?? []),
   );
+
+  const menuTarget = $derived<HistoryMenuTarget>({ entries });
 </script>
 
 {#if newest && oldest}
@@ -107,6 +114,11 @@
       toggleKey={stackKey}
       {onToggle}
     />
+    {#if menu}
+      {@render menu(menuTarget)}
+    {:else}
+      <HistoryRowMenu target={menuTarget} />
+    {/if}
   {/snippet}
 
   <HistoryRowShell {layout} isStack {image} {text} {actions} />

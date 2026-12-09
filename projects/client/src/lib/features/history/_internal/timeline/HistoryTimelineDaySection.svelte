@@ -12,6 +12,7 @@
   import type { HistoryLayout } from "../models/HistoryLayout.ts";
   import HistoryListRow from "../list/HistoryListRow.svelte";
   import HistoryListStackRow from "../list/HistoryListStackRow.svelte";
+  import type { HistoryRowActions } from "../list/HistoryRowActions.ts";
   import { toOpenStackColumns } from "./toOpenStackColumns.ts";
   import type { OpenStacks } from "./openStacks.svelte.ts";
   import type { HistoryTimelineDay } from "./models/HistoryTimelineDay.ts";
@@ -27,6 +28,7 @@
     isList,
     layout,
     columns,
+    rowActions,
   }: {
     day: HistoryTimelineDay;
     item: Snippet<[HistoryEntry]>;
@@ -37,6 +39,7 @@
     isList: boolean;
     layout: HistoryLayout;
     columns: number;
+    rowActions: HistoryRowActions;
   } = $props();
 
   const kicker = $derived.by(() => {
@@ -132,6 +135,7 @@
           stackKey={dayItem.key}
           {isOpen}
           {layout}
+          menu={rowActions.menu}
           onToggle={(event) => toggleStack({ key: dayItem.key, event })}
         />
         {#if isOpen}
@@ -140,7 +144,10 @@
               <HistoryListRow
                 {entry}
                 {layout}
+                note={rowActions.noteFor(entry)}
                 isInGroup
+                onEditNote={rowActions.onEditNote}
+                menu={rowActions.menu}
               />
             {/each}
           </div>

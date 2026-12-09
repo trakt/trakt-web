@@ -32,6 +32,7 @@
   import HistoryGroupToggle from "./_internal/shell/HistoryGroupToggle.svelte";
   import HistoryViewToggle from "./_internal/shell/HistoryViewToggle.svelte";
   import type { HistoryLayout } from "./_internal/models/HistoryLayout.ts";
+  import type { HistoryRowActions } from "./_internal/list/HistoryRowActions.ts";
   import { useHistoryView } from "./_internal/useHistoryView.ts";
   import HistoryDrawer from "./_internal/shell/HistoryDrawer.svelte";
   import HistoryCompactHeader from "./_internal/shell/HistoryCompactHeader.svelte";
@@ -39,6 +40,10 @@
   import HistoryMonthCard from "./_internal/shell/HistoryMonthCard.svelte";
   import HistorySyncNotice from "./_internal/shell/HistorySyncNotice.svelte";
   import type { HistorySyncInfo } from "./_internal/shell/HistorySyncInfo.ts";
+  import HistoryChangeDateHost from "./_internal/notes/HistoryChangeDateHost.svelte";
+  import HistoryNoteEditorHost from "./_internal/notes/HistoryNoteEditorHost.svelte";
+  import { historyPlayMenuContextAccessors } from "./_internal/notes/historyPlayMenuContextAccessors.ts";
+  import { useHistoryNotes } from "./_internal/notes/useHistoryNotes.ts";
   import HistoryTimeline from "./_internal/timeline/HistoryTimeline.svelte";
   import HistoryWebHeader from "./_internal/shell/HistoryWebHeader.svelte";
   import { filterUnratedPlays } from "./_internal/filterUnratedPlays.ts";
@@ -57,6 +62,12 @@
     syncInfo,
   }: { mode: DiscoverMode; syncId?: number; syncInfo?: HistorySyncInfo } =
     $props();
+
+  const notes = useHistoryNotes();
+  let noteEntry = $state<HistoryEntry | null>(null);
+  historyPlayMenuContextAccessors.set({
+    editNote: (entry) => (noteEntry = entry),
+  });
 
   const WEEKS_PER_STEP = 4;
   const EMPTY_WEEK_LIMIT = 52;
@@ -197,6 +208,11 @@
     return monthSummary.plays > 0 ? toPlaysSummaryLabel(monthSummary) : null;
   });
 
+  const rowActions: HistoryRowActions = {
+    noteFor: (entry) => $notes.get(entry.id)?.notes,
+    onEditNote: (entry) => (noteEntry = entry),
+  };
+
   const timelineProps = $derived({
     periods,
     activeDate: $activeDate,
@@ -210,6 +226,7 @@
     isGrouped: $isGrouped,
     layout,
     isList: $isList,
+    rowActions,
     compactActions,
     compactFilters,
     columns,
@@ -367,6 +384,11 @@
     <HistoryDrawer onClose={close} {monthCard} />
   {/if}
 </div>
+
+{#if noteEntry}
+  <HistoryNoteEditorHost entry={noteEntry} onClose={() => (noteEntry = null)} />
+{/if}
+<HistoryChangeDateHost />
 
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;

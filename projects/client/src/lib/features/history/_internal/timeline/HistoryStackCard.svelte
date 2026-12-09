@@ -1,13 +1,18 @@
 <script lang="ts">
+  import PopupMenu from "$lib/components/buttons/popup/PopupMenu.svelte";
+  import CardActionBar from "$lib/components/card/CardActionBar.svelte";
   import CardCover from "$lib/components/card/CardCover.svelte";
   import CardFooter from "$lib/components/card/CardFooter.svelte";
   import Link from "$lib/components/link/Link.svelte";
   import LandscapeCard from "$lib/components/media/card/LandscapeCard.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
   import { useEpisodeSpoilerImage } from "$lib/features/spoilers/useEpisodeSpoilerImage.ts";
+  import RenderFor from "$lib/guards/RenderFor.svelte";
   import type { EpisodeActivityHistory } from "$lib/requests/queries/users/episodeActivityHistoryQuery.ts";
   import { EPISODE_COVER_PLACEHOLDER } from "$lib/utils/assets";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
+  import HistoryPlayMenuHeading from "../menu/HistoryPlayMenuHeading.svelte";
+  import HistoryPlayMenuHost from "../menu/HistoryPlayMenuHost.svelte";
   import { toEpisodeRangeLabel } from "../grouping/toEpisodeRangeLabel.ts";
   import HistoryCardFrame from "./HistoryCardFrame.svelte";
   import HistoryStackCountButton from "./HistoryStackCountButton.svelte";
@@ -56,6 +61,10 @@
   />
 {/snippet}
 
+{#snippet heading()}
+  <HistoryPlayMenuHeading {entries} />
+{/snippet}
+
 {#if newest && oldest && src}
   {@const first = newest}
   {@const last = oldest}
@@ -72,6 +81,22 @@
 
   <HistoryCardFrame>
     <LandscapeCard>
+      <CardActionBar>
+        {#snippet actions()}
+          <PopupMenu
+            label={m.button_label_popup_menu({ title: first.show.title })}
+            title={first.show.title}
+            {heading}
+          >
+            {#snippet items()}
+              <RenderFor audience="authenticated">
+                <HistoryPlayMenuHost {entries} />
+              </RenderFor>
+            {/snippet}
+          </PopupMenu>
+        {/snippet}
+      </CardActionBar>
+
       <div class="history-stack-cover">
         {#each layers as layer (layer.entry.key)}
           <HistoryStackPeek entry={layer.entry} depth={layer.depth} />

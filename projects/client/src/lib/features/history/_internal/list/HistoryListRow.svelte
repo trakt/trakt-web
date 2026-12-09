@@ -1,6 +1,7 @@
 <script lang="ts">
   import ActionButton from "$lib/components/buttons/ActionButton.svelte";
   import CommentIcon from "$lib/components/icons/CommentIcon.svelte";
+  import NotesIcon from "$lib/components/icons/NotesIcon.svelte";
   import Link from "$lib/components/link/Link.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
   import { useEpisodeSpoilerImage } from "$lib/features/spoilers/useEpisodeSpoilerImage.ts";
@@ -14,10 +15,14 @@
   import { episodeSubtitle } from "$lib/utils/intl/episodeSubtitle.ts";
   import { toDottedSubtitle } from "$lib/utils/intl/toDottedSubtitle.ts";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
+  import type { Snippet } from "svelte";
   import type { HistoryLayout } from "../models/HistoryLayout.ts";
+  import type { HistoryMenuTarget } from "./HistoryMenuTarget.ts";
   import HistoryRowCommentCount from "./HistoryRowCommentCount.svelte";
   import HistoryRowFriends from "./HistoryRowFriends.svelte";
   import HistoryRowImage from "./HistoryRowImage.svelte";
+  import HistoryRowMenu from "./HistoryRowMenu.svelte";
+  import HistoryRowNote from "./HistoryRowNote.svelte";
   import HistoryRowShell from "./HistoryRowShell.svelte";
   import HistoryRowTime from "./HistoryRowTime.svelte";
   import { toHistoryCommentsHref } from "./toHistoryCommentsHref.ts";
@@ -26,11 +31,17 @@
   const {
     entry,
     layout,
+    note,
     isInGroup = false,
+    onEditNote,
+    menu,
   }: {
     entry: HistoryEntry;
     layout: HistoryLayout;
+    note: string | Nil;
     isInGroup?: boolean;
+    onEditNote: (entry: HistoryEntry) => void;
+    menu?: Snippet<[HistoryMenuTarget]>;
   } = $props();
 
   const episodeSrc = $derived(
@@ -83,6 +94,7 @@
 
   const socialTarget = $derived(toSocialTarget(entry));
   const commentsHref = $derived(toHistoryCommentsHref(entry));
+  const menuTarget = $derived<HistoryMenuTarget>({ entries: [entry] });
 </script>
 
 {#snippet image()}
@@ -121,6 +133,10 @@
         isShort={layout === "phone"}
       />
     {/if}
+
+    {#if note}
+      <HistoryRowNote {note} />
+    {/if}
   {/if}
 {/snippet}
 
@@ -143,6 +159,27 @@
           {/if}
         </ActionButton>
       </div>
+    {/if}
+
+    <div
+      class="history-row-secondary-action history-row-note-action"
+      data-has-note={note ? "true" : undefined}
+    >
+      <ActionButton
+        label={note
+          ? m.label_history_row_note_edit({ title: media.title })
+          : m.label_history_row_note_add({ title: media.title })}
+        style="ghost"
+        onclick={() => onEditNote(entry)}
+      >
+        <NotesIcon />
+      </ActionButton>
+    </div>
+
+    {#if menu}
+      {@render menu(menuTarget)}
+    {:else}
+      <HistoryRowMenu target={menuTarget} />
     {/if}
   {/if}
 {/snippet}
