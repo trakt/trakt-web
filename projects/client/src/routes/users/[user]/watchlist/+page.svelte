@@ -14,6 +14,7 @@
   import ListReorderButton from "$lib/sections/lists/user/ListReorderButton.svelte";
   import ListSortActions from "$lib/sections/lists/user/ListSortActions.svelte";
   import { useWatchListItemCount } from "$lib/sections/lists/watchlist/useWatchListItemCount.ts";
+  import { useWatchlistContentCounts } from "$lib/sections/lists/watchlist/useWatchlistContentCounts.ts";
   import WatchlistHoardBanner from "$lib/sections/lists/watchlist/WatchlistHoardBanner.svelte";
   import { useWatchlistRuntime } from "$lib/sections/lists/watchlist/useWatchlistRuntime.ts";
   import { FilterKey } from "$lib/features/filters/models/Filter.ts";
@@ -49,6 +50,14 @@
       filter: $filterMap,
       sortBy: $current.sorting.value,
       sortHow: $current.sortHow,
+      limit: DEFAULT_DRILL_SIZE,
+    }),
+  );
+
+  const contentCounts = $derived(
+    useWatchlistContentCounts({
+      intent: "default",
+      filter: $filterMap,
       limit: DEFAULT_DRILL_SIZE,
     }),
   );
@@ -126,6 +135,7 @@
   <TraktPageCoverSetter />
 
   <ResponsiveNavbarStateSetter contentToggle="discover"
+    contentCounts={$isMe ? $contentCounts : {}}
     hasFilters
     smartListTarget={$isMe ? ListTarget.Watchlist : null}
     header={{
