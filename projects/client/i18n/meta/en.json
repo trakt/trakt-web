@@ -18293,6 +18293,10 @@
       "default": "your rating",
       "description": "Follows the rating out of ten in the new faves drawer."
     },
+    "button_text_follow_back": {
+      "default": "Follow back",
+      "description": "Button on a follower's row that follows them back."
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."
