@@ -18285,6 +18285,46 @@
         }
       }
     },
+    "text_streak_shelf_best": {
+      "default": "Best: {days}.",
+      "description": "Best streak sentence on the home streak shelf. {days} is already formatted, e.g. '12 days'."
+    },
+    "text_streak_shelf_kicker_at_risk": {
+      "default": "At risk",
+      "description": "Caps label under the streak number on the home streak shelf when today has no watch yet."
+    },
+    "text_streak_shelf_kicker_days": {
+      "default": "Day streak",
+      "description": "Caps label under the streak number on the home streak shelf when the streak is not at risk."
+    },
+    "text_streak_shelf_kicker_perfect_week": {
+      "default": "Perfect week",
+      "description": "Caps label under the streak number on the home streak shelf when every day of the week has a watch."
+    },
+    "text_streak_shelf_sub_at_risk": {
+      "default": "Track something today to keep it.",
+      "description": "Subtitle on the home streak shelf when the streak is alive but today has no watch yet."
+    },
+    "text_streak_shelf_sub_empty": {
+      "default": "Track anything today to light it up.",
+      "description": "Subtitle on the home streak shelf when there is no streak."
+    },
+    "text_streak_shelf_sub_kept": {
+      "default": "Set for today.",
+      "description": "Subtitle on the home streak shelf once today has a watch; the best streak sentence follows it."
+    },
+    "text_streak_shelf_sub_perfect_week": {
+      "default": "Perfect week.",
+      "description": "Subtitle on the home streak shelf when every day of the week has a watch; the best streak sentence follows it."
+    },
+    "text_streak_shelf_title_count": {
+      "default": "{count}-day streak",
+      "description": "Title of the phone-sized home streak shelf, e.g. '4-day streak'."
+    },
+    "text_streak_shelf_title_single": {
+      "default": "1-day streak",
+      "description": "Title of the phone-sized home streak shelf for a one day streak."
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."

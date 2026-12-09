@@ -13,6 +13,7 @@
   } from "../dashboard/_internal/dashboardDrawerNavigation";
   import StreakCard from "./_internal/StreakCard.svelte";
   import StreakSectionHeader from "./_internal/StreakSectionHeader.svelte";
+  import StreakShelfHost from "./_internal/StreakShelfHost.svelte";
   import { useStreak } from "./_internal/useStreak";
   import { useStreakWeek } from "./_internal/useStreakWeek.ts";
 
@@ -44,6 +45,7 @@
 
   const { isEnabled } = useFeatureFlag();
   const isEditModeEnabled = $derived(isEnabled(FeatureFlag.EditMode));
+  const isShelfEnabled = $derived(isEnabled(FeatureFlag.StreakShelf));
 </script>
 
 {#snippet editAction()}
@@ -70,16 +72,32 @@
         <StreakSectionHeader isLinkDisabled={$isEditMode} />
 
         {#if isLoading}
-          <div class="trakt-streak-skeleton"></div>
+          <div
+            class="trakt-streak-skeleton"
+            class:is-shelf={$isShelfEnabled}
+          ></div>
         {:else if $week}
-          <StreakCard
-            count={$streakCount}
-            week={$week}
-            milestone={$milestone ?? null}
-            isPunched={$isPunched}
-            isLinkDisabled={$isEditMode}
-            href={drilldownLink.href}
-          />
+          {#if $isShelfEnabled}
+            <StreakShelfHost
+              {mode}
+              count={$streakCount}
+              best={$bestCount}
+              week={$week}
+              milestone={$milestone ?? null}
+              isPunched={$isPunched}
+              isLinkDisabled={$isEditMode}
+              href={drilldownLink.href}
+            />
+          {:else}
+            <StreakCard
+              count={$streakCount}
+              week={$week}
+              milestone={$milestone ?? null}
+              isPunched={$isPunched}
+              isLinkDisabled={$isEditMode}
+              href={drilldownLink.href}
+            />
+          {/if}
         {/if}
       </div>
     </BannerContainer>
@@ -109,6 +127,14 @@
 
     @container streak-card (max-width: 759px) {
       min-height: var(--ni-60);
+    }
+
+    &.is-shelf {
+      min-height: calc(108 * var(--ni-1));
+
+      @container streak-card (max-width: 849px) {
+        min-height: var(--ni-160);
+      }
     }
 
     &::after {
