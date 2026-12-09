@@ -20,6 +20,7 @@ export const VipUpsellSourceSchema = z.union([
     'library-collection-limit',
     'lists',
     'mir',
+    'month-stats',
     'movie-lore',
     'navbar',
     'navbar-mobile',

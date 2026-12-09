@@ -56,6 +56,7 @@ export function useMonthToDate({ slug }: UseMonthToDateProps) {
         mapToMonthToDateDetails({
           movies: $movies,
           episodes: $shows,
+          elapsedDays: now.getUTCDate(),
           ratingCount: $isMe
             ? countRatingsSince($ratings, monthStart)
             : undefined,

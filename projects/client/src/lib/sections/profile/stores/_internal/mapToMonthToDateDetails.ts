@@ -2,10 +2,12 @@ import type { EpisodeActivityHistory } from '$lib/requests/queries/users/episode
 import type { MovieActivityHistory } from '$lib/requests/queries/users/movieActivityHistoryQuery.ts';
 import { DEFAULT_COVER } from '$lib/utils/constants.ts';
 import type { MonthToDateDetails } from '../../models/MonthToDateDetails.ts';
+import { toDailyPlays } from './toDailyPlays.ts';
 
 type MapToMonthToDateDetailsParams = {
   movies: MovieActivityHistory[];
   episodes: EpisodeActivityHistory[];
+  elapsedDays: number;
   ratingCount?: number;
 };
 
@@ -33,6 +35,7 @@ function sumRuntime(
 export function mapToMonthToDateDetails({
   movies,
   episodes,
+  elapsedDays,
   ratingCount,
 }: MapToMonthToDateDetailsParams): MonthToDateDetails {
   const allActivity = [...movies, ...episodes].toSorted((a, b) => {
@@ -52,6 +55,10 @@ export function mapToMonthToDateDetails({
     episodeCount,
     minuteCount: sumRuntime(movies, episodes),
     ratingCount,
+    dailyPlays: toDailyPlays({
+      dates: allActivity.map((activity) => activity.watchedAt),
+      elapsedDays,
+    }),
     coverUrl: firstWatchActivity
       ? mapToCover(firstWatchActivity)
       : DEFAULT_COVER,

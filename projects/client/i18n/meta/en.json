@@ -18219,6 +18219,59 @@
       "default": "How alike are you?",
       "description": "Shown in place of the taste match verdict before the viewer reveals the score."
     },
+    "label_stats_daily_plays_chart": {
+      "default": "Plays on each day of {month}",
+      "description": "Accessible name of the bar chart of plays per day in the This Month stats drawer.",
+      "variables": {
+        "month": {
+          "type": "string"
+        }
+      }
+    },
+    "label_stats_hours_in_month": {
+      "default": "Hours in {month}",
+      "description": "Caption under the hours a user watched so far this month, the headline figure of the This Month stats drawer. The month is a localized month name, e.g. \"October\".",
+      "variables": {
+        "month": {
+          "type": "string"
+        }
+      }
+    },
+    "text_stats_across_shows": {
+      "default": "across {count} shows",
+      "description": "Note under the number of episodes watched this month: how many different shows those episodes came from.",
+      "variables": {
+        "count": {
+          "type": "string"
+        }
+      }
+    },
+    "text_stats_given_this_month": {
+      "default": "given this month",
+      "description": "Note under the number of ratings a user gave this month."
+    },
+    "text_stats_minutes_a_day": {
+      "default": "{count} min a day",
+      "description": "Chip beside the hours watched this month: the average minutes watched per day so far this month. Keep it short.",
+      "variables": {
+        "count": {
+          "type": "string"
+        }
+      }
+    },
+    "text_stats_share_of_plays": {
+      "default": "{percent}% of your plays",
+      "description": "Note under the number of movies watched this month: the share of the month's plays that were movies.",
+      "variables": {
+        "percent": {
+          "type": "string"
+        }
+      }
+    },
+    "text_stats_shows_on_the_go": {
+      "default": "on the go",
+      "description": "Note under the number of different shows a user watched this month: the shows they are currently in the middle of."
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."
