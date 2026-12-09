@@ -42,7 +42,7 @@
       line-height: 1;
 
       padding-inline: var(--ni-2);
-      border-radius: var(--border-radius-xs);
+      border-radius: var(--border-radius-s);
       background: color-mix(in srgb, var(--color-text-primary) 10%, transparent);
       font-family: inherit;
       font-size: var(--font-size-tag);

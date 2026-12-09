@@ -135,7 +135,7 @@
     flex-direction: column;
     align-items: var(--zone-align);
     width: var(--side-navbar-width);
-    border-radius: var(--ni-60);
+    border-radius: var(--border-radius-pill);
     transition:
       background-color var(--transition-increment) ease-in-out,
       box-shadow var(--transition-increment) ease-in-out;

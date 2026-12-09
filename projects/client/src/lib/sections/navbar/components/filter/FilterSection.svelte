@@ -3,7 +3,7 @@
 </script>
 
 <section class="trakt-filter-section">
-  <span class="section-title tag secondary uppercase">{title}</span>
+  <span class="caption section-title secondary">{title}</span>
 
   {@render children()}
 </section>
@@ -16,7 +16,6 @@
 
     .section-title {
       padding-inline-start: var(--ni-16);
-      letter-spacing: var(--ni-1);
     }
   }
 </style>

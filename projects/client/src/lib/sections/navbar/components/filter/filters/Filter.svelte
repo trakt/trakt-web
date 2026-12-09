@@ -49,6 +49,10 @@
     min-width: 0;
 
     &[data-variant="inline"] {
+      --select-pill-value-border: var(--color-filter-chip-border);
+      --select-pill-value-background: var(--color-filter-chip-background);
+      --select-pill-value-color: var(--color-filter-chip-text);
+
       flex-direction: row;
       align-items: center;
       justify-content: space-between;

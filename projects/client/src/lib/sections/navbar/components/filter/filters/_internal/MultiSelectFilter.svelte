@@ -77,7 +77,7 @@
     included={selection.included}
     excluded={selection.excluded}
     placeholder={$isMobile ? title : m.option_text_all()}
-    variant="chip"
+    variant={$isMobile ? "chip" : "pill"}
     {disabled}
     {searchPlaceholder}
     {emptyLabel}

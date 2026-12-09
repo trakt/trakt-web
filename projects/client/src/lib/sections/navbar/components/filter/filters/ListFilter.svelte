@@ -47,7 +47,7 @@
     {options}
     value={$currentValue ?? null}
     placeholder={$isMobile ? title : m.option_text_all()}
-    variant="chip"
+    variant={$isMobile ? "chip" : "pill"}
     autoWidth
     {onChange}
   />

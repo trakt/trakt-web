@@ -31,7 +31,7 @@
     gap: var(--gap-s);
 
     background-color: var(--color-floating-background);
-    border-radius: var(--ni-60);
+    border-radius: var(--border-radius-pill);
     padding: var(--ni-8);
     padding-inline-start: var(--ni-16);
 
@@ -39,7 +39,7 @@
 
     :global(.trakt-button) {
       flex-direction: row-reverse;
-      border-radius: var(--ni-60);
+      border-radius: var(--border-radius-pill);
     }
 
     @include for-tablet-sm-and-below {
