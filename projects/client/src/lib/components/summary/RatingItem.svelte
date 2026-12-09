@@ -1,10 +1,12 @@
 <script lang="ts">
-  import { type Snippet } from "svelte";
+  import KpiTile from "../kpi/KpiTile.svelte";
+  import StatsBentoTile from "../kpi/StatsBentoTile.svelte";
   import Link from "../link/Link.svelte";
+  import Skeleton from "../skeleton/Skeleton.svelte";
 
   type RatingItemProps = {
     rating?: string | number | Nil;
-    superscript: Snippet;
+    caption?: string;
     url?: string | Nil;
     isLoading?: boolean;
     variant?: "row" | "tile";
@@ -13,7 +15,7 @@
   const {
     children,
     rating,
-    superscript,
+    caption,
     url,
     isLoading = false,
     variant = "row",
@@ -22,14 +24,33 @@
   const hasValidRating = $derived(rating !== undefined);
   const isTile = $derived(variant === "tile");
   const ratingLink = $derived(hasValidRating && isTile ? url : undefined);
+  // A held line keeps the tile from growing once the votes land.
+  const tileCaption = $derived(
+    hasValidRating && !isLoading && caption ? caption : "\u00a0",
+  );
 </script>
 
-{#snippet item()}
-  <div
-    class="rating-item"
-    data-variant={variant}
-    class:has-valid-rating={hasValidRating}
-  >
+{#snippet logo()}
+  <span class="rating-logo">{@render children()}</span>
+{/snippet}
+
+<!-- The stats drawers' figure tile: the source's logo, its score, its votes. -->
+{#snippet tile()}
+  <div class="rating-tile" class:has-valid-rating={hasValidRating}>
+    <StatsBentoTile>
+      <KpiTile label={tileCaption} variant="figure" icon={logo}>
+        {#if isLoading}
+          <Skeleton width="var(--ni-48)" height="1lh" />
+        {:else}
+          <span>{rating}</span>
+        {/if}
+      </KpiTile>
+    </StatsBentoTile>
+  </div>
+{/snippet}
+
+{#snippet row()}
+  <div class="rating-item" class:has-valid-rating={hasValidRating}>
     {@render children()}
     <div class="rating-info">
       <div class="rating-value">
@@ -41,33 +62,24 @@
           <p class="bold">-</p>
         {/if}
       </div>
-      {#if isTile}
-        <div class="rating-votes">
-          {#if isLoading}
-            <span
-              class="rating-skeleton rating-skeleton-votes"
-              aria-hidden="true"
-            ></span>
-          {:else if hasValidRating}
-            <p class="bold secondary vote-count tag">
-              {@render superscript()}
-            </p>
-          {/if}
-        </div>
-      {/if}
     </div>
   </div>
 {/snippet}
 
-<rating data-variant={variant}>
-  {#if ratingLink}
-    <Link href={ratingLink} target="_blank">
-      {@render item()}
-    </Link>
-  {:else}
-    {@render item()}
-  {/if}
-</rating>
+<!-- A source with no score has no figure to show, so its tile steps out. -->
+{#if !isTile || isLoading || hasValidRating}
+  <rating data-variant={variant}>
+    {#if !isTile}
+      {@render row()}
+    {:else if ratingLink}
+      <Link href={ratingLink} target="_blank">
+        {@render tile()}
+      </Link>
+    {:else}
+      {@render tile()}
+    {/if}
+  </rating>
+{/if}
 
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;
@@ -79,43 +91,47 @@
     :global(.trakt-link) {
       display: block;
       height: 100%;
+      text-decoration: none;
+
+      @include for-mouse {
+        &:hover {
+          --bento-tile-background: color-mix(
+            in srgb,
+            var(--color-foreground) 10%,
+            transparent
+          );
+        }
+      }
     }
 
-    :global(.vote-count)::after {
-      display: none;
-    }
-
-    :global(.vote-count) {
+    /* Link pins its paragraphs' colour, so the caption takes its own back. */
+    :global(.kpi-label) {
       color: var(--color-text-secondary);
     }
   }
 
-  rating {
-    :global(.trakt-link) {
-      text-decoration: none;
+  .rating-tile {
+    --kpi-icon-width: auto;
+    --kpi-icon-height: var(--ni-20);
 
-      :global(.vote-count) {
-        position: relative;
+    height: 100%;
 
-        &::after {
-          content: "";
-          position: absolute;
+    :global(.trakt-stats-bento-tile) {
+      height: 100%;
+    }
 
-          bottom: var(--ni-neg-4);
-          inset-inline-start: 0;
+  }
 
-          width: 100%;
+  .rating-logo {
+    display: flex;
 
-          height: var(--ni-2);
-          background-color: var(--color-link-active);
-        }
-      }
+    :global(svg) {
+      filter: grayscale(1);
+      transition: filter calc(var(--transition-increment) * 2) ease-in-out;
+    }
 
-      &:hover {
-        :global(svg) {
-          transform: scale(1.1);
-        }
-      }
+    .has-valid-rating & :global(svg) {
+      filter: grayscale(0);
     }
   }
 
@@ -144,26 +160,6 @@
         filter: grayscale(0);
       }
     }
-
-    &[data-variant="tile"] {
-      flex-direction: column;
-      justify-content: center;
-      gap: var(--gap-s);
-
-      height: 100%;
-      box-sizing: border-box;
-      padding: var(--ni-16) var(--ni-12);
-
-      background: var(--color-card-background);
-      border-radius: var(--border-radius-m);
-      text-align: center;
-
-      // Direct-child only: the source logo. Scoped so nested glyphs (e.g. the
-      // vote-count person icon) keep their own smaller size.
-      > :global(svg) {
-        height: var(--ni-28);
-      }
-    }
   }
 
   .rating-info {
@@ -175,60 +171,17 @@
       line-height: 90%;
     }
 
-    [data-variant="tile"] & {
-      flex-direction: column;
-      align-items: center;
-      gap: var(--gap-xs);
-
-      .rating-value,
-      .rating-votes {
-        justify-content: center;
-      }
-
-      .rating-value :global(p) {
-        font-size: var(--ni-20);
-      }
-
-      :global(.vote-count) {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--gap-xxs);
-
-        // ::first-letter (the .capitalize utility) doesn't apply to this
-        // inline-flex box, so capitalize the enum labels (fresh/hot/…) here.
-        text-transform: capitalize;
-
-        :global(svg) {
-          height: var(--font-size-tag);
-          width: auto;
-          filter: none;
-        }
-      }
-    }
-
-    // Value and vote-count slots reserve a fixed width so the skeleton and the
-    // loaded content occupy the same space: content swaps in place, no slide,
-    // no jump. tabular-nums keeps digit changes (e.g. re-rating) from shifting.
-    .rating-value,
-    .rating-votes {
+    // The value slot reserves a fixed width so the skeleton and the loaded
+    // content occupy the same space: content swaps in place, no slide, no
+    // jump. tabular-nums keeps digit changes (e.g. re-rating) from shifting.
+    .rating-value {
       display: flex;
       align-items: center;
 
       min-height: var(--font-size-text);
+      min-width: 3ch;
 
       font-variant-numeric: tabular-nums;
-    }
-
-    // fits the common 3-char score ("87%", "8.6") snug; the rare 4-char score
-    // ("100%", "10.0") grows a hair, which is imperceptible and unusual.
-    .rating-value {
-      min-width: 3ch;
-    }
-
-    // fits the widest vote-count ("359.7K"); the drawer is the only place these
-    // render, so reserving here keeps the row from growing once votes land.
-    .rating-votes {
-      min-width: 6ch;
     }
 
     .rating-skeleton {
@@ -237,7 +190,7 @@
       width: 3ch;
       height: var(--font-size-text);
 
-      border-radius: var(--border-radius-xs);
+      border-radius: var(--border-radius-s);
       background-color: color-mix(
         in srgb,
         var(--color-foreground) 20%,
@@ -246,10 +199,6 @@
 
       animation: pulse calc(var(--transition-increment) * 6) ease-in-out
         infinite alternate;
-    }
-
-    .rating-skeleton-votes {
-      width: 6ch;
     }
   }
 

@@ -15,4 +15,10 @@ export type KpiTileProps = {
   size?: 'normal' | 'large';
   /** Horizontal alignment of the stack. Defaults to `start`. */
   align?: 'start' | 'center';
+  /**
+   * `figure` leads with the value in tabular numerals and puts the caption
+   * under it in small caps, with the delta under the caption. Defaults to
+   * `tile`.
+   */
+  variant?: 'tile' | 'figure';
 };

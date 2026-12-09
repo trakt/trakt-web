@@ -14,10 +14,16 @@
     tooltip,
     size = "normal",
     align = "start",
+    variant = "tile",
   }: KpiTileProps = $props();
 </script>
 
-<div class="trakt-kpi-tile" data-size={size} data-align={align}>
+<div
+  class="trakt-kpi-tile"
+  data-size={size}
+  data-align={align}
+  data-variant={variant}
+>
   {#if icon}
     <div class="kpi-icon">{@render icon()}</div>
   {/if}
@@ -40,6 +46,8 @@
 </div>
 
 <style lang="scss">
+  @use "$style/scss/mixins/index" as *;
+
   .trakt-kpi-tile {
     --kpi-value-size: var(--ni-24);
 
@@ -67,12 +75,13 @@
 
   .kpi-label {
     margin: 0;
-    color: var(--color-text-secondary);
+    color: var(--kpi-label-color, var(--color-text-secondary));
   }
 
+  /* A wordmark (a source's logo) keeps its proportions through the hooks. */
   .kpi-icon :global(svg) {
-    width: var(--ni-18);
-    height: var(--ni-18);
+    width: var(--kpi-icon-width, var(--ni-18));
+    height: var(--kpi-icon-height, var(--ni-18));
   }
 
   .kpi-value {
@@ -102,5 +111,56 @@
   .kpi-delta {
     display: flex;
     align-items: center;
+  }
+
+  .trakt-kpi-tile[data-variant="figure"] {
+    --kpi-value-size: var(--ni-30);
+    --kpi-value-line: var(--ni-36);
+
+    justify-content: flex-start;
+    gap: var(--ni-2);
+
+    &[data-size="large"] {
+      --kpi-value-size: var(--ni-48);
+      --kpi-value-line: var(--ni-52);
+    }
+
+    .kpi-icon {
+      margin-block-end: var(--ni-6);
+    }
+
+    .kpi-label {
+      @include caption;
+      order: 2;
+      max-inline-size: 100%;
+
+    }
+
+    /* A row of fixed-height tiles sets `auto` to sit the delta on the
+       tile's floor, level with the charts beside it. */
+    .kpi-delta {
+      order: 3;
+      margin-block-start: var(--kpi-delta-offset, var(--ni-4));
+    }
+
+    .kpi-value {
+      min-block-size: var(--kpi-value-line);
+
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+
+      /* Split durations ("10h" "25m") keep a word space at headline sizes. */
+      &,
+      :global(.trakt-tooltip-trigger) {
+        column-gap: 0.22em;
+      }
+
+      &,
+      :global(span),
+      :global(p) {
+        font-weight: 800;
+        line-height: var(--kpi-value-line);
+      }
+    }
   }
 </style>

@@ -12,11 +12,18 @@
     variant = "opaque",
     classList = "",
     eager = false,
+    highlight = "none",
     ...attachments
   }: ChildrenProps & {
-    variant?: "transparent" | "opaque";
+    /**
+     * `transparent` lets a poster's own art be the surface; `bare` has no
+     * surface at all, for text that should sit straight on the page; `quiet`
+     * is a barely-there wash with a hairline, for rows of text cards.
+     */
+    variant?: "transparent" | "opaque" | "bare" | "quiet";
     classList?: string;
     eager?: boolean;
+    highlight?: "none" | "accent";
     [key: symbol]: Attachment<HTMLElement> | Nil;
   } = $props();
 
@@ -40,7 +47,9 @@
 >
   <div
     class="trakt-card-content"
+    data-highlight={highlight}
     class:trakt-card-transparent={variant === "transparent"}
+    data-variant={variant}
     class:is-visible={isRendered}
   >
     {#if isRendered}
@@ -87,7 +96,7 @@
           outline: var(--border-thickness-xs) solid var(--color-link-active);
           outline-offset: calc(-1 * var(--border-thickness-xs));
 
-          border-radius: var(--border-radius-l);
+          border-radius: var(--border-radius-m);
         }
       }
     }
@@ -125,9 +134,38 @@
       }
     }
 
-    &:not(.trakt-card-transparent) {
-      background: var(--color-card-background);
+    &[data-variant="quiet"] {
+      background-color: color-mix(
+        in srgb,
+        var(--color-foreground) 3.5%,
+        transparent
+      );
+      box-shadow: inset 0 0 0 var(--border-thickness-xxs)
+        color-mix(in srgb, var(--color-foreground) 6%, transparent);
+    }
+
+    &:not(.trakt-card-transparent):not([data-variant="bare"]):not(
+        [data-variant="quiet"]
+      ) {
+      /* `background-color`, not the `background` shorthand: the highlight
+         below paints a layer into `background-image`, which the shorthand
+         would silently reset. */
+      background-color: var(--color-card-background);
       box-shadow: var(--shadow-base);
+    }
+
+    /*
+      Highlighted - in practice, "this one is yours".
+
+      A filled card rather than the rim this replaces: the rim was a
+      full-strength purple line around an otherwise ordinary card, which read
+      as an alert in a list where every neighbour is quiet.
+
+      The fill is a --purple-* token, so it follows the tier palette: purple
+      for VIP, neutral for FREE, gold for DIRECTOR.
+    */
+    &[data-highlight="accent"]:not(.trakt-card-transparent) {
+      background-color: var(--color-card-background-own);
     }
   }
 </style>

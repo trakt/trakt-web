@@ -1,4 +1,4 @@
 export type RatingIntl = {
-  voteText: (count: number) => string;
+  votesLabel: (count: number) => string;
   viewBreakdownLabel: () => string;
 };

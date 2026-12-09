@@ -23,6 +23,7 @@
     label = m.chart_label_segmented_distribution(),
     minSegment = 0.04,
     maxSegments = 8,
+    variant = "default",
   }: SegmentedBarProps = $props();
 
   type DisplayItem = SegmentedBarItem & { isOther?: boolean };
@@ -73,7 +74,12 @@
   });
 </script>
 
-<figure class="trakt-segmented-bar" role="img" aria-label={label}>
+<figure
+  class="trakt-segmented-bar"
+  data-variant={variant}
+  role="img"
+  aria-label={label}
+>
   <figcaption class="viz-caption">{label}</figcaption>
 
   <div class="segmented-track">
@@ -107,7 +113,9 @@
         {#if segment.sublabel}
           <span class="legend-sub tag secondary">{segment.sublabel}</span>
         {/if}
-        <span class="legend-percent tag secondary">{segment.percent}%</span>
+        {#if variant === "default" || !segment.sublabel}
+          <span class="legend-percent tag secondary">{segment.percent}%</span>
+        {/if}
       </li>
     {/each}
   </ul>
@@ -256,7 +264,7 @@
     flex: none;
     width: var(--ni-12);
     height: var(--ni-12);
-    border-radius: var(--border-radius-xs);
+    border-radius: var(--border-radius-s);
     background: var(--seg-color);
   }
 
@@ -276,6 +284,48 @@
     flex: none;
     color: var(--color-text-secondary);
     font-variant-numeric: tabular-nums;
+  }
+
+  .trakt-segmented-bar[data-variant="compact"] {
+    padding-block: 0;
+
+    .segmented-track {
+      height: var(--ni-8);
+    }
+
+    .segment-label {
+      display: none;
+    }
+
+    .segment-legend {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--ni-4) var(--ni-12);
+      margin-block-start: var(--ni-10);
+    }
+
+    .legend-row {
+      gap: var(--ni-6);
+      min-width: 0;
+    }
+
+    .legend-swatch {
+      width: var(--ni-8);
+      height: var(--ni-8);
+      border-radius: var(--border-radius-pill);
+    }
+
+    .legend-name,
+    .legend-sub,
+    .legend-percent {
+      font-size: var(--font-size-tag);
+    }
+
+    .legend-name {
+      flex: 0 1 auto;
+    }
   }
 
   @include for-mobile {

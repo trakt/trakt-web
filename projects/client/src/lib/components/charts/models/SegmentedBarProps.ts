@@ -31,4 +31,10 @@ export type SegmentedBarProps = {
    * slivers. Defaults to 8.
    */
   maxSegments?: number;
+  /**
+   * `compact` draws a thin bar for tight cards: no labels beside the bar, a
+   * one-line legend under it that shows each sublabel, or the share when an
+   * item has none. Defaults to `default`.
+   */
+  variant?: 'default' | 'compact';
 };

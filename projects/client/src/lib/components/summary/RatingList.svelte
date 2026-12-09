@@ -21,7 +21,6 @@
   import RatingIcon from "../icons/RatingIcon.svelte";
   import RottenIcon from "../icons/RottenIcon.svelte";
   import TMDBIcon from "../icons/TMDBIcon.svelte";
-  import WatchersIcon from "../icons/WatchersIcon.svelte";
   import type { Snippet } from "svelte";
   import type { RatingIntl } from "./RatingIntl";
   import { RatingIntlProvider } from "./RatingIntlProvider";
@@ -82,23 +81,14 @@
   const showTmdb = $derived(isBreakdown && tmdb?.rating != null);
 </script>
 
-{#snippet voteCount(votes: number | Nil)}
-  {#if isBreakdown}
-    <WatchersIcon />
-  {/if}
-  {i18n.voteText(votes ?? 0)}
-{/snippet}
-
 {#snippet sources()}
   {#if !isBreakdown}
     <RatingItem
       rating={trakt?.rating && toTraktRating(trakt.rating, getLocale())}
       {...itemProps}
+      caption={i18n.votesLabel(trakt?.votes ?? 0)}
     >
       <RatingIcon style={toVotesBasedRating(trakt?.votes)} />
-      {#snippet superscript()}
-        {@render voteCount(trakt?.votes)}
-      {/snippet}
     </RatingItem>
   {/if}
 
@@ -106,11 +96,9 @@
     rating={imdb?.rating && toIMDBRating(imdb.rating, getLocale())}
     url={imdb?.url}
     {...itemProps}
+    caption={i18n.votesLabel(imdb?.votes ?? 0)}
   >
     <IMDBIcon style={toVotesBasedRating(imdb?.votes)} />
-    {#snippet superscript()}
-      {@render voteCount(imdb?.votes)}
-    {/snippet}
   </RatingItem>
 
   {#if showMal}
@@ -120,11 +108,9 @@
       : undefined}
       url={mal?.url}
       {...itemProps}
+      caption={i18n.votesLabel(mal?.votes ?? 0)}
     >
       <MALIcon style={toVotesBasedRating(mal?.votes ?? undefined)} />
-      {#snippet superscript()}
-        {@render voteCount(mal?.votes)}
-      {/snippet}
     </RatingItem>
   {/if}
 
@@ -133,22 +119,18 @@
       rating={toRottenPercentage(rotten?.critic)}
       url={rotten?.url}
       {...itemProps}
+      caption={toRottenCriticRating(rotten?.critic ?? 0)}
     >
       <RottenIcon style={toRottenCriticRating(rotten?.critic)} />
-      {#snippet superscript()}
-        {toRottenCriticRating(rotten?.critic ?? 0)}
-      {/snippet}
     </RatingItem>
 
     <RatingItem
       rating={toRottenPercentage(rotten?.audience)}
       url={rotten?.url}
       {...itemProps}
+      caption={toRottenAudienceRating(rotten?.audience ?? 0)}
     >
       <PopcornIcon style={toRottenAudienceRating(rotten?.audience)} />
-      {#snippet superscript()}
-        {toRottenAudienceRating(rotten?.audience ?? 0)}
-      {/snippet}
     </RatingItem>
   {/if}
 
@@ -157,11 +139,9 @@
       rating={toLetterboxdRating(letterboxd.rating, getLocale())}
       url={letterboxd.url}
       {...itemProps}
+      caption={i18n.votesLabel(letterboxd.votes ?? 0)}
     >
       <LetterboxdIcon style={toVotesBasedRating(letterboxd.votes ?? undefined)} />
-      {#snippet superscript()}
-        {@render voteCount(letterboxd.votes)}
-      {/snippet}
     </RatingItem>
   {/if}
 
@@ -170,11 +150,9 @@
       rating={toIMDBRating(tmdb.rating, getLocale())}
       url={tmdb.url}
       {...itemProps}
+      caption={i18n.votesLabel(tmdb.votes ?? 0)}
     >
       <TMDBIcon />
-      {#snippet superscript()}
-        {@render voteCount(tmdb.votes)}
-      {/snippet}
     </RatingItem>
   {/if}
 {/snippet}
@@ -221,13 +199,18 @@
       flex: 0 0 auto;
     }
 
+    /* The stats drawers' bento: two columns, an odd figure out spans the row. */
     &[data-variant="tile"] {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--gap-s);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--ni-8);
 
       :global(rating) {
         flex: initial;
+      }
+
+      :global(rating:last-child:nth-child(odd)) {
+        grid-column: 1 / -1;
       }
     }
 
