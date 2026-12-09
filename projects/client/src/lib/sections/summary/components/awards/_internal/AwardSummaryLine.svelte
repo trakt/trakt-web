@@ -6,12 +6,25 @@
   const {
     tallies,
     isSingleLine = false,
-  }: { tallies: ReadonlyArray<AwardTally>; isSingleLine?: boolean } = $props();
+    isCompact = false,
+    tone = "gold",
+  }: {
+    tallies: ReadonlyArray<AwardTally>;
+    isSingleLine?: boolean;
+    /** Only the lead ceremony spells out its nominations. */
+    isCompact?: boolean;
+    /** `plain` keeps gold for the drawer's win laurels alone. */
+    tone?: "gold" | "plain";
+  } = $props();
 
-  const parts = $derived(toAwardSummaryParts(tallies));
+  const parts = $derived(toAwardSummaryParts(tallies, { isCompact }));
 </script>
 
-<p class="trakt-award-summary-line secondary" class:ellipsis={isSingleLine}>
+<p
+  class="trakt-award-summary-line secondary"
+  class:ellipsis={isSingleLine}
+  data-tone={tone}
+>
   {#each parts as part, index (part.id)}
     {#if index > 0}
       <span class="summary-separator" aria-hidden="true">·</span>
@@ -41,6 +54,17 @@
     .summary-part[data-kind="festival"] :global(b) {
       font-weight: 600;
       color: var(--color-award-gold-text);
+    }
+
+    &[data-tone="plain"] {
+      line-height: var(--ni-20);
+      color: var(--color-award-ink-quiet);
+
+      .summary-part[data-kind="wins"] :global(b),
+      .summary-part[data-kind="festival"] :global(b) {
+        font-weight: 700;
+        color: var(--color-text-primary);
+      }
     }
   }
 </style>

@@ -1,8 +1,8 @@
-import type { AwardEntry } from '$lib/requests/models/AwardEntry.ts';
+import type { AwardNomination } from './AwardNomination.ts';
 
 export type AwardDecade = {
   key: string;
   decade: number;
-  entries: ReadonlyArray<AwardEntry>;
+  entries: ReadonlyArray<AwardNomination>;
   wins: number;
 };

@@ -2,6 +2,7 @@
   import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag.ts";
   import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
   import AwardsList from "$lib/sections/summary/components/awards/AwardsList.svelte";
+  import AwardsSection from "./components/awards/AwardsSection.svelte";
   import * as m from "$lib/features/i18n/messages";
   import RenderFor from "$lib/guards/RenderFor.svelte";
 
@@ -109,7 +110,13 @@
   {/snippet}
 </MediaSummaryHeader>
 
-{#if !$isRevampedHeader}
+{#if $isRevampedHeader}
+  <RenderForFeature flag={FeatureFlag.Awards} audience="director">
+    {#snippet enabled()}
+      <AwardsSection type="movie" slug={media.slug} title={media.title} />
+    {/snippet}
+  </RenderForFeature>
+{:else}
   <!-- The masthead carries where-to-watch and insights at every width. -->
   <RenderFor audience="all" device={["mobile", "tablet-sm", "tablet-lg"]}>
     <WhereToWatchList type="movie" {media} {streamOn} {youtubeSpecial} />
@@ -132,11 +139,13 @@
   />
 </SummarySection>
 
-<RenderForFeature flag={FeatureFlag.Awards} audience="director">
-  {#snippet enabled()}
-    <AwardsList type="movie" slug={media.slug} />
-  {/snippet}
-</RenderForFeature>
+{#if !$isRevampedHeader}
+  <RenderForFeature flag={FeatureFlag.Awards} audience="director">
+    {#snippet enabled()}
+      <AwardsList type="movie" slug={media.slug} />
+    {/snippet}
+  </RenderForFeature>
+{/if}
 
 <SummarySection>
   <Comments {media} type="movie" />

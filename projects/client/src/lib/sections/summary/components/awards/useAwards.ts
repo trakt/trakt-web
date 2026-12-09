@@ -35,6 +35,9 @@ export function useAwards(target$: Observable<AwardsTarget>) {
     isLoading: query.pipe(map(toLoadingState)),
     awards: query.pipe(map(($query) => $query.data)),
     groups,
+    nominations: groups.pipe(
+      map(($groups) => $groups.flatMap((group) => group.nominationList)),
+    ),
     badge: groups.pipe(map(toAwardBadge)),
   };
 }

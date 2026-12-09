@@ -4,6 +4,7 @@ type ToPersonStripColumnsProps = {
   /** Titles the viewer has watched; 0 when signed out. */
   watched: number;
   knownFor: number;
+  awards: number;
 };
 
 /**
@@ -13,10 +14,12 @@ type ToPersonStripColumnsProps = {
 export function toPersonStripColumns({
   watched,
   knownFor,
+  awards,
 }: ToPersonStripColumnsProps): PersonStripColumn[] {
   const columns: ReadonlyArray<[PersonStripColumn, number]> = [
     ['history', watched],
     ['known-for', knownFor],
+    ['awards', awards],
   ];
 
   return columns.filter(([, count]) => count > 0).map(([column]) => column);

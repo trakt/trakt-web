@@ -5,5 +5,6 @@ export const AwardsOpenSourceSchema = z.enum([
   'section',
   'timeline',
   'link',
+  'header',
 ]);
 export type AwardsOpenSource = z.infer<typeof AwardsOpenSourceSchema>;

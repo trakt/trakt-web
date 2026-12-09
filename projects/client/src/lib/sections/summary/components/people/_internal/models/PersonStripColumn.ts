@@ -1,1 +1,1 @@
-export type PersonStripColumn = 'history' | 'known-for';
+export type PersonStripColumn = 'history' | 'known-for' | 'awards';

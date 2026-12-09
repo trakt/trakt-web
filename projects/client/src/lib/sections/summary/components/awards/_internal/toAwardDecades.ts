@@ -1,14 +1,14 @@
-import type { AwardEntry } from '$lib/requests/models/AwardEntry.ts';
 import type { AwardDecade } from './models/AwardDecade.ts';
+import type { AwardNomination } from './models/AwardNomination.ts';
 
 function toDecade(year: number) {
   return Math.floor(year / 10) * 10;
 }
 
 export function toAwardDecades(
-  entries: ReadonlyArray<AwardEntry>,
+  nominations: ReadonlyArray<AwardNomination>,
 ): AwardDecade[] {
-  const sorted = [...entries].sort((a, b) => b.year - a.year);
+  const sorted = [...nominations].sort((a, b) => b.year - a.year);
   const decades = [...new Set(sorted.map((entry) => toDecade(entry.year)))];
 
   return decades.map((decade) => {

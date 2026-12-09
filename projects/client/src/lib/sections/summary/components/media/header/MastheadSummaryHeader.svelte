@@ -31,6 +31,8 @@
   import { useIsStarted } from "../../_internal/useIsStarted";
   import { useSocialActivities } from "../../_internal/useSocialActivities";
   import { useTrivia } from "../../trivia/useTrivia";
+  import { useAwards } from "../../awards/useAwards.ts";
+  import { toAwardLabel } from "../../awards/_internal/toAwardLabel.ts";
   import { summaryStageContext } from "$lib/sections/summary/_internal/summaryStageContext.ts";
   import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
   import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag";
@@ -45,6 +47,8 @@
   import SummaryHeaderUpNext from "./_internal/SummaryHeaderUpNext.svelte";
   import { useShowProgress } from "$lib/stores/useShowProgress";
   import { useAuth } from "$lib/features/auth/stores/useAuth";
+  import { useUser } from "$lib/features/auth/stores/useUser";
+  import { IS_DEV } from "$lib/utils/env";
   import ActionButton from "$lib/components/buttons/ActionButton.svelte";
   import InfoIcon from "$lib/components/icons/InfoIcon.svelte";
   import MediaReactionsBadge from "$lib/features/media-reactions/MediaReactionsBadge.svelte";
@@ -83,7 +87,7 @@
   import { toHeaderProviders } from "./_internal/toHeaderProviders.ts";
   import { toSummarySentiment } from "../../header-kit/toSummarySentiment.ts";
   import { useMatch } from "../../sentiment/useMatch.ts";
-  import { TAB_PARAM } from "$lib/sections/summary/constants.ts";
+  import { SOURCE_PARAM, TAB_PARAM } from "$lib/sections/summary/constants.ts";
   import { getLocale, languageTag } from "$lib/features/i18n";
   import { toHumanLongDate } from "$lib/utils/formatting/date/toHumanLongDate.ts";
   import { hasAired } from "$lib/utils/media/hasAired.ts";
@@ -144,6 +148,11 @@
     the same checks RenderFor/RenderForFeature make internally.
   */
   const { isAuthorized } = useAuth();
+  const { user } = useUser();
+  const isDirector = $derived(
+    $isAuthorized && (($user?.isDirector ?? false) || IS_DEV),
+  );
+  const isAwardsEnabled = isEnabled(FeatureFlag.Awards);
 
   /*
     The rate row appears once there is something to answer. A phone seats it in
@@ -242,6 +251,22 @@
       type: target.type,
       variant: "no-spoilers",
     }),
+  );
+
+  /*
+    The kicker's gold item, from Trakt's awards: the headline tally Sefer's
+    badge picks ("7 Oscars", "Oscar winner", a festival prize), in the
+    kicker run where it reads as one more fact about the title.
+  */
+  const { badge: awardBadge, nominations: awardNominations } = useAwards(
+    fromRune(() => ({
+      type: target.type === "movie" ? ("movie" as const) : ("show" as const),
+      slug: media.slug,
+    })),
+  );
+  const awardLabel = $derived($awardBadge ? toAwardLabel($awardBadge) : null);
+  const hasKickerAwards = $derived(
+    $isAwardsEnabled && isDirector && awardLabel != null,
   );
 
   /* The columns' display limits - the pill shows totals instead. */
@@ -353,6 +378,24 @@
   const socialLink = $derived(buildDrawerLink(SummaryDrawers.Social));
   const triviaLink = $derived(buildDrawerLink(SummaryDrawers.Trivia));
   const detailsLink = $derived(buildDrawerLink(SummaryDrawers.Details));
+  const awardsLink = $derived(
+    buildDrawerLink(SummaryDrawers.Awards, { [SOURCE_PARAM]: "header" }),
+  );
+  /* The gold item opens the Awards drawer. */
+  const kickerAwards = $derived(
+    hasKickerAwards && awardLabel
+      ? {
+        label: awardLabel.count == null
+          ? awardLabel.text
+          : `${awardLabel.count} ${awardLabel.text}`,
+        href: awardsLink.href,
+        noscroll: awardsLink.noscroll,
+        replacestate: awardsLink.replacestate,
+        ariaLabel: m.button_label_view_awards({ title }),
+        isWin: $awardBadge?.kind !== "nominations",
+      }
+      : null,
+  );
   const recapLink = $derived(buildDrawerLink(SummaryDrawers.SeasonRecap));
   const seasonsLink = $derived(buildDrawerLink(SummaryDrawers.Seasons));
   const progressDrawer = useProgressDrawer(
@@ -517,6 +560,7 @@
       <SummaryHeaderKicker
         {kicker}
         {status}
+        awards={kickerAwards}
         variant="inline"
         isStatusQuietBelowDesktop={media.status === "released"}
       />
@@ -1028,7 +1072,7 @@
     {:else}
     <!--
       The strip, folded to one line. Everything the five columns said is still
-      referenced - release, listings, follows, sentiment, reactions,
+      referenced - release, listings, follows, sentiment, awards, reactions,
       trivia - but as tokens, because a full column of each right at the top of
       the page outweighed the page. The pill opens the at-a-glance drawer, where
       the sections appear at their old density and drill into their full views.
@@ -1040,6 +1084,7 @@
           whereToWatch: whereToWatchLink.href,
           social: socialLink.href,
           sentiment: sentimentLink.href,
+          awards: awardsLink.href,
           trivia: triviaLink.href,
         }}
         {title}
@@ -1049,6 +1094,7 @@
         country={$country}
         social={glanceSocial}
         sentiment={headerSentiment}
+        awardsCount={$awardNominations.length}
         triviaCount={$triviaList.length}
       />
     </div>

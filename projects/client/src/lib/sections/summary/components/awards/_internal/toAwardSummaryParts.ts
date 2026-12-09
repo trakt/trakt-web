@@ -14,20 +14,36 @@ type AwardSummaryPart = {
 
 const bold = (text: string) => `<b>${text}</b>`;
 
-function toMessage({ ceremony, kind, wins, nominations }: AwardTally) {
+type ToMessageProps = AwardTally & { isLead: boolean };
+
+/*
+  Compact lines state the nominations once, on the lead ceremony: the rest
+  read as plain tallies ("7 Oscars from 13 nominations · 7 BAFTAs").
+*/
+function toMessage({
+  ceremony,
+  kind,
+  wins,
+  nominations,
+  isLead,
+}: ToMessageProps) {
   switch (kind) {
     case 'festival':
       return bold(toAwardPrize(ceremony));
-    case 'wins':
+    case 'wins': {
+      const awards = bold(
+        m.text_award_count({
+          count: wins,
+          award: toAwardName({ ceremony, count: wins }),
+        }),
+      );
+      if (!isLead) return awards;
+
       return m.text_award_summary_wins({
-        awards: bold(
-          m.text_award_count({
-            count: wins,
-            award: toAwardName({ ceremony, count: wins }),
-          }),
-        ),
+        awards,
         nominations: toNominationCount(nominations),
       });
+    }
     case 'nominations': {
       const award = toAwardName({ ceremony, count: 1 });
       return bold(
@@ -42,13 +58,18 @@ function toMessage({ ceremony, kind, wins, nominations }: AwardTally) {
   }
 }
 
+type ToAwardSummaryPartsOptions = {
+  isCompact?: boolean;
+};
+
 export function toAwardSummaryParts(
   tallies: ReadonlyArray<AwardTally>,
+  { isCompact = false }: ToAwardSummaryPartsOptions = {},
 ): AwardSummaryPart[] {
-  return tallies.map((tally) => ({
+  return tallies.map((tally, index) => ({
     id: tally.id,
     ceremony: tally.ceremony,
     kind: tally.kind,
-    message: toMessage(tally),
+    message: toMessage({ ...tally, isLead: !isCompact || index === 0 }),
   }));
 }

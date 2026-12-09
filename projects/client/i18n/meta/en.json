@@ -16732,6 +16732,60 @@
         }
       }
     },
+    "text_award_won_of_one": {
+      "default": "Won {wins} of {count} nomination",
+      "description": "Wins out of a single nomination at one ceremony, e.g. \"Won 1 of 1 nomination\".",
+      "variables": {
+        "wins": {
+          "type": "number",
+          "description": "Number of wins.",
+          "required": true
+        },
+        "count": {
+          "type": "number",
+          "description": "Number of nominations (1).",
+          "required": true
+        }
+      }
+    },
+    "text_award_won_of_other": {
+      "default": "Won {wins} of {count} nominations",
+      "description": "Wins out of nominations at one ceremony, e.g. \"Won 7 of 13 nominations\".",
+      "variables": {
+        "wins": {
+          "type": "number",
+          "description": "Number of wins.",
+          "required": true
+        },
+        "count": {
+          "type": "number",
+          "description": "Number of nominations.",
+          "required": true
+        }
+      }
+    },
+    "text_award_more_wins_one": {
+      "default": "+{count} more win",
+      "description": "Link under a ceremony column on the awards section that opens the rest of the wins, singular.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "Number of remaining wins (1).",
+          "required": true
+        }
+      }
+    },
+    "text_award_more_wins_other": {
+      "default": "+{count} more wins",
+      "description": "Link under a ceremony column on the awards section that opens the rest of the wins, plural.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "Number of remaining wins.",
+          "required": true
+        }
+      }
+    },
     "text_award_nomination_count_one": {
       "default": "{count} nomination",
       "description": "Count of award nominations, singular.",
@@ -18439,6 +18493,10 @@
     "text_award_nominated": {
       "default": "Nominated",
       "description": "Qualifier marking an award the title was nominated for but did not win."
+    },
+    "text_award_won": {
+      "default": "Won",
+      "description": "Qualifier marking an award the title won, shown before the category."
     },
     "text_byline_more_people": {
       "default": "+{count}",

@@ -1,17 +1,21 @@
 <script lang="ts">
   import Drawer from "$lib/components/drawer/Drawer.svelte";
+  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag";
   import * as m from "$lib/features/i18n/messages";
   import RenderFor from "$lib/guards/RenderFor.svelte";
+  import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
   import type { MediaCrew } from "$lib/requests/models/MediaCrew";
   import type { SentimentAnalysis } from "$lib/requests/models/SentimentAnalysis";
   import type { StreamOn } from "$lib/requests/models/StreamOn";
   import { useStreamingPreferences } from "$lib/stores/useStreamingPreferences";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
   import { useSocialActivities } from "../../_internal/useSocialActivities";
+  import { useMediaAwards } from "../../awards/useMediaAwards";
   import SummaryHeaderFacts from "../../header-kit/SummaryHeaderFacts.svelte";
   import { useTrivia } from "../../trivia/useTrivia";
   import { SummaryDrawers } from "$lib/sections/summary/SummaryDrawers.ts";
   import { summaryDrawerNavigation } from "$lib/sections/summary/summaryDrawerNavigation.ts";
+  import SummaryHeaderAwards from "./_internal/SummaryHeaderAwards.svelte";
   import SummaryHeaderByline from "./_internal/SummaryHeaderByline.svelte";
   import SummaryHeaderSectionHeader from "./_internal/SummaryHeaderSectionHeader.svelte";
   import SummaryHeaderSentiment from "./_internal/SummaryHeaderSentiment.svelte";
@@ -27,7 +31,7 @@
     Every header section, stacked - what the masthead strip used to spread across
     the top of the page now lives here, one section per band, at the same density
     each column had. Each band's header drills into the section's own full drawer
-    where one exists.
+    where one exists; awards has no deeper view yet, so it shows everything it has.
 
     The strip's compact tokens reference this drawer; this drawer references the
     deep views. Three levels, each one tap apart.
@@ -74,8 +78,16 @@
   );
   const triviaFacts = $derived($triviaSummary.slice(0, TRIVIA_LIMIT));
 
+  const { awards } = useMediaAwards(
+    fromRune(() => ({
+      type: type === "movie" ? ("movie" as const) : ("show" as const),
+      slug: media.slug,
+    })),
+  );
+
   const { buildDrawerLink } = summaryDrawerNavigation();
   const detailsLink = $derived(buildDrawerLink(SummaryDrawers.Details));
+  const awardsLink = $derived(buildDrawerLink(SummaryDrawers.Awards));
   const whereToWatchLink = $derived(
     buildDrawerLink(SummaryDrawers.WhereToWatch),
   );
@@ -148,6 +160,24 @@
         <SummaryHeaderSentiment sentiment={headerSentiment} />
       </section>
     {/if}
+
+    <RenderForFeature flag={FeatureFlag.Awards} audience="director">
+      {#snippet enabled()}
+        {#if $awards && $awards.length > 0}
+          <section class="glance-section">
+            <SummaryHeaderSectionHeader
+              title={m.header_awards()}
+              drilldown={{
+                ...awardsLink,
+                label: m.button_label_view_awards({ title: media.title }),
+              }}
+            />
+            <SummaryHeaderAwards awards={$awards} />
+          </section>
+        {/if}
+      {/snippet}
+    </RenderForFeature>
+
 
     {#if triviaFacts.length > 0}
       <section class="glance-section">

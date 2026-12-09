@@ -3,9 +3,12 @@
   import Tooltip from "$lib/components/tooltip/Tooltip.svelte";
   import * as m from "$lib/features/i18n/messages";
   import SparkleIcon from "$lib/components/icons/SparkleIcon.svelte";
+  import TrophyIcon from "$lib/components/icons/TrophyIcon.svelte";
   import StreamingServiceLogo from "$lib/components/media/streaming-service/StreamingServiceLogo.svelte";
   import { StreamingServiceLogoIntlProvider } from "$lib/components/media/streaming-service/StreamingServiceLogoIntlProvider";
+  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag";
   import RenderFor from "$lib/guards/RenderFor.svelte";
+  import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
   import UserAvatar from "$lib/sections/lists/components/UserAvatar.svelte";
   import type { GlanceDockProps } from "./GlanceDockProps.ts";
   import type { Snippet } from "svelte";
@@ -26,6 +29,7 @@
     country,
     social,
     sentiment,
+    awardsCount,
     triviaCount,
     recap,
     visibleKeys,
@@ -149,6 +153,23 @@
         m.button_label_view_trivia(),
         triviaContent,
       )}
+    {/if}
+
+    {#if awardsCount > 0}
+      <RenderForFeature flag={FeatureFlag.Awards} audience="director">
+        {#snippet enabled()}
+          {#snippet awardsContent()}
+            <span class="dock-icon"><TrophyIcon /></span>
+            {awardsCount}
+          {/snippet}
+          {@render token(
+            "awards",
+            links.awards,
+            m.button_label_view_awards({ title }),
+            awardsContent,
+          )}
+        {/snippet}
+      </RenderForFeature>
     {/if}
 
   </span>

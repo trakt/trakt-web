@@ -3,9 +3,12 @@
   import Tooltip from "$lib/components/tooltip/Tooltip.svelte";
   import * as m from "$lib/features/i18n/messages";
   import SparkleIcon from "$lib/components/icons/SparkleIcon.svelte";
+  import TrophyIcon from "$lib/components/icons/TrophyIcon.svelte";
   import StreamingServiceLogo from "$lib/components/media/streaming-service/StreamingServiceLogo.svelte";
   import { StreamingServiceLogoIntlProvider } from "$lib/components/media/streaming-service/StreamingServiceLogoIntlProvider";
+  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag";
   import RenderFor from "$lib/guards/RenderFor.svelte";
+  import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
   import UserAvatar from "$lib/sections/lists/components/UserAvatar.svelte";
   import type { GlanceStripProps } from "./GlanceStripProps.ts";
 
@@ -14,8 +17,9 @@
 
     Every section that has something to say gets a compact token - release facts,
     the lead provider, who among your follows touched this, the sentiment verdict,
-    and a count of trivia. Each token roots straight to its
+    and counts for awards and trivia. Each token roots straight to its
     section's own drawer: details, listings, social, sentiment, trivia.
+    Awards opens the at-a-glance drawer, the one place the full list lives.
 
     Sections with nothing to say render nothing - the separator is each segment's
     own leading bar (`a + a`), so absent segments never strand one.
@@ -29,6 +33,7 @@
     country,
     social,
     sentiment,
+    awardsCount,
     triviaCount,
   }: GlanceStripProps = $props();
 
@@ -121,6 +126,30 @@
           </span>
         </Link>
       </Tooltip>
+    {/if}
+
+    {#if awardsCount > 0}
+      <RenderForFeature flag={FeatureFlag.Awards} audience="director">
+        {#snippet enabled()}
+          <Tooltip content={m.button_label_view_awards({ title })} variant="compact">
+            <Link
+              href={links.awards}
+              color="inherit"
+              label={m.button_label_view_awards({ title })}
+            >
+              <span class="glance-segment" data-labeled={labeled}>
+                <span class="segment-value">
+                  <span class="glance-icon"><TrophyIcon /></span>
+                  {awardsCount}
+                </span>
+                {#if labeled}
+                  <span class="segment-label">{m.header_awards()}</span>
+                {/if}
+              </span>
+            </Link>
+          </Tooltip>
+        {/snippet}
+      </RenderForFeature>
     {/if}
 
 

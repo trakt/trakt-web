@@ -10,7 +10,10 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import type { CrewPositions } from "$lib/requests/models/CrewPosition";
   import type { PersonSummary } from "$lib/requests/models/PersonSummary";
-  import { PORTRAIT_CONTEXT_PARAM } from "$lib/sections/summary/constants.ts";
+  import {
+    PORTRAIT_CONTEXT_PARAM,
+    SOURCE_PARAM,
+  } from "$lib/sections/summary/constants.ts";
   import { SummaryDrawers } from "$lib/sections/summary/SummaryDrawers.ts";
   import { summaryDrawerNavigation } from "$lib/sections/summary/summaryDrawerNavigation.ts";
   import { useMedia } from "$lib/stores/css/useMedia";
@@ -62,6 +65,7 @@
 
   const { isEnabled } = useFeatureFlag();
   const isGradientBackdropEnabled = isEnabled(FeatureFlag.PosterGradientBackdrop);
+  const isAwardsEnabled = isEnabled(FeatureFlag.Awards);
   const isPortraitsEnabled = isEnabled(FeatureFlag.CharacterPortraits);
 
   const portrait = usePersonPortrait({
@@ -160,6 +164,7 @@
     toPersonStripColumns({
       watched: watched.watched,
       knownFor: $strip?.knownFor.length ?? 0,
+      awards: $isAwardsEnabled ? ($strip?.awards.length ?? 0) : 0,
     }),
   );
 
@@ -183,6 +188,10 @@
           ? UrlBuilder.credits.shows(person.slug)
           : UrlBuilder.credits.movies(person.slug),
       label: m.button_label_view_person_filmography({ name: person.name }),
+    },
+    awards: {
+      ...buildDrawerLink(SummaryDrawers.Awards, { [SOURCE_PARAM]: "header" }),
+      label: m.button_label_view_awards({ title: person.name }),
     },
   } satisfies Record<PersonStripColumn, unknown>);
 

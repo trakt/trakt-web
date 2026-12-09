@@ -23,7 +23,7 @@
   const { target, onClose }: { target: AwardsTarget; onClose: () => void } =
     $props();
 
-  const { awards, groups } = useAwards(fromRune(() => target));
+  const { nominations, groups } = useAwards(fromRune(() => target));
   const { track } = useTrack(AnalyticsEvent.Awards);
 
   onMount(() => {
@@ -34,7 +34,7 @@
   });
 
   const summaryTallies = $derived(toAwardSummary($groups));
-  const decades = $derived(toAwardDecades($awards ?? []));
+  const decades = $derived(toAwardDecades($nominations));
   const isPerson = $derived(target.type === "person");
 
   function toGroupMeta(group: AwardGroup) {
@@ -57,7 +57,9 @@
     }
     if (group.phase === "pre") {
       return m.text_award_tally_pending({
-        count: group.entries.filter((entry) => entry.won === null).length,
+        count: group.nominationList.filter(
+          (nomination) => nomination.won === null,
+        ).length,
       });
     }
     return m.text_award_tally_wins({
@@ -78,7 +80,7 @@
 </script>
 
 {#snippet metaInfo()}
-  <AwardSummaryLine tallies={summaryTallies} />
+  <AwardSummaryLine tallies={summaryTallies} tone="plain" />
 {/snippet}
 
 <FadeInDrawer
@@ -93,10 +95,10 @@
         <AwardGroupHeader
           title={m.text_award_decade({ decade: decade.decade })}
           tally={toDecadeTally(decade)}
-          isWin={decade.wins > 0}
+          isNumeric
         />
-        {#each decade.entries as entry (entry.key)}
-          <AwardRow {entry} variant="person" />
+        {#each decade.entries as nomination (nomination.key)}
+          <AwardRow {nomination} variant="person" />
         {/each}
       {/each}
     {:else}
@@ -105,10 +107,9 @@
           title={group.name}
           meta={toGroupMeta(group)}
           tally={toGroupTally(group)}
-          isWin={group.wins > 0}
         />
-        {#each group.entries as entry (entry.key)}
-          <AwardRow {entry} variant="title" />
+        {#each group.nominationList as nomination (nomination.key)}
+          <AwardRow {nomination} variant="title" />
         {/each}
       {/each}
     {/if}
@@ -118,19 +119,13 @@
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;
 
+  /* Titles, the summary line, ceremony captions and rows share one edge. */
   .trakt-awards-drawer {
-    --award-drawer-inset: var(--ni-12);
-
     display: flex;
     flex-direction: column;
-    gap: var(--ni-2);
 
     margin: 0;
     padding: 0 0 var(--ni-20);
     list-style: none;
-
-    @include for-mobile {
-      --award-drawer-inset: var(--ni-16);
-    }
   }
 </style>

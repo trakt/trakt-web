@@ -1,6 +1,5 @@
 <script lang="ts">
   import ListHeader from "$lib/components/lists/ListHeader.svelte";
-  import ListCollapseButton from "$lib/components/lists/section-list/ListCollapseButton.svelte";
   import { useCollapsedList } from "$lib/components/lists/section-list/useCollapsedList";
   import { slide } from "svelte/transition";
   import SkeletonList from "$lib/components/lists/SkeletonList.svelte";
@@ -57,14 +56,6 @@
   });
 </script>
 
-{#snippet titleAction()}
-  <ListCollapseButton
-    title={m.list_title_awards()}
-    {isCollapsed}
-    onclick={toggle}
-  />
-{/snippet}
-
 {#snippet metaInfo()}
   <ListMetaInfo>
     <AwardSummaryLine tallies={summaryTallies} isSingleLine />
@@ -79,7 +70,13 @@
   <section class="trakt-awards-list">
     <ListHeader
       title={m.list_title_awards()}
-      {titleAction}
+      collapse={{
+        isCollapsed,
+        toggle,
+        label: isCollapsed
+          ? m.button_label_expand_list({ title: m.list_title_awards() })
+          : m.button_label_collapse_list({ title: m.list_title_awards() }),
+      }}
       metaInfo={hasSummary ? metaInfo : undefined}
       titleBadge={liveText && !isCollapsed ? liveLine : undefined}
       drilldown={isCollapsed ? undefined : drilldown}

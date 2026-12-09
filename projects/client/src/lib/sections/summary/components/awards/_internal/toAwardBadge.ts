@@ -27,7 +27,9 @@ function toPendingTally(group: AwardGroup): AwardTally {
     ceremony: group.key,
     kind: 'nominations',
     wins: 0,
-    nominations: group.entries.filter((entry) => entry.won === null).length,
+    nominations: group.nominationList.filter(
+      (nomination) => nomination.won === null,
+    ).length,
   };
 }
 

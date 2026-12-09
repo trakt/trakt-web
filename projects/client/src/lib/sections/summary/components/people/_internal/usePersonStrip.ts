@@ -10,11 +10,14 @@ import {
   startWith,
   switchMap,
 } from 'rxjs';
+import { useAwards } from '../../awards/useAwards.ts';
+import type { PersonAwardRow } from './models/PersonAwardRow.ts';
 import type { PersonHistoryRow } from './models/PersonHistoryRow.ts';
 import type { PersonKnownForRow } from './models/PersonKnownForRow.ts';
 import type { PersonWatchedCount } from './models/PersonWatchedCount.ts';
 import { toDepartmentCredits } from './toDepartmentCredits.ts';
 import { toPersonAverageRating } from './toPersonAverageRating.ts';
+import { toPersonAwardRows } from './toPersonAwardRows.ts';
 import { toPersonHistoryRows } from './toPersonHistoryRows.ts';
 import { toPersonKnownForRows } from './toPersonKnownForRows.ts';
 import { toPersonWatchedCount } from './toPersonWatchedCount.ts';
@@ -29,6 +32,9 @@ export type PersonStrip = {
   /** Every credit in the department, top titles first. */
   roles: number;
   knownFor: ReadonlyArray<PersonKnownForRow>;
+  wins: number;
+  nominations: number;
+  awards: ReadonlyArray<PersonAwardRow>;
 };
 
 type UsePersonStripProps = {
@@ -39,8 +45,8 @@ type UsePersonStripProps = {
 };
 
 /**
- * Everything the person header's columns say - the viewer's history
- * with this person and what they are known for. Reads the same
+ * Everything the person header's three columns say - the viewer's history
+ * with this person, what they are known for, and their awards. Reads the same
  * credit queries the filmography below runs, so it costs no extra requests.
  */
 export function usePersonStrip({
@@ -69,14 +75,22 @@ export function usePersonStrip({
     ),
   );
 
+  const { awards } = useAwards(
+    slug$.pipe(map((slug) => ({ type: 'person' as const, slug }))),
+  );
+
   return combineLatest([
     credits$,
     total$,
     history.pipe(startWith(null)),
     watchlist.pipe(startWith(null)),
     ratings.pipe(startWith(null)),
+    awards.pipe(startWith(undefined)),
   ]).pipe(
-    map(([credits, total, $history, $watchlist, $ratings]) => {
+    map(([credits, total, $history, $watchlist, $ratings, $awards]) => {
+      const awardRows = toPersonAwardRows($awards ?? []);
+      const wins = awardRows.filter((award) => award.isWin).length;
+
       return {
         watched: toPersonWatchedCount({ credits, history: $history, total }),
         averageRating: toPersonAverageRating({ credits, ratings: $ratings }),
@@ -89,6 +103,9 @@ export function usePersonStrip({
         }),
         roles: credits.length,
         knownFor: toPersonKnownForRows(credits).slice(0, ROW_LIMIT),
+        wins,
+        nominations: awardRows.length - wins,
+        awards: awardRows.slice(0, ROW_LIMIT),
       };
     }),
   );

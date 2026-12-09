@@ -16,6 +16,7 @@ export type GlanceStripProps = {
     whereToWatch: string;
     social: string;
     sentiment: string;
+    awards: string;
     trivia: string;
   };
   /** For the per-segment aria labels. */
@@ -32,5 +33,6 @@ export type GlanceStripProps = {
     count: number;
   } | null;
   sentiment: SummarySentiment | null;
+  awardsCount: number;
   triviaCount: number;
 };

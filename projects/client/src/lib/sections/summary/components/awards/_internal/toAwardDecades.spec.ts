@@ -1,10 +1,13 @@
 import { PersonStreepAwardsMappedMock } from '$mocks/data/awards/mapped/PersonStreepAwardsMappedMock.ts';
 import { describe, expect, it } from 'vitest';
 import { toAwardDecades } from './toAwardDecades.ts';
+import { toAwardNominations } from './toAwardNominations.ts';
 
 describe('util: toAwardDecades', () => {
   it('should group a career by decade, newest first', () => {
-    const decades = toAwardDecades(PersonStreepAwardsMappedMock);
+    const decades = toAwardDecades(
+      toAwardNominations(PersonStreepAwardsMappedMock),
+    );
 
     expect(
       decades.map(({ decade, wins, entries }) => ({
@@ -22,7 +25,9 @@ describe('util: toAwardDecades', () => {
   });
 
   it('should sort entries newest first inside a decade', () => {
-    const [latest] = toAwardDecades(PersonStreepAwardsMappedMock);
+    const [latest] = toAwardDecades(
+      toAwardNominations(PersonStreepAwardsMappedMock),
+    );
 
     expect(latest?.entries.map((entry) => entry.year)).to.deep.equal([
       2018, 2017, 2015, 2014, 2012, 2010,
