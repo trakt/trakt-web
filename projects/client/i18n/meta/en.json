@@ -18143,6 +18143,10 @@
       "default": "Share via...",
       "description": "Text of the share menu option that opens the share options of the device."
     },
+    "label_list_like_count": {
+      "default": "{count} likes",
+      "description": "Accessible label / tooltip for the like count shown on a list row."
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."
