@@ -18163,6 +18163,14 @@
       "default": "Show photo of {name}",
       "description": "Aria-label for the small round photo that flips a character portrait over to the real photo of the actor. {name} is the actor's name."
     },
+    "button_label_view_all_social_activity": {
+      "default": "View all social activity",
+      "description": "Aria-label for the button that allows users to view all social activity of the profiles they follow."
+    },
+    "button_label_view_recap": {
+      "default": "View your progress for {title}",
+      "description": "Aria-label for the control that opens the recap drawer."
+    },
     "button_label_where_to_watch_country": {
       "default": "Choose country",
       "description": "Aria-label for the country picker at the top of the where-to-watch drawer."
@@ -18170,6 +18178,14 @@
     "button_text_rate_row_rate": {
       "default": "Rate",
       "description": "Short label beside the empty star in the summary rate row, shown until the viewer has rated the title."
+    },
+    "drawer_title_at_a_glance": {
+      "default": "{title} — at a glance",
+      "description": "Title of the side drawer summarizing every header section for a movie or show."
+    },
+    "header_credits_and_details": {
+      "default": "Credits & Details",
+      "description": "Section label in the summary header for the column holding the main credit and release facts. Its chevron opens the full media details drawer."
     },
     "header_guests": {
       "default": "Guests",
@@ -18194,6 +18210,15 @@
     "header_watching_now": {
       "default": "Watching Now",
       "description": "Title of the drawer and section listing people the user follows who are watching a movie or episode right now."
+    },
+    "header_year": {
+      "default": "Year",
+      "description": "Field label for the release year in the summary header facts strip."
+    },
+    "label_strip_tabs": {
+      "default": "Title details",
+      "description": "Accessible name of the tab list in the Summary header on phones that switches between Progress, Social and Trivia.",
+      "exclude": ["android", "ios"]
     },
     "link_label_watching_now_social": {
       "default": "{count} people are watching {title} now. Show social activity.",
@@ -18227,6 +18252,15 @@
       "default": "as {character}",
       "description": "Small caption on a person's photo when it shows them in costume as a character. It is followed by the title of the movie or show, e.g. 'as Juliette Nichols · Silo'. {character} is the name of the character."
     },
+    "preview_feature_description_many_faces": {
+      "default": "On the page of an actor who has died, their photo becomes a hand of the characters they played. Tap it to fan out their career.",
+      "description": "Description of the Many Faces preview feature in the preview features list.",
+      "exclude": ["android", "ios"]
+    },
+    "preview_feature_description_people_header_masthead": {
+      "default": "Rebuilds the person page as a magazine cover, with the headshot centre stage and their birth, age, height and socials centred beneath.",
+      "description": "Description for the masthead people header preview feature."
+    },
     "preview_feature_description_poster_gradient_backdrop": {
       "default": "Swaps the artwork behind the masthead's poster for a gradient drawn from the poster's own two dominant colours - and behind a person, from the poster of the title they are best known for - so the band always matches what stands in front of it.",
       "description": "Description for the poster-colour backdrop preview feature."
@@ -18238,6 +18272,15 @@
     "preview_feature_description_summary_header_masthead": {
       "default": "Rebuilds the movie and show header as a magazine cover, with a backdrop band and centred title over a strip of credits, scores and listings.",
       "description": "Description for the masthead summary header preview feature."
+    },
+    "preview_feature_title_many_faces": {
+      "default": "The Many Faces",
+      "description": "Name of a preview feature: on the page of an actor who has died, their photo becomes a hand of the characters they played.",
+      "exclude": ["android", "ios"]
+    },
+    "preview_feature_title_people_header_masthead": {
+      "default": "Masthead person header",
+      "description": "Product feature name for the masthead people header preview feature."
     },
     "preview_feature_title_poster_gradient_backdrop": {
       "default": "Poster-colour backdrop",
@@ -18315,9 +18358,37 @@
         }
       }
     },
+    "text_byline_more_people": {
+      "default": "+{count}",
+      "description": "Small chip after the director's or creator's name in the phone Summary header when more people share the credit, e.g. 'John D. Payne +1'. Keep the plus sign.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      },
+      "exclude": ["android", "ios"]
+    },
+    "text_episode_count_short": {
+      "default": "{count} eps",
+      "description": "Short episode count in the phone Summary header's credits line, e.g. '2022 · 20 eps'. Use the language's usual short form for episodes.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      },
+      "exclude": ["android", "ios"]
+    },
     "text_episode_number_label": {
       "default": "Episode {number}",
       "description": "Kicker above the episode title in the episode drawer, e.g. Episode 10."
+    },
+    "text_glance_drill_hint": {
+      "default": "Tap a section to drill down",
+      "description": "Hint at the foot of the at-a-glance drawer explaining that sections open detailed views."
+    },
+    "text_glance_fact_count": {
+      "default": "{count} facts",
+      "description": "Compact header token: how many trivia facts the drilldown holds."
     },
     "text_included": {
       "default": "included",
