@@ -9,7 +9,14 @@
   import { summaryDrawerNavigation } from "$lib/sections/summary/summaryDrawerNavigation.ts";
   import type { SocialActivityEntry } from "../models/SocialActivityEntry";
 
-  const { activity }: { activity: SocialActivityEntry } = $props();
+  const {
+    activity,
+    variant = "tag",
+  }: {
+    activity: SocialActivityEntry;
+    /** `text` reads as plain words, for a person row's quieter line. */
+    variant?: "tag" | "text";
+  } = $props();
 
   const { buildReviewDrawerLink } = summaryDrawerNavigation();
 
@@ -54,6 +61,20 @@
   </StemTag>
 {/snippet}
 
+{#snippet text()}
+  <span class="trakt-social-activity-text">
+    {watchTimeLabel ? `${watchTimeLabel} · ${tagText}` : tagText}
+  </span>
+{/snippet}
+
+{#snippet body()}
+  {#if variant === "text"}
+    {@render text()}
+  {:else}
+    {@render tag()}
+  {/if}
+{/snippet}
+
 {#if activity.type === "review"}
   <span class="trakt-social-activity-link">
     <Link
@@ -61,11 +82,11 @@
       color="inherit"
       label={m.link_label_open_review({ user: activity.author })}
     >
-      {@render tag()}
+      {@render body()}
     </Link>
   </span>
 {:else}
-  {@render tag()}
+  {@render body()}
 {/if}
 
 <style>
@@ -75,6 +96,12 @@
     :global(.trakt-link) {
       text-decoration: none;
     }
+  }
+
+  /* Set on the span itself: the global sheet types every bare span. */
+  .trakt-social-activity-text {
+    font-size: inherit;
+    color: inherit;
   }
 
   .trakt-social-activity-play-count {

@@ -27,6 +27,7 @@ import type { DiscoverMode } from '../../filters/models/DiscoverMode.ts';
 import type { FilterMode } from '../../filters/models/FilterMode.ts';
 import type { InsightsOpenSource } from '$lib/sections/summary/components/sentiment/models/InsightsOpenSource.ts';
 import type { WatchSlotState } from '$lib/sections/summary/components/media/header/_internal/WatchSlotState.ts';
+import type { WatchingNowSource } from '$lib/sections/watching-now/models/WatchingNowSource.ts';
 import type { InsightsTab } from '$lib/sections/summary/components/sentiment/models/InsightsTab.ts';
 import type { TodayCloseReason } from '$lib/sections/today/models/TodayCloseReason.ts';
 import type { TodayDayKind } from '$lib/sections/today/models/TodayDayKind.ts';
@@ -217,6 +218,7 @@ type MixtapeResultType = {
 
 type InsightsOpenType = { source: InsightsOpenSource; tab: InsightsTab };
 type InsightsTabType = { tab: InsightsTab };
+type WatchingNowOpenType = { source: WatchingNowSource };
 type WhereToWatchCountryType = {
   action: 'country' | 'all-countries' | 'show-all';
 };
@@ -376,6 +378,7 @@ export type AnalyticsEventDataMap = {
   [AnalyticsEvent.InsightsOpen]: InsightsOpenType;
   [AnalyticsEvent.InsightsTab]: InsightsTabType;
 
+  [AnalyticsEvent.WatchingNowOpen]: WatchingNowOpenType;
 
   [AnalyticsEvent.WhereToWatchCountry]: WhereToWatchCountryType;
   [AnalyticsEvent.WhereToWatchOpen]: WhereToWatchOpenType;

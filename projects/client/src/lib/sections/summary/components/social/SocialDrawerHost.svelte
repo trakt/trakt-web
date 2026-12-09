@@ -4,13 +4,17 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import type { MediaSocialQueryTarget } from "$lib/requests/queries/media/mediaSocialQuery.ts";
+  import PersonList from "$lib/sections/components/person-row/PersonList.svelte";
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
+  import WatchingNowSocialSection from "$lib/sections/watching-now/WatchingNowSocialSection.svelte";
   import { useSocialActivities } from "../_internal/useSocialActivities.ts";
   import { hasSharers } from "../recommended-by/hasSharers.ts";
   import { useRecommendedBy } from "../recommended-by/useRecommendedBy.ts";
-  import SharedBySection from "./_internal/SharedBySection.svelte";
+  import SharerOverflowRow from "./_internal/SharerOverflowRow.svelte";
   import SocialActivityRow from "./_internal/SocialActivityRow.svelte";
-  import SocialActivitySummaryHeader from "./_internal/SocialActivitySummaryHeader.svelte";
+  import { toSocialDrawerRows } from "./_internal/toSocialDrawerRows.ts";
+  import SummaryHeaderSubline from "../header-kit/SummaryHeaderSubline.svelte";
+  import { toSocialSubline } from "./toSocialSubline.ts";
 
   type SocialDrawerHostProps = {
     target: MediaSocialQueryTarget;
@@ -35,12 +39,13 @@
 
   const isShared = $derived(hasSharers($recommendedBy));
   const hasEntries = $derived($socialEntries.length > 0);
-  const activityCount = $derived($socialEntries.length);
-  const ratings = $derived.by(() => {
-    return $socialEntries
-      .map((entry) => entry.watched?.rating?.rating)
-      .filter((rating): rating is number => rating != null);
-  });
+  const subline = $derived(toSocialSubline($socialEntries));
+  const rows = $derived(
+    toSocialDrawerRows({
+      entries: $socialEntries,
+      recommendedBy: $recommendedBy,
+    }),
+  );
 </script>
 
 <FadeInDrawer
@@ -52,7 +57,18 @@
 >
   <RenderFor audience="authenticated">
     <div class="trakt-social-activity-drawer">
-      {#if $isLoading && !hasEntries}
+      <!-- The Social column's own line, then the same people in the same
+           order: who is watching now, then what friends did, led by
+           whoever shared the title with you. -->
+      {#if hasEntries}
+        <div class="social-activity-subline">
+          <SummaryHeaderSubline lead={subline.lead} rest={subline.rest} />
+        </div>
+      {/if}
+
+      <WatchingNowSocialSection {target} />
+
+      {#if $isLoading && !hasEntries && !isShared}
         <LoadingIndicator size="large" />
       {/if}
 
@@ -62,20 +78,22 @@
         </p>
       {/if}
 
-      {#if hasEntries}
+      {#if hasEntries || isShared}
         <div class="trakt-social-activity-section">
-          <SocialActivitySummaryHeader {activityCount} {ratings} />
-
-          <ul class="trakt-social-activity-list">
-            {#each $socialEntries as entry (entry.key)}
-              <SocialActivityRow {entry} />
+          <PersonList>
+            {#each rows.shared as row (row.key)}
+              <SocialActivityRow {row} />
             {/each}
-          </ul>
-        </div>
-      {/if}
 
-      {#if hasSharers($recommendedBy)}
-        <SharedBySection recommendedBy={$recommendedBy} />
+            {#if rows.otherSharers > 0}
+              <SharerOverflowRow count={rows.otherSharers} />
+            {/if}
+
+            {#each rows.rest as row (row.key)}
+              <SocialActivityRow {row} />
+            {/each}
+          </PersonList>
+        </div>
       {/if}
     </div>
   </RenderFor>
@@ -93,19 +111,13 @@
     padding-block: var(--gap-s);
   }
 
+  .social-activity-subline {
+    padding-inline: var(--ni-12);
+  }
+
   .trakt-social-activity-section {
     display: flex;
     flex-direction: column;
     gap: var(--gap-xs);
-  }
-
-  .trakt-social-activity-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-xs);
-
-    list-style: none;
-    margin: 0;
-    padding: 0;
   }
 </style>

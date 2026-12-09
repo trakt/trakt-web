@@ -25,6 +25,7 @@ const ISSUE_REPORT_PREFIX = 'issue-report';
 const MONTH_REVIEW_PREFIX = 'month-review';
 const YEAR_REVIEW_PREFIX = 'year-review';
 const LIVING_POSTER_PREFIX = 'living-poster';
+const WATCHING_NOW_PREFIX = 'watching-now';
 const WHERE_TO_WATCH_PREFIX = 'where-to-watch';
 
 function buildEventKey<T extends string, K extends string>(
@@ -148,6 +149,7 @@ export const AnalyticsEvent = {
   InsightsOpen: buildEventKey(INSIGHTS_PREFIX, 'open'),
 
   InsightsTab: buildEventKey(INSIGHTS_PREFIX, 'tab'),
+  WatchingNowOpen: buildEventKey(WATCHING_NOW_PREFIX, 'open'),
 
   WhereToWatchCountry: buildEventKey(WHERE_TO_WATCH_PREFIX, 'country'),
   WhereToWatchOpen: buildEventKey(WHERE_TO_WATCH_PREFIX, 'open'),

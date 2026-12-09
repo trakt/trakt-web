@@ -16,6 +16,13 @@ export function mapToSocialActivityEntries(
     });
   }
 
+  if (mediaSocial.watchlisted) {
+    activities.push({
+      key: `${mediaSocial.key}-watchlisted`,
+      type: 'watchlist',
+    });
+  }
+
   if (mediaSocial.watched?.rating) {
     activities.push({
       key: `${mediaSocial.key}-rated`,
@@ -30,13 +37,6 @@ export function mapToSocialActivityEntries(
       type: 'review',
       reviewId: mediaSocial.watched.comment.id,
       author: toDisplayableName(mediaSocial.user),
-    });
-  }
-
-  if (mediaSocial.watchlisted) {
-    activities.push({
-      key: `${mediaSocial.key}-watchlisted`,
-      type: 'watchlist',
     });
   }
 

@@ -1,5 +1,7 @@
 <script lang="ts">
   import MediaReactionsBadge from "$lib/features/media-reactions/MediaReactionsBadge.svelte";
+  import RenderFor from "$lib/guards/RenderFor.svelte";
+  import WatchingNowSummaryPill from "$lib/sections/watching-now/WatchingNowSummaryPill.svelte";
   import SocialActivitiesButton from "./SocialActivitiesButton.svelte";
   import type { SummarySocialRowProps } from "./SummarySocialRowProps.ts";
 
@@ -18,6 +20,10 @@
   {/key}
 
   <SocialActivitiesButton target={{ type, slug }} {title} />
+
+  <RenderFor audience="authenticated">
+    <WatchingNowSummaryPill target={{ type, slug }} {title} />
+  </RenderFor>
   {@render extra?.()}
 </div>
 

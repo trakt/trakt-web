@@ -1,107 +1,82 @@
 <script lang="ts">
-  import Link from "$lib/components/link/Link.svelte";
-  import type { MediaSocial } from "$lib/requests/models/MediaSocial.ts";
-  import UserAvatar from "$lib/sections/lists/components/UserAvatar.svelte";
-  import { toDisplayableName } from "$lib/utils/profile/toDisplayableName.ts";
+  import ShareIcon from "$lib/components/icons/ShareIcon.svelte";
+  import * as m from "$lib/features/i18n/messages.ts";
+  import PersonRow from "$lib/sections/components/person-row/PersonRow.svelte";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
-  import SocialActivityTag from "./SocialActivityTag.svelte";
-  import { mapToSocialActivityEntries } from "./mapToSocialActivityEntries.ts";
+  import SocialActivityLine from "../SocialActivityLine.svelte";
+  import type { SocialActivityRowProps } from "./SocialActivityRowProps.ts";
 
-  const { entry }: { entry: MediaSocial } = $props();
-
-  const displayName = $derived(toDisplayableName(entry.user));
+  const { row }: SocialActivityRowProps = $props();
 
   const profileHref = $derived(
-    entry.user.slug == null
-      ? undefined
-      : UrlBuilder.profile.user(entry.user.slug),
-  );
-
-  const activities = $derived(mapToSocialActivityEntries(entry));
-
-  const ratingActivity = $derived(
-    activities.find((activity) => activity.type === "rating"),
-  );
-  const otherActivities = $derived(
-    activities.filter((activity) => activity.type !== "rating"),
+    row.user.slug == null ? undefined : UrlBuilder.profile.user(row.user.slug),
   );
 </script>
 
-<li class="trakt-social-activity-row">
-  <div class="trakt-social-activity-card-grid">
-    <UserAvatar user={entry.user} />
+<!--
+  The Social column's line, fact for fact and in the same order, with the
+  drawer's extra room spent on the time watched and a link to the review.
+  Someone who shared the title with you says so first, on a line of its own:
+  sharing the activity line pushed the score off its end.
+-->
+{#snippet activityLine()}
+  {#if row.activity}
+    <SocialActivityLine entry={row.activity} detailed />
+  {/if}
+{/snippet}
 
-    <div class="trakt-social-activity-user-copy">
-      <Link href={profileHref} color="inherit">
-        <span class="trakt-social-activity-profile-copy">
-          <p class="trakt-card-title ellipsis bold">
-            {displayName}
-          </p>
-        </span>
-      </Link>
+{#snippet sharedLine()}
+  <span class="shared-fact">
+    <span class="shared-glyph" aria-hidden="true">
+      <ShareIcon />
+    </span>
+    <span class="shared-text">{m.text_shared_with_you()}</span>
+  </span>
+{/snippet}
 
-      <div class="trakt-social-activity-pills">
-        {#each otherActivities as activity (activity.key)}
-          <SocialActivityTag {activity} />
-        {/each}
+{#snippet sharedActivityLine()}
+  <span class="shared-activity-line">{@render activityLine()}</span>
+{/snippet}
 
-        {#if ratingActivity}
-          <span class="trakt-social-activity-rating">
-            <SocialActivityTag activity={ratingActivity} />
-          </span>
-        {/if}
-      </div>
-    </div>
-  </div>
-</li>
+<PersonRow
+  user={row.user}
+  href={profileHref}
+  meta={row.isShared ? sharedLine : activityLine}
+  footer={row.isShared && row.activity ? sharedActivityLine : undefined}
+/>
 
 <style>
-  .trakt-social-activity-row {
-    padding: var(--gap-xs) var(--gap-s);
-    border-radius: var(--border-radius-m);
-
-    background: color-mix(in srgb, var(--color-foreground) 5%, transparent);
-
-    :global(.trakt-link) {
-      text-decoration: none;
-      min-width: 0;
-    }
-  }
-
-  .trakt-social-activity-card-grid {
-    display: grid;
-    grid-template-columns: var(--ni-44) minmax(0, 1fr);
-    align-items: center;
-    gap: var(--gap-s);
-    min-width: 0;
-  }
-
-  .trakt-social-activity-rating {
+  .shared-fact {
     display: inline-flex;
-    margin-inline-start: auto;
-    flex: 0 0 auto;
-  }
-
-  .trakt-social-activity-user-copy {
-    display: flex;
-    flex-direction: column;
-    gap: var(--ni-4);
-
-    min-width: 0;
-  }
-
-  .trakt-social-activity-profile-copy {
-    display: flex;
-    flex-direction: column;
-    gap: var(--ni-2);
-    min-width: 0;
-  }
-
-  .trakt-social-activity-pills {
-    display: flex;
     align-items: center;
-    justify-content: flex-start;
     gap: var(--ni-4);
-    flex-wrap: wrap;
+  }
+
+  /* Set on the spans themselves: the global sheet types every bare span. */
+  .shared-fact,
+  .shared-text {
+    font-size: inherit;
+    color: inherit;
+    white-space: nowrap;
+  }
+
+  /* Through the row, as PersonRow's own meta: Link pins its spans' colour. */
+  :global(.trakt-person-row) .shared-activity-line {
+    display: block;
+    font-size: var(--font-size-person-meta);
+    color: var(--color-text-secondary);
+  }
+
+  .shared-glyph {
+    display: inline-flex;
+    flex: none;
+
+    width: var(--ni-12);
+    height: var(--ni-12);
+
+    :global(svg) {
+      width: 100%;
+      height: 100%;
+    }
   }
 </style>

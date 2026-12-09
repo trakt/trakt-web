@@ -18163,6 +18163,22 @@
       "default": "Pros",
       "description": "Band label over what reviewers praise, in the sentiment drawer."
     },
+    "header_watching_now": {
+      "default": "Watching Now",
+      "description": "Title of the drawer and section listing people the user follows who are watching a movie or episode right now."
+    },
+    "link_label_watching_now_social": {
+      "default": "{count} people are watching {title} now. Show social activity.",
+      "description": "Accessible label for the media page pill that counts everyone watching this title right now and opens the social activity drawer.",
+      "variables": {
+        "count": {
+          "type": "number"
+        },
+        "title": {
+          "type": "string"
+        }
+      }
+    },
     "list_title_streaming_elsewhere": {
       "default": "Elsewhere",
       "description": "Title of the where-to-watch drawer group listing streaming services that carry the media in other countries than the one being viewed. Shown in caps as a small section label. Keep it short."
@@ -18179,15 +18195,6 @@
       "default": "All countries",
       "description": "Option in the where-to-watch drawer country menu that shows every country at once. Shown in caps in a small pill."
     },
-    "preview_feature_description_many_faces": {
-      "default": "On the page of an actor who has died, their photo becomes a hand of the characters they played. Tap it to fan out their career.",
-      "description": "Description of the Many Faces preview feature in the preview features list.",
-      "exclude": ["android", "ios"]
-    },
-    "preview_feature_description_people_header_masthead": {
-      "default": "Rebuilds the person page as a magazine cover, with the headshot centre stage and their birth, age, height and socials centred beneath.",
-      "description": "Description for the masthead people header preview feature."
-    },
     "preview_feature_description_poster_gradient_backdrop": {
       "default": "Swaps the artwork behind the masthead's poster for a gradient drawn from the poster's own two dominant colours - and behind a person, from the poster of the title they are best known for - so the band always matches what stands in front of it.",
       "description": "Description for the poster-colour backdrop preview feature."
@@ -18199,15 +18206,6 @@
     "preview_feature_description_summary_header_masthead": {
       "default": "Rebuilds the movie and show header as a magazine cover, with a backdrop band and centred title over a strip of credits, scores and listings.",
       "description": "Description for the masthead summary header preview feature."
-    },
-    "preview_feature_title_many_faces": {
-      "default": "The Many Faces",
-      "description": "Name of a preview feature: on the page of an actor who has died, their photo becomes a hand of the characters they played.",
-      "exclude": ["android", "ios"]
-    },
-    "preview_feature_title_people_header_masthead": {
-      "default": "Masthead person header",
-      "description": "Product feature name for the masthead people header preview feature."
     },
     "preview_feature_title_poster_gradient_backdrop": {
       "default": "Poster-colour backdrop",
@@ -18250,6 +18248,28 @@
       "default": "Releases",
       "description": "Where-to-watch slot in the Summary header action tray, shown when nothing streams in the viewer's country. Small caps label above the release date of a film that is not out yet. Keep it short.",
       "exclude": ["android", "ios"]
+    },
+    "tag_text_watching_now_live": {
+      "default": "Watching Now",
+      "description": "Tag shown on a live watch that comes from a connected media player (scrobble), and label of the media page pill that counts everyone watching right now."
+    },
+    "text_activities_count": {
+      "default": "{count} activities",
+      "description": "Lead term of the social activity column's subline: how many activities the people the viewer follows have on this title, one per person. Plural form; same word as text_social_activities.",
+      "variables": {
+        "count": {
+          "description": "Number of activities on the title."
+        }
+      }
+    },
+    "text_activities_count_one": {
+      "default": "{count} activity",
+      "description": "Singular form of text_activities_count, used when there is exactly one activity on the title.",
+      "variables": {
+        "count": {
+          "description": "Always 1."
+        }
+      }
     },
     "text_included": {
       "default": "included",
@@ -18374,6 +18394,24 @@
       "default": "The verdict",
       "description": "Band label over the sentiment analysis prose in the sentiment drawer."
     },
+    "text_shared_with_you_others": {
+      "default": "{count} others shared this with you",
+      "description": "Last row of the people who shared a movie, show, or episode with you, counting the ones not listed by name. Plural form.",
+      "variables": {
+        "count": {
+          "description": "Number of people not listed by name."
+        }
+      }
+    },
+    "text_shared_with_you_others_one": {
+      "default": "{count} other person shared this with you",
+      "description": "Singular form of text_shared_with_you_others, used when exactly one person is not listed by name.",
+      "variables": {
+        "count": {
+          "description": "Always 1."
+        }
+      }
+    },
     "text_signal_from_ratings": {
       "default": "From your ratings",
       "description": "Quiet line under the match row title in the Insights column: the match is based on the viewer's own ratings."
@@ -18473,6 +18511,49 @@
     "text_signal_sentiment_analysis": {
       "default": "Sentiment analysis",
       "description": "Quiet line under the community verdict on an Insights tile: the verdict comes from an analysis of viewers' reviews."
+    },
+    "text_social_average_rating": {
+      "default": "avg",
+      "description": "Short label before the average star rating the followed people gave the title, shown right-aligned in the phone Social summary line, e.g. 'avg 3.8'. Keep it to one short word."
+    },
+    "text_social_friends_count_one": {
+      "default": "{count} friend",
+      "description": "Bold lead of the phone Social summary line, exactly one followed person who watched the title. Followed by text_social_friends_watched.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
+    "text_social_friends_count_other": {
+      "default": "{count} friends",
+      "description": "Bold lead of the phone Social summary line: how many followed people watched the title. Followed by text_social_friends_watched.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
+    "text_social_friends_watched": {
+      "default": "watched",
+      "description": "Tail of the phone Social summary line after the bold friend count, e.g. '3 friends watched'."
+    },
+    "text_social_more_count": {
+      "default": "+{count} more",
+      "description": "Last card of the phone Social scroller, opening the full list: how many more followed people have activity on the title.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
+    "text_social_not_rated": {
+      "default": "Not rated",
+      "description": "Under a friend's card in the phone Social scroller when they watched the title but did not rate it. Keep it short."
+    },
+    "text_social_watching_status": {
+      "default": "Watching",
+      "description": "Live status under a friend's card in the phone Social scroller when they are watching the title right now. One word, preceded by a red dot."
     },
     "text_streaming_plan_count": {
       "default": "{count} plans",
