@@ -3333,6 +3333,10 @@
         }
       }
     },
+    "text_view_all": {
+      "default": "View All",
+      "description": "Text for the link at the end of a section header that opens every item in that section."
+    },
     "text_ratings_no_data": {
       "default": "No ratings yet.",
       "description": "Empty-state text shown in the ratings breakdown drawer when no rating data is available for the title."
