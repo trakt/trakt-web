@@ -30,7 +30,7 @@
 
     padding: var(--ni-6) var(--ni-14);
     border: var(--ni-1) solid var(--deck-card-line);
-    border-radius: var(--border-radius-xxl);
+    border-radius: var(--border-radius-xl);
     color: var(--deck-card-muted);
 
     &::before {

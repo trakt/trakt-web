@@ -266,7 +266,7 @@
     align-items: center;
     gap: var(--gap-xs);
     padding: var(--ni-10) var(--ni-18);
-    border-radius: var(--border-radius-xxl);
+    border-radius: var(--border-radius-xl);
     border: var(--ni-1) solid
       color-mix(in srgb, var(--shade-10) 16%, transparent);
     background: color-mix(in srgb, var(--shade-940) 60%, transparent);

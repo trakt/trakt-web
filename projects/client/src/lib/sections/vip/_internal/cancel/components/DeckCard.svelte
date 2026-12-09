@@ -79,7 +79,7 @@
     row-gap: var(--ni-28);
 
     padding: var(--ni-72) var(--ni-64) var(--ni-56);
-    border-radius: var(--border-radius-xxl);
+    border-radius: var(--border-radius-xl);
 
     @include vip-glow-card;
     color: var(--deck-card-ink);
@@ -123,7 +123,7 @@
       row-gap: var(--ni-18);
 
       padding: var(--ni-64) var(--ni-22) var(--ni-22);
-      border-radius: var(--border-radius-xl);
+      border-radius: var(--border-radius-l);
 
       transform: translateY(calc(var(--deck-position) * var(--ni-10)))
         scale(calc(1 - var(--deck-position) * 0.04));
@@ -175,7 +175,7 @@
     .step-pip {
       width: var(--ni-32);
       height: var(--ni-4);
-      border-radius: var(--border-radius-xxl);
+      border-radius: var(--border-radius-xl);
       background: var(--deck-card-line);
       transition: background var(--transition-duration-short);
 

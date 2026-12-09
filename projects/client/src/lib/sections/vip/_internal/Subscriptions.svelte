@@ -68,7 +68,7 @@
       isEmphasized={requestedPlan === "two_years"}
       offer={dealOffer}
     />
-    <p class="trakt-vip-plans-divider small secondary uppercase">
+    <p class="trakt-vip-plans-divider label secondary">
       {m.text_vip_deal_or_standard_plan()}
     </p>
   {/if}
@@ -132,7 +132,6 @@
     gap: var(--gap-s);
 
     margin-top: var(--ni-28);
-    letter-spacing: 0.08em;
 
     &::before,
     &::after {

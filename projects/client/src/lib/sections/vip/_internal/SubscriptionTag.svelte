@@ -25,7 +25,7 @@
     white-space: nowrap;
 
     :global(.trakt-text-tag) {
-      border-radius: var(--border-radius-xxl);
+      border-radius: var(--border-radius-xl);
       padding: var(--ni-4) var(--ni-12);
     }
 

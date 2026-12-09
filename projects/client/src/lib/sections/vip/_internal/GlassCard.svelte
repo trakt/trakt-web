@@ -22,7 +22,7 @@
 
     border: var(--ni-1) solid
       color-mix(in srgb, var(--shade-10) 15%, transparent);
-    border-radius: var(--border-radius-xl);
+    border-radius: var(--border-radius-l);
 
     box-shadow: var(--shadow-base);
 

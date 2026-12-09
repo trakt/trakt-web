@@ -77,7 +77,7 @@
 
     margin-block-start: var(--ni-28);
     padding: var(--ni-24);
-    border-radius: var(--border-radius-xl);
+    border-radius: var(--border-radius-l);
 
     @include vip-glow-card;
     border-color: var(--color-vip-border-accent);

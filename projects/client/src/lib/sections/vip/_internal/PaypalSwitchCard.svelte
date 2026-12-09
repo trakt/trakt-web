@@ -63,7 +63,7 @@
     @include vip-glow-card;
 
     border: var(--ni-1) solid var(--color-vip-border-accent);
-    border-radius: var(--border-radius-xxl);
+    border-radius: var(--border-radius-xl);
 
     padding: var(--ni-24);
     box-sizing: border-box;
