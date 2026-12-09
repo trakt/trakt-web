@@ -10,7 +10,7 @@ export type MediaListProps<T, M> = {
   title?: string;
   type: M;
   item: Snippet<[T]>;
-  ctaItem?: Snippet;
+  ctaItem?: Snippet<[T[]]>;
   useList: LimitStore<T, M>;
   actions?: Snippet<[T[], M]>;
   empty?: Snippet;
@@ -23,9 +23,10 @@ export type MediaListProps<T, M> = {
 
 export type DrilledMediaListProps<T, M> = Omit<
   MediaListProps<T, M>,
-  'useList' | 'actions' | 'id' | 'contentKey'
+  'useList' | 'actions' | 'id' | 'contentKey' | 'ctaItem'
 > & {
   id: string;
+  ctaItem?: Snippet;
   useList: PaginatableStore<T, M>;
   actions?: Snippet<[]>;
   listActions?: Snippet;

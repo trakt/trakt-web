@@ -8,6 +8,7 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import type { FilterParams } from "$lib/requests/models/FilterParams";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
+  import CalendarPeekStack from "./components/cta/CalendarPeekStack.svelte";
   import CtaItem from "./components/cta/CtaItem.svelte";
   import EpisodeTypeMetaInfo from "./components/EpisodeTypeMetaInfo.svelte";
   import DrillableMediaList from "./drilldown/DrillableMediaList.svelte";
@@ -55,8 +56,8 @@
     <EpisodeTypeToggles />
   {/snippet}
 
-  {#snippet ctaItem()}
-    <CtaItem {cta} variant="card" />
+  {#snippet ctaItem(entries)}
+    <CalendarPeekStack {cta} {entries} />
   {/snippet}
 
   {#snippet empty()}

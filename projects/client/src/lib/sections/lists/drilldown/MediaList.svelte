@@ -88,7 +88,7 @@
 
   {#snippet ctaItem()}
     {#if !$hasActiveFilter}
-      {@render externalCtaItem?.()}
+      {@render externalCtaItem?.($list)}
     {/if}
   {/snippet}
 </SectionList>

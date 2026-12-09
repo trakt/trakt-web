@@ -18309,6 +18309,26 @@
       "default": "Start curating your personal movie queue.",
       "description": "Supporting line of the empty Watchlist banner when it only covers movies."
     },
+    "header_cta_peek_timeline": {
+      "default": "See full timeline",
+      "description": "Title under the stacked preview tile at the end of a short Calendar row on the home page. The tile opens the full calendar."
+    },
+    "tag_text_cta_peek_more": {
+      "default": "+{count} more",
+      "description": "Tag on the Calendar preview tile counting the upcoming releases beyond the three shown in its stack. {count} is a number."
+    },
+    "text_cta_peek_timeline": {
+      "default": "Every upcoming episode",
+      "description": "Subtitle under the Calendar preview tile when the calendar shows only shows."
+    },
+    "text_cta_peek_timeline_media": {
+      "default": "Every upcoming episode and movie",
+      "description": "Subtitle under the Calendar preview tile when the calendar shows both shows and movies."
+    },
+    "text_cta_peek_timeline_movies": {
+      "default": "Every upcoming movie",
+      "description": "Subtitle under the Calendar preview tile when the calendar shows only movies."
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."
