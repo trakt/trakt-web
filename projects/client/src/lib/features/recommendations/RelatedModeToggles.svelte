@@ -1,6 +1,6 @@
 <script lang="ts">
   import FingerprintIcon from "$lib/components/icons/FingerprintIcon.svelte";
-  import RecentIcon from "$lib/components/icons/RecentIcon.svelte";
+  import GlobeOutlineIcon from "$lib/components/icons/GlobeOutlineIcon.svelte";
   import Toggler from "$lib/components/toggles/Toggler.svelte";
   import { useRelatedMode } from "./useRelatedMode";
 
@@ -17,7 +17,7 @@
 {/snippet}
 
 {#snippet standardIcon()}
-  <RecentIcon />
+  <GlobeOutlineIcon />
 {/snippet}
 
 {#if $isAvailable}
