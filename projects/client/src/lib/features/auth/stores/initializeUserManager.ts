@@ -6,6 +6,7 @@ import { type User, UserManager } from 'oidc-client-ts';
 import { BehaviorSubject, of } from 'rxjs';
 import { onMount } from 'svelte';
 import { writeAuthMarker } from '../authMarker.ts';
+import { createDiscoveryCache } from '../createDiscoveryCache.ts';
 import { createSilentRenewGuard } from '../createSilentRenewGuard.ts';
 import { deriveStandardAuthority } from '../deriveStandardAuthority.ts';
 import { getOidcConfig } from '../getOidcConfig.ts';
@@ -57,7 +58,26 @@ export function initializeUserManager({
       toAuthority: resolveOidcAuthority(),
     });
 
-    const manager = new UserManager(getOidcConfig());
+    const discoveryCache = createDiscoveryCache({
+      store: safeLocalStorage,
+      authority: resolveOidcAuthority(),
+      now: () => Date.now(),
+    });
+    const cachedDiscovery = discoveryCache.read();
+
+    const manager = new UserManager({
+      ...getOidcConfig(),
+      metadata: cachedDiscovery ?? undefined,
+    });
+
+    const cacheDiscovery = () => {
+      if (cachedDiscovery) return;
+
+      manager.metadataService
+        .getMetadata()
+        .then(discoveryCache.write)
+        .catch(NOOP_FN);
+    };
 
     let retryHandle: ReturnType<typeof setTimeout> | null = null;
 
@@ -227,6 +247,7 @@ export function initializeUserManager({
     const disposeUserUnloaded = manager.events.addUserUnloaded(() =>
       handleUserEvent(null),
     );
+    const disposeDiscoveryCache = manager.events.addUserLoaded(cacheDiscovery);
 
     manager.getUser().then(initializeUser);
 
@@ -247,6 +268,7 @@ export function initializeUserManager({
       disposeExpired();
       disposeUserLoaded();
       disposeUserUnloaded();
+      disposeDiscoveryCache();
       globalThis.window.removeEventListener('focus', renewIfLapsed);
       globalThis.window.removeEventListener('online', renewOnReconnect);
       globalThis.document.removeEventListener(
