@@ -26,10 +26,10 @@
       : m.link_label_get_vip(),
   );
 
-  const { trackClick, trackImpression } = useVipUpsell(() => upsellSource);
+  const { trackClick } = useVipUpsell(() => upsellSource);
 </script>
 
-<trakt-get-vip-link use:trackImpression>
+<trakt-get-vip-link>
   <Link
     href={UrlBuilder.vip(upsellSource, $offer?.plan.duration)}
     {label}
