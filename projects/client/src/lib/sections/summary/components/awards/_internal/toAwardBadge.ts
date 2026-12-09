@@ -1,24 +1,14 @@
-import type { AwardCeremonyKey } from '$lib/requests/models/AwardCeremonyKey.ts';
 import type { AwardBadge } from './models/AwardBadge.ts';
 import type { AwardGroup } from './models/AwardGroup.ts';
 import type { AwardTally } from './models/AwardTally.ts';
 import { toAwardTally } from './toAwardTally.ts';
-
-const WIN_PRIORITY: ReadonlyArray<AwardCeremonyKey> = [
-  'oscars',
-  'cannes',
-  'venice',
-  'berlin',
-  'golden-globes',
-  'emmys',
-  'emmys-creative-arts',
-  'other',
-];
+import { toWinRank } from './toWinRank.ts';
 
 function findWinner(groups: ReadonlyArray<AwardGroup>) {
-  return WIN_PRIORITY.map((key) => groups.find((group) => group.key === key))
-    .filter((group) => group != null)
-    .find((group) => group.wins > 0);
+  return groups
+    .filter((group) => group.wins > 0)
+    .toSorted((a, b) => toWinRank(a.key) - toWinRank(b.key))
+    .at(0);
 }
 
 function toPendingTally(group: AwardGroup): AwardTally {

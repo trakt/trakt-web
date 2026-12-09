@@ -6,13 +6,20 @@
   const {
     won,
     variant = "cover",
-  }: { won: boolean | null; variant?: "cover" | "inline" } = $props();
+    label,
+  }: {
+    won: boolean | null;
+    variant?: "cover" | "inline";
+    /** Names the award instead of the outcome, e.g. "Oscar" for a winner. */
+    label?: string;
+  } = $props();
 
   const state = $derived(
     won === true ? "won" : won === null ? "pending" : "nominee",
   );
 
   const text = $derived.by(() => {
+    if (label) return label;
     switch (state) {
       case "won":
         return m.tag_text_award_won();

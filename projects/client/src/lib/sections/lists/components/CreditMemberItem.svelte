@@ -13,6 +13,8 @@
   import type { ExtendedMediaStoreProps } from "$lib/models/MediaStoreProps.ts";
   import type { ExtendedMediaType } from "$lib/requests/models/ExtendedMediaType";
   import type { CreditMember } from "$lib/sections/lists/models/CreditMember";
+  import type { PersonAwardWin } from "$lib/sections/summary/components/awards/models/PersonAwardWin.ts";
+  import PersonAwardTag from "$lib/sections/summary/components/awards/PersonAwardTag.svelte";
   import { PORTRAIT_CONTEXT_PARAM } from "$lib/sections/summary/constants.ts";
   import { PLACEHOLDERS } from "$lib/utils/assets";
   import { toInitials } from "$lib/utils/string/toInitials.ts";
@@ -26,6 +28,7 @@
     // already sits on a surface.
     variant?: "card" | "row";
     spoiler?: ExtendedMediaStoreProps;
+    awardWin?: PersonAwardWin;
   };
 
   const {
@@ -33,6 +36,7 @@
     type,
     variant = "card",
     spoiler,
+    awardWin,
   }: CreditMemberItemProps = $props();
   const maxDescriptionItems = 1;
   const { isSpoilerHidden } = $derived(useCreditSpoiler(spoiler));
@@ -84,8 +88,11 @@
 {/snippet}
 
 {#snippet tags()}
-  {#if episodeCount != null}
+  {#if episodeCount != null || awardWin}
     <div class="credit-member-tags">
+      {#if awardWin}
+        <PersonAwardTag win={awardWin} variant="inline" />
+      {/if}
       {#if episodeCount != null}
         <SpoilerBlur {isSpoilerHidden}>
           <EpisodeCountTag

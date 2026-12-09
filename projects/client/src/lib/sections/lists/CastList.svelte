@@ -5,6 +5,7 @@
   import type { ExtendedMediaType } from "$lib/requests/models/ExtendedMediaType";
   import type { CastMember } from "$lib/requests/models/MediaCrew";
   import { SummaryDrawers } from "$lib/sections/summary/SummaryDrawers.ts";
+  import { usePersonAwardWins } from "$lib/sections/summary/components/awards/usePersonAwardWins.ts";
   import { summaryDrawerNavigation } from "$lib/sections/summary/summaryDrawerNavigation.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
   import CastFaceToggle from "./components/CastFaceToggle.svelte";
@@ -25,6 +26,11 @@
 
   const { buildDrawerLink } = summaryDrawerNavigation();
   const castDrawerLink = $derived(buildDrawerLink(SummaryDrawers.Cast));
+
+  /* Winners wear their award on the headshot; episodes have no awards. */
+  const awardWins = usePersonAwardWins(
+    fromRune(() => (type === "episode" ? null : { type, slug })),
+  );
 
   /* Titles without renders keep the real photos and lose the toggle. */
   const hasRenders = useHasCharacterRenders(fromRune(() => cast));
@@ -63,6 +69,7 @@
       {castMember}
       {type}
       {spoiler}
+      awardWin={$awardWins.get(castMember.key)}
       flipDelayMs={flipDelays.get(castMember.key)}
     />
   {/snippet}

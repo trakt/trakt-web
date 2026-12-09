@@ -12,6 +12,8 @@
   import type { ExtendedMediaStoreProps } from "$lib/models/MediaStoreProps.ts";
   import type { ExtendedMediaType } from "$lib/requests/models/ExtendedMediaType";
   import type { CastMember } from "$lib/requests/models/MediaCrew";
+  import type { PersonAwardWin } from "$lib/sections/summary/components/awards/models/PersonAwardWin.ts";
+  import PersonAwardTag from "$lib/sections/summary/components/awards/PersonAwardTag.svelte";
   import { useCastFace } from "$lib/sections/lists/stores/useCastFace.ts";
   import { PORTRAIT_CONTEXT_PARAM } from "$lib/sections/summary/constants.ts";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
@@ -20,6 +22,7 @@
     castMember: CastMember;
     type: ExtendedMediaType;
     spoiler?: ExtendedMediaStoreProps;
+    awardWin?: PersonAwardWin;
     /** How long this card waits before it turns, so a swap ripples along. */
     flipDelayMs?: number;
   };
@@ -28,6 +31,7 @@
     castMember,
     type,
     spoiler,
+    awardWin,
     flipDelayMs = 0,
   }: CastMemberCardProps = $props();
 
@@ -61,15 +65,20 @@
 {/snippet}
 
 {#snippet tag()}
-  {#if type === "show" && castMember.episodeCount}
-    <SpoilerBlur {isSpoilerHidden} focusable={false}>
-      <EpisodeCountTag
-        count={castMember.episodeCount}
-        i18n={TagIntlProvider}
-        type="tag"
-      />
-    </SpoilerBlur>
-  {/if}
+  <div class="cast-cover-tags">
+    {#if awardWin}
+      <PersonAwardTag win={awardWin} />
+    {/if}
+    {#if type === "show" && castMember.episodeCount}
+      <SpoilerBlur {isSpoilerHidden} focusable={false}>
+        <EpisodeCountTag
+          count={castMember.episodeCount}
+          i18n={TagIntlProvider}
+          type="tag"
+        />
+      </SpoilerBlur>
+    {/if}
+  </div>
 {/snippet}
 
 <div class="trakt-cast-member-item">
@@ -122,6 +131,13 @@
 
   .cast-cover-flip {
     --border-radius-flip-card: var(--border-radius-m);
+  }
+
+  /* An award and the episode count share the cover's tag corner. */
+  .cast-cover-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-micro);
   }
 
   .trakt-cast-name {

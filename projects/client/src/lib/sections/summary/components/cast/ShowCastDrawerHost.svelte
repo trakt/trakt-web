@@ -28,5 +28,6 @@
   type="show"
   {spoiler}
   isLoading={toLoadingState($people)}
+  awardsTarget={{ type: "show", slug }}
   {onClose}
 />

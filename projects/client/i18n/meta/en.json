@@ -1909,6 +1909,10 @@
       "default": "Supporting Cast",
       "description": "Header for the guest or supporting cast group in the people drawer. This should be as short and concise as possible."
     },
+    "header_award_winners": {
+      "default": "Award Winners",
+      "description": "Header for a group in the people drawer listing people who won an award for this title but are not in its cast or crew list (e.g. a film's songwriters). This should be as short and concise as possible."
+    },
     "text_person_count": {
       "default": "{count} person",
       "description": "Text for a single person count.",

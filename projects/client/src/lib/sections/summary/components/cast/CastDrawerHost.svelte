@@ -16,6 +16,9 @@
   import type { CreditsType } from "$lib/sections/summary/models/CreditsType.ts";
   import { fade } from "svelte/transition";
   import DrawerCreditListSkeleton from "$lib/sections/summary/components/_internal/DrawerCreditListSkeleton.svelte";
+  import type { AwardsTarget } from "$lib/sections/summary/components/awards/models/AwardsTarget.ts";
+  import { usePersonAwardWins } from "$lib/sections/summary/components/awards/usePersonAwardWins.ts";
+  import { toAwardWinnerGroup } from "$lib/sections/summary/components/toAwardWinnerGroup.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
   import CastFaceToggle from "$lib/sections/lists/components/CastFaceToggle.svelte";
   import { useHasCharacterRenders } from "$lib/sections/lists/stores/useHasCharacterRenders.ts";
@@ -27,12 +30,15 @@
     type,
     spoiler,
     isLoading = false,
+    awardsTarget = null,
   }: {
     crew: MediaCrew;
     type: ExtendedMediaType;
     spoiler?: ExtendedMediaStoreProps;
     onClose: () => void;
     isLoading?: boolean;
+    /** The title whose winners get marked, and listed when uncredited. */
+    awardsTarget?: AwardsTarget | null;
   } = $props();
 
   const { face } = useCastFace();
@@ -51,6 +57,8 @@
       : crew,
   );
 
+  const awardWins = usePersonAwardWins(fromRune(() => awardsTarget));
+
   let isOpen = $state(false);
   let searchTerm = $state("");
   let creditsType = $state<CreditsType>("main");
@@ -58,9 +66,11 @@
   const normalizedSearchTerm = $derived(searchTerm.trim().toLocaleLowerCase());
   const isSearching = $derived(normalizedSearchTerm.length > 0);
 
-  const creditGroups = $derived(
-    toCreditGroups({ crew: faceCrew, type, face: $face }),
-  );
+  const creditGroups = $derived.by(() => {
+    const groups = toCreditGroups({ crew: faceCrew, type, face: $face });
+    const winners = toAwardWinnerGroup({ groups, awardWins: $awardWins });
+    return winners ? [...groups, winners] : groups;
+  });
   const activeCreditsType = $derived(
     toActiveCreditsType({ groups: creditGroups, creditsType }),
   );
@@ -133,7 +143,12 @@
                 aria-labelledby={toCreditGroupHeaderId(group)}
               >
                 {#each group.members as item (toCreditMemberKey(item))}
-                  <CreditMemberItem member={item} {type} {spoiler} />
+                  <CreditMemberItem
+                    member={item}
+                    {type}
+                    {spoiler}
+                    awardWin={$awardWins.get(item.key)}
+                  />
                 {/each}
               </div>
             </section>

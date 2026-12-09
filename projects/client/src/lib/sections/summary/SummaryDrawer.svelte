@@ -213,6 +213,9 @@
       spoiler={details.type === "episode"
         ? { type: "episode", media: details.episode, show: details.show }
         : undefined}
+      awardsTarget={details.type === "movie"
+        ? { type: "movie", slug: mediaSlug }
+        : null}
       onClose={close}
     />
   {/if}
