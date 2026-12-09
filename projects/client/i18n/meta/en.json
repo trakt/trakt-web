@@ -13824,6 +13824,46 @@
       "default": "8 films with a killer sea creature, up from 2 last year. Sharks, an orca, a kraken and a very angry hippo.",
       "description": "Year in Review 2026 report, \"Meanwhile, on Trakt\" chapter (picks that are the same for every viewer): one-line caption under the killer sea creature trend."
     },
+    "yir_2026_report_taste_title": {
+      "default": "Where you out-scored Trakt",
+      "description": "Year in Review report: title of the hot takes tile"
+    },
+    "yir_2026_report_taste_coldest": {
+      "default": "Coldest take",
+      "description": "Year in Review hot takes: flag above the one title the owner rated furthest below Trakt"
+    },
+    "yir_2026_report_taste_row": {
+      "default": "{yours} vs {trakt} · {diff}",
+      "description": "Year in Review hot takes: per-row label; yours is the owner's rating, trakt the community rating, diff the signed gap (e.g. +2.1)"
+    },
+    "yir_2026_report_taste_you": {
+      "default": "You",
+      "description": "Year in Review hot takes: legend entry for the owner's rating dot"
+    },
+    "yir_2026_report_taste_trakt": {
+      "default": "Trakt",
+      "description": "Year in Review hot takes: legend entry for the community rating dot"
+    },
+    "yir_2026_report_taste_points": {
+      "default": "points",
+      "description": "Year in Review hot takes: plural unit for a rating gap"
+    },
+    "yir_2026_report_taste_kicker": {
+      "default": "Hot takes",
+      "description": "Year in Review report: kicker of the tile comparing the owner's ratings with Trakt's community ratings"
+    },
+    "yir_2026_report_taste_point": {
+      "default": "point",
+      "description": "Year in Review hot takes: singular unit for a rating gap (used when the value is exactly 1)"
+    },
+    "yir_2026_report_taste_cooler": {
+      "default": "Across your top-rated titles of the year, you ran {points} cooler than Trakt",
+      "description": "Year in Review hot takes: summary line when the owner rates lower on average; points is a number plus unit"
+    },
+    "yir_2026_report_taste_hotter": {
+      "default": "Across your top-rated titles of the year, you ran {points} hotter than Trakt",
+      "description": "Year in Review hot takes: summary line when the owner rates higher on average; points is a number plus unit, e.g. '1.4 points'"
+    },
     "preview_feature_title_vip_veteran": {
       "default": "VIP veteran status",
       "description": "Product feature name for the preview feature that marks members who have kept VIP without a break for years."
