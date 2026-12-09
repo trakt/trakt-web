@@ -19201,6 +19201,10 @@
       },
       "exclude": ["android", "ios"]
     },
+    "text_show_less": {
+      "default": "Show Less",
+      "description": "Text for the action at the end of a section header that folds an expanded section back to its single row."
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."

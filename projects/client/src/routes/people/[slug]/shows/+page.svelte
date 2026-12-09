@@ -1,46 +1,27 @@
 <script lang="ts">
-  import * as m from "$lib/features/i18n/messages";
-  import TraktPage from "$lib/sections/layout/TraktPage.svelte";
-  import CreditsPaginatedList from "$lib/sections/lists/CreditsPaginatedList.svelte";
-  import CreditsPositionDropdown from "$lib/sections/lists/components/CreditsPositionDropdown.svelte";
-  import { useCreditsPositionSelector } from "$lib/sections/lists/stores/useCreditsPositionSelector";
-  import NavbarStateSetter from "$lib/sections/navbar/NavbarStateSetter.svelte";
-  import { DEFAULT_SHARE_COVER } from "$lib/utils/assets";
-  import { fromRune } from "$lib/utils/store/fromRune.svelte";
-  import { usePerson } from "../usePerson";
+  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag";
+  import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
+  import PersonCreditsDrilldown from "../PersonCreditsDrilldown.svelte";
+  import PersonCreditsRedirect from "$lib/sections/lists/PersonCreditsRedirect.svelte";
   import type { PageProps } from "./$types";
 
   const { params }: PageProps = $props();
-
-  const slug$ = fromRune(() => params.slug);
-  const { person, isLoading } = usePerson(slug$);
-
-  const { allPositions, selectedPosition, buildPositionHref } =
-    useCreditsPositionSelector({ slug$, type: "show" });
-
-  const title = $derived.by(() => {
-    if ($isLoading || !$person) return m.list_title_show_credits();
-
-    return `${$person.name} - ${m.list_title_show_credits()}`;
-  });
 </script>
 
-{#snippet headerActions()}
-  <CreditsPositionDropdown
-    selectedPosition={$selectedPosition}
-    allPositions={$allPositions}
-    {buildPositionHref}
-  />
+{#snippet legacy()}
+  <PersonCreditsDrilldown slug={params.slug} type="show" />
 {/snippet}
 
-<TraktPage audience="all" {title} image={DEFAULT_SHARE_COVER}>
-  <NavbarStateSetter
-    hasFilters
-    header={{
-      title,
-      actions: headerActions,
-    }}
-  />
+<RenderForFeature flag={FeatureFlag.SeeAll3} audience="director">
+  {#snippet enabled()}
+    <RenderForFeature flag={FeatureFlag.PeopleHeaderMasthead} audience="director">
+      {#snippet enabled()}
+        <PersonCreditsRedirect slug={params.slug} type="show" />
+      {/snippet}
 
-  <CreditsPaginatedList slug={params.slug} type="show" />
-</TraktPage>
+      {@render legacy()}
+    </RenderForFeature>
+  {/snippet}
+
+  {@render legacy()}
+</RenderForFeature>

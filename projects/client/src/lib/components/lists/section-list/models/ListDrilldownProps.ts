@@ -4,6 +4,7 @@ type DrilldownSharedProps = {
   label: string;
   source: DrilldownSource;
   mode?: 'default' | 'always' | 'disabled';
+  isExpanded?: boolean;
 };
 
 type DrilldownLinkProps = DrilldownSharedProps & {

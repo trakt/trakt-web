@@ -109,9 +109,9 @@
           <ListDrilldownAction drilldown={viewAll} {disabled}>
             <span class="view-all-pill">
               <span class="view-all-text">
-                {m.text_view_all()}
+                {viewAll.isExpanded ? m.text_show_less() : m.text_view_all()}
               </span>
-              <span class="view-all-caret">
+              <span class="view-all-caret" data-expanded={viewAll.isExpanded}>
                 <CaretRightIcon />
               </span>
             </span>
@@ -363,6 +363,10 @@
 
     .view-all-caret {
       display: inline-flex;
+
+      &[data-expanded="true"] {
+        transform: rotate(-90deg);
+      }
     }
 
     @include for-mouse {
