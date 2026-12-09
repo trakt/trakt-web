@@ -2,9 +2,10 @@ import { BehaviorSubject } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useShare } from './useShare.ts';
 
-const { user, track } = vi.hoisted(() => ({
+const { user, track, notify } = vi.hoisted(() => ({
   user: { current: null as unknown },
   track: vi.fn(),
+  notify: vi.fn(),
 }));
 
 vi.mock('$app/environment', () => ({ browser: true }));
@@ -13,6 +14,9 @@ vi.mock('$lib/features/auth/stores/useUser.ts', () => ({
 }));
 vi.mock('$lib/features/analytics/useTrack.ts', () => ({
   useTrack: () => ({ track }),
+}));
+vi.mock('$lib/features/action-toast/useActionToast.ts', () => ({
+  useActionToast: () => ({ notify }),
 }));
 
 const shareData = {
@@ -93,5 +97,56 @@ describe('useShare', () => {
     await useShare({ id: 'summary', type: 'movie' }).share(shareData);
 
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  describe('without a share sheet', () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+
+    beforeEach(() => {
+      vi.stubGlobal('navigator', { clipboard: { writeText } });
+    });
+
+    it('should copy the stamped link and confirm it', async () => {
+      user.current = new BehaviorSubject({ shareCode: 'Xk3mPq2Bf9aQ' });
+
+      await useShare({ id: 'card-menu', type: 'movie' }).share(shareData);
+
+      expect(writeText).toHaveBeenCalledWith(
+        'https://app.trakt.tv/movies/the-matrix-1999?share=Xk3mPq2Bf9aQ',
+      );
+      expect(notify).toHaveBeenCalledWith({
+        message: expect.any(String),
+      });
+      expect(track).toHaveBeenCalledOnce();
+    });
+
+    it('should copy an absolute link for a relative url', async () => {
+      user.current = new BehaviorSubject(undefined);
+
+      await useShare({ id: 'card-menu', type: 'movie' }).share({
+        title: 'The Matrix',
+        url: '/movies/the-matrix-1999',
+      });
+
+      expect(writeText).toHaveBeenCalledWith(
+        `${window.location.origin}/movies/the-matrix-1999?share=true`,
+      );
+    });
+
+    it('should report a failed copy without tracking it', async () => {
+      user.current = new BehaviorSubject(undefined);
+      writeText.mockRejectedValueOnce(new Error('denied'));
+
+      await useShare({ id: 'card-menu', type: 'movie' }).share(shareData);
+
+      expect(notify).toHaveBeenCalledWith(
+        expect.objectContaining({ variant: 'error' }),
+      );
+      expect(track).not.toHaveBeenCalled();
+    });
+
+    it('should still offer sharing', () => {
+      expect(useShare({ id: 'card-menu' }).canShare(shareData)).toBe(true);
+    });
   });
 });

@@ -18192,6 +18192,14 @@
         }
       }
     },
+    "action_toast_link_copied": {
+      "default": "Link copied",
+      "description": "Confirmation toast shown after the Share button copies a link, in browsers that have no system share sheet."
+    },
+    "action_toast_link_copy_failed": {
+      "default": "Couldn't copy the link. Please try again.",
+      "description": "Error toast shown when the Share button fails to copy a link to the clipboard."
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."

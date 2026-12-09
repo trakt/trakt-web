@@ -16,6 +16,7 @@
     urlOverride?: string;
     image?: string;
     style?: "action" | "dropdown-item";
+    size?: "small" | "normal";
     source: DrilldownSource;
   };
 
@@ -25,6 +26,7 @@
     image,
     source,
     style = "action",
+    size = "normal",
   }: ShareButtonProps = $props();
 
   const data = $derived({
@@ -38,11 +40,8 @@
   const hasShareSheet = $derived(
     $isSocialHubActive && toSendablePath(data.url) != null,
   );
-  const isShareable = $derived(
-    hasShareSheet ||
-      (browser && !!navigator.canShare && navigator.canShare(data)),
-  );
-  const { share: shareFn } = $derived(useShare(source));
+  const { share: shareFn, canShare } = $derived(useShare(source));
+  const isShareable = $derived(hasShareSheet || (browser && canShare(data)));
   const share = $derived(() =>
     hasShareSheet
       ? openShareSheet({ ...data, image, source })
@@ -55,6 +54,7 @@
     <ActionButton
       label={m.button_label_share({ title })}
       style="ghost"
+      {size}
       onclick={share}
     >
       <ShareIcon />

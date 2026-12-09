@@ -1,9 +1,11 @@
 import { browser } from '$app/environment';
 import { take } from 'rxjs';
+import { useActionToast } from '$lib/features/action-toast/useActionToast.ts';
 import { AnalyticsEvent } from '$lib/features/analytics/events/AnalyticsEvent.ts';
 import { useTrack } from '$lib/features/analytics/useTrack.ts';
 import { useUser } from '$lib/features/auth/stores/useUser.ts';
 import type { ShareApp } from './models/ShareApp.ts';
+import { m } from '$lib/features/i18n/messages.ts';
 import type { DrilldownSource } from '$lib/sections/lists/components/models/DrilldownSource.ts';
 import { toShareUrl } from '$lib/utils/url/toShareUrl.ts';
 import { toTelegramShareUrl } from '$lib/utils/url/toTelegramShareUrl.ts';
@@ -29,6 +31,21 @@ const AppShareUrls: Readonly<
   whatsapp: toWhatsAppShareUrl,
   telegram: toTelegramShareUrl,
 };
+function toAbsoluteUrl(url: string) {
+  if (!browser || !url) {
+    return url;
+  }
+
+  return new URL(url, window.location.origin).toString();
+}
+
+function canUseShareSheet(data: Omit<ShareData, 'image'>) {
+  return browser && Boolean(navigator.canShare) && navigator.canShare(data);
+}
+
+function canCopyLink() {
+  return browser && Boolean(navigator.clipboard?.writeText);
+}
 
 const IgnoredShareErrors: ReadonlySet<string> = new Set([
   // User dismissed the share sheet.
@@ -40,6 +57,7 @@ const IgnoredShareErrors: ReadonlySet<string> = new Set([
 export function useShare(source: DrilldownSource) {
   const { track } = useTrack(AnalyticsEvent.Share);
   const { user } = useUser();
+  const { notify } = useActionToast();
 
   // navigator.share needs the tap's transient activation, so the code is read
   // synchronously from the already-loaded settings instead of awaited.
@@ -54,14 +72,26 @@ export function useShare(source: DrilldownSource) {
   const toLink = (url: string) =>
     toShareUrl({ url, shareCode: currentShareCode() });
 
+  const copyLink = async (url: string) => {
+    try {
+      await navigator.clipboard.writeText(url);
+      notify({ message: m.action_toast_link_copied() });
+      track({ source: source.id, type: source.type });
+    } catch {
+      notify({ message: m.action_toast_link_copy_failed(), variant: 'error' });
+    }
+  };
+
   const share = async ({ image, ...data }: ShareData) => {
     const shareData = {
       ...data,
-      url: toLink(data.url),
+      url: toLink(toAbsoluteUrl(data.url)),
     };
-    const isShareable =
-      browser && Boolean(navigator.canShare) && navigator.canShare(shareData);
-    if (!isShareable) {
+
+    if (!canUseShareSheet(shareData)) {
+      if (canCopyLink()) {
+        await copyLink(shareData.url);
+      }
       return;
     }
 
@@ -96,5 +126,7 @@ export function useShare(source: DrilldownSource) {
     share,
     shareOnApp,
     toLink,
+    canShare: (data: Omit<ShareData, 'image'>) =>
+      canUseShareSheet(data) || canCopyLink(),
   };
 }
