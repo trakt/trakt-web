@@ -18175,6 +18175,23 @@
       "default": "Poster hover actions",
       "description": "Product feature name for the preview feature that replaces the flip on poster hover with the card's menu actions laid over the poster."
     },
+    "tag_text_caught_up": {
+      "default": "Caught up",
+      "description": "Text for the tag on a Continue Watching card once every episode of the show has been watched. This should be as short as possible."
+    },
+    "tag_text_last_one": {
+      "default": "Last one",
+      "description": "Text for the tag on a Continue Watching card when exactly one episode of the show is left to watch. This should be as short as possible."
+    },
+    "tag_text_season_done": {
+      "default": "S{season} done",
+      "description": "Text shown next to 'Caught up' on a Continue Watching card, naming the season the user just finished. 'S' abbreviates 'Season'. This should be as short as possible.",
+      "variables": {
+        "season": {
+          "type": "number"
+        }
+      }
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."

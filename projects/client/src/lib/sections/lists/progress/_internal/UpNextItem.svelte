@@ -1,5 +1,7 @@
 <script lang="ts">
+  import { useLargeScreenCards } from "$lib/features/large-screen-cards/useLargeScreenCards.ts";
   import { useSpoilerFreeEpisodeTitle } from "$lib/features/spoilers/useSpoilerFreeEpisodeTitle.ts";
+  import { resolveItemCardStyle } from "$lib/sections/lists/utils/resolveItemCardStyle.ts";
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import type { EpisodeProgressEntry } from "$lib/requests/models/EpisodeProgressEntry";
   import type { MovieProgressEntry } from "$lib/requests/models/MovieProgressEntry";
@@ -9,6 +11,7 @@
   import DropAction from "$lib/sections/media-actions/drop/DropAction.svelte";
   import MarkAsWatchedAction from "$lib/sections/media-actions/mark-as-watched/MarkAsWatchedAction.svelte";
   import EpisodeItem from "../../components/EpisodeItem.svelte";
+  import ContinueWatchingCard from "./ContinueWatchingCard.svelte";
   import MovieProgressItem from "./MovieProgressItem.svelte";
   import UpNextSwipe from "./UpNextSwipe.svelte";
 
@@ -29,6 +32,11 @@
 
   const { style, ...props }: UpNextProps = $props();
 
+  const isLargeScreenCards = useLargeScreenCards();
+  const isCoverCard = $derived(
+    resolveItemCardStyle(style, $isLargeScreenCards) === "cover",
+  );
+
   const spoilerFreeTitle = $derived(
     "episode" in props
       ? useSpoilerFreeEpisodeTitle({
@@ -40,11 +48,34 @@
 </script>
 
 {#if "episode" in props}
-  <UpNextSwipe
-    target={{ type: "episode", media: props.episode, show: props.show }}
-    show={props.show}
-    {style}
-  >
+  {#snippet popupActions()}
+    <RenderFor audience="authenticated">
+      <MarkAsWatchedAction
+        style="dropdown-item"
+        type="episode"
+        title={$spoilerFreeTitle}
+        show={props.show}
+        media={props.episode}
+      />
+
+      <DropAction
+        style="dropdown-item"
+        title={props.show.title}
+        id={props.show.id}
+        type="show"
+      />
+
+      {#if props.status === "hidden"}
+        <RestoreAction
+          style="dropdown-item"
+          title={props.show.title}
+          id={props.show.id}
+        />
+      {/if}
+    </RenderFor>
+  {/snippet}
+
+  {#snippet episodeItem()}
     <EpisodeItem
       episode={props.episode}
       media={props.show}
@@ -52,34 +83,33 @@
       {style}
       source="continue-watching"
       variant="next"
-    >
-      {#snippet popupActions()}
-        <RenderFor audience="authenticated">
-          <MarkAsWatchedAction
-            style="dropdown-item"
-            type="episode"
-            title={$spoilerFreeTitle}
-            show={props.show}
-            media={props.episode}
-          />
+      {popupActions}
+    />
+  {/snippet}
 
-          <DropAction
-            style="dropdown-item"
-            title={props.show.title}
-            id={props.show.id}
-            type="show"
-          />
-
-          {#if props.status === "hidden"}
-            <RestoreAction
-              style="dropdown-item"
-              title={props.show.title}
-              id={props.show.id}
-            />
-          {/if}
-        </RenderFor>
-      {/snippet}
-    </EpisodeItem>
+  <UpNextSwipe
+    target={{ type: "episode", media: props.episode, show: props.show }}
+    show={props.show}
+    {style}
+  >
+    <!-- The redesigned card is drawn wherever the item is a cover card - the
+         home row and its View All - on the wider screens; phones keep the
+         stock card until their layout is designed. -->
+    {#if isCoverCard}
+      <RenderFor audience="all" device={["tablet-sm", "tablet-lg", "desktop"]}>
+        <ContinueWatchingCard
+          episode={props.episode}
+          show={props.show}
+          status={props.status}
+          {popupActions}
+        />
+      </RenderFor>
+      <RenderFor audience="all" device={["mobile"]}>
+        {@render episodeItem()}
+      </RenderFor>
+    {:else}
+      {@render episodeItem()}
+    {/if}
   </UpNextSwipe>
 {:else}
   <MovieProgressItem
