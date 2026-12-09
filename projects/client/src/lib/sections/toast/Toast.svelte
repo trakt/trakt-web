@@ -1,12 +1,27 @@
 <script lang="ts">
+  import { time } from "$lib/utils/timing/time.ts";
+  import { riseFade } from "$lib/utils/transitions/riseFade.ts";
+  import { useMotionDuration } from "$lib/stores/css/useMotionDuration.ts";
+  import { cubicIn, cubicOut } from "svelte/easing";
   import { trackElementHeight } from "$lib/utils/actions/trackElementHeight.ts";
-  import { fade } from "svelte/transition";
   import { useFooterHeight } from "./_internal/useFooterHeight";
   import { useScrollDistance } from "./_internal/useScrollDistance";
 
   const { children }: ChildrenProps = $props();
   const { distanceFromBottom } = useScrollDistance();
   const { footerHeight } = useFooterHeight();
+
+  const motionDuration = useMotionDuration();
+  const enterTransition = $derived({
+    duration: $motionDuration(time.seconds(0.26)),
+    distance: 16,
+    easing: cubicOut,
+  });
+  const exitTransition = $derived({
+    duration: $motionDuration(time.seconds(0.2)),
+    distance: 16,
+    easing: cubicIn,
+  });
 </script>
 
 <div
@@ -15,7 +30,8 @@
   aria-live="polite"
   aria-atomic="true"
   style="--distance-from-bottom: {$distanceFromBottom}px; --footer-height: {$footerHeight}px"
-  transition:fade={{ duration: 300 }}
+  in:riseFade|global={enterTransition}
+  out:riseFade|global={exitTransition}
   use:trackElementHeight={"--floating-toast-height"}
 >
   {@render children()}
@@ -44,7 +60,7 @@
       var(--footer-height) - var(--distance-from-bottom)
     );
     left: 50%;
-    transform: translateX(-50%);
+    translate: -50% 0;
 
     display: flex;
     align-items: center;

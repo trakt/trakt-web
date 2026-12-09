@@ -56,7 +56,7 @@
     gap: var(--gap-s);
 
     padding: var(--gap-m);
-    border-radius: var(--border-radius-xl);
+    border-radius: var(--border-radius-l);
     background: var(--color-card-background);
     box-shadow: var(--shadow-base);
 
@@ -135,7 +135,7 @@
       width: 100%;
       height: var(--ni-4);
 
-      border-radius: var(--border-radius-xxl);
+      border-radius: var(--border-radius-xl);
       background: color-mix(in srgb, var(--color-foreground) 8%, transparent);
       overflow: hidden;
 

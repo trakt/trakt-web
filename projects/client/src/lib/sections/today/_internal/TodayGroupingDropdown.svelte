@@ -22,6 +22,7 @@
   {options}
   {value}
   placeholder={m.label_today_grouping()}
+  variant="pill"
   autoWidth
   {onChange}
 />

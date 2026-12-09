@@ -1,6 +1,7 @@
 <script lang="ts">
   import { getLocale } from "$lib/features/i18n/index.ts";
   import * as m from "$lib/features/i18n/messages.ts";
+  import ListLabel from "$lib/components/lists/ListLabel.svelte";
   import { getDayKey } from "$lib/utils/date/getDayKey.ts";
   import { toHumanDayOfWeek } from "$lib/utils/formatting/date/toHumanDayOfWeek.ts";
   import type { TodayDayPart } from "../models/TodayDayPart.ts";
@@ -39,7 +40,9 @@
 <div class="trakt-today-feed">
   {#each sections as section (section.key)}
     <section class="feed-section">
-      <h3 class="feed-heading">{toHeading(section)}</h3>
+      <h3 class="feed-heading">
+        <ListLabel title={toHeading(section)} />
+      </h3>
       {#each section.entries as action (action.key)}
         <TodayFeedEntry {action} />
       {/each}
@@ -61,7 +64,7 @@
 
     .feed-heading {
       margin: 0;
-      color: var(--color-text-secondary);
+      --list-label-color: var(--color-text-secondary);
     }
   }
 </style>

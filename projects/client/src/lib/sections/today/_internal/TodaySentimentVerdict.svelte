@@ -15,7 +15,7 @@
   {#if verdict !== "positive"}
     <SentimentIcon sentiment="bad" />
   {/if}
-  <span class="bold uppercase">{text}</span>
+  <span class="caption">{text}</span>
 </div>
 
 <style lang="scss">
@@ -27,14 +27,13 @@
 
     padding: var(--ni-4) var(--ni-10);
     white-space: nowrap;
-    border-radius: var(--border-radius-xxl);
+    border-radius: var(--border-radius-xl);
 
     background: color-mix(in srgb, currentColor 16%, transparent);
     color: var(--color-text-secondary);
 
     span {
       color: inherit;
-      font-size: var(--font-size-tag);
     }
 
     :global(svg) {

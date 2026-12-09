@@ -30,7 +30,7 @@
     min-height: calc(var(--ni-320) + var(--ni-80));
     padding: var(--gap-m);
 
-    border-radius: var(--border-radius-xl);
+    border-radius: var(--border-radius-l);
     background: var(--color-card-background);
 
     @include for-mobile {

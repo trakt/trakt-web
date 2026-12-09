@@ -72,7 +72,7 @@
     <CrossOriginImage src={media.cover.url.medium} alt="" />
     <div class="details-heading">
       {#if kicker}
-        <p class="tag uppercase bold ellipsis details-kicker">{kicker}</p>
+        <p class="caption ellipsis details-kicker">{kicker}</p>
       {/if}
       {#if onOpenMedia}
         <Link
@@ -114,7 +114,7 @@
     {#if $sentiment}
       <div class="details-sentiment">
         <div class="details-sentiment-header">
-          <p class="tag uppercase bold details-kicker">
+          <p class="caption details-kicker">
             {m.header_community_sentiment()}
           </p>
           {#if verdict}
@@ -147,7 +147,7 @@
 
     {#if $realityCheck !== null}
       <div class="details-reality-check">
-        <p class="tag uppercase bold details-kicker">
+        <p class="caption details-kicker">
           {m.header_reality_check()}
         </p>
         {#if $realityCheck}
@@ -162,7 +162,7 @@
       <TodayPosterMatch {media}>
         {#snippet content(match)}
           <div class="details-match">
-            <p class="tag uppercase bold details-kicker">{m.header_match()}</p>
+            <p class="caption details-kicker">{m.header_match()}</p>
             {#if match}
               <MatchProfile {...match} {media} size="small" />
             {:else}

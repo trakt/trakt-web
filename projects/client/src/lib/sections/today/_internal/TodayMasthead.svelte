@@ -44,7 +44,7 @@
 
 <header class="trakt-today-masthead">
   <div class="masthead-title">
-    <p class="tag bold uppercase masthead-date">{dateLine}</p>
+    <p class="caption masthead-date">{dateLine}</p>
     <h2 class="masthead-headline">{headline}</h2>
     {#if summary}
       <p class="secondary masthead-summary">{summary}</p>
@@ -95,7 +95,6 @@
 
   .masthead-date {
     color: var(--color-text-emphasis);
-    letter-spacing: 0.08em;
   }
 
   .masthead-headline {

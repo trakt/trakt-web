@@ -31,7 +31,7 @@
   </Link>
 
   <div class="row-info">
-    <p class="tag uppercase bold row-kicker">
+    <p class="caption row-kicker">
       {item.type === "up-next"
         ? m.tag_text_today_new_episode()
         : m.tag_text_today_released()}

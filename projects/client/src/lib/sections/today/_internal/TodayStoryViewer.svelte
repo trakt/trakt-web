@@ -486,7 +486,7 @@
     width: var(--ni-480);
     height: min(var(--ni-920), 92dvh);
 
-    border-radius: var(--border-radius-xxl);
+    border-radius: var(--border-radius-xl);
     box-shadow: var(--shadow-base);
   }
 
@@ -579,7 +579,7 @@
       flex-grow: 1;
       height: var(--ni-3);
 
-      border-radius: var(--border-radius-xs);
+      border-radius: var(--border-radius-s);
       background: color-mix(in srgb, var(--color-foreground) 25%, transparent);
 
       overflow: hidden;

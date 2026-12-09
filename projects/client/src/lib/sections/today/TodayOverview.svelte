@@ -2,6 +2,7 @@
   import { page } from "$app/state";
   import Button from "$lib/components/buttons/Button.svelte";
   import PlayIcon from "$lib/components/icons/PlayIcon.svelte";
+  import ListLabel from "$lib/components/lists/ListLabel.svelte";
   import Skeleton from "$lib/components/skeleton/Skeleton.svelte";
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
   import { useTrack } from "$lib/features/analytics/useTrack.ts";
@@ -152,10 +153,7 @@
 {#snippet heading(text: string, count?: number, end?: Snippet)}
   <div class="overview-heading-row">
     <h3 class="overview-heading">
-      {text}
-      {#if count}
-        <span class="tag bold overview-count">{count}</span>
-      {/if}
+      <ListLabel title={text} {count} />
     </h3>
     {#if end}
       <div class="heading-end">{@render end()}</div>
@@ -170,8 +168,7 @@
       noscroll={playAllLink.noscroll}
       replacestate={playAllLink.replacestate}
       label={m.button_label_play_all_stories()}
-      style="ghost"
-      color="purple"
+      size="pill"
     >
       {m.button_text_play_all_stories()}
       {#snippet icon()}
@@ -348,18 +345,6 @@
       display: flex;
       align-items: center;
       gap: var(--gap-xs);
-    }
-
-    .overview-count {
-      min-width: var(--ni-20);
-      padding: var(--ni-2) var(--ni-6);
-      box-sizing: border-box;
-
-      border-radius: var(--border-radius-xxl);
-      background: color-mix(in srgb, var(--purple-500) 16%, transparent);
-      color: var(--color-text-emphasis);
-      text-align: center;
-      font-variant-numeric: tabular-nums;
     }
 
     .card-skeleton {

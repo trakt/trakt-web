@@ -20,7 +20,7 @@
   >
     <div class="bubble-body">
     {#if comment.isSpoiler}
-      <p class="tag uppercase bold bubble-spoiler">{m.text_spoiler()}</p>
+      <p class="caption bubble-spoiler">{m.text_spoiler()}</p>
     {:else}
       <p class="small" use:lineClamp={{ lines }}>{comment.text}</p>
     {/if}
@@ -56,7 +56,7 @@
       padding: var(--gap-s) var(--gap-m);
       border: var(--border-thickness-xxs) solid var(--color-border);
       border-radius: var(--border-radius-l);
-      border-start-start-radius: var(--border-radius-xs);
+      border-start-start-radius: var(--border-radius-s);
 
       background: var(--color-card-background);
       color: var(--color-text-primary);

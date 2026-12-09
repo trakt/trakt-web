@@ -10,7 +10,7 @@
       <Skeleton width="var(--ni-32)" height="var(--ni-32)" radius="50%" />
       <div class="most-active-skeleton-text">
         <Skeleton width="70%" height="var(--ni-14)" />
-        <Skeleton height="var(--ni-4)" radius="var(--border-radius-xxl)" />
+        <Skeleton height="var(--ni-4)" radius="var(--border-radius-xl)" />
       </div>
     </div>
   {/each}
@@ -23,7 +23,7 @@
     gap: var(--gap-xs);
 
     padding: var(--gap-m);
-    border-radius: var(--border-radius-xl);
+    border-radius: var(--border-radius-l);
     background: var(--color-card-background);
     box-shadow: var(--shadow-base);
   }
