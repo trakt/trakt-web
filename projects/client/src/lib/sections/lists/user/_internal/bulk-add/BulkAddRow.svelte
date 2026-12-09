@@ -82,7 +82,7 @@
       width: var(--ni-44);
       height: var(--ni-66);
       object-fit: cover;
-      border-radius: var(--border-radius-xs);
+      border-radius: var(--border-radius-s);
     }
 
     .row-label {

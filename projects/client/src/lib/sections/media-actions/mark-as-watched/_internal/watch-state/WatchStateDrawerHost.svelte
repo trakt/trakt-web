@@ -1,6 +1,7 @@
 <script lang="ts">
   import Button from "$lib/components/buttons/Button.svelte";
   import Drawer from "$lib/components/drawer/Drawer.svelte";
+  import DrawerDock from "$lib/components/drawer/DrawerDock.svelte";
   import TrackIcon from "$lib/components/icons/TrackIcon.svelte";
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
   import { useTrack } from "$lib/features/analytics/useTrack.ts";
@@ -164,41 +165,10 @@
   </div>
 {/snippet}
 
-{#snippet footer()}
-  <div class="watch-state-footer">
-    {#if $isWatched}
-      <Button
-        label={m.button_label_remove_from_watched({ title })}
-        color="red"
-        variant="secondary"
-        disabled={$isMarkingAsWatched}
-        onclick={confirmRemoveWatched}
-      >
-        {m.button_text_remove_from_history()}
-      </Button>
-    {:else}
-      <Button
-        label={m.button_label_mark_as_watched({ title })}
-        color="purple"
-        disabled={$isMarkingAsWatched}
-        onclick={markShowAsWatched}
-      >
-        {m.button_text_mark_as_watched()}
-        {#snippet icon()}
-          <TrackIcon state="unwatched" />
-        {/snippet}
-      </Button>
-    {/if}
-  </div>
-{/snippet}
-
 <Drawer
   {onClose}
   {title}
-  {footer}
   {background}
-  footerDivider="fading"
-  size="medium"
 >
   <div class="trakt-watch-state-drawer">
     <section class="watch-state-hero">
@@ -248,6 +218,32 @@
         {/each}
       </section>
     {/if}
+
+    <DrawerDock>
+      {#if $isWatched}
+        <Button
+          label={m.button_label_remove_from_watched({ title })}
+          color="red"
+          variant="secondary"
+          disabled={$isMarkingAsWatched}
+          onclick={confirmRemoveWatched}
+        >
+          {m.button_text_remove_from_history()}
+        </Button>
+      {:else}
+        <Button
+          label={m.button_label_mark_as_watched({ title })}
+          color="purple"
+          disabled={$isMarkingAsWatched}
+          onclick={markShowAsWatched}
+        >
+          {m.button_text_mark_as_watched()}
+          {#snippet icon()}
+            <TrackIcon state="unwatched" />
+          {/snippet}
+        </Button>
+      {/if}
+    </DrawerDock>
   </div>
 </Drawer>
 
@@ -418,7 +414,7 @@
   .skeleton-title {
     width: var(--ni-80);
     height: var(--ni-14);
-    border-radius: var(--border-radius-xs);
+    border-radius: var(--border-radius-s);
   }
 
   .skeleton-bar {
@@ -440,9 +436,5 @@
     .season-skeleton {
       animation: none;
     }
-  }
-
-  .watch-state-footer {
-    display: grid;
   }
 </style>

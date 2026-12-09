@@ -65,6 +65,7 @@
   isCancelDisabled={$isSubmitting}
   confirmButtonText={m.button_text_submit_report()}
   confirmButtonLabel={m.button_label_submit_report()}
+  stickyActions
 >
   <div class="trakt-report-properties" bind:this={fieldsContainer}>
     <SingleSelect

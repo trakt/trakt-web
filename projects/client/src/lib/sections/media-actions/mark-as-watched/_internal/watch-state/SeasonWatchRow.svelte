@@ -140,7 +140,7 @@
     transition-property: background-color, box-shadow, border-radius;
 
     &.is-expanded {
-      border-radius: var(--border-radius-xl);
+      border-radius: var(--border-radius-l);
 
       background-color: var(--color-watch-state-glass);
       backdrop-filter: blur(var(--ni-20));

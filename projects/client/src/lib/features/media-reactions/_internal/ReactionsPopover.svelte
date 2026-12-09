@@ -68,7 +68,7 @@
     &:focus-visible {
       outline: var(--border-thickness-xs) solid var(--color-foreground);
       outline-offset: var(--ni-2);
-      border-radius: var(--border-radius-xxl);
+      border-radius: var(--border-radius-xl);
     }
   }
 </style>

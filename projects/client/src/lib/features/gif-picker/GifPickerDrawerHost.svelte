@@ -5,7 +5,6 @@
   import { useTrack } from "$lib/features/analytics/useTrack.ts";
   import * as m from "$lib/features/i18n/messages.ts";
   import type { GifEntry } from "$lib/requests/models/GifEntry.ts";
-  import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia.ts";
   import { useDebouncedValue } from "$lib/stores/useDebouncedValue.ts";
   import { GIF_SEARCH_DEBOUNCE } from "./_internal/constants.ts";
   import GifCategories from "./_internal/GifCategories.svelte";
@@ -26,8 +25,6 @@
   const { track } = useTrack(AnalyticsEvent.GifPicker);
 
   const customerId = klipyCustomerId();
-
-  const isMobile = useMedia(WellKnownMediaQuery.mobile);
 
   let searchTerm = $state("");
 
@@ -55,7 +52,7 @@
 <Drawer
   {onClose}
   title={m.drawer_title_add_gif()}
-  size={$isMobile ? "large" : "normal"}
+  size="tall"
   elevated
 >
   <div class="trakt-gif-picker-drawer-host">

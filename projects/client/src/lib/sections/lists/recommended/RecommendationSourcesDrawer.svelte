@@ -130,7 +130,7 @@
 <Drawer
   {onClose}
   {title}
-  size="large"
+  size="tall"
   metaInfo={m.drawer_title_recommendation_sources()}
 >
   <div class="trakt-recommendation-sources-drawer">

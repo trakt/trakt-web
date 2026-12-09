@@ -116,7 +116,7 @@
   .skeleton-number {
     width: var(--ni-10);
     height: var(--ni-12);
-    border-radius: var(--border-radius-xs);
+    border-radius: var(--border-radius-s);
   }
 
   .skeleton-action {

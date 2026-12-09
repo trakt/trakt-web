@@ -65,7 +65,7 @@
 {#snippet section(title: string, sectionCandidates: CollaboratorCandidate[])}
   {#if sectionCandidates.length > 0}
     <section class="collaborator-section">
-      <p class="section-title tag secondary uppercase">{title}</p>
+      <p class="caption section-title secondary">{title}</p>
       <DropdownGroup>
         {#each sectionCandidates as candidate (candidate.profile.id)}
           <CollaboratorRow

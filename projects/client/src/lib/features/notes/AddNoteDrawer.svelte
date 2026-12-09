@@ -93,6 +93,7 @@
     confirmButtonLabel={isEditing
       ? m.button_label_edit_note({ title })
       : m.button_label_add_note({ title })}
+    stickyActions
   >
     <div class="trakt-note-properties">
       <FormTextArea

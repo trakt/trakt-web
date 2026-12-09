@@ -66,7 +66,7 @@
   onOpened={() => (isOpen = true)}
   title={drawerTitle}
   metaInfo={m.text_rewatching_next_episode_prompt()}
-  size="large"
+  size="tall"
 >
   {#if isOpen}
     <div

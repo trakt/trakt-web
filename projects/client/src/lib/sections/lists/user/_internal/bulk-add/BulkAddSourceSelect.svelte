@@ -113,7 +113,7 @@
       height: var(--ni-18);
       padding-inline: var(--gap-xxs);
       box-sizing: border-box;
-      border-radius: var(--border-radius-xxl);
+      border-radius: var(--border-radius-xl);
       background: var(--purple-500);
       color: var(--shade-10);
       font-size: var(--font-size-tag);

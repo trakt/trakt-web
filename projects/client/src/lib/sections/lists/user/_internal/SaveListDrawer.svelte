@@ -159,6 +159,7 @@
     confirmButtonLabel={props.type === "create"
       ? m.button_label_create_list()
       : m.button_label_apply()}
+    stickyActions
   >
     <div class="trakt-list-properties">
       <FormInput

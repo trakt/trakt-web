@@ -56,7 +56,7 @@
       <span class="badge-caret"><CaretLeftIcon /></span>
     {/if}
     <bdi dir="ltr" class="badge-count bold">{sign}{count}</bdi>
-    <span class="badge-label uppercase">{m.text_episodes_short()}</span>
+    <span class="badge-label">{m.text_episodes_short()}</span>
     {#if side === "end"}
       <span class="badge-caret"><CaretRightIcon /></span>
     {/if}
@@ -147,13 +147,13 @@
     }
 
     &[data-docked="true"][data-side="start"] :global(.trakt-link) {
-      border-start-end-radius: 999px;
-      border-end-end-radius: 999px;
+      border-start-end-radius: var(--border-radius-pill);
+      border-end-end-radius: var(--border-radius-pill);
     }
 
     &[data-docked="true"][data-side="end"] :global(.trakt-link) {
-      border-start-start-radius: 999px;
-      border-end-start-radius: 999px;
+      border-start-start-radius: var(--border-radius-pill);
+      border-end-start-radius: var(--border-radius-pill);
     }
 
     /* Off the artwork the chip is a regular themed pill, not cover glass. */
@@ -163,7 +163,7 @@
       height: var(--label-height);
       width: var(--ni-80);
       padding: 0 var(--ni-8);
-      border-radius: 999px;
+      border-radius: var(--border-radius-pill);
       backdrop-filter: none;
       background: var(--color-background-default);
       color: var(--color-foreground-default);
@@ -193,9 +193,7 @@
   }
 
   .badge-label {
-    font-size: var(--font-size-tag);
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    @include caption;
     color: color-mix(in srgb, var(--shade-10) 70%, transparent);
   }
 

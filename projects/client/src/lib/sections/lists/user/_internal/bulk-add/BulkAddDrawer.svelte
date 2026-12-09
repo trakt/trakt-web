@@ -1,6 +1,7 @@
 <script lang="ts">
   import Button from "$lib/components/buttons/Button.svelte";
   import Drawer from "$lib/components/drawer/Drawer.svelte";
+  import DrawerDock from "$lib/components/drawer/DrawerDock.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
   import type { MediaListSummary } from "$lib/requests/models/MediaListSummary.ts";
   import { untrack } from "svelte";
@@ -81,34 +82,33 @@
         />
       {/key}
     {/if}
-  </div>
-  {#snippet footer()}
-    <div class="trakt-bulk-add-footer">
-    <div class="bar-summary">
-      <p class="bold">
-        {effectivePicks.length === 0
-          ? m.text_nothing_selected()
-          : m.text_titles_selected({ count: effectivePicks.length })}
-      </p>
-      <p class="small secondary">
-        {listCount > 1
-          ? m.text_selected_from_lists({ count: listCount })
-          : m.text_pick_from_other_lists_hint()}
-      </p>
-    </div>
 
-    <Button
-      label={m.button_text_add_selected({ count: effectivePicks.length })}
-      color="purple"
-      disabled={isAddDisabled}
-      onclick={add}
-    >
-      {effectivePicks.length === 0
-        ? m.button_text_add_selected_none()
-        : m.button_text_add_selected({ count: effectivePicks.length })}
-    </Button>
+    <DrawerDock>
+      <div class="bar-summary">
+        <p class="bold">
+          {effectivePicks.length === 0
+            ? m.text_nothing_selected()
+            : m.text_titles_selected({ count: effectivePicks.length })}
+        </p>
+        <p class="small secondary">
+          {listCount > 1
+            ? m.text_selected_from_lists({ count: listCount })
+            : m.text_pick_from_other_lists_hint()}
+        </p>
+      </div>
+
+      <Button
+        label={m.button_text_add_selected({ count: effectivePicks.length })}
+        color="purple"
+        disabled={isAddDisabled}
+        onclick={add}
+      >
+        {effectivePicks.length === 0
+          ? m.button_text_add_selected_none()
+          : m.button_text_add_selected({ count: effectivePicks.length })}
+      </Button>
+    </DrawerDock>
   </div>
-  {/snippet}
 </Drawer>
 
 <style lang="scss">
@@ -118,10 +118,10 @@
     gap: var(--gap-xs);
   }
 
-  .trakt-bulk-add-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--gap-m);
+  .bar-summary {
+    flex: 2;
+    min-width: 0;
+    align-self: center;
+    padding-inline-start: var(--gap-xs);
   }
 </style>

@@ -20,7 +20,6 @@
   onOpened={() => (isOpen = true)}
   title={m.header_details()}
   metaInfo={list.name}
-  size="large"
 >
   {#if isOpen}
     <div

@@ -81,13 +81,15 @@
 </script>
 
 {#snippet backButton()}
-  <ActionButton
-    label={m.button_label_back()}
-    style="ghost"
-    onclick={() => (preview = null)}
-  >
-    <ArrowLeftIcon />
-  </ActionButton>
+  <div class="trakt-lists-drawer-back">
+    <ActionButton
+      label={m.button_label_back()}
+      style="ghost"
+      onclick={() => (preview = null)}
+    >
+      <ArrowLeftIcon />
+    </ActionButton>
+  </div>
 {/snippet}
 
 <Drawer
@@ -134,7 +136,7 @@
           >
             <p
               id="{categoryIdPrefix}-{category.key}"
-              class="list-category-title tag secondary uppercase"
+              class="caption list-category-title secondary"
             >
               {category.title}
             </p>
@@ -173,6 +175,14 @@
 </Drawer>
 
 <style>
+  .trakt-lists-drawer-back {
+    display: flex;
+
+    :global(.trakt-action-button) {
+      --button-size: var(--ni-36);
+    }
+  }
+
   .lists-layout {
     flex-shrink: 0;
 
