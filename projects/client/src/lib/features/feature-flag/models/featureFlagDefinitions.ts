@@ -1,4 +1,7 @@
 import BookIcon from '$lib/components/icons/BookIcon.svelte';
+import CoverImageIcon from '$lib/components/icons/CoverImageIcon.svelte';
+import CrewIcon from '$lib/components/icons/CrewIcon.svelte';
+import DropIcon from '$lib/components/icons/DropIcon.svelte';
 import EditModeIcon from '$lib/components/icons/EditModeIcon.svelte';
 import FastRewindIcon from '$lib/components/icons/FastRewindIcon.svelte';
 import LaurelIcon from '$lib/components/icons/LaurelIcon.svelte';

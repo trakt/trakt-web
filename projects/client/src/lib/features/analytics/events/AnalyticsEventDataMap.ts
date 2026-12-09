@@ -367,6 +367,8 @@ export type AnalyticsEventDataMap = {
   [AnalyticsEvent.InsightsOpen]: InsightsOpenType;
   [AnalyticsEvent.InsightsTab]: InsightsTabType;
 
+
+
   [AnalyticsEvent.MonthReviewView]: ReviewViewType;
   [AnalyticsEvent.YearReviewView]: ReviewViewType;
   [AnalyticsEvent.RecapOpen]: never;

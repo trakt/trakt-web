@@ -3,9 +3,15 @@
     filled: number;
     total?: number;
     size?: "small" | "large";
+    color?: string;
   };
 
-  const { filled, total = 4, size = "small" }: SegmentMeterProps = $props();
+  const {
+    filled,
+    total = 4,
+    size = "small",
+    color,
+  }: SegmentMeterProps = $props();
 
   const segments = $derived(
     Array.from({ length: total }, (_, index) => ({
@@ -19,6 +25,7 @@
   class="trakt-segment-meter"
   data-size={size}
   style="--segment-count: {total}"
+  style:--segment-on={color}
   aria-hidden="true"
 >
   {#each segments as segment (segment.index)}

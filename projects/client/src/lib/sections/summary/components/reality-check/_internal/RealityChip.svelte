@@ -9,13 +9,13 @@
 </span>
 
 <style lang="scss">
+  @use "$style/scss/mixins/index" as *;
+
   .trakt-reality-chip {
+    @include caption;
     flex-shrink: 0;
     padding: var(--ni-2) var(--ni-10);
 
-    font-size: var(--font-size-tag);
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
     white-space: nowrap;
 
     border-radius: var(--border-radius-xxl);

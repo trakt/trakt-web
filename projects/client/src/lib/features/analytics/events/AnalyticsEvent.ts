@@ -145,7 +145,9 @@ export const AnalyticsEvent = {
   MixtapeResult: buildEventKey(MIXTAPE_PREFIX, 'result'),
 
   InsightsOpen: buildEventKey(INSIGHTS_PREFIX, 'open'),
+
   InsightsTab: buildEventKey(INSIGHTS_PREFIX, 'tab'),
+
 
   RecapOpen: buildEventKey(RECAP_PREFIX, 'open'),
   RecapTab: buildEventKey(RECAP_PREFIX, 'tab'),
