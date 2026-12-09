@@ -18151,6 +18151,34 @@
       "default": "Because you watched {title} and {count} more",
       "description": "One-line reason under a recommended official list when several titles the user watched led to it. {title} is the name of a movie or show, {count} is how many other titles also matched."
     },
+    "list_title_explore_lists": {
+      "default": "Explore lists",
+      "description": "Title for the section on the user's Lists page where they discover lists, switching between lists picked for them, Trakt's official lists, and trending or popular community lists. This title should be as short and concise as possible."
+    },
+    "button_text_explore_lists_for_you": {
+      "default": "For you",
+      "description": "Text for the toggle option that shows lists picked for the user based on what they recently watched. Keep it as short as possible."
+    },
+    "button_text_explore_lists_official": {
+      "default": "Trakt Official",
+      "description": "Text for the toggle option that shows the popular official lists made by Trakt. Keep it as short as possible."
+    },
+    "button_text_explore_lists_trending": {
+      "default": "Trending",
+      "description": "Text for the toggle option that shows community lists that are trending right now. Keep it as short as possible."
+    },
+    "button_text_explore_lists_popular": {
+      "default": "Popular",
+      "description": "Text for the toggle option that shows the most popular community lists of all time. Keep it as short as possible."
+    },
+    "preview_feature_title_collections_for_you": {
+      "default": "Collections for you",
+      "description": "Product feature name for the preview feature that adds a section of Trakt's official lists matching the user's watch history to the Lists page."
+    },
+    "preview_feature_description_collections_for_you": {
+      "default": "The Lists page ends with official Trakt collections picked from what you have watched.",
+      "description": "Description of the collections for you preview feature."
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."

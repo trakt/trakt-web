@@ -4,6 +4,7 @@ import * as m from '$lib/features/i18n/messages.ts';
 import type { CommentSortType } from '$lib/requests/models/CommentSortType.ts';
 import type { RecommendedMode } from '$lib/requests/models/RecommendedMode.ts';
 import type { RelatedMode } from '$lib/requests/models/RelatedMode.ts';
+import type { ExploreListsOption } from '$lib/sections/lists/collections/ExploreListsOption.ts';
 import type { ToggleOption } from '../ToggleOption.ts';
 
 export type TogglerId =
@@ -16,6 +17,7 @@ export type TogglerId =
   | 'library'
   | 'episodeType'
   | 'myLists'
+  | 'exploreLists'
   | 'recommendedMode'
   | 'relatedMode';
 
@@ -28,6 +30,7 @@ type ActivityToggleType = 'reviews' | 'ratings';
 type LibraryToggleType = 'plex' | 'other';
 type EpisodeTypeToggleType = EpisodeTypeFilter;
 type MyListsToggleType = 'smart' | 'personal' | 'liked' | 'shared';
+type ExploreListsToggleType = ExploreListsOption;
 type RecommendedModeToggleType = RecommendedMode;
 type RelatedModeToggleType = RelatedMode;
 
@@ -47,6 +50,7 @@ export type TogglerValueMap = {
   library: LibraryToggleType;
   episodeType: EpisodeTypeToggleType;
   myLists: MyListsToggleType;
+  exploreLists: ExploreListsToggleType;
   recommendedMode: RecommendedModeToggleType;
   relatedMode: RelatedModeToggleType;
 };
@@ -241,6 +245,33 @@ const myLists: ToggleDefinition<'myLists'> = {
   ],
 };
 
+const exploreLists: ToggleDefinition<'exploreLists'> = {
+  id: 'exploreLists',
+  default: 'for-you',
+  options: [
+    {
+      value: 'for-you',
+      text: m.button_text_explore_lists_for_you,
+      label: m.button_text_explore_lists_for_you,
+    },
+    {
+      value: 'official',
+      text: m.button_text_explore_lists_official,
+      label: m.button_text_explore_lists_official,
+    },
+    {
+      value: 'trending',
+      text: m.button_text_explore_lists_trending,
+      label: m.button_text_explore_lists_trending,
+    },
+    {
+      value: 'popular',
+      text: m.button_text_explore_lists_popular,
+      label: m.button_text_explore_lists_popular,
+    },
+  ],
+};
+
 const recommendedMode: ToggleDefinition<'recommendedMode'> = {
   id: 'recommendedMode',
   default: 'out-now',
@@ -287,6 +318,7 @@ export const TOGGLERS: {
   library,
   episodeType,
   myLists,
+  exploreLists,
   recommendedMode,
   relatedMode,
 } as const;

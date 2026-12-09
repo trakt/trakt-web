@@ -1,3 +1,4 @@
+import GridIcon from '$lib/components/icons/GridIcon.svelte';
 import BookIcon from '$lib/components/icons/BookIcon.svelte';
 import EditModeIcon from '$lib/components/icons/EditModeIcon.svelte';
 import FastRewindIcon from '$lib/components/icons/FastRewindIcon.svelte';
@@ -109,5 +110,12 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
       label: () => m.link_label_open_social_hub(),
     }),
     audience: 'vip',
+  },
+  [FeatureFlag.CollectionsForYou]: {
+    icon: GridIcon,
+    title: () => m.preview_feature_title_collections_for_you(),
+    addedAt: new Date('2026-11-26'),
+    description: () => m.preview_feature_description_collections_for_you(),
+    audience: 'director',
   },
 };

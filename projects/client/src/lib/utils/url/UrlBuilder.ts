@@ -4,6 +4,7 @@ import type { VipUpsellSource } from '$lib/features/upsell/models/VipUpsellSourc
 import type { VipPlanDuration } from '$lib/requests/models/VipPlanDuration.ts';
 import type { MediaType } from '$lib/requests/models/MediaType.ts';
 import type { SearchParams } from '$lib/requests/models/SearchParams.ts';
+import type { ExploreListsOption } from '$lib/sections/lists/collections/ExploreListsOption.ts';
 import type { PersonalListType } from '$lib/sections/lists/user/models/PersonalListType.ts';
 import type { DiscoverMode } from '../../features/filters/models/DiscoverMode.ts';
 import type { CrewPositions } from '../../requests/models/CrewPosition.ts';
@@ -97,8 +98,9 @@ const categoryDrilldownFactory =
     return baseUrl + buildParamString(sanitizeParams(params));
   };
 
-const listsDrilldownFactory = (user: string) => (type: PersonalListType) =>
-  `/users/${user}/lists/view/${type}`;
+const listsDrilldownFactory =
+  (user: string) => (type: PersonalListType | 'explore') =>
+    `/users/${user}/lists/view/${type}`;
 
 const TRENDING_SHAREABLE_IMAGE_PATH = '/api/shareable-image/trending';
 const PROFILE_SHAREABLE_IMAGE_PATH = '/api/shareable-image/profile';
@@ -301,6 +303,8 @@ export const UrlBuilder = {
       `${listsDrilldownFactory(user)(type)}${buildParamString(
         sanitizeParams(params),
       )}`,
+    explore: (user: string, tab: ExploreListsOption) =>
+      `${listsDrilldownFactory(user)('explore')}${buildParamString({ tab })}`,
   },
   app: {
     android: () =>
