@@ -158,7 +158,7 @@
     justify-content: center;
     height: var(--height-android);
     background-color: var(--shade-900);
-    border-radius: var(--border-radius-xl);
+    border-radius: var(--border-radius-l);
     overflow: hidden;
 
     .trakt-android-phone-top-bar {

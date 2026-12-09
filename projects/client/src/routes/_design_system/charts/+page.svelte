@@ -184,7 +184,7 @@
     flex-direction: column;
     gap: var(--gap-xl);
     padding: var(--ni-32) var(--ni-16);
-    max-width: var(--ni-960);
+    max-width: calc(var(--ni-920) + var(--ni-40));
   }
 
   section {

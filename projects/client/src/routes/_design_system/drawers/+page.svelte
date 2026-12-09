@@ -116,7 +116,12 @@
 {/if}
 
 {#if activeDrawer === "large"}
-  <Drawer onClose={closeDrawer} title="Watch activity" size="large">
+  <Drawer
+    onClose={closeDrawer}
+    title="Watch activity"
+    count={activityItems.length}
+    size="large"
+  >
     <div class="drawer-content">
       {#each activityItems as item (item)}
         <article class="activity-row">
