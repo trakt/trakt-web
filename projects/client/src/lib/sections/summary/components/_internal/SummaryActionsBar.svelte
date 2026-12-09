@@ -83,6 +83,12 @@
       transition-delay: 0s;
     }
 
+    &:global(:has(.trakt-summary-actions-slider[data-direction="up"])) {
+      border-radius: var(--actions-bar-radius);
+      border-start-start-radius: 0;
+      border-start-end-radius: 0;
+    }
+
     @include for-tablet-sm-and-below {
       width: var(--summary-poster-width);
       &:global(:has(.trakt-media-actions-popup-button.is-opened)) {

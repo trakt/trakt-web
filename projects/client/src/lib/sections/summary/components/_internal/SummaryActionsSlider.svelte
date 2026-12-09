@@ -1,7 +1,14 @@
 <script lang="ts">
   import DropdownGroup from "$lib/components/dropdown/DropdownGroup.svelte";
-  import { clickOutside } from "$lib/utils/actions/clickOutside";
+  import {
+    clickOutside,
+    type ClickOutsideEventDetail,
+  } from "$lib/utils/actions/clickOutside";
   import { fade, slide } from "svelte/transition";
+  import {
+    type SliderDirection,
+    toSliderDirection,
+  } from "./toSliderDirection.ts";
 
   const {
     children,
@@ -15,6 +22,33 @@
   } = $props();
 
   const halfDuration = $derived(transitionDuration / 2);
+
+  const EDGE_GAP = 8;
+
+  let direction = $state<SliderDirection>("down");
+
+  function placeSlider(node: HTMLElement) {
+    direction = "down";
+
+    const frame = requestAnimationFrame(() => {
+      const bar = node.closest(".trakt-summary-actions-bar");
+      if (!bar) return;
+
+      const { top, bottom } = bar.getBoundingClientRect();
+      direction = toSliderDirection({
+        height: node.scrollHeight,
+        roomAbove: top - EDGE_GAP,
+        roomBelow: document.documentElement.clientHeight - bottom - EDGE_GAP,
+      });
+    });
+
+    return { destroy: () => cancelAnimationFrame(frame) };
+  }
+
+  const closeUnlessScroll = (event: CustomEvent<ClickOutsideEventDetail>) => {
+    if (event.detail?.source === "scroll") return;
+    onOpenChange(false);
+  };
 </script>
 
 {#if isOpen}
@@ -22,10 +56,12 @@
 
   <div
     class="trakt-summary-actions-slider"
+    data-direction={direction}
     in:slide={{ duration: transitionDuration, delay: halfDuration }}
     out:slide={{ duration: transitionDuration }}
     use:clickOutside
-    onclickoutside={() => onOpenChange(false)}
+    use:placeSlider
+    onclickoutside={closeUnlessScroll}
   >
     <div
       class="trakt-summary-actions"
@@ -67,5 +103,17 @@
 
     padding: var(--ni-12);
     box-sizing: border-box;
+
+    &[data-direction="up"] {
+      top: auto;
+      bottom: 100%;
+
+      clip-path: inset(-100vmax -100vmax 0 -100vmax);
+
+      border-start-start-radius: var(--border-radius-l);
+      border-start-end-radius: var(--border-radius-l);
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
   }
 </style>
