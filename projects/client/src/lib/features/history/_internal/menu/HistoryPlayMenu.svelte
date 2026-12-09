@@ -3,6 +3,7 @@
   import CalendarIcon from "$lib/components/icons/CalendarIcon.svelte";
   import CommentIcon from "$lib/components/icons/CommentIcon.svelte";
   import NotesIcon from "$lib/components/icons/NotesIcon.svelte";
+  import ShareIcon from "$lib/components/icons/ShareIcon.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
   import type { HistoryNote } from "$lib/requests/models/HistoryNote.ts";
   import ListAction from "$lib/sections/components/lists-drawer/ListAction.svelte";
@@ -19,6 +20,7 @@
   type HistoryPlayMenuProps = {
     entries: ReadonlyArray<HistoryEntry>;
     note: HistoryNote | Nil;
+    onShare: () => void;
     onEditNote: () => void;
     isLive?: boolean;
   };
@@ -26,6 +28,7 @@
   const {
     entries,
     note,
+    onShare,
     onEditNote,
     isLive = false,
   }: HistoryPlayMenuProps = $props();
@@ -70,6 +73,15 @@
   <li class="history-play-menu-group-item" role="none">
     <ul class="history-play-menu-group" role="group">
       {#each group as id (id)}
+        {#if id === "share"}
+          <DropdownItem onclick={onShare}>
+            {m.button_text_share()}
+            {#snippet icon()}
+              <ShareIcon />
+            {/snippet}
+          </DropdownItem>
+        {/if}
+
         {#if id === "note"}
           <DropdownItem onclick={onEditNote}>
             {note

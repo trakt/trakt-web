@@ -7,6 +7,7 @@
 
   const NOOP_ACTIONS: HistoryPlayMenuActions = {
     editNote: () => {},
+    share: () => {},
   };
 
   const {
@@ -25,6 +26,7 @@
     {entries}
     {isLive}
     note={$notes.get(entry.id)}
+    onShare={() => actions.share(entries)}
     onEditNote={() => actions.editNote(entry)}
   />
 {/if}

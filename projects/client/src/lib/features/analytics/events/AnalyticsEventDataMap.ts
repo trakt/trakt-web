@@ -234,6 +234,11 @@ type HistoryDayJumpType = { source: 'month-calendar' | 'streak-drawer' };
 type HistoryGroupToggleType = { state: 'on' | 'off' };
 type HistoryViewToggleType = { view: 'list' | 'cards' };
 type HistoryNoteSaveType = { mode: 'add' | 'edit' };
+type HistoryShareOpenType = { type: 'movie' | 'episode' };
+type HistoryShareExportType = {
+  method: 'copy' | 'save' | 'share';
+  type: 'movie' | 'episode';
+};
 
 type OnboardingStepType = {
   step: 'intro' | 'import' | 'outro';
@@ -395,6 +400,8 @@ export type AnalyticsEventDataMap = {
   [AnalyticsEvent.HistoryNoteSave]: HistoryNoteSaveType;
   [AnalyticsEvent.HistoryNoteDelete]: never;
   [AnalyticsEvent.HistoryPlayDateChange]: never;
+  [AnalyticsEvent.HistoryShareOpen]: HistoryShareOpenType;
+  [AnalyticsEvent.HistoryShareExport]: HistoryShareExportType;
 
   [AnalyticsEvent.Favorite]: ActionType;
   [AnalyticsEvent.Rewatching]: { action: 'start' | 'stop' };

@@ -8,12 +8,16 @@ describe('analytics: history events', () => {
       AnalyticsEvent.HistoryToRateToggle,
       AnalyticsEvent.HistoryDayJump,
       AnalyticsEvent.HistoryGroupToggle,
+      AnalyticsEvent.HistoryShareOpen,
+      AnalyticsEvent.HistoryShareExport,
       AnalyticsEvent.HistoryViewToggle,
     ]).toEqual([
       'history.drawer-toggle',
       'history.to-rate-toggle',
       'history.day-jump',
       'history.group-toggle',
+      'history.share-open',
+      'history.share-export',
       'history.view-toggle',
     ]);
   });

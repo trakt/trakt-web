@@ -146,6 +146,7 @@
                 {layout}
                 note={rowActions.noteFor(entry)}
                 isInGroup
+                onShare={rowActions.onShare}
                 onEditNote={rowActions.onEditNote}
                 menu={rowActions.menu}
               />

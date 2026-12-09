@@ -18740,6 +18740,138 @@
       "default": "Note",
       "description": "Title of the editor where users write a private note on one of their watches. Keep it as short as possible."
     },
+    "button_label_history_share_copy_link": {
+      "default": "Copy link",
+      "description": "Button in the history share dialog that copies the link to the movie or episode."
+    },
+    "button_label_history_share_save_image": {
+      "default": "Save image",
+      "description": "Button in the history share dialog that downloads the card as a PNG image."
+    },
+    "button_label_history_share_share": {
+      "default": "Share…",
+      "description": "Primary button in the history share dialog that opens the device share sheet with the card image."
+    },
+    "label_history_row_share": {
+      "default": "Share {title}",
+      "description": "Aria-label of the share button on a history list row.",
+      "variables": {
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "label_history_share_private_note": {
+      "default": "Private note",
+      "description": "Switch label in the history share dialog: show the user's private note on the card."
+    },
+    "label_history_share_rating": {
+      "default": "Rating",
+      "description": "Switch label in the history share dialog: show the user's rating on the card."
+    },
+    "label_history_share_review": {
+      "default": "Review",
+      "description": "Switch label in the history share dialog: show the user's review on the card."
+    },
+    "label_history_share_rewatch_count": {
+      "default": "Rewatch count",
+      "description": "Switch label in the history share dialog: show whether this was a first watch or which rewatch."
+    },
+    "label_history_share_show_on_card": {
+      "default": "Show on card",
+      "description": "Small heading above the switches that choose what appears on the shared history card."
+    },
+    "label_history_share_title": {
+      "default": "Share",
+      "description": "Title of the dialog on the history page that shares one watched movie or episode as an image card."
+    },
+    "label_history_share_watch_date": {
+      "default": "Watch date",
+      "description": "Switch label in the history share dialog: show the date of the play on the card."
+    },
+    "text_history_share_episode": {
+      "default": "E{episode}",
+      "description": "Episode number label on the shared history card, for example E7.",
+      "variables": {
+        "episode": {
+          "type": "number"
+        }
+      }
+    },
+    "text_history_share_failed": {
+      "default": "Couldn't create the image. Try again.",
+      "description": "Error toast when the history share image could not be created."
+    },
+    "text_history_share_first_watch": {
+      "default": "1st watch",
+      "description": "Footer of the shared history card when the play is the first time the user watched the title."
+    },
+    "text_history_share_kind_episode": {
+      "default": "Episode",
+      "description": "Small label on the shared history card for an episode."
+    },
+    "text_history_share_kind_movie": {
+      "default": "Movie",
+      "description": "Small label on the shared history card for a movie."
+    },
+    "text_history_share_ordinal_few": {
+      "default": "{count}rd",
+      "description": "Ordinal number ending in 3 (3rd, 23rd), used before the word rewatch.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
+    "text_history_share_ordinal_one": {
+      "default": "{count}st",
+      "description": "Ordinal number ending in 1 (1st, 21st), used before the word rewatch.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
+    "text_history_share_ordinal_other": {
+      "default": "{count}th",
+      "description": "Ordinal number for every other count (4th, 11th), used before the word rewatch.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
+    "text_history_share_ordinal_two": {
+      "default": "{count}nd",
+      "description": "Ordinal number ending in 2 (2nd, 22nd), used before the word rewatch.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
+    "text_history_share_rewatch": {
+      "default": "{ordinal} rewatch",
+      "description": "Footer of the shared history card for a repeat play, for example 3rd rewatch.",
+      "variables": {
+        "ordinal": {
+          "type": "string"
+        }
+      }
+    },
+    "text_history_share_season": {
+      "default": "S{season}",
+      "description": "Season label on the shared history card, for example S1.",
+      "variables": {
+        "season": {
+          "type": "number"
+        }
+      }
+    },
+    "text_history_share_watched": {
+      "default": "Watched",
+      "description": "Pill on the shared history card that marks the title as watched."
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."

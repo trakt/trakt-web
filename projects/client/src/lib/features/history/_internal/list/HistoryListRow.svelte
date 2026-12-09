@@ -2,6 +2,7 @@
   import ActionButton from "$lib/components/buttons/ActionButton.svelte";
   import CommentIcon from "$lib/components/icons/CommentIcon.svelte";
   import NotesIcon from "$lib/components/icons/NotesIcon.svelte";
+  import ShareIcon from "$lib/components/icons/ShareIcon.svelte";
   import Link from "$lib/components/link/Link.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
   import { useEpisodeSpoilerImage } from "$lib/features/spoilers/useEpisodeSpoilerImage.ts";
@@ -33,6 +34,7 @@
     layout,
     note,
     isInGroup = false,
+    onShare,
     onEditNote,
     menu,
   }: {
@@ -40,6 +42,7 @@
     layout: HistoryLayout;
     note: string | Nil;
     isInGroup?: boolean;
+    onShare: (entry: HistoryEntry) => void;
     onEditNote: (entry: HistoryEntry) => void;
     menu?: Snippet<[HistoryMenuTarget]>;
   } = $props();
@@ -160,6 +163,16 @@
         </ActionButton>
       </div>
     {/if}
+
+    <div class="history-row-secondary-action">
+      <ActionButton
+        label={m.label_history_row_share({ title: media.title })}
+        style="ghost"
+        onclick={() => onShare(entry)}
+      >
+        <ShareIcon />
+      </ActionButton>
+    </div>
 
     <div
       class="history-row-secondary-action history-row-note-action"

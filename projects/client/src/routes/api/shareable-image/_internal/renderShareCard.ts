@@ -23,7 +23,7 @@ type RenderShareCardProps = {
   fonts: ReadonlyArray<FontDetails>;
   images: ImageSource[];
   debug?: boolean;
-  format?: Extract<OutputFormat, 'jpeg' | 'raw'>;
+  format?: Extract<OutputFormat, 'jpeg' | 'png' | 'raw'>;
 };
 
 const registeredFonts = new WeakMap<Renderer, Set<string>>();

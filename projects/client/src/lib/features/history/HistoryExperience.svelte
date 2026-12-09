@@ -44,6 +44,7 @@
   import HistoryNoteEditorHost from "./_internal/notes/HistoryNoteEditorHost.svelte";
   import { historyPlayMenuContextAccessors } from "./_internal/notes/historyPlayMenuContextAccessors.ts";
   import { useHistoryNotes } from "./_internal/notes/useHistoryNotes.ts";
+  import HistoryShareSheet from "./_internal/share/HistoryShareSheet.svelte";
   import HistoryTimeline from "./_internal/timeline/HistoryTimeline.svelte";
   import HistoryWebHeader from "./_internal/shell/HistoryWebHeader.svelte";
   import { filterUnratedPlays } from "./_internal/filterUnratedPlays.ts";
@@ -65,8 +66,10 @@
 
   const notes = useHistoryNotes();
   let noteEntry = $state<HistoryEntry | null>(null);
+  let shareEntry = $state<HistoryEntry | null>(null);
   historyPlayMenuContextAccessors.set({
     editNote: (entry) => (noteEntry = entry),
+    share: (entries) => (shareEntry = entries.at(0) ?? null),
   });
 
   const WEEKS_PER_STEP = 4;
@@ -210,6 +213,7 @@
 
   const rowActions: HistoryRowActions = {
     noteFor: (entry) => $notes.get(entry.id)?.notes,
+    onShare: (entry) => (shareEntry = entry),
     onEditNote: (entry) => (noteEntry = entry),
   };
 
@@ -387,6 +391,13 @@
 
 {#if noteEntry}
   <HistoryNoteEditorHost entry={noteEntry} onClose={() => (noteEntry = null)} />
+{/if}
+{#if shareEntry}
+  <HistoryShareSheet
+    entry={shareEntry}
+    note={$notes.get(shareEntry.id)?.notes}
+    onClose={() => (shareEntry = null)}
+  />
 {/if}
 <HistoryChangeDateHost />
 

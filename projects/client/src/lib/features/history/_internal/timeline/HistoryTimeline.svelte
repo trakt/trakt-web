@@ -81,6 +81,7 @@
       {entry}
       {layout}
       note={rowActions.noteFor(entry)}
+      onShare={rowActions.onShare}
       onEditNote={rowActions.onEditNote}
       menu={rowActions.menu}
     />

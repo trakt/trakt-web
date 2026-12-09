@@ -4,7 +4,7 @@ import { toHistoryPlayMenuGroups } from './toHistoryPlayMenuGroups.ts';
 describe('util: toHistoryPlayMenuGroups', () => {
   it('should offer every item for a single play', () => {
     expect(toHistoryPlayMenuGroups({ playCount: 1, isLive: false })).toEqual([
-      ['note'],
+      ['share', 'note'],
       ['comment', 'list', 'watchlist'],
       ['change-date'],
       ['remove'],
@@ -13,6 +13,7 @@ describe('util: toHistoryPlayMenuGroups', () => {
 
   it('should hide the per-play items for a stack', () => {
     expect(toHistoryPlayMenuGroups({ playCount: 3, isLive: false })).toEqual([
+      ['share'],
       ['watchlist'],
       ['remove'],
     ]);
@@ -20,7 +21,7 @@ describe('util: toHistoryPlayMenuGroups', () => {
 
   it('should hide remove for the live play', () => {
     expect(toHistoryPlayMenuGroups({ playCount: 1, isLive: true })).toEqual([
-      ['note'],
+      ['share', 'note'],
       ['comment', 'list', 'watchlist'],
       ['change-date'],
     ]);

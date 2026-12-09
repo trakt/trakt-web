@@ -13,7 +13,7 @@ const SINGLE_PLAY_ONLY: ReadonlyArray<HistoryPlayMenuItemId> = [
 ];
 
 const GROUPS: ReadonlyArray<ReadonlyArray<HistoryPlayMenuItemId>> = [
-  ['note'],
+  ['share', 'note'],
   ['comment', 'list', 'watchlist'],
   ['change-date'],
   ['remove'],

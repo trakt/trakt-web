@@ -171,6 +171,8 @@ export const AnalyticsEvent = {
   HistoryNoteSave: buildEventKey(HISTORY_PREFIX, 'note-save'),
   HistoryNoteDelete: buildEventKey(HISTORY_PREFIX, 'note-delete'),
   HistoryPlayDateChange: buildEventKey(HISTORY_PREFIX, 'play-date-change'),
+  HistoryShareOpen: buildEventKey(HISTORY_PREFIX, 'share-open'),
+  HistoryShareExport: buildEventKey(HISTORY_PREFIX, 'share-export'),
 
   Favorite: buildEventKey(MEDIA_ACTION_PREFIX, 'favorite'),
   Rewatching: buildEventKey(MEDIA_ACTION_PREFIX, 'rewatching'),
