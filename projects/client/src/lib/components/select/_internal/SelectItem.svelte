@@ -138,7 +138,7 @@
       box-sizing: border-box;
       flex-shrink: 0;
 
-      border-radius: var(--border-radius-xs);
+      border-radius: var(--border-radius-s);
       cursor: pointer;
 
       color: var(--shade-500);

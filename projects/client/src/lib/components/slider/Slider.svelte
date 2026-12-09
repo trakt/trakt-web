@@ -141,7 +141,7 @@
     flex-grow: 1;
     cursor: pointer;
     overflow: hidden;
-    border-radius: var(--border-radius-xl);
+    border-radius: var(--border-radius-l);
 
     background-color: var(--color-filter-slider-track);
 

@@ -2,4 +2,5 @@ export type SelectVariant =
   | 'regular'
   | 'compact'
   | 'selected-label'
-  | 'selected-icon';
+  | 'selected-icon'
+  | 'glass';

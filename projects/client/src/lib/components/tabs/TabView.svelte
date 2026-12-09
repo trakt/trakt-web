@@ -1,9 +1,18 @@
 <script lang="ts">
   import { Tabs } from "bits-ui";
+  import { languageTag } from "$lib/features/i18n";
+  import { toHumanNumber } from "$lib/utils/formatting/number/toHumanNumber";
   import { lineClamp } from "../text/lineClamp";
   import type { TabViewProps } from "./models/TabViewProps";
 
-  const { value, tabs, onChange, tabPosition = "top" }: TabViewProps = $props();
+  const {
+    value,
+    tabs,
+    onChange,
+    tabPosition = "top",
+    ariaLabel,
+    panel,
+  }: TabViewProps = $props();
 
   const activeIndex = $derived(tabs.findIndex((t) => t.value === value));
 </script>
@@ -13,8 +22,16 @@
   data-tab-position={tabPosition}
   style="--tab-count: {tabs.length}; --active-index: {activeIndex}"
 >
-  <Tabs.Root {value} onValueChange={onChange} class="trakt-tabs-root">
-    <Tabs.List class="trakt-tabs-list">
+  <!-- Bound through the prop, so a click asks for the change instead of
+       making it: the content never sees a value it does not match, which
+       would hide it for the frame before the owner catches up. -->
+  <Tabs.Root bind:value={
+      () => value,
+      (next) => {
+        onChange(next);
+      }
+    } class="trakt-tabs-root">
+    <Tabs.List class="trakt-tabs-list" aria-label={ariaLabel}>
       <div class="trakt-tab-indicator"></div>
       {#each tabs as tab (tab.value)}
         <Tabs.Trigger class="trakt-tab-trigger" value={tab.value}>
@@ -23,34 +40,57 @@
               {@render tab.icon()}
             </span>
           {/if}
-          <span class="capitalize ellipsis" use:lineClamp={{ lines: 2 }}>
+          <span
+            class="trakt-tab-label capitalize ellipsis"
+            use:lineClamp={{ lines: 2 }}
+          >
             {tab.label}
           </span>
+          {#if tab.count != null}
+            <span class="trakt-tab-count small secondary">
+              {toHumanNumber(tab.count, languageTag())}
+            </span>
+          {/if}
         </Tabs.Trigger>
       {/each}
     </Tabs.List>
-
-    {#each tabs as tab (tab.value)}
-      <Tabs.Content value={tab.value}>
+    {#if panel}
+      <Tabs.Content {value}>
         {#snippet child({ props })}
-          {#if tab.value === value || tab.keepMounted}
-            <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-            <div {...props} class="trakt-tab-content" tabindex={-1}>
-              {@render tab.content()}
-            </div>
-          {/if}
+          <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+          <div {...props} class="trakt-tab-content" tabindex={-1}>
+            {@render panel(value)}
+          </div>
         {/snippet}
       </Tabs.Content>
-    {/each}
+    {:else}
+      {#each tabs as tab (tab.value)}
+        <Tabs.Content value={tab.value}>
+          {#snippet child({ props })}
+            {#if tab.value === value || tab.keepMounted}
+              <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+              <div {...props} class="trakt-tab-content" tabindex={-1}>
+                {@render tab.content?.()}
+              </div>
+            {/if}
+          {/snippet}
+        </Tabs.Content>
+      {/each}
+    {/if}
   </Tabs.Root>
 </div>
 
-<style>
+<style lang="scss">
+  @use "$style/scss/mixins/index" as *;
+
   .trakt-tab-view {
+    @include glass-segmented-recipe;
+
+    --tab-height: var(--ni-40);
     --tab-list-padding: var(--ni-4);
-    --tab-list-gap: var(--gap-xxs);
-    --tab-list-radius: var(--border-radius-pill);
-    --tab-radius: calc(var(--tab-list-radius) - var(--tab-list-padding));
+    --tab-list-gap: var(--ni-0);
+    --tab-list-radius: calc(var(--tab-height) / 2 + var(--tab-list-padding));
+    --tab-radius: calc(var(--tab-height) / 2);
 
     :global(.trakt-tabs-root) {
       display: flex;
@@ -59,7 +99,8 @@
     }
 
     :global(.trakt-tabs-list) {
-      background-color: var(--color-tablist-background);
+      background-color: var(--glass-track-fill);
+      box-shadow: var(--glass-track-shadow);
       padding: var(--tab-list-padding);
       border-radius: var(--tab-list-radius);
 
@@ -91,12 +132,11 @@
         )
       );
 
-      /* Shorthand so consumers can supply a gradient via the token. */
-      background: var(--color-tab-background);
+      background: var(--glass-thumb-fill);
+      box-shadow: var(--glass-thumb-shadow);
       border-radius: var(--tab-radius);
 
-      transition: transform var(--transition-spring-duration)
-        var(--transition-spring-ease);
+      transition: var(--glass-thumb-transition);
       will-change: transform;
       pointer-events: none;
     }
@@ -109,33 +149,34 @@
       justify-content: center;
       gap: var(--gap-xxs);
 
-      min-height: var(--segmented-select-segment-height);
+      min-height: var(--tab-height);
       position: relative;
 
       border: none;
       background-color: transparent;
 
-      color: var(--color-text-primary);
+      color: var(--glass-text);
       border-radius: var(--tab-radius);
 
-      transition: background-color var(--transition-increment) ease-in-out;
+      transition: color var(--transition-increment) ease-in-out;
 
       &[data-state="inactive"] {
         cursor: pointer;
-      }
-
-      &[data-state="active"] {
-        color: var(--color-tab-active-text);
-      }
-
-      &:hover:not([data-state="active"]) {
-        background-color: var(--color-tab-hover-background);
       }
 
       &:focus-visible {
         outline: var(--border-thickness-xs) solid currentColor;
         outline-offset: calc(-1 * var(--border-thickness-xs));
       }
+    }
+
+    /* Spelled out in full: an `&` state nested under :global() is pruned. */
+    :global(.trakt-tab-trigger[data-state="active"]) {
+      color: var(--glass-text-active);
+    }
+
+    :global(.trakt-tab-trigger:hover:not([data-state="active"])) {
+      color: var(--glass-text-active);
     }
 
     .trakt-tab-icon {
@@ -146,6 +187,18 @@
         width: var(--ni-16);
         height: var(--ni-16);
       }
+    }
+
+    // Sized on the span itself: the app types every bare span as body text.
+    .trakt-tab-label {
+      font-size: calc(var(--ni-14) + var(--ni-1));
+      font-weight: 700;
+    }
+
+    .trakt-tab-count {
+      flex-shrink: 0;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
     }
 
     .trakt-tab-content {

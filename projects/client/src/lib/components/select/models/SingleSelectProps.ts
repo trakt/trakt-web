@@ -1,4 +1,5 @@
 import type { Snippet } from 'svelte';
+import type { SelectMenuAlign } from './SelectMenuAlign.ts';
 import type { SelectOption } from './SelectOption.ts';
 import type { SelectTriggerVariant } from './SelectTriggerVariant.ts';
 
@@ -19,5 +20,6 @@ export type SingleSelectProps = {
   disabled?: boolean;
   autoWidth?: boolean;
   variant?: SelectTriggerVariant;
+  align?: SelectMenuAlign;
   onChange: (value: string) => void;
 } & (CustomTriggerProps | DefaultTriggerProps);

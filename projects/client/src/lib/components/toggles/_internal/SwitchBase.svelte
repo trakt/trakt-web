@@ -11,6 +11,7 @@
     icon,
     checked,
     indeterminate,
+    size = "normal",
     ...props
   }: SwitchBaseProps = $props();
 </script>
@@ -18,6 +19,7 @@
 <label
   class={variant === "novelty" ? "trakt-novelty-switch" : "trakt-switch"}
   class:has-custom-icon={!!icon}
+  data-size={size}
 >
   <input
     type="checkbox"
@@ -77,7 +79,7 @@
     width: var(--track-width);
     height: var(--track-height);
 
-    border-radius: var(--border-radius-xxl);
+    border-radius: var(--border-radius-xl);
     background-color: var(--color-switch-track-off);
     box-shadow: inset 0 var(--ni-1) var(--ni-2) var(--color-switch-track-shadow);
 
@@ -199,6 +201,13 @@
       transition: var(--transition-increment) ease;
       transition-property: transform, background-color, box-shadow;
     }
+  }
+
+  .trakt-switch[data-size="compact"] {
+    --track-width: var(--ni-36);
+    --track-height: var(--ni-22);
+    --thumb-size: var(--ni-18);
+    --thumb-inset: var(--ni-2);
   }
 
   @mixin state-styles($background-color, $foreground-color) {

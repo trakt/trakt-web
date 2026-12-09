@@ -10,6 +10,7 @@
     disabled = false,
     autoWidth = false,
     variant = "default",
+    align = "center",
     onChange,
     icon,
     trigger,
@@ -41,6 +42,7 @@
   {disabled}
   {autoWidth}
   {variant}
+  {align}
   {...triggerProps}
   onValueChange={onChange}
 >

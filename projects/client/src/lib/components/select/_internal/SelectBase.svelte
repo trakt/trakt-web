@@ -1,6 +1,7 @@
 <script lang="ts">
   import DropdownCaretIcon from "$lib/components/dropdown/DropdownCaretIcon.svelte";
   import { Select } from "bits-ui";
+  import type { SelectMenuAlign } from "../models/SelectMenuAlign.ts";
   import type { SelectTriggerVariant } from "../models/SelectTriggerVariant.ts";
   import type { Snippet } from "svelte";
   import type { SelectOption } from "../models/SelectOption.ts";
@@ -43,6 +44,7 @@
     header?: Snippet;
     autoWidth?: boolean;
     variant?: SelectTriggerVariant;
+    align?: SelectMenuAlign;
   } & (CustomTriggerProps | DefaultTriggerProps) &
     (SelectSingleProps | SelectMultipleProps);
 
@@ -55,6 +57,7 @@
     header,
     autoWidth = false,
     variant = "default",
+    align = "center",
     icon,
     selectedOption,
     trigger,
@@ -81,14 +84,16 @@
             <span class="trigger-icon">{@render icon()}</span>
           {/if}
           <span class="trigger-label ellipsis capitalize">{triggerLabel}</span>
-          {@render selectedOption?.tag?.(selectedOption)}
+          {#if variant !== "pill"}
+            {@render selectedOption?.tag?.(selectedOption)}
+          {/if}
           <DropdownCaretIcon {open} />
         </button>
       {/if}
     {/snippet}
   </Select.Trigger>
   <Select.Portal>
-    <Select.Content sideOffset={8} forceMount>
+    <Select.Content sideOffset={8} {align} forceMount>
       {#snippet child({ props, wrapperProps, open: contentOpen })}
         {#if contentOpen}
           <div {...wrapperProps}>
@@ -261,6 +266,73 @@
             color: var(--color-text-primary);
           }
         }
+      }
+    }
+
+    /* Beside a section label: the height, caps and stroke of its filter pills. */
+    &[data-variant="pill"] {
+      --button-height: calc(var(--ni-24) + var(--ni-2));
+
+      max-width: 100%;
+      padding: 0 var(--ni-12);
+      gap: var(--ni-6);
+
+      border-radius: var(--border-radius-pill);
+      border-color: var(--color-segmented-track-border);
+      background-color: var(--color-segmented-track-background);
+      color: var(--color-text-primary);
+
+      /* Set on the span itself: the global sheet sizes every bare span. */
+      .trigger-label {
+        @include label;
+        line-height: 1;
+      }
+
+      .trigger-icon {
+        :global(.select-pill-flag) {
+          font-size: var(--ni-14);
+          line-height: var(--ni-14);
+        }
+      }
+
+      :global(.trakt-dropdown-caret) {
+        width: var(--ni-10);
+        height: var(--ni-10);
+      }
+
+      /* Filters set these hooks to tint the pill while it narrows the results. */
+      &[data-has-value="true"] {
+        border-color: var(
+          --select-pill-value-border,
+          var(--color-segmented-track-border)
+        );
+        background-color: var(
+          --select-pill-value-background,
+          var(--color-segmented-track-background)
+        );
+        color: var(--select-pill-value-color, var(--color-text-primary));
+      }
+
+      &:not([data-disabled]) {
+        @include for-mouse {
+          &:hover,
+          &:focus-visible {
+            border-color: var(--color-filter-chip-border-hover);
+          }
+
+          &[data-has-value="true"]:hover,
+          &[data-has-value="true"]:focus-visible {
+            border-color: var(
+              --select-pill-value-border,
+              var(--color-filter-chip-border-hover)
+            );
+          }
+        }
+      }
+
+      /* Its own colours bypass the disabled tokens above, so it dims instead. */
+      &[data-disabled] {
+        opacity: 0.4;
       }
     }
   }

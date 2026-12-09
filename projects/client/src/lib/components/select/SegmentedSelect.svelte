@@ -27,6 +27,8 @@
     collapsedCount = 0,
     expanded = false,
     extension,
+    leading,
+    isLeadingOpen = false,
     onChange,
   }: SegmentedSelectProps<TValue> = $props();
 
@@ -42,7 +44,8 @@
   const collapseFrom = $derived(
     expandable ? options.length - collapsedCount : options.length,
   );
-  const isCollapsed = (index: number) => !expanded && index >= collapseFrom;
+  const isCollapsed = (index: number, option: SegmentedSelectOption<TValue>) =>
+    Boolean(option.isFolded) || (!expanded && index >= collapseFrom);
 
   const unfoldDelay = (index: number) => {
     if (index < collapseFrom) return "0ms";
@@ -71,12 +74,16 @@
     "data-dpad-navigation": collapsed ? undefined : DpadNavigationType.Item,
   });
 
+  const select = (next: TValue) => {
+    onChange(next);
+  };
+
   const navigate = (
     option: SegmentedSelectOption<TValue>,
     event: MouseEvent,
   ) => {
     event.preventDefault();
-    onChange(option.value);
+    select(option.value);
 
     const resolvedHref = (event.currentTarget as HTMLAnchorElement).href;
     goto(resolvedHref, {
@@ -107,7 +114,7 @@
 </script>
 
 {#snippet segment(option: SegmentedSelectOption<TValue>, index: number)}
-  {@const collapsed = isCollapsed(index)}
+  {@const collapsed = isCollapsed(index, option)}
   {#if option.href}
     <a
       bind:this={segmentEls[index]}
@@ -131,7 +138,7 @@
       type="button"
       {...segmentProps({ option, index, collapsed })}
       disabled={collapsed || disabled}
-      onclick={() => onChange(option.value)}
+      onclick={() => select(option.value)}
     >
       {@render body(option)}
     </button>
@@ -180,6 +187,18 @@
       aria-hidden="true"
     ></div>
 
+    {#if leading}
+      <div
+        class="segment-leading"
+        data-open={isLeadingOpen}
+        inert={!isLeadingOpen || undefined}
+      >
+        <div class="segment-leading-content">
+          {@render leading()}
+        </div>
+      </div>
+    {/if}
+
     {#each options as option, index (option.value)}
       {#if isLabelHidden}
         <Tooltip content={option.text} variant="compact">
@@ -205,6 +224,8 @@
   @use "$style/scss/mixins/index" as *;
 
   .trakt-segmented-select {
+    @include glass-segmented-recipe;
+
     --segment-height: var(--segmented-select-segment-height);
     --segment-inset: var(--ni-4);
     --segment-block-inset: var(--segment-inset);
@@ -215,13 +236,8 @@
     );
     --track-radius: var(--track-base-radius);
     --segment-radius: calc(var(--track-base-radius) - var(--segment-inset));
-    --selector-shadow:
-      inset 0 0 0 var(--border-thickness-xxs)
-        var(--color-segmented-selector-border),
-      var(--ni-0) var(--ni-6) var(--ni-16) var(--ni-0)
-        color-mix(in srgb, var(--color-shadow) 35%, transparent);
-    --track-shadow: inset 0 0 0 var(--border-thickness-xxs)
-      var(--color-segmented-track-border);
+    --selector-shadow: var(--glass-thumb-shadow);
+    --track-shadow: var(--glass-track-shadow);
 
     position: relative;
     box-sizing: border-box;
@@ -235,7 +251,7 @@
     border-radius: var(--track-radius);
     background-color: var(
       --segmented-select-background,
-      var(--color-segmented-track-background)
+      var(--glass-track-fill)
     );
     box-shadow: var(--track-shadow);
     backdrop-filter: blur(var(--ni-8));
@@ -285,11 +301,10 @@
     );
 
     border-radius: var(--segment-radius);
-    background: var(--color-segmented-selector-background);
+    background: var(--glass-thumb-fill);
     box-shadow: var(--selector-shadow);
 
-    transition: transform var(--transition-spring-duration)
-      var(--transition-spring-ease);
+    transition: var(--glass-thumb-transition);
 
     @media (prefers-reduced-motion: reduce) {
       transition: none;
@@ -314,7 +329,7 @@
     padding-inline: var(--ni-12);
     cursor: pointer;
 
-    color: var(--color-segmented-segment-foreground);
+    color: var(--glass-text);
     font-size: var(--font-size-text);
     border-radius: var(--segment-radius);
 
@@ -329,13 +344,11 @@
       min-width: 0;
     }
 
+    /* Plain text, like the tab count: the number rides the label's colour. */
     .label-count {
       flex-shrink: 0;
 
-      padding: var(--ni-1) var(--ni-6);
-      border-radius: var(--border-radius-pill);
-
-      background: color-mix(in srgb, currentColor 18%, transparent);
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
 
@@ -353,7 +366,7 @@
     }
 
     &.is-selected {
-      color: var(--color-segmented-selector-foreground);
+      color: var(--glass-text-active);
       cursor: default;
     }
 
@@ -366,7 +379,7 @@
     }
 
     &:focus-visible {
-      outline: var(--ni-2) solid var(--color-segmented-selector-foreground);
+      outline: var(--ni-2) solid var(--glass-text-active);
       outline-offset: calc(-1 * var(--ni-2));
     }
 
@@ -433,6 +446,37 @@
       margin-inline-start: var(--segment-gap);
     }
 
+    /*
+      The leading slot opens inside the track, in front of the segments,
+      without changing the track's height.
+    */
+    .segment-leading {
+      flex: none;
+      display: grid;
+      grid-template-columns: 0fr;
+      overflow: hidden;
+      opacity: 0;
+
+      transition:
+        grid-template-columns var(--expand-duration) var(--expand-ease),
+        margin-inline-end var(--expand-duration) var(--expand-ease),
+        opacity var(--transition-increment) ease-in-out;
+
+      &[data-open="true"] {
+        grid-template-columns: 1fr;
+        margin-inline-end: var(--segment-gap);
+        opacity: 1;
+        transition-delay: 0ms, 0ms, var(--transition-increment);
+      }
+    }
+
+    .segment-leading-content {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      height: var(--segment-height);
+    }
+
     .segment.is-collapsed {
       max-inline-size: 0;
       padding-inline: 0;
@@ -451,7 +495,7 @@
     }
 
     .segment.is-selected {
-      background: var(--color-segmented-selector-background);
+      background: var(--glass-thumb-fill);
       box-shadow: var(--selector-shadow);
     }
 
@@ -477,9 +521,28 @@
 
     @media (prefers-reduced-motion: reduce) {
       .segment,
+      .segment-leading,
       .segment-row:global([data-settled]) .segment-selector,
       .segment-row:global([data-tracking]) .segment-selector {
         transition: none;
+      }
+    }
+  }
+
+  .trakt-segmented-select[data-fill="true"] {
+    &[data-variant="selected-label"],
+    &[data-variant="selected-icon"] {
+      .segment-row {
+        display: grid;
+        grid-template-columns: repeat(var(--segment-count), minmax(0, 1fr));
+      }
+
+      .segment {
+        max-inline-size: none;
+      }
+
+      .segment + .segment {
+        margin-inline-start: 0;
       }
     }
   }
@@ -587,6 +650,199 @@
     @media (prefers-reduced-motion: reduce) {
       .segment .segment-icon {
         transition: none;
+      }
+    }
+  }
+
+  /* No track: each option is its own 26px pill inside a 44px target. */
+  .trakt-segmented-select[data-style="pills"] {
+    --segment-height: calc(var(--ni-24) + var(--ni-2));
+    --segment-inset: var(--ni-0);
+    --segment-block-inset: calc((var(--ni-44) - var(--segment-height)) / 2);
+    --segment-gap: var(--ni-6);
+    --segment-radius: var(--border-radius-pill);
+    --glass-thumb-transition: transform var(--transition-spring-duration)
+      var(--transition-spring-ease);
+
+    --overshoot-room: var(--segmented-select-overshoot-room, var(--ni-32));
+
+    padding-inline: calc(var(--scroll-inset) + var(--overshoot-room));
+    margin-inline: calc(-1 * var(--overshoot-room));
+    max-width: calc(100% + 2 * var(--overshoot-room));
+    pointer-events: none;
+
+    background-color: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+
+    .segment {
+      pointer-events: auto;
+      padding-inline: var(--ni-12);
+      color: var(--color-text-secondary);
+      transition-property: background-color, color, box-shadow;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset-block: calc(-1 * var(--segment-block-inset));
+        inset-inline: 0;
+      }
+
+      &:not(.is-selected) {
+        background-color: var(--color-segmented-track-background);
+        box-shadow: inset 0 0 0 var(--border-thickness-xxs)
+          var(--color-segmented-track-border);
+
+        @include for-mouse {
+          &:hover {
+            box-shadow: inset 0 0 0 var(--border-thickness-xxs)
+              var(--color-filter-chip-border-hover);
+            color: var(--color-text-primary);
+          }
+        }
+      }
+
+      &.is-selected {
+        color: var(--color-segmented-selector-foreground);
+      }
+
+      /* Set on the span itself: the global sheet sizes every bare span. */
+      .label-text {
+        font-size: var(--font-size-text-small);
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        line-height: 1;
+        text-transform: uppercase;
+      }
+
+      .segment-icon :global(svg) {
+        width: var(--ni-14);
+        height: var(--ni-14);
+      }
+    }
+
+    &[data-variant="selected-icon"] .segment {
+      .segment-icon {
+        width: var(--ni-14);
+        margin-inline-end: var(--ni-6);
+      }
+
+      &:not(.is-selected) .segment-icon {
+        width: 0;
+        margin-inline-end: 0;
+      }
+    }
+  }
+
+  // Glass size: a taller pill of equal halves; the live option's count takes
+  // the accent. The glass colours themselves are the base look.
+  .trakt-segmented-select[data-variant="glass"] {
+    --segment-height: var(--ni-40);
+    --segment-gap: var(--ni-0);
+    --track-base-radius: calc(
+      var(--segment-height) / 2 + var(--segment-inset)
+    );
+    --segment-radius: calc(var(--segment-height) / 2);
+    --segment-font-size: calc(var(--ni-14) + var(--ni-1));
+    --segment-count-font-size: calc(var(--ni-12) + var(--ni-1));
+
+    // The overshoot may lean the thumb past the track's edge for a frame.
+    overflow: visible;
+
+    .segment {
+      .segment-label {
+        gap: var(--ni-8);
+      }
+
+      // Sized on the spans themselves: the app types every bare span as
+      // body text, which an inherited size would lose to.
+      .label-text {
+        font-size: var(--segment-font-size);
+        font-weight: 700;
+      }
+
+      .label-count {
+        font-size: var(--segment-count-font-size);
+      }
+
+      &.is-selected .label-count {
+        color: var(--color-segmented-glass-count);
+      }
+    }
+  }
+
+  .trakt-segmented-select[data-style="chips"] {
+    --track-shadow: none;
+    --segment-inset: var(--ni-0);
+    --segment-block-inset: var(--ni-0);
+    --segment-gap: var(--gap-xs);
+
+    background-color: transparent;
+    backdrop-filter: none;
+
+    .segment-row {
+      display: flex;
+      align-items: center;
+    }
+
+    .segment-selector {
+      display: none;
+    }
+
+    .segment {
+      flex: none;
+      padding-inline: var(--ni-14);
+
+      border-radius: var(--border-radius-pill);
+      background-color: var(--color-history-pill-background);
+      color: var(--color-text-secondary);
+      font-size: calc(13 * var(--ni-1));
+
+      transition: var(--transition-increment) ease-in-out;
+      transition-property: color, background-color;
+
+      &.is-selected {
+        background-color: var(--color-history-chip-active-background);
+        color: var(--color-history-chip-active-foreground);
+      }
+
+      .segment-label {
+        gap: var(--ni-8);
+      }
+
+      .label-text {
+        font-size: inherit;
+      }
+
+      .label-count {
+        box-sizing: border-box;
+        height: var(--ni-20);
+        padding-inline: var(--ni-8);
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        border-radius: var(--border-radius-pill);
+        background-color: var(--color-history-chip-badge-background);
+
+        font-size: var(--ni-12);
+        font-weight: 700;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+      }
+
+      &.is-selected .label-count {
+        background-color: color-mix(
+          in srgb,
+          var(--color-history-chip-active-foreground) 12%,
+          transparent
+        );
+      }
+
+      &:focus-visible {
+        outline-color: var(--color-input-focus);
+        outline-offset: var(--ni-2);
       }
     }
   }
