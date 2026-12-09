@@ -18143,6 +18143,14 @@
       "default": "Share via...",
       "description": "Text of the share menu option that opens the share options of the device."
     },
+    "list_caption_collection_because_you_watched": {
+      "default": "Because you watched {title}",
+      "description": "One-line reason under a recommended official list when a single title the user watched led to it. {title} is the name of a movie or show."
+    },
+    "list_caption_collection_because_you_watched_and_more": {
+      "default": "Because you watched {title} and {count} more",
+      "description": "One-line reason under a recommended official list when several titles the user watched led to it. {title} is the name of a movie or show, {count} is how many other titles also matched."
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."

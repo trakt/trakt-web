@@ -1,5 +1,6 @@
 import { assertDefined } from '$lib/utils/assert/assertDefined.ts';
 import { ListedMoviesResponseMock } from '$mocks/data/lists/response/ListedMoviesResponseMock.ts';
+import { ProminentListsResponseMock } from '$mocks/data/lists/response/ProminentListsResponseMock.ts';
 import { ListedShowsResponseMock } from '$mocks/data/lists/response/ListedShowsResponseMock.ts';
 import { HereticListsResponseMock } from '$mocks/data/summary/movies/heretic/response/HereticListsResponseMock.ts';
 import { SiloListsResponseMock } from '$mocks/data/summary/shows/silo/response/SiloListsResponseMock.ts';
@@ -7,6 +8,15 @@ import { UserProfileHarryResponseMock } from '$mocks/data/users/response/UserPro
 import { http, HttpResponse } from 'msw';
 
 export const lists = [
+  http.get('http://localhost/lists/popular/official*', () => {
+    return HttpResponse.json(ProminentListsResponseMock);
+  }),
+  http.get('http://localhost/lists/trending/personal*', () => {
+    return HttpResponse.json(ProminentListsResponseMock);
+  }),
+  http.get('http://localhost/lists/popular/personal*', () => {
+    return HttpResponse.json(ProminentListsResponseMock);
+  }),
   http.get(
     `http://localhost/lists/${
       assertDefined(SiloListsResponseMock.at(0)).ids.trakt
