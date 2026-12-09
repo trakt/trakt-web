@@ -79,6 +79,11 @@
       &:focus-visible {
         :global(.trakt-link) {
           border-color: color-mix(in srgb, var(--purple-500) 50%, transparent);
+
+          --vip-thread-label-color: var(--color-vip-thread-label-hover);
+          --vip-thread-ring-weight: var(--ni-2);
+          --vip-thread-intensity: 1.4;
+          --vip-thread-boost: running;
         }
       }
     }
