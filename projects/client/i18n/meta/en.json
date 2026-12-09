@@ -18272,6 +18272,27 @@
       "default": "on the go",
       "description": "Note under the number of different shows a user watched this month: the shows they are currently in the middle of."
     },
+    "link_text_view_all_favorites": {
+      "default": "View all favorites",
+      "description": "Link at the bottom of the new faves drawer that opens the member's full favorites page."
+    },
+    "text_fave_fact_favorited": {
+      "default": "Favorited",
+      "description": "Bold lead-in before the date a title was favorited, in the new faves drawer."
+    },
+    "text_fave_fact_rating": {
+      "default": "{rating}/10",
+      "description": "The viewer's own rating of a favorited title out of ten, in the new faves drawer.",
+      "variables": {
+        "rating": {
+          "type": "number"
+        }
+      }
+    },
+    "text_fave_fact_your_rating": {
+      "default": "your rating",
+      "description": "Follows the rating out of ten in the new faves drawer."
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."
