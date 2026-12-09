@@ -13968,6 +13968,54 @@
       "default": "longest streak, in days",
       "description": "Name of a metric on the You vs other VIPs scene: the longest run of days in a row with a play, counted in days. Lowercase because it is also used inside a sentence."
     },
+    "yir_2026_report_coming_back_kicker": {
+      "default": "Coming back",
+      "description": "Year in Review 2026 report, tile listing the user's shows that return with new episodes: small label above the title."
+    },
+    "yir_2026_scene_coming_back_also": {
+      "default": "Also coming back",
+      "description": "Year in Review 2026 coming back scene: small label above the other returning shows, next to the lead one."
+    },
+    "yir_2026_scene_coming_back_days_to_go": {
+      "default": "Days to go",
+      "description": "Year in Review 2026 coming back scene: small label under a number like 23, counting down to the lead show's next episode."
+    },
+    "yir_2026_scene_coming_back_plays": {
+      "default": "{plays} this year",
+      "description": "Year in Review 2026 coming back scene: how much the user watched a show this year. {plays} is a count with its unit, like 46 plays."
+    },
+    "yir_2026_scene_coming_back_title": {
+      "default": "Not done\nwith you yet",
+      "description": "Year in Review 2026 coming back scene headline above the user's most watched shows that are still running and will return. Keep the line break if your language allows it."
+    },
+    "yir_2026_report_coming_back_note": {
+      "default": "Dates land as soon as they're announced",
+      "description": "Year in Review 2026 report, coming back tile: muted line under the title, shown instead of a per-row date when none of the returning shows has an announced air date."
+    },
+    "yir_2026_scene_coming_back_next_label": {
+      "default": "Next episode",
+      "description": "Year in Review 2026 coming back scene: small label under the date of the lead show's next episode, for a show in the middle of a season."
+    },
+    "yir_2026_scene_coming_back_tba": {
+      "default": "Date TBA",
+      "description": "Year in Review 2026 coming back scene: shown when a returning show has no announced date yet. TBA means to be announced; keep it short."
+    },
+    "yir_2026_scene_coming_back_tba_short": {
+      "default": "TBA",
+      "description": "Year in Review 2026 coming back scene: big value shown when the lead returning show has no announced date. Means to be announced; keep it as short as possible."
+    },
+    "yir_2026_scene_coming_back_premiere_label": {
+      "default": "Season {season} premiere",
+      "description": "Year in Review 2026 coming back scene: small label under the date the lead show's next season starts. {season} is a number."
+    },
+    "yir_2026_scene_coming_back_day_to_go": {
+      "default": "Day to go",
+      "description": "Year in Review 2026 coming back scene: small label under the number 1, counting down to the lead show's next episode."
+    },
+    "yir_2026_scene_coming_back_return_label": {
+      "default": "Return date",
+      "description": "Year in Review 2026 coming back scene: small label under the lead show's return date, or under TBA when there is none yet."
+    },
     "preview_feature_title_vip_veteran": {
       "default": "VIP veteran status",
       "description": "Product feature name for the preview feature that marks members who have kept VIP without a break for years."

@@ -57,6 +57,14 @@ export const shows = [
     return HttpResponse.json(ShowSiloResponseMock);
   }),
   http.get(
+    `http://localhost/shows/${ShowSiloResponseMock.ids.slug}/next_episode`,
+    () => HttpResponse.json(EpisodeSiloResponseMock),
+  ),
+  http.get(
+    'http://localhost/shows/no-next-episode/next_episode',
+    () => new HttpResponse(null, { status: 204 }),
+  ),
+  http.get(
     `http://localhost/shows/${ShowSiloResponseMock.ids.slug}/translations`,
     ({ request }) => {
       const language = new URL(request.url).searchParams.get('language') ?? '';
