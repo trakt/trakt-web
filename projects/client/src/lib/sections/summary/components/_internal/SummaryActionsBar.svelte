@@ -12,7 +12,11 @@
     metaInfo?: string;
   };
 
-  const { children, popup }: ChildrenProps & { popup?: SummaryPopupProps } =
+  const {
+    children,
+    popup,
+    trailing,
+  }: ChildrenProps & { popup?: SummaryPopupProps; trailing?: Snippet } =
     $props();
 
   const { activeTheme } = useSeasonalTheme();
@@ -26,19 +30,28 @@
   <SeasonalActionBarMascot />
   {@render children()}
 
-  {#if popup}
-    <SummaryActionsPopup
-      title={popup.title}
-      metaInfo={popup.metaInfo}
-      transitionDuration={sliderTransitionMs}
-    >
-      {@render popup.actions()}
-    </SummaryActionsPopup>
-  {/if}
+  <span class="trakt-summary-actions-bar-end">
+    {#if popup}
+      <SummaryActionsPopup
+        title={popup.title}
+        metaInfo={popup.metaInfo}
+        transitionDuration={sliderTransitionMs}
+      >
+        {@render popup.actions()}
+      </SummaryActionsPopup>
+    {/if}
+
+    {@render trailing?.()}
+  </span>
 </div>
 
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;
+
+  /* Layout-neutral unless a caller seats the bar's end as one group. */
+  .trakt-summary-actions-bar-end {
+    display: contents;
+  }
 
   .trakt-summary-actions-bar {
     --actions-bar-height: var(--ni-56);
@@ -53,14 +66,22 @@
     position: relative;
 
     height: var(--actions-bar-height);
-    width: var(--ni-280);
+    /* Configurable so a container can stretch the tray to its own measure -
+       the revamped header's poster rail fills its 264px column. */
+    width: var(--summary-actions-bar-width, var(--ni-280));
 
     padding: var(--actions-bar-inset);
     box-sizing: border-box;
 
-    background-color: var(--color-actions-bar-background);
+    /* Configurable so a caller's own tray can carry the surface instead. */
+    background-color: var(
+      --summary-actions-bar-background,
+      var(--color-actions-bar-background)
+    );
     border-radius: var(--actions-bar-radius);
-    box-shadow: var(--shadow-raised);
+    /* Configurable so a caller can opt out of the lift: on a flat surface the
+       raised shadow reads as a halo around the tray, not as elevation. */
+    box-shadow: var(--summary-actions-bar-shadow, var(--shadow-raised));
 
     transition: border-radius var(--popup-transition-duration) ease-in-out;
     transition-delay: calc(var(--popup-transition-duration) / 2);
@@ -73,8 +94,11 @@
       height: var(--ni-16);
     }
 
+    /* Room for the mascot peeking over the bar. A caller that seats the bar
+       in a row of other controls clears it, or the bar alone drops off the
+       row's centre line, and makes the room above the row instead. */
     &.has-seasonal-theme {
-      margin-top: var(--ni-10);
+      margin-top: var(--summary-actions-bar-seasonal-headroom, var(--ni-10));
     }
 
     &:global(:has(.trakt-media-actions-popup-button.is-opened)) {
@@ -84,7 +108,13 @@
     }
 
     @include for-tablet-sm-and-below {
-      width: var(--summary-poster-width);
+      /*
+        The configured width must keep winning here. Without it, a caller that
+        configures the tray (e.g. fit-content) got the poster width only below
+        tablet-sm - wider than its desktop size, so the tray grew as the window
+        shrank. Unconfigured callers keep matching the poster, as shipped.
+      */
+      width: var(--summary-actions-bar-width, var(--summary-poster-width));
       &:global(:has(.trakt-media-actions-popup-button.is-opened)) {
         border-radius: var(--actions-bar-radius);
       }

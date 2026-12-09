@@ -1,0 +1,118 @@
+<script lang="ts">
+  import MediaReactionsBadge from "$lib/features/media-reactions/MediaReactionsBadge.svelte";
+  import type { MediaEntry } from "$lib/requests/models/MediaEntry.ts";
+  import type { MediaType } from "$lib/requests/models/MediaType.ts";
+  import RatingBadge from "../../../rating/RatingBadge.svelte";
+
+  /*
+    How you felt, what you scored it and whether you love it, as one row of
+    three answers. On a phone it is the top half of the bottom navigation; on a
+    tablet, which has no bottom navigation, it floats on its own. The caller
+    decides when it appears: only a watched title has anything to answer.
+  */
+  const {
+    target,
+    placement,
+  }: {
+    target: { type: MediaType; media: MediaEntry };
+    placement: "navbar" | "floating";
+  } = $props();
+</script>
+
+<div class="trakt-summary-rate-row" data-placement={placement}>
+  <MediaReactionsBadge
+    variant="row"
+    type={target.type}
+    slug={target.media.slug}
+    id={target.media.id}
+  />
+  <RatingBadge {target} favorite look="row" />
+</div>
+
+<style lang="scss">
+  @use "$style/scss/mixins/index" as *;
+
+  .trakt-summary-rate-row {
+    --rate-row-height: calc(var(--ni-52) + var(--ni-2));
+    --rate-row-surface: color-mix(
+      in srgb,
+      var(--color-background-navbar-base) 88%,
+      transparent
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    box-sizing: border-box;
+    width: 100%;
+    height: var(--rate-row-height);
+    padding-inline: var(--ni-8);
+
+    animation: rate-row-in 200ms ease-out both;
+
+    /* The groups' own wrappers: the rating cluster is flattened so the three
+       answers are siblings and each can carry a hairline before it. */
+    :global(.trakt-rating-badge-cluster) {
+      display: contents;
+    }
+
+    :global(.trakt-popover-trigger),
+    :global(.trakt-favorite-action) {
+      position: relative;
+    }
+
+    :global(.trakt-popover-trigger)::before,
+    :global(.trakt-favorite-action)::before {
+      content: "";
+      position: absolute;
+      inset-block: calc(50% - var(--ni-12));
+      inset-inline-start: calc(-1 * var(--ni-4));
+      width: var(--ni-1);
+      background: color-mix(in srgb, var(--color-foreground) 12%, transparent);
+    }
+
+    &[data-placement="floating"] {
+      position: fixed;
+      inset-inline: 0;
+      inset-block-end: calc(var(--ni-14) + env(safe-area-inset-bottom, 0px));
+      z-index: var(--layer-overlay);
+
+      width: calc(var(--ni-340) + var(--ni-80));
+      max-width: calc(100vw - var(--ni-32));
+      margin-inline: auto;
+
+      background-color: var(--rate-row-surface);
+      backdrop-filter: blur(var(--ni-20));
+      border-radius: var(--ni-24);
+      box-shadow: inset 0 0 0 var(--ni-1)
+        color-mix(in srgb, var(--color-foreground) 7%, transparent);
+    }
+  }
+
+  /* The floating row covers the foot of the page: leave room to scroll past it. */
+  :global(body:has(.trakt-summary-rate-row[data-placement="floating"])) {
+    padding-block-end: calc(
+      var(--ni-52) + var(--ni-2) + var(--ni-14) +
+        env(safe-area-inset-bottom, 0px)
+    );
+  }
+
+  @keyframes rate-row-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--rate-row-height));
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .trakt-summary-rate-row {
+      animation: none;
+    }
+  }
+</style>

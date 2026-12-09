@@ -18167,6 +18167,10 @@
       "default": "Choose country",
       "description": "Aria-label for the country picker at the top of the where-to-watch drawer."
     },
+    "button_text_rate_row_rate": {
+      "default": "Rate",
+      "description": "Short label beside the empty star in the summary rate row, shown until the viewer has rated the title."
+    },
     "header_guests": {
       "default": "Guests",
       "description": "Short label for the guest stars of a show, season or episode, as a filter pill in the people section of a drawer."
@@ -18823,6 +18827,10 @@
     "text_where_to_watch_with_ads": {
       "default": "With ads",
       "description": "Short note in the where-to-watch drawer that tells two services with the same name apart, marking the version that is supported by advertising."
+    },
+    "tooltip_rate_requires_watch": {
+      "default": "Mark as watched before rating / adding to favorites",
+      "description": "Tooltip on the disabled rating star and favorite heart in the summary header, explaining that both need the title to be watched first."
     },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",

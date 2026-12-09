@@ -148,6 +148,55 @@
     &.has-contextual-content {
       gap: var(--gap-m);
     }
+
+    /*
+      A summary's rate row and the links read as one surface: the row on top,
+      a hairline between them inset from both edges, the links below. The
+      navbar stays docked, so it never changes shape when the row appears.
+    */
+    &:has(:global(.trakt-summary-rate-row)) {
+      --rate-row-nav-height: var(--ni-64);
+
+      gap: 0;
+      padding-block: 0 calc(var(--ni-16) + env(safe-area-inset-bottom, 0px));
+      height: calc(
+        var(--rate-row-nav-height) + env(safe-area-inset-bottom, 0px) +
+          var(--contextual-height)
+      );
+
+      background-color: color-mix(
+        in srgb,
+        var(--color-background-navbar-base) 88%,
+        transparent
+      );
+      backdrop-filter: blur(var(--ni-20));
+
+      .trakt-mobile-navbar-actions {
+        position: relative;
+        padding: 0;
+        margin-block-end: var(--ni-16);
+
+        &::after {
+          content: "";
+          position: absolute;
+          inset-inline: var(--ni-16);
+          inset-block-end: 0;
+          height: var(--ni-1);
+          background: color-mix(
+            in srgb,
+            var(--color-foreground) 7%,
+            transparent
+          );
+        }
+      }
+    }
+  }
+
+  .trakt-mobile-navbar:has(:global(.trakt-summary-rate-row)) + .trakt-mobile-navbar-spacer {
+    height: calc(
+      var(--ni-64) + env(safe-area-inset-bottom, 0px) + var(--contextual-height)
+    );
+    padding-block: 0;
   }
 
   .trakt-mobile-navbar-links {

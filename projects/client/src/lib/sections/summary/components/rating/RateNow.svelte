@@ -9,16 +9,25 @@
   import { ratingDelight } from "./_internal/ratingDelight.ts";
   import RatingStars from "./_internal/RatingStars.svelte";
   import RottenTomato from "./_internal/RottenTomato.svelte";
-  import { useIsRateable } from "./_internal/useIsRateable";
+  import { useIsRateable } from "./useIsRateable";
   import type { RatingDelight } from "./models/RatingDelight.ts";
   import type { RateNowProps } from "./models/RateNowProps";
   import { useRatings } from "./useRatings";
 
   const {
     variant = "guard",
+    showFavorite = true,
     onclick,
     ...props
-  }: RateNowProps & { variant?: "allow" | "guard" } = $props();
+  }: RateNowProps & {
+    variant?: "allow" | "guard";
+    /**
+     * Whether the heart rides along with the stars. A caller that seats the
+     * favourite itself (the masthead puts it beside the rating mark) asks for
+     * `false` rather than getting it twice.
+     */
+    showFavorite?: boolean;
+  } = $props();
 
   const { isRateable } = $derived(useIsRateable(props));
 
@@ -100,7 +109,7 @@
 
       {#if $isQueued}<QueuedTag />{/if}
 
-      {#if props.type !== "episode" && props.type !== "season" && props.media.title}
+      {#if showFavorite && props.type !== "episode" && props.type !== "season" && props.media.title}
         <div
           class="trakt-favorite-action"
           transition:slideFade={{ duration: 300, axis: "x" }}

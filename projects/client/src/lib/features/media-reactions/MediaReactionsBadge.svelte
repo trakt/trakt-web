@@ -100,6 +100,7 @@
   const glyphs = $derived(merged.top);
 
   const isCompact = $derived(variant === "compact");
+  const isRow = $derived(variant === "row");
 
   const isInitialLoading = $derived(
     !isCompact && $isLoading && merged.totalCount === 0,
@@ -122,9 +123,10 @@
     <span
       class="trakt-media-reactions-badge"
       class:is-bare={!hasRoom && chosen.length === 0}
+      class:is-row={isRow}
     >
       <span class="badge-mine">
-        {#if current}
+        {#if current && !isRow}
           <span class="mine-roll">
             {#key current}
               <span
@@ -144,7 +146,7 @@
         {/if}
       </span>
 
-      {#if hasRoom || (!isCompact && chosen.length > 1)}
+      {#if !isRow && (hasRoom || (!isCompact && chosen.length > 1))}
         <span
           class="badge-divider"
           class:has-icon-before={chosen.length === 0}
@@ -223,6 +225,33 @@
     :global(svg) {
       width: var(--ni-20);
       height: var(--ni-20);
+    }
+  }
+
+  /*
+    The rate row: the add-reaction icon always, then the stack overlapping and
+    the count. The viewer's own pick is already in the stack.
+  */
+  .trakt-media-reactions-badge.is-row {
+    gap: var(--ni-8);
+    padding: var(--ni-4) var(--ni-8);
+
+    .badge-room {
+      gap: var(--ni-8);
+    }
+
+    .badge-glyphs > :global(* + *) {
+      margin-inline-start: calc(-1 * var(--ni-4));
+    }
+
+    .badge-glyphs > :global(:nth-child(n + 3)) {
+      @include for-tablet-sm-and-below {
+        display: none;
+      }
+    }
+
+    .badge-glyphs > :global(:nth-child(n + 4)) {
+      display: none;
     }
   }
 
