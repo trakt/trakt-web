@@ -3,6 +3,8 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import { useNowPlaying } from "$lib/features/toast/useNowPlaying";
   import type { NowPlayingItem } from "$lib/requests/models/NowPlayingItem";
+  import ShareAction from "$lib/sections/media-actions/share/ShareAction.svelte";
+  import type { ShareTarget } from "$lib/sections/media-actions/share/ShareTarget";
   import { toHumanClockTime } from "$lib/utils/formatting/date/toHumanClockTime";
   import { toHumanDuration } from "$lib/utils/formatting/date/toHumanDuration";
   import { getToastTitle } from "./getToastTitle";
@@ -20,6 +22,16 @@
   );
   const remainingDuration = $derived(
     toHumanDuration({ minutes: $remainingMinutes }, languageTag()),
+  );
+  const shareTarget = $derived<ShareTarget>(
+    nowPlaying.type === "episode"
+      ? {
+          type: "episode",
+          showSlug: nowPlaying.show.slug,
+          season: nowPlaying.media.season,
+          episode: nowPlaying.media.number,
+        }
+      : { type: "movie", slug: nowPlaying.media.slug },
   );
 </script>
 
@@ -39,7 +51,16 @@
           {m.header_now_playing()}
         </span>
       {/if}
-      <StopButton {nowPlaying} {title} />
+      <div class="now-playing-actions">
+        <ShareAction
+          target={shareTarget}
+          {title}
+          source="now-playing-toast"
+          style="action"
+          size="small"
+        />
+        <StopButton {nowPlaying} {title} />
+      </div>
     </div>
 
     <span class="bold ellipsis">
@@ -99,13 +120,17 @@
     justify-content: space-between;
 
     position: relative;
+  }
 
-    :global(.trakt-action-button) {
-      --stop-button-offset: var(--ni-neg-6);
-      position: absolute;
-      top: calc(var(--stop-button-offset) - var(--content-vertical-padding));
-      inset-inline-end: var(--stop-button-offset);
-    }
+  .now-playing-actions {
+    --stop-button-offset: var(--ni-neg-6);
+
+    display: flex;
+    align-items: center;
+    gap: var(--gap-m);
+    position: absolute;
+    top: calc(var(--stop-button-offset) - var(--content-vertical-padding));
+    inset-inline-end: var(--stop-button-offset);
   }
 
   .trakt-now-playing-info {
