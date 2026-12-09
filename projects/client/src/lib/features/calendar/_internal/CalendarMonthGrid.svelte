@@ -21,6 +21,7 @@
     variant = "default",
     isLoading = false,
     isActiveWeekPinned = false,
+    streakDays,
     dotVariant = "accent",
     onSelectDay,
   }: {
@@ -30,6 +31,7 @@
     variant?: "default" | "mini" | "fill";
     isLoading?: boolean;
     isActiveWeekPinned?: boolean;
+    streakDays?: ReadonlySet<string>;
     dotVariant?: "accent" | "activity";
     onSelectDay?: (day: { date: Date; items: T[] }) => void;
   } = $props();
@@ -95,6 +97,7 @@
               <span
                 class="dot"
                 data-variant={dotVariant}
+                class:is-streak={streakDays?.has(dateKey(cell.date))}
                 class:is-wide={cell.items.length > 1}
               ></span>
             {/if}
@@ -222,6 +225,10 @@
 
       &[data-variant="activity"] {
         background-color: var(--color-calendar-activity-indicator);
+
+        &.is-streak {
+          background-color: var(--color-calendar-streak-indicator);
+        }
 
         &.is-wide {
           width: var(--ni-10);

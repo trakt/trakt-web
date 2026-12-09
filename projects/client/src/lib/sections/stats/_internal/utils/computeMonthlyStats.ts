@@ -1,4 +1,7 @@
-import { getDayKey } from '$lib/utils/date/getDayKey.ts';
+import { getStartOfDay } from '$lib/utils/date/getStartOfDay.ts';
+import { buildStreakSegments } from './buildStreakSegments.ts';
+import { findActiveSegmentIndex } from './findActiveSegmentIndex.ts';
+import { toSortedActiveDays } from './toSortedActiveDays.ts';
 
 export type MonthlyStats = {
   readonly currentStreak: number;
@@ -9,76 +12,16 @@ export type MonthlyStats = {
   readonly activeDaysThisYear: number;
 };
 
-type StreakSegment = {
-  readonly end: Date;
-  readonly length: number;
-};
-
-function toMidnight(date: Date): Date {
-  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
-}
-
-function areConsecutiveDays(dateA: Date, dateB: Date): boolean {
-  const nextDay = new Date(
-    dateA.getFullYear(),
-    dateA.getMonth(),
-    dateA.getDate() + 1,
-  );
-  return nextDay.getTime() === dateB.getTime();
-}
-
-function deduplicateAndSort(dates: ReadonlyArray<Date>): ReadonlyArray<Date> {
-  const uniqueByDay = new Map(
-    dates.map((date) => {
-      const normalized = toMidnight(date);
-      return [getDayKey(normalized), normalized];
-    }),
-  );
-  return [...uniqueByDay.values()].sort((a, b) => a.getTime() - b.getTime());
-}
-
-function buildStreakSegments(
-  sortedDays: ReadonlyArray<Date>,
-): ReadonlyArray<StreakSegment> {
-  if (sortedDays.length === 0) return [];
-
-  const [first, ...rest] = sortedDays;
-
-  if (!first) return [];
-
-  return rest.reduce<ReadonlyArray<StreakSegment>>(
-    (segments, day, index) => {
-      const previousDay = sortedDays[index];
-      const lastSegment = segments.at(-1);
-
-      if (
-        !previousDay ||
-        !lastSegment ||
-        !areConsecutiveDays(previousDay, day)
-      ) {
-        return [...segments, { end: day, length: 1 }];
-      }
-
-      return [
-        ...segments.slice(0, -1),
-        { end: day, length: lastSegment.length + 1 },
-      ];
-    },
-    [{ end: first, length: 1 }],
-  );
-}
-
 export function computeMonthlyStats(
   watchedDates: ReadonlyArray<Date>,
   now: Date,
 ): MonthlyStats {
-  const today = toMidnight(now);
+  const today = getStartOfDay(now);
   const currentMonth = today.getMonth();
   const currentYear = today.getFullYear();
   const monthStart = new Date(currentYear, currentMonth, 1);
-  const yesterday = new Date(currentYear, currentMonth, today.getDate() - 1);
 
-  const sortedDays = deduplicateAndSort(watchedDates);
+  const sortedDays = toSortedActiveDays(watchedDates);
   const totalElapsedDaysThisMonth = today.getDate();
 
   const activeDaysThisMonth = sortedDays.filter(
@@ -91,11 +34,7 @@ export function computeMonthlyStats(
 
   const segments = buildStreakSegments(sortedDays);
 
-  const activeSegmentIndex = segments.findIndex(
-    (segment) =>
-      segment.end.getTime() === today.getTime() ||
-      segment.end.getTime() === yesterday.getTime(),
-  );
+  const activeSegmentIndex = findActiveSegmentIndex({ segments, today });
 
   const currentStreak =
     activeSegmentIndex >= 0 ? (segments[activeSegmentIndex]?.length ?? 0) : 0;

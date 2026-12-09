@@ -3,6 +3,7 @@
   import type { Snippet } from "svelte";
   import HistoryFilterChips from "./HistoryFilterChips.svelte";
   import HistoryPanelButton from "./HistoryPanelButton.svelte";
+  import HistoryStreakPill from "./HistoryStreakPill.svelte";
   import HistoryWeekSummary from "./HistoryWeekSummary.svelte";
 
   type HistoryWebHeaderProps = {
@@ -12,6 +13,7 @@
     toRateCount: number;
     onToRateChange: (isToRate: boolean) => void;
     isDrawerOpen: boolean;
+    streakPillDays: number | null;
     groupToggle: Snippet;
     viewToggle: Snippet;
     onOpenDrawer: () => void;
@@ -24,6 +26,7 @@
     toRateCount,
     onToRateChange,
     isDrawerOpen,
+    streakPillDays,
     groupToggle,
     viewToggle,
     onOpenDrawer,
@@ -43,6 +46,9 @@
     {/snippet}
 
     {#snippet actions()}
+      {#if streakPillDays != null}
+        <HistoryStreakPill days={streakPillDays} />
+      {/if}
       {@render groupToggle()}
       {@render viewToggle()}
       {#if !isDrawerOpen}

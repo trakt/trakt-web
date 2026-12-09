@@ -19,6 +19,7 @@
   import { toRecentlyWatchedType } from "$lib/sections/lists/history/_internal/toRecentlyWatchedType.ts";
   import { useHistoryCalendar } from "$lib/sections/lists/stores/useHistoryCalendar.ts";
   import type { HistoryEntry } from "$lib/sections/lists/stores/models/HistoryEntry.ts";
+  import { useMonthlyStats } from "$lib/sections/stats/_internal/useMonthlyStats.ts";
   import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia.ts";
   import { getStartOfWeek } from "$lib/utils/date/getStartOfWeek.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
@@ -46,13 +47,16 @@
   import { useHistoryNotes } from "./_internal/notes/useHistoryNotes.ts";
   import HistoryShareSheet from "./_internal/share/HistoryShareSheet.svelte";
   import HistoryTimeline from "./_internal/timeline/HistoryTimeline.svelte";
+  import HistoryTopCards from "./_internal/shell/HistoryTopCards.svelte";
   import HistoryWebHeader from "./_internal/shell/HistoryWebHeader.svelte";
   import { filterUnratedPlays } from "./_internal/filterUnratedPlays.ts";
+  import { isStreakAtRisk } from "./_internal/isStreakAtRisk.ts";
   import { toHistoryColumns } from "./_internal/toHistoryColumns.ts";
   import { summarizePlays } from "./_internal/summarizePlays.ts";
   import { toPlaysSummaryLabel } from "./_internal/toPlaysSummaryLabel.ts";
   import { toHistoryTimelineWeeks } from "./_internal/timeline/toHistoryTimelineWeeks.ts";
   import { useHistoryGrouping } from "./_internal/useHistoryGrouping.ts";
+  import { useCurrentStreakDays } from "./_internal/shell/useCurrentStreakDays.ts";
   import { useHistoryDrawer } from "./_internal/useHistoryDrawer.ts";
   import { useHistoryLive } from "./_internal/useHistoryLive.ts";
   import { useHistoryToRate } from "./_internal/useHistoryToRate.ts";
@@ -147,6 +151,10 @@
     ).length,
   );
 
+  const { stats } = $derived(useMonthlyStats({ mode }));
+  const streakCount = $derived($stats?.currentStreak ?? 0);
+  const streakDays = $derived(useCurrentStreakDays({ mode }));
+
   const isDrawerOpen = $derived(layout === "web" && $isOpen);
 
   const columns = $derived(toHistoryColumns({ layout, isDrawerOpen }));
@@ -210,6 +218,18 @@
 
     return monthSummary.plays > 0 ? toPlaysSummaryLabel(monthSummary) : null;
   });
+
+  const playsToday = $derived(
+    periods
+      .flatMap((period) => period.calendar)
+      .filter((day) => isSameDay(day.date, now))
+      .reduce((total, day) => total + day.items.length, 0),
+  );
+  const streakPillDays = $derived(
+    isStreakAtRisk({ streakCount, playsToday, isLive: !!$live })
+      ? streakCount + 1
+      : null,
+  );
 
   const rowActions: HistoryRowActions = {
     noteFor: (entry) => $notes.get(entry.id)?.notes,
@@ -290,6 +310,7 @@
   <HistoryMonthCard
     {mode}
     {syncId}
+    streakDays={$streakDays}
     {navigation}
     view={calendarView}
     onToggleView={toggleView}
@@ -364,15 +385,20 @@
         {toRateCount}
         onToRateChange={setToRate}
         {isDrawerOpen}
+        {streakPillDays}
         {groupToggle}
         {viewToggle}
         onOpenDrawer={open}
       />
     {:else}
       <HistoryCompactHeader {layout} />
-      {#if layout === "tablet"}
-        {@render monthCard()}
-      {/if}
+      <HistoryTopCards
+        {layout}
+        {monthCard}
+        {streakCount}
+        {now}
+        isLive={!!$live}
+      />
     {/if}
 
     <CalendarChunkSources
@@ -385,7 +411,7 @@
   </div>
 
   {#if isDrawerOpen}
-    <HistoryDrawer onClose={close} {monthCard} />
+    <HistoryDrawer onClose={close} stats={$stats} {now} {monthCard} />
   {/if}
 </div>
 

@@ -7,6 +7,7 @@
   import { DAYS_IN_WEEK } from "$lib/utils/constants.ts";
   import { toGroupedNumber } from "$lib/utils/formatting/number/toGroupedNumber.ts";
   import StreakGlyphIcon from "./icons/StreakGlyphIcon.svelte";
+  import StreakStripWeek from "./StreakStripWeek.svelte";
   import type { StreakRailCardProps } from "./StreakRailCardProps.ts";
   import { toStreakEndsIn } from "./toStreakEndsIn.ts";
   import { toStreakRailNote } from "./toStreakRailNote.ts";
@@ -22,6 +23,9 @@
     watchedToday,
     isLinkDisabled,
     href,
+    variant = "rail",
+    hasCaption = false,
+    isLive = false,
   }: StreakRailCardProps = $props();
 
   const intlLocale = $derived(getIntlLocale(languageTag()));
@@ -60,6 +64,7 @@
       startDate,
       bestEndDate,
       isTodayDone: week.isTodayDone,
+      isLive,
     }),
   );
 
@@ -76,6 +81,11 @@
           title: m.text_streak_rail_title_record_at_risk({
             duration: timeLeft,
           }),
+          subtitle: nextUp,
+        };
+      case "live":
+        return {
+          title: m.text_history_streak_live_note(),
           subtitle: nextUp,
         };
       case "at-risk":
@@ -164,13 +174,8 @@
   };
 </script>
 
-<div class="trakt-streak-rail-card" data-flame={flame}>
-  <Card
-    variant="transparent"
-    --width-card="var(--width-landscape-card)"
-    --height-card="var(--height-landscape-card)"
-    --height-card-cover="var(--height-landscape-card-cover)"
-  >
+{#if variant === "strip"}
+  <div class="trakt-streak-rail-card" data-variant="strip" data-flame={flame}>
     <Link
       {href}
       {label}
@@ -179,32 +184,73 @@
       disabled={isLinkDisabled}
       color="inherit"
     >
-      <div class="streak-rail-cover" aria-hidden="true">
-        <div class="streak-rail-lead">
-          <span class="streak-rail-flame">
+      <div class="streak-strip">
+        <div class="streak-strip-head" aria-hidden="true">
+          <span class="streak-strip-flame">
             <StreakGlyphIcon />
           </span>
-          <span class="streak-rail-count" data-size={size}>{group(count)}</span>
+          <span class="streak-strip-count">{group(count)}</span>
+          <span class="streak-strip-unit">{m.text_history_streak_unit()}</span>
+          {#if best > 0}
+            <span class="streak-strip-best">
+              {m.text_history_streak_best({ count: group(best) })}
+            </span>
+          {/if}
         </div>
 
-        <div class="streak-rail-dots">
-          {#each week.days as day (day.date.getTime())}
-            <span
-              class="streak-rail-dot"
-              class:is-today={day.isToday}
-              data-state={toDotState(day)}
-            ></span>
-          {/each}
-        </div>
+        <StreakStripWeek {week} />
+
+        {#if hasCaption}
+          <p class="streak-strip-caption secondary" aria-hidden="true">
+            {caption.title}
+          </p>
+        {/if}
       </div>
-
-      <CardFooter>
-        <p class="trakt-card-title ellipsis">{caption.title}</p>
-        <p class="trakt-card-subtitle ellipsis">{caption.subtitle}</p>
-      </CardFooter>
     </Link>
-  </Card>
-</div>
+  </div>
+{:else}
+  <div class="trakt-streak-rail-card" data-flame={flame}>
+    <Card
+      variant="transparent"
+      --width-card="var(--width-landscape-card)"
+      --height-card="var(--height-landscape-card)"
+      --height-card-cover="var(--height-landscape-card-cover)"
+    >
+      <Link
+        {href}
+        {label}
+        noscroll
+        replacestate
+        disabled={isLinkDisabled}
+        color="inherit"
+      >
+        <div class="streak-rail-cover" aria-hidden="true">
+          <div class="streak-rail-lead">
+            <span class="streak-rail-flame">
+              <StreakGlyphIcon />
+            </span>
+            <span class="streak-rail-count" data-size={size}>{group(count)}</span>
+          </div>
+
+          <div class="streak-rail-dots">
+            {#each week.days as day (day.date.getTime())}
+              <span
+                class="streak-rail-dot"
+                class:is-today={day.isToday}
+                data-state={toDotState(day)}
+              ></span>
+            {/each}
+          </div>
+        </div>
+
+        <CardFooter>
+          <p class="trakt-card-title ellipsis">{caption.title}</p>
+          <p class="trakt-card-subtitle ellipsis">{caption.subtitle}</p>
+        </CardFooter>
+      </Link>
+    </Card>
+  </div>
+{/if}
 
 <style lang="scss">
   .trakt-streak-rail-card {
@@ -328,5 +374,104 @@
       box-shadow: inset 0 0 0 var(--ni-1)
         color-mix(in srgb, var(--color-foreground) 18%, transparent);
     }
+  }
+
+  .trakt-streak-rail-card[data-variant="strip"] {
+    height: 100%;
+
+    :global(.trakt-link) {
+      height: 100%;
+    }
+  }
+
+  .streak-strip {
+    box-sizing: border-box;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-s);
+
+    padding: var(--ni-12) var(--gap-m) var(--gap-m);
+    border-radius: var(--border-radius-xl);
+    background-color: var(--color-segmented-track-background);
+    box-shadow: inset 0 0 0 var(--border-thickness-xxs)
+      var(--color-segmented-track-border);
+  }
+
+  .streak-strip-head {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-xs);
+  }
+
+  .streak-strip-flame {
+    --streak-glyph-fill: color-mix(
+      in srgb,
+      var(--color-calendar-streak-indicator) 45%,
+      transparent
+    );
+
+    display: flex;
+    color: var(--color-calendar-streak-indicator);
+    filter: drop-shadow(
+      0 0 var(--ni-10)
+        color-mix(
+          in srgb,
+          var(--color-calendar-streak-indicator) 55%,
+          transparent
+        )
+    );
+
+    :global(svg) {
+      width: var(--ni-32);
+      height: var(--ni-32);
+    }
+  }
+
+  .trakt-streak-rail-card[data-flame="idle"] .streak-strip-flame {
+    --streak-glyph-fill: none;
+
+    color: var(--shade-500);
+    filter: none;
+  }
+
+  .streak-strip-count {
+    font-size: var(--ni-40);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-primary);
+  }
+
+  .streak-strip-unit {
+    align-self: flex-end;
+    padding-block-end: var(--ni-4);
+
+    font-size: var(--font-size-text);
+    color: var(--color-text-secondary);
+  }
+
+  .streak-strip-best {
+    margin-inline-start: auto;
+    padding: var(--ni-6) var(--ni-12);
+    border-radius: var(--border-radius-pill);
+
+    font-size: var(--font-size-text-small);
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--color-text-secondary);
+    background-color: color-mix(
+      in srgb,
+      var(--color-foreground) 8%,
+      transparent
+    );
+  }
+
+  .streak-strip .streak-strip-caption {
+    margin: 0;
+    font-size: var(--font-size-text);
+    color: var(--color-text-secondary);
   }
 </style>

@@ -11,4 +11,7 @@ export type StreakRailCardProps = {
   watchedToday: string | null;
   isLinkDisabled: boolean;
   href: string;
+  variant?: 'rail' | 'strip';
+  hasCaption?: boolean;
+  isLive?: boolean;
 };

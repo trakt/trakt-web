@@ -24,6 +24,24 @@ describe('util: toStreakRailNote', () => {
     ).toEqual({ type: 'at-risk' });
   });
 
+  it('should say the user is live while today is still open', () => {
+    expect(
+      toStreakRailNote({
+        ...base,
+        count: 3,
+        best: 41,
+        isTodayDone: false,
+        isLive: true,
+      }),
+    ).toEqual({ type: 'live' });
+  });
+
+  it('should ignore live once today is done', () => {
+    expect(
+      toStreakRailNote({ ...base, count: 3, best: 41, isLive: true }),
+    ).toEqual({ type: 'kept' });
+  });
+
   it('should name the record when the open streak is the best', () => {
     expect(
       toStreakRailNote({

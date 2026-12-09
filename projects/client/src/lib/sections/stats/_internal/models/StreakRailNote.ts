@@ -1,6 +1,7 @@
 export type StreakRailNote =
   | { readonly type: 'record-at-risk' }
   | { readonly type: 'at-risk' }
+  | { readonly type: 'live' }
   | {
       readonly type: 'milestone';
       readonly days: number;

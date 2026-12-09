@@ -6,6 +6,7 @@ type ToStreakRailNoteParams = {
   startDate: Date | null;
   bestEndDate: Date | null;
   isTodayDone: boolean;
+  isLive?: boolean;
 };
 
 const FIXED_MILESTONES = [30, 50, 100, 200, 365, 500, 1000] as const;
@@ -27,10 +28,13 @@ export function toStreakRailNote({
   startDate,
   bestEndDate,
   isTodayDone,
+  isLive = false,
 }: ToStreakRailNoteParams): StreakRailNote {
   if (count === 0) return { type: 'idle', best };
 
   const isRecord = count >= best;
+
+  if (!isTodayDone && isLive) return { type: 'live' };
 
   if (!isTodayDone) {
     return isRecord ? { type: 'record-at-risk' } : { type: 'at-risk' };

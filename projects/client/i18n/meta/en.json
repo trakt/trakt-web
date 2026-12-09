@@ -18872,6 +18872,58 @@
       "default": "Watched",
       "description": "Pill on the shared history card that marks the title as watched."
     },
+    "header_history_streak": {
+      "default": "Streak",
+      "description": "Small caps label above the streak tiles in the history side panel."
+    },
+    "text_history_streak_ends_in": {
+      "default": "Ends in {duration}",
+      "description": "Sub-line of the current streak tile in the history side panel: how long is left today to keep the streak alive. Duration is a short unit such as '11h' or '40m'.",
+      "variables": {
+        "duration": {
+          "type": "string"
+        }
+      }
+    },
+    "text_history_streak_pill_days_one": {
+      "default": "{count} day",
+      "description": "Bold last part of the history streak pill, singular: 'Watch today for 1 day'. Count is the streak length including today.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
+    "text_history_streak_pill_days_other": {
+      "default": "{count} days",
+      "description": "Bold last part of the history streak pill, plural: 'Watch today for 5 days'. Count is the streak length including today.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
+    "text_history_streak_pill_lead": {
+      "default": "Watch today for",
+      "description": "First part of the streak pill on the history page header, shown when nothing has been watched today and a streak is active. It is followed by the bold days part: 'Watch today for 5 days'."
+    },
+    "text_history_streak_live_note": {
+      "default": "You're live now, this counts for today.",
+      "description": "Caption on the History streak strip card (tablet) while the user is watching something and today's streak day is not done yet."
+    },
+    "text_history_streak_unit": {
+      "default": "day streak",
+      "description": "Label after the big streak number on the History streak strip card (tablet and phone), e.g. '3 day streak'."
+    },
+    "text_history_streak_best": {
+      "default": "Best {count}",
+      "description": "Pill on the History streak strip card with the user's best streak length in days. Count is already formatted.",
+      "variables": {
+        "count": {
+          "type": "string"
+        }
+      }
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."

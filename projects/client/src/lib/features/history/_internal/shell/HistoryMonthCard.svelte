@@ -17,6 +17,7 @@
   > & {
     mode: DiscoverMode;
     syncId?: number;
+    streakDays: ReadonlySet<string>;
     view: CalendarView;
     onToggleView: () => void;
     onSelectDay: (day: { date: Date }) => void;
@@ -25,6 +26,7 @@
   const {
     mode,
     syncId,
+    streakDays,
     view,
     onToggleView,
     activeDate,
@@ -63,6 +65,7 @@
   <CalendarMonthGrid
     {allDays}
     {activeDate}
+    {streakDays}
     variant="mini"
     dotVariant="activity"
     isActiveWeekPinned
