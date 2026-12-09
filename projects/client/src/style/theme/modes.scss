@@ -19,10 +19,22 @@
 
   --color-text-primary: var(--shade-900);
   --color-text-secondary: var(--shade-800);
+  /* The quiet half of a two-tone line: the primary text, dimmed, so it keeps
+     the primary's voice and takes on the surface behind it. */
+  --color-text-quiet: color-mix(in srgb, var(--shade-900) 62%, transparent);
+  /* Running text a step under the primary: softer than a title, never grey. */
+  --color-text-soft: color-mix(in srgb, var(--shade-900) 80%, transparent);
 
   --color-medal-gold: var(--yellow-400);
   --color-medal-silver: var(--shade-400);
   --color-medal-bronze: var(--orange-400);
+  // Podium metals tuned per theme, so gold, silver and bronze read as metals
+  // on this surface and silver never sinks to the grey of an ordinary rank.
+  --color-podium-gold: var(--yellow-800);
+  --color-podium-silver: var(--shade-800);
+  --color-podium-bronze: var(--orange-700);
+  // Ranks below the podium: quieter than any metal, still readable text.
+  --color-rank-quiet: var(--shade-600);
   --color-text-emphasis: var(--purple-700);
 
   --color-accent-purple: var(--purple-700);
@@ -60,7 +72,23 @@
    * Card
    */
   --color-card-background: var(--color-floating-background);
+
+  /*
+    The card behind your own review.
+
+    Purple 200, not the 900 the dark mode uses: the ramp is built in mirrored
+    pairs and these two share a chroma exactly (0.1128), so this is the same
+    colour flipped about the lightness axis. A 29% card under this theme's
+    near-black text is unreadable - measured, not guessed.
+
+    Declared in BOTH mode blocks rather than once on :root, because a
+    --purple-* token is shadowed per tier and a nested data-tier scope does
+    not re-resolve an inherited value.
+  */
+  --color-card-background-own: var(--purple-200);
   --color-official-list-background: var(--purple-200);
+  // Accent rim that lifts a single card out of its row - your own review among
+  // everyone else's.
 
   /*
    * Smart list nudge
@@ -82,6 +110,13 @@
     color-mix(in srgb, var(--shade-10) 68%, transparent) 40%,
     color-mix(in srgb, var(--shade-10) 88%, transparent) 72%,
     var(--shade-10) 100%
+  );
+  --color-cta-ghost-row-body: var(--shade-800);
+  --background-cta-glass-edge: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--shade-920) 12%, transparent),
+    color-mix(in srgb, var(--shade-920) 3%, transparent) 60%,
+    transparent 95%
   );
 
   /*
@@ -155,6 +190,7 @@
   --color-toast-progress-bar-background: var(--shade-300);
   --color-toast-progress-bar-progress: var(--shade-500);
   --color-toast-progress-bar-shadow: var(--shade-400);
+  --color-watching-now-progress-track: var(--shade-200);
 
   /**
    * Cookie
@@ -183,6 +219,38 @@
   --color-calendar-active-background: var(--shade-200);
   --color-calendar-background-hover: var(--shade-100);
   --color-calendar-item-indicator: var(--purple-700);
+  --color-calendar-activity-indicator: var(--shade-700);
+  --color-calendar-streak-indicator: var(--orange-500);
+  --color-history-streak-chip-background: color-mix(
+    in srgb,
+    var(--orange-400) 14%,
+    transparent
+  );
+  --color-history-streak-note-background: color-mix(
+    in srgb,
+    var(--orange-400) 10%,
+    transparent
+  );
+  --color-history-pill-background: color-mix(in srgb, var(--shade-900) 6%, transparent);
+  --color-history-count-button-background: color-mix(
+    in srgb,
+    var(--shade-900) 8%,
+    transparent
+  );
+  --color-history-group-bar-background: color-mix(
+    in srgb,
+    var(--shade-900) 4%,
+    transparent
+  );
+  --color-history-chip-badge-background: color-mix(
+    in srgb,
+    var(--shade-900) 12%,
+    transparent
+  );
+  --color-history-chip-active-background: var(--shade-900);
+  --color-history-chip-active-foreground: var(--shade-10);
+  --color-history-switch-track-off: color-mix(in srgb, var(--shade-900) 18%, transparent);
+  --color-history-streak-pill-text: var(--orange-700);
 
   /*
    * Landing
@@ -247,6 +315,9 @@
   /*
    * Navbar entry (glass pill shared by Today and Mixtape)
    */
+  --background-today-entry: var(--background-navbar-entry);
+  --shadow-today-entry: var(--shadow-navbar-entry);
+  --shadow-today-entry-hover: var(--shadow-navbar-entry-hover);
   --background-navbar-entry: linear-gradient(
     to bottom,
     color-mix(in srgb, var(--shade-900) 3%, transparent),
@@ -267,8 +338,24 @@
     transparent
   );
   --color-navbar-entry-chip-text: var(--purple-700);
+  --color-watching-live: var(--green-500);
+  --color-watching-chip-background: color-mix(
+    in srgb,
+    var(--green-500) 14%,
+    transparent
+  );
+  --color-watching-chip-text: var(--green-700);
   --color-today-entry-shine: var(--purple-400);
   --color-today-entry-shine-core: var(--purple-600);
+  --color-today-entry-accent: var(--purple-600);
+  --shadow-navbar-entry-glow: 0 0 0 var(--ni-4)
+      color-mix(in srgb, var(--purple-500) 12%, transparent),
+    0 0 var(--ni-24) color-mix(in srgb, var(--purple-500) 25%, transparent);
+  --color-mixtape-mix-fill: color-mix(in srgb, var(--purple-500) 30%, transparent);
+  --shadow-mixtape-deck-loaded: inset 0 0 0 var(--ni-1)
+      color-mix(in srgb, var(--purple-500) 55%, transparent),
+    0 0 var(--ni-24) color-mix(in srgb, var(--purple-500) 18%, transparent);
+  --color-mixtape-stage-ring: color-mix(in srgb, var(--shade-920) 10%, transparent);
 
   --watch-state-aurora-lightness: 0.86;
   --watch-state-aurora-chroma: 0.11;
@@ -284,6 +371,20 @@
   --color-watch-state-track: color-mix(in srgb, var(--shade-940) 8%, transparent);
   --color-watch-state-fill: var(--shade-940);
   --shadow-watch-state-fill: none;
+  // The "glass" variant: a faint track and a frosted thumb that carries the
+  // selection, so the toggle needs no accent fill.
+  --color-segmented-glass-track: color-mix(
+    in srgb,
+    var(--shade-900) 4%,
+    transparent
+  );
+  --color-segmented-glass-ring: color-mix(
+    in srgb,
+    var(--shade-900) 8%,
+    transparent
+  );
+  --color-segmented-glass-text: var(--shade-600);
+  --color-segmented-glass-count: var(--purple-600);
 
   /*
    * Where to watch
@@ -318,7 +419,38 @@
     transparent
   );
   --color-filter-chip-text: var(--color-segmented-selector-foreground);
+
   --color-modal-background: var(--color-card-background);
+
+  /*
+   * Overlay surfaces: dialogs, drawers, sheets, menus, toasts.
+   * The page and these surfaces share one white, so a soft shadow, never a
+   * border, lifts them.
+   */
+  --color-overlay-surface: var(--shade-10);
+  --color-overlay-floating-surface: var(--shade-10);
+  --color-overlay-inset: var(--shade-40);
+  --color-overlay-item-hover: color-mix(in srgb, var(--shade-900) 7%, transparent);
+  --color-overlay-scrim: color-mix(in srgb, var(--shade-900) 32%, transparent);
+  --color-overlay-dim: color-mix(in srgb, var(--shade-900) 16%, transparent);
+  --color-overlay-divider: color-mix(in srgb, var(--shade-900) 8%, transparent);
+  --shadow-overlay:
+    0 var(--ni-2) var(--ni-6) 0
+      color-mix(in srgb, var(--shade-900) 6%, transparent),
+    0 var(--ni-16) var(--ni-40) 0
+      color-mix(in srgb, var(--shade-900) 14%, transparent);
+  --shadow-overlay-floating:
+    0 var(--ni-1) var(--ni-3) 0
+      color-mix(in srgb, var(--shade-900) 10%, transparent),
+    0 var(--ni-8) var(--ni-24) 0
+      color-mix(in srgb, var(--shade-900) 14%, transparent);
+  --color-quiet-foreground: var(--shade-700);
+  --color-tint-stroke-purple: var(--purple-500);
+  --color-tint-foreground-purple: var(--purple-700);
+  --color-tint-stroke-red: color-mix(in srgb, var(--red-500) 45%, transparent);
+  --color-tint-foreground-red: var(--red-700);
+  --tint-fill-rest: 9%;
+  --tint-fill-hover: 17%;
 
   /*
    * Dialogs
@@ -374,6 +506,17 @@
     color-mix(in srgb, var(--purple-500) 12%, transparent) 0%,
     transparent 70%
   );
+
+  /*
+   * Match tiers
+   * Maybe is a neutral sand, between the quiet "not your usual" and the green
+   * of a good fit.
+   */
+  --color-match-maybe: oklch(50% 0.045 90);
+  /* How much of a signal's own colour an Insights row title keeps; the rest is
+     foreground, so the title clears 4.5:1 on the pale card. The low variant is
+     for colours that are faint on their own. */
+  --color-insight-well: color-mix(in srgb, var(--shade-920) 6%, transparent);
 
   /*
    * Sentiment
@@ -501,9 +644,13 @@
   --color-vip-thread-glint: var(--purple-900);
   --color-vip-thread-glint-faint: var(--purple-700);
   --color-vip-thread-label-hover: var(--shade-950);
+  // Purple accent for VIP achievements, matching the VIP surfaces. A deeper
+  // purple in the light theme so it stays legible on light backgrounds.
+  --color-achievement-accent: var(--purple-600);
   --color-award-gold: var(--yellow-600);
   --color-award-gold-text: var(--yellow-800);
   --color-award-gold-soft: color-mix(in srgb, var(--yellow-400) 22%, transparent);
+  --color-award-gold-ink: var(--shade-940);
   --color-award-nominee: var(--shade-500);
   --color-gold-thread-base: var(--yellow-700);
   --color-gold-thread-mid: var(--yellow-400);
@@ -519,9 +666,17 @@
   --color-award-tag-background: color-mix(in srgb, var(--shade-920) 6%, transparent);
   --color-award-tag-ring: color-mix(in srgb, var(--shade-920) 10%, transparent);
   --color-award-tag-won-ring: color-mix(in srgb, var(--yellow-600) 45%, transparent);
+  --color-award-pill-ring: color-mix(in srgb, var(--shade-920) 22%, transparent);
   --color-award-live-dot: var(--red-500);
   --color-award-axis: var(--shade-200);
   --color-award-row-edge: color-mix(in srgb, var(--shade-900) 6%, transparent);
+  /* Awards drawer list: one ink per role, mirrored for the light page. */
+  --color-award-ink: var(--shade-800);
+  --color-award-ink-names: var(--shade-700);
+  --color-award-ink-quiet: var(--shade-600);
+  --color-award-ink-faint: var(--shade-500);
+  --color-award-ink-dot: var(--shade-400);
+  --color-award-focus: var(--purple-600);
   --color-vip-border-accent: var(--purple-600);
   --color-vip-plan-surface: var(--shade-10);
   --shadow-vip-plan: 0 var(--ni-10) var(--ni-30)
@@ -566,6 +721,10 @@
   --color-tab-background: var(--shade-10);
   --color-tab-hover-background: var(--shade-70);
   --color-tab-active-text: var(--color-text-primary);
+  // Underline tabs: uppercase labels on a hairline rule.
+  --color-tab-text: var(--shade-600);
+  --color-tab-indicator: var(--purple-600);
+  --color-tab-rule: var(--shade-100);
 
   /*
    * Streak
@@ -697,6 +856,7 @@
   --color-review-accent: var(--purple-500);
   --color-review-base: var(--purple-700);
   --color-review-base-deep: var(--purple-800);
+  // Month in Review entry (header pill + mobile strip)
   --color-mir-accent: var(--purple-600);
   --color-mir-entry-shine: color-mix(in srgb, var(--purple-300) 60%, transparent);
   --background-mir-strip: linear-gradient(
@@ -750,10 +910,19 @@
 
   --color-text-primary: var(--shade-10);
   --color-text-secondary: var(--shade-300);
+  --color-text-quiet: color-mix(in srgb, var(--shade-10) 62%, transparent);
+  --color-text-soft: color-mix(in srgb, var(--shade-10) 80%, transparent);
 
   --color-medal-gold: var(--yellow-400);
   --color-medal-silver: var(--shade-400);
   --color-medal-bronze: var(--orange-400);
+  // Podium metals tuned per theme, so gold, silver and bronze read as metals
+  // on this surface and silver never sinks to the grey of an ordinary rank.
+  --color-podium-gold: var(--yellow-400);
+  --color-podium-silver: var(--shade-100);
+  --color-podium-bronze: var(--orange-400);
+  // Ranks below the podium: quieter than any metal, still readable text.
+  --color-rank-quiet: var(--shade-400);
   --color-text-emphasis: var(--purple-300);
 
   --color-accent-purple: var(--purple-300);
@@ -795,7 +964,13 @@
    * Card
    */
   --color-card-background: var(--color-floating-background);
+
+  /* The card behind your own review - see the light block for why the two
+     modes name different steps of the same ramp. */
+  --color-card-background-own: var(--purple-900);
   --color-official-list-background: var(--purple-800);
+  // Accent rim that lifts a single card out of its row - your own review among
+  // everyone else's.
 
   /*
    * Smart list nudge
@@ -817,6 +992,13 @@
     color-mix(in srgb, var(--shade-900) 68%, transparent) 40%,
     color-mix(in srgb, var(--shade-900) 88%, transparent) 72%,
     var(--shade-900) 100%
+  );
+  --color-cta-ghost-row-body: var(--shade-200);
+  --background-cta-glass-edge: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--shade-10) 22%, transparent),
+    color-mix(in srgb, var(--shade-10) 5%, transparent) 60%,
+    transparent 95%
   );
 
   /*
@@ -886,6 +1068,7 @@
   --color-toast-progress-bar-background: var(--shade-500);
   --color-toast-progress-bar-progress: var(--shade-200);
   --color-toast-progress-bar-shadow: var(--shade-400);
+  --color-watching-now-progress-track: var(--shade-600);
 
   /**
    * Cookie
@@ -914,6 +1097,38 @@
   --color-calendar-active-background: var(--shade-800);
   --color-calendar-background-hover: var(--shade-700);
   --color-calendar-item-indicator: var(--purple-500);
+  --color-calendar-activity-indicator: var(--shade-10);
+  --color-calendar-streak-indicator: var(--orange-400);
+  --color-history-streak-chip-background: color-mix(
+    in srgb,
+    var(--orange-400) 10%,
+    transparent
+  );
+  --color-history-streak-note-background: color-mix(
+    in srgb,
+    var(--orange-400) 8%,
+    transparent
+  );
+  --color-history-pill-background: color-mix(in srgb, var(--shade-10) 6%, transparent);
+  --color-history-count-button-background: color-mix(
+    in srgb,
+    var(--shade-10) 8%,
+    transparent
+  );
+  --color-history-group-bar-background: color-mix(
+    in srgb,
+    var(--shade-10) 4%,
+    transparent
+  );
+  --color-history-chip-badge-background: color-mix(
+    in srgb,
+    var(--shade-10) 12%,
+    transparent
+  );
+  --color-history-chip-active-background: var(--shade-10);
+  --color-history-chip-active-foreground: var(--shade-940);
+  --color-history-switch-track-off: color-mix(in srgb, var(--shade-10) 18%, transparent);
+  --color-history-streak-pill-text: var(--orange-100);
 
   /*
    * Landing
@@ -979,6 +1194,9 @@
   /*
    * Navbar entry (glass pill shared by Today and Mixtape)
    */
+  --background-today-entry: var(--background-navbar-entry);
+  --shadow-today-entry: var(--shadow-navbar-entry);
+  --shadow-today-entry-hover: var(--shadow-navbar-entry-hover);
   --background-navbar-entry: linear-gradient(
     to bottom,
     color-mix(in srgb, var(--shade-10) 7%, transparent),
@@ -1005,8 +1223,28 @@
     transparent
   );
   --color-navbar-entry-chip-text: var(--purple-100);
+  /*
+    The "Watching" chip's live green: brighter than the palette's greens so a
+    6px dot still reads as live on the dark bar.
+  */
+  --color-watching-live: oklch(77.9% 0.167 157);
+  --color-watching-chip-background: color-mix(
+    in srgb,
+    var(--color-watching-live) 14%,
+    transparent
+  );
+  --color-watching-chip-text: oklch(85.9% 0.131 159);
   --color-today-entry-shine: var(--purple-300);
   --color-today-entry-shine-core: var(--shade-10);
+  --color-today-entry-accent: var(--purple-300);
+  --shadow-navbar-entry-glow: 0 0 0 var(--ni-4)
+      color-mix(in srgb, var(--purple-500) 16%, transparent),
+    0 0 var(--ni-24) color-mix(in srgb, var(--purple-500) 35%, transparent);
+  --color-mixtape-mix-fill: color-mix(in srgb, var(--purple-500) 45%, transparent);
+  --shadow-mixtape-deck-loaded: inset 0 0 0 var(--ni-1)
+      color-mix(in srgb, var(--purple-400) 55%, transparent),
+    0 0 var(--ni-24) color-mix(in srgb, var(--purple-500) 22%, transparent);
+  --color-mixtape-stage-ring: color-mix(in srgb, var(--shade-10) 16%, transparent);
 
   --watch-state-aurora-lightness: 0.5;
   --watch-state-aurora-chroma: 0.16;
@@ -1023,6 +1261,20 @@
   --color-watch-state-fill: var(--shade-10);
   --shadow-watch-state-fill: 0 0 var(--ni-12)
     color-mix(in srgb, var(--shade-10) 45%, transparent);
+  // The "glass" variant: a faint track and a frosted thumb that carries the
+  // selection, so the toggle needs no accent fill.
+  --color-segmented-glass-track: color-mix(
+    in srgb,
+    var(--shade-10) 3%,
+    transparent
+  );
+  --color-segmented-glass-ring: color-mix(
+    in srgb,
+    var(--shade-10) 6%,
+    transparent
+  );
+  --color-segmented-glass-text: var(--shade-500);
+  --color-segmented-glass-count: var(--purple-300);
 
   /*
    * Where to watch
@@ -1057,7 +1309,36 @@
     transparent
   );
   --color-filter-chip-text: var(--color-segmented-selector-foreground);
+
   --color-modal-background: var(--color-card-background);
+
+  /*
+   * Overlay surfaces: dialogs, drawers, sheets, menus, toasts.
+   */
+  --color-overlay-surface: var(--shade-920);
+  --color-overlay-floating-surface: var(--shade-910);
+  --color-overlay-inset: color-mix(in srgb, var(--shade-10) 4%, transparent);
+  --color-overlay-item-hover: color-mix(in srgb, var(--shade-10) 6%, transparent);
+  --color-overlay-scrim: color-mix(in srgb, var(--shade-1000) 62%, transparent);
+  --color-overlay-dim: color-mix(in srgb, var(--shade-1000) 50%, transparent);
+  --color-overlay-divider: color-mix(in srgb, var(--shade-10) 6%, transparent);
+  --shadow-overlay:
+    0 var(--ni-2) var(--ni-8) 0
+      color-mix(in srgb, var(--shade-1000) 30%, transparent),
+    0 var(--ni-24) var(--ni-56) 0
+      color-mix(in srgb, var(--shade-1000) 45%, transparent);
+  --shadow-overlay-floating:
+    0 var(--ni-2) var(--ni-6) 0
+      color-mix(in srgb, var(--shade-1000) 30%, transparent),
+    0 var(--ni-12) var(--ni-32) 0
+      color-mix(in srgb, var(--shade-1000) 40%, transparent);
+  --color-quiet-foreground: var(--shade-200);
+  --color-tint-stroke-purple: var(--purple-400);
+  --color-tint-foreground-purple: var(--shade-10);
+  --color-tint-stroke-red: color-mix(in srgb, var(--red-400) 55%, transparent);
+  --color-tint-foreground-red: var(--red-200);
+  --tint-fill-rest: 14%;
+  --tint-fill-hover: 26%;
 
   /*
    * Dialogs
@@ -1125,6 +1406,12 @@
     color-mix(in srgb, var(--purple-500) 18%, transparent) 0%,
     transparent 70%
   );
+
+  /*
+   * Match tiers
+   */
+  --color-match-maybe: oklch(82% 0.03 95);
+  --color-insight-well: var(--shade-950);
 
   /*
    * Sentiment
@@ -1253,9 +1540,12 @@
     transparent
   );
   --color-vip-thread-label-hover: var(--shade-10);
+  // Purple accent for VIP achievements. See the light-theme note.
+  --color-achievement-accent: var(--purple-400);
   --color-award-gold: var(--yellow-400);
   --color-award-gold-text: var(--yellow-300);
   --color-award-gold-soft: color-mix(in srgb, var(--yellow-400) 14%, transparent);
+  --color-award-gold-ink: var(--shade-940);
   --color-award-nominee: var(--shade-300);
   --color-gold-thread-base: var(--yellow-600);
   --color-gold-thread-mid: var(--yellow-300);
@@ -1275,7 +1565,15 @@
   --color-award-tag-background: color-mix(in srgb, var(--shade-10) 8%, transparent);
   --color-award-tag-ring: color-mix(in srgb, var(--shade-10) 12%, transparent);
   --color-award-tag-won-ring: color-mix(in srgb, var(--yellow-400) 35%, transparent);
+  --color-award-pill-ring: color-mix(in srgb, var(--shade-10) 22%, transparent);
   --color-award-live-dot: var(--red-500);
+  /* Awards drawer list: one ink per role. */
+  --color-award-ink: var(--shade-200);
+  --color-award-ink-names: var(--shade-300);
+  --color-award-ink-quiet: var(--shade-400);
+  --color-award-ink-faint: var(--shade-500);
+  --color-award-ink-dot: var(--shade-600);
+  --color-award-focus: var(--purple-300);
   --color-award-axis: var(--shade-800);
   --color-award-row-edge: color-mix(in srgb, var(--shade-10) 6%, transparent);
   --color-vip-border-accent: var(--purple-500);
@@ -1322,6 +1620,9 @@
   --color-tab-background: var(--shade-500);
   --color-tab-hover-background: var(--shade-700);
   --color-tab-active-text: var(--color-text-primary);
+  --color-tab-text: var(--color-text-secondary);
+  --color-tab-indicator: var(--purple-400);
+  --color-tab-rule: var(--shade-900);
 
   /*
    * Streak
@@ -1434,6 +1735,7 @@
   --color-review-accent: var(--purple-500);
   --color-review-base: var(--shade-900);
   --color-review-base-deep: var(--shade-920);
+  // Month in Review entry (see light-theme)
   --color-mir-accent: var(--purple-300);
   --color-mir-entry-shine: color-mix(in srgb, var(--shade-10) 60%, transparent);
   --background-mir-strip: linear-gradient(

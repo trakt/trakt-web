@@ -32,6 +32,7 @@
    */
   --height-card-footer: var(--ni-40);
   --height-card-footer-sm: var(--ni-28);
+  --height-card-footer-titled: var(--ni-52);
 
   --width-portrait-card: var(--min-portrait-card-width);
   @include dynamic-card-width(
@@ -61,6 +62,53 @@
     var(--height-landscape-card-cover) + var(--height-card-footer-sm)
   );
 
+  /**
+   * Large card dimensions - a hero rail shows about 60% as many cards
+   */
+  --max-list-item-count-lg: 6;
+  --max-list-landscape-item-count-lg: 5;
+
+  --list-item-count-lg: clamp(
+    3,
+    round(calc(var(--list-item-count) * 0.6)),
+    var(--max-list-item-count-lg)
+  );
+  --list-landscape-item-count-lg: clamp(
+    2,
+    round(calc(var(--list-landscape-item-count) * 0.7)),
+    var(--max-list-landscape-item-count-lg)
+  );
+
+  --width-portrait-card-lg: var(--min-portrait-card-width);
+  @include dynamic-card-width(
+    --width-portrait-card-lg,
+    var(--min-portrait-card-width),
+    var(--list-item-count-lg),
+  );
+  --height-portrait-card-cover-lg: calc(var(--width-portrait-card-lg) * 1.5);
+  --height-portrait-card-lg: calc(
+    var(--height-portrait-card-cover-lg) + var(--height-card-footer)
+  );
+  --height-portrait-card-lg-sm: calc(
+    var(--height-portrait-card-cover-lg) + var(--height-card-footer-sm)
+  );
+
+  --width-landscape-card-lg: var(--min-landscape-card-width);
+  @include dynamic-card-width(
+    --width-landscape-card-lg,
+    var(--min-landscape-card-width),
+    var(--list-landscape-item-count-lg),
+  );
+  --height-landscape-card-cover-lg: calc(
+    var(--width-landscape-card-lg) / 1.786
+  );
+  --height-landscape-card-lg: calc(
+    var(--height-landscape-card-cover-lg) + var(--height-card-footer)
+  );
+  --height-landscape-card-lg-sm: calc(
+    var(--height-landscape-card-cover-lg) + var(--height-card-footer-sm)
+  );
+
   --min-person-card-width: var(--ni-120);
   --max-list-person-item-count: 15;
 
@@ -81,6 +129,15 @@
   --height-person-card: calc(
     var(--height-person-card-cover) + var(--height-card-footer)
   );
+
+  /* A review's text and actions start where its author's name does, past
+     the small avatar and its gap - the way a comment thread reads. */
+  --indent-comment-body: calc(var(--ni-32) + var(--gap-s));
+
+  /* ...and it stops where the header's stat pill does: short of the ⋮ menu
+     after it - the 24px glyph, 4px of padding either side - and the gap
+     between the two. */
+  --inset-comment-menu: calc(var(--ni-24) + 2 * var(--ni-4) + var(--gap-xs));
 
   --width-summary-card: var(--ni-276);
   --height-summary-card-cover: var(--ni-144);
@@ -122,6 +179,9 @@
     var(--list-comment-item-count),
   );
   --height-comment-card: var(--ni-172);
+  // The summary reviews row also carries the inline draft card, whose field
+  // has to fit three lines of text on top of the header and the actions row.
+  --height-review-card: var(--ni-216);
 
   --width-trivia-card: min(var(--ni-480), 85vw);
   --height-trivia-card: var(--ni-308);
@@ -253,12 +313,30 @@
   --height-poster-list-sm: calc(
     var(--height-portrait-card-sm) + var(--layout-scrollbar-width)
   );
+  --height-landscape-list-lg: calc(
+    var(--height-landscape-card-lg) + var(--layout-scrollbar-width)
+  );
+  --height-poster-list-lg: calc(
+    var(--height-portrait-card-lg) + var(--layout-scrollbar-width)
+  );
+  --height-poster-list-lg-sm: calc(
+    var(--height-portrait-card-lg-sm) + var(--layout-scrollbar-width)
+  );
+  /* A list as a compact row: posters, name and byline (Popular Lists). */
+  --height-list-row-card: var(--ni-88);
+  --height-list-row-list: calc(
+    var(--height-list-row-card) + var(--layout-scrollbar-width)
+  );
   --height-lists-list: calc(
     var(--height-list-card) + var(--layout-scrollbar-width)
       + var(--layout-footer-less-padding)
   );
   --height-comments-list: calc(
     var(--height-comment-card) + var(--layout-scrollbar-width)
+      + var(--layout-footer-less-padding)
+  );
+  --height-reviews-list: calc(
+    var(--height-review-card) + var(--layout-scrollbar-width)
       + var(--layout-footer-less-padding)
   );
   --height-sentiment-list: calc(
@@ -325,6 +403,7 @@
    * Font sizes
    */
   --font-size-tag: var(--ni-10);
+  --font-size-tier-tag: var(--ni-11);
   --font-size-text: var(--ni-14);
   --font-size-text-small: var(--ni-12);
 
@@ -342,4 +421,26 @@
 
   --font-size-title: var(--ni-18);
   --font-size-separator: var(--ni-16);
+  --font-size-overlay-title: var(--ni-22);
+  --font-size-overlay-label: var(--font-size-text-small);
+  --font-size-ghost-row-title: var(--ni-22);
+
+  /**
+   * Caps tiers: every uppercase label is one of these two.
+   * Label = section and drawer headings; caption = stat captions, micro tags.
+   */
+  --tracking-label: 0.12em;
+  --tracking-caption: 0.13em;
+
+  /**
+   * Page title tiers: display (summary, person, profile), page (navbar),
+   * document (FAQ, welcome, legal, errors).
+   */
+  --font-size-title-document: var(--ni-32);
+  --tracking-title-document: -0.02em;
+
+  @include for-mobile {
+    --font-size-ghost-row-title: var(--ni-20);
+    --font-size-title-document: var(--ni-28);
+  }
 }

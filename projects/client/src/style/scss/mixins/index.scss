@@ -6,6 +6,23 @@
   }
 }
 
+// The one glass recipe for every sliding-thumb control (TabView, SegmentedSelect):
+// a faint track with a hairline ring and a thumb that springs with a soft
+// overshoot. The thumb wears the active filter chip's indigo wash and ring, so
+// every selected toggle reads the same. Sets hooks; the control paints them.
+@mixin glass-segmented-recipe {
+  --glass-track-fill: var(--color-segmented-glass-track);
+  --glass-track-shadow: inset 0 0 0 var(--border-thickness-xxs)
+    var(--color-segmented-glass-ring);
+  --glass-thumb-fill: var(--color-segmented-selector-background);
+  --glass-thumb-shadow: inset 0 0 0 var(--border-thickness-xxs)
+    var(--color-segmented-selector-border);
+  --glass-thumb-transition: transform calc(var(--transition-increment) * 2.8)
+    cubic-bezier(0.34, 1.4, 0.5, 1);
+  --glass-text: var(--color-segmented-glass-text);
+  --glass-text-active: var(--color-segmented-selector-foreground);
+}
+
 @mixin fading-divider($thickness) {
   content: "";
 
@@ -24,7 +41,7 @@
 
 @mixin floating-surface(
   $position: relative,
-  $radius: var(--border-radius-l)
+  $radius: var(--border-radius-m)
 ) {
   position: $position;
 
@@ -94,7 +111,8 @@
 }
 
 @mixin floating-list($position: relative) {
-  padding: calc(var(--border-radius-l) - var(--border-radius-menu-item));
+  /* Concentric: the item's corner plus the gap equals the menu's corner. */
+  padding: calc(var(--border-radius-m) - var(--border-radius-menu-item));
 
   @include floating-surface($position, var(--border-radius-m));
 }
@@ -467,6 +485,22 @@
   padding: var(--ni-4) var(--ni-8);
   border-radius: var(--border-radius-pill);
   line-height: var(--ni-12);
+}
+
+@mixin label {
+  font-size: var(--font-size-text-small);
+  font-weight: 700;
+  line-height: var(--ni-16);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+@mixin caption {
+  font-size: var(--font-size-tag);
+  font-weight: 700;
+  line-height: var(--ni-14);
+  letter-spacing: var(--tracking-caption);
+  text-transform: uppercase;
 }
 
 @mixin dialog-edge-ring {

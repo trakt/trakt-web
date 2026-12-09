@@ -65,7 +65,7 @@ code {
   }
 
   &.bold {
-    font-weight: 600;
+    font-weight: var(--font-weight-bold, 600);
   }
 
   &.italic {
@@ -78,6 +78,29 @@ code {
 
   &.tag {
     font-size: var(--font-size-tag);
+  }
+
+  &.label {
+    font-size: var(--font-size-text-small);
+    font-weight: 700;
+    line-height: var(--ni-16);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  &.caption {
+    font-size: var(--font-size-tag);
+    font-weight: 700;
+    line-height: var(--ni-14);
+    letter-spacing: var(--tracking-caption);
+    text-transform: uppercase;
+  }
+
+  &.title-document {
+    font-size: var(--font-size-title-document);
+    font-weight: 700;
+    letter-spacing: var(--tracking-title-document);
+    line-height: 1.15;
   }
 
   &.small {

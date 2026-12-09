@@ -1,13 +1,26 @@
 :root {
+  /*
+    The radius ladder: small parts, cards, panels, sheets, and a true capsule.
+    s 8: tooltips, menu items, thumbnails, small tiles
+    m 12: media cards and covers, menus, popovers, list rows
+    l 16: panels - bento tiles, settings groups, banners, upsells, fields
+    xl 24: sheets - drawers, dialogs, the hero poster
+    pill: buttons, tags, chips, toggles - controls up to 48px tall
+
+    A capsule rounds to half the shorter side, so pill only reads as intended
+    on controls. A wide bar or banner taller than 48px (the streak shelf, the
+    drawer dock) takes xl instead, and a tray that may wrap caps its radius at
+    half its one-row height so the second row gets corners, not a stadium.
+  */
   --border-radius-xs: var(--ni-4);
   --border-radius-s: var(--ni-8);
   --border-radius-m: var(--ni-12);
   --border-radius-l: var(--ni-16);
-  --border-radius-xl: var(--ni-20);
-  --border-radius-xxl: var(--ni-24);
-  --border-radius-pill: var(--border-radius-xxl);
+  --border-radius-xl: var(--ni-24);
+  --border-radius-xxl: var(--border-radius-xl);
+  --border-radius-pill: 9999px;
   --border-radius-field: var(--border-radius-l);
-  --border-radius-menu-item: var(--ni-10);
+  --border-radius-menu-item: var(--border-radius-s);
 
   --border-thickness-xxs: var(--ni-1);
   --border-thickness-xs: var(--ni-2);
