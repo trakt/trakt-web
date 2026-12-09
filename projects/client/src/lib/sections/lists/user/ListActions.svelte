@@ -4,8 +4,10 @@
   import ShareButton from "$lib/components/buttons/share/ShareButton.svelte";
   import Redirect from "$lib/components/router/Redirect.svelte";
   import { useUser } from "$lib/features/auth/stores/useUser";
+  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag";
   import * as m from "$lib/features/i18n/messages.ts";
   import RenderFor from "$lib/guards/RenderFor.svelte";
+  import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
   import type { MediaListSummary } from "$lib/requests/models/MediaListSummary";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import type { Snippet } from "svelte";
@@ -44,9 +46,8 @@
   );
 
   const isListOwner = $derived($user.slug === list.user?.slug);
-  const isOnListPage = $derived(
-    getListUrl({ type: "user-list", list }) === page.url.pathname,
-  );
+  const listUrl = $derived(getListUrl({ type: "user-list", list }));
+  const isOnListPage = $derived(listUrl === page.url.pathname);
 
   function handleLike() {
     if ($isLiked) {
@@ -86,6 +87,7 @@
         <ShareButton
           title={list.name}
           style="dropdown-item"
+          urlOverride={listUrl}
           source={{ id: "user-list" }}
         />
         <ListReorderButton
@@ -110,6 +112,21 @@
           onDelete={deleteList}
         />
       {:else}
+        {#if list.privacy !== "private"}
+          <RenderForFeature
+            flag={FeatureFlag.ShareEverywhere}
+            audience="director"
+          >
+            {#snippet enabled()}
+              <ShareButton
+                title={list.name}
+                style="dropdown-item"
+                urlOverride={listUrl}
+                source={{ id: "user-list", type: "other" }}
+              />
+            {/snippet}
+          </RenderForFeature>
+        {/if}
         <AddFromListsHost {list} onOpen={() => (showBulkAdd = true)}>
           {#snippet children(open)}
             <AddFromListsButton {list} onClick={open} />
