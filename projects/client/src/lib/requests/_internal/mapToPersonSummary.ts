@@ -27,5 +27,6 @@ export const mapToPersonSummary = (response: PersonResponse): PersonSummary => {
     birthday: response.birthday ? parseLocalDate(response.birthday) : null,
     socialMedia: mapToPersonSocialMedia(response),
     deathDate: response.death ? parseLocalDate(response.death) : null,
+    birthplace: response.birthplace ?? null,
   };
 };

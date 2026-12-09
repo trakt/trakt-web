@@ -16,6 +16,7 @@ export const PersonSummarySchema = z.object({
   height: z.number().nullish(),
   birthday: z.date().nullish(),
   deathDate: z.date().nullish(),
+  birthplace: z.string().nullish(),
   imdb: z.string().nullish(),
   socialMedia: personSocialMediaSchema.optional(),
 });

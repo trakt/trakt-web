@@ -17,6 +17,7 @@ export const PersonFergusonMappedMock: PersonSummary = {
   key: 'person-447271',
   birthday: new Date('1983-10-19'),
   deathDate: null,
+  birthplace: 'Stockholm, Sweden',
   imdb: 'nm0272581',
   socialMedia: {
     facebook: null,

@@ -11,6 +11,7 @@ export enum FeatureFlag {
   MovieLore = 'movie-lore',
   SocialHub = 'social-hub',
   SummaryHeaderMasthead = 'summary-header-masthead',
+  PeopleHeaderMasthead = 'people-header-masthead',
   SummaryGlanceStrip = 'summary-glance-strip',
   PosterGradientBackdrop = 'poster-gradient-backdrop',
   ManyFaces = 'many-faces',

@@ -120,6 +120,13 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
     description: () => m.preview_feature_description_summary_header_masthead(),
     audience: 'director',
   },
+  [FeatureFlag.PeopleHeaderMasthead]: {
+    icon: CrewIcon,
+    title: () => m.preview_feature_title_people_header_masthead(),
+    addedAt: new Date('2026-10-28'),
+    description: () => m.preview_feature_description_people_header_masthead(),
+    audience: 'director',
+  },
   [FeatureFlag.SummaryGlanceStrip]: {
     icon: SparkleStarIcon,
     title: () => m.preview_feature_title_summary_glance_strip(),
