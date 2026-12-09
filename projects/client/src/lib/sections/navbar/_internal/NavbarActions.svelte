@@ -31,6 +31,7 @@
     <NavbarHeader />
     {#if !$isEditMode}
       {@render $navbarState.leadingActions?.()}
+      {@render $navbarState.dock?.leading()}
     {/if}
   </div>
 
@@ -51,6 +52,7 @@
         {@render $navbarState.entryLeadingActions?.()}
         <NavbarEntryStack />
         {@render $navbarState.headerActions?.()}
+        {@render $navbarState.dock?.trailing()}
         {#if $navbarState.showFilters}
           <FilterButton
             isDisabled={!$navbarState.hasFilters}

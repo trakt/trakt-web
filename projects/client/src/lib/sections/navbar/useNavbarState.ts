@@ -8,6 +8,7 @@ import {
 import type { Snippet } from 'svelte';
 import { isShallowEqual } from '$lib/utils/object/isShallowEqual.ts';
 import type { ListTarget } from '$lib/sections/smart-lists/models/ListTarget.ts';
+import type { NavbarDockState } from './models/NavbarDockState.ts';
 import type { NavbarEntry } from './models/NavbarEntry.ts';
 import type { NavbarHeaderState } from './models/NavbarHeaderState.ts';
 import type { ContentToggleSurface } from './_internal/ContentToggleSurface.ts';
@@ -25,6 +26,7 @@ type NavbarState = {
   leadingActions?: Snippet;
   entryLeadingActions?: Snippet;
   header?: NavbarHeaderState;
+  dock: NavbarDockState | null;
   sidebar: {
     mode: 'default' | 'fixed';
   };
@@ -53,6 +55,7 @@ const initialNavbarState: NavbarState = {
   leadingActions: undefined,
   entryLeadingActions: undefined,
   header: undefined,
+  dock: null,
   sidebar: {
     mode: 'default',
   },
