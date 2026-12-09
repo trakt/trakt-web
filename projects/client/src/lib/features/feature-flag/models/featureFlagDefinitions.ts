@@ -142,4 +142,11 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
     description: () => m.preview_feature_description_share_everywhere(),
     audience: 'director',
   },
+  [FeatureFlag.WatchAgain]: {
+    icon: FastRewindIcon,
+    title: () => m.preview_feature_title_watch_again(),
+    addedAt: new Date('2026-12-03'),
+    description: () => m.preview_feature_description_watch_again(),
+    audience: 'director',
+  },
 };

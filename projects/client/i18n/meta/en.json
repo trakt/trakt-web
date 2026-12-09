@@ -541,6 +541,15 @@
         }
       }
     },
+    "button_label_mark_as_watched_again": {
+      "default": "Mark \"{title}\" as watched again",
+      "description": "Aria-label and tooltip for the Watch again button on a title the user has already watched. Pressing it logs another play.",
+      "variables": {
+        "title": {
+          "type": "string"
+        }
+      }
+    },
     "button_label_manage_progress": {
       "default": "Manage progress for \"{title}\"",
       "description": "Aria-label and tooltip for the show track button when it opens the watch progress drawer instead of marking the show as watched.",
@@ -18337,6 +18346,14 @@
           "type": "string"
         }
       }
+    },
+    "preview_feature_title_watch_again": {
+      "default": "Watch again",
+      "description": "Product feature name for the preview feature that turns the watched button into Watch again on titles the user has already watched."
+    },
+    "preview_feature_description_watch_again": {
+      "default": "On titles you have already watched, the main button adds another play. Remove from history moves into the menu.",
+      "description": "Description of the watch again preview feature."
     },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",

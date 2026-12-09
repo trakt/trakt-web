@@ -8,6 +8,7 @@
   import SetCoverImageAction from "$lib/sections/media-actions/cover-image/SetCoverImageAction.svelte";
   import MarkAsWatchedAction from "$lib/sections/media-actions/mark-as-watched/MarkAsWatchedAction.svelte";
   import { useIsWatched } from "$lib/sections/media-actions/mark-as-watched/useIsWatched";
+  import { useIsWatchAgainEnabled } from "$lib/sections/media-actions/mark-as-watched/useIsWatchAgainEnabled";
   import HistoryButton from "$lib/sections/summary/components/history/HistoryButton.svelte";
   import { episodeMetaInfo } from "$lib/utils/intl/episodeMetaInfo";
   import EpisodeSideActions from "./EpisodeSideActions.svelte";
@@ -30,11 +31,13 @@
     useIsWatched({ media: episode, show, type: "episode" }),
   );
 
+  const isWatchAgainEnabled = useIsWatchAgainEnabled();
+
   const target = $derived<ListTarget>({ type: "episode", media: episode });
   const metaInfo = $derived(episodeMetaInfo(episode, showTitle));
 </script>
 
-{#if $isWatched}
+{#if $isWatched && !$isWatchAgainEnabled}
   <MarkAsWatchedAction
     style="dropdown-item"
     type="episode"
@@ -67,5 +70,16 @@
 />
 
 <HistoryButton onclick={onHistoryOpen} />
+
+{#if $isWatched && $isWatchAgainEnabled}
+  <MarkAsWatchedAction
+    style="dropdown-item"
+    type="episode"
+    media={episode}
+    mode="hybrid"
+    {title}
+    {show}
+  />
+{/if}
 
 <ModerateAction />

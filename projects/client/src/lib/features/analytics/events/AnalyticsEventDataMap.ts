@@ -271,6 +271,7 @@ export type AnalyticsEventDataMap = {
   [AnalyticsEvent.Drop]: { type: MediaType };
   [AnalyticsEvent.Restore]: never;
   [AnalyticsEvent.MarkAsWatched]: ActionType;
+  [AnalyticsEvent.WatchAgain]: { type: ExtendedMediaType };
   [AnalyticsEvent.Watchlist]: ActionType;
   [AnalyticsEvent.List]: ActionType;
   [AnalyticsEvent.RemoveFromHistory]: never;

@@ -56,6 +56,7 @@ export const AnalyticsEvent = {
   Drop: buildEventKey(MEDIA_ACTION_PREFIX, 'drop'),
   Restore: buildEventKey(MEDIA_ACTION_PREFIX, 'restore'),
   MarkAsWatched: buildEventKey(MEDIA_ACTION_PREFIX, 'mark-as-watched'),
+  WatchAgain: buildEventKey(MEDIA_ACTION_PREFIX, 'watch-again'),
   Watchlist: buildEventKey(MEDIA_ACTION_PREFIX, 'watchlist'),
   List: buildEventKey(MEDIA_ACTION_PREFIX, 'list'),
   RemoveFromHistory: 'remove-from-history',

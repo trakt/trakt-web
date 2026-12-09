@@ -10,6 +10,7 @@
   import { useIsDropped } from "$lib/sections/media-actions/drop/useIsDropped";
   import MarkAsWatchedAction from "$lib/sections/media-actions/mark-as-watched/MarkAsWatchedAction.svelte";
   import { useIsWatched } from "$lib/sections/media-actions/mark-as-watched/useIsWatched";
+  import { useIsWatchAgainEnabled } from "$lib/sections/media-actions/mark-as-watched/useIsWatchAgainEnabled";
   import RewatchingAction from "$lib/sections/media-actions/rewatching/RewatchingAction.svelte";
   import ShareImageAction from "$lib/sections/media-actions/share/ShareImageAction.svelte";
   import { SummaryDrawers } from "$lib/sections/summary/SummaryDrawers.ts";
@@ -30,6 +31,7 @@
   }: MediaPopupActionsProps = $props();
 
   const { isWatched } = $derived(useIsWatched({ media, type: media.type }));
+  const isWatchAgainEnabled = useIsWatchAgainEnabled();
   const { isDropped } = $derived(useIsDropped(media));
   const show = $derived(media.type === "show" ? (media as ShowEntry) : null);
   const { buildDrawerLink } = summaryDrawerNavigation();
@@ -38,7 +40,7 @@
   );
 </script>
 
-{#if $isWatched}
+{#if $isWatched && !$isWatchAgainEnabled}
   <MarkAsWatchedAction
     style="dropdown-item"
     type={media.type}
@@ -95,6 +97,16 @@
     id={media.id}
     variant="primary"
     {title}
+  />
+{/if}
+
+{#if $isWatched && $isWatchAgainEnabled}
+  <MarkAsWatchedAction
+    style="dropdown-item"
+    type={media.type}
+    mode="hybrid"
+    {title}
+    {media}
   />
 {/if}
 

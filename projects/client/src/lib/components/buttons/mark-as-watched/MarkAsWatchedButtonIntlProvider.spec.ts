@@ -16,14 +16,14 @@ describe('util: MarkAsWatchedButtonIntlProvider', () => {
       expect(label).to.equal(m.button_label_mark_as_watched({ title }));
     });
 
-    it('should return mark-as-watched label for a rewatch that is not removable', () => {
+    it('should return mark-as-watched-again label for a rewatch that is not removable', () => {
       const label = MarkAsWatchedButtonIntlProvider.label({
         title,
         isRemovable: false,
         isRewatching: true,
       });
 
-      expect(label).to.equal(m.button_label_mark_as_watched({ title }));
+      expect(label).to.equal(m.button_label_mark_as_watched_again({ title }));
     });
 
     it('should return remove-from-watched label when the watch is removable', () => {

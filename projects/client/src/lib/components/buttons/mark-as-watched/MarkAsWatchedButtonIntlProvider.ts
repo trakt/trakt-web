@@ -5,10 +5,15 @@ import type {
 } from './MarkAsWatchedButtonIntl.ts';
 
 export const MarkAsWatchedButtonIntlProvider: MarkAsWatchedButtonIntl = {
-  label: ({ isRemovable, title }: MarkAsWatchedButtonMeta) =>
-    isRemovable
-      ? m.button_label_remove_from_watched({ title })
-      : m.button_label_mark_as_watched({ title }),
+  label: ({ isRemovable, isRewatching, title }: MarkAsWatchedButtonMeta) => {
+    if (isRemovable) {
+      return m.button_label_remove_from_watched({ title });
+    }
+
+    return isRewatching
+      ? m.button_label_mark_as_watched_again({ title })
+      : m.button_label_mark_as_watched({ title });
+  },
   text: ({ isRemovable, isRewatching }: MarkAsWatchedButtonMeta) => {
     if (isRemovable) {
       return m.button_text_remove_from_history();
