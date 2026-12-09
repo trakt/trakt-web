@@ -6,6 +6,7 @@ import { map } from 'rxjs';
 
 type UseListSummaryProps = {
   listId: string;
+  withPosters?: boolean;
 };
 
 export function useListSummary(props: UseListSummaryProps) {

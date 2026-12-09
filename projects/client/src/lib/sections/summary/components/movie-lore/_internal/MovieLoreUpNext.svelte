@@ -8,7 +8,7 @@
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import TrackAction from "$lib/sections/media-actions/mark-as-watched/TrackAction.svelte";
   import BookmarkAction from "$lib/sections/summary/components/_internal/BookmarkAction.svelte";
-  import SummaryActionsBar from "$lib/sections/summary/components/_internal/SummaryActionsBar.svelte";
+  import SummaryActionsBar from "$lib/sections/summary/components/SummaryActionsBar.svelte";
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
   import { useLoreEntry } from "../useLoreEntry.ts";

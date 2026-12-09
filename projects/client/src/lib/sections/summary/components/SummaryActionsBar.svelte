@@ -2,7 +2,7 @@
   import SeasonalActionBarMascot from "$lib/features/theme/components/SeasonalActionBarMascot.svelte";
   import { useSeasonalTheme } from "$lib/features/theme/useSeasonalTheme";
   import type { Snippet } from "svelte";
-  import SummaryActionsPopup from "./SummaryActionsPopup.svelte";
+  import SummaryActionsPopup from "./_internal/SummaryActionsPopup.svelte";
 
   const sliderTransitionMs = 150;
 

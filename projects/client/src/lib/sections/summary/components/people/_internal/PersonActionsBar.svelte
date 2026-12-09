@@ -7,7 +7,7 @@
   import { useMedia } from "$lib/stores/css/useMedia";
   import { breakpointTabletSmMax } from "$style/scss/variables/index.ts";
   import ExternalLinkAction from "../../_internal/ExternalLinkAction.svelte";
-  import SummaryActionsBar from "../../_internal/SummaryActionsBar.svelte";
+  import SummaryActionsBar from "../../SummaryActionsBar.svelte";
   import SocialMediaLinks from "../v2/_internal/SocialMediaLinks.svelte";
   import { hasSocialMediaLinks } from "../v2/_internal/hasSocialMediaLinks";
   import type { PersonStat } from "./PersonStat.ts";

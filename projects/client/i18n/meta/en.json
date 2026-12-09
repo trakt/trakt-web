@@ -19137,6 +19137,70 @@
         }
       }
     },
+    "see_all_header_label_titles": {
+      "default": "Titles",
+      "description": "Caps label above the items on a list page, in the header row of a see-all page. It should be as short as possible."
+    },
+    "text_list_masthead_kicker_list": {
+      "default": "List",
+      "description": "First part of the kicker above a list name on the list page. Shown in capitals; one word.",
+      "exclude": ["android", "ios"]
+    },
+    "text_list_masthead_kicker_official": {
+      "default": "Official list",
+      "description": "First part of the kicker above the name of a list curated by Trakt. Shown in capitals; keep it short.",
+      "exclude": ["android", "ios"]
+    },
+    "text_list_masthead_updated": {
+      "default": "Updated {date}",
+      "description": "Second part of the kicker above a list name: when the list last changed. Shown in capitals. {date} is a long date such as November 24, 2026.",
+      "variables": {
+        "date": {
+          "type": "string"
+        }
+      },
+      "exclude": ["android", "ios"]
+    },
+    "text_list_masthead_titles_one": {
+      "default": "{count} title",
+      "description": "Singular count of the movies and shows on a list, in the list page masthead.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      },
+      "exclude": ["android", "ios"]
+    },
+    "text_list_masthead_titles_other": {
+      "default": "{count} titles",
+      "description": "Plural count of the movies and shows on a list, in the list page masthead.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      },
+      "exclude": ["android", "ios"]
+    },
+    "text_list_masthead_likes_one": {
+      "default": "{count} like",
+      "description": "Singular count of the likes a list has, in the list page masthead.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      },
+      "exclude": ["android", "ios"]
+    },
+    "text_list_masthead_likes_other": {
+      "default": "{count} likes",
+      "description": "Plural count of the likes a list has, in the list page masthead. {count} is a compact number such as 1.2K.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      },
+      "exclude": ["android", "ios"]
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."

@@ -5,6 +5,9 @@
   import SmartListUpgradeBanner from "$lib/sections/banner/smart-list-upgrade/SmartListUpgradeBanner.svelte";
   import TraktPage from "$lib/sections/layout/TraktPage.svelte";
   import TraktPageCoverSetter from "$lib/sections/layout/TraktPageCoverSetter.svelte";
+  import ListMasthead from "$lib/sections/lists/components/list-masthead/ListMasthead.svelte";
+  import * as m from "$lib/features/i18n/messages.ts";
+  import { useIsListMasthead } from "$lib/sections/lists/components/list-masthead/useIsListMasthead.ts";
   import ListMeta from "$lib/sections/lists/components/ListMeta.svelte";
   import { useListSorting } from "$lib/sections/lists/user/_internal/useListSorting.ts";
   import ListActions from "$lib/sections/lists/user/ListActions.svelte";
@@ -18,10 +21,13 @@
 
   const { params }: PageProps = $props();
 
+  const isMasthead = useIsListMasthead();
+
   const { list, isLoading } = $derived(
     useUserListSummary({
       userId: params.user,
       listId: params.list,
+      withPosters: $isMasthead,
     }),
   );
 
@@ -63,8 +69,9 @@
     hasFilters
     header={{
       title: listName,
-      metaInfo: $list ? listMetaInfo : $currentDiscoverMode.text(),
-      actions: listActions,
+      metaInfo:
+        $list && !$isMasthead ? listMetaInfo : $currentDiscoverMode.text(),
+      actions: $isMasthead ? undefined : listActions,
     }}
   >
     {#snippet headerActions()}
@@ -88,9 +95,14 @@
   {#if $list}
     <SmartListUpgradeBanner list={$list} />
 
+    {#if $isMasthead}
+      <ListMasthead list={$list} variant="user" />
+    {/if}
+
     <UserListPaginatedList
       list={$list}
       type={$mode}
+      headerLabel={$isMasthead ? m.see_all_header_label_titles() : undefined}
       sortBy={$current.sorting.value}
       sortHow={$current.sortHow}
     />

@@ -5,19 +5,27 @@ import { mapToMediaListSummary } from '../../_internal/mapToMediaListSummary.ts'
 import { InvalidateAction } from '../../models/InvalidateAction.ts';
 import { MediaListSummarySchema } from '../../models/MediaListSummary.ts';
 
-type ListSummaryParams = { listId: string } & ApiParams;
+type ListSummaryParams = {
+  listId: string;
+  withPosters?: boolean;
+} & ApiParams;
 
-const listSummaryRequest = ({ fetch, listId }: ListSummaryParams) =>
+const listSummaryRequest = ({
+  fetch,
+  listId,
+  withPosters,
+}: ListSummaryParams) =>
   api({ fetch }).lists.summary({
     params: {
       id: listId,
     },
+    query: withPosters ? { extended: 'images' } : undefined,
   });
 
 export const listSummaryQuery = defineQuery({
   key: 'listSummary',
   invalidations: [InvalidateAction.List.Like],
-  dependencies: (params) => [params.listId],
+  dependencies: (params) => [params.listId, params.withPosters],
   request: listSummaryRequest,
   mapper: (response) => mapToMediaListSummary(response.body),
   schema: MediaListSummarySchema,

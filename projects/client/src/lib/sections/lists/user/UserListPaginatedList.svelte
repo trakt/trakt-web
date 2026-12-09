@@ -16,9 +16,10 @@
     type?: DiscoverMode;
     list: MediaListSummary;
     title?: string;
+    headerLabel?: string;
   } & ListSortProps;
 
-  const { type, list, title, sortBy, sortHow }: UserListProps = $props();
+  const { type, list, title, headerLabel, sortBy, sortHow }: UserListProps = $props();
 
   const { filterMap } = useFilter();
   const sort = $derived(useSort(sortBy));
@@ -37,6 +38,7 @@
 <DrilledMediaList
   id={`user-paginated-list-${listCacheId}`}
   {title}
+  {headerLabel}
   {type}
   filter={$filterMap}
   useList={(params) =>

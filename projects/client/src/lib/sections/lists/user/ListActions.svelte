@@ -15,7 +15,7 @@
   import BulkAddDrawer from "./_internal/bulk-add/BulkAddDrawer.svelte";
   import DeleteListButton from "../_internal/DeleteListButton.svelte";
   import EditListButton from "./_internal/EditListButton.svelte";
-  import LikeListAction from "./_internal/LikeListAction.svelte";
+  import LikeListAction from "./LikeListAction.svelte";
   import ListDetailsButton from "./_internal/ListDetailsButton.svelte";
   import ListDetailsDrawerHost from "./_internal/ListDetailsDrawerHost.svelte";
   import ManageCollaboratorsButton from "./_internal/ManageCollaboratorsButton.svelte";

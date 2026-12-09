@@ -3,7 +3,7 @@
   import type { ShowEntry } from "$lib/requests/models/ShowEntry";
   import TrackAction from "$lib/sections/media-actions/mark-as-watched/TrackAction.svelte";
   import { episodeMetaInfo } from "$lib/utils/intl/episodeMetaInfo";
-  import SummaryActionsBar from "../../_internal/SummaryActionsBar.svelte";
+  import SummaryActionsBar from "../../SummaryActionsBar.svelte";
   import EpisodePopupActions from "./_internal/EpisodePopupActions.svelte";
 
   const {
