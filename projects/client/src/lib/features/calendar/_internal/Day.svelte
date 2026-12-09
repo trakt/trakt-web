@@ -74,7 +74,7 @@
     box-sizing: border-box;
 
     border: var(--border-thickness-xxs) solid transparent;
-    border-radius: var(--ni-10);
+    border-radius: var(--border-radius-s);
 
     transition: var(--transition-increment) ease-in-out;
     transition-property: background-color, border-color, color;

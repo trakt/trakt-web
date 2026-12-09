@@ -481,7 +481,7 @@
         inset-block-end: calc(-1 * var(--calendar-week-head-height));
       }
 
-      border-radius: var(--border-radius-xl);
+      border-radius: var(--border-radius-l);
 
       transition:
         background-color var(--transition-duration-short) ease-out,
@@ -536,7 +536,7 @@
       aspect-ratio: 2 / 3;
 
       object-fit: cover;
-      border-radius: var(--border-radius-xs);
+      border-radius: var(--border-radius-s);
     }
   }
 
@@ -563,7 +563,7 @@
     gap: var(--gap-xs);
 
     padding: var(--ni-10) var(--ni-8);
-    border-radius: var(--border-radius-xl);
+    border-radius: var(--border-radius-l);
 
     background-color: var(--color-calendar-background);
   }
@@ -574,7 +574,7 @@
     gap: var(--gap-s);
 
     padding: var(--ni-12);
-    border-radius: var(--border-radius-xl);
+    border-radius: var(--border-radius-l);
 
     background-color: var(--color-calendar-background);
   }

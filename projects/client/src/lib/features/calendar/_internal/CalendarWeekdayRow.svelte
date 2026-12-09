@@ -19,6 +19,8 @@
 </div>
 
 <style lang="scss">
+  @use "$style/scss/mixins/index" as *;
+
   .calendar-weekday-row {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -28,11 +30,8 @@
   }
 
   .calendar-weekday-label {
+    @include label;
     text-align: center;
-
-    font-size: var(--ni-12);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
 
     color: var(--color-text-secondary);
   }

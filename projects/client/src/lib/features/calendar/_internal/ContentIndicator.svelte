@@ -18,7 +18,7 @@
     <Skeleton
       width="var(--ni-20)"
       height="var(--ni-8)"
-      radius="var(--border-radius-xxl)"
+      radius="var(--border-radius-xl)"
     />
   {/if}
 

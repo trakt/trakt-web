@@ -68,10 +68,7 @@
       gap: var(--ni-2);
 
       .weekday {
-        font-size: var(--font-size-tag);
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
+        @include caption;
         color: var(--color-text-secondary);
       }
 

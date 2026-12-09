@@ -243,18 +243,15 @@
       content: "";
       flex: 1;
       height: var(--ni-2);
-      border-radius: var(--border-radius-xxl);
+      border-radius: var(--border-radius-xl);
 
       background-color: currentColor;
     }
 
     .up-next-label {
+      @include caption;
       order: 1;
 
-      font-size: var(--font-size-tag);
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
     }
   }
 
