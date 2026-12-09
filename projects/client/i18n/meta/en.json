@@ -18221,6 +18221,94 @@
       "default": "Share as image",
       "description": "Text for the menu item that shares a story-sized picture of a movie or show, made for Instagram or WhatsApp status."
     },
+    "header_cta_favorites": {
+      "default": "Your faves. Your story.",
+      "description": "Title of the empty Favorites banner, shown when the user has not picked any favorites."
+    },
+    "header_cta_library": {
+      "default": "Own it. Track it.",
+      "description": "Title of the empty Plex library section."
+    },
+    "header_cta_personal_activity": {
+      "default": "Watch it. Track it.",
+      "description": "Title of the empty viewing history banner, shown when the user has not tracked anything yet."
+    },
+    "header_cta_personal_lists": {
+      "default": "Your lists. Your rules.",
+      "description": "Title of the empty personal lists banner, shown when the user has not made a list."
+    },
+    "header_cta_ratings": {
+      "default": "Your scores. Your taste.",
+      "description": "Title of the empty Ratings section on the user's own profile."
+    },
+    "header_cta_recommended": {
+      "default": "Made for you.",
+      "description": "Title of the empty Recommendations banner, shown before the user has tracked enough to get picks."
+    },
+    "header_cta_reviews": {
+      "default": "Say it. Share it.",
+      "description": "Title of the empty Reviews section on the user's own profile."
+    },
+    "header_cta_smart_lists": {
+      "default": "Set the filters. Skip the curation.",
+      "description": "Title of the empty Smart Lists banner, shown when the user has no smart lists."
+    },
+    "header_cta_start_watching": {
+      "default": "Your queue awaits.",
+      "description": "Title of the empty Start Watching banner, shown when the user has nothing queued up to start."
+    },
+    "header_cta_upcoming": {
+      "default": "Nothing dropping yet",
+      "description": "Title of the empty Calendar banner on the home page, shown when nothing the user follows has an upcoming release."
+    },
+    "header_cta_watchlist": {
+      "default": "See it. Save it. Watch it later.",
+      "description": "Title of the empty Watchlist banner, shown when the user has not saved anything to watch later."
+    },
+    "link_label_cta_mark_watched": {
+      "default": "Find something you've watched to mark it",
+      "description": "Aria-label for the button on an empty section that opens trending titles to mark something as watched."
+    },
+    "link_text_cta_mark_watched": {
+      "default": "Mark watched",
+      "description": "Button on an empty section that opens trending titles, where the user can mark something they have watched."
+    },
+    "text_cta_banner_library": {
+      "default": "Connect Plex and every title you own shows up here, ready to track.",
+      "description": "Supporting line of the empty Plex library section."
+    },
+    "text_cta_banner_personal_activity": {
+      "default": "Your viewing history updates in real time, right here.",
+      "description": "Supporting line of the empty viewing history banner."
+    },
+    "text_cta_banner_personal_lists": {
+      "default": "Collect and organize movies and shows your way.",
+      "description": "Supporting line of the empty personal lists banner."
+    },
+    "text_cta_banner_ratings": {
+      "default": "Rate what you watch and every score lands here, so your picks get sharper.",
+      "description": "Supporting line of the empty Ratings section on the user's own profile."
+    },
+    "text_cta_banner_recommended": {
+      "default": "Watch, rate, and favorite - picks here sharpen the more you track.",
+      "description": "Supporting line of the empty Recommendations banner."
+    },
+    "text_cta_banner_reviews": {
+      "default": "Review anything you watch and your takes show up here for everyone.",
+      "description": "Supporting line of the empty Reviews section on the user's own profile."
+    },
+    "text_cta_banner_smart_lists": {
+      "default": "Your list builds and updates itself automatically.",
+      "description": "Supporting line of the empty Smart Lists banner."
+    },
+    "text_cta_banner_up_next": {
+      "default": "Jump back in exactly where you left off. What are you watching right now?",
+      "description": "Supporting line of the empty Continue Watching banner on the home page."
+    },
+    "text_cta_banner_watchlist_movies": {
+      "default": "Start curating your personal movie queue.",
+      "description": "Supporting line of the empty Watchlist banner when it only covers movies."
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."
@@ -18228,6 +18316,86 @@
     "button_text_share_telegram": {
       "default": "Telegram",
       "description": "Text of the share menu option that opens Telegram with the link of the current page."
+    },
+    "header_cta_up_next": {
+      "default": "Your shows. Your pace.",
+      "description": "Title of the empty Continue Watching banner when it shows only shows."
+    },
+    "header_cta_up_next_media": {
+      "default": "Your shows and movies. Your pace.",
+      "description": "Title of the empty Continue Watching banner when it shows both shows and movies."
+    },
+    "header_cta_up_next_movies": {
+      "default": "Your movies. Your pace.",
+      "description": "Title of the empty Continue Watching banner when it shows only movies."
+    },
+    "link_label_cta_browse_movies": {
+      "default": "Browse trending movies",
+      "description": "Aria-label for the button on an empty section that opens the trending movies."
+    },
+    "link_label_cta_browse_shows": {
+      "default": "Browse trending shows",
+      "description": "Aria-label for the button on an empty section that opens the trending shows."
+    },
+    "link_label_cta_browse_titles": {
+      "default": "Browse trending titles",
+      "description": "Aria-label for the button on an empty section that opens the trending shows and movies."
+    },
+    "link_text_cta_browse_movies": {
+      "default": "Browse movies",
+      "description": "Button on an empty section that opens the trending movies, so the user can add some."
+    },
+    "link_text_cta_browse_shows": {
+      "default": "Browse shows",
+      "description": "Button on an empty section that opens the trending shows, so the user can add some."
+    },
+    "link_text_cta_browse_titles": {
+      "default": "Browse titles",
+      "description": "Button on an empty section that opens the trending shows and movies, so the user can add some."
+    },
+    "text_cta_banner_favorites": {
+      "default": "Spotlight the movies and shows that left a mark.",
+      "description": "Supporting line of the empty Favorites banner when it covers shows and movies."
+    },
+    "text_cta_banner_favorites_movies": {
+      "default": "Spotlight the movies that left a mark.",
+      "description": "Supporting line of the empty Favorites banner when it only covers movies."
+    },
+    "text_cta_banner_favorites_shows": {
+      "default": "Spotlight the shows that left a mark.",
+      "description": "Supporting line of the empty Favorites banner when it only covers shows."
+    },
+    "text_cta_banner_start_watching_media": {
+      "default": "Add the shows and movies you're excited to start watching. What's next?",
+      "description": "Supporting line of the empty Start Watching banner when it covers shows and movies."
+    },
+    "text_cta_banner_start_watching_movies": {
+      "default": "Add the movies you're excited to start watching. What's next?",
+      "description": "Supporting line of the empty Start Watching banner when it only covers movies."
+    },
+    "text_cta_banner_start_watching_shows": {
+      "default": "Add the shows you're excited to start watching. What's next?",
+      "description": "Supporting line of the empty Start Watching banner when it only covers shows."
+    },
+    "text_cta_banner_upcoming": {
+      "default": "Add shows to your watchlist and every new episode lands here, in order.",
+      "description": "Supporting line of the empty Calendar banner when it shows only shows."
+    },
+    "text_cta_banner_upcoming_media": {
+      "default": "Add shows and movies to your watchlist and every release date lands here, in order.",
+      "description": "Supporting line of the empty Calendar banner when it shows both shows and movies."
+    },
+    "text_cta_banner_upcoming_movies": {
+      "default": "Add movies to your watchlist and every release date lands here, in order.",
+      "description": "Supporting line of the empty Calendar banner when it shows only movies."
+    },
+    "text_cta_banner_watchlist": {
+      "default": "Start curating your personal watchlist.",
+      "description": "Supporting line of the empty Watchlist banner when it covers shows and movies."
+    },
+    "text_cta_banner_watchlist_shows": {
+      "default": "Start curating your personal show queue.",
+      "description": "Supporting line of the empty Watchlist banner when it only covers shows."
     }
   }
 }

@@ -2,9 +2,9 @@
   import { DpadNavigationType } from "$lib/features/navigation/models/DpadNavigationType";
   import ActivityCtaCard from "./_internal/ActivityCtaCard.svelte";
   import ActivityCtaPlaceholder from "./_internal/ActivityCtaPlaceholder.svelte";
+  import CtaGhostRow from "./_internal/CtaGhostRow.svelte";
   import ListCtaCard from "./_internal/ListCtaCard.svelte";
   import MediaCtaCard from "./_internal/MediaCtaCard.svelte";
-  import PlaceholderItem from "./_internal/PlaceholderItem.svelte";
   import { CtaItemIntlProvider } from "./CtaItemIntlProvider";
   import { CtaPlaceholderIntlProvider } from "./CtaPlaceholderIntlProvider";
   import type { Cta } from "./models/Cta";
@@ -37,7 +37,7 @@
       {#if cta.type === "social"}
         <ActivityCtaPlaceholder intl={CtaPlaceholderIntlProvider} {cta} />
       {:else}
-        <PlaceholderItem {cta} intl={CtaPlaceholderIntlProvider} />
+        <CtaGhostRow {cta} intl={CtaPlaceholderIntlProvider} />
       {/if}
     </div>
   {/if}

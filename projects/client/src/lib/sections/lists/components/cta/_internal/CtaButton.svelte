@@ -6,22 +6,27 @@
   import type { Snippet } from "svelte";
   import type { CtaItemIntl } from "../CtaItemIntl";
   import type { ListCta, MediaCta } from "../models/Cta";
+  import type { CtaGhostRowAction } from "./ctaGhostRowCopy";
 
   const {
     intl,
     cta,
     size,
     icon,
+    action,
   }: {
     intl: CtaItemIntl;
     cta: MediaCta | ListCta;
     size: "small" | "tag";
     icon?: Snippet;
+    action?: CtaGhostRowAction | null;
   } = $props();
 
   const { track } = useTrack(AnalyticsEvent.Cta);
 
   const href = $derived.by(() => {
+    if (action) return action.href;
+
     switch (cta.type) {
       case "personal-list":
         return undefined;
@@ -34,7 +39,7 @@
 
   const buttonProps = $derived({
     color: size === "small" ? ("purple" as const) : ("default" as const),
-    label: intl.cta.label({ cta }),
+    label: action?.label ?? intl.cta.label({ cta }),
     disabled: cta.type === "personal-list" ? cta.action.disabled : false,
     onclick: () => {
       track({ type: cta.type });
@@ -45,7 +50,7 @@
 
 <trakt-cta-button>
   <Button {href} {size} {icon} variant="primary" style="outline" {...buttonProps}>
-    {intl.cta.text({ cta })}
+    {action?.text ?? intl.cta.text({ cta })}
   </Button>
 </trakt-cta-button>
 

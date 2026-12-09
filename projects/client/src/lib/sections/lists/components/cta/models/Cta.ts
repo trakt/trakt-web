@@ -12,7 +12,10 @@ export type CtaType =
   | 'personal-list'
   | 'smart-list'
   | 'progress'
-  | 'recommended';
+  | 'recommended'
+  | 'ratings'
+  | 'reviews'
+  | 'library';
 
 type CtaAction = {
   disabled: boolean;
@@ -30,6 +33,9 @@ type MediaTypeCta = Extract<
   | 'smart-list'
   | 'progress'
   | 'recommended'
+  | 'ratings'
+  | 'reviews'
+  | 'library'
 >;
 
 type CtaMap = {

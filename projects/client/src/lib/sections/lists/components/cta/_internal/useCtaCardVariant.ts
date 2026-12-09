@@ -5,6 +5,8 @@ const EPISODIC_CTA: CtaType[] = [
   'up-next',
   'upcoming',
   'personal-activity',
+  'ratings',
+  'reviews',
 ] as const;
 
 export function useCtaCardVariant(cta: Cta) {

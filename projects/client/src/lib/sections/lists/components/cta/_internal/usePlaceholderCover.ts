@@ -63,14 +63,19 @@ function ctaToQuery(cta: MediaCta | ListCta) {
     case 'upcoming':
     case 'smart-list':
     case 'recommended':
+    case 'ratings':
+    case 'reviews':
+    case 'library':
       return mediaTypeToQuery(cta.mediaType ?? 'show', cta.type === 'upcoming');
   }
 }
 
 export function usePlaceholderCover(cta: MediaCta | ListCta) {
   const { list } = usePaginatedListQuery(ctaToQuery(cta));
+  const previews = list.pipe(map(($list) => shuffle($list)));
 
   return {
-    cover: list.pipe(map(($list) => shuffle($list).at(0)?.cover)),
+    cover: previews.pipe(map(($previews) => $previews.at(0)?.cover)),
+    previews,
   };
 }
