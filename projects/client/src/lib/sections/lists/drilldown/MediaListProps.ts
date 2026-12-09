@@ -1,3 +1,4 @@
+import type { ListSize } from '$lib/components/lists/section-list/ListSize.ts';
 import type { ListDrilldownProps } from '$lib/components/lists/section-list/models/ListDrilldownProps.ts';
 import type { SectionListId } from '$lib/components/lists/section-list/models/SectionListId.ts';
 import type { FilterParams } from '$lib/requests/models/FilterParams.ts';
@@ -18,6 +19,7 @@ export type MediaListProps<T, M> = {
   drilldown?: ListDrilldownProps;
   variant?: 'portrait' | 'landscape';
   titleAction?: Snippet;
+  size?: ListSize;
   contentKey?: string;
 } & FilterParams;
 

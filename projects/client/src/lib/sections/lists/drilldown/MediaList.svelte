@@ -24,6 +24,7 @@
     drilldown,
     variant: externalVariant,
     titleAction,
+    size = "default",
     contentKey,
   }: MediaListProps<T, M> = $props();
 
@@ -53,7 +54,7 @@
 
   const defaultVariant = $derived(useDefaultCardVariant(type));
   const variant = $derived(externalVariant ?? $defaultVariant);
-  const height = $derived(mediaListHeightResolver(variant));
+  const height = $derived(mediaListHeightResolver(variant, size));
 
   const { hasActiveFilter, isFiltered } = useFilter();
 </script>
@@ -72,6 +73,7 @@
   {metaInfo}
   {drilldown}
   {titleAction}
+  {size}
   actions={externalActions ? actions : undefined}
   {contentHash}
   --height-list={height}

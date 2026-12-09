@@ -79,6 +79,7 @@
     title={m.list_title_most_anticipated()}
     type={$type}
     {theme}
+    size="large"
   />
   <PopularList
     drilldownLabel={$type === "show"

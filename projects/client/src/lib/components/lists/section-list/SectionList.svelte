@@ -25,6 +25,7 @@
   import { resetScroll } from "./_internal/resetScroll";
   import { useCollapsedList } from "./useCollapsedList";
   import ListCollapseButton from "./ListCollapseButton.svelte";
+  import type { ListSize } from "./ListSize";
   import type { ListVariant } from "./ListVariant";
   import type { ListDrilldownProps } from "./models/ListDrilldownProps";
   import type { SectionListId } from "./models/SectionListId";
@@ -41,6 +42,7 @@
     subtitle?: string;
     variant?: ListVariant;
     titleAction?: Snippet;
+    size?: ListSize;
     drilldown?: ListDrilldownProps;
     contentHash?: string;
     trailingItem?: Snippet;
@@ -70,6 +72,7 @@
     subtitle,
     variant = "default",
     titleAction: externalTitleAction,
+    size = "default",
     contentHash,
     scrollToIndex,
     onVisibleRange,
@@ -174,6 +177,7 @@
     class:section-list-has-multiple-items={items.length > 1}
     data-dynamic-selector={`[data-dpad-navigation="${DpadNavigationType.Item}"], .${emptyStateClass}:not(:empty)`}
     data-variant={variant}
+    data-size={size}
   >
     {#if $isVisible}
       {#if isHeaderVisible && title}
@@ -249,6 +253,26 @@
 
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;
+
+  .section-list-container[data-size="large"] {
+    --width-portrait-card: var(--width-portrait-card-lg);
+    --height-portrait-card-cover: var(--height-portrait-card-cover-lg);
+    --height-portrait-card: var(--height-portrait-card-lg);
+    --height-portrait-card-sm: var(--height-portrait-card-lg-sm);
+
+    --width-landscape-card: var(--width-landscape-card-lg);
+    --height-landscape-card-cover: var(--height-landscape-card-cover-lg);
+    --height-landscape-card: var(--height-landscape-card-lg);
+    --height-landscape-card-sm: var(--height-landscape-card-lg-sm);
+
+    --width-cta-portrait-card: var(--width-portrait-card-lg);
+    --height-cta-portrait-card: var(--height-portrait-card-lg-sm);
+    --height-cta-portrait-card-cover: var(--height-portrait-card-cover-lg);
+
+    --width-cta-landscape-card: var(--width-landscape-card-lg);
+    --height-cta-landscape-card: var(--height-landscape-card-lg-sm);
+    --height-cta-landscape-card-cover: var(--height-landscape-card-cover-lg);
+  }
 
   .section-list-container {
     --shadow-spacing: var(--ni-2);

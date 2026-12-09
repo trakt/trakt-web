@@ -29,16 +29,28 @@
     actions,
     urlBuilder,
     scope,
+    size = "default",
     name,
     useList,
     listItem,
   }: Props = $props();
   const { filterMap } = useFilter();
+
+  const cardHeight = $derived(
+    size === "large"
+      ? "var(--height-portrait-card-lg-sm)"
+      : "var(--height-portrait-card-sm)",
+  );
+  const listHeight = $derived(
+    size === "large"
+      ? "var(--height-poster-list-lg-sm)"
+      : "var(--height-poster-list-sm)",
+  );
 </script>
 
 <DrillableMediaList
-  --height-override-card="var(--height-portrait-card-sm)"
-  --height-override-list="var(--height-poster-list-sm)"
+  --height-override-card={cardHeight}
+  --height-override-list={listHeight}
   id={{
     scope: scope ?? `${name}-list`,
     key: type,
@@ -47,6 +59,7 @@
   {title}
   {drilldownLabel}
   {type}
+  {size}
   filter={theme ? undefined : $filterMap}
   {theme}
   {actions}
