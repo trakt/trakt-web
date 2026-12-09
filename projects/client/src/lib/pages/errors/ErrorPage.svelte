@@ -43,7 +43,7 @@
   .trakt-error-page {
     --font-size-error-title: var(--ni-32);
 
-    height: 100%;
+    min-height: 100%;
 
     display: flex;
 
