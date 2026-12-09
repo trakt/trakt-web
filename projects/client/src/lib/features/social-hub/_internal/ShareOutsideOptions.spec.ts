@@ -58,6 +58,21 @@ describe('ShareOutsideOptions', () => {
     expect(onClose).toHaveBeenCalledOnce();
   });
 
+  it('should open Telegram with the title and link, then close the sheet', async () => {
+    const open = vi.fn();
+    vi.stubGlobal('open', open);
+    renderComponent(ShareOutsideOptions, { props: { ...props, onClose } });
+
+    await userEvent.click(await screen.findByText('Telegram'));
+
+    expect(open).toHaveBeenCalledWith(
+      'https://t.me/share/url?url=https%3A%2F%2Fapp.trakt.tv%2Fmovies%2Fdune-2021%3Fshare%3DXk3mPq2Bf9aQ&text=Dune',
+      '_blank',
+      'noopener',
+    );
+    expect(onClose).toHaveBeenCalledOnce();
+  });
+
   it('should still close the sheet when the native share is dismissed', async () => {
     share.mockRejectedValueOnce(
       Object.assign(new Error('dismissed'), { name: 'AbortError' }),
