@@ -71,7 +71,7 @@
   urlBuilder={() => UrlBuilder.profile.favorites(slug)}
 >
   {#snippet item(media)}
-    <FavoritesYearGroup year={media.yearHeader}>
+    <FavoritesYearGroup year={media.yearHeader} count={media.yearCount}>
       <FavoriteMediaItem {media} {mode} isActionable={$isMe} />
     </FavoritesYearGroup>
   {/snippet}

@@ -16,7 +16,8 @@
     listActions?: Snippet;
     sizing?: "default" | "auto" | "cover";
     groupBy?: (item: T) => string;
-    groupHeader?: Snippet<[string]>;
+    groupHeader?: Snippet<[string, number]>;
+    groupHeaderAlign?: "center" | "start";
   };
 
   const {
@@ -33,6 +34,7 @@
     sizing = "default",
     groupBy,
     groupHeader,
+    groupHeaderAlign = "center",
   }: PageListProps<T> = $props();
 
   gridListContext.set(true);
@@ -92,9 +94,9 @@
       {/each}
       {#if groupedItems}
         {#each groupedItems as group (group.id)}
-          <div class="group-header">
+          <div class="group-header" data-align={groupHeaderAlign}>
             {#if groupHeader}
-              {@render groupHeader(group.key)}
+              {@render groupHeader(group.key, group.groupItems.length)}
             {:else}
               <LetterGroupHeader letter={group.key} />
             {/if}
@@ -168,6 +170,10 @@
 
   .group-header {
     grid-column: 1 / -1;
+
+    &[data-align="start"] {
+      justify-self: stretch;
+    }
   }
 
   .grid-list-empty-state {

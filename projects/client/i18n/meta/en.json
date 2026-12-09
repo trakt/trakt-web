@@ -19119,6 +19119,24 @@
       "default": "See-all pages get the 3.0 header, titles under every poster, and lists get a proper masthead.",
       "description": "Description of the see-all pages 3.0 preview feature."
     },
+    "text_favorites_year_count_one": {
+      "default": "{count} title",
+      "description": "Secondary text next to a year heading in the favorites list: the year holds one favorited title.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
+    "text_favorites_year_count_other": {
+      "default": "{count} titles",
+      "description": "Secondary text next to a year heading in the favorites list: the year holds several favorited titles.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."

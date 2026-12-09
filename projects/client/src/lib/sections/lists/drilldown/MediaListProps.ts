@@ -33,5 +33,6 @@ export type DrilledMediaListProps<T, M> = Omit<
   headerLabel?: string;
   hasPageHeader?: boolean;
   groupBy?: (item: T) => string;
-  groupHeader?: Snippet<[string]>;
+  groupHeader?: Snippet<[string, number]>;
+  groupHeaderAlign?: 'center' | 'start';
 };
