@@ -13,9 +13,12 @@
   const {
     onClose,
     smartListTarget,
+    isDocked = false,
   }: {
     onClose: () => void;
     smartListTarget?: ListTarget | Nil;
+    /** Stays open beside the page, which keeps working, instead of over it. */
+    isDocked?: boolean;
   } = $props();
 
   const { activeMode, setActiveMode, saveFilters, resetFilters } =
@@ -47,7 +50,8 @@
   {badge}
   title={m.header_filters()}
   trapSelector=".trakt-filter"
-  size="auto"
+  size={isDocked ? "normal" : "auto"}
+  dismissal={isDocked ? "manual" : "auto"}
 >
   <FilterTabs activeMode={$activeMode} {setActiveMode} {tabPosition} />
 

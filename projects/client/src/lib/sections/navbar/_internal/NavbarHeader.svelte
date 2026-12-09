@@ -36,6 +36,8 @@
       {@render titleContent()}
     {/if}
 
+    {@render header?.titleActions?.()}
+
     {#if header?.actions}
       <div class="trakt-navbar-header-actions">
         {@render header.actions()}
