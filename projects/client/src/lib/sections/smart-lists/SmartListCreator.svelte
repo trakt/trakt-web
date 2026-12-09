@@ -1,7 +1,6 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
-  import Button from "$lib/components/buttons/Button.svelte";
   import Drawer from "$lib/components/drawer/Drawer.svelte";
   import ListPrivacySwitch from "$lib/sections/lists/components/ListPrivacySwitch.svelte";
   import { toDefaultListPrivacy } from "$lib/sections/lists/toDefaultListPrivacy.ts";
@@ -236,19 +235,6 @@
   />
 {/snippet}
 
-{#snippet headerActions()}
-  <Button
-    size="small"
-    variant="primary"
-    color="purple"
-    disabled={!canSave}
-    label={list ? m.button_label_apply() : m.button_label_create_list()}
-    onclick={onSaveHandler}
-  >
-    {list ? m.button_text_apply() : m.button_text_create()}
-  </Button>
-{/snippet}
-
 {#snippet targetSelector()}
   <FilterGroup>
     <Filter title={m.header_target()} variant="inline">
@@ -311,7 +297,6 @@
     title={list ? m.header_edit_smart_list() : m.header_create_smart_list()}
     metaInfo={recipe}
     badge={privacyToggle}
-    actions={$isMobile ? headerActions : undefined}
     onClose={requestClose}
     size="normal"
     dismissal="manual"
@@ -329,7 +314,6 @@
         ? m.button_label_apply()
         : m.button_label_create_list()}
       stickyActions
-      hasActions={!$isMobile}
     >
       <div class="trakt-smart-list-form-content" class:is-limited={isAtLimit}>
         <FormInput
