@@ -18143,6 +18143,23 @@
       "default": "Share via...",
       "description": "Text of the share menu option that opens the share options of the device."
     },
+    "button_text_open_in_spotify": {
+      "default": "Open in Spotify",
+      "description": "Button that opens the selected soundtrack track in Spotify."
+    },
+    "button_text_play_all": {
+      "default": "Play all",
+      "description": "Button that plays a soundtrack from its first playable track."
+    },
+    "button_text_see_all_tracks": {
+      "default": "See all {count} tracks",
+      "description": "Link under a shortened soundtrack listing that opens the full list. 'count' is the number of credited tracks.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."

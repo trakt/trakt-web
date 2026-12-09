@@ -386,6 +386,10 @@ export const UrlBuilder = {
     tiktok: (handle: string) => `https://www.tiktok.com/@${handle}`,
     youtube: (channelId: string) =>
       `https://www.youtube.com/channel/${channelId}`,
+    spotify: {
+      track: (spotifyId: string) =>
+        `https://open.spotify.com/track/${spotifyId}`,
+    },
   },
   feedback: () => 'https://roadmap.trakt.tv',
   admin: () => 'https://admin.trakt.tv',

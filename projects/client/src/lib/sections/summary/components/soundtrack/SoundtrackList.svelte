@@ -11,7 +11,7 @@
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
   import type { Snippet } from "svelte";
   import { slide } from "svelte/transition";
-  import SoundtrackBoard from "./_internal/SoundtrackBoard.svelte";
+  import SoundtrackCard from "./_internal/SoundtrackCard.svelte";
   import SoundtrackUpsell from "./_internal/SoundtrackUpsell.svelte";
   import { toSoundtrackSummary } from "./_internal/toSoundtrackSummary.ts";
   import { useSoundtrack } from "./useSoundtrack.ts";
@@ -54,12 +54,7 @@
 {/snippet}
 
 {#snippet board()}
-  <SoundtrackBoard
-    {media}
-    tracks={visibleTracks}
-    {summary}
-    source="soundtrack-summary"
-  />
+  <SoundtrackCard {media} tracks={visibleTracks} {summary} {hasMore} />
 {/snippet}
 
 {#snippet soundtrackSection(
