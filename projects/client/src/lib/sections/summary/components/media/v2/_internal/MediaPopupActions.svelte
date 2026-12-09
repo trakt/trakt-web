@@ -11,6 +11,7 @@
   import MarkAsWatchedAction from "$lib/sections/media-actions/mark-as-watched/MarkAsWatchedAction.svelte";
   import { useIsWatched } from "$lib/sections/media-actions/mark-as-watched/useIsWatched";
   import RewatchingAction from "$lib/sections/media-actions/rewatching/RewatchingAction.svelte";
+  import ShareImageAction from "$lib/sections/media-actions/share/ShareImageAction.svelte";
   import { SummaryDrawers } from "$lib/sections/summary/SummaryDrawers.ts";
   import { summaryDrawerNavigation } from "$lib/sections/summary/summaryDrawerNavigation.ts";
   import HistoryButton from "$lib/sections/summary/components/history/HistoryButton.svelte";
@@ -74,6 +75,8 @@
   type={media.type}
   {media}
 />
+
+<ShareImageAction type={media.type} slug={media.slug} {title} />
 
 <SetCoverImageAction
   style="dropdown-item"

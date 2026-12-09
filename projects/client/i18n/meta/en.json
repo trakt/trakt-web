@@ -18208,6 +18208,19 @@
       "default": "Share everywhere",
       "description": "Product feature name for the preview feature that adds Share and Manage lists to every title menu."
     },
+    "button_label_share_as_image": {
+      "default": "Share \"{title}\" as an image",
+      "description": "Aria-label for the menu item that shares a story-sized picture of a movie or show.",
+      "variables": {
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "button_text_share_as_image": {
+      "default": "Share as image",
+      "description": "Text for the menu item that shares a story-sized picture of a movie or show, made for Instagram or WhatsApp status."
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."
