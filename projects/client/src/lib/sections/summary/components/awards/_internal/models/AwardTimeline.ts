@@ -1,41 +1,50 @@
 import type { AwardEntry } from '$lib/requests/models/AwardEntry.ts';
 
-export type AwardTimelineTick = {
+export type AwardTimelineYear = {
   key: string;
   year: number;
+  /** Position on the axis, 0 at the first credit, 100 at now. */
   x: number;
-  isNow: boolean;
+  isWon: boolean;
+  entries: ReadonlyArray<AwardEntry>;
+  /** Every title the person worked on that year. */
+  titleCount: number;
+  /** Title dots stacked above the axis, capped so a busy year stays short. */
+  dots: number;
+  /** The year holds more titles than its dots show. */
+  hasMore: boolean;
 };
 
-export type AwardTimelinePoint = {
-  entry: AwardEntry;
-  x: number;
-};
-
-export type AwardTimelineYear = {
+export type AwardTimelineBeam = {
   key: string;
   year: number;
   x: number;
   isWon: boolean;
-  entries: ReadonlyArray<AwardEntry>;
+  /** The won title, named on the beam. */
+  title?: string;
 };
 
-export type AwardTimelineMilestone = AwardTimelinePoint & {
-  align: 'start' | 'middle' | 'end';
-  isBelow: boolean;
-};
-
-export type AwardTimelineWinLabel = {
+export type AwardTimelineTick = {
   key: string;
   year: number;
   x: number;
-  isLow: boolean;
+};
+
+export type AwardTimelineLabel = {
+  key: string;
+  year: number;
+  x: number;
+  /** Left off when the label would crowd a neighbour. */
+  title?: string;
+  /** Lines above the beam top, 0 unless a neighbour holds that spot. */
+  line: number;
+  /** Pixels the label moves so it stays inside the chart. */
+  offset: number;
 };
 
 export type AwardTimeline = {
   start: number;
-  ticks: ReadonlyArray<AwardTimelineTick>;
+  end: number;
   years: ReadonlyArray<AwardTimelineYear>;
-  milestones: ReadonlyArray<AwardTimelineMilestone>;
-  winLabels: ReadonlyArray<AwardTimelineWinLabel>;
+  beams: ReadonlyArray<AwardTimelineBeam>;
 };

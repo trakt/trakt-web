@@ -1,104 +1,143 @@
 import { PersonGiamattiAwardsMappedMock } from '$mocks/data/awards/mapped/PersonGiamattiAwardsMappedMock.ts';
 import { PersonStreepAwardsMappedMock } from '$mocks/data/awards/mapped/PersonStreepAwardsMappedMock.ts';
 import { describe, expect, it } from 'vitest';
+import type { CareerTitle } from './models/CareerTitle.ts';
 import { toAwardTimeline } from './toAwardTimeline.ts';
 
 const TODAY = new Date('2026-11-10T00:00');
+
+function toTitle(slug: string, year: number): CareerTitle {
+  return {
+    key: `movie-${slug}`,
+    type: 'movie',
+    slug,
+    title: slug,
+    year,
+    position: 'acting',
+  };
+}
+
+function toTitles(year: number, count: number): CareerTitle[] {
+  return Array.from({ length: count }, (_, index) =>
+    toTitle(`title-${year}-${index}`, year),
+  );
+}
+
+const STREEP_TITLES = [
+  toTitle('julia-1977', 1977),
+  toTitle('kramer-vs-kramer-1979', 1979),
+  toTitle('manhattan-1979', 1979),
+  toTitle('the-seduction-of-joe-tynan-1979', 1979),
+  toTitle('sophie-s-choice-1982', 1982),
+];
 
 describe('util: toAwardTimeline', () => {
   it('should span from the first credit to now', () => {
     const timeline = toAwardTimeline({
       entries: PersonStreepAwardsMappedMock,
-      careerStart: 1977,
+      titles: STREEP_TITLES,
       today: TODAY,
     });
 
     expect(timeline.start).to.equal(1977);
-    expect(timeline.ticks.at(0)).to.include({ year: 1977, x: 4 });
-    expect(timeline.ticks.at(-1)).to.include({
-      year: 2026,
-      x: 96,
-      isNow: true,
-    });
-    expect(timeline.ticks.map((tick) => tick.year)).to.deep.equal([
-      1977, 1990, 2000, 2010, 2020, 2026,
-    ]);
+    expect(timeline.end).to.equal(2026);
+    expect(timeline.years.at(0)).to.include({ year: 1977, x: 0 });
   });
 
-  it('should fall back to the first award year', () => {
+  it('should fall back to the year of the first nominated work', () => {
     const timeline = toAwardTimeline({
       entries: PersonStreepAwardsMappedMock,
-      careerStart: undefined,
+      titles: [],
       today: TODAY,
     });
 
-    expect(timeline.start).to.equal(1979);
+    expect(timeline.start).to.equal(1978);
   });
 
   it('should stay finite without awards or credits', () => {
     const timeline = toAwardTimeline({
       entries: [],
-      careerStart: undefined,
+      titles: [],
       today: TODAY,
     });
 
     expect(timeline.start).to.equal(2026);
-    expect(timeline.ticks.every((tick) => Number.isFinite(tick.x))).to.equal(
-      true,
-    );
+    expect(timeline.years).to.deep.equal([]);
+    expect(timeline.beams).to.deep.equal([]);
   });
 
-  it('should merge awards of the same year into one point', () => {
+  it('should merge awards of the same year into one beam', () => {
     const timeline = toAwardTimeline({
       entries: PersonStreepAwardsMappedMock,
-      careerStart: 1977,
+      titles: STREEP_TITLES,
       today: TODAY,
     });
 
-    const years = timeline.years.map((year) => year.year);
+    const years = timeline.beams.map((beam) => beam.year);
     expect(years).to.deep.equal([...new Set(years)].sort((a, b) => a - b));
     expect(
       timeline.years.reduce((total, year) => total + year.entries.length, 0),
     ).to.equal(PersonStreepAwardsMappedMock.length);
     expect(
-      timeline.years.find((year) => year.year === 2012)?.entries.at(0)?.won,
+      timeline.years.find((year) => year.year === 2011)?.entries.at(0)?.won,
     ).to.equal(true);
   });
 
-  it('should label wins alternating', () => {
+  it('should name the won title on a win beam only', () => {
     const timeline = toAwardTimeline({
       entries: PersonStreepAwardsMappedMock,
-      careerStart: 1977,
+      titles: STREEP_TITLES,
       today: TODAY,
     });
+    const won = timeline.beams.filter((beam) => beam.isWon);
+    const nominated = timeline.beams.filter((beam) => !beam.isWon);
 
-    expect(timeline.milestones).to.deep.equal([]);
-    expect(
-      timeline.winLabels.map(({ year, isLow }) => ({ year, isLow })),
-    ).to.deep.equal([
-      { year: 1980, isLow: false },
-      { year: 1983, isLow: true },
-      { year: 2012, isLow: false },
-    ]);
+    expect(won.every((beam) => beam.title != null)).to.equal(true);
+    expect(nominated.every((beam) => beam.title == null)).to.equal(true);
   });
 
-  it('should use milestones for one or two awards', () => {
+  it('should give a year one dot per title', () => {
+    const timeline = toAwardTimeline({
+      entries: PersonStreepAwardsMappedMock,
+      titles: STREEP_TITLES,
+      today: TODAY,
+    });
+    const year1979 = timeline.years.find((year) => year.year === 1979);
+
+    expect(year1979).to.include({ titleCount: 3, dots: 3, hasMore: false });
+  });
+
+  it('should cap a stack at 8 dots', () => {
+    const timeline = toAwardTimeline({
+      entries: [],
+      titles: [...toTitles(1990, 8), ...toTitles(1991, 9)],
+      today: TODAY,
+    });
+    const [full, over] = timeline.years;
+
+    expect(full).to.include({ titleCount: 8, dots: 8, hasMore: false });
+    expect(over).to.include({ titleCount: 9, dots: 7, hasMore: true });
+  });
+
+  it('should show nothing for a year with an award and no titles', () => {
     const timeline = toAwardTimeline({
       entries: PersonGiamattiAwardsMappedMock,
-      careerStart: 1992,
+      titles: [toTitle('sideways-2004', 2004)],
+      today: TODAY,
+    });
+    const year2023 = timeline.years.find((year) => year.year === 2023);
+
+    expect(year2023).to.include({ titleCount: 0, dots: 0, hasMore: false });
+  });
+
+  it('should leave titles after this year off the axis', () => {
+    const timeline = toAwardTimeline({
+      entries: PersonGiamattiAwardsMappedMock,
+      titles: [toTitle('sideways-2004', 2004), toTitle('upcoming-2028', 2028)],
       today: TODAY,
     });
 
-    expect(
-      timeline.milestones.map(({ entry, align, isBelow }) => ({
-        year: entry.year,
-        align,
-        isBelow,
-      })),
-    ).to.deep.equal([
-      { year: 2006, align: 'middle', isBelow: false },
-      { year: 2024, align: 'end', isBelow: true },
-    ]);
-    expect(timeline.winLabels).to.deep.equal([]);
+    expect(timeline.years.map((year) => year.year)).to.not.include(2028);
+    expect(timeline.end).to.equal(2026);
   });
 });

@@ -21,7 +21,8 @@
   }: ChildrenProps &
     HTMLAnchorProps &
     HTMLElementProps & {
-      color?: "default" | "classic" | "inherit" | "accent";
+      /** quiet: the text's own colour, a faint underline that fills on hover. */
+      color?: "default" | "classic" | "inherit" | "accent" | "quiet";
       underline?: "always" | "hover" | "none";
       focusable?: boolean;
       navigationType?: DpadNavigationType;
@@ -118,6 +119,22 @@
       &,
       &:visited {
         color: var(--color-link-active);
+      }
+    }
+
+    &[data-color="quiet"] {
+      text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+      text-decoration-thickness: var(--ni-1);
+      transition-property: text-decoration-color;
+
+      &:focus-visible {
+        text-decoration-color: currentColor;
+      }
+
+      @include for-mouse {
+        &:hover {
+          text-decoration-color: currentColor;
+        }
       }
     }
 

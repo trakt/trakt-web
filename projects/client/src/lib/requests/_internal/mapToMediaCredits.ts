@@ -29,7 +29,7 @@ const WELL_KNOWN_ROLES: Partial<
   Record<CrewPosition, (value: string) => boolean>
 > = {
   self: (value: string) => {
-    const patterns = ['self (', 'self -'];
+    const patterns = ['self (', 'self -', 'self,', 'self /'];
     return patterns.some((p) => value.startsWith(p));
   },
   narrator: (value: string) => {

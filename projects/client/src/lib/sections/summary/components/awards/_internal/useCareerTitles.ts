@@ -3,9 +3,9 @@ import { personMovieCreditsQuery } from '$lib/requests/queries/people/personMovi
 import { personShowCreditsQuery } from '$lib/requests/queries/people/personShowCreditsQuery.ts';
 import { combineLatest, type Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { toCareerStart } from './toCareerStart.ts';
+import { toCareerTitles } from './toCareerTitles.ts';
 
-export function useCareerStart(slug$: Observable<string>) {
+export function useCareerTitles(slug$: Observable<string>) {
   const movies = useQuery(
     slug$.pipe(map((slug) => personMovieCreditsQuery({ slug }))),
   );
@@ -14,6 +14,9 @@ export function useCareerStart(slug$: Observable<string>) {
   );
 
   return combineLatest([movies, shows]).pipe(
-    map(([$movies, $shows]) => toCareerStart([$movies.data, $shows.data])),
+    map(([$movies, $shows]) => ({
+      titles: toCareerTitles([$movies.data, $shows.data]),
+      isLoading: $movies.isPending || $shows.isPending,
+    })),
   );
 }

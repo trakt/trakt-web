@@ -9,7 +9,8 @@
     label,
   }: {
     won: boolean | null;
-    variant?: "cover" | "inline";
+    /** pill: one fixed width for every state, so the text after it lines up. */
+    variant?: "cover" | "inline" | "pill";
     /** Names the award instead of the outcome, e.g. "Oscar" for a winner. */
     label?: string;
   } = $props();
@@ -22,7 +23,9 @@
     if (label) return label;
     switch (state) {
       case "won":
-        return m.tag_text_award_won();
+        return variant === "pill"
+          ? m.tag_text_award_winner()
+          : m.tag_text_award_won();
       case "pending":
         return m.tag_text_award_pending();
       case "nominee":
@@ -38,6 +41,10 @@
 {#if variant === "cover"}
   <span class="trakt-award-cover-tag" data-state={state}>
     <StemTag {text} icon={won ? icon : undefined} />
+  </span>
+{:else if variant === "pill"}
+  <span class="trakt-award-pill-tag" data-state={state}>
+    <span class="pill-text small bold uppercase">{text}</span>
   </span>
 {:else}
   <span class="trakt-award-inline-tag" data-state={state}>
@@ -87,6 +94,34 @@
       background: var(--color-award-gold-soft);
       box-shadow: inset 0 0 0 var(--ni-1) var(--color-award-tag-won-ring);
       color: var(--color-award-gold-text);
+    }
+  }
+
+  .trakt-award-pill-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+
+    width: calc(var(--ni-88) + var(--ni-4));
+    height: calc(var(--ni-24) + var(--ni-2));
+    box-sizing: border-box;
+
+    border-radius: var(--border-radius-pill);
+    box-shadow: inset 0 0 0 var(--border-thickness-xs)
+      var(--color-award-pill-ring);
+    color: var(--color-text-secondary);
+
+    .pill-text {
+      color: inherit;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    &[data-state="won"] {
+      background: var(--color-award-gold);
+      box-shadow: none;
+      color: var(--color-award-gold-ink);
     }
   }
 </style>

@@ -1,74 +1,109 @@
 <script lang="ts">
   import ListHeader from "$lib/components/lists/ListHeader.svelte";
-  import ListCollapseButton from "$lib/components/lists/section-list/ListCollapseButton.svelte";
   import { useCollapsedList } from "$lib/components/lists/section-list/useCollapsedList";
   import type { ListDrilldownProps } from "$lib/components/lists/section-list/models/ListDrilldownProps";
   import Link from "$lib/components/link/Link.svelte";
+  import MessageWithBold from "$lib/components/text/MessageWithBold.svelte";
+  import Tooltip from "$lib/components/tooltip/Tooltip.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
   import type { AwardEntry } from "$lib/requests/models/AwardEntry";
   import { SOURCE_PARAM } from "$lib/sections/summary/constants.ts";
   import { SummaryDrawers } from "$lib/sections/summary/SummaryDrawers.ts";
   import { summaryDrawerNavigation } from "$lib/sections/summary/summaryDrawerNavigation.ts";
+  import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
+  import { whenInViewport } from "$lib/utils/actions/whenInViewport.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
+  import { slide } from "svelte/transition";
   import AwardsLiveLine from "./_internal/AwardsLiveLine.svelte";
   import AwardTag from "./_internal/AwardTag.svelte";
+  import { toAwardBeamLabels } from "./_internal/toAwardBeamLabels.ts";
+  import { toAwardCategoryName } from "./_internal/toAwardCategoryName.ts";
   import { toAwardLiveText } from "./_internal/toAwardLiveText.ts";
   import { toAwardSummary } from "./_internal/toAwardSummary.ts";
-  import MessageWithBold from "$lib/components/text/MessageWithBold.svelte";
   import { toAwardSummaryParts } from "./_internal/toAwardSummaryParts.ts";
   import { toAwardTimeline } from "./_internal/toAwardTimeline.ts";
-  import { toNearestAwardYear } from "./_internal/toNearestAwardYear.ts";
-  import { useCareerStart } from "./_internal/useCareerStart.ts";
+  import { toAwardTimelineTicks } from "./_internal/toAwardTimelineTicks.ts";
+  import { toAwardWorkYear } from "./_internal/toAwardWorkYear.ts";
+  import { toAwardYearTooltip } from "./_internal/toAwardYearTooltip.ts";
+  import { useCareerTitles } from "./_internal/useCareerTitles.ts";
   import { useAwards } from "./useAwards.ts";
-  import { slide } from "svelte/transition";
-  import { toAwardCategoryName } from "./_internal/toAwardCategoryName.ts";
 
   const LIST_LIMIT = 3;
+  /* The axis is inset by this much on each side, so edge pins stay whole. */
+  const AXIS_INSETS = 16;
 
   const { slug }: { slug: string } = $props();
 
   const slug$ = fromRune(() => slug);
-  const { awards, groups } = useAwards(
+  const { groups } = useAwards(
     fromRune(() => ({ type: "person" as const, slug })),
   );
-  const careerStart = useCareerStart(slug$);
+  const career = useCareerTitles(slug$);
+  const isPhone = useMedia(WellKnownMediaQuery.mobile);
 
   const today = new Date();
-  const entries = $derived($awards ?? []);
   const topGroup = $derived($groups.at(0));
+  /* The chart tells its headline's story; VIEW ALL holds the other ceremonies. */
+  const entries = $derived(topGroup?.entries ?? []);
   const headline = $derived(
     topGroup
       ? toAwardSummaryParts(toAwardSummary([topGroup])).at(0)
       : undefined,
   );
   const liveText = $derived(toAwardLiveText({ groups: $groups, today }));
+  const isCareerReady = $derived($career?.isLoading === false);
   const timeline = $derived(
-    toAwardTimeline({ entries, careerStart: $careerStart, today }),
+    toAwardTimeline({ entries, titles: $career?.titles ?? [], today }),
   );
-  const wins = $derived(
-    entries
-      .filter((entry) => entry.won === true)
-      .sort((a, b) => b.year - a.year),
+  const hasTitles = $derived(timeline.years.some((year) => year.dots > 0));
+
+  let chartWidth = $state(0);
+  let isRevealed = $state(false);
+  let focusedYear = $state<number | null>(null);
+
+  const axisWidth = $derived(Math.max(chartWidth - AXIS_INSETS, 0));
+  const ticks = $derived(
+    toAwardTimelineTicks({
+      start: timeline.start,
+      end: timeline.end,
+      step: $isPhone ? 20 : 10,
+      width: axisWidth,
+    }),
+  );
+  const labels = $derived(
+    toAwardBeamLabels({
+      beams: timeline.beams,
+      width: axisWidth,
+      hasTitles: !$isPhone,
+    }),
+  );
+  const raisedLines = $derived(
+    Math.max(0, ...labels.map((label) => label.line)),
+  );
+  const beamIndex = $derived(
+    new Map(timeline.beams.map((beam, index) => [beam.year, index])),
+  );
+  const summary = $derived(
+    topGroup
+      ? m.aria_label_award_timeline_summary({
+          ceremony: topGroup.name,
+          year: timeline.start,
+          wins: topGroup.wins,
+          nominations: topGroup.nominations,
+        })
+      : m.aria_label_award_timeline(),
   );
 
-  let selectedYear = $state<number | null>(null);
-  const isScrubbable = $derived(timeline.milestones.length === 0);
-  const selected = $derived(
-    timeline.years.find((year) => year.year === selectedYear),
+  const byRecent = (a: AwardEntry, b: AwardEntry) =>
+    toAwardWorkYear(b) - toAwardWorkYear(a);
+  const wins = $derived(
+    entries.filter((entry) => entry.won === true).sort(byRecent),
   );
-  const listed = $derived(
-    selected?.entries ??
-      (wins.length > 0 ? wins : entries).slice(0, LIST_LIMIT),
+  const nominations = $derived(
+    entries.filter((entry) => entry.won !== true).sort(byRecent),
   );
-  const restingRows = $derived(
-    Math.min((wins.length > 0 ? wins : entries).length, LIST_LIMIT),
-  );
-  const announced = $derived(selected ?? timeline.years.at(-1));
-  const selectedText = $derived(
-    announced?.entries.map(toEntryLabel).join(", ") ??
-      m.aria_label_award_timeline(),
-  );
+  const listed = $derived([...wins, ...nominations].slice(0, LIST_LIMIT));
 
   const { isCollapsed: isListCollapsed, toggle } = $derived(
     useCollapsedList(`awards-timeline-${slug}`),
@@ -82,72 +117,6 @@
     label: m.button_text_view_all(),
   });
 
-  function toStatus(entry: AwardEntry) {
-    if (entry.won === true) return m.tag_text_award_won();
-    if (entry.won === null) return m.tag_text_award_pending();
-    return m.tag_text_award_nominee();
-  }
-
-  function toEntryLabel(entry: AwardEntry) {
-    return m.aria_label_award_timeline_entry({
-      year: entry.year,
-      status: toStatus(entry),
-      category: toAwardCategoryName(entry.category),
-      title: entry.media?.title ?? "",
-    });
-  }
-
-  function isRtl(element: HTMLElement) {
-    return getComputedStyle(element).direction === "rtl";
-  }
-
-  function scrub(event: PointerEvent & { currentTarget: HTMLElement }) {
-    const rect = event.currentTarget.getBoundingClientRect();
-    const ratio = (event.clientX - rect.left) / rect.width;
-    const x = (isRtl(event.currentTarget) ? 1 - ratio : ratio) * 100;
-    selectedYear = toNearestAwardYear(timeline.years, x)?.year ?? null;
-  }
-
-  function release(event: PointerEvent) {
-    if (event.pointerType !== "mouse") return;
-    selectedYear = null;
-  }
-
-  function step(offset: number) {
-    const last = timeline.years.length - 1;
-    const index = timeline.years.findIndex(
-      (year) => year.year === selectedYear,
-    );
-    const next = Math.min(
-      Math.max((index === -1 ? last : index) + offset, 0),
-      last,
-    );
-    selectedYear = timeline.years.at(next)?.year ?? null;
-  }
-
-  function navigate(event: KeyboardEvent & { currentTarget: HTMLElement }) {
-    const sign = isRtl(event.currentTarget) ? -1 : 1;
-    const offsets: Record<string, number> = {
-      ArrowRight: sign,
-      ArrowLeft: -sign,
-      ArrowUp: 1,
-      ArrowDown: -1,
-      Home: -timeline.years.length,
-      End: timeline.years.length,
-    };
-
-    if (event.key === "Escape") {
-      selectedYear = null;
-      return;
-    }
-
-    const offset = offsets[event.key];
-    if (offset == null) return;
-
-    event.preventDefault();
-    step(offset);
-  }
-
   function toMediaHref(entry: AwardEntry) {
     return entry.media
       ? UrlBuilder.media(entry.media.type, entry.media.slug)
@@ -155,23 +124,21 @@
   }
 </script>
 
-{#snippet titleAction()}
-  <ListCollapseButton
-    title={m.list_title_awards()}
-    {isCollapsed}
-    onclick={toggle}
-  />
-{/snippet}
-
 {#snippet liveLine()}
   <AwardsLiveLine text={liveText ?? ""} />
 {/snippet}
 
-{#if entries.length > 0 && topGroup}
+{#if entries.length > 0 && topGroup && isCareerReady}
   <section class="trakt-person-awards-timeline">
     <ListHeader
       title={m.list_title_awards()}
-      {titleAction}
+      collapse={{
+        isCollapsed,
+        toggle,
+        label: isCollapsed
+          ? m.button_label_expand_list({ title: m.list_title_awards() })
+          : m.button_label_collapse_list({ title: m.list_title_awards() }),
+      }}
       titleBadge={liveText && !isCollapsed ? liveLine : undefined}
       drilldown={isCollapsed ? undefined : drilldown}
     />
@@ -192,137 +159,140 @@
           </div>
 
           <div
-            class="timeline-track"
-            data-layout={timeline.milestones.length > 0
-              ? `milestones-${timeline.milestones.length}`
-              : "dots"}
-            {...isScrubbable
-              ? {
-                  role: "slider",
-                  tabindex: 0,
-                  "aria-label": m.aria_label_award_timeline(),
-                  "aria-valuemin": timeline.years.at(0)?.year,
-                  "aria-valuemax": timeline.years.at(-1)?.year,
-                  "aria-valuenow": announced?.year,
-                  "aria-valuetext": selectedText,
-                  onpointerdown: scrub,
-                  onpointermove: scrub,
-                  onpointerleave: release,
-                  onkeydown: navigate,
-                  onblur: () => (selectedYear = null),
-                }
-              : {}}
+            class="timeline-chart"
+            role="group"
+            aria-label={summary}
+            data-revealed={isRevealed || undefined}
+            data-wins={wins.length > 0 ? "some" : "none"}
+            style:--timeline-range={Math.max(timeline.end - timeline.start, 1)}
+            style:--timeline-raised-lines={raisedLines}
+            bind:clientWidth={chartWidth}
+            use:whenInViewport={() => (isRevealed = true)}
           >
-            <span class="timeline-axis"></span>
+            <span class="timeline-axis" aria-hidden="true"></span>
 
-            {#each timeline.ticks as tick (tick.key)}
+            {#each timeline.beams as beam, index (beam.key)}
               <span
-                class="timeline-tick small"
-                class:is-now={tick.isNow}
-                style:--timeline-x="{tick.x}%"
-              >
-                {tick.isNow ? m.text_award_timeline_now() : tick.year}
-              </span>
-            {/each}
-
-            {#if selected}
-              <span
-                class="timeline-cursor"
-                style:--timeline-x="{selected.x}%"
+                class="timeline-beam"
+                class:is-won={beam.isWon}
+                style:--timeline-x={beam.x}
+                style:--beam-index={index}
                 aria-hidden="true"
               ></span>
-              <span
-                class="timeline-cursor-label small bold"
-                class:is-won={selected.isWon}
-                style:--timeline-x="{selected.x}%"
-                aria-hidden="true"
-              >
-                {selected.year}
-              </span>
-            {/if}
+            {/each}
 
             {#each timeline.years as year (year.key)}
+              {#if year.dots > 0}
+                <span
+                  class="timeline-dots"
+                  style:--timeline-x={year.x}
+                  style:--timeline-dots={year.dots}
+                  aria-hidden="true"
+                >
+                  {#if year.hasMore}
+                    <span class="timeline-more">+</span>
+                  {/if}
+                </span>
+              {/if}
+            {/each}
+
+            {#each timeline.beams as beam (beam.key)}
               <span
-                class="timeline-dot"
-                class:is-won={year.isWon}
-                class:is-selected={year.year === selectedYear}
-                style:--timeline-x="{year.x}%"
+                class="timeline-pin"
+                class:is-won={beam.isWon}
+                class:is-focused={focusedYear === beam.year}
+                style:--timeline-x={beam.x}
                 aria-hidden="true"
               ></span>
             {/each}
 
-            {#each timeline.winLabels as label (label.key)}
+            {#each labels as label (label.key)}
               <span
-                class="timeline-win-label small bold"
-                class:is-low={label.isLow}
-                class:is-dimmed={selected != null}
-                style:--timeline-x="{label.x}%"
+                class="beam-label"
+                style:--timeline-x={label.x}
+                style:--beam-index={beamIndex.get(label.year) ?? 0}
+                style:--label-row={label.line}
+                style:--label-offset="{label.offset}px"
+                aria-hidden="true"
               >
-                {label.year}
+                <span class="beam-year">{label.year}</span>
+                {#if label.title}
+                  <span class="beam-title">{label.title}</span>
+                {/if}
               </span>
             {/each}
 
-            {#each timeline.milestones as milestone (milestone.entry.key)}
-              <div
-                class="timeline-milestone"
-                class:is-won={milestone.entry.won === true}
-                class:is-below={milestone.isBelow}
-                data-align={milestone.align}
-                style:--timeline-x="{milestone.x}%"
+            {#each ticks as tick (tick.key)}
+              <span
+                class="timeline-tick"
+                style:--timeline-x={tick.x}
+                aria-hidden="true">{tick.year}</span
               >
-                {#if milestone.entry.won}
-                  <AwardTag won={true} variant="inline" />
-                {/if}
-                <span class="bold">
-                  {toAwardCategoryName(milestone.entry.category)}
-                </span>
-                <span class="small secondary">
-                  <Link
-                    href={toMediaHref(milestone.entry)}
-                    color="accent"
-                    underline="hover"
-                  >
-                    {milestone.entry.media?.title}
-                  </Link>
-                  · {milestone.entry.year}
-                </span>
+            {/each}
+            <span class="timeline-now" aria-hidden="true"
+              >{m.text_award_timeline_now()}</span
+            >
+
+            {#each timeline.years as year (year.key)}
+              {@const text = toAwardYearTooltip(year)}
+              <div class="timeline-column" style:--timeline-x={year.x}>
+                <Tooltip
+                  content={text}
+                  focusable={false}
+                  open={focusedYear === year.year}
+                  disableHoverableContent
+                  openOnTap
+                >
+                  {#if year.entries.length > 0}
+                    <button
+                      type="button"
+                      class="column-target"
+                      aria-label={text}
+                      onfocus={() => (focusedYear = year.year)}
+                      onblur={() => (focusedYear = null)}
+                    ></button>
+                  {:else}
+                    <span class="column-target"></span>
+                  {/if}
+                </Tooltip>
               </div>
             {/each}
           </div>
 
-          {#if timeline.milestones.length === 0}
-            <div class="timeline-legend small secondary">
-              {#if wins.length > 0}
-                <span class="legend-item">
-                  <i class="legend-dot is-won"></i>{m.tag_text_award_won()}
-                </span>
-              {/if}
+          <div class="timeline-legend">
+            {#if wins.length > 0}
               <span class="legend-item">
-                <i class="legend-dot"></i>{m.tag_text_award_nominee()}
+                <i class="legend-mark is-won"></i>{m.tag_text_award_winner()}
               </span>
-            </div>
+            {/if}
+            {#if nominations.length > 0}
+              <span class="legend-item">
+                <i class="legend-mark is-nominee"></i>{m.tag_text_award_nominee()}
+              </span>
+            {/if}
+            {#if hasTitles}
+              <span class="legend-item">
+                <i class="legend-mark is-title"></i>{m.text_award_timeline_title_dots()}
+              </span>
+            {/if}
+          </div>
 
-            <ul class="timeline-list" style:--timeline-list-rows={restingRows}>
-              {#each listed as entry (entry.key)}
-                <li class="timeline-list-item">
-                  <AwardTag won={entry.won} variant="inline" />
-                  <span class="small ellipsis">
-                    {toAwardCategoryName(entry.category)} ·
-                    <Link
-                      href={toMediaHref(entry)}
-                      color="accent"
-                      underline="hover"
-                    >
-                      <span class="timeline-link small"
-                        >{entry.media?.title}</span
-                      >
-                    </Link>
-                    <span class="small secondary">{entry.year}</span>
-                  </span>
-                </li>
-              {/each}
-            </ul>
-          {/if}
+          <ul class="timeline-list">
+            {#each listed as entry (entry.key)}
+              <li class="timeline-list-item">
+                <AwardTag won={entry.won} variant="pill" />
+                <span class="timeline-list-text">
+                  {toAwardCategoryName(entry.category)} ·
+                  <Link href={toMediaHref(entry)} color="quiet"
+                    >{entry.media?.title}</Link
+                  >
+                  <span class="timeline-list-year"
+                    >{toAwardWorkYear(entry)}</span
+                  >
+                </span>
+              </li>
+            {/each}
+          </ul>
         </article>
       </div>
     {/if}
@@ -367,232 +337,350 @@
     }
   }
 
-  .timeline-track {
-    --timeline-axis-top: var(--ni-48);
+  /*
+    Every mark sits on one horizontal scale: --timeline-x runs 0 to 100 along
+    the axis, which stops --timeline-inset short of either edge.
+  */
+  .timeline-chart {
+    --timeline-inset: var(--ni-8);
+    --timeline-gold: var(--color-award-gold);
+    --dot-size: calc(var(--ni-4) + var(--ni-1));
+    --dot-step: calc(var(--ni-6) + var(--ni-1));
+    --dot-lift: var(--ni-8);
+    --pin-won: var(--ni-14);
+    --pin-nominee: var(--ni-10);
+    --beam-width: var(--ni-52);
+    --beam-height: var(--ni-148);
+    --label-line: var(--ni-18);
+    --axis-top: calc(
+      var(--timeline-raised-lines) * var(--label-line) + var(--beam-height)
+    );
+    --chart-height: calc(var(--axis-top) + var(--ni-48));
 
     position: relative;
-    height: var(--ni-96);
-    margin-inline: var(--ni-6);
+    height: var(--chart-height);
 
-    &[data-layout="milestones-1"] {
-      --timeline-axis-top: var(--ni-104);
+    /* Without wins the tallest beam is a nomination's, so the chart is too. */
+    &[data-wins="none"] {
+      --axis-top: calc(var(--beam-height) * 0.66 + var(--ni-8));
+    }
+    margin-block-start: var(--gap-l);
 
-      height: var(--ni-148);
+    @include for-tablet-lg-and-below {
+      --dot-size: calc(var(--ni-4) * 1.1);
+      --dot-step: var(--ni-6);
+      --dot-lift: calc(var(--ni-6) + var(--ni-1));
+      --beam-width: var(--ni-40);
+      --beam-height: var(--ni-136);
     }
 
-    &[data-layout="milestones-2"] {
-      --timeline-axis-top: var(--ni-96);
-
-      height: var(--ni-208);
-    }
-  }
-
-  .timeline-track[role="slider"] {
-    touch-action: pan-y;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-
-    @include for-mouse {
-      cursor: pointer;
-    }
-
-    &:focus-visible {
-      outline: var(--border-thickness-xs) solid var(--color-input-focus);
-      outline-offset: var(--ni-4);
-      border-radius: var(--border-radius-m);
-    }
-  }
-
-  .timeline-cursor {
-    position: absolute;
-    inset-inline-start: var(--timeline-x);
-    inset-block: var(--ni-28) calc(100% - var(--timeline-axis-top));
-    translate: calc(var(--rtl-sign) * -50%) 0;
-
-    width: var(--ni-2);
-    border-radius: var(--ni-2);
-    background: var(--color-award-nominee);
-    opacity: 0.5;
-    pointer-events: none;
-  }
-
-  .timeline-cursor-label {
-    position: absolute;
-    inset-inline-start: var(--timeline-x);
-    inset-block-start: var(--ni-8);
-    translate: calc(var(--rtl-sign) * -50%) 0;
-
-    color: var(--color-text-primary);
-    white-space: nowrap;
-    pointer-events: none;
-
-    &.is-won {
-      color: var(--color-award-gold-text);
+    @include for-mobile {
+      --timeline-inset: var(--ni-6);
+      --dot-size: var(--ni-3);
+      --dot-step: var(--ni-4);
+      --dot-lift: var(--ni-6);
+      --pin-won: var(--ni-11);
+      --pin-nominee: calc(var(--ni-6) + var(--ni-1));
+      --beam-width: var(--ni-22);
+      --beam-height: var(--ni-96);
     }
   }
 
   .timeline-axis {
     position: absolute;
     inset-inline: 0;
-    inset-block-start: var(--timeline-axis-top);
+    inset-block-start: var(--axis-top);
 
     height: var(--ni-2);
     border-radius: var(--ni-2);
     background: var(--color-award-axis);
   }
 
+  .timeline-beam,
+  .timeline-dots,
+  .timeline-pin,
+  .beam-label,
   .timeline-tick,
-  .timeline-dot,
-  .timeline-win-label,
-  .timeline-milestone {
+  .timeline-column {
     position: absolute;
-    inset-inline-start: var(--timeline-x);
+    inset-inline-start: calc(
+      var(--timeline-inset) + var(--timeline-x) *
+        (100% - 2 * var(--timeline-inset)) / 100
+    );
     translate: calc(var(--rtl-sign) * -50%) 0;
   }
 
-  .timeline-tick {
-    inset-block-start: calc(var(--timeline-axis-top) + var(--ni-12));
-    color: var(--color-text-secondary);
-    font-variant-numeric: tabular-nums;
+  /* A beam narrows onto its pin and fades out as it rises. */
+  .timeline-beam {
+    --beam-base: var(--pin-won);
 
-    &.is-now {
-      color: var(--color-text-primary);
-      font-weight: 600;
+    inset-block-end: calc(100% - var(--axis-top) - var(--ni-1));
+    width: var(--beam-width);
+    height: var(--beam-height);
+
+    clip-path: polygon(
+      calc(50% - var(--beam-base) / 2) 100%,
+      calc(50% + var(--beam-base) / 2) 100%,
+      100% 0,
+      0 0
+    );
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--timeline-gold) 55%, transparent),
+      transparent
+    );
+    transform-origin: bottom;
+    pointer-events: none;
+
+    &:not(.is-won) {
+      --beam-base: var(--pin-nominee);
+
+      width: calc(var(--beam-width) * 0.45);
+      height: calc(var(--beam-height) * 0.66);
+      background: linear-gradient(
+        to top,
+        color-mix(in srgb, var(--timeline-gold) 18%, transparent),
+        transparent
+      );
     }
   }
 
-  .timeline-dot {
-    inset-block-start: calc(var(--timeline-axis-top) - var(--ni-4));
+  /* One dot per title, drawn as a repeating dot tile, stacked from the axis. */
+  .timeline-dots {
+    inset-block-end: calc(
+      100% - var(--axis-top) - var(--ni-1) + var(--dot-lift) -
+        var(--dot-step) / 2
+    );
+    width: var(--dot-step);
+    height: calc(var(--timeline-dots) * var(--dot-step));
+
+    background: radial-gradient(
+        circle,
+        var(--color-award-ink-faint) calc(var(--dot-size) / 2 - 0.5px),
+        transparent calc(var(--dot-size) / 2)
+      )
+      center bottom / var(--dot-step) var(--dot-step) repeat-y;
     pointer-events: none;
+  }
+
+  .timeline-more {
+    position: absolute;
+    inset-block-end: 100%;
+    inset-inline: 0;
+
+    height: var(--dot-step);
+    color: var(--color-award-ink-faint);
+    font-size: var(--font-size-tag);
+    font-weight: 700;
+    line-height: var(--dot-step);
+    text-align: center;
+  }
+
+  .timeline-pin {
+    inset-block-start: calc(var(--axis-top) + var(--ni-1));
+    translate: calc(var(--rtl-sign) * -50%) -50%;
+
+    width: var(--pin-nominee);
+    height: var(--pin-nominee);
+    box-sizing: border-box;
+    border-radius: 50%;
+
+    background: var(--color-card-background);
+    box-shadow: inset 0 0 0 var(--ni-2)
+      color-mix(in srgb, var(--timeline-gold) 60%, transparent);
+    pointer-events: none;
+
     @media (prefers-reduced-motion: no-preference) {
       transition: scale var(--transition-increment) ease-out;
     }
 
-    &.is-selected {
-      scale: 1.6;
-    }
-
-    width: var(--ni-10);
-    height: var(--ni-10);
-    border-radius: 50%;
-
-    background: var(--color-card-background);
-    box-shadow: inset 0 0 0 var(--ni-2) var(--color-award-nominee);
-
     &.is-won {
-      inset-block-start: calc(var(--timeline-axis-top) - var(--ni-8));
+      width: var(--pin-won);
+      height: var(--pin-won);
 
-      width: var(--ni-16);
-      height: var(--ni-16);
+      background: var(--timeline-gold);
+      box-shadow: 0 0 0 var(--ni-2) var(--color-card-background);
+    }
 
-      background: var(--color-award-gold);
-      box-shadow:
-        0 0 0 var(--ni-3) var(--color-card-background),
-        0 0 var(--ni-14) var(--color-award-gold-soft);
+    &.is-focused {
+      scale: 1.25;
     }
   }
 
-  .timeline-win-label {
-    inset-block-start: var(--ni-8);
-    transition: opacity var(--transition-increment) ease-out;
-
-    &.is-dimmed {
-      opacity: 0;
-    }
-
-    color: var(--color-award-gold-text);
-    white-space: nowrap;
-
-    &.is-low {
-      inset-block-start: calc(var(--timeline-axis-top) + var(--ni-28));
-    }
-  }
-
-  .timeline-milestone {
-    inset-block-start: calc(var(--timeline-axis-top) - var(--ni-88));
+  .beam-label {
+    inset-block-start: calc(
+      (var(--timeline-raised-lines) - var(--label-row)) *
+        var(--label-line) + var(--ni-4)
+    );
+    translate: calc(var(--rtl-sign) * (var(--label-offset) - 50%)) 0;
 
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: var(--ni-2);
 
-    max-width: min(var(--ni-280), 90%);
-    min-height: var(--ni-64);
-    padding: var(--ni-10) var(--ni-14);
-    box-sizing: border-box;
-
-    border-radius: var(--border-radius-m);
-    background: var(--color-award-tag-background);
     white-space: nowrap;
+    pointer-events: none;
+  }
 
-    &[data-align="end"] {
-      translate: calc(var(--rtl-sign) * (-100% + var(--ni-18))) 0;
+  .beam-year {
+    color: var(--color-award-gold-text);
+    font-size: calc(var(--ni-12) + var(--ni-1));
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+  }
+
+  .beam-title {
+    color: var(--color-text-primary);
+    font-size: var(--font-size-text-small);
+    line-height: 1.2;
+  }
+
+  .timeline-tick,
+  .timeline-now {
+    inset-block-start: calc(var(--axis-top) + var(--ni-14));
+
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-text-small);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .timeline-now {
+    position: absolute;
+    inset-inline-end: 0;
+
+    color: var(--color-text-primary);
+    font-weight: 700;
+  }
+
+  /* One hover and focus target per year, the chart's full height. */
+  .timeline-column {
+    inset-block: 0;
+    width: max(
+      calc((100% - 2 * var(--timeline-inset)) / var(--timeline-range)),
+      var(--ni-4)
+    );
+  }
+
+  .column-target {
+    display: block;
+    width: 100%;
+    height: var(--chart-height);
+    padding: 0;
+
+    border: none;
+    border-radius: var(--border-radius-s);
+    background: transparent;
+    cursor: default;
+    -webkit-tap-highlight-color: transparent;
+
+    &:focus-visible {
+      outline: var(--border-thickness-xs) solid var(--color-input-focus);
+      outline-offset: var(--ni-2);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .timeline-beam {
+      transition: scale 600ms cubic-bezier(0.22, 1, 0.36, 1)
+        calc(var(--beam-index) * 80ms);
     }
 
-    &[data-align="start"] {
-      translate: calc(var(--rtl-sign) * calc(-1 * var(--ni-18))) 0;
+    .beam-label {
+      transition: opacity 300ms ease-out
+        calc(var(--beam-index) * 80ms + 360ms);
     }
 
-    &.is-won {
-      background: var(--color-award-gold-soft);
-      box-shadow: inset 0 0 0 var(--ni-1) var(--color-award-tag-won-ring);
-    }
+    .timeline-chart:not([data-revealed]) {
+      .timeline-beam {
+        scale: 1 0;
+      }
 
-    &.is-below {
-      inset-block-start: calc(var(--timeline-axis-top) + var(--ni-38));
+      .beam-label {
+        opacity: 0;
+      }
     }
   }
 
   .timeline-legend {
     display: flex;
-    gap: var(--gap-s);
+    flex-wrap: wrap;
+    column-gap: var(--gap-l);
+    row-gap: var(--gap-xxs);
+
+    color: var(--color-text-secondary);
 
     .legend-item {
       display: inline-flex;
       align-items: center;
-      gap: var(--ni-6);
+      gap: var(--gap-xs);
     }
 
-    .legend-dot {
+    .legend-mark {
+      flex: none;
       width: var(--ni-10);
       height: var(--ni-10);
+      box-sizing: border-box;
       border-radius: 50%;
-      box-shadow: inset 0 0 0 var(--ni-2) var(--color-award-nominee);
 
       &.is-won {
+        width: var(--ni-12);
+        height: var(--ni-12);
         background: var(--color-award-gold);
-        box-shadow: none;
+      }
+
+      &.is-nominee {
+        box-shadow: inset 0 0 0 var(--ni-2)
+          color-mix(in srgb, var(--color-award-gold) 60%, transparent);
+      }
+
+      &.is-title {
+        width: var(--ni-6);
+        height: var(--ni-6);
+        background: var(--color-award-ink-faint);
       }
     }
   }
 
   .timeline-list {
-    --timeline-list-row-height: var(--ni-20);
-
-    min-height: calc(
-      var(--timeline-list-rows) * var(--timeline-list-row-height) +
-        (var(--timeline-list-rows) - 1) * var(--gap-xs)
-    );
-
     display: flex;
     flex-direction: column;
-    gap: var(--gap-xs);
+    gap: var(--ni-10);
 
     margin: 0;
-    padding: var(--gap-s) 0 0;
+    padding: var(--gap-m) 0 0;
     list-style: none;
     border-block-start: var(--ni-1) solid var(--color-award-tag-ring);
   }
 
-  .timeline-link {
-    font-weight: 500;
+  .timeline-list-item {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-s);
+
+    @include for-mobile {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--gap-xxs);
+    }
   }
 
-  .timeline-list-item {
-    min-height: var(--timeline-list-row-height);
-    display: grid;
-    grid-template-columns: minmax(var(--ni-64), max-content) minmax(0, 1fr);
-    align-items: center;
-    gap: var(--gap-xs);
+  .timeline-list-text {
+    min-width: 0;
+    color: var(--color-text-primary);
+    font-size: var(--ni-16);
+
+    @include for-mobile {
+      font-size: var(--font-size-text);
+    }
+  }
+
+  .timeline-list-year {
+    color: var(--color-text-secondary);
+    font-size: inherit;
   }
 </style>

@@ -17145,6 +17145,79 @@
         }
       }
     },
+    "tag_text_award_winner": {
+      "default": "Winner",
+      "description": "Tag and legend label for an award that was won, on a person's awards timeline. Shown in a small pill, keep it short."
+    },
+    "text_award_timeline_title_dots": {
+      "default": "One dot per title",
+      "description": "Legend label on a person's awards timeline for the small dots stacked above each year, one for every movie or show they worked on that year."
+    },
+    "text_award_timeline_year_titles_one": {
+      "default": "1 title",
+      "description": "Singular form of text_award_timeline_year_titles_other, used when the person worked on exactly one movie or show that year.",
+      "exclude": ["android", "ios"]
+    },
+    "text_award_timeline_year_titles_other": {
+      "default": "{count} titles",
+      "description": "Tooltip part on a year of a person's awards timeline: how many movies and shows they worked on that year, e.g. \"3 titles\".",
+      "exclude": ["android", "ios"],
+      "variables": {
+        "count": {
+          "type": "number",
+          "required": true
+        }
+      }
+    },
+    "text_award_timeline_year_won": {
+      "default": "Won: {award}",
+      "description": "Tooltip part on a year of a person's awards timeline for an award they won, e.g. \"Won: Best Supporting Actor, Hannah and Her Sisters\".",
+      "exclude": ["android", "ios"],
+      "variables": {
+        "award": {
+          "type": "string",
+          "description": "Award category and the movie or show, e.g. Best Supporting Actor, Hannah and Her Sisters.",
+          "required": true
+        }
+      }
+    },
+    "text_award_timeline_year_nominated": {
+      "default": "Nominated: {award}",
+      "description": "Tooltip part on a year of a person's awards timeline for a nomination that did not win, e.g. \"Nominated: Best Actor, The Quiet American\".",
+      "exclude": ["android", "ios"],
+      "variables": {
+        "award": {
+          "type": "string",
+          "description": "Award category and the movie or show, e.g. Best Actor, The Quiet American.",
+          "required": true
+        }
+      }
+    },
+    "aria_label_award_timeline_summary": {
+      "default": "{ceremony} timeline since {year}. Wins: {wins}. Nominations: {nominations}.",
+      "description": "Accessible summary of the chart on a person's awards timeline. The list under the chart names every award.",
+      "exclude": ["android", "ios"],
+      "variables": {
+        "ceremony": {
+          "type": "string",
+          "description": "Ceremony name, e.g. Academy Awards.",
+          "required": true
+        },
+        "year": {
+          "type": "number",
+          "description": "Year of the first credit.",
+          "required": true
+        },
+        "wins": {
+          "type": "number",
+          "required": true
+        },
+        "nominations": {
+          "type": "number",
+          "required": true
+        }
+      }
+    },
     "vip_nudge_over_watchlist_items": {
       "default": "You have {used} watchlist items, more than the {total} the free plan includes.",
       "description": "Headline of the VIP card on the home page for a free member whose watchlist count is above the free limit.",
