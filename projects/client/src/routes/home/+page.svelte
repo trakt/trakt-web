@@ -12,7 +12,7 @@
   import WatchList from "$lib/sections/lists/watchlist/WatchList.svelte";
   import NavbarStateSetter from "$lib/sections/navbar/NavbarStateSetter.svelte";
   import MonthInReviewNavbarEntry from "$lib/sections/banner/month-in-review/MonthInReviewNavbarEntry.svelte";
-  import StreakCallout from "$lib/sections/stats/StreakCallout.svelte";
+  import StreakRailItem from "$lib/sections/stats/StreakRailItem.svelte";
   import TodayStoryViewerHost from "$lib/sections/today/TodayStoryViewerHost.svelte";
   import { DEFAULT_SHARE_COVER } from "$lib/utils/assets";
 
@@ -54,15 +54,17 @@
     intent="start"
   />
 
-  <StreakCallout />
+  <PersonalHistoryList mode={$mode}>
+    {#snippet leadingItem()}
+      <StreakRailItem />
+    {/snippet}
+  </PersonalHistoryList>
   <UpcomingList />
   <RecommendedList
     title={m.list_title_recommended()}
     drilldownLabel={recommendedDrilldownLabel}
     type={$mode}
   />
-  <PersonalHistoryList mode={$mode} />
-
   <DashboardDrawer />
 
   <TodayStoryViewerHost />

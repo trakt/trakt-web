@@ -43,6 +43,7 @@
     titleAction?: Snippet;
     drilldown?: ListDrilldownProps;
     contentHash?: string;
+    leadingItem?: Snippet;
     trailingItem?: Snippet;
     /** Child index to scroll to the start of; `undefined` leaves scroll alone. */
     scrollToIndex?: number;
@@ -60,6 +61,7 @@
     title,
     item,
     ctaItem,
+    leadingItem,
     trailingItem,
     empty,
     metaInfo,
@@ -216,6 +218,10 @@
               data-dpad-navigation={DpadNavigationType.List}
               data-navigation-type={$navigation}
             >
+              {#if leadingItem}
+                {@render leadingItem()}
+              {/if}
+
               {#each items as i (i.key)}
                 {@render item(i)}
               {/each}

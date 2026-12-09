@@ -3,13 +3,15 @@
   import { useFilter } from "$lib/features/filters/useFilter";
   import * as m from "$lib/features/i18n/messages";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
+  import type { Snippet } from "svelte";
   import CtaItem from "../components/cta/CtaItem.svelte";
   import DrillableMediaList from "../drilldown/DrillableMediaList.svelte";
   import { useRecentlyWatchedList } from "../stores/useRecentlyWatchedList";
   import { toRecentlyWatchedType } from "./_internal/toRecentlyWatchedType";
   import RecentlyWatchedItem from "./RecentlyWatchedItem.svelte";
 
-  const { mode }: { mode?: DiscoverMode } = $props();
+  const { mode, leadingItem }: { mode?: DiscoverMode; leadingItem?: Snippet } =
+    $props();
 
   const historyType = $derived(toRecentlyWatchedType(mode));
 
@@ -38,6 +40,7 @@
   drilldownLabel={m.button_label_view_all_history()}
   source={{ id: "personal-history" }}
   urlBuilder={UrlBuilder.history.all}
+  {leadingItem}
 >
   {#snippet item(media)}
     <RecentlyWatchedItem {media} isActionable />

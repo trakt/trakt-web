@@ -11,6 +11,7 @@ export type MediaListProps<T, M> = {
   type: M;
   item: Snippet<[T]>;
   ctaItem?: Snippet;
+  leadingItem?: Snippet;
   useList: LimitStore<T, M>;
   actions?: Snippet<[T[], M]>;
   empty?: Snippet;

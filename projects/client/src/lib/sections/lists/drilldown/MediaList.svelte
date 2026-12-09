@@ -16,6 +16,7 @@
     type,
     item,
     ctaItem: externalCtaItem,
+    leadingItem,
     actions: externalActions,
     useList,
     filter,
@@ -72,6 +73,7 @@
   {metaInfo}
   {drilldown}
   {titleAction}
+  {leadingItem}
   actions={externalActions ? actions : undefined}
   {contentHash}
   --height-list={height}

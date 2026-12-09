@@ -18143,6 +18143,95 @@
       "default": "Share via...",
       "description": "Text of the share menu option that opens the share options of the device."
     },
+    "link_label_streak_rail": {
+      "default": "Streak: {streak}. {status}. This week: {count} of {total} days. Opens the streak drawer.",
+      "description": "Accessible label of the home streak card link. Streak is e.g. '1,204 days'; status is the card's title and subtitle."
+    },
+    "text_streak_day_single": {
+      "default": "1 day",
+      "description": "Streak length on the home streak card when the streak is exactly one day, shown next to the flame."
+    },
+    "text_streak_days_count": {
+      "default": "{count} days",
+      "description": "Streak length on the home streak card, shown next to the flame; count is the number of days in a row (0, or 2 or more).",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
+    "text_streak_rail_sub_best_was": {
+      "default": "Best was {count}, in {month}",
+      "description": "Subtitle under the home streak card: the member's longest streak in days and the month it ended. Max ~28 characters: single line on a ~216px card."
+    },
+    "text_streak_rail_sub_idle": {
+      "default": "Watch anything today",
+      "description": "Subtitle under the home streak card for a member who never had a streak. Max ~28 characters: single line on a ~216px card."
+    },
+    "text_streak_rail_sub_idle_best_count": {
+      "default": "Your best was {count} days",
+      "description": "Subtitle under the home streak card without a streak, recalling the member's longest. Max ~28 characters: single line on a ~216px card."
+    },
+    "text_streak_rail_sub_idle_best_single": {
+      "default": "Your best was 1 day",
+      "description": "Subtitle under the home streak card without a streak when the longest was one day. Max ~28 characters: single line on a ~216px card."
+    },
+    "text_streak_rail_sub_keep": {
+      "default": "Watch anything to keep it",
+      "description": "Subtitle under the home streak card when the streak is at risk and nothing is in Continue Watching. Max ~28 characters: single line on a ~216px card."
+    },
+    "text_streak_rail_sub_since": {
+      "default": "Running since {date}",
+      "description": "Subtitle under the home streak card: the day the current streak started. Max ~28 characters: single line on a ~216px card."
+    },
+    "text_streak_rail_sub_today": {
+      "default": "Today: {title}",
+      "description": "Subtitle under the home streak card naming what was watched today. Max ~28 characters: single line on a ~216px card."
+    },
+    "text_streak_rail_sub_up_next": {
+      "default": "Up next: {title}",
+      "description": "Subtitle under the home streak card naming the first Continue Watching item. Max ~28 characters: single line on a ~216px card."
+    },
+    "text_streak_rail_title_at_risk": {
+      "default": "Ends in {duration}",
+      "description": "Title under the home streak card when today has no watch yet. Duration is a locale-formatted time to midnight, e.g. '6h' or '40m'."
+    },
+    "text_streak_rail_title_kept": {
+      "default": "Kept for today",
+      "description": "Title under the home streak card once today has a watch."
+    },
+    "text_streak_rail_title_milestone_count": {
+      "default": "{count} days to {milestone}",
+      "description": "Title under the home streak card when a streak milestone such as 100 is at most ten days away."
+    },
+    "text_streak_rail_title_milestone_single": {
+      "default": "1 day to {milestone}",
+      "description": "Title under the home streak card one day before a streak milestone such as 100."
+    },
+    "text_streak_rail_title_near_best_count": {
+      "default": "{count} days to your best",
+      "description": "Title under the home streak card when the member's longest streak is within reach."
+    },
+    "text_streak_rail_title_near_best_single": {
+      "default": "1 day to your best",
+      "description": "Title under the home streak card one day short of the member's longest streak."
+    },
+    "text_streak_rail_title_record": {
+      "default": "Your best ever",
+      "description": "Title under the home streak card while the current streak is the member's longest."
+    },
+    "text_streak_rail_title_record_at_risk": {
+      "default": "Your record ends in {duration}",
+      "description": "Title under the home streak card when today has no watch yet and the streak is the member's longest. Duration is a locale-formatted time to midnight, e.g. '6h'."
+    },
+    "text_streak_shelf_title_empty": {
+      "default": "Start a streak",
+      "description": "Title of the phone-sized home streak shelf when there is no streak."
+    },
+    "text_streak_short_kept": {
+      "default": "Kept today",
+      "description": "Short status under the streak length on the home streak card once today is covered."
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."
