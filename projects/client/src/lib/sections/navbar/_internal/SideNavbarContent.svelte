@@ -99,6 +99,17 @@
         UrlBuilder.lists.all("me", "shared"),
         m.list_title_shared_lists(),
       )}
+      <RenderForFeature
+        flag={FeatureFlag.CollectionsForYou}
+        audience="director"
+      >
+        {#snippet enabled()}
+          {@render navSubLink(
+            UrlBuilder.lists.explore("me", "for-you"),
+            m.list_title_explore_lists(),
+          )}
+        {/snippet}
+      </RenderForFeature>
     </NavGroup>
 
     <RenderForFeature flag={FeatureFlag.SocialHub}>
