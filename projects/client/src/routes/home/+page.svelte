@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag.ts";
+  import { useFeatureFlag } from "$lib/features/feature-flag/useFeatureFlag.ts";
   import { useDiscover } from "$lib/features/filters/useDiscover";
   import * as m from "$lib/features/i18n/messages.ts";
   import Banner from "$lib/sections/banner/Banner.svelte";
@@ -12,12 +14,15 @@
   import WatchList from "$lib/sections/lists/watchlist/WatchList.svelte";
   import NavbarStateSetter from "$lib/sections/navbar/NavbarStateSetter.svelte";
   import MonthInReviewNavbarEntry from "$lib/sections/banner/month-in-review/MonthInReviewNavbarEntry.svelte";
+  import StreakCallout from "$lib/sections/stats/StreakCallout.svelte";
   import StreakRailItem from "$lib/sections/stats/StreakRailItem.svelte";
   import TodayStoryViewerHost from "$lib/sections/today/TodayStoryViewerHost.svelte";
   import { DEFAULT_SHARE_COVER } from "$lib/utils/assets";
 
   // FIXME: move to PersonalHistoryList when Profile also supports discover mode
   const { mode } = useDiscover();
+  const { isEnabled } = useFeatureFlag();
+  const isStreakShelfEnabled = $derived(isEnabled(FeatureFlag.StreakShelf));
 
   const recommendedDrilldownLabel = $derived(
     $mode === "show"
@@ -54,11 +59,16 @@
     intent="start"
   />
 
-  <PersonalHistoryList mode={$mode}>
-    {#snippet leadingItem()}
-      <StreakRailItem />
-    {/snippet}
-  </PersonalHistoryList>
+  {#if $isStreakShelfEnabled}
+    <StreakCallout />
+    <PersonalHistoryList mode={$mode} />
+  {:else}
+    <PersonalHistoryList mode={$mode}>
+      {#snippet leadingItem()}
+        <StreakRailItem />
+      {/snippet}
+    </PersonalHistoryList>
+  {/if}
   <UpcomingList />
   <RecommendedList
     title={m.list_title_recommended()}

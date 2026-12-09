@@ -1,4 +1,5 @@
 import BookIcon from '$lib/components/icons/BookIcon.svelte';
+import CalendarGridIcon from '$lib/components/icons/CalendarGridIcon.svelte';
 import EditModeIcon from '$lib/components/icons/EditModeIcon.svelte';
 import FastRewindIcon from '$lib/components/icons/FastRewindIcon.svelte';
 import LaurelIcon from '$lib/components/icons/LaurelIcon.svelte';
@@ -109,5 +110,12 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
       label: () => m.link_label_open_social_hub(),
     }),
     audience: 'vip',
+  },
+  [FeatureFlag.StreakShelf]: {
+    icon: CalendarGridIcon,
+    title: () => m.preview_feature_title_streak_shelf(),
+    addedAt: new Date('2026-11-09'),
+    description: () => m.preview_feature_description_streak_shelf(),
+    audience: 'director',
   },
 };

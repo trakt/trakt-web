@@ -55,6 +55,14 @@ describe('util: UrlBuilder', () => {
     });
   });
 
+  describe('history.day', () => {
+    it('should open History on that local day', () => {
+      const url = UrlBuilder.history.day(new Date(2026, 9, 5, 23, 30));
+
+      expect(url).to.equal('/history?date=2026-10-05');
+    });
+  });
+
   describe('renewVip', () => {
     it('should point at the renew page', () => {
       expect(UrlBuilder.renewVip()).to.equal('vip/renew');

@@ -18232,6 +18232,59 @@
       "default": "Kept today",
       "description": "Short status under the streak length on the home streak card once today is covered."
     },
+    "preview_feature_description_streak_shelf": {
+      "default": "The home streak turns into a shelf: one poster slot per day of the week showing what you watched. Hover a day to fan its posters out, tap one to open its history.",
+      "description": "Description for the Streak shelf preview feature."
+    },
+    "preview_feature_title_streak_shelf": {
+      "default": "Streak shelf",
+      "description": "Title for the Streak shelf preview feature."
+    },
+    "link_label_streak_history": {
+      "default": "Open your history",
+      "description": "Accessible label for the History link on the home streak card (the text 'History' or just an arrow on phones)."
+    },
+    "list_title_streak": {
+      "default": "Streak",
+      "description": "Section label above the streak card on the home page."
+    },
+    "text_streak_short_at_risk": {
+      "default": "Nothing yet today",
+      "description": "Short hint under the streak length on the home streak card when nothing has been marked as watched today and the streak is at risk."
+    },
+    "text_streak_short_empty": {
+      "default": "Track something today",
+      "description": "Two-word hint under the streak length on the home streak card when the member has no active streak."
+    },
+    "text_streak_short_perfect_week": {
+      "default": "Perfect week",
+      "description": "Short status under the streak length on the home streak card when every day of the week has a watch."
+    },
+    "text_streak_tip_missed": {
+      "default": "Missed",
+      "description": "Tooltip headline for a day dot on the home streak card for a past day with nothing marked as watched."
+    },
+    "text_streak_tip_not_yet": {
+      "default": "Not yet",
+      "description": "Tooltip headline for a day dot on the home streak card for a day of the week that has not come yet."
+    },
+    "text_streak_tip_nothing_yet": {
+      "default": "Nothing yet",
+      "description": "Tooltip headline for today's day dot on the home streak card while nothing has been marked as watched today."
+    },
+    "text_streak_tip_open_history": {
+      "default": "Open in History",
+      "description": "Second tooltip line on a watched day dot of the home streak card, after the day name, telling the member that clicking opens their History on that day."
+    },
+    "text_streak_watched_count": {
+      "default": "{count} watched",
+      "description": "Tooltip headline on a watched day of the home streak card, e.g. '3 watched'.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."

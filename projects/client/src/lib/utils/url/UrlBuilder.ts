@@ -9,6 +9,7 @@ import type { DiscoverMode } from '../../features/filters/models/DiscoverMode.ts
 import type { CrewPositions } from '../../requests/models/CrewPosition.ts';
 import { DRAWER_VIEW_PARAM } from '$lib/components/drawer/constants/index.ts';
 import { SMART_LIST_TEMPLATES_ANCHOR, SUPPORT_EMAIL } from '../constants.ts';
+import { formatLocalDate } from '$lib/utils/date/formatLocalDate.ts';
 import { buildParamString } from './buildParamString.ts';
 
 type TypeParams = {
@@ -128,6 +129,8 @@ export const UrlBuilder = {
     all: ({ page }: UrlBuilderParams) => {
       return `/history${buildParamString({ page })}`;
     },
+    day: (date: Date) =>
+      `/history${buildParamString({ date: formatLocalDate(date) })}`,
     movie: (slug: string) => `/history/movies/${slug}`,
     show: (slug: string) => `/history/shows/${slug}`,
     episode: (showSlug: string, seasonNumber: number, episodeNumber: number) =>
