@@ -95,7 +95,7 @@ describe('SentimentDrawer', () => {
     window.history.replaceState({}, '', '/');
   });
 
-  it('should open on the Reality Check tab and switch to sentiment', async () => {
+  it('should open on the first tab and switch to the Reality Check', async () => {
     const user = userEvent.setup();
 
     renderComponent(SentimentDrawer, {
@@ -108,22 +108,22 @@ describe('SentimentDrawer', () => {
       },
     });
 
-    const realityTab = await screen.findByRole('tab', {
-      name: 'Reality Check',
-    });
-    expect(realityTab).toHaveAttribute('data-state', 'active');
-    expect(
-      await screen.findByRole('heading', { name: 'Loosely based' }),
-    ).toBeInTheDocument();
-
-    await user.click(screen.getByRole('tab', { name: 'Sentiment' }));
-
+    const sentimentTab = await screen.findByRole('tab', { name: 'Sentiment' });
+    expect(sentimentTab).toHaveAttribute('data-state', 'active');
     expect(
       await screen.findByText(MovieHereticSentimentMappedMock.highlight),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('tab', { name: 'Reality Check' }));
+
+    expect(
+      await screen.findByRole('heading', { name: 'Loosely based' }),
     ).toBeInTheDocument();
   });
 
   it('should show the skeleton in the Reality Check tab while it loads', async () => {
+    const user = userEvent.setup();
+
     const { baseElement } = renderComponent(SentimentDrawer, {
       props: {
         sentiment: MovieHereticSentimentMappedMock,
@@ -134,7 +134,7 @@ describe('SentimentDrawer', () => {
       },
     });
 
-    await screen.findByRole('tab', { name: 'Reality Check' });
+    await user.click(await screen.findByRole('tab', { name: 'Reality Check' }));
 
     expect(
       baseElement.querySelector('.trakt-reality-check-skeleton'),
@@ -142,6 +142,8 @@ describe('SentimentDrawer', () => {
   });
 
   it('should show the documentary check under the Reality Check tab', async () => {
+    const user = userEvent.setup();
+
     const { baseElement } = renderComponent(SentimentDrawer, {
       props: {
         sentiment: MovieHereticSentimentMappedMock,
@@ -152,9 +154,12 @@ describe('SentimentDrawer', () => {
       },
     });
 
-    expect(
-      await screen.findByRole('tab', { name: 'Reality Check' }),
-    ).toHaveAttribute('data-state', 'active');
+    const realityTab = await screen.findByRole('tab', {
+      name: 'Reality Check',
+    });
+    await user.click(realityTab);
+
+    expect(realityTab).toHaveAttribute('data-state', 'active');
     expect(await screen.findByText('Widely disputed')).toBeVisible();
     expect(
       baseElement.querySelector('.trakt-documentary-check-tab'),
@@ -211,13 +216,13 @@ describe('SentimentDrawer', () => {
     expect(await screen.findByRole('tab', { name: 'Sentiment' })).toBeVisible();
     expect(screen.getByRole('tab', { name: 'Reality Check' })).toBeVisible();
     expect(
-      baseElement.querySelector('.trakt-reality-check-skeleton'),
+      baseElement.querySelector('.trakt-sentiment-content-skeleton'),
     ).toBeInTheDocument();
 
-    await user.click(screen.getByRole('tab', { name: 'Sentiment' }));
+    await user.click(screen.getByRole('tab', { name: 'Reality Check' }));
 
     expect(
-      baseElement.querySelector('.trakt-sentiment-content-skeleton'),
+      baseElement.querySelector('.trakt-reality-check-skeleton'),
     ).toBeInTheDocument();
   });
 
@@ -281,7 +286,7 @@ describe('SentimentDrawer', () => {
     ).toHaveAttribute('data-state', 'active');
   });
 
-  it('should fall back to Reality Check for an unknown tab in the url', async () => {
+  it('should fall back to the first tab for an unknown tab in the url', async () => {
     window.history.replaceState(
       {},
       '',
@@ -299,7 +304,7 @@ describe('SentimentDrawer', () => {
     });
 
     expect(
-      await screen.findByRole('tab', { name: 'Reality Check' }),
+      await screen.findByRole('tab', { name: 'Sentiment' }),
     ).toHaveAttribute('data-state', 'active');
   });
 
@@ -317,11 +322,11 @@ describe('SentimentDrawer', () => {
       },
     });
 
-    await user.click(await screen.findByRole('tab', { name: 'Sentiment' }));
+    await user.click(await screen.findByRole('tab', { name: 'Reality Check' }));
 
     const [target, options] = vi.mocked(goto).mock.calls.at(0) ?? [];
     const url = new URL(String(target));
-    expect(url.searchParams.get('tab')).toBe('sentiment');
+    expect(url.searchParams.get('tab')).toBe('reality-check');
     expect(url.searchParams.get('view')).toBe('sentiment');
     expect(options).toMatchObject({ replaceState: true });
   });
@@ -339,10 +344,10 @@ describe('SentimentDrawer', () => {
 
     await screen.findByRole('tab', { name: 'Reality Check' });
 
-    expect(track).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(track).toHaveBeenCalledTimes(1));
     expect(track).toHaveBeenCalledWith(AnalyticsEvent.InsightsOpen, {
       source: 'card',
-      tab: 'reality-check',
+      tab: 'sentiment',
     });
   });
 
@@ -410,14 +415,14 @@ describe('SentimentDrawer', () => {
     await screen.findByRole('tab', { name: 'Reality Check' });
     track.mockClear();
 
-    await user.click(screen.getByRole('tab', { name: 'Sentiment' }));
-    expect(track).toHaveBeenLastCalledWith(AnalyticsEvent.InsightsTab, {
-      tab: 'sentiment',
-    });
-
     await user.click(screen.getByRole('tab', { name: 'Reality Check' }));
     expect(track).toHaveBeenLastCalledWith(AnalyticsEvent.InsightsTab, {
       tab: 'reality-check',
+    });
+
+    await user.click(screen.getByRole('tab', { name: 'Sentiment' }));
+    expect(track).toHaveBeenLastCalledWith(AnalyticsEvent.InsightsTab, {
+      tab: 'sentiment',
     });
     expect(track).toHaveBeenCalledTimes(2);
     expect(track).not.toHaveBeenCalledWith(
@@ -426,7 +431,7 @@ describe('SentimentDrawer', () => {
     );
   });
 
-  it('should add a Match tab after the others when there is a score', async () => {
+  it('should lead with a Match tab, in the column order, when there is a score', async () => {
     serveMatch(91);
     serveReasons();
 
@@ -443,7 +448,11 @@ describe('SentimentDrawer', () => {
     await waitFor(() =>
       expect(
         screen.getAllByRole('tab').map((tab) => tab.textContent?.trim()),
-      ).toEqual(['Sentiment', 'Reality Check', 'Match']),
+      ).toEqual(['Match', 'Sentiment', 'Reality Check']),
+    );
+    expect(screen.getByRole('tab', { name: 'Match' })).toHaveAttribute(
+      'data-state',
+      'active',
     );
   });
 
@@ -745,7 +754,8 @@ describe('SentimentDrawer', () => {
       },
     });
 
-    await user.click(await screen.findByRole('tab', { name: 'Match' }));
+    await user.click(await screen.findByRole('tab', { name: 'Sentiment' }));
+    await user.click(screen.getByRole('tab', { name: 'Match' }));
 
     expect(track).toHaveBeenLastCalledWith(AnalyticsEvent.InsightsTab, {
       tab: 'match',

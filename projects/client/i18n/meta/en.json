@@ -18143,14 +18143,21 @@
       "default": "Share via...",
       "description": "Text of the share menu option that opens the share options of the device."
     },
-    "preview_feature_description_many_faces": {
-      "default": "On the page of an actor who has died, their photo becomes a hand of the characters they played. Tap it to fan out their career.",
-      "description": "Description of the Many Faces preview feature in the preview features list.",
-      "exclude": ["android", "ios"]
+    "header_reality_real": {
+      "default": "What's real",
+      "description": "Small caps label in the Insights drawer above the comparison of a story with real events, on the Reality check tab. Sentence case; it is shown in capitals."
     },
-    "preview_feature_description_people_header_masthead": {
-      "default": "Rebuilds the person page as a magazine cover, with the headshot centre stage and their birth, age, height and socials centred beneath.",
-      "description": "Description for the masthead people header preview feature."
+    "header_sentiment_not_working": {
+      "default": "Cons",
+      "description": "Band label over what reviewers criticize, in the sentiment drawer."
+    },
+    "header_sentiment_say": {
+      "default": "What people say",
+      "description": "Small caps label in the Insights drawer above what reviewers say about a title, on the Sentiment tab. Sentence case; it is shown in capitals."
+    },
+    "header_sentiment_working": {
+      "default": "Pros",
+      "description": "Band label over what reviewers praise, in the sentiment drawer."
     },
     "preview_feature_description_poster_gradient_backdrop": {
       "default": "Swaps the artwork behind the masthead's poster for a gradient drawn from the poster's own two dominant colours - and behind a person, from the poster of the title they are best known for - so the band always matches what stands in front of it.",
@@ -18164,15 +18171,6 @@
       "default": "Rebuilds the movie and show header as a magazine cover, with a backdrop band and centred title over a strip of credits, scores and listings.",
       "description": "Description for the masthead summary header preview feature."
     },
-    "preview_feature_title_many_faces": {
-      "default": "The Many Faces",
-      "description": "Name of a preview feature: on the page of an actor who has died, their photo becomes a hand of the characters they played.",
-      "exclude": ["android", "ios"]
-    },
-    "preview_feature_title_people_header_masthead": {
-      "default": "Masthead person header",
-      "description": "Product feature name for the masthead people header preview feature."
-    },
     "preview_feature_title_poster_gradient_backdrop": {
       "default": "Poster-colour backdrop",
       "description": "Product feature name for the preview that paints the masthead summary header's backdrop from the poster's colours instead of the artwork."
@@ -18184,6 +18182,43 @@
     "preview_feature_title_summary_header_masthead": {
       "default": "Masthead header",
       "description": "Product feature name for the masthead summary header preview feature."
+    },
+    "text_insight_arrives_after_release": {
+      "default": "Sentiment and Reality check after release",
+      "description": "Quiet note under the Match card of an unreleased title, naming the two Insights signals that appear once it is out.",
+      "exclude": ["android", "ios"]
+    },
+    "text_insight_source_match": {
+      "default": "For you",
+      "description": "Quiet line under the Match verdict in the phone Summary header's Insights row, beside its ring. Says the verdict is personal to the viewer. Keep it short.",
+      "exclude": ["android", "ios"]
+    },
+    "text_insight_source_potential": {
+      "default": "Potential match",
+      "description": "Quiet line under the Match verdict (e.g. CAN'T WAIT) in the phone Summary header's Insights row for a title that is not out yet; the match is only a forecast.",
+      "exclude": ["android", "ios"]
+    },
+    "text_insight_source_reality": {
+      "default": "Reality",
+      "description": "Quiet line under the reality check verdict (e.g. LOOSE) in the phone Summary header's Insights row, beside its ring. Short for Reality check.",
+      "exclude": ["android", "ios"]
+    },
+    "text_insight_source_sentiment": {
+      "default": "Sentiment",
+      "description": "Quiet line under the sentiment verdict (e.g. MIXED) in the phone Summary header's Insights row, beside its ring. Names where the verdict comes from. Keep it short.",
+      "exclude": ["android", "ios"]
+    },
+    "text_reality_scale_faithful": {
+      "default": "Accurate",
+      "description": "Top step label under the Reality Check scale in the Insights drawer: the story closely follows what really happened. Shorter than the verdict so four labels fit side by side on a phone."
+    },
+    "text_reality_scale_in_name_only": {
+      "default": "Invented",
+      "description": "Lowest step label under the Reality Check scale in the Insights drawer: the story is mostly invented. Keep it very short, four labels share one row."
+    },
+    "text_reality_scale_loose": {
+      "default": "Loose",
+      "description": "Second-lowest step label under the Reality Check scale in the Insights drawer: the story only loosely follows real events. Keep it very short, four labels share one row."
     },
     "text_recap_behind": {
       "default": "{count} behind",
@@ -18223,6 +18258,110 @@
           "description": "A short duration, such as 7h 12m."
         }
       }
+    },
+    "text_sentiment_the_verdict": {
+      "default": "The verdict",
+      "description": "Band label over the sentiment analysis prose in the sentiment drawer."
+    },
+    "text_signal_from_ratings": {
+      "default": "From your ratings",
+      "description": "Quiet line under the match row title in the Insights column: the match is based on the viewer's own ratings."
+    },
+    "text_signal_gist_hype_cant_wait": {
+      "default": "can't wait",
+      "description": "Lowercase phrase in the Insights column line for an upcoming title the viewer will love the sound of. Read mid-line after a middot; the first letter is capitalized in code when it leads. Keep it very short."
+    },
+    "text_signal_gist_hype_looking_good": {
+      "default": "looking good",
+      "description": "Lowercase phrase in the Insights column line for an upcoming title the viewer is likely to want. Read mid-line after a middot; the first letter is capitalized in code when it leads. Keep it very short."
+    },
+    "text_signal_gist_match_good_fit": {
+      "default": "for you",
+      "description": "Lowercase phrase in the Insights column line for a good match: the title fits the viewer's taste. Read mid-line after a middot; the first letter is capitalized in code when it leads. Keep it very short."
+    },
+    "text_signal_gist_match_maybe": {
+      "default": "maybe for you",
+      "description": "Lowercase phrase in the Insights column line for the middle match tier: the viewer may or may not like the title. Read mid-line after a middot; the first letter is capitalized in code when it leads. Keep it very short."
+    },
+    "text_signal_gist_match_not_for_you": {
+      "default": "not for you",
+      "description": "Lowercase phrase in the Insights column line for the lowest match tier: the viewer is unlikely to enjoy the title. Read mid-line after a middot; the first letter is capitalized in code when it leads. Keep it very short."
+    },
+    "text_signal_gist_match_not_your_usual": {
+      "default": "not your usual",
+      "description": "Lowercase phrase in the Insights column line for the second-lowest match tier: the title is outside what the viewer usually watches. Read mid-line after a middot; the first letter is capitalized in code when it leads. Keep it very short."
+    },
+    "text_signal_gist_match_top_pick": {
+      "default": "top pick for you",
+      "description": "Lowercase phrase in the Insights column line for the best match tier: the title is an excellent fit for the viewer. Read mid-line after a middot; the first letter is capitalized in code when it leads. Keep it very short."
+    },
+    "text_signal_gist_reality_faithful": {
+      "default": "faithful",
+      "description": "Lowercase phrase in the Insights column line when a story based on real events sticks closely to them. Read mid-line after a middot; the first letter is capitalized in code when it leads. Keep it very short."
+    },
+    "text_signal_gist_reality_in_name_only": {
+      "default": "in name only",
+      "description": "Lowercase phrase in the Insights column line when a story keeps almost nothing of the real events it claims to be based on. Read mid-line after a middot; the first letter is capitalized in code when it leads. Keep it very short."
+    },
+    "text_signal_gist_reality_loose": {
+      "default": "loosely based",
+      "description": "Lowercase phrase in the Insights column line when a story only loosely follows the real events it draws on. Read mid-line after a middot; the first letter is capitalized in code when it leads. Keep it very short."
+    },
+    "text_signal_gist_reality_mostly_true": {
+      "default": "mostly true",
+      "description": "Lowercase phrase in the Insights column line when a story based on real events is mostly accurate. Read mid-line after a middot; the first letter is capitalized in code when it leads. Keep it very short."
+    },
+    "text_signal_gist_sentiment_mixed": {
+      "default": "mixed reviews",
+      "description": "Lowercase phrase in the Insights column line when community reviews are split. Read mid-line after a middot; the first letter is capitalized in code when it leads. Keep it very short."
+    },
+    "text_signal_gist_sentiment_negative": {
+      "default": "poorly reviewed",
+      "description": "Lowercase phrase in the Insights column line when community reviews are mostly negative. Read mid-line after a middot; the first letter is capitalized in code when it leads. Keep it very short."
+    },
+    "text_signal_gist_sentiment_positive": {
+      "default": "well reviewed",
+      "description": "Lowercase phrase in the Insights column line when community reviews are mostly positive. Read mid-line after a middot; the first letter is capitalized in code when it leads. Keep it very short."
+    },
+    "text_signal_label_match_percent": {
+      "default": "{percent}% match, {tier}",
+      "description": "Accessible name of the match tile when percentages are shown, e.g. 92% match, Top pick."
+    },
+    "text_signal_label_reality": {
+      "default": "Reality check: {tier}, {step} of 4",
+      "description": "Accessible name of the reality check tile, e.g. Reality check: Mostly true, 3 of 4."
+    },
+    "text_signal_label_sentiment": {
+      "default": "{verdict} reviews, {percent}% positive",
+      "description": "Accessible name of the community sentiment tile, e.g. Positive reviews, 81% positive."
+    },
+    "text_signal_label_sentiment_plain": {
+      "default": "{verdict} reviews",
+      "description": "Accessible name of the community sentiment tile when the API gave no percentage, e.g. Positive reviews."
+    },
+    "text_signal_label_steps": {
+      "default": "{label}, {step} of {total}",
+      "description": "Accessible name of an Insights tile that scores a step on a scale, e.g. Top pick, 4 of 4. {label} is the tier."
+    },
+    "text_signal_match_percent": {
+      "default": "{percent}% match",
+      "description": "Quiet line under a match tier on an Insights tile when percentages are shown. {percent} is 0 to 100."
+    },
+    "text_signal_positive_percent": {
+      "default": "{percent}% positive",
+      "description": "Quiet line under the community verdict on an Insights tile when percentages are shown. {percent} is the share of positive reviews, 0 to 100."
+    },
+    "text_signal_reality_check": {
+      "default": "Reality check",
+      "description": "Quiet line under the reality check verdict on an Insights tile, sentence case. Names where the verdict comes from."
+    },
+    "text_signal_reality_detail": {
+      "default": "Reality check · {detail}",
+      "description": "Quiet line under the reality check row title in the Insights column. {detail} is the first sentence of the check, e.g. Reality check · The silo is invented."
+    },
+    "text_signal_sentiment_analysis": {
+      "default": "Sentiment analysis",
+      "description": "Quiet line under the community verdict on an Insights tile: the verdict comes from an analysis of viewers' reviews."
     },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",

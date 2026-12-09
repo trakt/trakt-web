@@ -38,7 +38,7 @@ const MATCH_TIERS: Record<ScoredLevel, MatchTier> = {
   },
   4: {
     label: () => m.match_tier_good_fit(),
-    color: 'var(--green-400)',
+    color: 'var(--blue-300)',
     glow: 0.3,
     sweep: 0.75,
   },

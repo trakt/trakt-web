@@ -14,6 +14,8 @@ export function mapToSentimentAnalysis(
   }
 
   return {
+    overall: response.sentiment.overall,
+    score: response.sentiment.score,
     analysis: toRelativeMarkdownLinks(response.analysis ?? ''),
     highlight: toRelativeMarkdownLinks(response.highlight ?? ''),
     aspect: {

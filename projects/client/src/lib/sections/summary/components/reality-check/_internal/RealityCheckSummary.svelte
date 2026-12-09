@@ -7,29 +7,42 @@
   import { toRealitySegments } from "$lib/utils/reality/toRealitySegments.ts";
   import InfoCard from "../../_internal/InfoCard.svelte";
   import { hasUnclearTier } from "./hasUnclearTier.ts";
+  import InsightsTabHeader from "../../sentiment/_internal/InsightsTabHeader.svelte";
+  import { toRealityTabHeader } from "../../sentiment/_internal/toInsightsTabHeader.ts";
   import RealityCheckRows from "./RealityCheckRows.svelte";
 
   const { realityCheck }: { realityCheck: RealityCheck } = $props();
+
+  const header = $derived(toRealityTabHeader(realityCheck.verdict));
 </script>
 
 <div class="trakt-reality-check-summary">
-  <div class="reality-hero">
-    <h2 class="reality-verdict">
-      {toTranslatedRealityTier(realityCheck.verdict)}
-    </h2>
-    <p class="small secondary">{m.text_reality_check_basis()}</p>
-    <SegmentMeter
-      size="large"
-      filled={toRealitySegments(realityCheck.verdict)}
-    />
-    {#if hasUnclearTier(realityCheck)}
-      <p class="small secondary">{m.text_reality_early_verdict()}</p>
-    {/if}
-  </div>
+  {#if header}
+    <div class="reality-band">
+      <InsightsTabHeader {header} />
+    </div>
+  {:else}
+    <div class="reality-hero">
+      <h2 class="reality-verdict">
+        {toTranslatedRealityTier(realityCheck.verdict)}
+      </h2>
+      <p class="small secondary">{m.text_reality_check_basis()}</p>
+      <SegmentMeter
+        size="large"
+        filled={toRealitySegments(realityCheck.verdict)}
+      />
+    </div>
+  {/if}
 
-  <InfoCard>
-    <RealityCheckRows {realityCheck} />
-  </InfoCard>
+  {#if hasUnclearTier(realityCheck)}
+    <p class="small secondary">{m.text_reality_early_verdict()}</p>
+  {/if}
+
+  <div class="reality-scorecard">
+    <InfoCard>
+      <RealityCheckRows {realityCheck} />
+    </InfoCard>
+  </div>
 
   <p class="reality-summary"><InlineMarkdown text={realityCheck.summary} /></p>
 </div>

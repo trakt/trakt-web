@@ -5,7 +5,11 @@ const prosAndConsSchema = z.object({
   cons: z.array(z.string()),
 });
 
+const SentimentOverallSchema = z.enum(['positive', 'negative', 'mixed']);
+
 export const SentimentAnalysisSchema = z.object({
+  overall: SentimentOverallSchema.nullish(),
+  score: z.number().nullish(),
   analysis: z.string(),
   highlight: z.string(),
   aspect: prosAndConsSchema,

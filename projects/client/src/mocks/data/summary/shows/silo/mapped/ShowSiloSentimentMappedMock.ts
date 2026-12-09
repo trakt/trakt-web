@@ -1,6 +1,8 @@
 import type { SentimentAnalysis } from '$lib/requests/models/SentimentAnalysis.ts';
 
 export const ShowSiloSentimentMappedMock: SentimentAnalysis = {
+  overall: 'positive',
+  score: 0.85,
   analysis:
     "Silo masterfully crafts a compelling dystopian mystery, immersing viewers in a claustrophobic yet intricate underground society. The series excels at building suspense through its enigmatic premise and detailed world-building, prompting constant speculation about the characters' reality. It's a slow-burn narrative that rewards patience with thoughtful exploration of control, truth, and societal structures.",
   aspect: {

@@ -19,9 +19,8 @@ describe('RealityCheckSummary', () => {
     expect(
       await screen.findByRole('heading', { name: 'Mostly true' }),
     ).toBeVisible();
-    expect(
-      container.querySelectorAll('.reality-hero .meter-segment.is-filled'),
-    ).toHaveLength(3);
+    expect(container.querySelectorAll('.step-bar').length).toBe(4);
+    expect(container.querySelectorAll('.is-reached .step-bar')).toHaveLength(3);
     expect(
       container.querySelector('.reality-row[data-tier="loose"]'),
     ).toHaveTextContent('Loosely based');

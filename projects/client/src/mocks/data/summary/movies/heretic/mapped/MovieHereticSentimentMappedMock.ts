@@ -1,6 +1,8 @@
 import type { SentimentAnalysis } from '$lib/requests/models/SentimentAnalysis.ts';
 
 export const MovieHereticSentimentMappedMock: SentimentAnalysis = {
+  overall: 'mixed',
+  score: 0.7,
   analysis:
     'Heretic offers a disturbing exploration of faith and extremism, presenting a chilling narrative that builds suspense effectively through its claustrophobic atmosphere and unsettling themes. While the film excels in creating a palpable sense of dread and features some thought-provoking concepts, its execution occasionally falters, leading to a narrative that some may find less impactful than intended.',
   aspect: {
