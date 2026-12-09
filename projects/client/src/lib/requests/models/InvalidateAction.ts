@@ -39,6 +39,7 @@ export type InvalidateActionOptions =
   | `${typeof INVALIDATION_ID}:notes:${MediaType}`
   | `${typeof INVALIDATION_ID}:notes_edit:${MediaType}`
   | `${typeof INVALIDATION_ID}:notes_delete:${MediaType}`
+  | `${typeof INVALIDATION_ID}:notes_history`
   | `${typeof INVALIDATION_ID}:vip:${VipType}`
   | `${typeof INVALIDATION_ID}:rewatching:${RewatchingType}`
   | `${typeof INVALIDATION_ID}:hide_recommended:${MediaType}`
@@ -68,6 +69,7 @@ type TypeDataMap = {
   notes: MediaType;
   notes_edit: MediaType;
   notes_delete: MediaType;
+  notes_history: null;
   vip: VipType;
   rewatching: RewatchingType;
   hide_recommended: MediaType;
@@ -163,6 +165,7 @@ export const InvalidateAction = {
     Add: (type: MediaType) => buildInvalidationKey('notes', type),
     Edit: (type: MediaType) => buildInvalidationKey('notes_edit', type),
     Delete: (type: MediaType) => buildInvalidationKey('notes_delete', type),
+    History: buildInvalidationKey('notes_history'),
   },
 
   Vip: {

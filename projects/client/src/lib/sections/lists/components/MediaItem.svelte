@@ -55,11 +55,15 @@
 {#snippet coverTag()}
   <div class="trakt-media-tag">
     {#if props.variant === "activity"}
-      <ActivityTag
-        i18n={TagIntlProvider}
-        activityDate={props.date}
-        type={isCover ? "tag" : "text"}
-      />
+      {#if props.activityTag}
+        {@render props.activityTag()}
+      {:else}
+        <ActivityTag
+          i18n={TagIntlProvider}
+          activityDate={props.date}
+          type={isCover ? "tag" : "text"}
+        />
+      {/if}
     {/if}
     {#if props.variant === "next"}
       <ProgressTag progress={props.progress ?? 0}>
@@ -82,7 +86,11 @@
 
 {#snippet activityDateTag()}
   {#if props.variant === "activity"}
-    <ActivityDateTag date={props.date} activityType={props.activityType} />
+    {#if props.activityTag}
+      {@render props.activityTag()}
+    {:else}
+      <ActivityDateTag date={props.date} activityType={props.activityType} />
+    {/if}
   {/if}
 {/snippet}
 

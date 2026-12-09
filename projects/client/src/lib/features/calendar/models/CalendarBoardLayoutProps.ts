@@ -7,6 +7,7 @@ export type CalendarBoardLayoutProps<T> = {
   activeDate: Date;
   isLoading: boolean;
   item: Snippet<[T]>;
+  period?: Snippet<[CalendarPeriod<T>]>;
   layout?: 'list' | 'grid';
   order?: CalendarOrder;
   view?: CalendarView;
@@ -14,5 +15,6 @@ export type CalendarBoardLayoutProps<T> = {
   onLoadMore: () => void;
   isInitialLoad: boolean;
   isLoadingAbove: boolean;
+  skipInitialScroll?: boolean;
   onLoadPrevious: () => boolean;
 };

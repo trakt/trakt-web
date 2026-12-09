@@ -10,5 +10,7 @@ export type ActivityItemProps = {
   popupActions?: Snippet;
   source?: string;
   activityType: ActivityType;
+  activityTag?: Snippet;
   style?: BaseItemProps['style'];
+  subtitleFormat?: 'default' | 'dots';
 };

@@ -19,6 +19,7 @@ import type { PaginationParams } from '../../models/PaginationParams.ts';
 
 type UserCommentsParams = {
   slug: string;
+  mediaType?: 'all' | 'movies' | 'episodes';
 } & ApiParams &
   PaginationParams;
 
@@ -102,9 +103,10 @@ const userCommentsRequest = ({
   slug,
   limit,
   page,
+  mediaType = 'all',
 }: UserCommentsParams) =>
   api({ fetch }).users.comments({
-    params: { id: slug, comment_type: 'all', type: 'all' },
+    params: { id: slug, comment_type: 'all', type: mediaType },
     query: { extended: 'full,images', page, limit },
   });
 
@@ -119,6 +121,7 @@ export const userCommentsQuery = defineInfiniteQuery({
     params.slug,
     params.limit,
     params.page,
+    ...(params.mediaType ? [params.mediaType] : []),
   ],
   request: userCommentsRequest,
   mapper: (response) => ({

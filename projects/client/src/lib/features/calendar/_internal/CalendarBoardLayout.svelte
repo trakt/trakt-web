@@ -13,6 +13,7 @@
   import { isCurrentWeek } from "$lib/utils/date/isCurrentWeek.ts";
   import { loadAboveViewport } from "./loadAboveViewport.ts";
   import { afterNavigate } from "$app/navigation";
+  import { untrack } from "svelte";
 
   const {
     activeDate,
@@ -26,6 +27,8 @@
     isInitialLoad,
     isLoadingAbove,
     onLoadPrevious,
+    period,
+    skipInitialScroll = false,
   }: CalendarBoardLayoutProps<T> = $props();
 
   const { visibleDate } = getCalendarContext();
@@ -52,6 +55,17 @@
     view === "week"
       ? `week-${dateKey(getStartOfWeek(activeDate, getLocale()))}`
       : dateKey(activeDate),
+  );
+
+  const initialScrollTargetId = untrack(() => scrollTargetId);
+  let hasLeftInitialTarget = $state(false);
+
+  $effect(() => {
+    if (scrollTargetId !== initialScrollTargetId) hasLeftInitialTarget = true;
+  });
+
+  const spyInitialId = $derived(
+    skipInitialScroll && !hasLeftInitialTarget ? undefined : scrollTargetId,
   );
 
   afterNavigate(({ type }) => {
@@ -83,19 +97,21 @@
   {:else}
     <ScrollSpy
       selector=".calendar-day-anchor"
-      initialId={scrollTargetId}
+      initialId={spyInitialId}
       skipVisible={view === "week" && isActiveWeekCurrent}
       onUpdate={handleScrollSpyUpdate}
     >
-      {#each periods as period (period.key)}
-        {#if view === "week"}
-          <CalendarWeekItems calendar={period.calendar} {item} />
-        {:else if period.calendar.some((day) => day.items.length > 0)}
-          <CalendarItems calendar={period.calendar} {order} {item} {layout} />
+      {#each periods as p (p.key)}
+        {#if period}
+          {@render period(p)}
+        {:else if view === "week"}
+          <CalendarWeekItems calendar={p.calendar} {item} />
+        {:else if p.calendar.some((day) => day.items.length > 0)}
+          <CalendarItems calendar={p.calendar} {order} {item} {layout} />
         {/if}
       {/each}
 
-      {#if view !== "week" && isEmpty && !isLoading}
+      {#if view !== "week" && !period && isEmpty && !isLoading}
         <EmptyPeriod />
       {/if}
     </ScrollSpy>

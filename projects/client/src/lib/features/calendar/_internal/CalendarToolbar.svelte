@@ -11,8 +11,8 @@
     CalendarNavigationProps,
     "navigation"
   > & {
-    view: CalendarView;
-    onToggleView: () => void;
+    view?: CalendarView;
+    onToggleView?: () => void;
     filters?: Snippet;
     titleDate?: Date;
     hasControls?: boolean;

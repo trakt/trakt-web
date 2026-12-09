@@ -14,6 +14,7 @@
     onRemove,
     isRemoving,
     style,
+    tone = "default",
     ...props
   }: RemoveFromHistoryButtonProps = $props();
 
@@ -50,10 +51,17 @@
 {/if}
 
 {#if style === "dropdown-item"}
-  <DropdownItem {...commonProps}>
+  <DropdownItem
+    {...commonProps}
+    {...tone === "danger" ? { color: "red" as const } : {}}
+  >
     {i18n.text()}
     {#snippet icon()}
-      <TrackIcon state="watched" />
+      {#if tone === "danger"}
+        <DeleteIcon />
+      {:else}
+        <TrackIcon state="watched" />
+      {/if}
     {/snippet}
   </DropdownItem>
 {/if}

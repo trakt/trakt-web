@@ -11,71 +11,101 @@ import { removeWatchedRequest } from '$lib/requests/sync/removeWatchedRequest.ts
 import { toRemoveRatingsPayload } from '$lib/requests/sync/toRemoveRatingsPayload.ts';
 import { resolve } from '$lib/utils/store/resolve.ts';
 
-type OrphanedRating = number | undefined;
+type OrphanedRatings = ReadonlyArray<number>;
+
+type RemovalTarget = {
+  id: number;
+  traktId: number;
+};
+
+type RemovalTargets = { targets?: ReadonlyArray<RemovalTarget> };
 
 export type UseRemoveFromHistoryProps =
-  | { type: 'movie'; id: number; movie: { id: number } }
-  | {
+  | ({ type: 'movie'; id: number; movie: { id: number } } & RemovalTargets)
+  | ({
       type: 'episode';
       id: number;
       episode: { id: number };
       show: { id: number };
-    };
+    } & RemovalTargets);
 
 export function useRemoveFromHistory(props: UseRemoveFromHistoryProps) {
   const { id, type } = props;
   // Trakt id of the media itself; `id` above is the history entry (play) id.
   const traktId = props.type === 'movie' ? props.movie.id : props.episode.id;
+  const targets = props.targets ?? [{ id, traktId }];
 
   const { ratings } = useUser();
   const { track } = useTrack(AnalyticsEvent.RemoveFromHistory);
 
-  const fetchPlays = async (): Promise<number | undefined> => {
-    const params = { slug: 'me', id: traktId, limit: 2 };
+  const fetchPlays = async ({
+    mediaId,
+    limit,
+  }: {
+    mediaId: number;
+    limit: number;
+  }): Promise<number | undefined> => {
+    const params = { slug: 'me', id: mediaId, limit };
     const response =
-      props.type === 'movie'
+      type === 'movie'
         ? await movieActivityHistoryRequest(params)
         : await episodeActivityHistoryRequest(params);
 
     return response.status === 200 ? response.body.length : undefined;
   };
 
-  const getOrphanedRating = async (): Promise<number | undefined> => {
-    const [plays, currentRatings] = await Promise.all([
-      fetchPlays().catch(() => undefined),
+  const removesLastPlay = async ([mediaId, removed]: [number, number]) => {
+    const plays = await fetchPlays({ mediaId, limit: removed + 1 }).catch(
+      () => undefined,
+    );
+
+    return plays != null && plays <= removed ? mediaId : undefined;
+  };
+
+  const getOrphanedRatings = async (): Promise<OrphanedRatings> => {
+    const removedPlays = Map.groupBy(targets, (target) => target.traktId);
+    const [lastPlays, currentRatings] = await Promise.all([
+      Promise.all(
+        [...removedPlays].map(([mediaId, removed]) =>
+          removesLastPlay([mediaId, removed.length]),
+        ),
+      ),
       resolve(ratings),
     ]);
 
-    if (plays !== 1 || !currentRatings) {
-      return undefined;
-    }
+    if (!currentRatings) return [];
 
     const rated =
-      props.type === 'movie' ? currentRatings.movies : currentRatings.episodes;
+      type === 'movie' ? currentRatings.movies : currentRatings.episodes;
 
-    return rated.get(traktId)?.rating;
+    return lastPlays.filter(
+      (mediaId): mediaId is number =>
+        mediaId != null && rated.get(mediaId)?.rating != null,
+    );
   };
 
-  const historyInvalidations = (orphanedRating: OrphanedRating) =>
-    orphanedRating == null
+  const historyInvalidations = (orphaned: OrphanedRatings) =>
+    orphaned.length === 0
       ? [InvalidateAction.MarkAsWatched(type)]
       : [InvalidateAction.Rated(type), InvalidateAction.MarkAsWatched(type)];
 
   const removal = useMutation(
     defineMutation({
       key: 'history:remove',
-      request: async (): Promise<OrphanedRating> => {
-        const orphanedRating = await getOrphanedRating();
+      request: async (): Promise<OrphanedRatings> => {
+        const orphaned = await getOrphanedRatings();
 
-        await removeWatchedRequest({ body: { ids: [id] } });
+        await removeWatchedRequest({
+          body: { ids: targets.map((target) => target.id) },
+        });
 
-        if (orphanedRating != null) {
+        if (orphaned.length > 0) {
           await removeRatingRequest({
-            body: toRemoveRatingsPayload(type, [traktId]),
+            body: toRemoveRatingsPayload(type, orphaned),
           });
         }
 
-        return orphanedRating;
+        return orphaned;
       },
       invalidations: ({ data }) => historyInvalidations(data),
     }),

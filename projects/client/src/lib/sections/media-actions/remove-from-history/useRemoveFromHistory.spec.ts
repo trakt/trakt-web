@@ -118,6 +118,64 @@ describe('useRemoveFromHistory', () => {
       expect(removeRatingSpy).not.toHaveBeenCalled();
     });
 
+    it('should remove the rating of a media whose plays are all removed together', async () => {
+      server.use(
+        http.get('http://localhost/users/me/history/movies*', () =>
+          HttpResponse.json(MovieActivityHistoryResponseMock),
+        ),
+      );
+
+      const { removeFromHistory } = await renderStore(() =>
+        useRemoveFromHistory({
+          type: 'movie' as const,
+          id: 42,
+          movie: { id: 916302 },
+          targets: [
+            { id: 42, traktId: 916302 },
+            { id: 43, traktId: 916302 },
+          ],
+        }),
+      );
+
+      await removeFromHistory();
+
+      expect(removeWatchedSpy).toHaveBeenCalledWith({
+        body: { ids: [42, 43] },
+      });
+      expect(removeRatingSpy).toHaveBeenCalledWith({
+        body: { movies: [{ ids: { trakt: 916302 } }] },
+      });
+    });
+
+    it('should keep the rating when plays remain after a bulk removal', async () => {
+      server.use(
+        http.get('http://localhost/users/me/history/movies*', () =>
+          HttpResponse.json(
+            [1, 2, 3].map((id) => ({
+              ...MovieActivityHistoryResponseMock.at(0),
+              id,
+            })),
+          ),
+        ),
+      );
+
+      const { removeFromHistory } = await renderStore(() =>
+        useRemoveFromHistory({
+          type: 'movie' as const,
+          id: 42,
+          movie: { id: 916302 },
+          targets: [
+            { id: 42, traktId: 916302 },
+            { id: 43, traktId: 916302 },
+          ],
+        }),
+      );
+
+      await removeFromHistory();
+
+      expect(removeRatingSpy).not.toHaveBeenCalled();
+    });
+
     it('should still remove the play when the plays lookup fails', async () => {
       server.use(
         http.get('http://localhost/users/me/history/movies*', () =>
@@ -148,5 +206,25 @@ describe('useRemoveFromHistory', () => {
     };
 
     runCommonTests(props, InvalidateAction.MarkAsWatched('episode'));
+
+    it('should remove every history id in one request when given several', async () => {
+      const { removeFromHistory } = await renderStore(() =>
+        useRemoveFromHistory({
+          ...props,
+          targets: [
+            { id: 1, traktId: 1 },
+            { id: 2, traktId: 2 },
+            { id: 3, traktId: 3 },
+          ],
+        }),
+      );
+
+      await removeFromHistory();
+
+      expect(removeWatchedSpy).toHaveBeenCalledTimes(1);
+      expect(removeWatchedSpy).toHaveBeenCalledWith({
+        body: { ids: [1, 2, 3] },
+      });
+    });
   });
 });

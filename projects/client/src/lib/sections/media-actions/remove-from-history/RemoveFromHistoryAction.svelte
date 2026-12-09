@@ -5,22 +5,34 @@
   import type { HistoryEntry } from "$lib/sections/lists/stores/models/HistoryEntry";
   import { useRemoveFromHistory } from "./useRemoveFromHistory";
 
+  const toRemovalTarget = (entry: HistoryEntry) => ({
+    id: entry.id,
+    traktId: entry.type === "movie" ? entry.movie.id : entry.episode.id,
+  });
+
   type RemoveFromHistoryActionProps = {
     entry: HistoryEntry;
+    entries?: ReadonlyArray<HistoryEntry>;
     style: "normal" | "action" | "dropdown-item";
     title: string;
     size?: "normal" | "small";
+    tone?: "default" | "danger";
   };
 
   const {
     style = "action",
     size = "normal",
+    tone = "default",
     title,
     entry,
+    entries,
   }: RemoveFromHistoryActionProps = $props();
 
   const { isRemoving, removeFromHistory } = $derived(
-    useRemoveFromHistory(entry),
+    useRemoveFromHistory({
+      ...entry,
+      targets: entries?.map(toRemovalTarget),
+    }),
   );
 
   const { confirm } = useConfirm();
@@ -37,6 +49,7 @@
   {style}
   {title}
   {size}
+  {tone}
   isRemoving={$isRemoving}
   onRemove={confirmRemoveFromHistory}
 />

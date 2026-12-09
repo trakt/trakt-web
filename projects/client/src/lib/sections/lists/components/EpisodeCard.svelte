@@ -22,6 +22,7 @@
   } from "$lib/utils/assets";
   import { episodeNumberLabel } from "$lib/utils/intl/episodeNumberLabel";
   import { episodeSubtitle } from "$lib/utils/intl/episodeSubtitle";
+  import { toDottedSubtitle } from "$lib/utils/intl/toDottedSubtitle.ts";
   import { multicast } from "$lib/utils/store/multicast.ts";
   import { writable } from "$lib/utils/store/WritableSubject.ts";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
@@ -67,6 +68,16 @@
       replacestate: undefined,
     },
   );
+
+  const hasDottedSubtitle = $derived(
+    rest.variant === "activity" && rest.subtitleFormat === "dots",
+  );
+  const subtitleLabel = $derived(
+    hasDottedSubtitle
+      ? toDottedSubtitle(episodeSubtitle(episode))
+      : episodeSubtitle(episode),
+  );
+  const titleSeparator = $derived(hasDottedSubtitle ? "·" : "-");
 
   const { track } = useTrack(AnalyticsEvent.SummaryDrilldown);
 
@@ -191,10 +202,10 @@
           </p>
         </Link>
         <p class="trakt-card-subtitle ellipsis">
-          <bdi dir="ltr">{episodeSubtitle(episode)}</bdi>
+          <bdi dir="ltr">{subtitleLabel}</bdi>
           {#if !["multiple_episodes", "full_season"].includes(episode.type)}
             <Spoiler media={episode} {show} type="episode">
-              - {episode.title}
+              {titleSeparator} {episode.title}
             </Spoiler>
           {/if}
         </p>

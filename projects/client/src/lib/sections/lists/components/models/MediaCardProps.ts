@@ -11,6 +11,7 @@ export type MediaItemVariant<T> =
       variant: 'activity';
       date: Date;
       activityType: ActivityType;
+      activityTag?: Snippet;
       subtitle?: string;
     } & MediaInput<T>)
   | ({ variant: 'next'; progress: number; minutesLeft: number } & MediaInput<T>)

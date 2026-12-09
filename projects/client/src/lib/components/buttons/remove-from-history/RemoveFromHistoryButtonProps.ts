@@ -7,5 +7,6 @@ export type RemoveFromHistoryButtonProps = {
   isRemoving: boolean;
   style: ActionStyle;
   size: 'normal' | 'small';
+  tone?: 'default' | 'danger';
   onRemove: (event: MouseEvent) => void;
 } & Omit<ButtonProps, 'children' | 'onclick' | 'label'>;

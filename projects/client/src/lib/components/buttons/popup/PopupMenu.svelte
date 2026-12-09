@@ -8,6 +8,7 @@
   import { scale } from "svelte/transition";
   import type { PopupMenuProps } from "./PopupMenuProps";
   import { closeOnSelect } from "./_internal/closeOnSelect";
+  import { popupMenuHeadingContextAccessors } from "./popupMenuHeadingContextAccessors.ts";
   import { usePopupMenu } from "./_internal/usePopupMenu";
 
   const {
@@ -17,8 +18,12 @@
     icon,
     label,
     title,
+    heading: ownHeading,
     ...props
   }: PopupMenuProps = $props();
+
+  const contextHeading = popupMenuHeadingContextAccessors.find();
+  const heading = $derived(ownHeading ?? contextHeading);
 
   const isMobile = useMedia(WellKnownMediaQuery.mobile);
   const variant = $derived($isMobile ? "drawer" : "portal");
@@ -53,7 +58,13 @@
 
 {#if variant === "drawer"}
   {#if $isOpened}
-    <Drawer onClose={close} {title} size="auto" elevated>
+    <Drawer
+      onClose={close}
+      title={heading ? undefined : title}
+      headerContent={heading}
+      size="auto"
+      elevated
+    >
       <div style="display: contents" use:closeOnSelect={close}>
         <DropdownGroup style="menu">
           {@render items()}
@@ -70,6 +81,11 @@
     >
       <div class="spacer"></div>
       <DropdownGroup style="menu">
+        {#if heading}
+          <li class="trakt-popup-menu-heading">
+            {@render heading()}
+          </li>
+        {/if}
         {@render items()}
       </DropdownGroup>
     </div>
@@ -78,6 +94,10 @@
 
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;
+
+  .trakt-popup-menu-heading {
+    list-style: none;
+  }
 
   $button-size: var(--ni-24);
   $button-padding: var(--ni-4);

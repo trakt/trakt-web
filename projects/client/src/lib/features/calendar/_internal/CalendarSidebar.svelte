@@ -11,7 +11,12 @@
   import { time } from "$lib/utils/timing/time.ts";
   import type { Snippet } from "svelte";
 
-  const { onClose, children }: { onClose: () => void } & {
+  const {
+    onClose,
+    title = m.header_calendar(),
+    children,
+    after,
+  }: { onClose: () => void; title?: string; after?: Snippet } & {
     children: Snippet;
   } = $props();
 
@@ -32,7 +37,7 @@
   {onClose}
   {badge}
   dismissal="manual"
-  title={m.header_calendar()}
+  {title}
   trapSelector=".trakt-filter"
   size="auto"
 >
@@ -79,6 +84,8 @@
         </div>
       </div>
     </section>
+
+    {@render after?.()}
   </div>
 </Drawer>
 

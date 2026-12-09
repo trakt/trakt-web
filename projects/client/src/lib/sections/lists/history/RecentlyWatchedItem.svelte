@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { Snippet } from "svelte";
   import { useLargeScreenCards } from "$lib/features/large-screen-cards/useLargeScreenCards.ts";
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import RateAction from "$lib/sections/media-actions/rating/RateAction.svelte";
@@ -15,12 +16,24 @@
     media: HistoryEntry;
     isActionable?: boolean;
     style?: "summary" | "cover";
+    activityTag?: Snippet;
+    trailing?: Snippet;
+    isLive?: boolean;
+    subtitleFormat?: "default" | "dots";
+    actionEnd?: Snippet;
+    popupActionsOverride?: Snippet;
   };
 
   const {
     media: activity,
     style = "cover",
     isActionable = false,
+    activityTag,
+    trailing,
+    isLive = false,
+    subtitleFormat = "default",
+    actionEnd,
+    popupActionsOverride,
   }: RecentlyWatchedItemProps = $props();
 
   const isLargeScreenCards = useLargeScreenCards();
@@ -55,11 +68,13 @@
 {#snippet popupActions()}
   <RenderFor audience="authenticated">
     {#if activity.type === "episode"}
-      <RemoveFromHistoryAction
-        style="dropdown-item"
-        title={activity.episode.title}
-        entry={activity}
-      />
+      {#if !isLive}
+        <RemoveFromHistoryAction
+          style="dropdown-item"
+          title={activity.episode.title}
+          entry={activity}
+        />
+      {/if}
     {:else}
       <WatchlistAction
         style="dropdown-item"
@@ -67,11 +82,13 @@
         type={activity.movie.type}
         media={activity.movie}
       />
-      <RemoveFromHistoryAction
-        style="dropdown-item"
-        title={activity.movie.title}
-        entry={activity}
-      />
+      {#if !isLive}
+        <RemoveFromHistoryAction
+          style="dropdown-item"
+          title={activity.movie.title}
+          entry={activity}
+        />
+      {/if}
     {/if}
   </RenderFor>
 {/snippet}
@@ -82,25 +99,45 @@
   </RenderFor>
 {/snippet}
 
+{#snippet actionWithEnd()}
+  <div class="recently-watched-action-row">
+    {@render action()}
+    {@render actionEnd?.()}
+  </div>
+{/snippet}
+
 {#if resolvedStyle === "cover"}
+  {@const menu = popupActionsOverride ?? popupActions}
   <ActivityItem
     activityAt={activity.watchedAt}
     {style}
     {activity}
-    popupActions={isActionable ? popupActions : undefined}
-    action={isActionable ? action : undefined}
+    popupActions={isActionable ? menu : undefined}
+    action={trailing ??
+      (isActionable ? (actionEnd ? actionWithEnd : action) : undefined)}
+    {activityTag}
+    {subtitleFormat}
     source="watch-history"
     {activityType}
   />
 {/if}
 
 {#if resolvedStyle === "summary"}
+  {@const menu = popupActionsOverride ?? popupActions}
   <ActivitySummaryCard
     activityAt={activity.watchedAt}
     {activity}
-    popupActions={isActionable ? popupActions : undefined}
+    popupActions={isActionable ? menu : undefined}
     badge={isActionable ? action : undefined}
     source="watch-history"
     {activityType}
   />
 {/if}
+
+<style>
+  .recently-watched-action-row {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-xxs);
+  }
+</style>

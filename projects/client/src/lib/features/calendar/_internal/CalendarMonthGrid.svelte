@@ -21,6 +21,7 @@
     variant = "default",
     isLoading = false,
     isActiveWeekPinned = false,
+    dotVariant = "accent",
     onSelectDay,
   }: {
     allDays: Calendar<T>;
@@ -29,6 +30,7 @@
     variant?: "default" | "mini" | "fill";
     isLoading?: boolean;
     isActiveWeekPinned?: boolean;
+    dotVariant?: "accent" | "activity";
     onSelectDay?: (day: { date: Date; items: T[] }) => void;
   } = $props();
 
@@ -90,7 +92,11 @@
             {:else if cell.items.length > 0 && preview}
               {@render preview(cell.items.slice(0, MAX_PREVIEW_ITEMS))}
             {:else if cell.items.length > 0}
-              <span class="dot"></span>
+              <span
+                class="dot"
+                data-variant={dotVariant}
+                class:is-wide={cell.items.length > 1}
+              ></span>
             {/if}
           </span>
         </button>
@@ -213,6 +219,15 @@
       border-radius: 50%;
 
       background-color: var(--color-calendar-item-indicator);
+
+      &[data-variant="activity"] {
+        background-color: var(--color-calendar-activity-indicator);
+
+        &.is-wide {
+          width: var(--ni-10);
+          border-radius: var(--border-radius-xs);
+        }
+      }
     }
   }
 

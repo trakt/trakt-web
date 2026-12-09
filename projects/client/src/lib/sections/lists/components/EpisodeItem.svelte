@@ -141,7 +141,11 @@
 
 {#snippet activityDateTag()}
   {#if props.variant === "activity"}
-    <ActivityDateTag date={props.date} activityType={props.activityType} />
+    {#if props.activityTag}
+      {@render props.activityTag()}
+    {:else}
+      <ActivityDateTag date={props.date} activityType={props.activityType} />
+    {/if}
   {/if}
 {/snippet}
 
@@ -212,11 +216,15 @@
       {/if}
 
       {#if props.variant === "activity"}
-        <ActivityTag
-          i18n={TagIntlProvider}
-          activityDate={props.date}
-          type="tag"
-        />
+        {#if props.activityTag}
+          {@render props.activityTag()}
+        {:else}
+          <ActivityTag
+            i18n={TagIntlProvider}
+            activityDate={props.date}
+            type="tag"
+          />
+        {/if}
       {/if}
 
       {#if isListItem}

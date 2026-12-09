@@ -1,3 +1,4 @@
+import type { Snippet } from 'svelte';
 import type { ActivityType } from '$lib/models/ActivityType.ts';
 import type { ShowInput } from '$lib/models/MediaInput.ts';
 import type { EpisodeEntry } from '$lib/requests/models/EpisodeEntry.ts';
@@ -25,6 +26,8 @@ export type EpisodeItemVariant =
       episode: EpisodeEntry;
       date: Date;
       activityType: ActivityType;
+      activityTag?: Snippet;
+      subtitleFormat?: 'default' | 'dots';
     }
   | { variant: 'list-item'; episode: EpisodeEntry };
 

@@ -15,6 +15,7 @@ import { FollowingWatchingResponseMock } from '$mocks/data/users/response/Follow
 import { ExtendedUserProfileHarryResponseMock } from '$mocks/data/users/response/ExtendedUserProfileHarryResponseMock.ts';
 import { PersonalListsResponseMock } from '$mocks/data/users/response/PersonalListsResponseMock.ts';
 import { RatedShowsResponseMock } from '$mocks/data/users/response/RatedShowsResponseMock.ts';
+import { HistoryNotesResponseMock } from '$mocks/data/users/response/HistoryNotesResponseMock.ts';
 import { EpisodeActivityHistoryResponseMock } from '../data/users/response/EpisodeActivityHistoryResponseMock.ts';
 import { ExtendedUsersResponseMock } from '../data/users/response/ExtendedUserSettingsResponseMock.ts';
 import { FavoritedMoviesResponseMock } from '../data/users/response/FavoritedMoviesResponseMock.ts';
@@ -319,6 +320,21 @@ export const users = [
     return new HttpResponse(null, { status: 201 });
   }),
   http.delete('http://localhost/users/:id/block', () => {
+    return new HttpResponse(null, { status: 204 });
+  }),
+  http.get('http://localhost/users/me/notes/history', () => {
+    return HttpResponse.json(HistoryNotesResponseMock);
+  }),
+  http.post('http://localhost/notes', () => {
+    return HttpResponse.json(
+      { ...HistoryNotesResponseMock.at(0)?.note, privacy: 'private' },
+      { status: 201 },
+    );
+  }),
+  http.put('http://localhost/notes/:id', () => {
+    return HttpResponse.json(HistoryNotesResponseMock.at(0)?.note);
+  }),
+  http.delete('http://localhost/notes/:id', () => {
     return new HttpResponse(null, { status: 204 });
   }),
   http.put('http://localhost/users/set_cover', () => {

@@ -11,7 +11,7 @@
   type RateActionProps = {
     target: RateNowProps;
     title?: string;
-    style?: "cover" | "summary";
+    style?: "cover" | "summary" | "row";
   };
 
   const { target, title, style = "cover" }: RateActionProps = $props();
@@ -77,6 +77,35 @@
 
   @include icon-button-box(".trakt-rate-action");
   @include icon-button-ghost(".trakt-rate-action", scale(0.92));
+
+  .trakt-rate-action-root[data-style="row"] {
+    justify-content: center;
+    width: var(--ni-64);
+
+    .trakt-rate-action {
+      position: relative;
+      width: var(--ni-36);
+      height: var(--ni-36);
+    }
+
+    .trakt-rate-action.trakt-rate-action :global(svg) {
+      width: var(--ni-20);
+      height: var(--ni-20);
+    }
+
+    .trakt-rate-action :global(.trakt-user-rating) {
+      gap: 0;
+    }
+
+    .trakt-rate-action :global(.trakt-user-rating span) {
+      position: absolute;
+      inset-inline-end: calc(100% - 6 * var(--ni-1));
+
+      font-size: var(--font-size-text-small);
+      font-weight: var(--font-weight-bold, 600);
+      font-variant-numeric: tabular-nums;
+    }
+  }
 
   .trakt-rate-action {
     display: flex;
