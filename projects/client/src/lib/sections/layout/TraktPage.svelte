@@ -78,8 +78,10 @@
     }).href;
   });
 
-  const displayTitle = $derived(`${websiteName}: ${_title || websiteTitle}`);
   const defaultOgTitle = `${websiteName}: ${websiteTitle}`;
+  const displayTitle = $derived(
+    _title ? `${_title} - ${websiteName}` : defaultOgTitle,
+  );
 
   const ogTitle = $derived.by(() => {
     switch (type) {
