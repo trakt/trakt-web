@@ -16,6 +16,8 @@
   import ProfileHeaderDock from "./_internal/ProfileHeaderDock.svelte";
   import ProfileHeaderActions from "./_internal/ProfileHeaderActions.svelte";
   import ProfileHeaderBackdrop from "./_internal/ProfileHeaderBackdrop.svelte";
+  import ProfileStatPager from "./_internal/ProfileStatPager.svelte";
+  import ProfileStatStrip from "./_internal/ProfileStatStrip.svelte";
   import ProfileTierAvatar from "./_internal/ProfileTierAvatar.svelte";
   import ProfileTierTag from "./_internal/ProfileTierTag.svelte";
   import TasteMatch from "./_internal/TasteMatch.svelte";
@@ -46,6 +48,7 @@
   );
 
   const name = $derived(toDisplayableName(profile));
+  const hasStats = $derived(profile.isVip || $isMe === true);
   const isBlocked = $derived($blocked.has(slug));
   const isPending = $derived($followStatus === "pending");
   const hasKicker = $derived(tier != null || !!profile.location);
@@ -196,6 +199,16 @@
       </div>
     </RenderFor>
   </div>
+
+  <!-- Five columns need desktop width; tablets page through them instead. -->
+  <div class="profile-header-stats reveal" style:--reveal-index={4}>
+    <RenderFor audience="all" device={["desktop"]}>
+      <ProfileStatStrip {slug} {hasStats} />
+    </RenderFor>
+    <RenderFor audience="all" device={["mobile", "tablet-sm", "tablet-lg"]}>
+      <ProfileStatPager {slug} {hasStats} />
+    </RenderFor>
+  </div>
 </section>
 
 <style lang="scss">
@@ -243,6 +256,17 @@
 
       text-align: center;
     }
+  }
+
+  // The summary header's rule over its columns: a hairline across the strip,
+  // the column titles 20px under it.
+  .profile-header-stats {
+    padding-block-start: var(--ni-20);
+    border-block-start: var(--ni-1) solid
+      var(
+        --color-hairline,
+        color-mix(in srgb, var(--color-foreground) 7%, transparent)
+      );
   }
 
   .profile-header-identity {

@@ -54,7 +54,12 @@
   </ProfileContainer>
 </RenderForFeature>
 
-<FavoritesList {slug} title={m.list_title_favorites()} mode={$mode} />
+<!-- The new header's New faves column already opens the favorites, so the
+     row is hidden (not removed) while the header is on. -->
+<RenderForFeature flag={FeatureFlag.ProfileHeader} audience="director">
+  {#snippet enabled()}{/snippet}
+  <FavoritesList {slug} title={m.list_title_favorites()} mode={$mode} />
+</RenderForFeature>
 
 {#if $isMe}
   <ScreenTime />

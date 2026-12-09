@@ -18309,6 +18309,31 @@
       "default": "Profile stats",
       "description": "Accessible name for the row of tabs in the profile stats drawer."
     },
+    "button_label_profile_stats_page": {
+      "default": "Show stats page {page}",
+      "description": "Accessible label for a pager dot under the profile stats on phones.",
+      "variables": {
+        "page": {
+          "type": "number"
+        }
+      }
+    },
+    "stat_label_episodes": {
+      "default": "episodes",
+      "description": "Label after a number of episodes in a profile stat row."
+    },
+    "stat_label_movies": {
+      "default": "movies",
+      "description": "Label after a number of movies in a profile stat row."
+    },
+    "stat_label_ratings": {
+      "default": "ratings",
+      "description": "Label after a number of ratings in a profile stat row."
+    },
+    "stat_label_watched": {
+      "default": "watched",
+      "description": "Label after a watch time (for example 14h 10m) in a profile stat row."
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."
