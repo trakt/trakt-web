@@ -13572,6 +13572,54 @@
       "default": "Milestones",
       "description": "Year in Review 2026 report, Extended Cut tiles (VIP only): kicker on the tile that lists the plays that hit round numbers (1st, 100th, 250th...) of the year. Own profile only."
     },
+    "yir_2026_report_fastest_runner": {
+      "default": "Season {season} · {duration}",
+      "description": "Year in Review 2026 report, fastest finish tile: detail under a runner-up show's title. {season} is the season number, {duration} a length such as \"3 days\" or \"6 hours\"."
+    },
+    "yir_2026_report_fastest_line": {
+      "default": "{show}, season {season}: {episodes}",
+      "description": "Year in Review 2026 report, fastest finish tile: line under the big number. {show} is the show title, {season} the season number, {episodes} a count with its unit, for example \"8 episodes\"."
+    },
+    "yir_2026_report_fastest_kicker": {
+      "default": "Fastest finish",
+      "description": "Year in Review 2026 report, tile for the season the user finished quickest this year (own profile only): small label above the title."
+    },
+    "yir_2026_scene_finish_kicker": {
+      "default": "Finish lines",
+      "description": "Year in Review 2026 scene kicker (own profile, VIP only) above the season the user finished fastest and the shows they left part-way."
+    },
+    "yir_2026_report_fastest_title": {
+      "default": "Done and dusted",
+      "description": "Year in Review 2026 report, fastest finish tile: the tile headline."
+    },
+    "yir_2026_scene_finish_title": {
+      "default": "Some you raced, some you left",
+      "description": "Year in Review 2026 finish lines scene headline, shown when it has both the fastest finished season and shows left part-way."
+    },
+    "yir_2026_report_unfinished_title": {
+      "default": "Left halfway",
+      "description": "Year in Review 2026 report, unfinished business tile: the tile headline."
+    },
+    "yir_2026_report_unfinished_kicker": {
+      "default": "Unfinished business",
+      "description": "Year in Review 2026 report, tile listing shows the user stopped watching part-way (own profile only): small label above the title."
+    },
+    "yir_2026_report_unfinished_progress": {
+      "default": "{completed} of {total} episodes watched",
+      "description": "Year in Review 2026 report, unfinished business tile: accessible label of the progress bar. {completed} and {total} are numbers."
+    },
+    "yir_2026_report_unfinished_link": {
+      "default": "Open Up Next",
+      "description": "Year in Review 2026 report, unfinished business tile: link to the Up Next page, a list of shows to continue watching."
+    },
+    "yir_2026_report_unfinished_since": {
+      "default": "Since {date}",
+      "description": "Year in Review 2026 report, unfinished business tile: when the user last watched the show. {date} is a short date such as \"Mar 4\"."
+    },
+    "yir_2026_report_unfinished_next": {
+      "default": "S{season} · E{episode}",
+      "description": "Year in Review 2026 report, unfinished business tile: the next episode waiting to be watched. {season} and {episode} are numbers."
+    },
     "preview_feature_title_vip_veteran": {
       "default": "VIP veteran status",
       "description": "Product feature name for the preview feature that marks members who have kept VIP without a break for years."

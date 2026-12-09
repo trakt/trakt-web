@@ -162,6 +162,7 @@ export const AnalyticsEvent = {
   MonthReviewView: buildEventKey(MONTH_REVIEW_PREFIX, 'view'),
   YearReviewView: buildEventKey(YEAR_REVIEW_PREFIX, 'view'),
   YirGuess: buildEventKey(YIR_ACTION_PREFIX, 'guess'),
+  YirResume: buildEventKey(YIR_ACTION_PREFIX, 'resume'),
 
   BrandingDownload: buildEventKey(BRANDING_PREFIX, 'download'),
 

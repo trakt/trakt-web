@@ -370,6 +370,7 @@ export type AnalyticsEventDataMap = {
   [AnalyticsEvent.MonthReviewView]: ReviewViewType;
   [AnalyticsEvent.YearReviewView]: ReviewViewType;
   [AnalyticsEvent.YirGuess]: { result: 'correct' | 'wrong' };
+  [AnalyticsEvent.YirResume]: { scene: 'unfinished' | 'coming-back' };
   [AnalyticsEvent.RecapOpen]: never;
   [AnalyticsEvent.RecapTab]: RecapTabType;
   [AnalyticsEvent.RecapReveal]: never;
