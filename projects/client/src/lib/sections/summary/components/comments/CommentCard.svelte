@@ -14,6 +14,11 @@
     comment: MediaComment;
     onDrilldown: (comment: ActiveComment) => void;
     header?: Snippet;
+    /**
+     * `quiet` is the review section's card: a faint wash and hairline, with
+     * the actions ruled off from the text.
+     */
+    surface?: "card" | "quiet";
   } & CommentsProps;
 
   const {
@@ -21,11 +26,13 @@
     onDrilldown,
     media,
     header: externalHeader,
+    surface = "card",
     ...typeProps
   }: CommentCardProps = $props();
 </script>
 
 <TextCard
+  {surface}
   --width-card="var(--width-comment-card)"
   --height-card="var(--height-comment-card)"
 >
@@ -46,9 +53,20 @@
   />
 
   {#snippet footer()}
-    <CommentFooter>
-      <ReactAction {comment} />
-      <ViewRepliesAction {comment} {onDrilldown} />
-    </CommentFooter>
+    <div class="trakt-comment-footer" data-surface={surface}>
+      <CommentFooter>
+        <ReactAction {comment} />
+        <ViewRepliesAction {comment} {onDrilldown} />
+      </CommentFooter>
+    </div>
   {/snippet}
 </TextCard>
+
+<style>
+  .trakt-comment-footer[data-surface="quiet"] {
+    margin-inline: var(--ni-neg-20);
+    padding-inline: var(--ni-20);
+    box-shadow: inset 0 var(--ni-1) 0
+      color-mix(in srgb, var(--color-foreground) 6%, transparent);
+  }
+</style>

@@ -6,10 +6,16 @@
     header,
     footer,
     children,
-  }: { header: Snippet; footer?: Snippet } & ChildrenProps = $props();
+    surface = "card",
+  }: {
+    header: Snippet;
+    footer?: Snippet;
+    /** `quiet` swaps the card's fill and shadow for a faint wash and a hairline. */
+    surface?: "card" | "quiet";
+  } & ChildrenProps = $props();
 </script>
 
-<Card>
+<Card variant={surface === "card" ? "opaque" : surface}>
   <div class="trakt-text-card-content" class:has-footer={Boolean(footer)}>
     {@render header()}
     {@render children()}

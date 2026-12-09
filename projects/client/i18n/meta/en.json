@@ -5217,6 +5217,14 @@
       "default": "Recent",
       "description": "Text for the button that allows users to sort reviews by recency. This should be short and ideally one word."
     },
+    "button_label_own_comments": {
+      "default": "Your reviews",
+      "description": "Aria-label for the button that narrows the reviews list to the ones the current user wrote."
+    },
+    "button_text_own_comments": {
+      "default": "Yours",
+      "description": "Text for the button that narrows the reviews list to the ones the current user wrote. Sits beside Popular and Recent, so it should be short and ideally one word."
+    },
     "button_text_set_cover_image": {
       "default": "Set as cover image",
       "description": "Text for the button that sets the background image of a movie, show, or episode as the users cover image. This must be as short as possible."
