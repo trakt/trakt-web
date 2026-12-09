@@ -4,7 +4,7 @@
   import { languageTag } from "$lib/features/i18n/index.ts";
   import { ratio } from "$lib/utils/number/ratio.ts";
   import { time } from "$lib/utils/timing/time.ts";
-  import { STRENGTH_RAMP_COLOR } from "./strengthRampColor.ts";
+  import { STRENGTH_RAMP_COLOR } from "$lib/components/charts/strengthRampColor.ts";
   import { toScreenTimeDuration } from "./utils/toScreenTimeDuration.ts";
   import type { ScreenTimeDailyData } from "./models/ScreenTimeDailyData";
 

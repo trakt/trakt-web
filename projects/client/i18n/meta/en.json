@@ -18143,6 +18143,45 @@
       "default": "Share via...",
       "description": "Text of the share menu option that opens the share options of the device."
     },
+    "label_stats_hours_split_chart": {
+      "default": "Hours watched in episodes and in movies",
+      "description": "Accessible name of the bar splitting lifetime watch time between episodes and movies."
+    },
+    "label_stats_rating_spread_chart": {
+      "default": "Ratings from lowest to highest",
+      "description": "Accessible name of the small bar chart showing how many times each rating was given, in the lifetime stats drawer."
+    },
+    "label_stats_show_progress_chart": {
+      "default": "Shows finished, started and dropped",
+      "description": "Accessible name of the bar splitting a user's tracked shows by progress."
+    },
+    "text_stats_days_of_watching": {
+      "default": "{count} days",
+      "description": "Chip beside the lifetime hours watched: the same watch time expressed in whole days. Keep it short.",
+      "variables": {
+        "count": {
+          "type": "string"
+        }
+      }
+    },
+    "text_stats_finished_share": {
+      "default": "{percent}% finished",
+      "description": "Chip beside a user's lifetime show count: the share of their tracked shows they have finished.",
+      "variables": {
+        "percent": {
+          "type": "string"
+        }
+      }
+    },
+    "text_stats_mostly_rating": {
+      "default": "mostly {rating}",
+      "description": "Note under a user's lifetime ratings count: the rating they give most often, e.g. \"mostly 4 ★\".",
+      "variables": {
+        "rating": {
+          "type": "string"
+        }
+      }
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."

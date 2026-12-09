@@ -2,7 +2,7 @@
   import DistributionBar from "$lib/components/charts/DistributionBar.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
   import { ratio } from "$lib/utils/number/ratio.ts";
-  import { STRENGTH_RAMP_COLOR } from "./strengthRampColor.ts";
+  import { STRENGTH_RAMP_COLOR } from "$lib/components/charts/strengthRampColor.ts";
   import type { PeakHoursData } from "./models/PeakHoursData";
 
   const { data }: { data: PeakHoursData } = $props();
