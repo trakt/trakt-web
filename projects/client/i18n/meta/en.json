@@ -13864,6 +13864,110 @@
       "default": "Across your top-rated titles of the year, you ran {points} hotter than Trakt",
       "description": "Year in Review hot takes: summary line when the owner rates higher on average; points is a number plus unit, e.g. '1.4 points'"
     },
+    "yir_2026_scene_vs_crew_twin_titles_one": {
+      "default": "{count} title in common",
+      "description": "Line on the Taste twin card: exactly one title is in the user's and the team member's most watched lists. {count} is 1."
+    },
+    "yir_2026_scene_vs_crew_kicker": {
+      "default": "You vs the Trakt crew",
+      "description": "Year in Review 2026 scene kicker for the scene that sets the user's year next to the people who build Trakt."
+    },
+    "yir_2026_scene_vs_crew_pick_none": {
+      "default": "not on your list",
+      "description": "Small note on the Crew picks card saying that title is not on the user's own most watched list."
+    },
+    "yir_2026_scene_vs_crew_pick_rank": {
+      "default": "your #{rank}",
+      "description": "Small note on the Crew picks card saying where that title sits on the user's own most watched list. {rank} is a number like 3."
+    },
+    "yir_2026_scene_vs_crew_board_label": {
+      "default": "Hours watched",
+      "description": "Small label above the leaderboard of hours watched on the You vs the Trakt crew scene."
+    },
+    "yir_2026_scene_vs_crew_twin_label": {
+      "default": "Taste twin",
+      "description": "Small label on a card naming the Trakt team member whose most watched titles overlap the most with the user's."
+    },
+    "yir_2026_scene_vs_crew_title_none": {
+      "default": "The crew\nout‑watched you",
+      "description": "Year in Review 2026 scene headline when every Trakt team member shown watched more hours than the user. Keep the line break if your language allows it."
+    },
+    "yir_2026_scene_vs_crew_lead": {
+      "default": "The people who build Trakt, next to you.",
+      "description": "Year in Review 2026 scene line under the headline of the You vs the Trakt crew scene."
+    },
+    "yir_2026_scene_vs_crew_twin_titles_other": {
+      "default": "{count} titles in common",
+      "description": "Line on the Taste twin card: how many titles are in both the user's and the team member's most watched lists. {count} is a number above 1."
+    },
+    "yir_2026_scene_vs_crew_title_some": {
+      "default": "You out‑watched\n{count} of {total} crew",
+      "description": "Year in Review 2026 scene headline when the user watched more hours than some of the Trakt team members shown. {count} is how many they out-watched, {total} how many are shown. Keep the line break if your language allows it."
+    },
+    "yir_2026_scene_vs_crew_picks_label": {
+      "default": "Crew picks",
+      "description": "Small label on a card listing each Trakt team member's most watched title."
+    },
+    "yir_2026_scene_vs_crew_pick_line": {
+      "default": "{name}'s #1: {title}",
+      "description": "Line on the Crew picks card. {name} is a Trakt team member's first name, {title} the show or movie they watched most this year."
+    },
+    "yir_2026_scene_vs_crew_title_all": {
+      "default": "You out‑watched\nthe whole crew",
+      "description": "Year in Review 2026 scene headline when the user watched more hours than every Trakt team member shown. Keep the line break if your language allows it."
+    },
+    "yir_2026_scene_vs_crew_you": {
+      "default": "You",
+      "description": "Name shown on the viewer's own row of the Trakt crew leaderboard."
+    },
+    "yir_2026_scene_vs_vips_metric_hours": {
+      "default": "hours watched",
+      "description": "Name of a metric on the You vs other VIPs scene: total hours the user watched. Lowercase because it is also used inside a sentence; it is shown in capitals as a small label."
+    },
+    "yir_2026_scene_vs_vips_lead": {
+      "default": "for {metric}. Here's the rest of your year next to theirs.",
+      "description": "Year in Review 2026 scene line under the headline. It continues the headline, so it starts in lowercase: \"Top 13% of VIPs for hours watched.\" {metric} is the lowercase name of the metric, e.g. hours watched."
+    },
+    "yir_2026_scene_vs_vips_sample": {
+      "default": "Sample VIP data",
+      "description": "Small outlined label on the You vs other VIPs scene saying the VIP numbers are placeholders, not real figures yet."
+    },
+    "yir_2026_scene_vs_vips_metric_ratings": {
+      "default": "ratings",
+      "description": "Name of a metric on the You vs other VIPs scene: number of ratings the user gave. Lowercase because it is also used inside a sentence."
+    },
+    "yir_2026_scene_vs_vips_title": {
+      "default": "Top {share}% of VIPs",
+      "description": "Year in Review 2026 scene headline (VIP only). {share} is the share of VIPs the user ranks inside for their strongest number, as a whole number without the percent sign, e.g. 13."
+    },
+    "yir_2026_scene_vs_vips_metric_plays": {
+      "default": "plays",
+      "description": "Name of a metric on the You vs other VIPs scene: number of plays. Lowercase because it is also used inside a sentence."
+    },
+    "yir_2026_scene_vs_vips_metric_movies": {
+      "default": "movies watched",
+      "description": "Name of a metric on the You vs other VIPs scene: number of different movies watched. Lowercase because it is also used inside a sentence."
+    },
+    "yir_2026_scene_vs_vips_more_than": {
+      "default": "More than {percent}% of VIPs",
+      "description": "Right-hand line of a row on the You vs other VIPs scene. {percent} is the share of VIPs with a lower number than the user, as a whole number, e.g. 53."
+    },
+    "yir_2026_scene_vs_vips_kicker": {
+      "default": "You vs other VIPs",
+      "description": "Year in Review 2026 scene kicker (VIP only) for the scene that places the user's numbers among all VIP members."
+    },
+    "yir_2026_scene_vs_vips_metric_shows": {
+      "default": "shows watched",
+      "description": "Name of a metric on the You vs other VIPs scene: number of different TV shows watched. Lowercase because it is also used inside a sentence."
+    },
+    "yir_2026_scene_vs_vips_average": {
+      "default": "Typical VIP · {value}",
+      "description": "Label on the middle tick of a bar on the You vs other VIPs scene. {value} is the typical (median) VIP number for that metric, e.g. 300. It is the median, so avoid words that mean average."
+    },
+    "yir_2026_scene_vs_vips_metric_streak": {
+      "default": "longest streak, in days",
+      "description": "Name of a metric on the You vs other VIPs scene: the longest run of days in a row with a play, counted in days. Lowercase because it is also used inside a sentence."
+    },
     "preview_feature_title_vip_veteran": {
       "default": "VIP veteran status",
       "description": "Product feature name for the preview feature that marks members who have kept VIP without a break for years."
