@@ -13620,6 +13620,46 @@
       "default": "S{season} · E{episode}",
       "description": "Year in Review 2026 report, unfinished business tile: the next episode waiting to be watched. {season} and {episode} are numbers."
     },
+    "yir_2026_scene_era_caption_newest": {
+      "default": "{share} of your plays came out in {year}",
+      "description": "Year in Review 2026 era scene lead, used when most plays were of titles released in the newest year on the chart. {share} is a percentage like 71%, {year} a year like 2026."
+    },
+    "yir_2026_report_era_kicker": {
+      "default": "Your era",
+      "description": "Year in Review 2026 report, Extended Cut tiles (VIP only): kicker on the tile showing which decade-ish of releases the user's plays came from."
+    },
+    "yir_2026_scene_era_hint": {
+      "default": "Pick a bar to see what you played from it",
+      "description": "Year in Review 2026 era scene: hint under the chart of plays by release year; each bar opens the titles released in that year or decade."
+    },
+    "yir_2026_report_era_decade": {
+      "default": "{decade}s",
+      "description": "Year in Review 2026 report, Extended Cut tiles (VIP only): decade label on the era chart's axis. {decade} is the first year of the decade, e.g. '1960' gives '1960s'."
+    },
+    "yir_2026_report_era_chart_label": {
+      "default": "Plays by release year",
+      "description": "Year in Review 2026 report, Extended Cut tiles (VIP only): accessible label of the small bar chart of plays per release year."
+    },
+    "yir_2026_scene_era_curve": {
+      "default": "Bar heights are on a curve so small periods still show; the numbers are exact",
+      "description": "Year in Review 2026 era scene: small note under the release year chart explaining the bars are scaled non-linearly so periods with few plays stay visible, while the printed counts are the real numbers."
+    },
+    "yir_2026_scene_era_more": {
+      "default": "+{count} more",
+      "description": "Year in Review 2026 era scene: label after the posters of a year when there are more titles than shown. {count} is a number."
+    },
+    "yir_2026_scene_era_title": {
+      "default": "Your era is {year}",
+      "description": "Year in Review 2026 scene (VIP only): big statement title of the Your era scene. {year} is the median release year of the user's most played titles."
+    },
+    "yir_2026_report_era_caption": {
+      "default": "Half your plays came from titles made in {year} or earlier",
+      "description": "Year in Review 2026 report, Extended Cut tiles (VIP only): line under the era chart. {year} is the median release year."
+    },
+    "yir_2026_report_era_oldest": {
+      "default": "Oldest: {title}, {year}",
+      "description": "Year in Review 2026 report, Extended Cut tiles (VIP only): pill naming the oldest title among the most played. {title} is a title, {year} its release year."
+    },
     "preview_feature_title_vip_veteran": {
       "default": "VIP veteran status",
       "description": "Product feature name for the preview feature that marks members who have kept VIP without a break for years."
