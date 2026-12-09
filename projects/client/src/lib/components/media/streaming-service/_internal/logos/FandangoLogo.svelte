@@ -6,7 +6,7 @@
   xmlns="http://www.w3.org/2000/svg"
   width="171"
   height="44"
-  viewBox="0 0 171 44"
+  viewBox="0 0 172 44"
   fill="none"
 >
   <title>{alt}</title>

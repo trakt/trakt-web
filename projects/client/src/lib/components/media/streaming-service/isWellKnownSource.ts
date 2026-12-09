@@ -1,3 +1,4 @@
+import { APPLE_TV_SOURCES } from './_internal/constants/APPLE_TV_SOURCES.ts';
 import { WELL_KNOWN_SERVICES } from './_internal/constants/index.ts';
 
 /**
@@ -19,7 +20,7 @@ export function matchesServiceSlug(
 }
 
 export function isWellKnownSource(source: string): boolean {
-  return Object.values(WELL_KNOWN_SERVICES).some((serviceKeys) =>
-    matchesServiceSlug(serviceKeys, source),
+  return [...Object.values(WELL_KNOWN_SERVICES), APPLE_TV_SOURCES].some(
+    (serviceKeys) => matchesServiceSlug(serviceKeys, source),
   );
 }

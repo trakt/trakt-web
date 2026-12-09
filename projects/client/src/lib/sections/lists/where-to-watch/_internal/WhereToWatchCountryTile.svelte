@@ -12,7 +12,7 @@
 
 <div class="trakt-where-to-watch-country-tile">
   <WhereToWatchServiceLink {service}>
-    <div class="country-tile-content">
+    <span class="country-tile-content">
       <span class="country-flag">{toCountryFlag(country)}</span>
       <span class="country-name ellipsis">
         {countryName}
@@ -20,7 +20,7 @@
       {#if cost}
         <span class="country-cost tag secondary">{cost}</span>
       {/if}
-    </div>
+    </span>
   </WhereToWatchServiceLink>
 </div>
 
@@ -44,19 +44,14 @@
   .country-tile-content {
     display: flex;
     align-items: center;
-    gap: var(--gap-s);
+    gap: var(--gap-xs);
 
     min-width: 0;
     min-height: var(--ni-40);
     padding-block: var(--ni-8);
-    padding-inline: var(--ni-12);
+    padding-inline: calc(var(--ni-4) * 2);
     box-sizing: border-box;
 
-    background-color: color-mix(
-      in srgb,
-      var(--color-foreground) 8%,
-      transparent
-    );
     border-radius: var(--border-radius-m);
 
     transition: background-color var(--transition-increment) ease-in-out;
@@ -65,7 +60,7 @@
       &:hover {
         background-color: color-mix(
           in srgb,
-          var(--color-foreground) 16%,
+          var(--color-foreground) 5%,
           transparent
         );
       }

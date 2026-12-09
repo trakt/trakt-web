@@ -5,7 +5,7 @@
   type WhereToWatchLogoProps = {
     source: string;
     country?: string;
-    size?: "small" | "default";
+    size?: "small" | "default" | "row";
   };
 
   const { source, country, size = "default" }: WhereToWatchLogoProps = $props();
@@ -70,6 +70,36 @@
     :global(.trakt-streaming-service-logo) {
       width: var(--ni-48);
       height: var(--ni-48);
+    }
+  }
+
+  .trakt-where-to-watch-logo[data-size="row"] {
+    :global(.trakt-streaming-service-logo) {
+      width: var(--ni-56);
+      height: var(--ni-40);
+    }
+
+    :global(.trakt-streaming-service-logo:not(.has-channel-logo) img) {
+      width: auto;
+      height: auto;
+      max-width: var(--ni-56);
+      max-height: var(--ni-24);
+    }
+
+    :global(.trakt-streaming-service-logo:not(.has-channel-logo) svg) {
+      width: var(--ni-56);
+      height: var(--ni-24);
+    }
+
+    /* A service with no logo shows its name: kept inside the logo column. */
+    :global(.trakt-streaming-service-logo > span) {
+      display: block;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: var(--font-size-tag);
+      font-weight: 700;
     }
   }
 </style>

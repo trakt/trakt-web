@@ -1,7 +1,9 @@
 <script lang="ts">
   import { matchesServiceSlug } from "../isWellKnownSource";
+  import { APPLE_TV_SOURCES } from "./constants/APPLE_TV_SOURCES.ts";
   import { WELL_KNOWN_SERVICES } from "./constants";
   import AmazonPrimeVideoLogo from "./logos/AmazonPrimeVideoLogo.svelte";
+  import AppleTvLogo from "./logos/AppleTvLogo.svelte";
   import CrunchyrollLogo from "./logos/CrunchyrollLogo.svelte";
   import DisneyPlusLogo from "./logos/DisneyPlusLogo.svelte";
   import FandangoLogo from "./logos/FandangoLogo.svelte";
@@ -73,4 +75,8 @@
 
 {#if matchesServiceSlug(WELL_KNOWN_SERVICES.plex, source)}
   <PlexLogo alt={displayName} />
+{/if}
+
+{#if matchesServiceSlug(APPLE_TV_SOURCES, source)}
+  <AppleTvLogo alt={displayName} />
 {/if}

@@ -18143,6 +18143,10 @@
       "default": "Share via...",
       "description": "Text of the share menu option that opens the share options of the device."
     },
+    "button_label_where_to_watch_country": {
+      "default": "Choose country",
+      "description": "Aria-label for the country picker at the top of the where-to-watch drawer."
+    },
     "header_reality_real": {
       "default": "What's real",
       "description": "Small caps label in the Insights drawer above the comparison of a story with real events, on the Reality check tab. Sentence case; it is shown in capitals."
@@ -18159,6 +18163,31 @@
       "default": "Pros",
       "description": "Band label over what reviewers praise, in the sentiment drawer."
     },
+    "list_title_streaming_elsewhere": {
+      "default": "Elsewhere",
+      "description": "Title of the where-to-watch drawer group listing streaming services that carry the media in other countries than the one being viewed. Shown in caps as a small section label. Keep it short."
+    },
+    "list_title_streaming_elsewhere_empty": {
+      "default": "Streaming elsewhere",
+      "description": "Title of the where-to-watch drawer group listing streaming services in other countries, used when nothing streams in the viewed country. Shown in caps as a small section label. Keep it short."
+    },
+    "list_title_streaming_rent_or_buy": {
+      "default": "Rent or buy",
+      "description": "Title of the where-to-watch drawer group listing the stores where media can be rented or bought. Shown in caps as a small section label. Keep it short."
+    },
+    "option_text_where_to_watch_all_countries": {
+      "default": "All countries",
+      "description": "Option in the where-to-watch drawer country menu that shows every country at once. Shown in caps in a small pill."
+    },
+    "preview_feature_description_many_faces": {
+      "default": "On the page of an actor who has died, their photo becomes a hand of the characters they played. Tap it to fan out their career.",
+      "description": "Description of the Many Faces preview feature in the preview features list.",
+      "exclude": ["android", "ios"]
+    },
+    "preview_feature_description_people_header_masthead": {
+      "default": "Rebuilds the person page as a magazine cover, with the headshot centre stage and their birth, age, height and socials centred beneath.",
+      "description": "Description for the masthead people header preview feature."
+    },
     "preview_feature_description_poster_gradient_backdrop": {
       "default": "Swaps the artwork behind the masthead's poster for a gradient drawn from the poster's own two dominant colours - and behind a person, from the poster of the title they are best known for - so the band always matches what stands in front of it.",
       "description": "Description for the poster-colour backdrop preview feature."
@@ -18171,6 +18200,15 @@
       "default": "Rebuilds the movie and show header as a magazine cover, with a backdrop band and centred title over a strip of credits, scores and listings.",
       "description": "Description for the masthead summary header preview feature."
     },
+    "preview_feature_title_many_faces": {
+      "default": "The Many Faces",
+      "description": "Name of a preview feature: on the page of an actor who has died, their photo becomes a hand of the characters they played.",
+      "exclude": ["android", "ios"]
+    },
+    "preview_feature_title_people_header_masthead": {
+      "default": "Masthead person header",
+      "description": "Product feature name for the masthead people header preview feature."
+    },
     "preview_feature_title_poster_gradient_backdrop": {
       "default": "Poster-colour backdrop",
       "description": "Product feature name for the preview that paints the masthead summary header's backdrop from the poster's colours instead of the artwork."
@@ -18182,6 +18220,40 @@
     "preview_feature_title_summary_header_masthead": {
       "default": "Masthead header",
       "description": "Product feature name for the masthead summary header preview feature."
+    },
+    "tag_text_watch_slot_in_theaters": {
+      "default": "In theaters",
+      "description": "Where-to-watch slot in the Summary header action tray, shown when nothing streams in the viewer's country. Small caps label above the date for a film that is playing in cinemas. Keep it short.",
+      "exclude": ["android", "ios"]
+    },
+    "tag_text_watch_slot_not_in_country": {
+      "default": "Not in {country}",
+      "description": "Where-to-watch slot in the Summary header action tray, shown when nothing streams in the viewer's country. Small caps label naming the viewer's country where the title does not stream.",
+      "variables": {
+        "country": {
+          "type": "string"
+        }
+      },
+      "exclude": ["android", "ios"]
+    },
+    "tag_text_watch_slot_not_streaming": {
+      "default": "Not streaming",
+      "description": "Where-to-watch slot in the Summary header action tray, shown when nothing streams in the viewer's country. Small caps label when the title streams nowhere. Keep it short.",
+      "exclude": ["android", "ios"]
+    },
+    "tag_text_watch_slot_premieres": {
+      "default": "Premieres",
+      "description": "Where-to-watch slot in the Summary header action tray, shown when nothing streams in the viewer's country. Small caps label above the premiere date of a TV show that has not aired yet. Keep it short.",
+      "exclude": ["android", "ios"]
+    },
+    "tag_text_watch_slot_releases": {
+      "default": "Releases",
+      "description": "Where-to-watch slot in the Summary header action tray, shown when nothing streams in the viewer's country. Small caps label above the release date of a film that is not out yet. Keep it short.",
+      "exclude": ["android", "ios"]
+    },
+    "text_included": {
+      "default": "included",
+      "description": "Qualifier after a streaming offer, meaning the title is part of the subscription at no extra cost. Shown as 'Stream · included'."
     },
     "text_insight_arrives_after_release": {
       "default": "Sentiment and Reality check after release",
@@ -18207,6 +18279,10 @@
       "default": "Sentiment",
       "description": "Quiet line under the sentiment verdict (e.g. MIXED) in the phone Summary header's Insights row, beside its ring. Names where the verdict comes from. Keep it short.",
       "exclude": ["android", "ios"]
+    },
+    "text_not_available_to_stream": {
+      "default": "Not available to stream",
+      "description": "Empty state shown in the summary header when no streaming provider carries the title in the user's region."
     },
     "text_reality_scale_faithful": {
       "default": "Accurate",
@@ -18397,6 +18473,229 @@
     "text_signal_sentiment_analysis": {
       "default": "Sentiment analysis",
       "description": "Quiet line under the community verdict on an Insights tile: the verdict comes from an analysis of viewers' reviews."
+    },
+    "text_streaming_plan_count": {
+      "default": "{count} plans",
+      "description": "In the summary header's where-to-watch list, when one service offers the title on several plans (for example with and without ads). Always 2 or more.",
+      "variables": {
+        "count": {
+          "description": "Number of plans, 2 or more."
+        }
+      }
+    },
+    "text_watch_slot_anywhere_yet": {
+      "default": "Anywhere yet",
+      "description": "Where-to-watch slot in the Summary header action tray, shown when nothing streams in the viewer's country. Value line under 'Not streaming', read together: 'Not streaming - anywhere yet'.",
+      "exclude": ["android", "ios"]
+    },
+    "text_watch_slot_anywhere_yet_inline": {
+      "default": "anywhere yet",
+      "description": "Where-to-watch slot in the Summary header action tray, shown when nothing streams in the viewer's country. Quiet text after 'Not streaming' on the one-line phone pill; starts lowercase mid-line.",
+      "exclude": ["android", "ios"]
+    },
+    "text_watch_slot_countries_one": {
+      "default": "{count} country",
+      "description": "Where-to-watch slot in the Summary header action tray, shown when nothing streams in the viewer's country. Value line counting the other countries where the title streams (singular).",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      },
+      "exclude": ["android", "ios"]
+    },
+    "text_watch_slot_countries_other": {
+      "default": "{count} countries",
+      "description": "Where-to-watch slot in the Summary header action tray, shown when nothing streams in the viewer's country. Value line counting the other countries where the title streams (plural).",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      },
+      "exclude": ["android", "ios"]
+    },
+    "text_watch_slot_digital_date": {
+      "default": "Digital {date}",
+      "description": "Where-to-watch slot in the Summary header action tray, shown when nothing streams in the viewer's country. Value line saying when a film in cinemas arrives digitally; date is a short month and day.",
+      "variables": {
+        "date": {
+          "type": "string"
+        }
+      },
+      "exclude": ["android", "ios"]
+    },
+    "text_watch_slot_digital_date_inline": {
+      "default": "digital {date}",
+      "description": "Where-to-watch slot in the Summary header action tray, shown when nothing streams in the viewer's country. Quiet text after 'In theaters' on the one-line phone pill; starts lowercase mid-line. Date is a short month and day.",
+      "variables": {
+        "date": {
+          "type": "string"
+        }
+      },
+      "exclude": ["android", "ios"]
+    },
+    "text_watch_slot_since_date": {
+      "default": "Since {date}",
+      "description": "Where-to-watch slot in the Summary header action tray, shown when nothing streams in the viewer's country. Value line saying when a film opened in cinemas; date is a short month and day, e.g. Nov 6.",
+      "variables": {
+        "date": {
+          "type": "string"
+        }
+      },
+      "exclude": ["android", "ios"]
+    },
+    "text_watch_slot_since_date_inline": {
+      "default": "since {date}",
+      "description": "Where-to-watch slot in the Summary header action tray, shown when nothing streams in the viewer's country. Quiet text after 'In theaters' on the one-line phone pill; starts lowercase mid-line. Date is a short month and day.",
+      "variables": {
+        "date": {
+          "type": "string"
+        }
+      },
+      "exclude": ["android", "ios"]
+    },
+    "text_watch_slot_streams_in_countries_one": {
+      "default": "streams in {count} country",
+      "description": "Where-to-watch slot in the Summary header action tray, shown when nothing streams in the viewer's country. Quiet text after 'Not in <country>' on the one-line phone pill (singular); starts lowercase mid-line.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      },
+      "exclude": ["android", "ios"]
+    },
+    "text_watch_slot_streams_in_countries_other": {
+      "default": "streams in {count} countries",
+      "description": "Where-to-watch slot in the Summary header action tray, shown when nothing streams in the viewer's country. Quiet text after 'Not in <country>' on the one-line phone pill (plural); starts lowercase mid-line.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      },
+      "exclude": ["android", "ios"]
+    },
+    "text_watch_slot_tooltip_digital": {
+      "default": "In theaters in {country}, on digital {date}",
+      "description": "Where-to-watch slot in the Summary header action tray, shown when nothing streams in the viewer's country. Tooltip for a film in cinemas that has a known digital date; date is a short month and day.",
+      "variables": {
+        "country": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        }
+      },
+      "exclude": ["android", "ios"]
+    },
+    "text_watch_slot_tooltip_elsewhere_one": {
+      "default": "Not streaming in {country}, but streams in {count} other country",
+      "description": "Where-to-watch slot in the Summary header action tray, shown when nothing streams in the viewer's country. Tooltip (singular) when the title streams only in another country.",
+      "variables": {
+        "country": {
+          "type": "string"
+        },
+        "count": {
+          "type": "number"
+        }
+      },
+      "exclude": ["android", "ios"]
+    },
+    "text_watch_slot_tooltip_elsewhere_other": {
+      "default": "Not streaming in {country}, but streams in {count} other countries",
+      "description": "Where-to-watch slot in the Summary header action tray, shown when nothing streams in the viewer's country. Tooltip (plural) when the title streams only in other countries.",
+      "variables": {
+        "country": {
+          "type": "string"
+        },
+        "count": {
+          "type": "number"
+        }
+      },
+      "exclude": ["android", "ios"]
+    },
+    "text_watch_slot_tooltip_none": {
+      "default": "Not streaming anywhere yet",
+      "description": "Where-to-watch slot in the Summary header action tray, shown when nothing streams in the viewer's country. Tooltip when the title streams in no country.",
+      "exclude": ["android", "ios"]
+    },
+    "text_watch_slot_tooltip_premieres": {
+      "default": "Premieres {date}",
+      "description": "Where-to-watch slot in the Summary header action tray, shown when nothing streams in the viewer's country. Tooltip for a TV show that has not aired yet; date is a short month and day, with the year when it is not this year.",
+      "variables": {
+        "date": {
+          "type": "string"
+        }
+      },
+      "exclude": ["android", "ios"]
+    },
+    "text_watch_slot_tooltip_released": {
+      "default": "In theaters since {date}",
+      "description": "Where-to-watch slot in the Summary header action tray, shown when nothing streams in the viewer's country. Tooltip for a film that came out recently and streams nowhere yet, so it is most likely still in cinemas; no country is named because the date is the film's worldwide release. Date is a short month and day.",
+      "variables": {
+        "date": {
+          "type": "string"
+        }
+      },
+      "exclude": ["android", "ios"]
+    },
+    "text_watch_slot_tooltip_releases": {
+      "default": "Releases {date}",
+      "description": "Where-to-watch slot in the Summary header action tray, shown when nothing streams in the viewer's country. Tooltip for a film that is not out yet; date is a short month and day, with the year when it is not this year.",
+      "variables": {
+        "date": {
+          "type": "string"
+        }
+      },
+      "exclude": ["android", "ios"]
+    },
+    "text_watch_slot_tooltip_since": {
+      "default": "In theaters in {country} since {date}",
+      "description": "Where-to-watch slot in the Summary header action tray, shown when nothing streams in the viewer's country. Tooltip for a film that opened in cinemas in the viewer's country; date is a short month and day.",
+      "variables": {
+        "country": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        }
+      },
+      "exclude": ["android", "ios"]
+    },
+    "text_watch_slot_tooltip_soon": {
+      "default": "In theaters in {country} on {date}",
+      "description": "Where-to-watch slot in the Summary header action tray, shown when nothing streams in the viewer's country. Tooltip for a film opening in cinemas in the viewer's country soon; date is a short month and day.",
+      "variables": {
+        "country": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        }
+      },
+      "exclude": ["android", "ios"]
+    },
+    "text_where_to_watch_not_streaming_in": {
+      "default": "Not streaming in {country}",
+      "description": "Status line in the where-to-watch drawer shown when the media does not stream in the viewed country. {country} is the country name."
+    },
+    "text_where_to_watch_show_all": {
+      "default": "Show all {count}",
+      "description": "Text of the row that reveals the remaining streaming services in the where-to-watch drawer. {count} is the total number of services."
+    },
+    "text_where_to_watch_stores_elsewhere": {
+      "default": "Rent or buy elsewhere",
+      "description": "Name of the expandable row in the where-to-watch drawer that groups stores in other countries where the media can be rented or bought."
+    },
+    "text_where_to_watch_stores_summary": {
+      "default": "{count} stores · {names}",
+      "description": "Summary line under the rent or buy elsewhere row in the where-to-watch drawer. {count} is the number of stores and {names} is a comma separated list of the first few store names."
+    },
+    "text_where_to_watch_via": {
+      "default": "via {channel}",
+      "description": "Short note in the where-to-watch drawer that tells two services with the same name apart. {channel} is the channel brand the service is sold through, e.g. Prime Video."
+    },
+    "text_where_to_watch_with_ads": {
+      "default": "With ads",
+      "description": "Short note in the where-to-watch drawer that tells two services with the same name apart, marking the version that is supported by advertising."
     },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",

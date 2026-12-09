@@ -2,11 +2,15 @@
   import SearchIcon from "$lib/components/icons/SearchIcon.svelte";
   import type { DrawerSearchInputProps } from "./DrawerSearchInputProps";
 
-  let { value = $bindable(""), label, placeholder }: DrawerSearchInputProps =
-    $props();
+  let {
+    value = $bindable(""),
+    label,
+    placeholder,
+    variant = "default",
+  }: DrawerSearchInputProps = $props();
 </script>
 
-<label class="trakt-drawer-search-input">
+<label class="trakt-drawer-search-input" data-variant={variant}>
   <SearchIcon />
   <input
     bind:value
@@ -50,6 +54,30 @@
       min-width: 0;
       width: 100%;
       height: 100%;
+    }
+  }
+
+  .trakt-drawer-search-input[data-variant="glass"] {
+    gap: var(--ni-10);
+    min-height: var(--ni-44);
+
+    border-radius: var(--border-radius-pill);
+    background: color-mix(in srgb, var(--color-foreground) 3%, transparent);
+    outline: none;
+    box-shadow: inset 0 0 0 var(--border-thickness-xxs)
+      color-mix(in srgb, var(--color-foreground) 8%, transparent);
+
+    transition: box-shadow var(--transition-increment) ease-in-out;
+
+    &:focus-within {
+      outline: none;
+      box-shadow: inset 0 0 0 var(--border-thickness-xs)
+        var(--color-input-focus);
+    }
+
+    :global(svg) {
+      width: var(--ni-16);
+      height: var(--ni-16);
     }
   }
 </style>
