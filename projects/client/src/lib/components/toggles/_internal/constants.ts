@@ -8,6 +8,7 @@ import type { ToggleOption } from '../ToggleOption.ts';
 
 export type TogglerId =
   | 'social'
+  | 'socialHub'
   | 'discover'
   | 'comment'
   | 'trivia'
@@ -21,6 +22,7 @@ export type TogglerId =
 
 type DiscoverToggleType = DiscoverMode;
 type SocialToggleType = 'following' | 'followers' | 'requests';
+type SocialHubToggleType = 'friends' | 'titles';
 type CommentToggleType = CommentSortType;
 type TriviaToggleType = 'spoilers' | 'no-spoilers';
 type ProgressToggleType = 'in-progress' | 'dropped' | 'completed' | 'ended';
@@ -39,6 +41,7 @@ type Toggler<T, K> = {
 
 export type TogglerValueMap = {
   social: SocialToggleType;
+  socialHub: SocialHubToggleType;
   discover: DiscoverToggleType;
   comment: CommentToggleType;
   trivia: TriviaToggleType;
@@ -52,6 +55,23 @@ export type TogglerValueMap = {
 };
 
 type ToggleDefinition<K extends TogglerId> = Toggler<K, TogglerValueMap[K]>;
+
+const socialHub: ToggleDefinition<'socialHub'> = {
+  id: 'socialHub',
+  default: 'friends',
+  options: [
+    {
+      value: 'friends',
+      text: m.tab_text_social_friends,
+      label: m.button_label_social_hub_friends,
+    },
+    {
+      value: 'titles',
+      text: m.tab_text_social_titles,
+      label: m.button_label_social_hub_titles,
+    },
+  ],
+};
 
 const social: ToggleDefinition<'social'> = {
   id: 'social',
@@ -279,6 +299,7 @@ export const TOGGLERS: {
   [K in TogglerId]: Toggler<K, TogglerValueMap[K]>;
 } = {
   social,
+  socialHub,
   discover,
   comment,
   trivia,

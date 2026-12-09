@@ -8,7 +8,7 @@
   import { toHumanTimeSince } from "$lib/utils/formatting/date/toHumanTimeSince";
   import { toShareUrl } from "$lib/utils/url/toShareUrl";
   import ShareTargetCover from "./ShareTargetCover.svelte";
-  import { toShareTargetView } from "./toShareTargetView";
+  import { toShareTargetView } from "$lib/sections/social/toShareTargetView";
   import { toShareTitleLine } from "./toShareTitleLine";
 
   const MAX_AVATARS = 4;

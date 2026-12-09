@@ -3792,6 +3792,18 @@
       "default": "Social",
       "description": "Title for lists containing the profiles the user follows or profiles that follow the user. This title should be as short and concise as possible."
     },
+    "button_label_social_hub_friends": {
+      "default": "Friends",
+      "description": "Aria-label for the button that toggles the profile Social Hub list to show the friends titles are shared with."
+    },
+    "button_label_social_hub_titles": {
+      "default": "Titles",
+      "description": "Aria-label for the button that toggles the profile Social Hub list to show every title shared between friends."
+    },
+    "list_title_social_hub": {
+      "default": "Social Hub",
+      "description": "Title for the profile list of friends the user exchanges title shares with in the Social hub. This title should be as short and concise as possible."
+    },
     "list_placeholder_followers": {
       "default": "There is no one here (yet).",
       "description": "Placeholder text shown when there are no followers for a profile."
