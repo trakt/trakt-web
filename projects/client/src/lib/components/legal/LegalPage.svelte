@@ -7,7 +7,7 @@
 
 <div class="trakt-legal-page">
   <header class="legal-header">
-    <h1>{title}</h1>
+    <h1 class="title-document">{title}</h1>
     <p class="last-updated">
       Last Updated &mdash; <strong>{lastUpdated}</strong>
     </p>

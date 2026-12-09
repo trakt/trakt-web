@@ -171,7 +171,7 @@
     }
 
     background: var(--color-reaction-distribution-background);
-    border-radius: var(--border-radius-xxl);
+    border-radius: var(--border-radius-xl);
   }
 
   .picker-toggle :global(.trakt-action-button) {

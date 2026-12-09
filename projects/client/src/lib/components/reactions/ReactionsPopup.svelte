@@ -90,7 +90,7 @@
     display: flex;
     flex-direction: column;
 
-    @include floating-surface($radius: var(--border-radius-xxl));
+    @include floating-surface($radius: var(--border-radius-xl));
   }
 
   .reactions-popup-content {

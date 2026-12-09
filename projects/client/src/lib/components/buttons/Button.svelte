@@ -16,8 +16,10 @@
     children,
     variant = "primary",
     style = "flat",
+    shape = "rounded",
     color = "custom",
     icon,
+    iconPlacement = "end",
     subtitle,
     size,
     text = "capitalize",
@@ -44,7 +46,11 @@
   const { isActive } = $derived(useActiveLink($originalHref));
 
   const hasIcon = $derived(icon != null);
-  const alignment = $derived(hasIcon ? "default" : "centered");
+  // A trailing icon pushes away from the label; a leading one belongs beside
+  // it, so only the trailing case spreads the row.
+  const alignment = $derived(
+    hasIcon && iconPlacement === "end" ? "default" : "centered",
+  );
 
   const classList = $derived(
     [
@@ -71,6 +77,8 @@
       "data-variant": variant,
       "data-alignment": alignment,
       "data-style": style,
+      "data-shape": shape,
+      "data-icon-placement": hasIcon ? iconPlacement : undefined,
       "data-color": color,
       "data-size": resolvedSize,
       "data-dpad-navigation": navigationType,
@@ -84,7 +92,18 @@
   });
 </script>
 
+{#snippet buttonIcon()}
+  {#if icon}
+    <div class="button-icon">
+      {@render icon()}
+    </div>
+  {/if}
+{/snippet}
+
 {#snippet contents()}
+  {#if iconPlacement === "start"}
+    {@render buttonIcon()}
+  {/if}
   <div class="button-label">
     <p
       class="ellipsis bold"
@@ -100,10 +119,8 @@
       <p class="button-subtitle">{@render subtitle()}</p>
     {/if}
   </div>
-  {#if icon}
-    <div class="button-icon">
-      {@render icon()}
-    </div>
+  {#if iconPlacement === "end"}
+    {@render buttonIcon()}
   {/if}
 {/snippet}
 
@@ -127,14 +144,14 @@
     }
 
     @include for-mouse {
-      // `ghost` and `outline` manage their own hover/focus and rely on the
-      // colour tokens staying put (outline's stroke falls back to
-      // --color-background-button), so exclude them from the fg/bg inversion.
+      // `ghost`, `outline`, `tint` and `quiet` manage their own hover/focus and
+      // rely on the colour tokens staying put (their strokes and fills fall
+      // back to --color-background-button), so exclude them from the inversion.
       :global(
-          #{$base}[data-color=#{$color}][data-variant=#{$variant}]:not([data-style=ghost]):not([data-style=outline]):hover
+          #{$base}[data-color=#{$color}][data-variant=#{$variant}]:not([data-style=ghost]):not([data-style=outline]):not([data-style=tint]):not([data-style=quiet]):hover
         ),
       :global(
-          #{$base}[data-color=#{$color}][data-variant=#{$variant}]:not([data-style=ghost]):not([data-style=outline]):focus-visible
+          #{$base}[data-color=#{$color}][data-variant=#{$variant}]:not([data-style=ghost]):not([data-style=outline]):not([data-style=tint]):not([data-style=quiet]):focus-visible
         ) {
         --color-foreground-button: #{$bg};
         --color-background-button: #{$fg};
@@ -265,12 +282,46 @@
     box-sizing: border-box;
   }
 
+  // Beside a section label: the height and caps of the section's filter pills.
+  :global(#{$b}[data-size=pill]) {
+    --button-height: calc(var(--ni-24) + var(--ni-2));
+    padding: 0 var(--ni-12);
+    gap: var(--ni-6);
+    min-width: 0;
+  }
+
+  :global(#{$b}[data-size=pill] .button-label p) {
+    @include label;
+    line-height: 1;
+  }
+
+  :global(#{$b}[data-size=pill] .button-icon svg) {
+    width: var(--ni-14);
+    height: var(--ni-14);
+  }
+
+  // `--button-height-custom` lets one placement set its own height (say a
+  // dense list row) without a new size; the size's height stays the default.
   :global(#{$b}),
   :global(#{$b}::before),
   :global(#{$b}:active[disabled]) {
-    height: var(--button-height);
+    height: var(--button-height-custom, var(--button-height));
     box-sizing: border-box;
     border-radius: var(--border-radius-pill);
+  }
+
+  // A leading icon reads as part of the label rather than a separate control,
+  // so it sits closer than the trailing default.
+  :global(#{$b}[data-icon-placement=start]) {
+    gap: var(--gap-s);
+  }
+
+  // Fully rounded ends. Half the button's own height, so every size lands on a
+  // true pill instead of an approximated large radius.
+  :global(#{$b}[data-shape=pill]),
+  :global(#{$b}[data-shape=pill]::before),
+  :global(#{$b}[data-shape=pill]:active[disabled]) {
+    border-radius: calc(var(--button-height-custom, var(--button-height)) / 2);
   }
 
   :global(#{$b}::before) {
@@ -430,13 +481,19 @@
   // The stroke defaults to the button's own colour token; text defaults to the
   // page foreground (like `ghost`) so it stays legible on any surface. Both can
   // be overridden per-instance via `--color-outline-stroke` / `--color-outline-text`.
+  // `--outline-tint` washes the fill with that share of the stroke, for an
+  // outline that reads as "on" (an active or selected state).
   :global(#{$b}[data-style=outline]) {
     --color-button-stroke: var(
       --color-outline-stroke,
       var(--color-background-button)
     );
 
-    background: transparent;
+    background: color-mix(
+      in srgb,
+      var(--color-button-stroke) var(--outline-tint, 0%),
+      transparent
+    );
     color: var(--color-outline-text, var(--color-foreground));
     box-shadow: inset 0 0 0 var(--border-thickness-xxs)
       var(--color-button-stroke);
@@ -462,12 +519,93 @@
   }
 
   @include for-mouse {
+    // Hover deepens whatever tint the outline already wears.
     :global(#{$b}[data-style=outline]:hover#{$on}) {
-      background: color-mix(in srgb, var(--color-button-stroke) 18%, transparent);
+      background: color-mix(
+        in srgb,
+        var(--color-button-stroke) calc(var(--outline-tint, 0%) + 18%),
+        transparent
+      );
     }
   }
 
   :global(#{$b}[data-style=outline]:active#{$on}) {
+    transform: scale(calc(var(--scale-factor-button) * 0.97));
+  }
+
+  // Overlay action pill: a coloured stroke over a faint fill of the same hue.
+  // The fill reads the button's own colour; stroke and label read the
+  // per-colour tint tokens from modes.scss, falling back to the button colour.
+  :global(#{$b}[data-style=tint]) {
+    --color-button-stroke: var(
+      --color-tint-stroke,
+      var(--color-background-button)
+    );
+
+    background: color-mix(
+      in srgb,
+      var(--color-background-button) var(--tint-fill-rest),
+      transparent
+    );
+    color: var(--color-tint-foreground, var(--color-foreground));
+    box-shadow: inset 0 0 0 var(--border-thickness-xxs)
+      var(--color-button-stroke);
+  }
+
+  :global(#{$b}[data-style=tint][data-color=purple]) {
+    --color-tint-stroke: var(--color-tint-stroke-purple);
+    --color-tint-foreground: var(--color-tint-foreground-purple);
+  }
+
+  :global(#{$b}[data-style=tint][data-color=red]) {
+    --color-tint-stroke: var(--color-tint-stroke-red);
+    --color-tint-foreground: var(--color-tint-foreground-red);
+  }
+
+  :global(#{$b}[data-style=tint][disabled]),
+  :global(#{$b}[data-style=tint][aria-disabled=true]) {
+    --color-button-stroke: var(--color-surface-button-disabled);
+
+    background: transparent;
+    color: var(--color-foreground-button-disabled);
+  }
+
+  // The way out of an overlay: no stroke, no fill, a quiet label that steps up
+  // to the foreground on hover.
+  :global(#{$b}[data-style=quiet]) {
+    background: transparent;
+    color: var(--color-quiet-foreground, var(--color-text-secondary));
+  }
+
+  :global(#{$b}[data-style=quiet][disabled]),
+  :global(#{$b}[data-style=quiet][aria-disabled=true]) {
+    background: transparent;
+  }
+
+  // The flat ring takes the button's foreground, which is near-white on light;
+  // these two ring in their own label colour so focus stays visible.
+  :global(#{$b}[data-style=tint]:focus-visible),
+  :global(#{$b}[data-style=quiet]:focus-visible) {
+    outline-color: currentColor;
+  }
+
+  @include for-mouse {
+    :global(#{$b}[data-style=tint]:hover#{$on}) {
+      background: color-mix(
+        in srgb,
+        var(--color-background-button) var(--tint-fill-hover),
+        transparent
+      );
+    }
+
+    :global(#{$b}[data-style=quiet]:hover#{$on}) {
+      background: color-mix(in srgb, var(--color-foreground) 6%, transparent);
+      color: var(--color-foreground);
+    }
+  }
+
+  :global(#{$b}[data-style=tint]:active#{$on}),
+  :global(#{$b}[data-style=quiet]:active#{$on}) {
     transform: scale(calc(var(--scale-factor-button) * 0.97));
   }
 </style>

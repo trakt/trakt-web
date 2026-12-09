@@ -13,21 +13,28 @@
     caption,
     ariaLabel,
     badge,
+    indicator,
+    color = "default",
     icon,
     href,
     onclick,
     noscroll,
     replacestate,
+    surface = "filled",
   }: AvatarPillProps = $props();
 
   const hasAvatars = $derived(avatars.length > 0);
   const hasCaption = $derived(caption != null);
+  const isStatic = $derived(onclick == null && href == null);
 </script>
 
 {#snippet pill()}
   <span
     class="trakt-avatar-pill"
+    data-color={color}
     class:has-avatars={hasAvatars}
+    data-surface={surface}
+    class:is-static={isStatic}
     style:--pill-avatar-count={avatars.length}
     style:--pill-mobile-avatar-limit={MOBILE_AVATAR_LIMIT}
   >
@@ -59,15 +66,16 @@
       class:is-text-only={countLabel == null}
       class:has-caption={hasCaption}
     >
+      {#if indicator}
+        <span class="pill-indicator" aria-hidden="true">
+          {@render indicator()}
+        </span>
+      {/if}
       {#if countLabel != null}
         <span class="pill-count bold">{countLabel}</span>
       {/if}
       <span class="pill-lines">
-        <span
-          class="pill-text"
-          class:tag={hasCaption}
-          class:bold={hasCaption}
-        >
+        <span class="pill-text" class:tag={hasCaption} class:bold={hasCaption}>
           {label}
         </span>
         {#if hasCaption}
@@ -76,13 +84,17 @@
       </span>
     </span>
 
-    <span class="pill-caret" aria-hidden="true">
-      <CaretRightIcon />
-    </span>
+    {#if !isStatic}
+      <span class="pill-caret" aria-hidden="true">
+        <CaretRightIcon />
+      </span>
+    {/if}
   </span>
 {/snippet}
 
-{#if onclick != null}
+{#if isStatic}
+  {@render pill()}
+{:else if onclick != null}
   <button
     type="button"
     class="trakt-avatar-pill-button"
@@ -141,6 +153,7 @@
 
     transition:
       transform var(--transition-increment) ease-out,
+      background-color var(--transition-increment) ease-in-out,
       border-color var(--transition-increment) ease-out;
 
     &:active {
@@ -149,6 +162,51 @@
 
     &.has-avatars {
       padding-inline-start: var(--ni-3);
+    }
+
+    &.is-static {
+      cursor: default;
+
+      &:active {
+        transform: none;
+      }
+    }
+
+    &[data-color="red"] {
+      background: color-mix(
+        in srgb,
+        var(--color-background-red) 18%,
+        transparent
+      );
+      border-color: color-mix(
+        in srgb,
+        var(--color-background-red) 45%,
+        transparent
+      );
+
+      @include for-mouse {
+        &:not(.is-static):hover {
+          background: color-mix(
+            in srgb,
+            var(--color-background-red) 28%,
+            transparent
+          );
+        }
+      }
+    }
+  }
+
+  /* Bare at rest, lit on hover. The rim stays, transparent, so the pill keeps
+     the exact box it always had. Mouse only: on touch a wash that appears
+     mid-tap reads as the control having been selected. */
+  .trakt-avatar-pill[data-surface="hover"] {
+    background: none;
+    border-color: transparent;
+
+    @include for-mouse {
+      &:hover {
+        background: color-mix(in srgb, var(--color-foreground) 10%, transparent);
+      }
     }
   }
 
@@ -225,8 +283,7 @@
 
     .pill-stack {
       mask: radial-gradient(
-        circle at
-          calc(50% + var(--rtl-sign) * (50% - var(--pill-badge-center)))
+        circle at calc(50% + var(--rtl-sign) * (50% - var(--pill-badge-center)))
           calc(100% - var(--pill-badge-center)),
         transparent var(--pill-badge-cutout),
         black calc(var(--pill-badge-cutout) + var(--ni-1) / 2)
@@ -295,6 +352,17 @@
     line-height: 1.2;
   }
 
+  .pill-indicator {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    padding-inline-end: var(--ni-2);
+  }
+
+  .trakt-avatar-pill:not(.has-avatars) .pill-indicator {
+    padding-inline-start: var(--ni-4);
+  }
+
   .pill-count {
     flex: 0 0 auto;
     font-variant-numeric: tabular-nums;
@@ -309,9 +377,7 @@
     margin-inline-start: calc(-1 * var(--ni-4));
     opacity: 0.55;
 
-    transition:
-      transform var(--transition-increment) ease-out,
-      opacity var(--transition-increment) ease-out;
+    transition: opacity var(--transition-increment) ease-out;
 
     :global(svg) {
       width: var(--ni-14);
@@ -321,6 +387,5 @@
 
   .trakt-avatar-pill:hover .pill-caret {
     opacity: 0.9;
-    transform: translateX(calc(var(--rtl-sign) * var(--ni-2)));
   }
 </style>

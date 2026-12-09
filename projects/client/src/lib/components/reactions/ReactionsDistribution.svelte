@@ -93,7 +93,7 @@
     gap: var(--gap-s);
 
     background: var(--color-reaction-distribution-background);
-    border-radius: var(--border-radius-xxl);
+    border-radius: var(--border-radius-xl);
 
     height: 0;
     opacity: 0;

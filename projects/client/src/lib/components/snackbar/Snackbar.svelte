@@ -5,13 +5,11 @@
   import MessageWithBold from "$lib/components/text/MessageWithBold.svelte";
   import { m } from "$lib/features/i18n/messages.ts";
   import { useMobileNavbarHeight } from "$lib/sections/navbar/useMobileNavbarHeight.ts";
-  import {
-    useMedia,
-    WellKnownMediaQuery,
-  } from "$lib/stores/css/useMedia.ts";
+  import { useMotionDuration } from "$lib/stores/css/useMotionDuration.ts";
+  import { time } from "$lib/utils/timing/time.ts";
+  import { riseFade } from "$lib/utils/transitions/riseFade.ts";
   import type { Snippet } from "svelte";
-  import { backOut, cubicIn } from "svelte/easing";
-  import { fly } from "svelte/transition";
+  import { cubicIn, cubicOut } from "svelte/easing";
 
   type SnackbarAction = {
     text: string;
@@ -53,19 +51,19 @@
 
   const { height: navbarHeight } = useMobileNavbarHeight();
 
-  const prefersReducedMotion = useMedia(WellKnownMediaQuery.reducedMotion);
+  const motionDuration = useMotionDuration();
 
-  const enterTransition = $derived(
-    $prefersReducedMotion
-      ? { y: 0, duration: 120 }
-      : { y: 150, duration: 400, easing: backOut },
-  );
+  const enterTransition = $derived({
+    duration: $motionDuration(time.seconds(0.26)),
+    distance: 16,
+    easing: cubicOut,
+  });
 
-  const exitTransition = $derived(
-    $prefersReducedMotion
-      ? { y: 0, duration: 120 }
-      : { y: 150, duration: 250, easing: cubicIn },
-  );
+  const exitTransition = $derived({
+    duration: $motionDuration(time.seconds(0.2)),
+    distance: 16,
+    easing: cubicIn,
+  });
 </script>
 
 {#snippet actionButton()}
@@ -91,8 +89,8 @@
     aria-atomic="true"
     style="bottom: {$navbarHeight}px;"
     data-variant={variant}
-    in:fly|global={enterTransition}
-    out:fly|global={exitTransition}
+    in:riseFade|global={enterTransition}
+    out:riseFade|global={exitTransition}
   >
     {#if title}
       <span class="bold">{title}</span>
@@ -133,7 +131,7 @@
 
     position: fixed;
     left: 50%;
-    transform: translateX(-50%);
+    translate: -50% 0;
     z-index: var(--layer-top);
 
     width: min(var(--ni-480), calc(100dvw - var(--ni-32)));

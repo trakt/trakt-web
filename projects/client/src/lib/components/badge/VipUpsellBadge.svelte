@@ -6,7 +6,7 @@
 <span class="trakt-vip-upsell-badge">
   <ThreadRing />
 
-  <span class="badge-label uppercase">{m.badge_text_get_vip()}</span>
+  <span class="badge-label">{m.badge_text_get_vip()}</span>
 </span>
 
 <style lang="scss">
@@ -45,12 +45,10 @@
       position: relative;
 
       color: var(--badge-label-color);
-      font-size: var(--font-size-text-small);
-      font-weight: 700;
-      letter-spacing: 0.14em;
+      @include label;
       white-space: nowrap;
 
-      margin-inline-end: -0.14em;
+      margin-inline-end: calc(-1 * var(--tracking-label));
 
       transition: color var(--transition-increment) ease-in-out;
     }

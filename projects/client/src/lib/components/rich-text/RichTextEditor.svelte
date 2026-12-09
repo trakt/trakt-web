@@ -232,7 +232,7 @@
       }
 
       :global([data-spoiler]) {
-        border-radius: var(--border-radius-xs);
+        border-radius: var(--border-radius-s);
         background-color: color-mix(in srgb, var(--red-500) 18%, transparent);
         transition: filter var(--transition-increment) ease-in-out;
       }
