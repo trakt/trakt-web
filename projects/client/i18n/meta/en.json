@@ -14056,6 +14056,14 @@
       "default": "Your 2026, on one card",
       "description": "Closing card tile heading"
     },
+    "yir_2026_scene_meanwhile_lead": {
+      "default": "That was your {year}. Here's what everyone else was watching.",
+      "description": "Year in Review 2026 chapter break line under 'Meanwhile, on Trakt'. {year} is the review year, e.g. 2026."
+    },
+    "yir_2026_scene_meanwhile_title": {
+      "default": "Meanwhile, on Trakt",
+      "description": "Year in Review 2026 chapter break before the scenes that are the same for everyone (awards, poster trends, busiest actors)."
+    },
     "preview_feature_title_vip_veteran": {
       "default": "VIP veteran status",
       "description": "Product feature name for the preview feature that marks members who have kept VIP without a break for years."

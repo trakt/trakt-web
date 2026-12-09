@@ -98,7 +98,7 @@
             onreplay={() => setReel(true)}
           />
         {/key}
-        <Yir2026Scenes {detail} {slug} {year} />
+        <Yir2026Scenes {detail} {slug} {year} result={$persona} />
         <YirUpgradeSection {slug} source="yir" />
         <YirPaging isActive={!isReelOpen} />
       </ReviewPageShell>
