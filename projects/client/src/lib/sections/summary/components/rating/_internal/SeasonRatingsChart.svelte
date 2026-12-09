@@ -1,5 +1,6 @@
 <script lang="ts">
   import LineChart from "$lib/components/charts/LineChart.svelte";
+  import StatsBentoTile from "$lib/components/kpi/StatsBentoTile.svelte";
   import { languageTag } from "$lib/features/i18n";
   import * as m from "$lib/features/i18n/messages.ts";
   import type { Season } from "$lib/requests/models/Season.ts";
@@ -47,15 +48,36 @@
   );
 </script>
 
-{#if points.length >= 2}
-  <section class="trakt-season-ratings-chart">
-    <h3 class="bold secondary small">
-      {m.header_ratings_quality_over_time()}
-    </h3>
+{#snippet chart()}
+  <div class="chart">
+    <LineChart
+      {data}
+      {tickLabels}
+      {baseline}
+      showArea
+      showDots
+      label={m.label_ratings_season_chart()}
+      height="var(--ni-160)"
+    >
+      {#snippet tooltip({ label, value })}
+        <span class="season-tooltip">
+          {m.text_ratings_season_point({
+            season: label,
+            rating: toPercentage(value / 100, languageTag()),
+          })}
+        </span>
+      {/snippet}
+    </LineChart>
+  </div>
+{/snippet}
 
-    <div class="chart-card">
+<!-- The stats drawers' chart tile: its caption, the extremes, the line. -->
+{#if points.length >= 2}
+  <StatsBentoTile span="full" {chart}>
+    <div class="trakt-season-ratings-chart">
+      <p class="caption secondary">{m.header_ratings_quality_over_time()}</p>
       {#if peak && trough}
-        <span class="meta tag secondary">
+        <span class="meta small secondary">
           {m.text_ratings_season_extremes({
             peak: seasonLabel(peak.season),
             peakRating: toPercentage(peak.rating / 100, languageTag()),
@@ -64,29 +86,8 @@
           })}
         </span>
       {/if}
-
-      <div class="chart">
-      <LineChart
-        {data}
-        {tickLabels}
-        {baseline}
-        showArea
-        showDots
-        label={m.label_ratings_season_chart()}
-        height="var(--ni-160)"
-      >
-        {#snippet tooltip({ label, value })}
-          <span class="season-tooltip">
-            {m.text_ratings_season_point({
-              season: label,
-              rating: toPercentage(value / 100, languageTag()),
-            })}
-          </span>
-        {/snippet}
-      </LineChart>
-      </div>
     </div>
-  </section>
+  </StatsBentoTile>
 {/if}
 
 <style lang="scss">
@@ -95,16 +96,7 @@
   .trakt-season-ratings-chart {
     display: flex;
     flex-direction: column;
-    gap: var(--gap-s);
-  }
-
-  .chart-card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-s);
-    padding: var(--ni-12) var(--ni-16);
-    border-radius: var(--border-radius-l);
-    background: var(--color-card-background);
+    gap: var(--ni-2);
   }
 
   .meta {

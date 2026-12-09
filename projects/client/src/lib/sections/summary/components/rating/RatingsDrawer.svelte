@@ -51,6 +51,8 @@
   size="auto"
 >
   {#if isOpen}
+    <!-- The stats drawers' bento: Trakt's own figure leads, the seasons'
+         line follows, then each official source as a figure tile. -->
     <div
       class="trakt-ratings-drawer-content"
       transition:fade={{ duration: 150 }}
@@ -66,19 +68,14 @@
           <SeasonRatingsChart {seasons} />
         {/if}
 
-        <section class="official-section">
-          <h3 class="bold secondary small">
-            {m.header_ratings_official()}
-          </h3>
-          <div class="official-grid">
-            <RatingList
-              {ratings}
-              {entry}
-              variant="breakdown"
-              isLoading={$isLoading}
-            />
-          </div>
-        </section>
+        <div class="official-grid">
+          <RatingList
+            {ratings}
+            {entry}
+            variant="breakdown"
+            isLoading={$isLoading}
+          />
+        </div>
       {/if}
     </div>
   {/if}
@@ -88,17 +85,11 @@
   .trakt-ratings-drawer-content {
     display: flex;
     flex-direction: column;
-    gap: var(--gap-l);
+    gap: var(--ni-8);
   }
 
   .ratings-empty {
     color: var(--color-text-secondary);
-  }
-
-  .official-section {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-s);
   }
 
   .official-grid {

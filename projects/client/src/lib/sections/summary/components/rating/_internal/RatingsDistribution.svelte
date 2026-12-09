@@ -1,5 +1,8 @@
 <script lang="ts">
   import DistributionBar from "$lib/components/charts/DistributionBar.svelte";
+  import KpiTile from "$lib/components/kpi/KpiTile.svelte";
+  import StatsBentoTile from "$lib/components/kpi/StatsBentoTile.svelte";
+  import StemTag from "$lib/components/tags/StemTag.svelte";
   import Tooltip from "$lib/components/tooltip/Tooltip.svelte";
   import { getLocale } from "$lib/features/i18n";
   import * as m from "$lib/features/i18n/messages.ts";
@@ -35,92 +38,55 @@
   const voteCountText = $derived(toHumanNumber(trakt.votes, getLocale()));
 </script>
 
-<section class="trakt-ratings-distribution">
-  <h3 class="bold secondary small">{m.header_ratings_trakt()}</h3>
+{#snippet votes()}
+  <StemTag>
+    <p class="bold tag">{m.text_ratings_votes({ count: voteCountText })}</p>
+  </StemTag>
+{/snippet}
 
-  <div class="ratings-card">
-    <div class="ratings-row">
-      <div class="trakt-display">
-        <p class="trakt-rating-value bold">{traktPercent}</p>
-        <p class="trakt-rating-votes secondary capitalize tag">
-          {m.text_ratings_votes({ count: voteCountText })}
-        </p>
-      </div>
-
-      <div class="trakt-histogram">
-        {#each buckets as bucket, i (bucket.star)}
-          <Tooltip
-            content={toHumanNumber(bucket.value, getLocale())}
-            variant="compact"
-            sideOffset={4}
-            openOnTap
-          >
-            <div class="histogram-column">
-              <div class="histogram-bar">
-                <DistributionBar
-                  orientation="vertical"
-                  fraction={ratio({ value: bucket.value, total: maxValue })}
-                  active={bucket.value === maxValue && maxValue > 0}
-                  minVisible={0.04}
-                  index={i}
-                  label="{bucket.star}: {toHumanNumber(bucket.value, getLocale())}"
-                  --distribution-bar-thickness="100%"
-                />
-              </div>
-              <span class="histogram-label tag secondary">{bucket.star}</span>
-            </div>
-          </Tooltip>
-        {/each}
-      </div>
-    </div>
+{#snippet histogram()}
+  <div class="trakt-histogram">
+    {#each buckets as bucket, i (bucket.star)}
+      <Tooltip
+        content={toHumanNumber(bucket.value, getLocale())}
+        variant="compact"
+        sideOffset={4}
+        openOnTap
+      >
+        <div class="histogram-column">
+          <div class="histogram-bar">
+            <DistributionBar
+              orientation="vertical"
+              fraction={ratio({ value: bucket.value, total: maxValue })}
+              active={bucket.value === maxValue && maxValue > 0}
+              minVisible={0.04}
+              index={i}
+              label="{bucket.star}: {toHumanNumber(bucket.value, getLocale())}"
+              --distribution-bar-thickness="100%"
+            />
+          </div>
+          <span class="histogram-label tag secondary">{bucket.star}</span>
+        </div>
+      </Tooltip>
+    {/each}
   </div>
-</section>
+{/snippet}
+
+<!-- The stats drawers' lead tile: the figure, its votes, its spread. -->
+<StatsBentoTile span="full" aside={votes} chart={histogram}>
+  <KpiTile label={m.header_ratings_trakt()} size="large" variant="figure">
+    <span>{traktPercent}</span>
+  </KpiTile>
+</StatsBentoTile>
 
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;
 
-  .trakt-ratings-distribution {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-s);
-  }
-
-  .ratings-card {
-    padding: var(--ni-12) var(--ni-16);
-    border-radius: var(--border-radius-l);
-    background: var(--color-card-background);
-  }
-
-  .ratings-row {
-    display: flex;
-    flex-direction: row;
-    align-items: stretch;
-    gap: var(--gap-m);
-  }
-
-  .trakt-display {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex-shrink: 0;
-  }
-
-  .trakt-rating-value {
-    font-size: var(--ni-32);
-    line-height: 100%;
-  }
-
-  .trakt-rating-votes {
-    color: var(--color-text-secondary);
-  }
-
   .trakt-histogram {
-    flex: 1;
-    min-width: 0;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     align-items: end;
-    gap: var(--ni-4);
+    gap: var(--ni-8);
 
     :global(.trakt-tooltip-trigger) {
       transform-origin: bottom;
@@ -138,12 +104,12 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--ni-4);
+    gap: var(--ni-6);
     width: 100%;
   }
 
   .histogram-bar {
-    width: 70%;
+    width: min(100%, var(--ni-40));
     height: var(--ni-48);
     display: flex;
     justify-content: center;
