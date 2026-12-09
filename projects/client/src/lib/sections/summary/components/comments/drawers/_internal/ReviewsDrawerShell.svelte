@@ -1,5 +1,6 @@
 <script lang="ts">
   import PaginatedList from "$lib/components/lists/PaginatedList.svelte";
+  import FadedRule from "$lib/components/rule/FadedRule.svelte";
   import type { MediaComment } from "$lib/requests/models/MediaComment";
   import type { PaginatableStore } from "$lib/sections/lists/drilldown/PaginatableStore";
   import type { ActiveComment } from "../../_internal/models/ActiveComment";
@@ -30,7 +31,12 @@
 <div class={THREAD_LIST_CLASS}>
   <PaginatedList type="reviews" target="parent" {useList}>
     {#snippet items(items)}
-      {#each items as comment (comment.id)}
+      {#each items as comment, index (comment.id)}
+        <!-- The cards have no surface of their own, so a faded hairline
+             marks where one review ends. -->
+        {#if index > 0}
+          <FadedRule length="half" />
+        {/if}
         <CommentThreadCard
           {comment}
           {media}

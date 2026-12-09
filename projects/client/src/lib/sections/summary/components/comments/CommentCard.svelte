@@ -16,9 +16,9 @@
     header?: Snippet;
     /**
      * `quiet` is the review section's card: a faint wash and hairline, with
-     * the actions ruled off from the text.
+     * the text and the actions on the card's own edge instead of under the name.
      */
-    surface?: "card" | "quiet";
+    surface?: "bare" | "quiet";
   } & CommentsProps;
 
   const {
@@ -26,7 +26,7 @@
     onDrilldown,
     media,
     header: externalHeader,
-    surface = "card",
+    surface = "bare",
     ...typeProps
   }: CommentCardProps = $props();
 </script>
@@ -44,16 +44,18 @@
     {/if}
   {/snippet}
 
-  <CommentBody
-    {comment}
-    {media}
-    {...typeProps}
-    variant="preview"
-    onClick={() => onDrilldown({ id: comment.id, isReplying: false })}
-  />
+  <div class="trakt-comment-indent" data-surface={surface}>
+    <CommentBody
+      {comment}
+      {media}
+      {...typeProps}
+      variant="preview"
+      onClick={() => onDrilldown({ id: comment.id, isReplying: false })}
+    />
+  </div>
 
   {#snippet footer()}
-    <div class="trakt-comment-footer" data-surface={surface}>
+    <div class="trakt-comment-indent" data-surface={surface} data-part="footer">
       <CommentFooter>
         <ReactAction {comment} />
         <ViewRepliesAction {comment} {onDrilldown} />
@@ -63,7 +65,18 @@
 </TextCard>
 
 <style>
-  .trakt-comment-footer[data-surface="quiet"] {
+  /* Under the author's name, not under the avatar. */
+  .trakt-comment-indent {
+    padding-inline-start: var(--indent-comment-body);
+    min-width: 0;
+
+    &[data-surface="quiet"] {
+      padding-inline-start: 0;
+    }
+  }
+
+  /* Rules the actions off from the text, edge to edge across the card. */
+  .trakt-comment-indent[data-surface="quiet"][data-part="footer"] {
     margin-inline: var(--ni-neg-20);
     padding-inline: var(--ni-20);
     box-shadow: inset 0 var(--ni-1) 0

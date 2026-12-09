@@ -10,8 +10,11 @@
   }: {
     header: Snippet;
     footer?: Snippet;
-    /** `quiet` swaps the card's fill and shadow for a faint wash and a hairline. */
-    surface?: "card" | "quiet";
+    /**
+     * `bare` drops the box's fill and shadow; the layout stays as it is.
+     * `quiet` swaps them for a faint wash and a hairline.
+     */
+    surface?: "card" | "bare" | "quiet";
   } & ChildrenProps = $props();
 </script>
 

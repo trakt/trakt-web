@@ -2,6 +2,7 @@
   import { lineClamp } from "$lib/components/text/lineClamp";
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
   import { useTrack } from "$lib/features/analytics/useTrack.ts";
+  import { useAuth } from "$lib/features/auth/stores/useAuth";
   import Spoiler from "$lib/features/spoilers/components/Spoiler.svelte";
   import { spoilMeAnyway } from "$lib/features/spoilers/components/spoilMeAnyway";
   import type { MediaComment } from "$lib/requests/models/MediaComment";
@@ -29,6 +30,9 @@
   const { track } = useTrack(AnalyticsEvent.SpoilerReveal);
   const trackReveal = () => track({ type: "comment" });
 
+  // The header carries a menu for anyone signed in; the text stops short of it.
+  const { isAuthorized } = useAuth();
+
   // A gif is a comment on its own, so the body can be empty.
   const hasText = $derived(comment.comment.trim().length > 0);
 </script>
@@ -52,6 +56,7 @@
     <div
       class="trakt-comment"
       class:trakt-spoiler={isBlurred}
+      data-menu-inset={$isAuthorized}
       use:spoilMeAnyway={{ onReveal: trackReveal }}
     >
       {@render commentText()}
@@ -69,6 +74,7 @@
         {#if hasText}
           <div
             class="trakt-comment trakt-comment-preview-content"
+            data-menu-inset={$isAuthorized}
             use:lineClamp={{ lines: maxPreviewLines }}
             style="--max-lines: {maxPreviewLines}"
           >
@@ -91,6 +97,10 @@
 
     transition: var(--transition-increment) ease-in-out;
     transition-property: filter;
+
+    &[data-menu-inset="true"] {
+      padding-inline-end: var(--inset-comment-menu);
+    }
 
     &:global(.trakt-spoiler) {
       @include spoiler-blur();

@@ -65,6 +65,7 @@
 </script>
 
 <Card
+  variant="bare"
   --width-card="100%"
   --height-card="fit-content"
   classList="trakt-comment-thread-card"
@@ -88,13 +89,15 @@
       />
     </div>
 
-    <CommentFooter>
-      <ReactAction {comment} />
-      <ReplyButton
-        {comment}
-        onClick={() => setReplying(comment, !isReplying)}
-      />
-    </CommentFooter>
+    <div class="trakt-comment-indent">
+      <CommentFooter>
+        <ReactAction {comment} />
+        <ReplyButton
+          {comment}
+          onClick={() => setReplying(comment, !isReplying)}
+        />
+      </CommentFooter>
+    </div>
 
     {#if isReplying}
       <CommentInput
@@ -138,9 +141,17 @@
     }
   }
 
+  /* The text, its replies and its actions start where the author's name
+     does, the same indent the review cards on the page use. */
   .trakt-comment-thread {
     display: flex;
     flex-direction: column;
     gap: var(--gap-m);
+    padding-inline-start: var(--indent-comment-body);
+  }
+
+  .trakt-comment-indent {
+    padding-inline-start: var(--indent-comment-body);
+    min-width: 0;
   }
 </style>
