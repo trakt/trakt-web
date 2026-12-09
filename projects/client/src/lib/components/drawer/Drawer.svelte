@@ -1,5 +1,6 @@
 <script lang="ts">
   import { shortcut } from "@svelte-put/shortcut";
+  import { languageTag } from "$lib/features/i18n/index.ts";
   import * as m from "$lib/features/i18n/messages.ts";
   import { DpadNavigationType } from "$lib/features/navigation/models/DpadNavigationType";
   import { navigationTrap } from "$lib/features/navigation/navigationTrap";
@@ -7,6 +8,7 @@
   import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
   import { useMotionDuration } from "$lib/stores/css/useMotionDuration.ts";
   import { appendClassList } from "$lib/utils/actions/appendClassList";
+  import { toHumanNumber } from "$lib/utils/formatting/number/toHumanNumber.ts";
   import { writable } from "$lib/utils/store/WritableSubject";
   import { time } from "$lib/utils/timing/time.ts";
   import { slideEdge } from "$lib/utils/transitions/slideEdge.ts";
@@ -14,8 +16,8 @@
   import { cubicIn } from "svelte/easing";
   import ActionButton from "../buttons/ActionButton.svelte";
   import CloseIcon from "../icons/CloseIcon.svelte";
-  import ListTitle from "../lists/_internal/ListTitle.svelte";
   import type { ListDrilldownProps } from "../lists/section-list/models/ListDrilldownProps";
+  import DrawerDrilldownTitle from "./_internal/DrawerDrilldownTitle.svelte";
   import { useDrawerHistoryTrap } from "./_internal/useDrawerHistoryTrap.ts";
   import { useDrawerPortal } from "./_internal/useDrawerPortal";
   import { verticalDrag } from "./_internal/verticalDrag";
@@ -29,9 +31,14 @@
     onClose: () => void;
     onDismiss?: () => void;
     title?: string;
+    // Replaces the title row with free content, e.g. a two-line menu header.
+    headerContent?: Snippet;
+    count?: number;
     dismissal?: "auto" | "escape-only" | "manual";
     trapSelector?: string;
-    size?: "normal" | "medium" | "large" | "auto";
+    // tall: the normal desktop width, but a full-height sheet on phones, so
+    // content that changes in place never resizes the sheet.
+    size?: "normal" | "medium" | "large" | "auto" | "tall";
     badge?: Snippet;
     leading?: Snippet;
     actions?: Snippet;
@@ -55,6 +62,8 @@
     onClose,
     onDismiss = onClose,
     title,
+    headerContent,
+    count,
     dismissal = "auto",
     trapSelector,
     size = "normal",
@@ -203,7 +212,9 @@
     isOpening.set(true);
     markPresence(true);
   }}
-  onoutrostart={() => markPresence(false)}
+  onoutrostart={() => {
+    markPresence(false);
+  }}
   onintroend={() => {
     isOpening.set(false);
     onOpened?.();
@@ -237,25 +248,32 @@
   <div
     class="trakt-drawer-header"
     class:has-title={!!title}
+    class:has-heading={!!headerContent}
     data-dpad-navigation={DpadNavigationType.List}
   >
-    {@render leading?.()}
+    {#if leading}
+      <div class="trakt-drawer-leading">
+        {@render leading()}
+      </div>
+    {/if}
 
-    {#if title}
+    {#if headerContent}
+      <div class="trakt-drawer-heading">
+        {@render headerContent()}
+      </div>
+    {:else if title}
       <div class="trakt-drawer-title-container">
-        <div class="trakt-drawer-title">
+        <div class="title-line">
           {#if drilldown}
-            <ListTitle {title} {drilldown} />
+            <DrawerDrilldownTitle {title} {drilldown} />
           {:else}
-            <h1 class="ellipsis">{title}</h1>
+            <h2 class="title-text ellipsis">{title}</h2>
           {/if}
 
-          {#if metaInfo}
-            {#if typeof metaInfo === "string"}
-              <p class="title-meta-info bold ellipsis">{metaInfo}</p>
-            {:else}
-              {@render metaInfo()}
-            {/if}
+          {#if count}
+            <span class="title-count">
+              {toHumanNumber(count, languageTag())}
+            </span>
           {/if}
         </div>
         {@render badge?.()}
@@ -265,22 +283,32 @@
     <div class="trakt-drawer-actions">
       {@render actions?.()}
 
-      <ActionButton
-        onclick={onDismiss}
-        label={m.button_label_close()}
-        style="ghost"
-        navigationType={DpadNavigationType.Item}
-        --color-foreground-default={headerVariant === "overlay"
-          ? "var(--color-text-primary)"
-          : "var(--color-text-secondary)"}
-        --color-foreground={isHeaderOnMedia ? "var(--shade-10)" : undefined}
-        --icon-button-ghost-background={isHeaderOnMedia
-          ? "color-mix(in srgb, var(--shade-940) 72%, transparent)"
-          : undefined}
-      >
-        <CloseIcon />
-      </ActionButton>
+      <div class="trakt-drawer-close">
+        <ActionButton
+          onclick={onDismiss}
+          label={m.button_label_close()}
+          style="quiet"
+          navigationType={DpadNavigationType.Item}
+          --color-quiet-foreground={isHeaderOnMedia
+            ? "var(--shade-10)"
+            : headerVariant === "overlay"
+              ? "var(--color-text-primary)"
+              : "var(--color-text-secondary)"}
+        >
+          <CloseIcon />
+        </ActionButton>
+      </div>
     </div>
+
+    {#if title && metaInfo}
+      <div class="title-subtitle">
+        {#if typeof metaInfo === "string"}
+          <p class="bold ellipsis">{metaInfo}</p>
+        {:else}
+          {@render metaInfo()}
+        {/if}
+      </div>
+    {/if}
   </div>
 
   <div class="trakt-drawer-content" onscroll={updateHeaderOverlay}>
@@ -301,7 +329,7 @@
     --drawer-size: var(--drawer-width, var(--ni-380));
     --drawer-padding: var(--ni-16);
     --drawer-gap: var(--gap-m);
-    --drawer-border-radius: var(--border-radius-xxl);
+    --drawer-border-radius: var(--border-radius-xl);
     --drawer-edge-bleed: var(--border-thickness-xxs);
     --drawer-stack-scale: 0.95;
     --drawer-slide-in-ease: cubic-bezier(0.33, 1, 0.68, 1);
@@ -313,6 +341,7 @@
       var(--drawer-padding) * 2 + var(--ni-48)
     );
     --drawer-header-overlay-opacity: 0;
+    --drawer-header-row-height: var(--ni-44);
 
     touch-action: none;
 
@@ -332,7 +361,16 @@
 
     top: calc(-1 * var(--drawer-edge-bleed));
     bottom: calc(-1 * var(--drawer-edge-bleed));
-    inset-inline-end: calc(-1 * var(--drawer-edge-bleed));
+    /* A pop-up's scroll lock drops the scrollbar and sets --scrollbar-width on
+       the body; absorb it so the drawer stays put. The scrollbar stays on the
+       right in RTL too, away from that docked edge. */
+    inset-inline-end: calc(
+      var(--scrollbar-width, 0px) - var(--drawer-edge-bleed)
+    );
+
+    &:dir(rtl) {
+      inset-inline-end: calc(-1 * var(--drawer-edge-bleed));
+    }
 
     width: var(--drawer-size);
     padding-top: calc(var(--drawer-padding) + var(--drawer-edge-bleed));
@@ -508,7 +546,8 @@
       }
 
       &:global(.is-fullscreen),
-      &[data-size="large"] {
+      &[data-size="large"],
+      &[data-size="tall"] {
         --mobile-drawer-height: calc(100dvh - env(safe-area-inset-top, 0px));
       }
 
@@ -566,44 +605,145 @@
   }
 
   .trakt-drawer-title-container {
+    grid-area: title;
     display: flex;
     align-items: center;
     gap: var(--gap-xs);
 
-    flex: 1;
     min-width: 0;
+    min-height: var(--drawer-header-row-height);
   }
 
-  .trakt-drawer-title {
+  .trakt-drawer-leading {
+    grid-area: leading;
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    margin-inline-end: var(--gap-xs);
+  }
 
+  .title-line {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-xs);
     min-width: 0;
 
-    .title-meta-info {
-      color: var(--list-meta-info-color);
+    font-size: var(--font-size-overlay-label);
+    font-weight: 700;
+    line-height: var(--ni-16);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    .title-text {
+      min-width: 0;
+      font: inherit;
+      letter-spacing: inherit;
+      color: var(--color-text-primary);
     }
   }
 
+  .title-count {
+    flex-shrink: 0;
+
+    font: inherit;
+    letter-spacing: inherit;
+    color: var(--color-text-secondary);
+    font-variant-numeric: tabular-nums;
+
+    &::before {
+      content: "· ";
+    }
+  }
+
+  /* The quieter line under the title: grey, whatever its snippet colours it. */
+  .title-subtitle {
+    --list-meta-info-color: var(--color-text-secondary);
+
+    grid-area: subtitle;
+    margin-block-start: calc(-1 * var(--ni-8));
+    display: flex;
+    min-width: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-text);
+
+    > :global(*) {
+      min-width: 0;
+    }
+
+    :global(*) {
+      font-size: inherit;
+    }
+  }
+
+  /*
+    Row one is the fixed 44px title row: title, badge and close share one
+    centre. A subtitle always takes its own row underneath, in line with the
+    title.
+  */
   .trakt-drawer-header {
-    display: flex;
-    justify-content: flex-end;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: var(--drawer-header-row-height);
+    grid-auto-rows: auto;
+    grid-template-areas:
+      "leading title actions"
+      ". subtitle subtitle";
     align-items: center;
-    gap: var(--gap-xs);
+    min-height: var(--drawer-header-row-height);
+  }
 
-    &.has-title {
-      justify-content: space-between;
+  .trakt-drawer-header.has-heading {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto;
+    grid-template-areas: "heading actions";
+    min-height: 0;
+    align-items: start;
+
+    .trakt-drawer-actions {
+      min-height: 0;
     }
+  }
+
+  .trakt-drawer-heading {
+    grid-area: heading;
+    min-width: 0;
   }
 
   .trakt-drawer-actions {
+    grid-area: actions;
+    margin-inline-start: var(--gap-xs);
     display: flex;
     align-items: center;
     gap: var(--gap-xs);
     flex-shrink: 0;
+    min-height: var(--drawer-header-row-height);
+
+    :global(.trakt-action-button) {
+      --button-size: var(--ni-36);
+    }
+  }
+
+  /*
+    Sized to the 12px caps title: a small glyph, its circle only on hover.
+    Inset by half the size it lost, so the glyph keeps centring under the
+    navbar's 40px filter button.
+  */
+  .trakt-drawer-close {
+    display: flex;
+    margin-inline-end: calc((var(--ni-40) - var(--ni-32)) / 2);
+
+    :global(.trakt-action-button) {
+      --button-size: var(--ni-32);
+    }
+
+    :global(svg) {
+      width: var(--ni-16);
+      height: var(--ni-16);
+    }
   }
 
   .trakt-drawer-content {
+    --list-label-color: var(--color-text-secondary);
+
     display: flex;
     flex-direction: column;
     flex: 1;

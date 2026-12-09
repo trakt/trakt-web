@@ -2,7 +2,10 @@ import { POPUP_STATE_ATTRIBUTE } from '$lib/features/portal/_internal/constants.
 import { PopupState } from '$lib/features/portal/_internal/models/PopupState.ts';
 import { openPopupContainer } from '$lib/features/portal/_internal/openPopupContainer.ts';
 import { usePopupHelpers } from '$lib/features/portal/_internal/usePopupHelpers.ts';
-import { clickOutside } from '$lib/utils/actions/clickOutside.ts';
+import {
+  clickOutside,
+  type ClickOutsideEventDetail,
+} from '$lib/utils/actions/clickOutside.ts';
 import { NOOP_FN } from '$lib/utils/constants.ts';
 import { BehaviorSubject } from 'rxjs';
 import { isTargetContained } from './_internal/isTargetContained.ts';
@@ -70,6 +73,12 @@ export function usePortal(props?: PortalProps) {
 
   const portalTrigger = (targetNode: HTMLElement) => {
     const closeAroundTarget = (event: Event) => {
+      const source = (event as CustomEvent<ClickOutsideEventDetail>).detail
+        ?.source;
+      if (source === 'scroll') {
+        return;
+      }
+
       const isPersistent = props?.type === 'persistent';
       if (isPersistent && isTargetContained(popupContainer.value, event)) {
         return;

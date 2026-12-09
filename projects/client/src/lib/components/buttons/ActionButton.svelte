@@ -277,6 +277,33 @@
 
   @include icon-button-ghost("#{$b}[data-style=ghost]", scale(0.92), $on);
 
+  // The way out of an overlay: a plain glyph at rest, a grey circle and the
+  // foreground on hover.
+  :global(#{$b}[data-style=quiet]) {
+    background-color: transparent;
+    color: var(--color-quiet-foreground, var(--color-text-secondary));
+  }
+
+  :global(#{$b}[data-style=quiet]:focus-visible) {
+    outline-color: currentColor;
+  }
+
+  @include for-mouse {
+    :global(#{$b}[data-style=quiet]:hover#{$on}),
+    :global(#{$b}[data-style=quiet]:focus-visible#{$on}) {
+      background-color: color-mix(
+        in srgb,
+        var(--color-foreground) 10%,
+        transparent
+      );
+      color: var(--color-foreground);
+    }
+  }
+
+  :global(#{$b}[data-style=quiet]:active#{$on}) {
+    transform: scale(0.92);
+  }
+
   :global(#{$b}:active[disabled]),
   :global(#{$b}:active[aria-disabled=true]) {
     animation: jiggle-wiggle var(--animation-duration-jiggle-wiggle) infinite;

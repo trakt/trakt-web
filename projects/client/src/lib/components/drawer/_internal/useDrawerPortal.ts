@@ -9,6 +9,27 @@ type DrawerPortalProps = {
   elevated?: boolean;
 };
 
+const SCRIM_FADE_MS = 200;
+
+type PaintScrimProps = {
+  underlay: HTMLElement;
+  elevated?: boolean;
+  isShown: boolean;
+};
+
+// The underlay doubles as the scrim: a drawer over the page dims it, a drawer
+// stacked over another dims the one beneath a little less. Dim only, never
+// blur: a full-viewport backdrop filter is costly to composite while the
+// drawer slides in over a busy page.
+function paintScrim({ underlay, elevated, isShown }: PaintScrimProps) {
+  const color = elevated
+    ? 'var(--color-overlay-dim)'
+    : 'var(--color-overlay-scrim)';
+
+  underlay.style.backgroundColor = isShown ? color : 'transparent';
+  underlay.style.pointerEvents = isShown ? 'auto' : 'none';
+}
+
 export function useDrawerPortal({
   hasAutoClose,
   onClose,
@@ -27,24 +48,41 @@ export function useDrawerPortal({
       }
 
       const newUnderlay = createUnderlay({ elevated });
+      newUnderlay.style.transition =
+        'background-color calc(var(--transition-increment) * 1.33) ease-out';
+      paintScrim({ underlay: newUnderlay, elevated, isShown: false });
 
       document.body.appendChild(newUnderlay);
       document.body.appendChild(element);
 
+      const frame = requestAnimationFrame(() =>
+        paintScrim({ underlay: newUnderlay, elevated, isShown: true }),
+      );
+
       newUnderlay.addEventListener('click', onClose);
 
       return () => {
+        cancelAnimationFrame(frame);
         newUnderlay.removeEventListener('click', onClose);
-        newUnderlay.remove();
+        paintScrim({ underlay: newUnderlay, elevated, isShown: false });
+        setTimeout(() => newUnderlay.remove(), SCRIM_FADE_MS);
         element.remove();
       };
     });
 
+    // Close once. A drawer can outlive its route while its exit transition
+    // plays, and onClose usually navigates itself: every one of those
+    // navigations also leaves the route, so closing again on each would loop
+    // forever and starve the very transition that ends it.
+    let hasClosed = false;
     afterNavigate((navigation) => {
       const leftOwnRoute = navigation.to?.route.id !== ownRouteId;
-      if (hasAutoClose && leftOwnRoute) {
-        onClose();
+      if (!hasAutoClose || !leftOwnRoute || hasClosed) {
+        return;
       }
+
+      hasClosed = true;
+      onClose();
     });
   };
 

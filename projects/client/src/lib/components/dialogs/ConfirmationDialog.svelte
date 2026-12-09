@@ -143,7 +143,7 @@
       box-sizing: border-box;
       padding: var(--gap-s) var(--gap-m);
 
-      border-radius: var(--border-radius-l);
+      border-radius: var(--border-radius-xl);
       background: var(--color-dialog-inset);
 
       :global(.trakt-switch) {

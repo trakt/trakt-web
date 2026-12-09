@@ -85,7 +85,7 @@
     flex-direction: column;
     gap: var(--gap-l);
 
-    border-radius: var(--border-radius-xxl);
+    border-radius: var(--border-radius-xl);
     outline: none;
     background-color: var(--color-modal-background);
     color: var(--color-text-primary);

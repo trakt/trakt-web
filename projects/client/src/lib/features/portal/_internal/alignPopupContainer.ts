@@ -1,6 +1,7 @@
 import type { PortalProps } from './bodyPortal.ts';
 import { forceOnScreen } from './forceOnScreen.ts';
 import { getOppositePosition } from './getOppositePosition.ts';
+import { keepPopupVertically } from './keepPopupVertically.ts';
 import { getTargetArea } from './getTargetArea.ts';
 import { positionAroundTarget } from './positionAroundTarget.ts';
 
@@ -28,6 +29,12 @@ export function alignPopupContainer({
 
   if (!isOverflowed(direction)) {
     forceOnScreen(node, targetNode, position);
+    keepPopupVertically({
+      node,
+      targetRect,
+      position,
+      viewportTop: viewport.top,
+    });
     return;
   }
 
@@ -43,4 +50,10 @@ export function alignPopupContainer({
 
   positionAroundTarget(node, target);
   forceOnScreen(node, targetNode, target.placement.position);
+  keepPopupVertically({
+    node,
+    targetRect,
+    position: target.placement.position,
+    viewportTop: viewport.top,
+  });
 }

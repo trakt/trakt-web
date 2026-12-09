@@ -4,7 +4,7 @@ export type TraktActionButtonProps = ButtonProps & {
   color?: 'purple' | 'red' | 'blue' | 'orange' | 'default';
   variant?: 'primary' | 'secondary';
   size?: 'normal' | 'small' | 'large';
-  style?: 'flat' | 'ghost';
+  style?: 'flat' | 'ghost' | 'quiet';
   navigationType?: DpadNavigationType;
   classList?: string;
   /**

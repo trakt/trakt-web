@@ -202,6 +202,20 @@
       transform-origin: top left;
     }
 
+    &:global([data-popup-vertical="up"]) {
+      display: flex;
+      flex-direction: column-reverse;
+      transform-origin: bottom;
+    }
+
+    &:global([data-popup-vertical="up"][data-popup-position="left"]) {
+      transform-origin: bottom right;
+    }
+
+    &:global([data-popup-vertical="up"][data-popup-position="right"]) {
+      transform-origin: bottom left;
+    }
+
     div.spacer {
       height: calc($button-size + $button-padding * 2);
     }
