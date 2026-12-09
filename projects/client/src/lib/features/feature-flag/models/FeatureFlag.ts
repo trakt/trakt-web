@@ -11,4 +11,5 @@ export enum FeatureFlag {
   MovieLore = 'movie-lore',
   SocialHub = 'social-hub',
   StreakShelf = 'streak-shelf',
+  History3 = 'history-3',
 }

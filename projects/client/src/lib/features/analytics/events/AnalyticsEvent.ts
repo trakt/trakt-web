@@ -25,6 +25,7 @@ const ISSUE_REPORT_PREFIX = 'issue-report';
 const MONTH_REVIEW_PREFIX = 'month-review';
 const YEAR_REVIEW_PREFIX = 'year-review';
 const LIVING_POSTER_PREFIX = 'living-poster';
+const HISTORY_PREFIX = 'history';
 
 function buildEventKey<T extends string, K extends string>(
   prefix: T,
@@ -162,6 +163,10 @@ export const AnalyticsEvent = {
   YearReviewView: buildEventKey(YEAR_REVIEW_PREFIX, 'view'),
 
   BrandingDownload: buildEventKey(BRANDING_PREFIX, 'download'),
+  HistoryDrawerToggle: buildEventKey(HISTORY_PREFIX, 'drawer-toggle'),
+  HistoryToRateToggle: buildEventKey(HISTORY_PREFIX, 'to-rate-toggle'),
+  HistoryDayJump: buildEventKey(HISTORY_PREFIX, 'day-jump'),
+  HistoryGroupToggle: buildEventKey(HISTORY_PREFIX, 'group-toggle'),
 
   Favorite: buildEventKey(MEDIA_ACTION_PREFIX, 'favorite'),
   Rewatching: buildEventKey(MEDIA_ACTION_PREFIX, 'rewatching'),

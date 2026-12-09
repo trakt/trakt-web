@@ -1,10 +1,13 @@
 <script lang="ts">
   import { page } from "$app/state";
   import CalendarProvider from "$lib/features/calendar/CalendarProvider.svelte";
+  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag.ts";
   import { useDiscover } from "$lib/features/filters/useDiscover.ts";
+  import HistoryExperience from "$lib/features/history/HistoryExperience.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
   import { useQuery } from "$lib/features/query/useQuery.ts";
   import { dataSyncQuery } from "$lib/requests/queries/streaming-sync/dataSyncQuery.ts";
+  import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
   import TraktPage from "$lib/sections/layout/TraktPage.svelte";
   import TraktPageCoverSetter from "$lib/sections/layout/TraktPageCoverSetter.svelte";
   import PersonalHistoryPaginatedList from "$lib/sections/lists/history/PersonalHistoryPaginatedList.svelte";
@@ -53,6 +56,18 @@
         });
   });
 
+  const syncInfo = $derived(
+    syncId == null
+      ? undefined
+      : {
+          metaInfo: syncMetaInfo,
+          back: {
+            href: UrlBuilder.history.home(),
+            label: m.link_label_history_all(),
+          },
+        },
+  );
+
   const header = $derived({
     title: m.list_title_history(),
     metaInfo: syncId == null ? $current.text() : syncMetaInfo,
@@ -70,9 +85,15 @@
 >
   <TraktPageCoverSetter />
 
-  <ResponsiveNavbarStateSetter contentToggle="discover" hasFilters {header} />
-
   <CalendarProvider>
-    <PersonalHistoryPaginatedList mode={$mode} {syncId} />
+    <RenderForFeature flag={FeatureFlag.History3} audience="director">
+      {#snippet enabled()}
+        <HistoryExperience mode={$mode} {syncId} {syncInfo} />
+      {/snippet}
+
+      <ResponsiveNavbarStateSetter contentToggle="discover" hasFilters {header} />
+
+      <PersonalHistoryPaginatedList mode={$mode} {syncId} />
+    </RenderForFeature>
   </CalendarProvider>
 </TraktPage>

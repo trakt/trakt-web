@@ -18325,6 +18325,190 @@
       "default": "1-day streak",
       "description": "Title of the phone-sized home streak shelf for a one day streak."
     },
+    "button_label_history_open_panel": {
+      "default": "Open the history side panel",
+      "description": "Aria-label for the button that opens the history side panel with the calendar, filters and streak numbers."
+    },
+    "label_history_filter_all": {
+      "default": "Show all plays",
+      "description": "Aria-label for the history chip that shows every play."
+    },
+    "label_history_filter_to_rate": {
+      "default": "Show only plays you have not rated",
+      "description": "Aria-label for the history chip that limits the list to plays the user has not rated yet."
+    },
+    "label_history_group_episodes": {
+      "default": "Group episodes",
+      "description": "Label of the switch on the history page that stacks 2 or more episodes of the same show watched on one day into a single card."
+    },
+    "label_history_group_episodes_switch": {
+      "default": "Group episodes of the same show",
+      "description": "Aria-label of the switch on the history page that stacks 2 or more episodes of the same show watched on one day into a single card."
+    },
+    "label_history_group_short": {
+      "default": "Group",
+      "description": "Short label of the group episodes switch on the history page header on phones. It sits next to the To rate chip, so keep it to one short word."
+    },
+    "label_history_live_remaining": {
+      "default": "{time} left",
+      "description": "Accessible label for the time remaining on the live history card.",
+      "variables": {
+        "time": {
+          "type": "string"
+        }
+      }
+    },
+    "label_history_stack_hide": {
+      "default": "Collapse {count} episodes",
+      "description": "Aria-label of the count button on the history group bar that folds the episode cards back into a stack.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
+    "label_history_stack_show_all": {
+      "default": "Show all {count} episodes",
+      "description": "Aria-label of the count button on a history stack card that unfolds the stack into one card per episode.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
+    "preview_feature_description_history_3": {
+      "default": "The history page gets a side panel with your streak, play totals per day and week, a live NOW card for what you are watching, and a TO RATE filter.",
+      "description": "Description for the History 3.0 preview feature."
+    },
+    "preview_feature_title_history_3": {
+      "default": "History 3.0",
+      "description": "Title for the History 3.0 preview feature."
+    },
+    "text_history_day_yesterday": {
+      "default": "Yesterday",
+      "description": "Small caps label before the date of yesterday's plays on the History timeline."
+    },
+    "text_history_episode_across": {
+      "default": "S{fromSeason} E{fromEpisode} – S{toSeason} E{toEpisode}",
+      "description": "First and last episode of a history stack that spans seasons, e.g. 'S1 E9 – S2 E1'. The dash is an en dash surrounded by spaces.",
+      "variables": {
+        "fromSeason": {
+          "type": "number"
+        },
+        "fromEpisode": {
+          "type": "number"
+        },
+        "toSeason": {
+          "type": "number"
+        },
+        "toEpisode": {
+          "type": "number"
+        }
+      }
+    },
+    "text_history_episode_count_other": {
+      "default": "{count} episodes",
+      "description": "Number of episodes in a stack of episodes of one show on the history page, plural. Shown in capitals on the stack badge and in the group bar.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
+    "text_history_episode_list": {
+      "default": "S{season} {episodes}",
+      "description": "Season followed by a list of non-consecutive episodes on a history stack, e.g. 'S1 E5, E7'. {episodes} is the already joined list of episode tokens.",
+      "variables": {
+        "season": {
+          "type": "number"
+        },
+        "episodes": {
+          "type": "string"
+        }
+      }
+    },
+    "text_history_episode_range": {
+      "default": "S{season} · E{first}–E{last}",
+      "description": "Season and consecutive episode range on a history stack, e.g. 'S1 · E5–E7'. The dash is an en dash. Keep it as short as possible.",
+      "variables": {
+        "season": {
+          "type": "number"
+        },
+        "first": {
+          "type": "number"
+        },
+        "last": {
+          "type": "number"
+        }
+      }
+    },
+    "text_history_episode_single": {
+      "default": "S{season} · E{number}",
+      "description": "Season and episode of one episode on the history page, joined by a middle dot. Keep it as short as possible, use only the first letters.",
+      "variables": {
+        "season": {
+          "type": "number"
+        },
+        "number": {
+          "type": "number"
+        }
+      }
+    },
+    "text_history_episode_token": {
+      "default": "E{number}",
+      "description": "One episode number inside a list of episodes, e.g. 'E5'. Keep it as short as possible.",
+      "variables": {
+        "number": {
+          "type": "number"
+        }
+      }
+    },
+    "text_history_filter_all": {
+      "default": "All",
+      "description": "Chip in the history page header that shows every play. Keep it short, it sits next to the 'To rate' chip."
+    },
+    "text_history_filter_to_rate": {
+      "default": "To rate",
+      "description": "Chip in the history page header that limits the list to plays the user has not rated yet. Keep it short."
+    },
+    "text_history_kicker": {
+      "default": "Your history",
+      "description": "Small kicker line above the title in the history side panel."
+    },
+    "text_history_live_now": {
+      "default": "Now",
+      "description": "Label on the live history card, next to a pulsing red dot, while the member is playing that title right now."
+    },
+    "text_history_play_count_one": {
+      "default": "{count} play",
+      "description": "Number of times media was watched in a history period, singular. Shown next to the total watch time in the history side panel and day headers.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
+    "text_history_play_count_other": {
+      "default": "{count} plays",
+      "description": "Number of times media was watched in a history period, plural. Shown next to the total watch time in the history side panel and day headers.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
+    "text_history_plays_summary": {
+      "default": "{plays} · {duration}",
+      "description": "Summary of a history period: the play count and the total watch time, joined by a middle dot. Example: '2 plays · 1h 32m'.",
+      "variables": {
+        "plays": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "string"
+        }
+      }
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."

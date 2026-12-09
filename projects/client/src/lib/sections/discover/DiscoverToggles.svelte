@@ -10,9 +10,10 @@
 
   type DiscoverTogglesProps = {
     variant?: SelectVariant;
+    fill?: boolean;
   };
 
-  const { variant = "selected-label" }: DiscoverTogglesProps = $props();
+  const { variant = "selected-label", fill }: DiscoverTogglesProps = $props();
 
   const { mode: selectedType, onModeChange, options } = useDiscover();
 
@@ -22,6 +23,7 @@
 <GlobalParameterSetter parameter={DISCOVER_MODE_PARAM}>
   <SegmentedSelect
     {variant}
+    {fill}
     value={$selectedType}
     options={segmentedOptions}
     onChange={onModeChange}

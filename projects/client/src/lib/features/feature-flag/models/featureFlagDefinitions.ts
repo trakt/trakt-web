@@ -1,5 +1,6 @@
 import BookIcon from '$lib/components/icons/BookIcon.svelte';
 import CalendarGridIcon from '$lib/components/icons/CalendarGridIcon.svelte';
+import ClockIcon from '$lib/components/icons/ClockIcon.svelte';
 import EditModeIcon from '$lib/components/icons/EditModeIcon.svelte';
 import FastRewindIcon from '$lib/components/icons/FastRewindIcon.svelte';
 import LaurelIcon from '$lib/components/icons/LaurelIcon.svelte';
@@ -116,6 +117,13 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
     title: () => m.preview_feature_title_streak_shelf(),
     addedAt: new Date('2026-11-09'),
     description: () => m.preview_feature_description_streak_shelf(),
+    audience: 'director',
+  },
+  [FeatureFlag.History3]: {
+    icon: ClockIcon,
+    title: () => m.preview_feature_title_history_3(),
+    addedAt: new Date('2026-11-24'),
+    description: () => m.preview_feature_description_history_3(),
     audience: 'director',
   },
 };

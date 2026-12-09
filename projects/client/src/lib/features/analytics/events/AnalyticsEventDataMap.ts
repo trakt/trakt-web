@@ -228,6 +228,10 @@ type ReviewViewType = {
   tier: 'free' | 'vip';
   owner: 'me' | 'other';
 };
+type HistoryDrawerToggleType = { state: 'open' | 'closed' };
+type HistoryToRateToggleType = { state: 'on' | 'off' };
+type HistoryDayJumpType = { source: 'month-calendar' | 'streak-drawer' };
+type HistoryGroupToggleType = { state: 'on' | 'off' };
 
 type OnboardingStepType = {
   step: 'intro' | 'import' | 'outro';
@@ -381,6 +385,10 @@ export type AnalyticsEventDataMap = {
   [AnalyticsEvent.ShowLoreReveal]: never;
 
   [AnalyticsEvent.BrandingDownload]: BrandingDownloadType;
+  [AnalyticsEvent.HistoryDrawerToggle]: HistoryDrawerToggleType;
+  [AnalyticsEvent.HistoryToRateToggle]: HistoryToRateToggleType;
+  [AnalyticsEvent.HistoryDayJump]: HistoryDayJumpType;
+  [AnalyticsEvent.HistoryGroupToggle]: HistoryGroupToggleType;
 
   [AnalyticsEvent.Favorite]: ActionType;
   [AnalyticsEvent.Rewatching]: { action: 'start' | 'stop' };
