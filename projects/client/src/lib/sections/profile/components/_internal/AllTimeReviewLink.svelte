@@ -76,8 +76,6 @@
 
     color: var(--color-text-secondary);
 
-    transition: transform var(--transition-increment) ease-in-out;
-
     :global(svg) {
       width: var(--ni-16);
       height: var(--ni-16);
@@ -95,10 +93,6 @@
       .trakt-all-time-review-link:hover {
         :global(.trakt-link[data-color="inherit"]) {
           transform: translateY(calc(-1 * var(--ni-2)));
-        }
-
-        .review-link-caret {
-          transform: translateX(calc(var(--rtl-sign) * var(--ni-2)));
         }
       }
     }

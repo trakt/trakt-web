@@ -1,3 +1,38 @@
 :root {
   --de-emphasized-opacity: 0.75;
 }
+
+/*
+  A trailing caret leans forward while its control is hovered or focused: one
+  cue for every drill-in, so no control wires its own. A short spring gives it
+  the little bounce. Disclosure toggles (aria-expanded) turn their caret
+  instead, so they sit it out. `translate`, not `transform`, so it composes
+  with the RTL flip and any rotation a caller sets.
+*/
+.trakt-icon-caret-right {
+  transition: translate 260ms var(--transition-spring-ease);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(a[href], button, [role="button"], [role="link"]):not(
+      :disabled,
+      [aria-disabled="true"],
+      [aria-expanded]
+    ):focus-visible
+    .trakt-icon-caret-right {
+    translate: calc(var(--rtl-sign) * var(--ni-2)) 0;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (
+    prefers-reduced-motion: no-preference
+  ) {
+  :is(a[href], button, [role="button"], [role="link"]):not(
+      :disabled,
+      [aria-disabled="true"],
+      [aria-expanded]
+    ):hover
+    .trakt-icon-caret-right {
+    translate: calc(var(--rtl-sign) * var(--ni-2)) 0;
+  }
+}

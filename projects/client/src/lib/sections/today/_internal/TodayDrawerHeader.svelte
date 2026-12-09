@@ -68,10 +68,6 @@
         .header-backdrop :global(img) {
           transform: scale(1.04);
         }
-
-        .header-caret {
-          transform: translateX(calc(var(--rtl-sign, 1) * var(--ni-2)));
-        }
       }
     }
   }
@@ -141,8 +137,6 @@
     flex-shrink: 0;
     color: var(--color-text-secondary);
 
-    transition: transform var(--transition-increment) ease-out;
-
     :global(svg) {
       width: var(--ni-16);
       height: var(--ni-16);
@@ -151,8 +145,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .header-card,
-    .header-backdrop :global(img),
-    .header-caret {
+    .header-backdrop :global(img) {
       transition: none;
     }
   }

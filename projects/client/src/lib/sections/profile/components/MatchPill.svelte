@@ -155,15 +155,12 @@
     opacity: 0.55;
     margin-inline-start: var(--ni-6);
     font-size: var(--font-size-tag);
-    transition:
-      transform var(--transition-increment) ease-out,
-      opacity var(--transition-increment) ease-out;
+    transition: opacity var(--transition-increment) ease-out;
   }
 
   .trakt-match-pill:hover .trakt-match-pill-caret,
   .trakt-match-pill:focus-visible .trakt-match-pill-caret {
     opacity: 0.9;
-    transform: translateX(var(--ni-2));
   }
 
   /* Skeleton inner blocks sized to typical pill content so the outer

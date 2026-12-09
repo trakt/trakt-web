@@ -66,9 +66,7 @@
     align-items: center;
     opacity: 0.55;
 
-    transition:
-      transform var(--transition-increment) ease-out,
-      opacity var(--transition-increment) ease-out;
+    transition: opacity var(--transition-increment) ease-out;
 
     :global(svg) {
       width: var(--preview-caret-size);
@@ -78,6 +76,5 @@
 
   .preview-button:hover .preview-caret {
     opacity: 0.9;
-    transform: translateX(calc(var(--rtl-sign) * var(--ni-2)));
   }
 </style>
