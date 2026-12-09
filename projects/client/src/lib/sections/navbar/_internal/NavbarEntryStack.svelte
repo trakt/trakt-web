@@ -1,5 +1,6 @@
 <script lang="ts">
   import { useOnboardingState } from "$lib/features/onboarding/useOnboardingState.ts";
+  import MixtapeMixNavbarEntry from "$lib/sections/mixtape/MixtapeMixNavbarEntry.svelte";
   import MixtapeNavbarEntry from "$lib/sections/mixtape/MixtapeNavbarEntry.svelte";
   import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
   import { collapseOut } from "$lib/utils/transitions/collapseOut.ts";
@@ -50,9 +51,13 @@
     observeDimension: observeOnboarding,
   } = useDimensionObserver("width");
 
+  const { observedDimension: mixWidth, observeDimension: observeMix } =
+    useDimensionObserver("width");
+
   const entryWidths = $derived({
     today: $todayWidth,
     mixtape: $mixtapeWidth,
+    mix: $mixWidth,
     onboarding: $onboardingWidth,
   });
   const entryWidth = $derived(entry ? entryWidths[entry] : 0);
@@ -80,6 +85,9 @@
         {#if $onboarding}
           <OnboardingNavbarEntry {...$onboarding} />
         {/if}
+      </div>
+      <div class="entry-stack-row" data-row="mix" use:observeMix>
+        <MixtapeMixNavbarEntry />
       </div>
     </div>
   </div>
@@ -114,6 +122,15 @@
     &:has(:global(.trakt-link:focus-visible)) {
       outline: var(--border-thickness-xs) solid var(--color-link-active);
       outline-offset: var(--ni-2);
+    }
+
+    /*
+      A row that has earned a moment (the loaded Mix it deck) marks itself
+      with data-entry-glow; the glow has to sit on the stack because the
+      rows are clipped to the pill.
+    */
+    &:has(:global([data-entry-glow])) {
+      box-shadow: var(--shadow-navbar-entry), var(--shadow-navbar-entry-glow);
     }
 
     &[data-entry="today"]:not(:has(:global(.trakt-today-navbar-entry))) {
@@ -167,11 +184,20 @@
       &[data-row="mixtape"] {
         transform: translateY(var(--entry-roll-distance));
       }
+
+      &[data-row="mix"] {
+        transform: translateY(var(--entry-roll-distance));
+      }
+    }
+
+    &[data-entry="mix"] .entry-stack-row[data-row="mixtape"] {
+      transform: translateY(calc(-1 * var(--entry-roll-distance)));
     }
 
     &[data-entry="today"] .entry-stack-row[data-row="today"],
     &[data-entry="mixtape"] .entry-stack-row[data-row="mixtape"],
-    &[data-entry="onboarding"] .entry-stack-row[data-row="onboarding"] {
+    &[data-entry="onboarding"] .entry-stack-row[data-row="onboarding"],
+    &[data-entry="mix"] .entry-stack-row[data-row="mix"] {
       transform: translateY(0);
       opacity: 1;
       visibility: visible;
