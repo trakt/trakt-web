@@ -134,4 +134,11 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
     description: () => m.preview_feature_description_poster_gradient_backdrop(),
     audience: 'director',
   },
+  [FeatureFlag.ManyFaces]: {
+    icon: PeopleIcon,
+    title: () => m.preview_feature_title_many_faces(),
+    addedAt: new Date('2026-12-04'),
+    description: () => m.preview_feature_description_many_faces(),
+    audience: 'director',
+  },
 };

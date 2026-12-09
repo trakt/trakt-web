@@ -13,4 +13,5 @@ export enum FeatureFlag {
   SummaryHeaderMasthead = 'summary-header-masthead',
   SummaryGlanceStrip = 'summary-glance-strip',
   PosterGradientBackdrop = 'poster-gradient-backdrop',
+  ManyFaces = 'many-faces',
 }

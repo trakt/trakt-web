@@ -18143,6 +18143,11 @@
       "default": "Share via...",
       "description": "Text of the share menu option that opens the share options of the device."
     },
+    "aria_label_many_faces_face": {
+      "default": "{character} in {title}, {year}",
+      "description": "Screen reader label for one character face in the hand of faces of an actor who has died, e.g. \"Alfred in The Dark Knight, 2008\".",
+      "exclude": ["android", "ios"]
+    },
     "button_label_show_cast_actors": {
       "default": "Show actors",
       "description": "Label of the button in a title's cast section that turns every cast card from the character portrait to the actor's photo. The choice is kept for every title."
@@ -18268,6 +18273,15 @@
       "default": "as {character}",
       "description": "Small caption on a person's photo when it shows them in costume as a character. It is followed by the title of the movie or show, e.g. 'as Juliette Nichols · Silo'. {character} is the name of the character."
     },
+    "preview_feature_description_many_faces": {
+      "default": "On the page of an actor who has died, their photo becomes a hand of the characters they played. Tap it to fan out their career.",
+      "description": "Description of the Many Faces preview feature in the preview features list.",
+      "exclude": ["android", "ios"]
+    },
+    "preview_feature_description_people_header_masthead": {
+      "default": "Rebuilds the person page as a magazine cover, with the headshot centre stage and their birth, age, height and socials centred beneath.",
+      "description": "Description for the masthead people header preview feature."
+    },
     "preview_feature_description_poster_gradient_backdrop": {
       "default": "Swaps the artwork behind the masthead's poster for a gradient drawn from the poster's own two dominant colours - and behind a person, from the poster of the title they are best known for - so the band always matches what stands in front of it.",
       "description": "Description for the poster-colour backdrop preview feature."
@@ -18279,6 +18293,15 @@
     "preview_feature_description_summary_header_masthead": {
       "default": "Rebuilds the movie and show header as a magazine cover, with a backdrop band and centred title over a strip of credits, scores and listings.",
       "description": "Description for the masthead summary header preview feature."
+    },
+    "preview_feature_title_many_faces": {
+      "default": "The Many Faces",
+      "description": "Name of a preview feature: on the page of an actor who has died, their photo becomes a hand of the characters they played.",
+      "exclude": ["android", "ios"]
+    },
+    "preview_feature_title_people_header_masthead": {
+      "default": "Masthead person header",
+      "description": "Product feature name for the masthead people header preview feature."
     },
     "preview_feature_title_poster_gradient_backdrop": {
       "default": "Poster-colour backdrop",
@@ -18303,6 +18326,11 @@
     "tag_text_airs_tomorrow": {
       "default": "Airs tomorrow",
       "description": "Pill in the episode drawer for an episode that airs tomorrow."
+    },
+    "tag_text_many_faces_count": {
+      "default": "{count} faces · {first}–{last}",
+      "description": "Tag under the photo of an actor who has died: how many of their characters can be fanned out, and the years they span, e.g. \"21 faces · 1964–2023\". Shown in capitals; tapping it fans the faces out.",
+      "exclude": ["android", "ios"]
     },
     "tag_text_watch_slot_in_theaters": {
       "default": "In theaters",
@@ -18429,6 +18457,11 @@
           "description": "Chart position, such as 12."
         }
       }
+    },
+    "text_many_faces_photo": {
+      "default": "Photo",
+      "description": "Last entry in the row of years under an actor's fanned-out character faces: their own photo, after all the years of their roles. One short word.",
+      "exclude": ["android", "ios"]
     },
     "text_not_available_to_stream": {
       "default": "Not available to stream",
