@@ -37,35 +37,43 @@ function toCrewMember(crewResponse: CrewResponse): CrewMember {
   };
 }
 
+function toPortraitOf({ media, id, season }: PortraitOf) {
+  return season != null ? `show-${id}-s${season}` : `${media}-${id}`;
+}
+
 function toPortrait(
-  { media, id, season, token }: PortraitOf,
+  portraitOf: PortraitOf,
   personId: number,
-): CastMember['headshot'] {
+): NonNullable<CastMember['portrait']> {
   const toUrl = (size: 'thumb' | 'medium') =>
     `${toMediaImageUrl({
       type: 'portraits',
-      id:
-        season != null
-          ? `show-${id}-s${season}-${personId}`
-          : `${media}-${id}-${personId}`,
+      id: `${toPortraitOf(portraitOf)}-${personId}` as `show-${number}-${number}`,
       slot: 'portrait',
       size,
-    })}?verify=${token}` as HttpsUrl;
+    })}?verify=${portraitOf.token}` as HttpsUrl;
 
-  return { url: { medium: toUrl('medium'), thumb: toUrl('thumb') } };
+  return {
+    of: toPortraitOf(portraitOf),
+    url: { medium: toUrl('medium'), thumb: toUrl('thumb') },
+  };
 }
 
-function toCastHeadshot(
+function toCastImages(
   castResponse: CastResponse,
   portraitOf: PortraitOf | Nil,
-): CastMember['headshot'] {
+): Pick<CastMember, 'headshot' | 'portrait'> {
   const personId = castResponse.person.ids.trakt;
+  const headshot = mapToHeadshot({
+    id: personId,
+    images: castResponse.person.images,
+  });
 
-  if (portraitOf) {
-    return toPortrait(portraitOf, personId);
+  if (!portraitOf) {
+    return { headshot };
   }
 
-  return mapToHeadshot({ id: personId, images: castResponse.person.images });
+  return { headshot, portrait: toPortrait(portraitOf, personId) };
 }
 
 function toCastMember(portraitOf: PortraitOf | Nil) {
@@ -76,7 +84,7 @@ function toCastMember(portraitOf: PortraitOf | Nil) {
       ...toMember(castResponse),
       characterName: castResponse.character ?? characters.at(0) ?? '',
       ...(characters.length > 1 ? { characters } : {}),
-      headshot: toCastHeadshot(castResponse, portraitOf),
+      ...toCastImages(castResponse, portraitOf),
     };
   };
 }

@@ -112,12 +112,8 @@ describe.skip('CastDrawerHost', () => {
       screen.getByAltText('Headshot of Rebecca Ferguson'),
     ).toBeInTheDocument();
     expect(screen.queryByText('Graham Yost')).not.toBeInTheDocument();
-    expect(screen.getByRole('radio', { name: 'Main Cast' })).toHaveTextContent(
-      '',
-    );
-    expect(
-      screen.getByRole('radio', { name: 'Supporting Cast' }),
-    ).toHaveTextContent('');
+    expect(screen.getByRole('radio', { name: 'Cast' })).toHaveTextContent('');
+    expect(screen.getByRole('radio', { name: 'Guests' })).toHaveTextContent('');
     expect(screen.getByRole('radio', { name: 'Crew' })).toHaveTextContent('');
 
     await user.click(screen.getByRole('radio', { name: 'Crew' }));
@@ -149,9 +145,7 @@ describe.skip('CastDrawerHost', () => {
         screen.getByRole('heading', { name: /^Crew/ }),
       ).toBeInTheDocument();
     });
-    expect(
-      screen.getByRole('radio', { name: 'Main Cast' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: 'Cast' })).toBeInTheDocument();
     expect(screen.getByRole('radio', { name: 'Crew' })).toBeInTheDocument();
   });
 
@@ -177,7 +171,7 @@ describe.skip('CastDrawerHost', () => {
       }),
     ).toBeInTheDocument();
 
-    await user.click(screen.getByRole('radio', { name: 'Supporting Cast' }));
+    await user.click(screen.getByRole('radio', { name: 'Guests' }));
 
     expect(
       await screen.findByRole('heading', {

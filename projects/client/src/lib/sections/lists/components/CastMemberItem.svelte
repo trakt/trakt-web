@@ -1,6 +1,7 @@
 <script lang="ts">
   import CardCover from "$lib/components/card/CardCover.svelte";
   import CardFooter from "$lib/components/card/CardFooter.svelte";
+  import FlipCard from "$lib/components/card/FlipCard.svelte";
   import Link from "$lib/components/link/Link.svelte";
   import EpisodeCountTag from "$lib/components/media/tags/EpisodeCountTag.svelte";
   import { TagIntlProvider } from "$lib/components/media/tags/TagIntlProvider";
@@ -11,22 +12,53 @@
   import type { ExtendedMediaStoreProps } from "$lib/models/MediaStoreProps.ts";
   import type { ExtendedMediaType } from "$lib/requests/models/ExtendedMediaType";
   import type { CastMember } from "$lib/requests/models/MediaCrew";
+  import { useCastFace } from "$lib/sections/lists/stores/useCastFace.ts";
+  import { PORTRAIT_CONTEXT_PARAM } from "$lib/sections/summary/constants.ts";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
 
   type CastMemberCardProps = {
     castMember: CastMember;
     type: ExtendedMediaType;
     spoiler?: ExtendedMediaStoreProps;
+    /** How long this card waits before it turns, so a swap ripples along. */
+    flipDelayMs?: number;
   };
 
-  const { castMember, type, spoiler }: CastMemberCardProps = $props();
+  const {
+    castMember,
+    type,
+    spoiler,
+    flipDelayMs = 0,
+  }: CastMemberCardProps = $props();
 
   const { isSpoilerHidden } = $derived(useCreditSpoiler(spoiler));
 
+  const { face, isPrimed } = useCastFace();
+  const portrait = $derived(castMember.portrait);
+  const isActor = $derived(!portrait || $face === "actor");
+  /*
+    Read guarded: a title found to have no renders drops the portrait from a
+    card already on screen.
+  */
+  const portraitSrc = $derived(
+    portrait?.url.thumb ?? castMember.headshot.url.thumb,
+  );
+
+  /* The person page opens on the face the card showed. */
   const params = $derived({
     [`${type}s`]: "acting" as const,
+    [PORTRAIT_CONTEXT_PARAM]: isActor ? undefined : portrait?.of,
   });
 </script>
+
+{#snippet cover(src: string)}
+  <CardCover
+    title={castMember.name}
+    {src}
+    alt={`${m.image_alt_person_headshot({ person: castMember.name })}`}
+    {tag}
+  />
+{/snippet}
 
 {#snippet tag()}
   {#if type === "show" && castMember.episodeCount}
@@ -43,12 +75,28 @@
 <div class="trakt-cast-member-item">
   <PersonCard>
     <Link focusable={false} href={UrlBuilder.people(castMember.key, params)}>
-      <CardCover
-        title={castMember.name}
-        src={castMember.headshot.url.thumb}
-        alt={`${m.image_alt_person_headshot({ person: castMember.name })}`}
-        {tag}
-      />
+      {#if portrait}
+        <div
+          class="cast-cover-flip"
+          data-cast-key={castMember.key}
+          style:--flip-card-delay={`${flipDelayMs}ms`}
+        >
+          <FlipCard isFlipped={isActor}>
+            {#snippet front()}
+              {#if !isActor || $isPrimed}
+                {@render cover(portraitSrc)}
+              {/if}
+            {/snippet}
+            {#snippet back()}
+              {#if isActor || $isPrimed}
+                {@render cover(castMember.headshot.url.thumb)}
+              {/if}
+            {/snippet}
+          </FlipCard>
+        </div>
+      {:else}
+        {@render cover(castMember.headshot.url.thumb)}
+      {/if}
     </Link>
     <CardFooter>
       <p class="trakt-card-title trakt-cast-name" title={castMember.name}>
@@ -70,6 +118,10 @@
 
     --color-background-stem-tag: var(--color-background-cover-tag);
     --shadow-stem-tag: var(--shadow-cover-tag);
+  }
+
+  .cast-cover-flip {
+    --border-radius-flip-card: var(--border-radius-m);
   }
 
   .trakt-cast-name {

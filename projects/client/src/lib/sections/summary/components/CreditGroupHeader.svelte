@@ -19,10 +19,10 @@
   <div class="trakt-list-header-content">
     <div class="trakt-list-title">
       <div class="trakt-list-title-wrapper">
-        <span class="bold ellipsis">
+        <span class="label secondary ellipsis">
           {label}
         </span>
-        <span class="small secondary ellipsis">
+        <span class="label secondary group-count">
           {peopleCount}
         </span>
       </div>
@@ -51,8 +51,19 @@
   }
 
   .trakt-list-title-wrapper {
-    flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    gap: var(--gap-xs);
+  }
+
+  .group-count {
+    display: flex;
+    gap: var(--gap-xs);
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+
+    &::before {
+      content: "·";
+    }
   }
 
   .trakt-list-title {

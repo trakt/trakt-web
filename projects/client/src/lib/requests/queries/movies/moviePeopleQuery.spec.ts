@@ -30,7 +30,7 @@ describe('moviePeopleQuery', () => {
       waitFor: (response) => response.isSuccess,
     });
 
-    expect(result.data?.cast.at(0)?.headshot.url.thumb).toContain(
+    expect(result.data?.cast.at(0)?.portrait?.url.thumb).toContain(
       `/portraits/movie-${MovieHereticMappedMock.id}-`,
     );
   });

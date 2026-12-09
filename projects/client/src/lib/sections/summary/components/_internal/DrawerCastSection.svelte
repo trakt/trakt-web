@@ -10,6 +10,7 @@
   import CreditsToggler from "$lib/sections/summary/components/CreditsToggler.svelte";
   import { toActiveCreditsType } from "$lib/sections/summary/components/toActiveCreditsType.ts";
   import { toCreditGroups } from "$lib/sections/summary/components/toCreditGroups.ts";
+  import { useCastFace } from "$lib/sections/lists/stores/useCastFace.ts";
   import { toVisibleCreditGroups } from "$lib/sections/summary/components/toVisibleCreditGroups.ts";
   import type { CreditsType } from "$lib/sections/summary/models/CreditsType.ts";
   import DrawerCreditListSkeleton from "./DrawerCreditListSkeleton.svelte";
@@ -27,6 +28,8 @@
     isLoading?: boolean;
   } = $props();
 
+  const { face } = useCastFace();
+
   let searchTerm = $state("");
   let creditsType = $state<CreditsType>("main");
 
@@ -34,7 +37,7 @@
   const isSearching = $derived(normalizedSearchTerm.length > 0);
 
   const creditGroups = $derived(
-    toCreditGroups({ crew, type }),
+    toCreditGroups({ crew, type, face: $face }),
   );
   const activeCreditsType = $derived(
     toActiveCreditsType({ groups: creditGroups, creditsType }),

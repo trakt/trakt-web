@@ -196,8 +196,8 @@ export const UrlBuilder = {
   movies: () => '/movies',
   movie: (id: string, params: Record<string, string | number> = {}) =>
     `/movies/${id}${buildParamString(params)}`,
-  people: (id: string, positions?: CrewPositions) =>
-    `/people/${id}${buildParamString(positions ?? {})}`,
+  people: (id: string, params?: CrewPositions & { as?: string }) =>
+    `/people/${id}${buildParamString(params ?? {})}`,
   season: (id: string, season: number) => `/shows/${id}/seasons/${season}`,
   episode: (id: string, season: number, episode: number) =>
     `/shows/${id}/seasons/${season}/episodes/${episode}`,

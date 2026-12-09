@@ -54,7 +54,7 @@ describe('showPeopleQuery', () => {
         waitFor: (response) => response.isSuccess,
       });
 
-      expect(result.data?.cast.at(0)?.headshot.url.thumb).toContain(
+      expect(result.data?.cast.at(0)?.portrait?.url.thumb).toContain(
         portraitPath,
       );
       expect(showPeopleQuery(params).queryKey).not.toEqual(

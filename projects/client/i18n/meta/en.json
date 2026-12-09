@@ -18143,9 +18143,33 @@
       "default": "Share via...",
       "description": "Text of the share menu option that opens the share options of the device."
     },
+    "button_label_show_cast_actors": {
+      "default": "Show actors",
+      "description": "Label of the button in a title's cast section that turns every cast card from the character portrait to the actor's photo. The choice is kept for every title."
+    },
+    "button_label_show_cast_characters": {
+      "default": "Show characters",
+      "description": "Label of the button in a title's cast section that turns every cast card from the actor's photo back to the character portrait. The choice is kept for every title."
+    },
+    "button_label_show_character_portrait": {
+      "default": "Show {character}",
+      "description": "Aria-label for the small round photo that flips an actor's photo back to their character portrait. {character} is the name of the character."
+    },
+    "button_label_show_character_portrait_unknown": {
+      "default": "Show character portrait",
+      "description": "Aria-label for the small round photo that flips an actor's photo back to their character portrait, used when the character's name is not known."
+    },
+    "button_label_show_person_photo": {
+      "default": "Show photo of {name}",
+      "description": "Aria-label for the small round photo that flips a character portrait over to the real photo of the actor. {name} is the actor's name."
+    },
     "button_label_where_to_watch_country": {
       "default": "Choose country",
       "description": "Aria-label for the country picker at the top of the where-to-watch drawer."
+    },
+    "header_guests": {
+      "default": "Guests",
+      "description": "Short label for the guest stars of a show, season or episode, as a filter pill in the people section of a drawer."
     },
     "header_reality_real": {
       "default": "What's real",
@@ -18195,6 +18219,19 @@
       "default": "All countries",
       "description": "Option in the where-to-watch drawer country menu that shows every country at once. Shown in caps in a small pill."
     },
+    "person_portrait_label_as_character": {
+      "default": "as {character}",
+      "description": "Small caption on a person's photo when it shows them in costume as a character. It is followed by the title of the movie or show, e.g. 'as Juliette Nichols · Silo'. {character} is the name of the character."
+    },
+    "preview_feature_description_many_faces": {
+      "default": "On the page of an actor who has died, their photo becomes a hand of the characters they played. Tap it to fan out their career.",
+      "description": "Description of the Many Faces preview feature in the preview features list.",
+      "exclude": ["android", "ios"]
+    },
+    "preview_feature_description_people_header_masthead": {
+      "default": "Rebuilds the person page as a magazine cover, with the headshot centre stage and their birth, age, height and socials centred beneath.",
+      "description": "Description for the masthead people header preview feature."
+    },
     "preview_feature_description_poster_gradient_backdrop": {
       "default": "Swaps the artwork behind the masthead's poster for a gradient drawn from the poster's own two dominant colours - and behind a person, from the poster of the title they are best known for - so the band always matches what stands in front of it.",
       "description": "Description for the poster-colour backdrop preview feature."
@@ -18206,6 +18243,15 @@
     "preview_feature_description_summary_header_masthead": {
       "default": "Rebuilds the movie and show header as a magazine cover, with a backdrop band and centred title over a strip of credits, scores and listings.",
       "description": "Description for the masthead summary header preview feature."
+    },
+    "preview_feature_title_many_faces": {
+      "default": "The Many Faces",
+      "description": "Name of a preview feature: on the page of an actor who has died, their photo becomes a hand of the characters they played.",
+      "exclude": ["android", "ios"]
+    },
+    "preview_feature_title_people_header_masthead": {
+      "default": "Masthead person header",
+      "description": "Product feature name for the masthead people header preview feature."
     },
     "preview_feature_title_poster_gradient_backdrop": {
       "default": "Poster-colour backdrop",

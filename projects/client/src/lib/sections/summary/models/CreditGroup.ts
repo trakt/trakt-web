@@ -5,5 +5,7 @@ export type CreditGroup = {
   id: string;
   type: CreditsType;
   label: string;
+  /** The short name on the toggle pill; `label` heads the list. */
+  pillLabel: string;
   members: CreditMember[];
 };

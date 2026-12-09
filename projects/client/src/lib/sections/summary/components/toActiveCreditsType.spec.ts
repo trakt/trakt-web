@@ -6,6 +6,7 @@ const toGroup = (type: CreditGroup['type']): CreditGroup => ({
   id: type,
   type,
   label: type,
+  pillLabel: type,
   members: [],
 });
 

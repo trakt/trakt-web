@@ -18,12 +18,12 @@ describe('DrawerCastSection', () => {
     ).toBeInTheDocument();
     expect(screen.queryByText('Sophie Thompson')).not.toBeInTheDocument();
     expect(screen.queryByText('2 eps.')).not.toBeInTheDocument();
-    expect(screen.getByRole('radio', { name: 'Main Cast' })).toHaveAttribute(
+    expect(screen.getByRole('radio', { name: 'Cast' })).toHaveAttribute(
       'aria-checked',
       'true',
     );
 
-    await user.click(screen.getByRole('radio', { name: 'Supporting Cast' }));
+    await user.click(screen.getByRole('radio', { name: 'Guests' }));
     expect(
       within(
         screen.getByRole('list', { name: 'Supporting Cast 1 person' }),
@@ -84,7 +84,7 @@ describe('DrawerCastSection', () => {
     ).toBeInTheDocument();
     expect(screen.getByText('Rebecca Ferguson')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('radio', { name: 'Supporting Cast' }));
+    await user.click(screen.getByRole('radio', { name: 'Guests' }));
     expect(
       screen.getByRole('list', { name: 'Supporting Cast 1 person' }),
     ).toBeInTheDocument();
@@ -106,7 +106,7 @@ describe('DrawerCastSection', () => {
     expect(screen.getByRole('radio', { name: 'Cast' })).toBeInTheDocument();
     expect(screen.getByRole('radio', { name: 'Crew' })).toBeInTheDocument();
     expect(
-      screen.queryByRole('radio', { name: 'Supporting Cast' }),
+      screen.queryByRole('radio', { name: 'Guests' }),
     ).not.toBeInTheDocument();
   });
 });

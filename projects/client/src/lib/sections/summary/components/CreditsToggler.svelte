@@ -8,7 +8,8 @@
   import type { Snippet } from "svelte";
   import type { CreditsTogglerProps } from "./CreditsTogglerProps.ts";
 
-  const { groups, value, onChange }: CreditsTogglerProps = $props();
+  const { groups, value, onChange, showCount = false }: CreditsTogglerProps =
+    $props();
 
   const icons: Record<CreditsType, Snippet> = {
     main: mainIcon,
@@ -16,13 +17,28 @@
     crew: crewIcon,
   };
 
+  /* One pill per type: Crew can hold a second section, its award winners. */
   const options = $derived<ToggleOption<CreditsType>[]>(
-    groups.map((group) => ({
-      value: group.type,
-      text: () => group.label,
-      label: () => group.label,
-      icon: icons[group.type],
-    })),
+    [...Map.groupBy(groups, (group) => group.type).values()].flatMap(
+      (sameType) => {
+        const first = sameType.at(0);
+        if (!first) return [];
+
+        const count = sameType.reduce(
+          (sum, group) => sum + group.members.length,
+          0,
+        );
+        return [
+          {
+            value: first.type,
+            text: () => first.pillLabel,
+            label: () => first.pillLabel,
+            icon: icons[first.type],
+            ...(showCount ? { count } : {}),
+          },
+        ];
+      },
+    ),
   );
 </script>
 

@@ -4,12 +4,14 @@ import type {
   CrewMember,
   MediaCrew,
 } from '$lib/requests/models/MediaCrew.ts';
+import type { CastFace } from '$lib/sections/lists/models/CastFace.ts';
 import type { CreditMember } from '$lib/sections/lists/models/CreditMember.ts';
 import { toTranslatedJob } from '$lib/utils/formatting/string/toTranslatedJob.ts';
 
 type ToCreditMembersProps = {
   crew: MediaCrew;
   type: ExtendedMediaType;
+  face: CastFace;
 };
 
 type CreditMembers = {
@@ -63,6 +65,7 @@ const toCrewCreditMember = (crewMember: CrewMember): CreditMember => ({
 export function toCreditMembers({
   crew,
   type,
+  face,
 }: ToCreditMembersProps): CreditMembers {
   const castPositions =
     type === 'movie'
@@ -76,10 +79,14 @@ export function toCreditMembers({
       description: descriptionItems.join(', '),
       descriptionItems,
       episodeCount: castMember.episodeCount,
-      headshot: castMember.headshot,
+      headshot:
+        face === 'character' && castMember.portrait
+          ? { url: castMember.portrait.url }
+          : castMember.headshot,
       key: castMember.key,
       name: castMember.name,
       positions: castPositions,
+      portraitOf: face === 'character' ? castMember.portrait?.of : undefined,
     };
   };
 

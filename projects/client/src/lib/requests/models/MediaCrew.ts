@@ -20,6 +20,7 @@ export const CastMemberSchema = baseSchema.extend({
   headshot: z.object({
     url: ImageUrlsSchema,
   }),
+  portrait: z.object({ of: z.string(), url: ImageUrlsSchema }).optional(),
 });
 export type CastMember = z.infer<typeof CastMemberSchema>;
 

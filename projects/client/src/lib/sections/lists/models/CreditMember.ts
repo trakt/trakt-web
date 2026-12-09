@@ -9,4 +9,6 @@ export type CreditMember = {
   headshot?: CastMember['headshot'];
   episodeCount?: number;
   positions?: CrewPositions;
+  /** Set while the card shows the character: the person page opens on it. */
+  portraitOf?: string;
 };

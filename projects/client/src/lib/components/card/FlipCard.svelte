@@ -28,6 +28,11 @@
     height: var(--height-flip-card, auto);
 
     transition: var(--transition-flip-card);
+    transition-delay: var(--flip-card-delay, 0s);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition-delay: 0s;
+    }
 
     &.is-flipped {
       --flip-card-angle: 180deg;

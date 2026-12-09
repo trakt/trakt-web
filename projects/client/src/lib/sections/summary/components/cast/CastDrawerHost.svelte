@@ -11,10 +11,15 @@
   import CreditsToggler from "$lib/sections/summary/components/CreditsToggler.svelte";
   import { toActiveCreditsType } from "$lib/sections/summary/components/toActiveCreditsType.ts";
   import { toCreditGroups } from "$lib/sections/summary/components/toCreditGroups.ts";
+  import { useCastFace } from "$lib/sections/lists/stores/useCastFace.ts";
   import { toVisibleCreditGroups } from "$lib/sections/summary/components/toVisibleCreditGroups.ts";
   import type { CreditsType } from "$lib/sections/summary/models/CreditsType.ts";
   import { fade } from "svelte/transition";
   import DrawerCreditListSkeleton from "$lib/sections/summary/components/_internal/DrawerCreditListSkeleton.svelte";
+  import { fromRune } from "$lib/utils/store/fromRune.svelte";
+  import CastFaceToggle from "$lib/sections/lists/components/CastFaceToggle.svelte";
+  import { useHasCharacterRenders } from "$lib/sections/lists/stores/useHasCharacterRenders.ts";
+  import { withoutPortrait } from "$lib/sections/lists/withoutPortrait.ts";
 
   const {
     onClose,
@@ -30,6 +35,22 @@
     isLoading?: boolean;
   } = $props();
 
+  const { face } = useCastFace();
+
+  /* Titles without renders keep the real photos and lose the toggle. */
+  const hasRenders = useHasCharacterRenders(
+    fromRune(() => [...crew.cast, ...crew.guestStars]),
+  );
+  const faceCrew = $derived(
+    $hasRenders === false
+      ? {
+          ...crew,
+          cast: crew.cast.map(withoutPortrait),
+          guestStars: crew.guestStars.map(withoutPortrait),
+        }
+      : crew,
+  );
+
   let isOpen = $state(false);
   let searchTerm = $state("");
   let creditsType = $state<CreditsType>("main");
@@ -38,7 +59,7 @@
   const isSearching = $derived(normalizedSearchTerm.length > 0);
 
   const creditGroups = $derived(
-    toCreditGroups({ crew, type }),
+    toCreditGroups({ crew: faceCrew, type, face: $face }),
   );
   const activeCreditsType = $derived(
     toActiveCreditsType({ groups: creditGroups, creditsType }),
@@ -54,17 +75,37 @@
       creditsType: activeCreditsType,
     }),
   );
+
+  const showsFaceToggle = $derived(
+    !isLoading &&
+      $hasRenders === true &&
+      (isSearching || activeCreditsType !== "crew"),
+  );
 </script>
 
 <Drawer
   {onClose}
   onOpened={() => (isOpen = true)}
   title={m.drawer_title_people()}
-  size="large"
+  size="tall"
   headerVariant="overlay"
 >
   {#if isOpen}
     <div class="cast-drawer-content" transition:fade={{ duration: 150 }}>
+      {#if !isSearching && !isLoading}
+        <div class="credits-filters">
+          <CreditsToggler
+            groups={creditGroups}
+            value={activeCreditsType}
+            onChange={(value) => (creditsType = value)}
+          />
+
+          {#if showsFaceToggle}
+            <CastFaceToggle />
+          {/if}
+        </div>
+      {/if}
+
       <DrawerSearchInput
         bind:value={searchTerm}
         label={m.input_label_search_credit_members()}
@@ -103,16 +144,6 @@
       {/if}
     </div>
   {/if}
-
-  {#snippet badge()}
-    {#if !isSearching && !isLoading}
-      <CreditsToggler
-        groups={creditGroups}
-        value={activeCreditsType}
-        onChange={(value) => (creditsType = value)}
-      />
-    {/if}
-  {/snippet}
 </Drawer>
 
 <style lang="scss">
@@ -120,6 +151,13 @@
     display: flex;
     flex-direction: column;
     gap: var(--gap-m);
+
+    .credits-filters {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--gap-m);
+    }
 
     .credit-list,
     .credit-list-group,

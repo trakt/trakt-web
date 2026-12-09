@@ -6,7 +6,12 @@
   import type { CastMember } from "$lib/requests/models/MediaCrew";
   import { SummaryDrawers } from "$lib/sections/summary/SummaryDrawers.ts";
   import { summaryDrawerNavigation } from "$lib/sections/summary/summaryDrawerNavigation.ts";
+  import { fromRune } from "$lib/utils/store/fromRune.svelte";
+  import CastFaceToggle from "./components/CastFaceToggle.svelte";
   import CastMemberItem from "./components/CastMemberItem.svelte";
+  import { stageCastRipple } from "./stageCastRipple.ts";
+  import { useHasCharacterRenders } from "./stores/useHasCharacterRenders.ts";
+  import { withoutPortrait } from "./withoutPortrait.ts";
 
   type CastListProps = {
     title: string;
@@ -20,15 +25,32 @@
 
   const { buildDrawerLink } = summaryDrawerNavigation();
   const castDrawerLink = $derived(buildDrawerLink(SummaryDrawers.Cast));
+
+  /* Titles without renders keep the real photos and lose the toggle. */
+  const hasRenders = useHasCharacterRenders(fromRune(() => cast));
+  const castFaces = $derived(
+    $hasRenders === false ? cast.map(withoutPortrait) : cast,
+  );
+
+  let flipDelays = $state<ReadonlyMap<string, number>>(new Map());
+
+  const stageRipple = (button: HTMLElement) => {
+    flipDelays = stageCastRipple(button.closest("section"));
+  };
 </script>
+
+{#snippet faceToggle()}
+  <CastFaceToggle onswap={stageRipple} />
+{/snippet}
 
 <SectionList
   id={{
     scope: `cast-list-${type}`,
     key: slug,
   }}
-  items={cast}
+  items={castFaces}
   {title}
+  actions={$hasRenders ? faceToggle : undefined}
   drilldown={{
     ...castDrawerLink,
     source: { id: "social" },
@@ -37,6 +59,11 @@
   --height-list="var(--height-person-list)"
 >
   {#snippet item(castMember)}
-    <CastMemberItem {castMember} {type} {spoiler} />
+    <CastMemberItem
+      {castMember}
+      {type}
+      {spoiler}
+      flipDelayMs={flipDelays.get(castMember.key)}
+    />
   {/snippet}
 </SectionList>

@@ -111,8 +111,12 @@ describe('mapToMediaCrew', () => {
         token: '1794787200-mac',
       });
 
-      expect(crew.cast.at(0)?.headshot).toEqual(portrait('show-1390-447271'));
-      expect(crew.guestStars.at(0)?.headshot).toEqual(portrait('show-1390-9'));
+      expect(crew.cast.at(0)?.portrait).toMatchObject(
+        portrait('show-1390-447271'),
+      );
+      expect(crew.guestStars.at(0)?.portrait).toMatchObject(
+        portrait('show-1390-9'),
+      );
     });
 
     it('should use the movie character portrait for the cast', () => {
@@ -122,7 +126,9 @@ describe('mapToMediaCrew', () => {
         token: '1794787200-mac',
       });
 
-      expect(crew.cast.at(0)?.headshot).toEqual(portrait('movie-120-447271'));
+      expect(crew.cast.at(0)?.portrait).toMatchObject(
+        portrait('movie-120-447271'),
+      );
     });
 
     it('should use the season character portrait for the season cast', () => {
@@ -133,10 +139,10 @@ describe('mapToMediaCrew', () => {
         token: '1794787200-mac',
       });
 
-      expect(crew.cast.at(0)?.headshot).toEqual(
+      expect(crew.cast.at(0)?.portrait).toMatchObject(
         portrait('show-1390-s2-447271'),
       );
-      expect(crew.guestStars.at(0)?.headshot).toEqual(
+      expect(crew.guestStars.at(0)?.portrait).toMatchObject(
         portrait('show-1390-s2-9'),
       );
     });
@@ -149,9 +155,19 @@ describe('mapToMediaCrew', () => {
         token: '1794787200-mac',
       });
 
-      expect(crew.cast.at(0)?.headshot).toEqual(
+      expect(crew.cast.at(0)?.portrait).toMatchObject(
         portrait('show-1390-s0-447271'),
       );
+    });
+
+    it('should keep the person headshot next to the character portrait', () => {
+      const crew = mapToMediaCrew(response, {
+        media: 'show',
+        id: 1390,
+        token: '1794787200-mac',
+      });
+
+      expect(crew.cast.at(0)?.headshot).toEqual(headshot(447271));
     });
 
     it('should use the person headshot without a portrait target', () => {
@@ -159,6 +175,29 @@ describe('mapToMediaCrew', () => {
 
       expect(crew.cast.at(0)?.headshot).toEqual(headshot(447271));
       expect(JSON.stringify(crew)).not.toContain('/portraits/');
+    });
+
+    it('should name the portrait target the cast links carry', () => {
+      const of = (portraitOf: Parameters<typeof mapToMediaCrew>[1]) =>
+        mapToMediaCrew(response, portraitOf).cast.at(0)?.portrait;
+
+      expect(of({ media: 'show', id: 1390, token: 't' })).toMatchObject({
+        of: 'show-1390',
+      });
+      expect(of({ media: 'movie', id: 120, token: 't' })).toMatchObject({
+        of: 'movie-120',
+      });
+      expect(
+        of({ media: 'show', id: 1390, season: 2, token: 't' }),
+      ).toMatchObject({
+        of: 'show-1390-s2',
+      });
+    });
+
+    it('should carry no portrait target on a plain headshot', () => {
+      expect(mapToMediaCrew(response).cast.at(0)).not.toHaveProperty(
+        'portrait',
+      );
     });
 
     it('should keep the crew without a character portrait', () => {

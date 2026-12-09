@@ -34,9 +34,7 @@ describe('ShowCastDrawerHost', () => {
       ).queryByText('Sophie Thompson'),
     ).not.toBeInTheDocument();
 
-    await user.click(
-      await screen.findByRole('radio', { name: 'Supporting Cast' }),
-    );
+    await user.click(await screen.findByRole('radio', { name: 'Guests' }));
 
     const guests = await screen.findByRole('list', {
       name: 'Supporting Cast 1 person',
