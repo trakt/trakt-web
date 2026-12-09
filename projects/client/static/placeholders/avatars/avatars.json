@@ -1,0 +1,74 @@
+[
+  {
+    "index": 0,
+    "file": "01-afro-3d-glasses",
+    "name": "Afro & 3D glasses",
+    "background": "#4f86f0"
+  },
+  {
+    "index": 1,
+    "file": "02-bun-headphones",
+    "name": "Bun & headphones",
+    "background": "#ff8a65"
+  },
+  {
+    "index": 2,
+    "file": "03-cap",
+    "name": "Cap",
+    "background": "#35c2b0"
+  },
+  {
+    "index": 3,
+    "file": "04-long-hair-shades",
+    "name": "Long hair & shades",
+    "background": "#ffcf4d"
+  },
+  {
+    "index": 4,
+    "file": "05-headscarf-specs",
+    "name": "Headscarf & specs",
+    "background": "#ff7ab8"
+  },
+  {
+    "index": 5,
+    "file": "06-beret-beard",
+    "name": "Beret & beard",
+    "background": "#6cc4ff"
+  },
+  {
+    "index": 6,
+    "file": "07-popcorn-hat",
+    "name": "Popcorn hat",
+    "background": "#7fe3d0"
+  },
+  {
+    "index": 7,
+    "file": "08-sleep-mask",
+    "name": "Sleep mask",
+    "background": "#b9a3ff"
+  },
+  {
+    "index": 8,
+    "file": "09-mohawk-earring",
+    "name": "Mohawk & earring",
+    "background": "#6fd58f"
+  },
+  {
+    "index": 9,
+    "file": "10-big-beard-specs",
+    "name": "Big beard & specs",
+    "background": "#ffb05a"
+  },
+  {
+    "index": 10,
+    "file": "11-braids-shades",
+    "name": "Braids & shades up",
+    "background": "#ff7474"
+  },
+  {
+    "index": 11,
+    "file": "12-beanie-scarf",
+    "name": "Beanie & scarf",
+    "background": "#4f86f0"
+  }
+]

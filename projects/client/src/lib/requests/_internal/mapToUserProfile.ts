@@ -1,5 +1,5 @@
 import type { UserProfile } from '$lib/requests/models/UserProfile.ts';
-import { DEFAULT_AVATAR } from '$lib/utils/constants.ts';
+import { toAvatar } from '$lib/utils/avatar/toAvatar.ts';
 import { toUserName } from '$lib/utils/formatting/string/toUserName.ts';
 import { prependHttps } from '$lib/utils/url/prependHttps.ts';
 import type { ProfileResponse } from '@trakt/api';
@@ -20,9 +20,11 @@ export function mapToUserProfile(user: ProfileResponse): UserProfile {
     isDirector: Boolean(user.director),
     isDeleted: user.deleted,
     slug: user.ids.slug,
-    avatar: {
-      url: prependHttps(user.images?.avatar.full, DEFAULT_AVATAR),
-    },
+    avatar: toAvatar({
+      url: user.images?.avatar.full,
+      slug: user.ids.slug,
+      username: user.username,
+    }),
     location: user.location,
     about: user.about,
     cover,

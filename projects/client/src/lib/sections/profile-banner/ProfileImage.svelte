@@ -7,6 +7,7 @@
   import type { UserTierRingMotion } from "$lib/features/vip-veteran/UserTierRingMotion.ts";
   import type { TieredUser } from "$lib/features/vip-veteran/TieredUser.ts";
   import CrossOriginImage from "$lib/features/image/components/CrossOriginImage.svelte";
+  import type { Avatar } from "$lib/requests/models/Avatar";
   import { InvalidateAction } from "$lib/requests/models/InvalidateAction";
   import { removeAvatarRequest } from "$lib/requests/queries/users/removeAvatarRequest";
   import { uploadAvatarRequest } from "$lib/requests/queries/users/uploadAvatarRequest";
@@ -18,7 +19,7 @@
   import ProfileImageViewDialog from "./_internal/ProfileImageViewDialog.svelte";
   const {
     name,
-    src,
+    avatar,
     isEditable = false,
     member,
     ringMotion = "hover",
@@ -27,7 +28,7 @@
     badge,
   }: {
     name: string;
-    src: string;
+    avatar: Avatar;
     member?: TieredUser | Nil;
     ringMotion?: UserTierRingMotion;
     hasEntrance?: boolean;
@@ -40,6 +41,16 @@
   const isTierEnabled = useVipVeteranEnabled();
   const isClassic = $derived(!$isTierEnabled);
   const isVip = $derived(Boolean(member?.isVip));
+
+  let failedUrl = $state<string>();
+  const hasPhoto = $derived(
+    avatar.url !== avatar.fallback && failedUrl !== avatar.url,
+  );
+  const alt = $derived(
+    hasPhoto
+      ? m.image_alt_user_avatar({ username: name })
+      : m.image_alt_user_no_photo({ username: name }),
+  );
 
   type Dialog = "none" | "view" | "crop";
 
@@ -108,7 +119,7 @@
   <figure class="profile-image" data-sentry-block>
     <!-- This should be the first element, else: HierarchyRequestError -->
     <figcaption class="visually-hidden">
-      {m.image_alt_user_avatar({ username: name })}
+      {alt}
     </figcaption>
 
     <UserTierRing {member} motion={ringMotion} {hasEntrance} {isHighlighted}>
@@ -139,8 +150,10 @@
               }}
             >
               <CrossOriginImage
-                {src}
-                alt={m.image_alt_user_avatar({ username: name })}
+                src={avatar.url}
+                fallback={avatar.fallback}
+                {alt}
+                onerror={() => (failedUrl = avatar.url)}
               />
               {#if !isClassic}
                 <span class="edit-hint" aria-hidden="true">
@@ -157,8 +170,10 @@
         {/if}
       {:else}
         <CrossOriginImage
-          {src}
-          alt={m.image_alt_user_avatar({ username: name })}
+          src={avatar.url}
+          fallback={avatar.fallback}
+          {alt}
+          onerror={() => (failedUrl = avatar.url)}
         />
       {/if}
     </UserTierRing>
@@ -181,8 +196,8 @@
 
 {#if imageEdit.dialog === "view"}
   <ProfileImageViewDialog
-    {src}
-    alt={m.image_alt_user_avatar({ username: name })}
+    src={hasPhoto ? avatar.url : avatar.fallback}
+    {alt}
     onClose={() => (imageEdit.dialog = "none")}
   />
 {/if}

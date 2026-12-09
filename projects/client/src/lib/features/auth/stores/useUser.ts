@@ -77,6 +77,7 @@ const ANONYMOUS_USER: UserSettings = {
   location: undefined,
   avatar: {
     url: '',
+    fallback: '',
   },
   cover: {
     url: '',

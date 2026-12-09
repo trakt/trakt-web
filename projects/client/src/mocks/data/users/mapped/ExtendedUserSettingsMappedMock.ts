@@ -13,6 +13,7 @@ export const ExtendedUserMappedMock: UserSettings = {
   birthday: new Date('1977-03-21'),
   avatar: {
     url: 'https://media.trakt.tv/images/users/014/366/083/avatars/large/disco_cop.png',
+    fallback: '/placeholders/avatars/svg/04-long-hair-shades.svg',
   },
   cover: {
     url: 'https://whirling_in_rags.jpg',

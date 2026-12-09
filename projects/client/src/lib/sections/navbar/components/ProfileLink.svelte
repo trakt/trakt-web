@@ -25,7 +25,7 @@
       --image-size="var(--ni-32)"
       --border-width="var(--border-thickness-xs)"
       name={$user?.name?.first ?? ""}
-      src={$user?.avatar?.url ?? ""}
+      avatar={$user?.avatar ?? { url: "", fallback: "" }}
       member={$member}
       isHighlighted={$isActive}
     />

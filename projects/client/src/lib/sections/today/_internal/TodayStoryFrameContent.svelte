@@ -199,7 +199,10 @@
               <UserTierRing member={user}>
                 <CrossOriginImage
                   src={user.avatar.url}
-                  alt={m.image_alt_user_avatar({ username: user.username })}
+                  fallback={user.avatar.fallback}
+                  alt={user.avatar.url === user.avatar.fallback
+                    ? m.image_alt_user_no_photo({ username: user.username })
+                    : m.image_alt_user_avatar({ username: user.username })}
                 />
               </UserTierRing>
             </span>

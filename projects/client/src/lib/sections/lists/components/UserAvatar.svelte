@@ -23,6 +23,16 @@
     onClick,
     linked = true,
   }: UserAvatarProps = $props();
+
+  let failedUrl = $state<string>();
+  const hasPhoto = $derived(
+    user.avatar.url !== user.avatar.fallback && failedUrl !== user.avatar.url,
+  );
+  const alt = $derived(
+    hasPhoto
+      ? m.image_alt_user_avatar({ username: user.username })
+      : m.image_alt_user_no_photo({ username: user.username }),
+  );
 </script>
 
 {#snippet avatar()}
@@ -34,7 +44,9 @@
     <UserTierRing member={user}>
       <CrossOriginImage
         src={user.avatar.url}
-        alt={m.image_alt_user_avatar({ username: user.username })}
+        fallback={user.avatar.fallback}
+        {alt}
+        onerror={() => (failedUrl = user.avatar.url)}
       />
     </UserTierRing>
 

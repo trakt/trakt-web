@@ -18,7 +18,7 @@
         --image-size="var(--ni-80)"
         --border-width="var(--border-thickness-xs)"
         name={profile.name.first}
-        src={profile.avatar.url}
+        avatar={profile.avatar}
         member={profile}
       />
     </Link>

@@ -1,5 +1,6 @@
 import { defineQuery } from '$lib/features/query/defineQuery.ts';
 import { api, type ApiParams } from '$lib/requests/api.ts';
+import { AvatarSchema } from '$lib/requests/models/Avatar.ts';
 import { InvalidateAction } from '$lib/requests/models/InvalidateAction.ts';
 import {
   type Permission,
@@ -7,7 +8,7 @@ import {
 } from '$lib/requests/models/Permission.ts';
 import { UserNameSchema } from '$lib/requests/models/UserName.ts';
 import { assertDefined } from '$lib/utils/assert/assertDefined.ts';
-import { DEFAULT_AVATAR } from '$lib/utils/constants.ts';
+import { toAvatar } from '$lib/utils/avatar/toAvatar.ts';
 import { parseLocalDate } from '$lib/utils/date/parseLocalDate.ts';
 import { toUserName } from '$lib/utils/formatting/string/toUserName.ts';
 import { findDefined } from '$lib/utils/string/findDefined.ts';
@@ -33,9 +34,7 @@ export const UserSettingsSchema = z.object({
   about: z.string().nullish(),
   location: z.string().optional(),
   joinedAt: z.date().optional(),
-  avatar: z.object({
-    url: z.string(),
-  }),
+  avatar: AvatarSchema,
   cover: z.object({
     url: z.string().nullish(),
   }),
@@ -128,9 +127,11 @@ function mapUserSettingsResponse(response: SettingsResponse): UserSettings {
     about: user.about,
     location: user.location ?? '',
     joinedAt: new Date(user.joined_at),
-    avatar: {
-      url: prependHttps(user.images.avatar.full, DEFAULT_AVATAR),
-    },
+    avatar: toAvatar({
+      url: user.images.avatar.full,
+      slug: user.ids.slug,
+      username: user.username,
+    }),
     cover: {
       url: prependHttps(findDefined(user.vip_cover_image, account.cover_image)),
     },

@@ -1,3 +1,4 @@
+import { AvatarSchema } from '$lib/requests/models/Avatar.ts';
 import { UserNameSchema } from '$lib/requests/models/UserName.ts';
 import { VipVeteranSchema } from '$lib/requests/models/VipVeteran.ts';
 import z from 'zod';
@@ -12,9 +13,7 @@ export const UserProfileSchema = z.object({
   isDirector: z.boolean(),
   isDeleted: z.boolean(),
   slug: z.string().nullish(),
-  avatar: z.object({
-    url: z.string(),
-  }),
+  avatar: AvatarSchema,
   location: z.string().nullish(),
   about: z.string().nullish(),
   cover: z

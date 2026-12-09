@@ -14,7 +14,10 @@
   {#if $user.avatar.url}
     <CrossOriginImage
       src={$user.avatar.url}
-      alt={m.image_alt_user_avatar({ username: $user.username })}
+      fallback={$user.avatar.fallback}
+      alt={$user.avatar.url === $user.avatar.fallback
+        ? m.image_alt_user_no_photo({ username: $user.username })
+        : m.image_alt_user_avatar({ username: $user.username })}
     />
   {:else}
     <span class="trakt-match-avatar-initial" aria-hidden="true">{initial}</span>

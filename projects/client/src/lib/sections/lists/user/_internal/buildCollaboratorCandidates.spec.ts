@@ -13,7 +13,10 @@ function toProfile(id: number): UserProfile {
     isDirector: false,
     isDeleted: false,
     slug: `user-${id}`,
-    avatar: { url: 'https://example.com/avatar.png' },
+    avatar: {
+      url: 'https://example.com/avatar.png',
+      fallback: '/placeholders/avatars/svg/01-afro-3d-glasses.svg',
+    },
     location: undefined,
     about: undefined,
     cover: undefined,

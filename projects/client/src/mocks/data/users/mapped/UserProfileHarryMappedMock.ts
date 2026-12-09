@@ -12,6 +12,7 @@ export const UserProfileHarryMappedMock: UserProfile = {
   slug: 'harry_du_bois',
   avatar: {
     url: 'https://media.trakt.tv/images/users/014/366/083/avatars/large/disco_cop.png',
+    fallback: '/placeholders/avatars/svg/10-big-beard-specs.svg',
   },
   private: false,
   isVip: true,

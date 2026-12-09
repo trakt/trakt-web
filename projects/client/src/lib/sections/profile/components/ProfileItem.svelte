@@ -29,7 +29,7 @@
       --image-size="calc(var(--width-profile-item) * 0.8)"
       --border-width="var(--border-thickness-xs)"
       name={profile.name.first}
-      src={profile.avatar.url}
+      avatar={profile.avatar}
       member={profile}
     />
   </Link>

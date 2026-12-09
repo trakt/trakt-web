@@ -24,7 +24,7 @@
         --image-size="var(--ni-40)"
         --border-width="var(--border-thickness-xs)"
         name={profile.name.first}
-        src={profile.avatar.url}
+        avatar={profile.avatar}
         member={profile}
       />
       <p class="ellipsis">{displayName}</p>

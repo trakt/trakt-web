@@ -18329,6 +18329,15 @@
       "default": "Every upcoming movie",
       "description": "Subtitle under the Calendar preview tile when the calendar shows only movies."
     },
+    "image_alt_user_no_photo": {
+      "default": "{username} has no profile photo",
+      "description": "Alt text for the illustrated default avatar shown when a user has not uploaded a profile photo.",
+      "variables": {
+        "username": {
+          "type": "string"
+        }
+      }
+    },
     "button_text_share_whatsapp": {
       "default": "WhatsApp",
       "description": "Text of the share menu option that opens WhatsApp with the link of the current page."

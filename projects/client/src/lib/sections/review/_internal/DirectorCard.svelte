@@ -19,6 +19,12 @@
   } = $props();
 
   const name = $derived(toDisplayableName(director));
+  let failedUrl = $state<string>();
+  const avatarSrc = $derived(
+    failedUrl === director.avatar.url
+      ? director.avatar.fallback
+      : director.avatar.url,
+  );
   const reviews = $derived(
     UrlBuilder.users(director.slug ?? director.username),
   );
@@ -43,7 +49,12 @@
         : m.mir_title_month_in_review()}</span
     >
     <span class="me">
-      <img src={director.avatar.url} alt="" loading="lazy" />
+      <img
+        src={avatarSrc}
+        alt=""
+        loading="lazy"
+        onerror={() => (failedUrl = director.avatar.url)}
+      />
       <span class="name">{name}</span>
       <span class="role bold">{m.month_review_role_director()}</span>
     </span>

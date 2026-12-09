@@ -1,5 +1,5 @@
 import type { ShareFriend } from '$lib/requests/models/ShareFriend.ts';
-import { DEFAULT_AVATAR } from '$lib/utils/constants.ts';
+import { toAvatar } from '$lib/utils/avatar/toAvatar.ts';
 import { UserProfileHarryMappedMock } from '$mocks/data/users/mapped/UserProfileHarryMappedMock.ts';
 import { SHARE_FRIEND_WITHOUT_SHARES_ID } from '../response/ShareFriendsResponseMock.ts';
 
@@ -20,7 +20,11 @@ export const ShareFriendsMappedMock: ShareFriend[] = [
       isDirector: false,
       isDeleted: false,
       slug: 'kim_kitsuragi',
-      avatar: { url: DEFAULT_AVATAR },
+      avatar: toAvatar({
+        url: null,
+        slug: 'kim_kitsuragi',
+        username: 'kim_kitsuragi',
+      }),
       about: null,
       location: null,
       cover: undefined,

@@ -22,7 +22,7 @@
       --image-size="var(--ni-56)"
       --border-width="var(--border-thickness-xs)"
       name={$user.name.first}
-      src={$user.avatar.url}
+      avatar={$user.avatar}
       member={$member}
       ringMotion="live"
     />

@@ -55,7 +55,7 @@
       --image-size="var(--ni-64)"
       --border-width="var(--border-thickness-s)"
       name={profile.name.first}
-      src={profile.avatar.url}
+      avatar={profile.avatar}
       {member}
       ringMotion="live"
       hasEntrance={shownVeteran != null}

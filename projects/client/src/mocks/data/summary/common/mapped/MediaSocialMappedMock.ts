@@ -14,6 +14,7 @@ const KimKitsuragiMappedMock = {
   slug: 'kim_kitsuragi',
   avatar: {
     url: 'https://avatar.test/kim.jpg',
+    fallback: '/placeholders/avatars/svg/03-cap.svg',
   },
   isVip: false,
 };

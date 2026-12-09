@@ -36,6 +36,7 @@
   <CardCover
     title={latest?.media.title ?? name}
     src={latest?.media.poster.url.thumb ?? group.user.avatar.url}
+    fallback={group.user.avatar.fallback}
     alt=""
   >
     {#snippet badge()}
