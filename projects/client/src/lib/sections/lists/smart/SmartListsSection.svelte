@@ -64,15 +64,11 @@
   };
 </script>
 
-{#snippet listActions()}
+{#snippet filters()}
   <Toggler
     value={option}
     onChange={(value) => (chosen = value)}
     {options}
-    variant="selected-icon"
-    style="minimal"
-    --segmented-select-scroll-inset="var(--list-actions-inset)"
-    --segmented-select-scroll-fade="var(--list-actions-inset)"
     ariaLabel={m.list_title_smart_lists()}
   />
 {/snippet}
@@ -88,8 +84,7 @@
     title={m.list_title_smart_lists()}
     drilldown={option === "yours" ? drilldown : undefined}
     {actions}
-    listActions={isSettled ? listActions : undefined}
-    --list-actions-height="var(--segmented-select-minimal-segment-height)"
+    filters={isSettled ? filters : undefined}
     --height-list={option === "official"
       ? "calc(var(--ni-204) + var(--layout-scrollbar-width) + var(--layout-footer-less-padding))"
       : "var(--height-lists-list)"}
