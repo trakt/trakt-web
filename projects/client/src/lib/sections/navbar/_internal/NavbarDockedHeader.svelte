@@ -31,6 +31,11 @@
         <ListLabel title={$navbarState.header.title} />
       </span>
     </div>
+    {#if $navbarState.header.titleActions}
+      <div class="docked-header-title-actions">
+        {@render $navbarState.header.titleActions()}
+      </div>
+    {/if}
     {#if showPills && $navbarState.contentToggle === "discover"}
       <DiscoverPills counts={$navbarState.contentCounts} />
     {/if}
@@ -49,6 +54,7 @@
 
   .docked-header-title {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
     min-width: 0;
   }
@@ -67,6 +73,13 @@
     display: flex;
     align-items: center;
     min-width: 0;
+    overflow: hidden;
+  }
+
+  .docked-header-title-actions {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
   }
 
   .docked-header-title:not(.is-title) .docked-header-page-title,
