@@ -19,6 +19,14 @@ function ensureObjectStore(request: IDBOpenDBRequest, storeName: string) {
   db.createObjectStore(storeName);
 }
 
+function abortUpgrade(request: IDBOpenDBRequest) {
+  try {
+    request.transaction?.abort();
+  } catch {
+    return;
+  }
+}
+
 export function createIdbStore(dbName: string, storeName: string): UseStore {
   let pending: Promise<IDBDatabase> | undefined;
 
@@ -30,7 +38,7 @@ export function createIdbStore(dbName: string, storeName: string): UseStore {
       try {
         ensureObjectStore(request, storeName);
       } catch {
-        request.transaction?.abort();
+        abortUpgrade(request);
       }
     };
 

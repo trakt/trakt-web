@@ -108,6 +108,28 @@ describe('util: createIdbStore', () => {
     await expect(store('readonly', () => 'ok')).rejects.toThrow('AbortError');
   });
 
+  it('should reject instead of throwing when the upgrade already finished', async () => {
+    const fake = createFakeDatabase();
+    fake.db.createObjectStore.mockImplementation(() => {
+      throw new Error('InvalidStateError');
+    });
+    stubOpen((request) => {
+      request.result = fake.db;
+      request.transaction = {
+        abort: () => {
+          throw new Error('InvalidStateError');
+        },
+      };
+      request.onupgradeneeded?.();
+      request.error = new Error('AbortError');
+      request.onerror?.();
+    });
+
+    const store = createIdbStore('db', 'items');
+
+    await expect(store('readonly', () => 'ok')).rejects.toThrow('AbortError');
+  });
+
   it('should retry opening after a failed open', async () => {
     const fake = createFakeDatabase(['items']);
     const open = stubOpen((request) => {
