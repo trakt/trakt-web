@@ -9,4 +9,9 @@ vi.mock('$app/state', () => ({
       id: null,
     },
   },
+  navigating: {
+    type: null,
+    from: null,
+    to: null,
+  },
 }));

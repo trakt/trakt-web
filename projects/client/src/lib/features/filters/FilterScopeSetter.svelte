@@ -5,6 +5,7 @@
   import { resolveSnapshotFilters } from "./_internal/resolveSnapshotFilters.ts";
   import {
     acquireFilterScope,
+    getPreviousFilterScope,
     releaseFilterScope,
   } from "./filterScopeStore.ts";
   import type { FilterScope } from "./models/FilterScope.ts";
@@ -16,17 +17,24 @@
 
   // Snapshot captured once at mount; later URL filter edits stay local and do
   // not mutate the scope (that is what keeps outbound links on the snapshot).
-  const scope = untrack(() =>
-    acquireFilterScope(
-      filterScope === "local"
-        ? resolveSnapshotFilters({
-            url: page.url,
-            isHistoryNavigation: navigating.type === "popstate",
-            takeSnapshot: getSnapshotFilters,
-          })
-        : null,
-    ),
-  );
+  const toCarriedFilters = () =>
+    getPreviousFilterScope() ??
+    getSnapshotFilters(
+      navigating.from?.url.searchParams ?? new URLSearchParams(),
+    );
+
+  const toScopeValue = () => {
+    if (filterScope === "global") return null;
+
+    return resolveSnapshotFilters({
+      url: page.url,
+      isHistoryNavigation: navigating.type === "popstate",
+      takeSnapshot:
+        filterScope === "isolated" ? toCarriedFilters : getSnapshotFilters,
+    });
+  };
+
+  const scope = untrack(() => acquireFilterScope(toScopeValue()));
 
   onDestroy(() => releaseFilterScope(scope));
 </script>

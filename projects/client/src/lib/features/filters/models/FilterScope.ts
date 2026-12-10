@@ -1,1 +1,1 @@
-export type FilterScope = 'local' | 'global';
+export type FilterScope = 'local' | 'global' | 'isolated';
