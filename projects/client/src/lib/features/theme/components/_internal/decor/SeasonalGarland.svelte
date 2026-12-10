@@ -288,7 +288,6 @@
         height: var(--ni-20);
 
         clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%);
-        filter: drop-shadow(0 var(--ni-2) var(--ni-2) var(--shade-1000));
 
         &::before {
           content: "";
@@ -338,6 +337,26 @@
           opacity: 0.6;
         }
 
+        &::after {
+          content: "";
+          position: absolute;
+          bottom: calc((var(--ni-16) - var(--ni-32)) / 2);
+          left: calc((var(--ni-16) - var(--ni-32)) / 2);
+          z-index: -1;
+
+          width: var(--ni-32);
+          height: var(--ni-32);
+
+          background: radial-gradient(
+            circle closest-side,
+            color-mix(in srgb, var(--purple-300) 45%, transparent),
+            transparent
+          );
+
+          animation: star-twinkle 1.8s ease-in-out infinite alternate;
+          animation-delay: var(--ornament-delay);
+        }
+
         svg {
           position: absolute;
           bottom: 0;
@@ -347,7 +366,6 @@
           height: var(--ni-16);
 
           fill: var(--purple-200);
-          filter: drop-shadow(0 0 var(--ni-4) var(--purple-300));
 
           animation: star-twinkle 1.8s ease-in-out infinite alternate;
           animation-delay: var(--ornament-delay);
@@ -421,7 +439,10 @@
       .garland-ornament
       .pennant-flag::before,
     .trakt-seasonal-garland[data-variant] .garland-ornament .pennant-star,
-    .trakt-seasonal-garland[data-variant] .garland-ornament .pennant-star svg {
+    .trakt-seasonal-garland[data-variant] .garland-ornament .pennant-star svg,
+    .trakt-seasonal-garland[data-variant]
+      .garland-ornament
+      .pennant-star::after {
       animation: none;
     }
   }
