@@ -36,11 +36,11 @@ export const confettiPainter: ParticlePainter<Confetti> = {
     sway: Math.random() * 0.6 + 0.2,
     color: pickColor(colors),
   }),
-  step: (piece, bounds) => {
-    piece.y += piece.fall;
-    piece.angle += piece.spin;
-    piece.flip += piece.flipSpeed;
-    piece.x += Math.sin(piece.flip * 0.5) * piece.sway;
+  step: (piece, bounds, frames) => {
+    piece.y += piece.fall * frames;
+    piece.angle += piece.spin * frames;
+    piece.flip += piece.flipSpeed * frames;
+    piece.x += Math.sin(piece.flip * 0.5) * piece.sway * frames;
 
     return piece.y <= bounds.height + 10;
   },

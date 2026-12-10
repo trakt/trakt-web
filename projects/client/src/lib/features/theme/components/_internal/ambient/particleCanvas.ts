@@ -1,4 +1,5 @@
 import { GlobalEventBus } from '$lib/utils/events/GlobalEventBus.ts';
+import { createFrameClock } from './createFrameClock.ts';
 import type { Particle } from './Particle.ts';
 import type { ParticleBounds } from './ParticleBounds.ts';
 import type { ParticlePainter } from './ParticlePainter.ts';
@@ -32,6 +33,7 @@ export function particleCanvas<P extends Particle>(
   let colors = readColors(canvas, painter.colorTokens);
   let particles: P[] = [];
   let animationFrame = 0;
+  const nextFrames = createFrameClock();
 
   const setup = () => {
     const previous = { ...bounds };
@@ -54,11 +56,12 @@ export function particleCanvas<P extends Particle>(
     });
   };
 
-  const draw = () => {
+  const draw = (now: number) => {
+    const frames = nextFrames(now);
     ctx.clearRect(0, 0, bounds.width, bounds.height);
 
     particles.forEach((particle, index) => {
-      const isAlive = painter.step(particle, bounds);
+      const isAlive = painter.step(particle, bounds, frames);
       const next = isAlive
         ? particle
         : painter.create({ bounds, colors, isInitial: false });
@@ -71,7 +74,7 @@ export function particleCanvas<P extends Particle>(
   };
 
   setup();
-  draw();
+  draw(performance.now());
 
   const unregisterResize = GlobalEventBus.getInstance().register('resize', () =>
     setup(),

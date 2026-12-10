@@ -31,10 +31,10 @@ export const emberPainter: ParticlePainter<Ember> = {
     flicker: Math.random() * 0.04 + 0.01,
     color: pickColor(colors),
   }),
-  step: (ember) => {
-    ember.y -= ember.rise;
-    ember.phase += ember.flicker;
-    ember.x += Math.sin(ember.phase) * ember.drift * 0.3;
+  step: (ember, _bounds, frames) => {
+    ember.y -= ember.rise * frames;
+    ember.phase += ember.flicker * frames;
+    ember.x += Math.sin(ember.phase) * ember.drift * 0.3 * frames;
 
     return ember.y >= -10;
   },
