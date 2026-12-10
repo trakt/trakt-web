@@ -114,13 +114,38 @@ const RATINGS_FILTER: Filter = {
         min: toRatingPercentage(min),
         max: toRatingPercentage(max),
       }),
+    split: {
+      label: () => 'Trakt',
+      range: RATING_OPTION.range,
+      ticks: RATING_OPTION.ticks,
+    },
     additionalKeys: [
       {
         key: FilterKey.ImdbRatings,
         mapper: ({ min, max }) => `${min / 10}-${max / 10}`,
+        split: {
+          label: () => 'IMDb',
+          range: { min: 0, max: 10 },
+          step: 0.1,
+          ticks: { count: 6, formatter: String },
+        },
       },
-      { key: FilterKey.RtMeter },
-      { key: FilterKey.RtUserMeter },
+      {
+        key: FilterKey.RtMeter,
+        split: {
+          label: () => 'Rotten Tomatoes',
+          range: RATING_OPTION.range,
+          ticks: RATING_OPTION.ticks,
+        },
+      },
+      {
+        key: FilterKey.RtUserMeter,
+        split: {
+          label: m.header_ratings_rotten_tomatoes_audience,
+          range: RATING_OPTION.range,
+          ticks: RATING_OPTION.ticks,
+        },
+      },
     ],
   },
 };

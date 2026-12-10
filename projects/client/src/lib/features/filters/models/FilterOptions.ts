@@ -7,13 +7,20 @@ type FilterValueMapper = {
   mapper?: (user: UserSettings) => string;
 };
 
+export type SplitSliderOption = Pick<SliderOption, 'range' | 'ticks'> & {
+  label: () => string;
+  step?: number;
+};
+
 export type AdditionalKey = {
   key: FilterKey;
   mapper?: (range: { min: number; max: number }) => string;
+  split?: SplitSliderOption;
 };
 
 type MultiKeyFilter = {
   additionalKeys?: AdditionalKey[];
+  split?: SplitSliderOption;
 };
 
 export type FilterOption = {

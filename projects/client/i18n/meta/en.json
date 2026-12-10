@@ -3320,6 +3320,18 @@
       "default": "Trakt Rating",
       "description": "Section header in the ratings breakdown drawer above the Trakt rating distribution card."
     },
+    "header_ratings_rotten_tomatoes_audience": {
+      "default": "Rotten Tomatoes Audience",
+      "description": "Label of the filter slider that filters by the Rotten Tomatoes audience score."
+    },
+    "button_label_expand_rating_sources": {
+      "default": "Show each rating source",
+      "description": "Accessible label of the button that expands the ratings filter into one slider per rating source (Trakt, IMDb, Rotten Tomatoes)."
+    },
+    "button_label_collapse_rating_sources": {
+      "default": "Hide each rating source",
+      "description": "Accessible label of the button that collapses the per-source rating sliders. Values set per source are kept."
+    },
     "header_ratings_official": {
       "default": "Official Ratings",
       "description": "Section header in the ratings breakdown drawer for the row of official rating sources (IMDb, Rotten Tomatoes critics and audience)."
