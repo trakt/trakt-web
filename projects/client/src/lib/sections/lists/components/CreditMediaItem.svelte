@@ -1,6 +1,4 @@
 <script lang="ts">
-  import AirDateTag from "$lib/components/media/tags/AirDateTag.svelte";
-  import DurationTag from "$lib/components/media/tags/DurationTag.svelte";
   import EpisodeCountTag from "$lib/components/media/tags/EpisodeCountTag.svelte";
   import { TagIntlProvider } from "$lib/components/media/tags/TagIntlProvider";
   import * as m from "$lib/features/i18n/messages";
@@ -38,22 +36,14 @@
   );
 </script>
 
-{#snippet tag()}
-  <AirDateTag i18n={TagIntlProvider} airDate={media.airDate} year={media.year} />
-
-  {#if media.type === "show" && mediaCredit.episodeCount}
+{#snippet episodeCountTag()}
+  {#if mediaCredit.episodeCount}
     <SpoilerBlur {isSpoilerHidden}>
       <EpisodeCountTag
         i18n={TagIntlProvider}
         count={mediaCredit.episodeCount}
       />
     </SpoilerBlur>
-  {/if}
-
-  {#if media.type === "movie"}
-    {#if media.airDate < new Date()}
-      <DurationTag i18n={TagIntlProvider} runtime={media.runtime} />
-    {/if}
   {/if}
 {/snippet}
 
@@ -64,7 +54,7 @@
   variant="credit"
   {mode}
   {style}
-  tag={style === "cover" ? tag : undefined}
+  lengthTag={media.type === "show" ? episodeCountTag : undefined}
   role={mediaCredit.type === "cast"
     ? toCharacter(mediaCredit.character)
     : toJob(mediaCredit.job)}

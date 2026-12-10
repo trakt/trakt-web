@@ -29,6 +29,7 @@
     mode,
     tag: externalTag,
     coverTag: externalCoverTag,
+    lengthTag: externalLengthTag,
     canDeemphasize,
     hasDetailsTag = true,
     popupActions: externalPopupActions,
@@ -36,6 +37,7 @@
   }: DistributiveOmit<MediaCardProps<MediaInputDefault>, "popupActions"> & {
     canDeemphasize?: boolean;
     hasDetailsTag?: boolean;
+    lengthTag?: Snippet;
     sortTag?: Snippet;
     popupActions?: Snippet | null;
   } = $props();
@@ -86,7 +88,9 @@
 {/snippet}
 
 {#snippet lengthTag()}
-  {#if "episode" in media}
+  {#if externalLengthTag}
+    {@render externalLengthTag()}
+  {:else if "episode" in media}
     {#if !isLargeLayout || media.episode.count > 0}
       <EpisodeCountTag i18n={TagIntlProvider} count={media.episode.count} />
     {/if}
