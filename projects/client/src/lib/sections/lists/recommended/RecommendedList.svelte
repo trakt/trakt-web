@@ -10,8 +10,14 @@
   import AnticipatedRecommendedListItem from "./AnticipatedRecommendedListItem.svelte";
   import { extractWatchWindowParam } from "./extractWatchWindowParam";
   import RecommendedListItem from "./RecommendedListItem.svelte";
-  import { useAnticipatedRecommendedList } from "./useAnticipatedRecommendedList";
-  import { useRecommendedList } from "./useRecommendedList";
+  import {
+    type AnticipatedRecommendedEntry,
+    useAnticipatedRecommendedList,
+  } from "./useAnticipatedRecommendedList";
+  import {
+    type RecommendedEntry,
+    useRecommendedList,
+  } from "./useRecommendedList";
 
   type RecommendationListProps = {
     title: string;
@@ -31,74 +37,62 @@
     type: "recommended" as const,
     mediaType: type === "media" ? undefined : type,
   });
+
+  const isRecommendedEntry = (
+    media: RecommendedEntry | AnticipatedRecommendedEntry,
+  ): media is RecommendedEntry => "sources" in media;
 </script>
 
 {#snippet filters()}
   <RecommendedModeToggles />
 {/snippet}
 
-{#if $isAnticipated}
-  <DrillableMediaList
-    --height-override-card="var(--height-portrait-card-sm)"
-    --height-override-list="var(--height-poster-list-sm)"
-    id={{
-      scope: "anticipated-recommended-list",
-      key: type,
-    }}
-    source={{ id: "recommended", type }}
-    {title}
-    {drilldownLabel}
-    {type}
-    filter={{
-      ...$filterMap,
-      ...extractWatchWindowParam(page.url.searchParams),
-    }}
-    {filters}
-    useList={(params) => useAnticipatedRecommendedList(params)}
-    urlBuilder={() => UrlBuilder.recommended()}
-  >
-    {#snippet item(media)}
-      <AnticipatedRecommendedListItem
-        type={media.type}
-        {media}
-        mode={type === "media" ? "mixed" : "standalone"}
-      />
-    {/snippet}
-  </DrillableMediaList>
-{:else}
-  <DrillableMediaList
-    --height-override-card="var(--height-portrait-card-sm)"
-    --height-override-list="var(--height-poster-list-sm)"
-    id={{
-      scope: "recommended-list",
-      key: type,
-    }}
-    source={{ id: "recommended", type }}
-    {title}
-    {drilldownLabel}
-    {type}
-    filter={{
-      ...$filterMap,
-      ...extractWatchWindowParam(page.url.searchParams),
-    }}
-    {filters}
-    useList={(params) => useRecommendedList(params)}
-    urlBuilder={() => UrlBuilder.recommended()}
-  >
-    {#snippet item(media)}
+{#snippet ctaItem()}
+  <CtaItem {cta} variant="card" />
+{/snippet}
+
+{#snippet empty()}
+  <CtaItem {cta} variant="placeholder" />
+{/snippet}
+
+<DrillableMediaList
+  --height-override-card="var(--height-portrait-card-sm)"
+  --height-override-list="var(--height-poster-list-sm)"
+  id={{
+    scope: $isAnticipated ? "anticipated-recommended-list" : "recommended-list",
+    key: type,
+  }}
+  source={{ id: "recommended", type }}
+  {title}
+  {drilldownLabel}
+  {type}
+  filter={{
+    ...$filterMap,
+    ...extractWatchWindowParam(page.url.searchParams),
+  }}
+  contentKey={String($isAnticipated)}
+  {filters}
+  useList={(params) =>
+    $isAnticipated
+      ? useAnticipatedRecommendedList(params)
+      : useRecommendedList(params)}
+  urlBuilder={() => UrlBuilder.recommended()}
+  ctaItem={$isAnticipated ? undefined : ctaItem}
+  empty={$isAnticipated ? undefined : empty}
+>
+  {#snippet item(media)}
+    {#if isRecommendedEntry(media)}
       <RecommendedListItem
         type={media.type}
         {media}
         mode={type === "media" ? "mixed" : "standalone"}
       />
-    {/snippet}
-
-    {#snippet ctaItem()}
-      <CtaItem {cta} variant="card" />
-    {/snippet}
-
-    {#snippet empty()}
-      <CtaItem {cta} variant="placeholder" />
-    {/snippet}
-  </DrillableMediaList>
-{/if}
+    {:else}
+      <AnticipatedRecommendedListItem
+        type={media.type}
+        {media}
+        mode={type === "media" ? "mixed" : "standalone"}
+      />
+    {/if}
+  {/snippet}
+</DrillableMediaList>
