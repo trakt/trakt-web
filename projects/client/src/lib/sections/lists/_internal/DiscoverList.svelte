@@ -1,6 +1,7 @@
 <script lang="ts" generics="T extends { key: string; type: MediaType }">
   import type { DiscoverMode } from "$lib/features/filters/models/DiscoverMode";
   import { useFilter } from "$lib/features/filters/useFilter";
+  import { toSeasonalListParams } from "$lib/features/theme/toSeasonalListParams";
   import type { MediaType } from "$lib/requests/models/MediaType";
   import type { FilterParams } from "$lib/requests/models/FilterParams";
   import type { SearchParams } from "$lib/requests/models/SearchParams";
@@ -34,6 +35,10 @@
     listItem,
   }: Props = $props();
   const { filterMap } = useFilter();
+
+  const seasonal = $derived(
+    theme ? toSeasonalListParams({ theme, feed: name }) : undefined,
+  );
 </script>
 
 <DrillableMediaList
@@ -47,8 +52,8 @@
   {title}
   {drilldownLabel}
   {type}
-  filter={theme ? undefined : $filterMap}
-  {theme}
+  filter={seasonal ? seasonal.filter : $filterMap}
+  theme={seasonal?.theme}
   {actions}
   useList={(params) =>
     useList({
