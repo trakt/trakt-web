@@ -53,10 +53,8 @@
     position: fixed;
     z-index: var(--layer-top);
 
-    top: 0;
-    inset-inline-start: 0;
-    width: 100vw;
-    height: 100vh;
+    inset: 0;
+    touch-action: none;
 
     display: flex;
     align-items: center;
