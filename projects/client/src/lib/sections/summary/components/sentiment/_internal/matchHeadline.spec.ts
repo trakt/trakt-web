@@ -12,6 +12,7 @@ const MONSTER = { slug: 'monster', name: 'monster', label: 'Monster' };
 const ANIME = { slug: 'anime', name: 'anime', label: 'Anime' };
 
 const BASE = {
+  score: 80,
   reasons: null,
   taste: [],
   rating: null,
@@ -81,6 +82,26 @@ describe('matchHeadline', () => {
         taste: [SATIRE, MONSTER, ANIME],
       }),
     ).toBe('Satire and Monster are your thing.');
+  });
+
+  it('should call liked genres a stretch for a low match', () => {
+    expect(
+      matchHeadline({
+        ...BASE,
+        score: 20,
+        kind: 'match',
+        taste: [SATIRE, MONSTER],
+      }),
+    ).toBe("You like Satire and Monster, but this one's a stretch.");
+    expect(
+      matchHeadline({ ...BASE, score: 20, kind: 'match', taste: [SATIRE] }),
+    ).toBe("You like Satire, but this one's a stretch.");
+  });
+
+  it('should drop the taste line for a match not for the user', () => {
+    expect(
+      matchHeadline({ ...BASE, score: 5, kind: 'match', taste: [SATIRE] }),
+    ).toBeNull();
   });
 
   it('should fall back to a well rated title for a match', () => {

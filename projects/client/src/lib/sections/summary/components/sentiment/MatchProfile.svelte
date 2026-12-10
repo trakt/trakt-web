@@ -17,6 +17,7 @@
 
   const headline = $derived(
     matchHeadline({
+      score,
       kind,
       reasons,
       taste,

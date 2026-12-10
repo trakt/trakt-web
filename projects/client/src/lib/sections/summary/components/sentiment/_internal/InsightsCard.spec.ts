@@ -226,7 +226,7 @@ describe('InsightsCard', () => {
     });
 
     await waitFor(() =>
-      expect(container.querySelector(ORBIT)).toHaveAttribute('data-level', '4'),
+      expect(container.querySelector(ORBIT)).toHaveAttribute('data-level', '5'),
     );
     expect(
       screen.getByRole('img', { name: '91% match for you' }),
@@ -286,7 +286,7 @@ describe('InsightsCard', () => {
     await waitFor(() =>
       expect(
         withSentiment.container.querySelector(`${SLOT} ${ORBIT}`),
-      ).toHaveAttribute('data-level', '4'),
+      ).toHaveAttribute('data-level', '5'),
     );
     expect(withSentiment.container.querySelector(SLOT)).not.toHaveTextContent(
       'Match',
@@ -297,7 +297,7 @@ describe('InsightsCard', () => {
     await waitFor(() =>
       expect(
         matchOnly.container.querySelector(`${SLOT} ${ORBIT}`),
-      ).toHaveAttribute('data-level', '4'),
+      ).toHaveAttribute('data-level', '5'),
     );
     expect(
       matchOnly.container.querySelector('.trakt-sentiment-match'),
@@ -379,7 +379,7 @@ describe('InsightsCard', () => {
     });
 
     await waitFor(() =>
-      expect(container.querySelector(ORBIT)).toHaveAttribute('data-level', '1'),
+      expect(container.querySelector(ORBIT)).toHaveAttribute('data-level', '2'),
     );
     expect(container.querySelector(ORBIT)).toHaveStyle({
       '--match-orbit-sweep': '0.12',
