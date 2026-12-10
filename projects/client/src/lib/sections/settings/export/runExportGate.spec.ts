@@ -7,7 +7,7 @@ import { runRawExport } from './runRawExport.ts';
 
 vi.mock('./runRawExport.ts', () => ({ runRawExport: vi.fn() }));
 
-const USER = { slug: 'mega-collector', isVip: false };
+const USER = { slug: 'mega-collector' };
 
 function stubExport(behaviour: (options: ExportOptions) => void) {
   vi.mocked(runRawExport).mockImplementation((options) => {

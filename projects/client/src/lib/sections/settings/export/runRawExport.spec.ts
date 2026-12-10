@@ -11,7 +11,7 @@ vi.mock('$lib/utils/file/downloadFile.ts', () => ({ downloadFile: vi.fn() }));
 const SLUG = 'mega-collector';
 const FAILING_ENDPOINT = `http://localhost/users/${SLUG}/collection/shows`;
 
-async function exportFor(user = { slug: SLUG, isVip: false }) {
+async function exportFor(user = { slug: SLUG }) {
   const statuses: Array<{ type: string; failed?: number }> = [];
   const failures: Array<unknown> = [];
 
@@ -85,7 +85,7 @@ describe('runRawExport', () => {
 
   it('should resolve only once the archive has been downloaded', async () => {
     await runRawExport({
-      user: { slug: SLUG, isVip: false },
+      user: { slug: SLUG },
       onStatus: NOOP_FN,
       onProgress: NOOP_FN,
       onComplete: NOOP_FN,
@@ -108,7 +108,7 @@ describe('runRawExport', () => {
     );
 
     await runRawExport({
-      user: { slug: SLUG, isVip: false },
+      user: { slug: SLUG },
       signal: controller.signal,
       onStatus: (status) => statuses.push(status),
       onProgress: NOOP_FN,
