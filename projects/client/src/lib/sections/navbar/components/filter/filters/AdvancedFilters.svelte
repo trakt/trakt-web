@@ -13,14 +13,21 @@
   import MultiSelectFilter from "./_internal/MultiSelectFilter.svelte";
   import StreamingServicesFilter from "./_internal/StreamingServicesFilter.svelte";
   import SliderFilter from "./SliderFilter.svelte";
+  import SplittableSliderFilter from "./SplittableSliderFilter.svelte";
   import type { FilterSettingsResolver } from "./FilterSettingsResolver.ts";
 
   const { settingsFor }: { settingsFor?: FilterSettingsResolver } = $props();
 
   const { filters } = useFilter();
 
-  const sliderFilters = $derived(
+  const allSliderFilters = $derived(
     filters.filter(isAutoRenderedFilter).filter(isSliderFilter),
+  );
+  const sliderFilters = $derived(
+    allSliderFilters.filter((filter) => !filter.advanced.split),
+  );
+  const splittableFilters = $derived(
+    allSliderFilters.filter((filter) => filter.advanced.split),
   );
   const multiSelectFilters = $derived(filters.filter(isMultiSelectFilter));
 </script>
@@ -46,6 +53,10 @@
       />
     {/each}
   </FilterGroup>
+
+  {#each splittableFilters as filter (filter.key)}
+    <SplittableSliderFilter {filter} />
+  {/each}
 
   <FilterSection title={m.option_text_certification_parental_guidance()}>
     <FilterGroup>

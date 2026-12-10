@@ -1,4 +1,4 @@
-import { FILTERS } from './constants.ts';
+import { FILTER_KEYS } from '../filterKeys.ts';
 
 export function hasFilter(
   params: URLSearchParams | Array<[string, string]>,
@@ -6,5 +6,5 @@ export function hasFilter(
   const arr =
     params instanceof URLSearchParams ? Array.from(params.entries()) : params;
 
-  return arr.some(([key]) => FILTERS.some((filter) => filter.key === key));
+  return arr.some(([key]) => (FILTER_KEYS as readonly string[]).includes(key));
 }

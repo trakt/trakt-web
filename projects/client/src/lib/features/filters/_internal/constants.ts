@@ -1,3 +1,7 @@
+import IMDBIcon from '$lib/components/icons/IMDBIcon.svelte';
+import PopcornIcon from '$lib/components/icons/PopcornIcon.svelte';
+import RatingIcon from '$lib/components/icons/RatingIcon.svelte';
+import RottenIcon from '$lib/components/icons/RottenIcon.svelte';
 import type { UserSettings } from '$lib/features/auth/queries/currentUserSettingsQuery.ts';
 import {
   generateDecadeOptions,
@@ -116,6 +120,7 @@ const RATINGS_FILTER: Filter = {
       }),
     split: {
       label: () => 'Trakt',
+      icon: RatingIcon,
       range: RATING_OPTION.range,
       ticks: RATING_OPTION.ticks,
     },
@@ -125,6 +130,7 @@ const RATINGS_FILTER: Filter = {
         mapper: ({ min, max }) => `${min / 10}-${max / 10}`,
         split: {
           label: () => 'IMDb',
+          icon: IMDBIcon,
           range: { min: 0, max: 10 },
           step: 0.1,
           ticks: { count: 6, formatter: String },
@@ -134,6 +140,7 @@ const RATINGS_FILTER: Filter = {
         key: FilterKey.RtMeter,
         split: {
           label: () => 'Rotten Tomatoes',
+          icon: RottenIcon,
           range: RATING_OPTION.range,
           ticks: RATING_OPTION.ticks,
         },
@@ -142,6 +149,7 @@ const RATINGS_FILTER: Filter = {
         key: FilterKey.RtUserMeter,
         split: {
           label: m.header_ratings_rotten_tomatoes_audience,
+          icon: PopcornIcon,
           range: RATING_OPTION.range,
           ticks: RATING_OPTION.ticks,
         },

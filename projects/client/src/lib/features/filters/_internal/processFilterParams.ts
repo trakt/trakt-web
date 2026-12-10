@@ -1,5 +1,5 @@
 import type { ParameterType } from '../../parameters/_internal/createParameterContext.ts';
-import { FILTERS } from './constants.ts';
+import { FILTER_KEYS } from '../filterKeys.ts';
 
 export function processFilterParams(
   params:
@@ -8,7 +8,7 @@ export function processFilterParams(
   callback: (key: string, value: ParameterType) => void,
 ) {
   Array.from(params).forEach(([key, value]) => {
-    const isValidKey = FILTERS.some((filter) => filter.key === key);
+    const isValidKey = (FILTER_KEYS as readonly string[]).includes(key);
     if (isValidKey) callback(key, value);
   });
 }

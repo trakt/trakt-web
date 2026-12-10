@@ -1,6 +1,6 @@
 import type { SelectOption } from '$lib/components/select/models/SelectOption.ts';
 import type { UserSettings } from '$lib/features/auth/queries/currentUserSettingsQuery.ts';
-import type { Snippet } from 'svelte';
+import type { Component, Snippet } from 'svelte';
 import type { FilterKey } from './Filter.ts';
 
 type FilterValueMapper = {
@@ -9,6 +9,7 @@ type FilterValueMapper = {
 
 export type SplitSliderOption = Pick<SliderOption, 'range' | 'ticks'> & {
   label: () => string;
+  icon: Component;
   step?: number;
 };
 

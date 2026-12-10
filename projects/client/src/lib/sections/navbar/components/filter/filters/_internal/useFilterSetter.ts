@@ -7,7 +7,7 @@ import {
   applyFilterToUrl,
   type ApplyFilterToUrlProps,
 } from './applyFilterToUrl.ts';
-import { getAdditionalKeys } from './getAdditionalKeys.ts';
+import { getAdditionalKeys } from '$lib/features/filters/getAdditionalKeys.ts';
 
 type GoToFilteredStateProps = {
   mode: FilterMode;
