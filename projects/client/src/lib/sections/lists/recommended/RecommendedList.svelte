@@ -33,7 +33,7 @@
   });
 </script>
 
-{#snippet actions()}
+{#snippet filters()}
   <RecommendedModeToggles />
 {/snippet}
 
@@ -53,7 +53,7 @@
       ...$filterMap,
       ...extractWatchWindowParam(page.url.searchParams),
     }}
-    {actions}
+    {filters}
     useList={(params) => useAnticipatedRecommendedList(params)}
     urlBuilder={() => UrlBuilder.recommended()}
   >
@@ -81,7 +81,7 @@
       ...$filterMap,
       ...extractWatchWindowParam(page.url.searchParams),
     }}
-    {actions}
+    {filters}
     useList={(params) => useRecommendedList(params)}
     urlBuilder={() => UrlBuilder.recommended()}
   >

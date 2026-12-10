@@ -19,6 +19,10 @@ export type MediaListProps<T, M> = {
   variant?: 'portrait' | 'landscape';
   titleAction?: Snippet;
   contentKey?: string;
+  /** Narrows the list, beside its label. */
+  filters?: Snippet;
+  /** The size of the whole set, not only what the list shows. */
+  count?: number;
 } & FilterParams;
 
 export type DrilledMediaListProps<T, M> = Omit<
