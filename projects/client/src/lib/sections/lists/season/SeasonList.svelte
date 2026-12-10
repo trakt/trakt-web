@@ -51,7 +51,12 @@
   const hasPicker = $derived(isLargeScreen && !hasSingleSeason);
 
   const episodeProps = $derived.by(() => {
-    if (hasSingleSeason) return { title, subtitle };
+    if (hasSingleSeason) {
+      return {
+        title: m.list_title_episodes(),
+        count: seasons.at(0)?.episodes.count,
+      };
+    }
     return isLargeScreen ? { title } : {};
   });
 </script>
