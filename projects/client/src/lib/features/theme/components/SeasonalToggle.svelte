@@ -5,6 +5,7 @@
   import { useSeasonalTheme } from "../useSeasonalTheme";
   import ChristmasToggle from "./_internal/christmas/ChristmasToggle.svelte";
   import HalloweenToggle from "./_internal/halloween/HalloweenToggle.svelte";
+  import NewYearToggle from "./_internal/new-year/NewYearToggle.svelte";
 
   const { activeTheme } = useSeasonalTheme();
   const { useSeasonalFilters, setSeasonalFilters } = useDiscover();
@@ -32,6 +33,13 @@
 
 {#if $activeTheme === "christmas"}
   <ChristmasToggle
+    isEnabled={$useSeasonalFilters}
+    onToggle={() => handler($activeTheme)}
+  />
+{/if}
+
+{#if $activeTheme === "new-year"}
+  <NewYearToggle
     isEnabled={$useSeasonalFilters}
     onToggle={() => handler($activeTheme)}
   />

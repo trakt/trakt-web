@@ -1,8 +1,7 @@
 <script lang="ts">
   import type { SeasonalThemeId } from "$lib/features/theme/models/SeasonalThemeId";
   import * as m from "$lib/features/i18n/messages.ts";
-  import { SEASONAL_THEMES } from "$lib/features/theme/constants";
-  import { resolveSeasonalWindow } from "$lib/features/theme/utils/resolveSeasonalWindow";
+  import { resolveUpcomingYear } from "$lib/features/theme/utils/resolveUpcomingYear";
   import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
   import ParticleBackground from "./ambient/ParticleBackground.svelte";
   import { fireworkPainter } from "./ambient/painters/fireworkPainter";
@@ -34,10 +33,7 @@
   const uid = $props.id();
   const isReducedMotion = useMedia(WellKnownMediaQuery.reducedMotion);
 
-  const upcomingYear = resolveSeasonalWindow({
-    ...SEASONAL_THEMES["new-year"],
-    now: new Date(),
-  }).end.year;
+  const upcomingYear = resolveUpcomingYear();
 
   const greeting = $derived.by(() => {
     switch (themeId) {

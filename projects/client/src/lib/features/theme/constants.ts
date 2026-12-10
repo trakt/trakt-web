@@ -20,5 +20,6 @@ export const SEASONAL_THEMES: Record<SeasonalThemeId, SeasonalThemeConfig> = {
     id: 'new-year',
     start: { month: 12, day: 31, hour: 0, minute: 0, second: 0 },
     end: { month: 1, day: 2, hour: 23, minute: 59, second: 59 },
+    hasDiscoverFilters: true,
   },
 };
