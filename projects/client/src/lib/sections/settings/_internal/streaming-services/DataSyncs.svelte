@@ -8,6 +8,7 @@
   import DataSyncList from "../DataSyncList.svelte";
   import DataSyncsBanner from "../DataSyncsBanner.svelte";
   import SettingsSection from "../SettingsSection.svelte";
+  import { toDataSyncs } from "./toDataSyncs.ts";
   import { toServiceInfo } from "./toServiceInfo.ts";
   import { useStreamingServiceLookup } from "./useStreamingServiceLookup.ts";
   import { useStreamingServicesActions } from "./useStreamingServicesActions.ts";
@@ -20,10 +21,7 @@
   const query = useInfiniteQuery(dataSyncsQuery({ limit: SYNCS_PAGE_SIZE }));
 
   const syncs = query.pipe(
-    map(
-      (queryState) =>
-        queryState.data?.pages.flatMap((page) => page.entries) ?? [],
-    ),
+    map((queryState) => toDataSyncs(queryState.data?.pages)),
   );
   const hasNextPage = query.pipe(
     map((queryState) => Boolean(queryState.hasNextPage)),
