@@ -77,4 +77,15 @@ describe('isDifferentFilterSet', () => {
 
     expect(isDifferentFilterSet(baseFilters, params)).toBe(true);
   });
+
+  it('returns true when only an additional key differs', () => {
+    const params = createSearchParams({
+      ...Object.fromEntries(
+        Object.entries(baseFilters).map(([k, v]) => [k, String(v)]),
+      ),
+      imdb_ratings: '7-10',
+    });
+
+    expect(isDifferentFilterSet(baseFilters, params)).toBe(true);
+  });
 });

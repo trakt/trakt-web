@@ -8,7 +8,8 @@ import { AnalyticsEvent } from '../analytics/events/AnalyticsEvent.ts';
 import { useTrack } from '../analytics/useTrack.ts';
 import type { ParameterType } from '../parameters/_internal/createParameterContext.ts';
 import { useParameters } from '../parameters/useParameters.ts';
-import { DISCOVER_MODE_PARAM, FILTERS } from './_internal/constants.ts';
+import { DISCOVER_MODE_PARAM } from './_internal/constants.ts';
+import { FILTER_KEYS } from './filterKeys.ts';
 import { getDefaultFilters } from './_internal/getDefaultFilters.ts';
 import { hasFilter } from './_internal/hasFilter.ts';
 import { processFilterParams } from './_internal/processFilterParams.ts';
@@ -120,7 +121,7 @@ export function useStoredFilters() {
     }
 
     const url = new URL(page.url);
-    FILTERS.forEach((filter) => url.searchParams.delete(filter.key));
+    FILTER_KEYS.forEach((key) => url.searchParams.delete(key));
     applyFilters(url, defaultFilters);
     goToUrl(url);
   };

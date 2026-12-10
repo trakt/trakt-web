@@ -8,4 +8,6 @@ export type SliderFieldProps = Pick<
   label?: string;
   formatLabel?: (value: SliderRange) => string;
   onCommit: (value: SliderRange) => void;
+  onChange?: (value: SliderRange) => void;
+  isHeadless?: boolean;
 };

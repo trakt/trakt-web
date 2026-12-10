@@ -1,14 +1,13 @@
-import type { FilterKey } from '../models/Filter.ts';
 import type { StoredFilter } from '../useStoredFilters.ts';
-import { FILTERS } from './constants.ts';
+import { FILTER_KEYS } from '../filterKeys.ts';
+import type { FilterKey } from '../models/Filter.ts';
 
 export function isDifferentFilterSet(
   filters: StoredFilter,
   searchParams: URLSearchParams,
 ) {
-  const filterKeys = FILTERS.map((filter) => filter.key);
   const filterParams = Array.from(searchParams.entries()).filter(([key]) =>
-    filterKeys.includes(key as FilterKey),
+    FILTER_KEYS.includes(key as FilterKey),
   );
 
   const currentFilters = Object.fromEntries(filterParams);

@@ -3,10 +3,8 @@
   import { isFullRange } from "$lib/components/slider/isFullRange";
   import type { FilterKey } from "$lib/features/filters/models/Filter";
   import { FilterMode } from "$lib/features/filters/models/FilterMode";
-  import type {
-    AdditionalKey,
-    SliderOption,
-  } from "$lib/features/filters/models/FilterOptions";
+  import type { AdditionalKey } from "$lib/features/filters/models/FilterOptions";
+  import type { SliderFilterOption } from "./SliderFilterOption.ts";
   import { useFilter } from "$lib/features/filters/useFilter";
   import { useFilterSetter } from "./_internal/useFilterSetter";
   import SliderField from "./SliderField.svelte";
@@ -17,12 +15,16 @@
     mode,
     additionalKeys = [],
     disabled = false,
+    isHeadless = false,
+    onChange,
   }: {
     key: FilterKey;
-    sliderOptions: SliderOption;
+    sliderOptions: SliderFilterOption;
     mode: FilterMode;
     additionalKeys?: AdditionalKey[];
     disabled?: boolean;
+    isHeadless?: boolean;
+    onChange?: (value: SliderRange) => void;
   } = $props();
 
   const { getFilterValue } = useFilter();
@@ -58,8 +60,11 @@
   label={sliderOptions.label?.()}
   range={sliderOptions.range}
   {value}
+  step={sliderOptions.step}
   ticks={sliderOptions.ticks}
   formatLabel={sliderOptions.formatLabel}
   {disabled}
+  {isHeadless}
+  {onChange}
   onCommit={onCommitHandler}
 />

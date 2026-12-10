@@ -9,6 +9,12 @@ describe('hasFilter', () => {
     expect(hasFilter(params)).toBe(true);
   });
 
+  it('should report a filter when only an additional key is present', () => {
+    const params = new URLSearchParams({ [FilterKey.ImdbRatings]: '7-10' });
+
+    expect(hasFilter(params)).toBe(true);
+  });
+
   it('should not report a filter for non-filter params', () => {
     const params = new URLSearchParams({ page: '2', sort_by: 'rank' });
 

@@ -15,6 +15,7 @@
   import StreamingServicesFilter from "./_internal/StreamingServicesFilter.svelte";
   import ListFilter from "./ListFilter.svelte";
   import SliderFilter from "./SliderFilter.svelte";
+  import SplittableSliderFilter from "./SplittableSliderFilter.svelte";
   import ToggleFilter from "./ToggleFilter.svelte";
   import { useMotionDuration } from "$lib/stores/css/useMotionDuration.ts";
   import { time } from "$lib/utils/timing/time.ts";
@@ -116,12 +117,7 @@
 
       {#each advancedSliders as filter (filter.key)}
         <div class="active-filter" transition:reveal>
-          <SliderFilter
-            key={filter.key}
-            sliderOptions={filter.advanced}
-            mode={FilterMode.Advanced}
-            additionalKeys={filter.advanced.additionalKeys}
-          />
+          <SplittableSliderFilter {filter} />
         </div>
       {/each}
 
