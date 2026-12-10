@@ -206,8 +206,8 @@
   <DetailsDrawer {...details} onClose={close} />
 {/if}
 
-{#if drawer === SummaryDrawers.Cast}
-  {#if details.type === "show"}
+{#if details.type === "show"}
+  {#if drawer === SummaryDrawers.Cast}
     <ShowCastDrawerHost
       slug={mediaSlug}
       crew={details.crew}
@@ -215,17 +215,17 @@
       hero={castHero}
       onClose={close}
     />
-  {:else}
-    <CastDrawerHost
-      crew={details.crew}
-      type={details.type}
-      spoiler={details.type === "episode"
-        ? { type: "episode", media: details.episode, show: details.show }
-        : undefined}
-      hero={castHero}
-      onClose={close}
-    />
   {/if}
+{:else if drawer === SummaryDrawers.Cast}
+  <CastDrawerHost
+    crew={details.crew}
+    type={details.type}
+    spoiler={details.type === "episode"
+      ? { type: "episode", media: details.episode, show: details.show }
+      : undefined}
+    hero={castHero}
+    onClose={close}
+  />
 {/if}
 
 {#if drawer === SummaryDrawers.Videos && videos?.length}
@@ -236,16 +236,16 @@
   <TriviaDrawerHost {media} onClose={close} />
 {/if}
 
-{#if drawer === SummaryDrawers.Awards && media}
-  <RenderForFeature flag={FeatureFlag.Awards} audience="director">
-    {#snippet enabled()}
+<RenderForFeature flag={FeatureFlag.Awards} audience="director">
+  {#snippet enabled()}
+    {#if drawer === SummaryDrawers.Awards && media}
       <AwardsDrawerHost
         target={{ type: media.type, slug: media.slug }}
         onClose={close}
       />
-    {/snippet}
-  </RenderForFeature>
-{/if}
+    {/if}
+  {/snippet}
+</RenderForFeature>
 
 {#if drawer === SummaryDrawers.Soundtrack && media}
   <SoundtrackDrawerHost {media} {currentSeason} onClose={close} />

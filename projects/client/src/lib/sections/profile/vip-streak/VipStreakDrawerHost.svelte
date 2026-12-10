@@ -13,8 +13,8 @@
   const { veteran } = useVipVeteran(fromRune(() => slug));
 </script>
 
-{#if $veteran}
-  <Drawer {onClose} title={m.header_vip_streak()} variant="vip">
+<Drawer {onClose} title={m.header_vip_streak()} variant="vip">
+  {#if $veteran}
     <div class="trakt-vip-streak">
       <VipStreakDial years={$veteran.years} />
       <p class="streak-since">
@@ -25,8 +25,8 @@
       <VipStreakLadder veteran={$veteran} />
       <p class="streak-note tag secondary">{m.text_vip_streak_grace_note()}</p>
     </div>
-  </Drawer>
-{/if}
+  {/if}
+</Drawer>
 
 <style>
   .trakt-vip-streak {

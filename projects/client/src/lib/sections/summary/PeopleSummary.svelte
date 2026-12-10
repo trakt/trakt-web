@@ -103,13 +103,13 @@
   <PersonDetailsDrawer {person} onClose={close} />
 {/if}
 
-{#if drawer === SummaryDrawers.Awards}
-  <RenderForFeature flag={FeatureFlag.Awards} audience="director">
-    {#snippet enabled()}
+<RenderForFeature flag={FeatureFlag.Awards} audience="director">
+  {#snippet enabled()}
+    {#if drawer === SummaryDrawers.Awards}
       <AwardsDrawerHost
         target={{ type: "person", slug: person.slug }}
         onClose={close}
       />
-    {/snippet}
-  </RenderForFeature>
-{/if}
+    {/if}
+  {/snippet}
+</RenderForFeature>
