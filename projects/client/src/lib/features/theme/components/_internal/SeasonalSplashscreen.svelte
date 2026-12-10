@@ -234,7 +234,7 @@
 
       animation:
         greeting-focus 800ms cubic-bezier(0.22, 1, 0.36, 1) 900ms backwards,
-        greeting-shimmer 5s ease-in-out 1700ms infinite;
+        greeting-shimmer 5s ease-in-out 1700ms 2;
     }
 
     .greeting-text {
