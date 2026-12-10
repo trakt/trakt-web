@@ -474,10 +474,6 @@
     from {
       opacity: 0;
       transform: scale(0.8);
-      filter: blur(var(--ni-16))
-        drop-shadow(
-          0 0 0 color-mix(in srgb, var(--title-glow), transparent 100%)
-        );
     }
   }
 
