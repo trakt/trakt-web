@@ -14,6 +14,9 @@
   const header = $derived($navbarState.header);
   const isVisible = $derived($navbarState.mode === "full" && Boolean(header?.title));
   const hasPills = $derived($navbarState.contentToggle === "discover");
+  const hasFilters = $derived(
+    hasPills || Boolean(header?.titleActions || header?.actions),
+  );
 
   $effect(() => {
     if (!isVisible) return;
@@ -24,13 +27,16 @@
   });
 </script>
 
-{#snippet pills()}
-  <DiscoverPills counts={$navbarState.contentCounts} />
+{#snippet filters()}
+  {@render header?.titleActions?.()}
+  {@render header?.actions?.()}
+  {#if hasPills}
+    <DiscoverPills counts={$navbarState.contentCounts} />
+  {/if}
 {/snippet}
 
 {#snippet actions()}
   <div class="trakt-see-all-header-actions">
-    {@render $navbarState.header?.actions?.()}
     <RenderFor audience="authenticated">
       {@render $navbarState.headerActions?.()}
       {#if $navbarState.showFilters}
@@ -46,7 +52,7 @@
 {#if isVisible && header && variant === "row"}
   <ListHeader
     title={label ?? header.title}
-    filters={hasPills ? pills : undefined}
+    filters={hasFilters ? filters : undefined}
     filtersFit="row"
     {actions}
   />

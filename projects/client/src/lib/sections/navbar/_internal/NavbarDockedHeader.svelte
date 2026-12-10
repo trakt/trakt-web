@@ -31,9 +31,12 @@
         <ListLabel title={$navbarState.header.title} />
       </span>
     </div>
-    {#if $navbarState.header.titleActions}
+    <!-- Page controls sit beside the title, as in NavbarHeader; only the
+         global icons (entries, filters) stay on the far side. -->
+    {#if $navbarState.header.titleActions || $navbarState.header.actions}
       <div class="docked-header-title-actions">
-        {@render $navbarState.header.titleActions()}
+        {@render $navbarState.header.titleActions?.()}
+        {@render $navbarState.header.actions?.()}
       </div>
     {/if}
     {#if showPills && $navbarState.contentToggle === "discover"}
@@ -80,6 +83,7 @@
     flex-shrink: 0;
     display: flex;
     align-items: center;
+    gap: var(--gap-xs);
   }
 
   .docked-header-title:not(.is-title) .docked-header-page-title,
