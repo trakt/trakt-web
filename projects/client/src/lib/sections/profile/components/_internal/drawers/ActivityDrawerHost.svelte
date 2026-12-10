@@ -79,6 +79,7 @@
                 {setReplying}
                 {registerDraft}
                 {reset}
+                elevated
               />
             {/if}
           {/each}

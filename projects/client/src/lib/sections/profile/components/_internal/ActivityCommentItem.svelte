@@ -26,6 +26,8 @@
     setReplying?: (comment: MediaComment, isReplying: boolean) => void;
     reset?: () => void;
     registerDraft?: (hasDraft: () => boolean) => () => void;
+    /** Set inside a drawer, so the edit drawer stacks over it. */
+    elevated?: boolean;
   };
 
   const {
@@ -37,6 +39,7 @@
     setReplying,
     reset,
     registerDraft,
+    elevated = false,
   }: ActivityCommentItemProps = $props();
 
   let isEditOpen = $state(false);
@@ -153,6 +156,7 @@
     onCommentPost={() => (isEditOpen = false)}
     mode="edit"
     comment={entry.comment}
+    {elevated}
     {...commentTypeProps}
   />
 {/if}
