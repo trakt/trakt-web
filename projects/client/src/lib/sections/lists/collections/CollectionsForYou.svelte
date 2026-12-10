@@ -79,15 +79,11 @@
   {/key}
 {/if}
 
-{#snippet listActions()}
+{#snippet filters()}
   <Toggler
     value={option}
     onChange={(value) => (chosen = value)}
     {options}
-    variant="selected-icon"
-    style="minimal"
-    --segmented-select-scroll-inset="var(--list-actions-inset)"
-    --segmented-select-scroll-fade="var(--list-actions-inset)"
     ariaLabel={m.list_title_explore_lists()}
   />
 {/snippet}
@@ -98,8 +94,7 @@
     items={entries}
     title={m.list_title_explore_lists()}
     {drilldown}
-    {listActions}
-    --list-actions-height="var(--segmented-select-minimal-segment-height)"
+    {filters}
     --height-list="calc(var(--height-lists-list) + var(--ni-24))"
   >
     {#snippet item(match)}
