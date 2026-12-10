@@ -1964,6 +1964,7 @@
   "switch_label_toggle_christmas_filters": "クリスマスフィルターの切り替え",
   "switch_label_toggle_halloween_filters": "ハロウィンフィルターの切り替え",
   "switch_label_toggle_list_privacy": "リストのプライバシーを切り替える",
+  "switch_label_toggle_new_year_filters": "新年フィルターの切り替え",
   "tab_text_advanced_filters": "高度な設定",
   "tab_text_jellyfin_password": "パスワード",
   "tab_text_jellyfin_quick_connect": "クイックコネクト",
