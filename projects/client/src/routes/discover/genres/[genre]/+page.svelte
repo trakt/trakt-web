@@ -97,7 +97,7 @@
     value={sort}
     onChange={onSortChange}
     options={sortOptions}
-    variant="text"
+    variant="selected-icon"
   />
 {/snippet}
 
