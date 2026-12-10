@@ -9,6 +9,7 @@
   import { seasonLabel } from "$lib/utils/intl/seasonLabel";
   import SeasonDropdown from "./SeasonDropdown.svelte";
   import SeasonEpisodeList from "./_internal/SeasonEpisodeList.svelte";
+  import SeasonPills from "./SeasonPills.svelte";
   import SeasonPosterList from "./_internal/SeasonPosterList.svelte";
 
   type SeasonListProps = {
@@ -29,6 +30,16 @@
   const subtitle = $derived(seasonLabel(currentSeason));
   const hasSingleSeason = $derived(seasons.length === 1);
 
+  /*
+    Up to this many, every season is a pill in plain view; past it the row
+    would run on, and a menu reads better. Specials are offered as a season
+    but not counted as one.
+  */
+  const pillLimit = 5;
+  const hasPills = $derived(
+    seasons.filter((s) => s.number > 0).length <= pillLimit,
+  );
+
   const isTabletLarge = useMedia(WellKnownMediaQuery.tabletLarge);
   const isDesktop = useMedia(WellKnownMediaQuery.desktop);
   const isLargeScreen = $derived($isTabletLarge || $isDesktop);
@@ -36,6 +47,8 @@
   const previousSeasons = $derived(
     seasons.filter((s) => s.number > 0 && s.number < currentSeason),
   );
+
+  const hasPicker = $derived(isLargeScreen && !hasSingleSeason);
 
   const episodeProps = $derived.by(() => {
     if (hasSingleSeason) return { title, subtitle };
@@ -55,12 +68,17 @@
   {/if}
 </RenderFor>
 
-{#snippet headerActions()}
-  <SeasonDropdown
-    showSlug={show.slug}
-    {seasons}
-    {currentSeason}
-  />
+{#snippet headerFilters()}
+  {#if hasPills}
+    <SeasonPills showSlug={show.slug} {seasons} {currentSeason} />
+  {:else}
+    <SeasonDropdown
+      showSlug={show.slug}
+      {seasons}
+      {currentSeason}
+      variant="pill"
+    />
+  {/if}
 {/snippet}
 
 <SeasonEpisodeList
@@ -68,6 +86,6 @@
   {previousSeasons}
   episodes={$episodes}
   {currentEpisode}
-  headerActions={isLargeScreen && !hasSingleSeason ? headerActions : undefined}
+  headerFilters={hasPicker ? headerFilters : undefined}
   {...episodeProps}
 />
