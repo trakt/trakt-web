@@ -26,7 +26,7 @@ const episode = {
 async function exportLibrary(signal = new AbortController().signal) {
   const onCollection = vi.fn<(collection: UserCollection) => void>();
   const result = await runExportGate({
-    user: { slug: 'collector', isVip: false },
+    user: { slug: 'collector' },
     signal,
     onStatus: NOOP_FN,
     onProgress: NOOP_FN,

@@ -30,7 +30,7 @@ export async function runRawExport({
   onComplete,
   onError,
 }: ExportOptions) {
-  const { slug, isVip } = user;
+  const { slug } = user;
   const files: Zippable = {};
 
   // Define all endpoints
@@ -43,9 +43,6 @@ export async function runRawExport({
     { path: `users/${slug}?extended=full,vip`, file: 'user-profile' },
     { path: 'sync/last_activities', file: 'user-last-activities' },
     { path: `users/${slug}/stats`, file: 'user-stats' },
-    ...(isVip
-      ? [{ path: 'users/saved_filters', file: 'user-saved-filters' }]
-      : []),
 
     // hidden
     { path: 'users/hidden/calendar', file: 'hidden-calendar' },

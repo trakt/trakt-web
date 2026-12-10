@@ -40,7 +40,7 @@
     abortController = new AbortController();
 
     await runRawExport({
-      user: { slug: $user.slug, isVip: $user.isVip },
+      user: { slug: $user.slug },
       signal: abortController.signal,
       onStatus: (status) => {
         if (status.type === "partial") {
