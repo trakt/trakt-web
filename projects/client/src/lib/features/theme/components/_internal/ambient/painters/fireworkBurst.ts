@@ -43,14 +43,15 @@ function createSparks({
   });
 }
 
-function moveSpark(spark: Spark) {
+function moveSpark(spark: Spark, frames: number) {
   spark.trail.push(spark.x, spark.y);
   if (spark.trail.length > TRAIL_POINTS * 2) spark.trail.splice(0, 2);
 
-  spark.vx *= DRAG;
-  spark.vy = spark.vy * DRAG + GRAVITY;
-  spark.x += spark.vx;
-  spark.y += spark.vy;
+  const drag = DRAG ** frames;
+  spark.vx *= drag;
+  spark.vy = spark.vy * drag + GRAVITY * frames;
+  spark.x += spark.vx * frames;
+  spark.y += spark.vy * frames;
 }
 
 function traceTrail(ctx: CanvasRenderingContext2D, spark: Spark) {
@@ -126,9 +127,9 @@ export const fireworkBurst = {
     sparks: createSparks({ x, y, power }),
     life: LIFE,
   }),
-  step: (burst: FireworkBurst) => {
-    burst.sparks.forEach(moveSpark);
-    burst.life -= 1;
+  step: (burst: FireworkBurst, frames: number) => {
+    burst.sparks.forEach((spark) => moveSpark(spark, frames));
+    burst.life -= frames;
 
     return burst.life > 0;
   },

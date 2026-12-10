@@ -12,6 +12,6 @@ export type ParticlePainter<P extends Particle> = {
   maxCount: number;
   colorTokens: ReadonlyArray<string>;
   create: (props: CreateParticleProps) => P;
-  step: (particle: P, bounds: ParticleBounds) => boolean;
+  step: (particle: P, bounds: ParticleBounds, frames: number) => boolean;
   draw: (ctx: CanvasRenderingContext2D, particle: P) => void;
 };

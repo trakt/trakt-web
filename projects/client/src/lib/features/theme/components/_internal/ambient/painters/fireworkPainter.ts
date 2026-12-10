@@ -54,13 +54,13 @@ export const fireworkPainter: ParticlePainter<Firework> = {
     color: pickColor(colors),
     burst: null,
   }),
-  step: (firework) => {
+  step: (firework, _bounds, frames) => {
     if (performance.now() < firework.launchAt) return true;
 
-    if (firework.burst) return fireworkBurst.step(firework.burst);
+    if (firework.burst) return fireworkBurst.step(firework.burst, frames);
 
-    firework.y -= firework.speed;
-    firework.speed = Math.max(firework.speed * 0.985, 2.4);
+    firework.y -= firework.speed * frames;
+    firework.speed = Math.max(firework.speed * 0.985 ** frames, 2.4);
 
     if (firework.y <= firework.targetY) {
       firework.burst = fireworkBurst.create(firework);

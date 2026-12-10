@@ -31,10 +31,10 @@ export const snowPainter: ParticlePainter<Snowflake> = {
       color: pickColor(colors),
     };
   },
-  step: (flake, bounds) => {
-    flake.y += flake.speed;
-    flake.step += flake.stepSize;
-    flake.x += Math.cos(flake.step) * flake.sway;
+  step: (flake, bounds, frames) => {
+    flake.y += flake.speed * frames;
+    flake.step += flake.stepSize * frames;
+    flake.x += Math.cos(flake.step) * flake.sway * frames;
 
     if (flake.x > bounds.width + 20) flake.x = -10;
     if (flake.x < -20) flake.x = bounds.width + 10;

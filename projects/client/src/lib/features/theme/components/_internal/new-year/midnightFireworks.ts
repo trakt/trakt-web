@@ -1,3 +1,4 @@
+import { createFrameClock } from '../ambient/createFrameClock.ts';
 import { fireworkBurst } from '../ambient/painters/fireworkBurst.ts';
 
 type MidnightBurst = {
@@ -40,10 +41,12 @@ export function midnightFireworks(
   let pending = bursts.length;
   let animationFrame = 0;
   let isRunning = false;
+  const nextFrames = createFrameClock();
 
-  const draw = () => {
+  const draw = (now: number) => {
+    const frames = nextFrames(now);
     ctx.clearRect(0, 0, size, size);
-    active = active.filter(fireworkBurst.step);
+    active = active.filter((burst) => fireworkBurst.step(burst, frames));
     active.forEach((burst) => fireworkBurst.draw(ctx, burst));
 
     if (active.length === 0 && pending === 0) {
