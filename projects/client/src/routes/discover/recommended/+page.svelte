@@ -29,7 +29,7 @@
     header={{
       title: m.list_title_recommended(),
       metaInfo,
-      actions: titleActions,
+      titleActions,
     }}
   />
   <TraktPageCoverSetter />
