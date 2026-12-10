@@ -2,7 +2,6 @@
   import Toggler from "$lib/components/toggles/Toggler.svelte";
   import { useToggler } from "$lib/components/toggles/useToggler";
   import * as m from "$lib/features/i18n/messages.ts";
-  import ListMetaInfo from "$lib/sections/components/ListMetaInfo.svelte";
   import DrawerTabTitle from "$lib/sections/summary/components/_internal/DrawerTabTitle.svelte";
   import CommentLanguageSelect from "$lib/sections/summary/components/comments/_internal/CommentLanguageSelect.svelte";
   import { useCommentLanguage } from "$lib/sections/summary/components/comments/_internal/useCommentLanguage.svelte.ts";
@@ -26,10 +25,6 @@
   class:episode-reviews-tab={target.type === "episode"}
 >
   <DrawerTabTitle title={m.tab_text_seasons_reviews()}>
-    {#snippet metaInfo()}
-      <ListMetaInfo text={$sort.text()} />
-    {/snippet}
-
     {#snippet actions()}
       <Toggler value={$sort.value} onChange={setSort} {options} />
       <CommentLanguageSelect

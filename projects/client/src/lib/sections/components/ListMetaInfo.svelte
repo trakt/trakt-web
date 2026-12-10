@@ -15,7 +15,6 @@
 <style lang="scss">
   .trakt-list-meta-info {
     color: var(--list-meta-info-color);
-    width: var(--meta-info-width, auto);
 
     &[data-content="snippet"] {
       min-width: 0;
