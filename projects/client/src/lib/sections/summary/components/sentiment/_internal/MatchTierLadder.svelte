@@ -7,10 +7,12 @@
 
   const level = $derived(matchLevel(score, kind));
   const steps = $derived(
-    ([1, 2, 3, 4] as const).map((step) => ({
-      step,
-      tier: matchTiers(kind)[step],
-    })),
+    ([1, 2, 3, 4, 5] as const)
+      .filter((step) => step >= matchLevel(0, kind))
+      .map((step) => ({
+        step,
+        tier: matchTiers(kind)[step],
+      })),
   );
 </script>
 
@@ -30,7 +32,8 @@
 <style>
   .trakt-match-tier-ladder {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
     gap: var(--gap-xs);
     margin: 0;
     padding: 0;

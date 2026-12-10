@@ -4,10 +4,12 @@ import type { MatchKind } from '$lib/requests/models/MatchKind.ts';
 import type { MatchTaste } from '$lib/requests/models/MatchTaste.ts';
 import { toPercentage } from '$lib/utils/formatting/number/toPercentage.ts';
 import { LIKED_ON_TRAKT } from './constants/likedOnTrakt.ts';
+import { matchLevel } from './matchLevel.ts';
 
 const MAX_GENRES = 2;
 
 type MatchHeadlineParams = {
+  score: number | null;
   kind: MatchKind;
   reasons: HypeReasons | null;
   taste: MatchTaste[];
@@ -29,14 +31,25 @@ function seriesLine(reasons: HypeReasons | null): string | null {
   });
 }
 
-function tasteLine(taste: MatchTaste[], locale: string): string | null {
+function tasteLine({
+  score,
+  kind,
+  taste,
+  locale,
+}: Pick<MatchHeadlineParams, 'score' | 'kind' | 'taste' | 'locale'>):
+  | string
+  | null {
   const labels = taste.slice(0, MAX_GENRES).map(({ label }) => label);
-  if (labels.length === 0) return null;
-  if (labels.length === 1) return m.text_headline_genre({ genre: labels[0] });
+  const level = matchLevel(score, kind);
+  if (labels.length === 0 || level === 1) return null;
 
-  return m.text_headline_genres({
-    genres: new Intl.ListFormat(locale, { type: 'conjunction' }).format(labels),
-  });
+  const genres = new Intl.ListFormat(locale, { type: 'conjunction' }).format(
+    labels,
+  );
+  if (level === 2) return m.text_headline_genres_stretch({ genres });
+  if (labels.length === 1) return m.text_headline_genre({ genre: genres });
+
+  return m.text_headline_genres({ genres });
 }
 
 function listsLine(reasons: HypeReasons | null): string | null {
@@ -56,13 +69,11 @@ function ratingLine({
 }
 
 export function matchHeadline(params: MatchHeadlineParams): string | null {
-  const { kind, reasons, taste, locale } = params;
+  const { kind, reasons } = params;
 
   if (kind === 'hype') {
-    return (
-      seriesLine(reasons) ?? tasteLine(taste, locale) ?? listsLine(reasons)
-    );
+    return seriesLine(reasons) ?? tasteLine(params) ?? listsLine(reasons);
   }
 
-  return tasteLine(taste, locale) ?? ratingLine(params);
+  return tasteLine(params) ?? ratingLine(params);
 }

@@ -22,8 +22,8 @@
   const tier = $derived(level === 0 ? null : matchTiers(kind)[level]);
   const isFlame = $derived(kind === "hype");
   const sparks = $derived.by(() => {
-    if (level === 4) return ALL_SPARKS;
-    if (level === 3) return TRAIL_SPARKS;
+    if (level === 5) return ALL_SPARKS;
+    if (level === 4) return TRAIL_SPARKS;
     return [];
   });
   const label = $derived.by(() => {
@@ -210,11 +210,11 @@
     fill: var(--shade-10);
   }
 
-  .trakt-match-orbit[data-level="3"] .trakt-match-orbit-comet {
+  .trakt-match-orbit[data-level="4"] .trakt-match-orbit-comet {
     --comet-scale: 0.85;
   }
 
-  .trakt-match-orbit[data-level="2"] .trakt-match-orbit-comet {
+  .trakt-match-orbit[data-level="3"] .trakt-match-orbit-comet {
     --comet-scale: 0.7;
 
     filter: drop-shadow(0 0 var(--ni-2) var(--orange-500));
@@ -224,6 +224,7 @@
     }
   }
 
+  .trakt-match-orbit[data-level="2"] .trakt-match-orbit-comet,
   .trakt-match-orbit[data-level="1"] .trakt-match-orbit-comet {
     --comet-scale: 0.6;
 

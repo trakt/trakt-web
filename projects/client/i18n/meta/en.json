@@ -16456,9 +16456,13 @@
       "default": "Maybe",
       "description": "Third match tier for a title: the user may or may not like it. Keep it short."
     },
+    "match_tier_not_for_you": {
+      "default": "Not for you",
+      "description": "Lowest match tier for a title: people with the user's taste rarely enjoy it. Keep it short."
+    },
     "match_tier_not_your_usual": {
       "default": "Not your usual",
-      "description": "Lowest match tier for a title: it is outside what the user usually watches, but not a reason to skip it. Keep it short."
+      "description": "Second lowest match tier for a title: it is outside what the user usually watches, but not a reason to skip it. Keep it short."
     },
     "hype_tier_cant_wait": {
       "default": "Can't wait",
@@ -16479,6 +16483,10 @@
     "text_headline_genres": {
       "default": "{genres} are your thing.",
       "description": "Line under the tier in the match panel: the title's genres are ones the user watches and likes a lot. {genres} is a list of two genre names, already joined, such as Satire and Monster."
+    },
+    "text_headline_genres_stretch": {
+      "default": "You like {genres}, but this one's a stretch.",
+      "description": "Line under the Not your usual tier in the match panel: the title has genres the user likes, but the user's taste still makes it an unlikely fit. {genres} is one genre name or a list of two, already joined, such as Satire and Monster."
     },
     "text_headline_lists": {
       "default": "One of the most listed upcoming titles.",
