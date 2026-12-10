@@ -5,7 +5,11 @@ import { createBulkIntlOverlay } from '$lib/features/intl-overlay/createBulkIntl
 import { makeTargets } from '$lib/features/intl-overlay/makeTargets.ts';
 import { withOverlayLoading } from '$lib/features/intl-overlay/withOverlayLoading.ts';
 import { useQuery } from '$lib/features/query/useQuery.ts';
-import type { MediaCredit } from '$lib/requests/models/MediaCredits.ts';
+import type { CrewPosition } from '$lib/requests/models/CrewPosition.ts';
+import type {
+  MediaCredit,
+  MediaCredits,
+} from '$lib/requests/models/MediaCredits.ts';
 import type { MediaEntry } from '$lib/requests/models/MediaEntry.ts';
 import type { MediaType } from '$lib/requests/models/MediaType.ts';
 import { personMovieCreditsQuery } from '$lib/requests/queries/people/personMovieCreditsQuery.ts';
@@ -21,6 +25,11 @@ type UseHistoryCreditsListProps = {
   mode$: Observable<DiscoverMode>;
 };
 
+type PositionedCredit = {
+  position: CrewPosition;
+  credit: MediaCredit;
+};
+
 const mediaCreditTargets = makeTargets<MediaCredit>({
   get: (entry) => ({ id: entry.media.id, type: entry.media.type }),
   patch: (entry, title) =>
@@ -33,6 +42,24 @@ const getHistoryMap = (history: UserHistory, type: MediaType) => {
 
 const isInHistory = (media: MediaEntry, history: UserHistory) => {
   return getHistoryMap(history, media.type).has(media.id);
+};
+
+const toPositionedCredits = (credits: MediaCredits | Nil) =>
+  Array.from(credits?.entries() ?? []).flatMap(([position, entries]) =>
+    entries.map((credit) => ({ position, credit })),
+  );
+
+const LEAD_POSITIONS: ReadonlyArray<CrewPosition> = [
+  'created by',
+  'creator',
+  'directing',
+  'writing',
+];
+
+const toRoleRank = ({ position, credit }: PositionedCredit) => {
+  const leadRank = LEAD_POSITIONS.indexOf(position);
+  if (leadRank !== -1) return leadRank;
+  return LEAD_POSITIONS.length + (credit.type === 'cast' ? 0 : 1);
 };
 
 const getWatchedAt = (media: MediaEntry, history: UserHistory) => {
@@ -72,23 +99,19 @@ export function useHistoryCreditsList({
         return [];
       }
 
-      const movieCredits = Array.from(movies.data?.values() ?? []);
-      const showCredits = Array.from(shows.data?.values() ?? []);
-      const mediaCredits = [...movieCredits, ...showCredits];
-
-      const credits = Array.from(mediaCredits.values())
-        .flatMap((entries) => entries)
+      const credits = [
+        ...toPositionedCredits(movies.data),
+        ...toPositionedCredits(shows.data),
+      ]
         .filter(
-          (credit) =>
+          ({ credit }) =>
             isInHistory(credit.media, historyResult) &&
             (mode === 'media' || credit.media.type === mode),
-        );
+        )
+        .sort((a, b) => toRoleRank(a) - toRoleRank(b))
+        .map(({ credit }) => credit);
 
-      const castCredits = credits.filter((credit) => credit.type === 'cast');
-      const crewCredits = credits.filter((credit) => credit.type === 'crew');
-      const allCredits = [...castCredits, ...crewCredits];
-
-      const historyCredits = dedupe((credit) => credit.media.key, allCredits);
+      const historyCredits = dedupe((credit) => credit.media.key, credits);
 
       return historyCredits.sort((entryA, entryB) => {
         const aDate = getWatchedAt(entryA.media, historyResult);
