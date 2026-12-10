@@ -70,7 +70,11 @@
     {theme}
   />
 
-  <ReleasesList />
+  <RenderForFeature flag={FeatureFlag.BrowseByGenre} audience="director">
+    {#snippet enabled()}
+      <BrowseByGenreList />
+    {/snippet}
+  </RenderForFeature>
 
   <AnticipatedList
     drilldownLabel={$type === "show"
@@ -90,9 +94,5 @@
     {theme}
   />
 
-  <RenderForFeature flag={FeatureFlag.BrowseByGenre} audience="director">
-    {#snippet enabled()}
-      <BrowseByGenreList />
-    {/snippet}
-  </RenderForFeature>
+  <ReleasesList />
 </TraktPage>
