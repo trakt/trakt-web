@@ -11,9 +11,11 @@
   import { useConfirm } from "$lib/features/confirmation/useConfirm";
   import { useUser } from "$lib/features/auth/stores/useUser";
   import { FILTER_KEYS } from "$lib/features/filters/filterKeys";
+  import { filterScopeStore } from "$lib/features/filters/filterScopeStore.ts";
   import type { DiscoverMode } from "$lib/features/filters/models/DiscoverMode";
   import { FilterMode } from "$lib/features/filters/models/FilterMode";
   import { useFilter } from "$lib/features/filters/useFilter";
+  import { withScopedFilters } from "$lib/features/filters/withScopedFilters.ts";
   import * as m from "$lib/features/i18n/messages.ts";
   import type { SmartList } from "$lib/requests/queries/users/smartListQuery";
   import type { SmartListFilters } from "$lib/requests/models/SmartListFilters.ts";
@@ -160,10 +162,16 @@
   );
 
   const goBack = () => {
+    if (!list) {
+      goto(UrlBuilder.lists.user("me"));
+      return;
+    }
+
     goto(
-      list
-        ? UrlBuilder.lists.smart.view(list.slug)
-        : UrlBuilder.lists.user("me"),
+      withScopedFilters({
+        url: new URL(UrlBuilder.lists.smart.view(list.slug), page.url),
+        filters: filterScopeStore.value ?? {},
+      }),
     );
   };
 

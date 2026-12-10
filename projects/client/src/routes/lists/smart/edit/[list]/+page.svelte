@@ -26,6 +26,7 @@
   audience="authenticated"
   image={DEFAULT_SHARE_COVER}
   title={m.page_title_edit_list()}
+  filterScope="isolated"
 >
   <TraktPageCoverSetter />
   <NavbarStateSetter mode="minimal" hasFilters />
