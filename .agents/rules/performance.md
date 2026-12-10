@@ -36,6 +36,15 @@ bundle/critical render path, images, or tests of any of these.
   instead of `scaleX`.** `scaleX` stretches `border-radius`, pinching the fill's
   right corner. `clip-path` is composited and keeps corners crisp.
   [MDN: `clip-path`](https://developer.mozilla.org/en-US/docs/Web/CSS/clip-path).
+- **Never animate `filter`, or put one on content that repaints or scales every
+  frame;** the blur re-runs each frame. For a glow, fade a static blurred copy
+  with `opacity`.
+- **Avoid `mix-blend-mode` on animated layers;** it re-blends everything under
+  them every frame. Keep it only where the look depends on it and it measures
+  fine on a real device.
+- **Canvas loops:** cap the backing store at `devicePixelRatio` 1.5 and advance
+  motion by elapsed time, not a fixed step per frame (fixed steps freeze on
+  dropped frames and run fast on 90/120Hz screens).
 
 ---
 
