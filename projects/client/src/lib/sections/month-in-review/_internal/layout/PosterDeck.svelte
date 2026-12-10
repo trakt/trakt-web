@@ -24,7 +24,10 @@
   );
 
   const loaded = new SvelteSet<string>();
-  const markLoaded = (poster: string) => loaded.add(poster);
+  const markLoaded = (event: { currentTarget: Element }) => {
+    const poster = event.currentTarget.getAttribute("src");
+    if (poster) loaded.add(poster);
+  };
 
   const offset = $derived(DECK_SIZE - deck.length);
   const slots = $derived(
@@ -54,8 +57,8 @@
             <img
               src={title.poster}
               alt=""
-              onload={() => markLoaded(title.poster)}
-              onerror={() => markLoaded(title.poster)}
+              onload={markLoaded}
+              onerror={markLoaded}
             />
             {#if index === DECK_SIZE - 1}
               <span class="tag bold">{m.month_review_tag_number_one()}</span>
