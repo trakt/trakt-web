@@ -23,33 +23,39 @@
   );
 </script>
 
-{#if drawer === ProfileDrawers.ScreenTime}
-  <ScreenTimeDrawerHost onClose={close} />
-{:else if drawer === ProfileDrawers.Activity}
-  <ActivityDrawerHost {sourceCommentId} onClose={close} />
-{:else if drawer === ProfileDrawers.Match}
-  <MatchDrawerHost {slug} {profile} onClose={close} />
-{:else if isProfileSection(drawer)}
-  <!-- One branch for every stat section, so paging between them keeps the
-       same drawer open instead of closing one and opening the next. -->
-  <RenderForFeature flag={FeatureFlag.ProfileHeader} audience="director">
-    {#snippet enabled()}
-      {#if isProfileSection(drawer)}
-        <ProfileSectionsDrawer
-          {slug}
-          {profile}
-          section={drawer}
-          {highlightedFave}
-          onClose={close}
-        />
-      {/if}
-    {/snippet}
-    {#if drawer === ProfileDrawers.Leaderboard}
-      <LeaderboardDrawerHost {slug} onClose={close} />
-    {:else if drawer === ProfileDrawers.AllTimeStats}
-      <AllTimeStatsDrawerHost onClose={close} />
-    {/if}
-  </RenderForFeature>
-{:else if drawer === ProfileDrawers.VipStreak}
-  <VipStreakDrawerHost {slug} onClose={close} />
-{/if}
+<!--
+  The gate wraps the whole chain, never one branch: a drawer only slides when
+  the block that mounts it is the one that toggles.
+-->
+{#snippet drawers(hasSections: boolean)}
+  {#if drawer === ProfileDrawers.ScreenTime}
+    <ScreenTimeDrawerHost onClose={close} />
+  {:else if drawer === ProfileDrawers.Activity}
+    <ActivityDrawerHost {sourceCommentId} onClose={close} />
+  {:else if drawer === ProfileDrawers.Match}
+    <MatchDrawerHost {slug} {profile} onClose={close} />
+  {:else if hasSections && isProfileSection(drawer)}
+    <!-- One branch for every stat section, so paging between them keeps the
+         same drawer open instead of closing one and opening the next. -->
+    <ProfileSectionsDrawer
+      {slug}
+      {profile}
+      section={drawer}
+      {highlightedFave}
+      onClose={close}
+    />
+  {:else if drawer === ProfileDrawers.Leaderboard}
+    <LeaderboardDrawerHost {slug} onClose={close} />
+  {:else if drawer === ProfileDrawers.AllTimeStats}
+    <AllTimeStatsDrawerHost onClose={close} />
+  {:else if drawer === ProfileDrawers.VipStreak}
+    <VipStreakDrawerHost {slug} onClose={close} />
+  {/if}
+{/snippet}
+
+<RenderForFeature flag={FeatureFlag.ProfileHeader} audience="director">
+  {#snippet enabled()}
+    {@render drawers(true)}
+  {/snippet}
+  {@render drawers(false)}
+</RenderForFeature>
