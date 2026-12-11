@@ -11,7 +11,7 @@
   import SyncItemRow from "./SyncItemRow.svelte";
   import SyncLoadError from "../SyncLoadError.svelte";
   import { toServiceInfo } from "./toServiceInfo.ts";
-  import { useStreamingServiceLookup } from "./useStreamingServiceLookup.ts";
+  import { useStreamingServiceLookup } from "$lib/features/streaming-sync/useStreamingServiceLookup.ts";
 
   type SyncItemsSectionProps = {
     syncId: number;

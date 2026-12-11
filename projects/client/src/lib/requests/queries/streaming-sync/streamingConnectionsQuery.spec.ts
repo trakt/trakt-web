@@ -25,6 +25,7 @@ describe('streamingConnectionsQuery', () => {
       isConnected: true,
       isActive: true,
       profile: 'Justin',
+      isFreeSynced: false,
     });
     expect(prime?.lastSyncedAt).to.deep.equal(
       new Date('2025-05-28T14:51:00.000Z'),

@@ -9,8 +9,8 @@
   import DataSyncsBanner from "../DataSyncsBanner.svelte";
   import SettingsSection from "../SettingsSection.svelte";
   import { toServiceInfo } from "./toServiceInfo.ts";
-  import { useStreamingServiceLookup } from "./useStreamingServiceLookup.ts";
-  import { useStreamingServicesActions } from "./useStreamingServicesActions.ts";
+  import { useStreamingServiceLookup } from "$lib/features/streaming-sync/useStreamingServiceLookup.ts";
+  import { useStreamingServicesActions } from "$lib/features/streaming-sync/useStreamingServicesActions.ts";
 
   const SYNCS_PAGE_SIZE = 10;
 

@@ -6,7 +6,7 @@
     action,
     variant = "default",
   }: ChildrenProps & {
-    variant?: "default" | "fluid";
+    variant?: "default" | "wide" | "fluid";
     action?: Snippet;
   } = $props();
 </script>
@@ -36,6 +36,10 @@
   .trakt-banner-content {
     width: 100%;
     max-width: var(--ni-920);
+  }
+
+  .trakt-banner-container[data-variant="wide"] .trakt-banner-content {
+    max-width: calc(var(--ni-920) + var(--ni-120));
   }
 
   .trakt-banner-container[data-variant="fluid"] .trakt-banner-content {

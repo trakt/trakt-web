@@ -1,5 +1,5 @@
 import { toFavoriteId } from './toFavoriteId.ts';
-import { toWatchNowSource } from './toWatchNowSource.ts';
+import { toWatchNowSource } from '$lib/features/streaming-sync/toWatchNowSource.ts';
 
 type ToFavoritesWithConnectionParams = {
   serviceId: string;

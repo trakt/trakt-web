@@ -147,6 +147,30 @@
       "default": "Connect",
       "description": "Text for the button that connects a streaming service."
     },
+    "button_text_sync_once": {
+      "default": "Sync once",
+      "description": "Text for the button that starts the one free streaming sync on a free account. Keep short."
+    },
+    "text_free_sync_unused": {
+      "default": "Your first sync is free. We'll import your history from one service, then disconnect it. VIP keeps every service syncing automatically.",
+      "description": "Note above the streaming services list telling a free account its first streaming sync is free."
+    },
+    "text_free_sync_used": {
+      "default": "Your {service} history is synced. {service} is now disconnected, so new watches won't sync. Get VIP to reconnect it and keep every service syncing automatically.",
+      "description": "Note shown to a free account after its one free streaming sync finished. {service} is the streaming service name."
+    },
+    "text_free_sync_synced_on": {
+      "default": "Synced once · {date}",
+      "description": "Shows when the free one-time streaming sync happened. {date} is a short date like Dec 9."
+    },
+    "text_free_sync_syncing": {
+      "default": "Syncing your history…",
+      "description": "Status shown on a streaming service while its free one-time sync is importing watch history."
+    },
+    "text_free_sync_waiting": {
+      "default": "Available after this sync",
+      "description": "Status shown on other streaming services while the free one-time sync of another service is running."
+    },
     "button_text_reconnect": {
       "default": "Reconnect",
       "description": "Text for the button that reconnects a broken streaming service."
@@ -9831,6 +9855,30 @@
     "welcome_banner_action": {
       "default": "Import your data",
       "description": "Call-to-action on the welcome banner that takes the user to the data import settings page."
+    },
+    "welcome_banner_sync_prompt": {
+      "default": "Pick a service to sync your watch history.",
+      "description": "Prompt on the welcome banner above a row of streaming services the user can sync their watch history from."
+    },
+    "welcome_banner_sync_free": {
+      "default": "It's free, one time.",
+      "description": "Addition to the welcome banner sync prompt telling free members the first streaming sync costs nothing."
+    },
+    "welcome_banner_media_server_label": {
+      "default": "Sync your media center.",
+      "description": "Title on the welcome banner above the Plex and Jellyfin connect buttons."
+    },
+    "welcome_banner_import_label": {
+      "default": "Import from other services.",
+      "description": "Title on the welcome banner above the TV Time, IMDb and Letterboxd import buttons."
+    },
+    "welcome_banner_import_from": {
+      "default": "Import from {source}",
+      "description": "Accessible label for a welcome banner button that opens the data import settings for one source, such as TV Time, IMDb or Letterboxd."
+    },
+    "welcome_banner_vip_description": {
+      "default": "Keep every service syncing automatically, and get more from Trakt.",
+      "description": "Body copy on the VIP row of the welcome banner shown to free members."
     },
     "auto_tracking_card_heading": {
       "default": "Automatically track across your streaming services",

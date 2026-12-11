@@ -1,3 +1,4 @@
+import type { StreamingConnectOrigin } from '$lib/features/streaming-sync/StreamingConnectOrigin.ts';
 import type { IssueReportTrackingType } from '$lib/features/issue-report/models/IssueReportTrackingType.ts';
 import type { LivingPosterTiltOutcome } from '$lib/features/living-poster/models/LivingPosterTiltOutcome.ts';
 import type { LoginSource } from '$lib/features/auth/models/LoginSource.ts';
@@ -242,6 +243,7 @@ type PlexSettingType = {
 type StreamingServiceType = {
   action: 'connect' | 'sync' | 'unlink' | 'undo';
   service?: string;
+  origin?: StreamingConnectOrigin;
 };
 
 export type AnalyticsEventDataMap = {

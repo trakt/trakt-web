@@ -12,7 +12,8 @@ import { disconnectStreamingRequest } from '$lib/requests/queries/streaming-sync
 import { refreshStreamingRequest } from '$lib/requests/queries/streaming-sync/refreshStreamingRequest.ts';
 import { undoSyncRequest } from '$lib/requests/queries/streaming-sync/undoSyncRequest.ts';
 import { UrlBuilder } from '$lib/utils/url/UrlBuilder.ts';
-import { streamingConnectionStatus } from './streamingConnectionStatus.ts';
+import type { StreamingConnectOrigin } from '$lib/features/streaming-sync/StreamingConnectOrigin.ts';
+import { streamingConnectionStatus } from '$lib/features/streaming-sync/streamingConnectionStatus.ts';
 
 export function useStreamingServicesActions() {
   const { confirm } = useConfirm();
@@ -56,8 +57,15 @@ export function useStreamingServicesActions() {
       page.url.origin,
     ).toString();
 
-  const connect = async (serviceId: string) => {
-    track({ action: 'connect', service: serviceId });
+  const connect = async (
+    serviceId: string,
+    origin?: StreamingConnectOrigin,
+  ) => {
+    track({
+      action: 'connect',
+      service: serviceId,
+      ...(origin ? { origin } : {}),
+    });
 
     const url = await connectStreamingRequest({
       serviceId,

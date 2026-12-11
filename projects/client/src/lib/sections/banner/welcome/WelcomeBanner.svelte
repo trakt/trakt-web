@@ -1,7 +1,5 @@
 <script lang="ts">
-  import CircularLogo from "$lib/components/icons/CircularLogo.svelte";
   import SparkleStarIcon from "$lib/components/icons/SparkleStarIcon.svelte";
-  import MessageWithLink from "$lib/components/link/MessageWithLink.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
   import { useVipUpsell } from "$lib/features/upsell/useVipUpsell";
   import RenderFor from "$lib/guards/RenderFor.svelte";
@@ -9,6 +7,7 @@
   import BannerContainer from "../_internal/BannerContainer.svelte";
   import BannerCta from "../_internal/BannerCta.svelte";
   import DismissButton from "../_internal/DismissButton.svelte";
+  import WelcomeBannerMain from "./_internal/WelcomeBannerMain.svelte";
   import { useWelcomeBanner } from "./_internal/useWelcomeBanner.ts";
 
   const { isVisible, dismiss }: ReturnType<typeof useWelcomeBanner> = $props();
@@ -16,42 +15,13 @@
 </script>
 
 {#if $isVisible}
-  <BannerContainer>
+  <BannerContainer variant="wide">
     <section class="trakt-welcome-banner">
       <div class="welcome-banner-dismiss">
         <DismissButton onDismiss={dismiss} />
       </div>
 
-      <div class="welcome-banner-main">
-        <RenderFor audience="all" device={["tablet-lg", "desktop"]}>
-          <div class="welcome-banner-icon" aria-hidden="true">
-            <CircularLogo />
-          </div>
-        </RenderFor>
-
-        <div class="welcome-banner-content">
-          <h2 class="bold welcome-banner-title">
-            {m.welcome_banner_heading()}
-            <RenderFor audience="all" device={["tablet-sm", "mobile"]}>
-              <CircularLogo />
-            </RenderFor>
-          </h2>
-          <p class="secondary">
-            <MessageWithLink
-              message={m.welcome_banner_description()}
-              href={UrlBuilder.welcome()}
-              target="_self"
-            />
-          </p>
-        </div>
-
-        <BannerCta
-          href={UrlBuilder.settings.data()}
-          label={m.welcome_banner_action()}
-        >
-          {m.welcome_banner_action()}
-        </BannerCta>
-      </div>
+      <WelcomeBannerMain />
 
       <RenderFor audience="free">
         <div class="welcome-banner-upsell">
@@ -63,7 +33,7 @@
             <div class="upsell-copy">
               <p class="bold">{m.welcome_vip_upsell_heading()}</p>
               <p class="secondary">
-                {m.welcome_vip_upsell_description()}
+                {m.welcome_banner_vip_description()}
               </p>
             </div>
           </div>
@@ -136,67 +106,12 @@
     }
   }
 
-  .welcome-banner-main {
-    position: relative;
-
-    display: flex;
-    align-items: center;
-    gap: var(--gap-l);
-
-    @include for-tablet-sm-and-below {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--gap-m);
-    }
-  }
-
   .welcome-banner-dismiss {
     position: absolute;
     z-index: 1;
 
     top: var(--ni-8);
     inset-inline-end: var(--ni-8);
-  }
-
-  .welcome-banner-icon {
-    position: relative;
-    flex-shrink: 0;
-
-    display: grid;
-    place-items: center;
-
-    width: var(--ni-48);
-    height: var(--ni-48);
-
-    :global(svg) {
-      width: var(--ni-24);
-      height: var(--ni-24);
-    }
-  }
-
-  .welcome-banner-content {
-    position: relative;
-
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-xxs);
-
-    flex: 1 1 auto;
-
-    @include for-tablet-sm-and-below {
-      gap: var(--gap-s);
-    }
-  }
-
-  .welcome-banner-title {
-    display: flex;
-    align-items: center;
-    gap: var(--gap-xs);
-
-    :global(svg) {
-      width: var(--ni-18);
-      height: var(--ni-18);
-    }
   }
 
   .welcome-banner-upsell {

@@ -2,8 +2,8 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import GetVIPLink from "$lib/sections/navbar/components/GetVIPLink.svelte";
   import SettingsGroupCard from "../SettingsGroupCard.svelte";
-  import StreamingServiceBadge from "./StreamingServiceBadge.svelte";
-  import { useStreamingConnections } from "./useStreamingConnections.ts";
+  import StreamingServiceBadge from "$lib/features/streaming-sync/StreamingServiceBadge.svelte";
+  import { useStreamingConnections } from "$lib/features/streaming-sync/useStreamingConnections.ts";
 
   const { locked } = useStreamingConnections();
 </script>

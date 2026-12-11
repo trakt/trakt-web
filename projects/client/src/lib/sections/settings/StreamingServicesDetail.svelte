@@ -11,8 +11,8 @@
   import SyncItemsSection from "./_internal/streaming-services/SyncItemsSection.svelte";
   import SyncLoadError from "./_internal/SyncLoadError.svelte";
   import { toServiceInfo } from "./_internal/streaming-services/toServiceInfo.ts";
-  import { useStreamingServiceLookup } from "./_internal/streaming-services/useStreamingServiceLookup.ts";
-  import { useStreamingServicesActions } from "./_internal/streaming-services/useStreamingServicesActions.ts";
+  import { useStreamingServiceLookup } from "$lib/features/streaming-sync/useStreamingServiceLookup.ts";
+  import { useStreamingServicesActions } from "$lib/features/streaming-sync/useStreamingServicesActions.ts";
 
   const { syncId }: { syncId: number } = $props();
 

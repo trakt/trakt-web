@@ -6,7 +6,7 @@
   import type { DataSync } from "$lib/requests/models/DataSync.ts";
   import { toHumanDate } from "$lib/utils/formatting/date/toHumanDate.ts";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
-  import StreamingServiceBadge from "./StreamingServiceBadge.svelte";
+  import StreamingServiceBadge from "$lib/features/streaming-sync/StreamingServiceBadge.svelte";
   import type { ServiceInfo } from "./toServiceInfo.ts";
   import {
     type SyncCountLabel,

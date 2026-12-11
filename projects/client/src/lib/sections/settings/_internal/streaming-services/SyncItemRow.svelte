@@ -4,7 +4,7 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import type { SyncItem } from "$lib/requests/models/SyncItem.ts";
   import { toHumanDate } from "$lib/utils/formatting/date/toHumanDate.ts";
-  import StreamingServiceBadge from "./StreamingServiceBadge.svelte";
+  import StreamingServiceBadge from "$lib/features/streaming-sync/StreamingServiceBadge.svelte";
   import type { ServiceInfo } from "./toServiceInfo.ts";
   import { toStreamingWatchUrl } from "./toStreamingWatchUrl.ts";
 

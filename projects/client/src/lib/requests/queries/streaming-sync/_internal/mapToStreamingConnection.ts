@@ -1,6 +1,6 @@
 import type { StreamingConnection } from '$lib/requests/models/StreamingConnection.ts';
 import { prependHttps } from '$lib/utils/url/prependHttps.ts';
-import type { YounifyConnection } from '@trakt/api';
+import type { YounifyConnectionWithFreeSync } from '$lib/requests/models/YounifyConnectionWithFreeSync.ts';
 
 function mapToColor(color: string | Nil): string | undefined {
   const hexColorRegex = /^#[0-9A-Fa-f]{6}$/;
@@ -13,7 +13,7 @@ function mapToColor(color: string | Nil): string | undefined {
 }
 
 export function mapToStreamingConnection(
-  connection: YounifyConnection,
+  connection: YounifyConnectionWithFreeSync,
 ): StreamingConnection {
   return {
     id: connection.id,
@@ -24,6 +24,7 @@ export function mapToStreamingConnection(
     isConnectable: connection.connectable,
     isConnected: connection.connected,
     isActive: connection.active,
+    isFreeSynced: connection.free_synced ?? false,
     profile: connection.profile,
     lastSyncedAt: connection.last_synced_at
       ? new Date(connection.last_synced_at)

@@ -1,8 +1,8 @@
 <script lang="ts">
   import Snackbar from "$lib/components/snackbar/Snackbar.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
-  import { streamingConnectionStatus } from "./streamingConnectionStatus.ts";
-  import { useStreamingServiceLookup } from "./useStreamingServiceLookup.ts";
+  import { streamingConnectionStatus } from "$lib/features/streaming-sync/streamingConnectionStatus.ts";
+  import { useStreamingServiceLookup } from "$lib/features/streaming-sync/useStreamingServiceLookup.ts";
 
   const { lookup } = useStreamingServiceLookup();
 

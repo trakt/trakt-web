@@ -2,9 +2,14 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import SettingsGroupCard from "../SettingsGroupCard.svelte";
   import StreamingServiceTile from "./StreamingServiceTile.svelte";
-  import { useStreamingConnections } from "./useStreamingConnections.ts";
+  import WaitingServiceTile from "./WaitingServiceTile.svelte";
+  import { useFreeSync } from "./useFreeSync.ts";
+  import { useStreamingConnections } from "$lib/features/streaming-sync/useStreamingConnections.ts";
 
-  const { available } = useStreamingConnections();
+  const { available, locked } = useStreamingConnections();
+  const { state: freeSyncState } = useFreeSync();
+
+  const waiting = $derived($freeSyncState === "syncing" ? ($locked ?? []) : []);
 
   const inactiveNames = $derived(
     ($available ?? [])
@@ -25,7 +30,10 @@
   {#if ($available ?? []).length > 0}
     <SettingsGroupCard>
       {#each $available ?? [] as connection (connection.key)}
-        <StreamingServiceTile {connection} />
+        <StreamingServiceTile {connection} freeSyncState={$freeSyncState} />
+      {/each}
+      {#each waiting as connection (connection.key)}
+        <WaitingServiceTile {connection} />
       {/each}
     </SettingsGroupCard>
   {/if}
@@ -49,7 +57,11 @@
   // Service rows reset their own border (button-based rows), so re-assert the
   // 1px divider here — scoped to this section so other group cards are untouched.
   .trakt-streaming-services
-    :global(.trakt-streaming-service-tile + .trakt-streaming-service-tile) {
+    :global(.trakt-streaming-service-tile + .trakt-streaming-service-tile),
+  .trakt-streaming-services
+    :global(.trakt-streaming-service-tile + .trakt-waiting-service-tile),
+  .trakt-streaming-services
+    :global(.trakt-waiting-service-tile + .trakt-waiting-service-tile) {
     border-top: var(--border-thickness-xxs) solid
       color-mix(in srgb, var(--color-foreground) 8%, transparent);
   }

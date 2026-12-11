@@ -14,6 +14,7 @@
   import SyncLoadError from "../SyncLoadError.svelte";
   import JellyfinConnectDrawer from "./JellyfinConnectDrawer.svelte";
   import SyncedServers from "./SyncedServers.svelte";
+  import { useConnectFromUrl } from "./useConnectFromUrl.ts";
   import { useJellyfinConnect } from "./useJellyfinConnect.ts";
 
   const query = useQuery(mediaSyncConnectionsQuery({}));
@@ -39,6 +40,8 @@
     isConnecting = true;
     connect.start();
   }
+
+  useConnectFromUrl({ provider: "jellyfin", start: startConnect });
 
   function closeConnect() {
     connect.cancel();

@@ -3,13 +3,15 @@
   import StreamingServiceLogo from "$lib/components/media/streaming-service/StreamingServiceLogo.svelte";
   import { StreamingServiceLogoIntlProvider } from "$lib/components/media/streaming-service/StreamingServiceLogoIntlProvider";
   import * as m from "$lib/features/i18n/messages.ts";
-  import { toWatchNowSource } from "./toWatchNowSource.ts";
+  import { toWatchNowSource } from "$lib/features/streaming-sync/toWatchNowSource.ts";
+  import type { Snippet } from "svelte";
 
   type StreamingServiceBadgeProps = {
     name: string;
     source?: string | null;
     logoUrl?: string | null;
     size?: "small" | "normal";
+    logo?: Snippet;
   };
 
   const {
@@ -17,6 +19,7 @@
     source,
     logoUrl,
     size = "normal",
+    logo,
   }: StreamingServiceBadgeProps = $props();
 
   // Reuse the project's built-in (local) colorized logos by mapping the
@@ -28,7 +31,9 @@
 </script>
 
 <div class="trakt-streaming-service-badge" data-size={size}>
-  {#if watchNowSource && isWellKnownSource(watchNowSource)}
+  {#if logo}
+    {@render logo()}
+  {:else if watchNowSource && isWellKnownSource(watchNowSource)}
     <StreamingServiceLogo
       source={watchNowSource}
       i18n={StreamingServiceLogoIntlProvider}

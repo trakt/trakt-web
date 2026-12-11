@@ -11,7 +11,7 @@
   import { onMount } from "svelte";
   import { toFavoritesWithConnection } from "./toFavoritesWithConnection.ts";
   import type { StreamingConnectionStatusKind } from "$lib/models/StreamingConnectionStatusKind.ts";
-  import { streamingConnectionStatus } from "./streamingConnectionStatus.ts";
+  import { streamingConnectionStatus } from "$lib/features/streaming-sync/streamingConnectionStatus.ts";
 
   // Clean result params the connect callback route redirects here with.
   const CONNECTION_PARAM = "connection";

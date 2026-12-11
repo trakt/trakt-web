@@ -183,5 +183,19 @@ describe('util: UrlBuilder', () => {
         }),
       ).to.equal('/settings/streaming-services?connection=ok');
     });
+
+    it('should add the import source to the data url', () => {
+      expect(UrlBuilder.settings.data()).to.equal('/settings/data');
+      expect(UrlBuilder.settings.data({ source: 'tvtime' })).to.equal(
+        '/settings/data?source=tvtime',
+      );
+    });
+
+    it('should add the media server to connect to the sync url', () => {
+      expect(UrlBuilder.settings.sync()).to.equal('/settings/sync');
+      expect(UrlBuilder.settings.sync({ connect: 'plex' })).to.equal(
+        '/settings/sync?connect=plex',
+      );
+    });
   });
 });

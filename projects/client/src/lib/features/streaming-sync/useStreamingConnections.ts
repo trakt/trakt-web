@@ -23,5 +23,5 @@ export function useStreamingConnections() {
     ),
   );
 
-  return { available, locked };
+  return { connections, available, locked };
 }

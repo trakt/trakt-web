@@ -6,14 +6,27 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import type { StreamingConnection } from "$lib/requests/models/StreamingConnection.ts";
   import { toHumanDate } from "$lib/utils/formatting/date/toHumanDate.ts";
-  import StreamingServiceBadge from "./StreamingServiceBadge.svelte";
-  import { useStreamingServicesActions } from "./useStreamingServicesActions.ts";
+  import StreamingServiceBadge from "$lib/features/streaming-sync/StreamingServiceBadge.svelte";
+  import { useStreamingServicesActions } from "$lib/features/streaming-sync/useStreamingServicesActions.ts";
+  import type { FreeSyncState } from "./FreeSyncState.ts";
 
-  const { connection }: { connection: StreamingConnection } = $props();
+  const {
+    connection,
+    freeSyncState,
+  }: {
+    connection: StreamingConnection;
+    freeSyncState?: FreeSyncState | null;
+  } = $props();
 
   const actions = useStreamingServicesActions();
 
   let isBusy = $state(false);
+
+  const isFreeSync = $derived(freeSyncState != null);
+  const isSyncing = $derived(
+    freeSyncState === "syncing" && connection.isConnected,
+  );
+  const connectOrigin = $derived(isFreeSync ? "free-sync" : undefined);
 
   const isConnectAction = $derived(
     !connection.isConnected && connection.isConnectable,
@@ -59,7 +72,9 @@
       {/if}
     </div>
 
-    {#if connection.isConnected}
+    {#if isSyncing}
+      <span class="syncing secondary">{m.text_free_sync_syncing()}</span>
+    {:else if connection.isConnected}
       <div class="details">
         {#if connection.profile}
           <span class="detail">
@@ -112,7 +127,7 @@
         label={m.button_label_connect_streaming_service({
           service: connection.name,
         })}
-        onclick={() => run(() => actions.connect(connection.id))}
+        onclick={() => run(() => actions.connect(connection.id, connectOrigin))}
       >
         {m.button_text_reconnect()}
       </Button>
@@ -135,7 +150,7 @@
       </PopupMenu>
     {:else if isConnectAction}
       <span class="connect-cue bold">
-        {m.button_text_connect()}
+        {isFreeSync ? m.button_text_sync_once() : m.button_text_connect()}
       </span>
     {/if}
   </div>
@@ -149,7 +164,7 @@
     aria-label={m.button_label_connect_streaming_service({
       service: connection.name,
     })}
-    onclick={() => run(() => actions.connect(connection.id))}
+    onclick={() => run(() => actions.connect(connection.id, connectOrigin))}
   >
     {@render tileContent()}
   </button>
@@ -231,6 +246,10 @@
     em {
       font-style: italic;
     }
+  }
+
+  .syncing {
+    font-size: var(--font-size-tag);
   }
 
   .last-synced {

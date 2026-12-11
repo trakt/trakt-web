@@ -352,7 +352,8 @@ export const UrlBuilder = {
     general: () => '/settings',
     generalDetail: () => '/settings/general',
     account: () => '/settings/account',
-    data: () => '/settings/data',
+    data: (params: { source?: string } = {}) =>
+      `/settings/data${buildParamString(params)}`,
     appsConnected: () => '/settings/apps/connected',
     advanced: () => '/settings/advanced',
     preview: () => '/settings/preview',
@@ -362,7 +363,8 @@ export const UrlBuilder = {
     streamingServicesDetail: (id: number | string) =>
       `/settings/streaming-services/${id}`,
     streamingServicesCallback: () => '/callback/streaming',
-    sync: () => '/settings/sync',
+    sync: (params: { connect?: 'plex' | 'jellyfin' } = {}) =>
+      `/settings/sync${buildParamString(params)}`,
   },
   external: {
     imdb: {

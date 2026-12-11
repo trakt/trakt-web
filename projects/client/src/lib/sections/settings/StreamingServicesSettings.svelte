@@ -1,9 +1,12 @@
 <script lang="ts">
+  import RenderFor from "$lib/guards/RenderFor.svelte";
   import ConnectionResultHandler from "./_internal/streaming-services/ConnectionResultHandler.svelte";
   import DataSyncs from "./_internal/streaming-services/DataSyncs.svelte";
   import FavoriteServices from "./_internal/streaming-services/FavoriteServices.svelte";
+  import FreeSyncLockedServices from "./_internal/streaming-services/FreeSyncLockedServices.svelte";
+  import FreeSyncNote from "./_internal/streaming-services/FreeSyncNote.svelte";
   import LockedStreamingServices from "./_internal/streaming-services/LockedStreamingServices.svelte";
-  import StreamingConnectionStatusSnackbar from "./_internal/streaming-services/StreamingConnectionStatusSnackbar.svelte";
+  import StreamingConnectionStatusSnackbar from "$lib/features/streaming-sync/StreamingConnectionStatusSnackbar.svelte";
   import StreamingServices from "./_internal/streaming-services/StreamingServices.svelte";
   import StreamingSyncSection from "./_internal/streaming-services/StreamingSyncSection.svelte";
 </script>
@@ -13,9 +16,17 @@
   <FavoriteServices />
   <StreamingSyncSection>
     <StreamingConnectionStatusSnackbar />
+    <RenderFor audience="free">
+      <FreeSyncNote />
+    </RenderFor>
     <StreamingServices />
   </StreamingSyncSection>
-  <LockedStreamingServices />
+  <RenderFor audience="vip">
+    <LockedStreamingServices />
+  </RenderFor>
+  <RenderFor audience="free">
+    <FreeSyncLockedServices />
+  </RenderFor>
   <DataSyncs />
 </div>
 

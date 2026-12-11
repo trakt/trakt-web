@@ -37,6 +37,7 @@ export const VipUpsellSourceSchema = z.union([
     'smart-list',
     'soundtrack',
     'soundtrack-drawer',
+    'streaming-free-sync',
     'streaming-services-settings',
     'trivia',
     'welcome',

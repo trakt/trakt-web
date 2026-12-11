@@ -9,6 +9,7 @@ export const StreamingConnectionSchema = z.object({
   isConnectable: z.boolean(),
   isConnected: z.boolean(),
   isActive: z.boolean(),
+  isFreeSynced: z.boolean(),
   profile: z.string().nullish(),
   lastSyncedAt: z.date().nullish(),
 });

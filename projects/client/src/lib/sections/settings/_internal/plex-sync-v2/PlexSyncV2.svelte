@@ -16,6 +16,7 @@
   import SyncLoadError from "../SyncLoadError.svelte";
   import PlexConnectDrawer from "./PlexConnectDrawer.svelte";
   import SyncedServers from "./SyncedServers.svelte";
+  import { useConnectFromUrl } from "./useConnectFromUrl.ts";
   import { usePlexConnect } from "./usePlexConnect.ts";
 
   const query = useQuery(mediaSyncConnectionsQuery({}));
@@ -40,6 +41,8 @@
     isConnecting = true;
     connect.start();
   }
+
+  useConnectFromUrl({ provider: "plex", start: startConnect });
 
   function closeConnect() {
     connect.cancel();
