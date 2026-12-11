@@ -4,4 +4,5 @@ export type MonthReviewParams = {
   month: number;
   isEnabled: boolean;
   withRatings: boolean;
+  slurm?: string;
 };
