@@ -4,6 +4,7 @@
   import { historyPlayMenuContextAccessors } from "../notes/historyPlayMenuContextAccessors.ts";
   import { useHistoryNotes } from "../notes/useHistoryNotes.ts";
   import HistoryPlayMenu from "./HistoryPlayMenu.svelte";
+  import type { HistoryPlayMenuItemId } from "./HistoryPlayMenuItemId.ts";
 
   const NOOP_ACTIONS: HistoryPlayMenuActions = {
     editNote: () => {},
@@ -13,7 +14,12 @@
   const {
     entries,
     isLive = false,
-  }: { entries: ReadonlyArray<HistoryEntry>; isLive?: boolean } = $props();
+    inlineItems,
+  }: {
+    entries: ReadonlyArray<HistoryEntry>;
+    isLive?: boolean;
+    inlineItems?: ReadonlyArray<HistoryPlayMenuItemId>;
+  } = $props();
 
   const actions = historyPlayMenuContextAccessors.find() ?? NOOP_ACTIONS;
   const notes = useHistoryNotes();
@@ -25,6 +31,7 @@
   <HistoryPlayMenu
     {entries}
     {isLive}
+    {inlineItems}
     note={$notes.get(entry.id)}
     onShare={() => actions.share(entries)}
     onEditNote={() => actions.editNote(entry)}

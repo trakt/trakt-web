@@ -3,6 +3,7 @@ import type { HistoryPlayMenuItemId } from './HistoryPlayMenuItemId.ts';
 type ToHistoryPlayMenuGroupsProps = {
   playCount: number;
   isLive: boolean;
+  inlineItems?: ReadonlyArray<HistoryPlayMenuItemId>;
 };
 
 const SINGLE_PLAY_ONLY: ReadonlyArray<HistoryPlayMenuItemId> = [
@@ -22,6 +23,7 @@ const GROUPS: ReadonlyArray<ReadonlyArray<HistoryPlayMenuItemId>> = [
 export function toHistoryPlayMenuGroups({
   playCount,
   isLive,
+  inlineItems = [],
 }: ToHistoryPlayMenuGroupsProps): ReadonlyArray<
   ReadonlyArray<HistoryPlayMenuItemId>
 > {
@@ -29,6 +31,7 @@ export function toHistoryPlayMenuGroups({
 
   return GROUPS.map((group) =>
     group.filter((id) => {
+      if (inlineItems.includes(id)) return false;
       if (id === 'remove') return !isLive;
 
       return !(isStack && SINGLE_PLAY_ONLY.includes(id));

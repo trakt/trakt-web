@@ -13,6 +13,7 @@
   import WatchlistAction from "$lib/sections/media-actions/watchlist/WatchlistAction.svelte";
   import { episodeMetaInfo } from "$lib/utils/intl/episodeMetaInfo.ts";
   import { historyChangeDateStore } from "../notes/historyChangeDateStore.ts";
+  import type { HistoryPlayMenuItemId } from "./HistoryPlayMenuItemId.ts";
   import { toHistoryCommentLink } from "./toHistoryCommentLink.ts";
   import { toHistoryPlayHeading } from "./toHistoryPlayHeading.ts";
   import { toHistoryPlayMenuGroups } from "./toHistoryPlayMenuGroups.ts";
@@ -23,6 +24,7 @@
     onShare: () => void;
     onEditNote: () => void;
     isLive?: boolean;
+    inlineItems?: ReadonlyArray<HistoryPlayMenuItemId>;
   };
 
   const {
@@ -31,12 +33,13 @@
     onShare,
     onEditNote,
     isLive = false,
+    inlineItems,
   }: HistoryPlayMenuProps = $props();
 
   const entry = $derived(entries.at(0));
   const heading = $derived(toHistoryPlayHeading(entries));
   const groups = $derived(
-    toHistoryPlayMenuGroups({ playCount: entries.length, isLive }),
+    toHistoryPlayMenuGroups({ playCount: entries.length, isLive, inlineItems }),
   );
 
   const targetTitle = $derived(

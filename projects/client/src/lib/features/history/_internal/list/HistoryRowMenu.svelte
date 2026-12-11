@@ -4,10 +4,17 @@
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import HistoryPlayMenuHeading from "../menu/HistoryPlayMenuHeading.svelte";
   import HistoryPlayMenuHost from "../menu/HistoryPlayMenuHost.svelte";
+  import type { HistoryPlayMenuItemId } from "../menu/HistoryPlayMenuItemId.ts";
   import { toHistoryPlayHeading } from "../menu/toHistoryPlayHeading.ts";
   import type { HistoryMenuTarget } from "./HistoryMenuTarget.ts";
 
-  const { target }: { target: HistoryMenuTarget } = $props();
+  const {
+    target,
+    inlineItems,
+  }: {
+    target: HistoryMenuTarget;
+    inlineItems?: ReadonlyArray<HistoryPlayMenuItemId>;
+  } = $props();
 
   const first = $derived(target.entries.at(0));
   const title = $derived(toHistoryPlayHeading(target.entries).title);
@@ -25,7 +32,7 @@
   >
     {#snippet items()}
       <RenderFor audience="authenticated">
-        <HistoryPlayMenuHost entries={target.entries} />
+        <HistoryPlayMenuHost entries={target.entries} {inlineItems} />
       </RenderFor>
     {/snippet}
   </PopupMenu>

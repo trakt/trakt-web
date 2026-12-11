@@ -17,6 +17,7 @@
   import { toDottedSubtitle } from "$lib/utils/intl/toDottedSubtitle.ts";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
   import type { Snippet } from "svelte";
+  import type { HistoryPlayMenuItemId } from "../menu/HistoryPlayMenuItemId.ts";
   import type { HistoryLayout } from "../models/HistoryLayout.ts";
   import type { HistoryMenuTarget } from "./HistoryMenuTarget.ts";
   import HistoryRowCommentCount from "./HistoryRowCommentCount.svelte";
@@ -98,6 +99,12 @@
   const socialTarget = $derived(toSocialTarget(entry));
   const commentsHref = $derived(toHistoryCommentsHref(entry));
   const menuTarget = $derived<HistoryMenuTarget>({ entries: [entry] });
+
+  const inlineItems = $derived.by((): ReadonlyArray<HistoryPlayMenuItemId> => {
+    if (layout === "phone") return [];
+
+    return commentsHref ? ["share", "note", "comment"] : ["share", "note"];
+  });
 </script>
 
 {#snippet image()}
@@ -192,7 +199,7 @@
     {#if menu}
       {@render menu(menuTarget)}
     {:else}
-      <HistoryRowMenu target={menuTarget} />
+      <HistoryRowMenu target={menuTarget} {inlineItems} />
     {/if}
   {/if}
 {/snippet}

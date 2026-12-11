@@ -26,4 +26,14 @@ describe('util: toHistoryPlayMenuGroups', () => {
       ['change-date'],
     ]);
   });
+
+  it('should skip the items the row already shows as icons', () => {
+    expect(
+      toHistoryPlayMenuGroups({
+        playCount: 1,
+        isLive: false,
+        inlineItems: ['share', 'note', 'comment'],
+      }),
+    ).toEqual([['list', 'watchlist'], ['change-date'], ['remove']]);
+  });
 });
