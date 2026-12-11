@@ -1,14 +1,26 @@
-import { useUser } from '$lib/features/auth/stores/useUser.ts';
+import { useOwnerHistory } from '$lib/sections/review/useOwnerHistory.ts';
+import { useOwnerRatings } from '$lib/sections/review/useOwnerRatings.ts';
 import { combineLatest, map, type Observable } from 'rxjs';
 import type { MonthReviewParams } from './MonthReviewParams.ts';
 import type { MonthReviewSource } from './MonthReviewSource.ts';
 import { toMonthReviewFromWatched } from '$lib/sections/month-in-review/toMonthReviewFromWatched.ts';
+import { toMonthRange } from './toMonthRange.ts';
 import { withRatingsOverlay } from './withRatingsOverlay.ts';
 
 export function useFreeMonthReview(
   params: Observable<MonthReviewParams>,
 ): MonthReviewSource {
-  const { history, ratings } = useUser();
+  const history = useOwnerHistory(
+    params.pipe(
+      map(({ year, month, isEnabled }) => ({
+        ...toMonthRange({ year, month }),
+        isEnabled,
+      })),
+    ),
+  );
+  const ratings = useOwnerRatings(
+    params.pipe(map(({ isEnabled, withRatings }) => isEnabled && withRatings)),
+  );
 
   const review = combineLatest([params, history]).pipe(
     map(([$params, $history]) =>

@@ -1,7 +1,7 @@
-import { useUser } from '$lib/features/auth/stores/useUser.ts';
 import { useQuery } from '$lib/features/query/useQuery.ts';
 import { resolveSlurm } from '$lib/features/webview/resolveSlurm.ts';
 import { mirDetailQuery } from '$lib/requests/queries/users/mirDetailQuery.ts';
+import { useOwnerRatings } from '$lib/sections/review/useOwnerRatings.ts';
 import { toLoadingState } from '$lib/utils/requests/toLoadingState.ts';
 import { combineLatest, map, type Observable } from 'rxjs';
 import type { MonthReviewParams } from './MonthReviewParams.ts';
@@ -13,7 +13,9 @@ import { withRatingsOverlay } from './withRatingsOverlay.ts';
 export function useVipMonthReview(
   params: Observable<MonthReviewParams>,
 ): MonthReviewSource {
-  const { ratings } = useUser();
+  const ratings = useOwnerRatings(
+    params.pipe(map(({ isEnabled, withRatings }) => isEnabled && withRatings)),
+  );
   const slurm = resolveSlurm();
   const current = useQuery(
     params.pipe(

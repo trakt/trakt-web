@@ -1,5 +1,6 @@
 <script lang="ts">
   import * as m from "$lib/features/i18n/messages.ts";
+  import { resolveSlurm } from "$lib/features/webview/resolveSlurm.ts";
   import RateAction from "$lib/sections/media-actions/rating/RateAction.svelte";
   import type { ReviewTitle } from "./models/ReviewTitle.ts";
   import { toPlaysLabel } from "./toPlaysLabel.ts";
@@ -15,6 +16,7 @@
   } = $props();
 
   const shown = $derived(titles.slice(0, MAX_TITLES));
+  const canRate = !resolveSlurm();
 </script>
 
 <div class="trakt-month-review-rate-nudge">
@@ -30,15 +32,17 @@
     {#each shown as title (title.key)}
       <li>
         <img src={title.poster} alt="" loading="lazy" />
-        <span class="name ellipsis bold"
-          >{title.title || toPlaysLabel(title.plays)}</span
-        >
-        <span class="rate">
-          <RateAction
-            target={{ type: title.type, media: { id: title.id } }}
-            title={title.title || undefined}
-          />
+        <span class="name ellipsis bold">
+          {title.title || toPlaysLabel(title.plays)}
         </span>
+        {#if canRate}
+          <span class="rate">
+            <RateAction
+              target={{ type: title.type, media: { id: title.id } }}
+              title={title.title || undefined}
+            />
+          </span>
+        {/if}
       </li>
     {/each}
   </ul>
