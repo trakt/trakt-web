@@ -5,6 +5,7 @@
   import { manageListsDrawerStore } from "$lib/sections/components/lists-drawer/manageListsDrawerStore";
   import ListAction from "$lib/sections/components/lists-drawer/ListAction.svelte";
   import MarkAsWatchedAction from "$lib/sections/media-actions/mark-as-watched/MarkAsWatchedAction.svelte";
+  import { useIsWatched } from "$lib/sections/media-actions/mark-as-watched/useIsWatched.ts";
   import ShareAction from "$lib/sections/media-actions/share/ShareAction.svelte";
   import type { ShareTarget } from "$lib/sections/media-actions/share/ShareTarget";
   import WatchlistAction from "$lib/sections/media-actions/watchlist/WatchlistAction.svelte";
@@ -21,6 +22,13 @@
     item,
     variant = "default",
   }: ReleasesCalendarItemProps = $props();
+
+  const isWatched = $derived(
+    "show" in item
+      ? useIsWatched({ type: "episode", media: item, show: item.show })
+          .isWatched
+      : undefined,
+  );
 
   const watchlistMedia = $derived("show" in item ? item.show : item);
   const target = $derived<ListTarget>(
@@ -46,7 +54,14 @@
 {#snippet popupActions()}
   <RenderFor audience="authenticated">
     {#if hasAired(item)}
-      {#if "show" in item}
+      {#if !("show" in item)}
+        <MarkAsWatchedAction
+          style="dropdown-item"
+          title={item.title}
+          type={item.type}
+          media={item}
+        />
+      {:else if $isWatched}
         <MarkAsWatchedAction
           style="dropdown-item"
           type="episode"
@@ -54,13 +69,6 @@
           show={item.show}
           media={item}
           mode="hybrid"
-        />
-      {:else}
-        <MarkAsWatchedAction
-          style="dropdown-item"
-          title={item.title}
-          type={item.type}
-          media={item}
         />
       {/if}
     {/if}

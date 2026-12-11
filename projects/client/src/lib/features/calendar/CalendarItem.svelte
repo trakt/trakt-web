@@ -8,6 +8,7 @@
   import EpisodeItem from "$lib/sections/lists/components/EpisodeItem.svelte";
   import DropAction from "$lib/sections/media-actions/drop/DropAction.svelte";
   import { useIsDropped } from "$lib/sections/media-actions/drop/useIsDropped";
+  import { useIsWatched } from "$lib/sections/media-actions/mark-as-watched/useIsWatched.ts";
   import MarkAsWatchedAction from "$lib/sections/media-actions/mark-as-watched/MarkAsWatchedAction.svelte";
   import CoreMenuActions from "$lib/sections/media-actions/share/CoreMenuActions.svelte";
   import { episodeMetaInfo } from "$lib/utils/intl/episodeMetaInfo";
@@ -34,6 +35,13 @@
     "show" in item ? useIsDropped(item.show).isDropped : undefined,
   );
 
+  const isWatched = $derived(
+    "show" in item
+      ? useIsWatched({ type: "episode", media: item, show: item.show })
+          .isWatched
+      : undefined,
+  );
+
   const hasEpisodeActions = $derived(
     hasAired(item) || !$isDropped || externalPopupActions,
   );
@@ -46,7 +54,7 @@
         {@render externalPopupActions()}
       {:else}
         <RenderFor audience="authenticated">
-          {#if hasAired(item)}
+          {#if hasAired(item) && $isWatched}
             <MarkAsWatchedAction
               style="dropdown-item"
               type="episode"

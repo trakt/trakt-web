@@ -73,7 +73,7 @@
     hasUnseenEpisodes && episode.effectiveReleaseDate && !isFuture,
   );
 
-  const { isWatchable } = $derived(
+  const { isWatchable, isWatched } = $derived(
     useMarkAsWatched({ type: "episode", media: episode, show }),
   );
 
@@ -151,7 +151,7 @@
 
 {#snippet popupActions()}
   <RenderFor audience="authenticated">
-    {#if isActionable}
+    {#if isActionable && $isWatched}
       <MarkAsWatchedAction
         style="dropdown-item"
         type="episode"

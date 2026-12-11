@@ -27,8 +27,6 @@
 {/snippet}
 
 {#snippet popupActions()}
-  <MarkAsCompletedAction style="dropdown-item" media={movie} {playbackId} />
-
   <CoreMenuActions
     title={movie.title}
     source="up-next-menu"
