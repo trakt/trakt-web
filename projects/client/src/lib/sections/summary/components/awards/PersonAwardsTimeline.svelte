@@ -1,6 +1,5 @@
 <script lang="ts">
   import ListHeader from "$lib/components/lists/ListHeader.svelte";
-  import { useCollapsedList } from "$lib/components/lists/section-list/useCollapsedList";
   import type { ListDrilldownProps } from "$lib/components/lists/section-list/models/ListDrilldownProps";
   import Link from "$lib/components/link/Link.svelte";
   import MessageWithBold from "$lib/components/text/MessageWithBold.svelte";
@@ -14,7 +13,6 @@
   import { whenInViewport } from "$lib/utils/actions/whenInViewport.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
-  import { slide } from "svelte/transition";
   import AwardsLiveLine from "./_internal/AwardsLiveLine.svelte";
   import AwardTag from "./_internal/AwardTag.svelte";
   import { toAwardBeamLabels } from "./_internal/toAwardBeamLabels.ts";
@@ -105,11 +103,6 @@
   );
   const listed = $derived([...wins, ...nominations].slice(0, LIST_LIMIT));
 
-  const { isCollapsed: isListCollapsed, toggle } = $derived(
-    useCollapsedList(`awards-timeline-${slug}`),
-  );
-  const isCollapsed = $derived($isListCollapsed);
-
   const { buildDrawerLink } = summaryDrawerNavigation();
   const drilldown: ListDrilldownProps = $derived({
     ...buildDrawerLink(SummaryDrawers.Awards, { [SOURCE_PARAM]: "timeline" }),
@@ -132,170 +125,161 @@
   <section class="trakt-person-awards-timeline">
     <ListHeader
       title={m.list_title_awards()}
-      collapse={{
-        isCollapsed,
-        toggle,
-        label: isCollapsed
-          ? m.button_label_expand_list({ title: m.list_title_awards() })
-          : m.button_label_collapse_list({ title: m.list_title_awards() }),
-      }}
-      titleBadge={liveText && !isCollapsed ? liveLine : undefined}
-      drilldown={isCollapsed ? undefined : drilldown}
+      titleBadge={liveText ? liveLine : undefined}
+      {drilldown}
     />
 
-    {#if !isCollapsed}
-      <div class="timeline-content" transition:slide={{ duration: 150 }}>
-        <article class="timeline-card">
-          <div class="timeline-headline">
-            <p class="headline-text" data-kind={headline?.kind}>
-              <MessageWithBold message={headline?.message ?? ""} />
-            </p>
-            <p class="small secondary">
-              {m.text_award_career_since({
-                ceremony: topGroup.name,
-                year: timeline.start,
-              })}
-            </p>
-          </div>
+    <div class="timeline-content">
+      <article class="timeline-card">
+        <div class="timeline-headline">
+          <p class="headline-text" data-kind={headline?.kind}>
+            <MessageWithBold message={headline?.message ?? ""} />
+          </p>
+          <p class="small secondary">
+            {m.text_award_career_since({
+              ceremony: topGroup.name,
+              year: timeline.start,
+            })}
+          </p>
+        </div>
 
-          <div
-            class="timeline-chart"
-            role="group"
-            aria-label={summary}
-            data-revealed={isRevealed || undefined}
-            data-wins={wins.length > 0 ? "some" : "none"}
-            style:--timeline-range={Math.max(timeline.end - timeline.start, 1)}
-            style:--timeline-raised-lines={raisedLines}
-            bind:clientWidth={chartWidth}
-            use:whenInViewport={() => (isRevealed = true)}
-          >
-            <span class="timeline-axis" aria-hidden="true"></span>
+        <div
+          class="timeline-chart"
+          role="group"
+          aria-label={summary}
+          data-revealed={isRevealed || undefined}
+          data-wins={wins.length > 0 ? "some" : "none"}
+          style:--timeline-range={Math.max(timeline.end - timeline.start, 1)}
+          style:--timeline-raised-lines={raisedLines}
+          bind:clientWidth={chartWidth}
+          use:whenInViewport={() => (isRevealed = true)}
+        >
+          <span class="timeline-axis" aria-hidden="true"></span>
 
-            {#each timeline.beams as beam, index (beam.key)}
+          {#each timeline.beams as beam, index (beam.key)}
+            <span
+              class="timeline-beam"
+              class:is-won={beam.isWon}
+              style:--timeline-x={beam.x}
+              style:--beam-index={index}
+              aria-hidden="true"
+            ></span>
+          {/each}
+
+          {#each timeline.years as year (year.key)}
+            {#if year.dots > 0}
               <span
-                class="timeline-beam"
-                class:is-won={beam.isWon}
-                style:--timeline-x={beam.x}
-                style:--beam-index={index}
-                aria-hidden="true"
-              ></span>
-            {/each}
-
-            {#each timeline.years as year (year.key)}
-              {#if year.dots > 0}
-                <span
-                  class="timeline-dots"
-                  style:--timeline-x={year.x}
-                  style:--timeline-dots={year.dots}
-                  aria-hidden="true"
-                >
-                  {#if year.hasMore}
-                    <span class="timeline-more">+</span>
-                  {/if}
-                </span>
-              {/if}
-            {/each}
-
-            {#each timeline.beams as beam (beam.key)}
-              <span
-                class="timeline-pin"
-                class:is-won={beam.isWon}
-                class:is-focused={focusedYear === beam.year}
-                style:--timeline-x={beam.x}
-                aria-hidden="true"
-              ></span>
-            {/each}
-
-            {#each labels as label (label.key)}
-              <span
-                class="beam-label"
-                style:--timeline-x={label.x}
-                style:--beam-index={beamIndex.get(label.year) ?? 0}
-                style:--label-row={label.line}
-                style:--label-offset="{label.offset}px"
+                class="timeline-dots"
+                style:--timeline-x={year.x}
+                style:--timeline-dots={year.dots}
                 aria-hidden="true"
               >
-                <span class="beam-year">{label.year}</span>
-                {#if label.title}
-                  <span class="beam-title">{label.title}</span>
+                {#if year.hasMore}
+                  <span class="timeline-more">+</span>
                 {/if}
               </span>
-            {/each}
+            {/if}
+          {/each}
 
-            {#each ticks as tick (tick.key)}
-              <span
-                class="timeline-tick"
-                style:--timeline-x={tick.x}
-                aria-hidden="true">{tick.year}</span
-              >
-            {/each}
-            <span class="timeline-now" aria-hidden="true"
-              >{m.text_award_timeline_now()}</span
+          {#each timeline.beams as beam (beam.key)}
+            <span
+              class="timeline-pin"
+              class:is-won={beam.isWon}
+              class:is-focused={focusedYear === beam.year}
+              style:--timeline-x={beam.x}
+              aria-hidden="true"
+            ></span>
+          {/each}
+
+          {#each labels as label (label.key)}
+            <span
+              class="beam-label"
+              style:--timeline-x={label.x}
+              style:--beam-index={beamIndex.get(label.year) ?? 0}
+              style:--label-row={label.line}
+              style:--label-offset="{label.offset}px"
+              aria-hidden="true"
             >
+              <span class="beam-year">{label.year}</span>
+              {#if label.title}
+                <span class="beam-title">{label.title}</span>
+              {/if}
+            </span>
+          {/each}
 
-            {#each timeline.years as year (year.key)}
-              {@const text = toAwardYearTooltip(year)}
-              <div class="timeline-column" style:--timeline-x={year.x}>
-                <Tooltip
-                  content={text}
-                  focusable={false}
-                  open={focusedYear === year.year}
-                  disableHoverableContent
-                  openOnTap
+          {#each ticks as tick (tick.key)}
+            <span
+              class="timeline-tick"
+              style:--timeline-x={tick.x}
+              aria-hidden="true">{tick.year}</span
+            >
+          {/each}
+          <span class="timeline-now" aria-hidden="true"
+            >{m.text_award_timeline_now()}</span
+          >
+
+          {#each timeline.years as year (year.key)}
+            {@const text = toAwardYearTooltip(year)}
+            <div class="timeline-column" style:--timeline-x={year.x}>
+              <Tooltip
+                content={text}
+                focusable={false}
+                open={focusedYear === year.year}
+                disableHoverableContent
+                openOnTap
+              >
+                {#if year.entries.length > 0}
+                  <button
+                    type="button"
+                    class="column-target"
+                    aria-label={text}
+                    onfocus={() => (focusedYear = year.year)}
+                    onblur={() => (focusedYear = null)}
+                  ></button>
+                {:else}
+                  <span class="column-target"></span>
+                {/if}
+              </Tooltip>
+            </div>
+          {/each}
+        </div>
+
+        <div class="timeline-legend">
+          {#if wins.length > 0}
+            <span class="legend-item">
+              <i class="legend-mark is-won"></i>{m.tag_text_award_winner()}
+            </span>
+          {/if}
+          {#if nominations.length > 0}
+            <span class="legend-item">
+              <i class="legend-mark is-nominee"></i>{m.tag_text_award_nominee()}
+            </span>
+          {/if}
+          {#if hasTitles}
+            <span class="legend-item">
+              <i class="legend-mark is-title"></i>{m.text_award_timeline_title_dots()}
+            </span>
+          {/if}
+        </div>
+
+        <ul class="timeline-list">
+          {#each listed as entry (entry.key)}
+            <li class="timeline-list-item">
+              <AwardTag won={entry.won} variant="pill" />
+              <span class="timeline-list-text">
+                {toAwardCategoryName(entry.category)} ·
+                <Link href={toMediaHref(entry)} color="quiet"
+                  >{entry.media?.title}</Link
                 >
-                  {#if year.entries.length > 0}
-                    <button
-                      type="button"
-                      class="column-target"
-                      aria-label={text}
-                      onfocus={() => (focusedYear = year.year)}
-                      onblur={() => (focusedYear = null)}
-                    ></button>
-                  {:else}
-                    <span class="column-target"></span>
-                  {/if}
-                </Tooltip>
-              </div>
-            {/each}
-          </div>
-
-          <div class="timeline-legend">
-            {#if wins.length > 0}
-              <span class="legend-item">
-                <i class="legend-mark is-won"></i>{m.tag_text_award_winner()}
+                <span class="timeline-list-year"
+                  >{toAwardWorkYear(entry)}</span
+                >
               </span>
-            {/if}
-            {#if nominations.length > 0}
-              <span class="legend-item">
-                <i class="legend-mark is-nominee"></i>{m.tag_text_award_nominee()}
-              </span>
-            {/if}
-            {#if hasTitles}
-              <span class="legend-item">
-                <i class="legend-mark is-title"></i>{m.text_award_timeline_title_dots()}
-              </span>
-            {/if}
-          </div>
-
-          <ul class="timeline-list">
-            {#each listed as entry (entry.key)}
-              <li class="timeline-list-item">
-                <AwardTag won={entry.won} variant="pill" />
-                <span class="timeline-list-text">
-                  {toAwardCategoryName(entry.category)} ·
-                  <Link href={toMediaHref(entry)} color="quiet"
-                    >{entry.media?.title}</Link
-                  >
-                  <span class="timeline-list-year"
-                    >{toAwardWorkYear(entry)}</span
-                  >
-                </span>
-              </li>
-            {/each}
-          </ul>
-        </article>
-      </div>
-    {/if}
+            </li>
+          {/each}
+        </ul>
+      </article>
+    </div>
   </section>
 {/if}
 

@@ -1,7 +1,5 @@
 <script lang="ts">
   import ListHeader from "$lib/components/lists/ListHeader.svelte";
-  import { useCollapsedList } from "$lib/components/lists/section-list/useCollapsedList";
-  import { slide } from "svelte/transition";
   import SkeletonList from "$lib/components/lists/SkeletonList.svelte";
   import SectionList from "$lib/components/lists/section-list/SectionList.svelte";
   import type { ListDrilldownProps } from "$lib/components/lists/section-list/models/ListDrilldownProps";
@@ -40,11 +38,6 @@
     entries.length > 0 && entries.length <= SPOTLIGHT_LIMIT,
   );
 
-  const { isCollapsed: isListCollapsed, toggle } = $derived(
-    useCollapsedList(`awards-list-${type}-${slug}`),
-  );
-  const isCollapsed = $derived($isListCollapsed);
-
   const { buildDrawerLink } = summaryDrawerNavigation();
   const drawerLink = $derived(
     buildDrawerLink(SummaryDrawers.Awards, { [SOURCE_PARAM]: "section" }),
@@ -70,22 +63,13 @@
   <section class="trakt-awards-list">
     <ListHeader
       title={m.list_title_awards()}
-      collapse={{
-        isCollapsed,
-        toggle,
-        label: isCollapsed
-          ? m.button_label_expand_list({ title: m.list_title_awards() })
-          : m.button_label_collapse_list({ title: m.list_title_awards() }),
-      }}
       metaInfo={hasSummary ? metaInfo : undefined}
-      titleBadge={liveText && !isCollapsed ? liveLine : undefined}
-      drilldown={isCollapsed ? undefined : drilldown}
+      titleBadge={liveText ? liveLine : undefined}
+      {drilldown}
     />
-    {#if !isCollapsed}
-      <div transition:slide={{ duration: 150 }}>
-        <AwardSpotlights {entries} {today} />
-      </div>
-    {/if}
+    <div>
+      <AwardSpotlights {entries} {today} />
+    </div>
   </section>
 {:else if $isLoading || entries.length > 0}
   <SectionList
