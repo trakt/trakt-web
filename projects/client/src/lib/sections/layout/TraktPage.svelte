@@ -1,5 +1,6 @@
 <script lang="ts">
   import { page } from "$app/state";
+  import { toLoginReturnPath } from "$lib/features/auth/toLoginReturnPath.ts";
   import FilterScopeSetter from "$lib/features/filters/FilterScopeSetter.svelte";
   import type { FilterScope } from "$lib/features/filters/models/FilterScope.ts";
   import { getLanguageAndRegion } from "$lib/features/i18n";
@@ -148,34 +149,14 @@
       : AUDIENCE_ROBOTS[audience],
   );
 
-  const AUDIENCE_REDIRECTS: Partial<
-    Record<
-      AudienceProps["audience"],
-      {
-        viewer: AudienceProps["audience"];
-        to: string;
-        preservesSearch: boolean;
-      }
-    >
-  > = {
-    authenticated: {
-      viewer: "public",
-      to: UrlBuilder.landing(),
-      preservesSearch: false,
-    },
-    public: {
-      viewer: "authenticated",
-      to: UrlBuilder.home(),
-      preservesSearch: true,
-    },
-  };
-
-  const audienceRedirect = $derived(AUDIENCE_REDIRECTS[audience]);
-
-  const audienceRedirectTo = $derived(
-    audienceRedirect?.preservesSearch
-      ? `${audienceRedirect.to}${page.url.search}`
-      : audienceRedirect?.to,
+  const homeRedirectTo = $derived(
+    toLoginReturnPath(page.url.searchParams.get("return_to")) ??
+      `${UrlBuilder.home()}${page.url.search}`,
+  );
+  const landingRedirectTo = $derived(
+    UrlBuilder.landing(
+      toLoginReturnPath(`${page.url.pathname}${page.url.search}`) ?? undefined,
+    ),
   );
 
   const isMediaPage = $derived(type === "movie" || type === "show");
@@ -282,9 +263,13 @@
     {/if}
   </RenderFor>
 
-  {#if audienceRedirect && audienceRedirectTo}
-    <RenderFor audience={audienceRedirect.viewer}>
-      <Redirect to={audienceRedirectTo} />
+  {#if audience === "authenticated"}
+    <RenderFor audience="public">
+      <Redirect to={landingRedirectTo} />
+    </RenderFor>
+  {:else if audience === "public"}
+    <RenderFor audience="authenticated">
+      <Redirect to={homeRedirectTo} />
     </RenderFor>
   {/if}
 </FilterScopeSetter>

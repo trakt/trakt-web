@@ -28,10 +28,18 @@ describe('store: useGuardedHref', () => {
     expect(result).toBe(href);
   });
 
-  it('should still guard settings for signed-out visitors', async () => {
+  it('should send signed-out visitors to the landing page with a return path', async () => {
+    const href = UrlBuilder.settings.appsConnected();
     const result = await runQuery({
-      factory: () =>
-        useGuardedHref(UrlBuilder.settings.appsConnected()).guardedHref,
+      factory: () => useGuardedHref(href).guardedHref,
+    });
+
+    expect(result).toBe(UrlBuilder.landing(href));
+  });
+
+  it('should send signed-out visitors to the landing page for other origins', async () => {
+    const result = await runQuery({
+      factory: () => useGuardedHref('https://evil.example/vip').guardedHref,
     });
 
     expect(result).toBe(UrlBuilder.landing());

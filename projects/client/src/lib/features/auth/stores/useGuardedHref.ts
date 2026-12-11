@@ -3,6 +3,7 @@ import { map } from 'rxjs/operators';
 import { SUPPORT_EMAIL } from '$lib/utils/constants.ts';
 import { UrlBuilder } from '$lib/utils/url/UrlBuilder.ts';
 import { useBotContext } from '../../bot-verification/stores/useBotContext.ts';
+import { toLoginReturnPath } from '../toLoginReturnPath.ts';
 import { useAuth } from './useAuth.ts';
 
 const whitelistedUrls = [
@@ -52,11 +53,12 @@ export function useGuardedHref(href: string | Nil) {
           return href;
         }
 
-        /**
-         * TODO: when we have v3 auth flow we can improve by having a returnUrl
-         * this would return real users to what they wanted to access instead of home page after login
-         */
-        return authorized ? href : UrlBuilder.landing();
+        if (authorized) {
+          return href;
+        }
+
+        const returnTo = toLoginReturnPath(href);
+        return UrlBuilder.landing(returnTo ?? undefined);
       }),
     );
 

@@ -2,6 +2,8 @@ import { isRedirect } from '@sveltejs/kit';
 import { describe, expect, it } from 'vitest';
 import { redirectForAudience } from './redirectForAudience.ts';
 
+const toUrl = (path: string) => new URL(path, 'https://app.trakt.tv');
+
 const captureRedirect = (params: Parameters<typeof redirectForAudience>[0]) => {
   try {
     redirectForAudience(params);
@@ -17,24 +19,40 @@ const captureRedirect = (params: Parameters<typeof redirectForAudience>[0]) => {
 
 describe('util: redirectForAudience', () => {
   describe('for an authenticated page', () => {
-    it('should send a viewer without a session to the landing page', () => {
+    it('should send a viewer without a session to the landing page with a return path', () => {
       expect(
         captureRedirect({
           audience: 'authenticated',
           hasSession: false,
-          search: '',
+          url: toUrl('/today'),
         }),
-      ).toEqual({ status: 307, location: '/' });
+      ).toEqual({ status: 307, location: '/?return_to=%2Ftoday' });
     });
 
-    it('should preserve the query string', () => {
+    it('should carry the query string in the return path', () => {
       expect(
         captureRedirect({
           audience: 'authenticated',
           hasSession: false,
-          search: '?mode=show',
+          url: toUrl('/home?mode=show'),
         }),
-      ).toEqual({ status: 307, location: '/?mode=show' });
+      ).toEqual({
+        status: 307,
+        location: '/?return_to=%2Fhome%3Fmode%3Dshow',
+      });
+    });
+
+    it('should keep the ref next to the return path so og hand-offs still sign in', () => {
+      expect(
+        captureRedirect({
+          audience: 'authenticated',
+          hasSession: false,
+          url: toUrl('/today?mode=show&ref=trakt-og-switch'),
+        }),
+      ).toEqual({
+        status: 307,
+        location: '/?return_to=%2Ftoday%3Fmode%3Dshow&ref=trakt-og-switch',
+      });
     });
 
     it('should let a viewer with a session through', () => {
@@ -42,7 +60,7 @@ describe('util: redirectForAudience', () => {
         captureRedirect({
           audience: 'authenticated',
           hasSession: true,
-          search: '',
+          url: toUrl('/today'),
         }),
       ).toBeNull();
     });
@@ -54,7 +72,7 @@ describe('util: redirectForAudience', () => {
         captureRedirect({
           audience: 'public',
           hasSession: true,
-          search: '',
+          url: toUrl('/'),
         }),
       ).toEqual({ status: 307, location: '/home' });
     });
@@ -64,9 +82,32 @@ describe('util: redirectForAudience', () => {
         captureRedirect({
           audience: 'public',
           hasSession: true,
-          search: '?utm_source=newsletter',
+          url: toUrl('/?utm_source=newsletter'),
         }),
       ).toEqual({ status: 307, location: '/home?utm_source=newsletter' });
+    });
+
+    it('should send a viewer with a session to the return path', () => {
+      expect(
+        captureRedirect({
+          audience: 'public',
+          hasSession: true,
+          url: toUrl('/?return_to=%2Fvip%3Fsource%3Dnavbar'),
+        }),
+      ).toEqual({ status: 307, location: '/vip?source=navbar' });
+    });
+
+    it('should ignore a return path on another origin', () => {
+      expect(
+        captureRedirect({
+          audience: 'public',
+          hasSession: true,
+          url: toUrl('/?return_to=https%3A%2F%2Fevil.example'),
+        }),
+      ).toEqual({
+        status: 307,
+        location: '/home?return_to=https%3A%2F%2Fevil.example',
+      });
     });
 
     it('should let a viewer without a session through', () => {
@@ -74,7 +115,7 @@ describe('util: redirectForAudience', () => {
         captureRedirect({
           audience: 'public',
           hasSession: false,
-          search: '',
+          url: toUrl('/'),
         }),
       ).toBeNull();
     });
