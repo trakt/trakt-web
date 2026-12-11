@@ -24,7 +24,6 @@
     navigationType,
     drilldown,
     listActions,
-    collapse,
     count,
     filters,
     filtersFit = "own",
@@ -59,27 +58,19 @@
       <div class="label-line">
         {@render titleAction({ device: ["desktop", "tablet-lg"] })}
 
-        {#if collapse}
-          <button
-            type="button"
-            class="label-toggle"
-            aria-expanded={!collapse.isCollapsed}
-            aria-label={collapse.label}
-            onclick={collapse.toggle}
-          >
+        <svelte:element
+          this={headingLevel ? `h${headingLevel}` : "div"}
+          class="label-heading"
+          class:is-link={Boolean(viewAll) && !disabled}
+        >
+          {#if viewAll}
+            <ListDrilldownAction drilldown={viewAll} {disabled}>
+              <ListLabel {title} {subtitle} {count} />
+            </ListDrilldownAction>
+          {:else}
             <ListLabel {title} {subtitle} {count} />
-            <span class="label-caret" aria-hidden="true">
-              <CaretRightIcon />
-            </span>
-          </button>
-        {:else}
-          <svelte:element
-            this={headingLevel ? `h${headingLevel}` : "div"}
-            class="label-plain"
-          >
-            <ListLabel {title} {subtitle} {count} />
-          </svelte:element>
-        {/if}
+          {/if}
+        </svelte:element>
 
         {#if titleBadge}
           {@render titleBadge()}
@@ -87,7 +78,7 @@
 
         {@render titleAction({ device: ["mobile", "tablet-sm"] })}
 
-        {#if filters && !collapse?.isCollapsed}
+        {#if filters}
           <div class="list-filters">{@render filters()}</div>
         {/if}
       </div>
@@ -220,64 +211,28 @@
     }
   }
 
-  .label-plain {
-    margin: 0;
-    font: inherit;
-  }
-
-  .label-plain,
-  .label-toggle {
+  .label-heading {
     display: flex;
     align-items: center;
     min-width: 0;
     min-height: var(--list-header-row-height);
-  }
-
-  .label-toggle {
-    appearance: none;
-    -webkit-tap-highlight-color: transparent;
-    background: none;
-    border: none;
     margin: 0;
-    padding: 0;
     font: inherit;
-    color: inherit;
-    cursor: pointer;
-    gap: var(--gap-micro);
 
-    &:focus-visible {
+    :global(.trakt-link),
+    :global(.trakt-list-drilldown-action) {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      min-height: var(--list-header-row-height);
+      text-decoration: none;
+    }
+
+    :global(.trakt-link:focus-visible),
+    :global(.trakt-list-drilldown-action:focus-visible) {
       outline: var(--border-thickness-xs) solid var(--color-input-focus);
       outline-offset: var(--ni-2);
       border-radius: var(--border-radius-s);
-    }
-  }
-
-  /* Hidden while the list is open; a folded list always shows how to reopen it. */
-  .label-caret {
-    display: flex;
-    color: var(--color-text-secondary);
-    opacity: 0;
-
-    /* The glyph already mirrors under RTL, so the turn to "down" flips too. */
-    transform: rotate(calc(var(--rtl-sign) * 90deg));
-    transition: var(--transition-increment) ease-in-out;
-    transition-property: color, opacity, transform;
-
-    :global(svg) {
-      width: var(--ni-8);
-      height: var(--ni-8);
-    }
-  }
-
-  .label-toggle[aria-expanded="false"] .label-caret {
-    opacity: 1;
-    transform: none;
-  }
-
-  @include for-mouse {
-    .label-toggle:hover .label-caret {
-      opacity: 1;
-      color: var(--color-text-primary);
     }
   }
 
@@ -363,6 +318,11 @@
 
     .view-all-caret {
       display: inline-flex;
+      transition: translate 260ms var(--transition-spring-ease);
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
 
     @include for-mouse {
@@ -380,6 +340,28 @@
         );
       }
 
+      :global(.trakt-link:hover .view-all-caret),
+      :global(.trakt-list-drilldown-action:hover .view-all-caret) {
+        translate: calc(var(--rtl-sign) * var(--ni-2)) 0;
+      }
+    }
+  }
+
+  /* The title opens the same list, so hovering it lights View All too. */
+  @include for-mouse {
+    .list-header:has(.label-heading.is-link:hover) .view-all {
+      .view-all-pill {
+        color: var(--color-text-primary);
+        background-color: color-mix(
+          in srgb,
+          var(--color-foreground) 10%,
+          transparent
+        );
+      }
+
+      .view-all-caret {
+        translate: calc(var(--rtl-sign) * var(--ni-2)) 0;
+      }
     }
   }
 </style>
