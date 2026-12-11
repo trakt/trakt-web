@@ -49,20 +49,39 @@
   const { user } = useUser();
   const { isAuthorized } = useAuth();
   const { isMe } = $derived(useIsMe(slug));
+  const slurm = resolveSlurm();
+  const tokenOwnerQuery = useQuery(
+    userProfileQuery({ slug: "me", slurm, enabled: Boolean(slurm) }),
+  );
+  const tokenOwner = tokenOwnerQuery.pipe(map(($query) => $query.data));
+  const isTokenOwnerLoading = tokenOwnerQuery.pipe(map(toLoadingState));
+  const isTokenOwner = $derived(
+    Boolean(slurm) &&
+      (slug === "me" ||
+        slug.toLowerCase() === $tokenOwner?.slug?.toLowerCase()),
+  );
+  const isResolvingToken = $derived(
+    Boolean(slurm) && slug !== "me" && $isTokenOwnerLoading,
+  );
+
   const profileQuery = useQuery(
-    fromRune(() => slug).pipe(
-      map(($slug) => userProfileQuery({ slug: $slug })),
-    ),
+    fromRune(() => ({
+      slug,
+      slurm: isTokenOwner ? slurm : undefined,
+    })).pipe(map((params) => userProfileQuery(params))),
   );
   const profile = profileQuery.pipe(map(($query) => $query.data));
   const isProfileLoading = profileQuery.pipe(map(toLoadingState));
 
-  const hasSlurm = Boolean(resolveSlurm());
+  const isOwner = $derived($isMe || isTokenOwner);
+  const isSessionOwner = $derived($isMe && !isTokenOwner);
+  const isTierKnown = $derived(
+    isSessionOwner ? Boolean($user) : !$isProfileLoading,
+  );
   const canBeVip = $derived(
-    hasSlurm ||
-      ($isMe
-        ? Boolean($user?.isVip)
-        : Boolean($profile?.isVip || $profile?.isDirector)),
+    isOwner
+      ? Boolean(isSessionOwner ? $user?.isVip : $profile?.isVip)
+      : Boolean($profile?.isVip || $profile?.isDirector),
   );
   const isVipShaped = $derived(!$isMe || canBeVip);
   const loadingStatLabels = $derived([
@@ -77,13 +96,17 @@
       slug,
       year,
       month,
-      isEnabled: canBeVip,
-      withRatings: $isMe,
+      isEnabled: canBeVip && !isResolvingToken,
+      withRatings: isOwner,
+      slurm: isTokenOwner ? slurm : undefined,
     })),
   );
 
   const needsFree = $derived(
-    $isMe && (!canBeVip || (!$isVipLoading && !$vipReview)),
+    isOwner &&
+      isTierKnown &&
+      !isResolvingToken &&
+      (!canBeVip || (!$isVipLoading && !$vipReview)),
   );
   const { review: freeReview, isLoading: isFreeLoading } = useFreeMonthReview(
     fromRune(() => ({
@@ -91,19 +114,21 @@
       year,
       month,
       isEnabled: needsFree,
-      withRatings: $isMe,
+      withRatings: isOwner,
+      slurm: isTokenOwner ? slurm : undefined,
     })),
   );
 
   const isResolvingOwner = $derived($isAuthorized && !$user);
   const isLoading = $derived(
     isResolvingOwner ||
-      (!$isMe && $isProfileLoading) ||
+      isResolvingToken ||
+      (!isSessionOwner && $isProfileLoading) ||
       (canBeVip && $isVipLoading) ||
       (needsFree && $isFreeLoading),
   );
   const review = $derived(isLoading ? null : ($vipReview ?? $freeReview));
-  const isPrivate = $derived(!$isMe && !isLoading && !review && !!$profile);
+  const isPrivate = $derived(!isOwner && !isLoading && !review && !!$profile);
 
   const shareUrl = $derived(
     $profile?.slug
@@ -125,11 +150,11 @@
     if (lastTrackedView === period) return;
 
     lastTrackedView = period;
-    trackView({ tier: review.tier, owner: $isMe ? "me" : "other" });
+    trackView({ tier: review.tier, owner: isOwner ? "me" : "other" });
   });
 
   const subtitle = $derived(
-    $isMe || !$profile
+    isOwner || !$profile
       ? m.month_review_subtitle_me()
       : m.month_review_subtitle_user({ name: toDisplayableName($profile) }),
   );
@@ -153,9 +178,9 @@
         {#if $profile}
           <UserAvatar user={$profile} size="small" />
           <span class="who-text">
-            <span class="who-name ellipsis bold"
-              >{toDisplayableName($profile)}</span
-            >
+            <span class="who-name ellipsis bold">
+              {toDisplayableName($profile)}
+            </span>
             <span class="who-label bold">{m.mir_title_month_in_review()}</span>
           </span>
         {/if}
@@ -250,7 +275,7 @@
         <WatchedSection {review} />
       {/if}
 
-      {#if review?.tier === "free" && $isMe}
+      {#if review?.tier === "free" && isOwner}
         <LedgerSection
           label={m.month_review_section_more({ month: monthName })}
         >
