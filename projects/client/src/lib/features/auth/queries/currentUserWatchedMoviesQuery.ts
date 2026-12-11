@@ -4,7 +4,8 @@ import { InvalidateAction } from '$lib/requests/models/InvalidateAction.ts';
 import { PaginatableSchemaFactory } from '$lib/requests/models/Paginatable.ts';
 import type { PaginationParams } from '$lib/requests/models/PaginationParams.ts';
 import { z } from 'zod';
-import { api, type ApiParams } from '$lib/requests/api.ts';
+import type { ApiParams } from '$lib/requests/api.ts';
+import { currentUserApi } from '$lib/requests/_internal/currentUserApi.ts';
 import { time } from '$lib/utils/timing/time.ts';
 import { WatchedMediaSchema } from './_internal/WatchedHistorySchema.ts';
 import { getLastWatchedAt } from './_internal/getLastWatchedAt.ts';
@@ -26,19 +27,31 @@ export function mapWatchedMovieResponse([id, timestamps]: [
   };
 }
 
-type CurrentUserWatchedMoviesParams = PaginationParams & ApiParams;
+type CurrentUserWatchedMoviesParams = PaginationParams &
+  ApiParams & {
+    slurm?: string;
+    startAt?: string;
+    endAt?: string;
+  };
 
 const currentUserWatchedMoviesRequest = ({
   fetch,
   page = 1,
   limit,
+  slurm,
+  startAt,
+  endAt,
 }: CurrentUserWatchedMoviesParams) => {
   const pagination = {
     page,
     limit,
   };
 
-  return api({ fetch }).users.watched.minimal.movies({
+  return currentUserApi({
+    fetch,
+    slurm,
+    query: { start_at: startAt, end_at: endAt },
+  }).users.watched.minimal.movies({
     params: { id: 'me' },
     query: {
       extended: 'min',
@@ -50,7 +63,12 @@ const currentUserWatchedMoviesRequest = ({
 export const currentUserWatchedMoviesQuery = defineInfiniteQuery({
   key: 'currentUserWatchedMovies',
   invalidations: [InvalidateAction.MarkAsWatched('movie')],
-  dependencies: (params) => [params.limit],
+  dependencies: (params) => [
+    params.limit,
+    params.slurm,
+    params.startAt,
+    params.endAt,
+  ],
   request: currentUserWatchedMoviesRequest,
   mapper: (response, { page = 1 }) => ({
     entries: Object.entries(response.body).map(mapWatchedMovieResponse),

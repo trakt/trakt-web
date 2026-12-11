@@ -5,7 +5,8 @@ import { PaginatableSchemaFactory } from '$lib/requests/models/Paginatable.ts';
 import type { PaginationParams } from '$lib/requests/models/PaginationParams.ts';
 import { assertDefined } from '$lib/utils/assert/assertDefined.ts';
 import { z } from 'zod';
-import { api, type ApiParams } from '$lib/requests/api.ts';
+import type { ApiParams } from '$lib/requests/api.ts';
+import { currentUserApi } from '$lib/requests/_internal/currentUserApi.ts';
 import { time } from '$lib/utils/timing/time.ts';
 import {
   MediaPlayHistorySchema,
@@ -76,19 +77,31 @@ export function mapWatchedShowResponse([showId, seasons]: [
   };
 }
 
-type CurrentUserWatchedShowsParams = PaginationParams & ApiParams;
+type CurrentUserWatchedShowsParams = PaginationParams &
+  ApiParams & {
+    slurm?: string;
+    startAt?: string;
+    endAt?: string;
+  };
 
 const currentUserWatchedShowsRequest = ({
   fetch,
   page = 1,
   limit,
+  slurm,
+  startAt,
+  endAt,
 }: CurrentUserWatchedShowsParams) => {
   const pagination = {
     page,
     limit,
   };
 
-  return api({ fetch }).users.watched.minimal.shows({
+  return currentUserApi({
+    fetch,
+    slurm,
+    query: { start_at: startAt, end_at: endAt },
+  }).users.watched.minimal.shows({
     params: { id: 'me' },
     query: {
       specials: true,
@@ -105,7 +118,12 @@ export const currentUserWatchedShowsQuery = defineInfiniteQuery({
     InvalidateAction.MarkAsWatched('show'),
     InvalidateAction.MarkAsWatched('episode'),
   ],
-  dependencies: (params) => [params.limit],
+  dependencies: (params) => [
+    params.limit,
+    params.slurm,
+    params.startAt,
+    params.endAt,
+  ],
   request: currentUserWatchedShowsRequest,
   mapper: (response, { page = 1 }) => ({
     entries: Object.entries(response.body).map(mapWatchedShowResponse),

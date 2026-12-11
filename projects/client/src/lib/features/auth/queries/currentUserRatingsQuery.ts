@@ -1,5 +1,7 @@
 import { defineQuery } from '$lib/features/query/defineQuery.ts';
-import { api, type ApiParams, rawApiFetch } from '$lib/requests/api.ts';
+import { type ApiParams, rawApiFetch } from '$lib/requests/api.ts';
+import { currentUserApi } from '$lib/requests/_internal/currentUserApi.ts';
+import { withQueryFetch } from '$lib/requests/_internal/withQueryFetch.ts';
 import { InvalidateAction } from '$lib/requests/models/InvalidateAction.ts';
 import { toMap } from '$lib/utils/array/toMap.ts';
 import { assertDefined } from '$lib/utils/assert/assertDefined.ts';
@@ -81,25 +83,40 @@ function mapRatedSeasonResponse(response: RatedSeasonResponse): RatedEntry {
   };
 }
 
-const currentUserRatedMoviesRequest = ({ fetch }: ApiParams) =>
-  api({ fetch }).users.ratings.movies({
+type CurrentUserRatingsParams = ApiParams & { slurm?: string };
+
+const currentUserRatedMoviesRequest = ({
+  fetch,
+  slurm,
+}: CurrentUserRatingsParams) =>
+  currentUserApi({ fetch, slurm }).users.ratings.movies({
     params: { id: 'me' },
   });
 
-const currentUserRatedShowsRequest = ({ fetch }: ApiParams) =>
-  api({ fetch }).users.ratings.shows({
+const currentUserRatedShowsRequest = ({
+  fetch,
+  slurm,
+}: CurrentUserRatingsParams) =>
+  currentUserApi({ fetch, slurm }).users.ratings.shows({
     params: { id: 'me' },
   });
 
-const currentUserRatedEpisodesRequest = ({ fetch }: ApiParams) =>
-  api({ fetch }).users.ratings.episodes({
+const currentUserRatedEpisodesRequest = ({
+  fetch,
+  slurm,
+}: CurrentUserRatingsParams) =>
+  currentUserApi({ fetch, slurm }).users.ratings.episodes({
     params: { id: 'me' },
   });
 
-const currentUserRatedSeasonsRequest = async ({ fetch }: ApiParams) => {
+const currentUserRatedSeasonsRequest = async ({
+  fetch = globalThis.fetch,
+  slurm,
+}: CurrentUserRatingsParams) => {
   const response = await rawApiFetch({
-    fetch,
+    fetch: withQueryFetch(fetch, { slurm }),
     path: '/users/me/ratings/seasons',
+    authenticated: !slurm,
   });
 
   return response.ok
@@ -120,7 +137,7 @@ export type UserRatings = z.infer<typeof UserRatingsSchema>;
 
 export const currentUserRatingsQuery = defineQuery({
   key: 'currentUserRatings',
-  request: (params) =>
+  request: (params: CurrentUserRatingsParams) =>
     Promise.all([
       currentUserRatedMoviesRequest(params),
       currentUserRatedShowsRequest(params),
@@ -133,7 +150,7 @@ export const currentUserRatingsQuery = defineQuery({
     InvalidateAction.Rated('show'),
     InvalidateAction.Rated('movie'),
   ],
-  dependencies: [],
+  dependencies: (params) => [params.slurm],
   mapper: ([
     moviesResponse,
     showsResponse,
