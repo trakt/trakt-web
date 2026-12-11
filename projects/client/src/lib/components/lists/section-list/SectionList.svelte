@@ -24,8 +24,6 @@
   import { useScrollHistoryAction } from "../_internal/useScrollHistoryAction";
   import type { ListProps } from "../ListProps";
   import { resetScroll } from "./_internal/resetScroll";
-  import { useCollapsedList } from "./useCollapsedList";
-  import ListCollapseButton from "./ListCollapseButton.svelte";
   import type { ListVariant } from "./ListVariant";
   import type { ListDrilldownProps } from "./models/ListDrilldownProps";
   import type { SectionListId } from "./models/SectionListId";
@@ -102,9 +100,6 @@
   const { navigation } = useNavigation();
   const isVisible = writable($navigation === "dpad");
   const isMounted = writable(false);
-  const { isCollapsed: isListCollapsed, toggle } = $derived(
-    useCollapsedList(listId),
-  );
 
   const unlockKey = $derived(contentHash ?? "");
   let unlockedKey = $state<string | null>(null);
@@ -120,28 +115,8 @@
     isMounted.set(true);
   });
 
-  const isCollapsed = $derived.by(() => {
-    if (variant !== "default" || $isEditMode) {
-      return false;
-    }
-
-    return $isListCollapsed;
-  });
-
   const hasListActions = $derived(Boolean(externalListActions));
 </script>
-
-{#snippet titleAction()}
-  {#if externalTitleAction}
-    {@render externalTitleAction()}
-  {:else if variant === "default"}
-    <ListCollapseButton
-      title={title ?? ""}
-      {isCollapsed}
-      onclick={toggle}
-    />
-  {/if}
-{/snippet}
 
 {#snippet defaultActions()}
   {@render _externalActions?.()}
@@ -168,7 +143,7 @@
 {/snippet}
 
 {#snippet listActions()}
-  <div class="section-list-actions" inert={isCollapsed}>
+  <div class="section-list-actions">
     {@render externalListActions?.()}
   </div>
 {/snippet}
@@ -177,7 +152,6 @@
   <section
     use:whenInViewport={() => isVisible.set(true)}
     class="section-list-container"
-    class:section-list-container-collapsed={isCollapsed}
     class:section-list-container-mounted={$isMounted}
     class:section-list-container-no-header={!isHeaderVisible}
     class:section-list-has-drilldown={Boolean(drilldown)}
@@ -196,14 +170,14 @@
             {title}
             {subtitle}
             {count}
-            filters={isCollapsed ? undefined : filters}
-            {titleAction}
+            {filters}
+            titleAction={externalTitleAction}
             {metaInfo}
-            titleBadge={isCollapsed ? undefined : titleBadge}
-            actions={isCollapsed ? undefined : actions}
+            {titleBadge}
+            {actions}
             listActions={hasListActions ? listActions : undefined}
             navigationType={headerNavigationType}
-            drilldown={isCollapsed ? undefined : drilldown}
+            {drilldown}
             disabled={items.length === 0 && drilldown?.mode !== "always"}
           />
         </div>
@@ -391,18 +365,6 @@
 
     height: var(--list-actions-height, auto);
     margin-top: var(--list-header-gap);
-  }
-
-  .section-list-container.section-list-container-collapsed {
-    min-height: var(--height-min-container);
-    height: 0;
-
-    overflow: hidden;
-
-    .section-list {
-      min-height: 0;
-      height: 0;
-    }
   }
 
   .section-list-horizontal-scroll,
