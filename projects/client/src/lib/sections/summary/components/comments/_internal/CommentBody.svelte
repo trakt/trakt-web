@@ -54,7 +54,7 @@
 {#if variant === "full"}
   <Spoiler {...watchProps}>
     <div
-      class="trakt-comment"
+      class="trakt-comment trakt-comment-full"
       class:trakt-spoiler={isBlurred}
       data-menu-inset={$isAuthorized}
       use:spoilMeAnyway={{ onReveal: trackReveal }}
@@ -107,6 +107,10 @@
 
       cursor: pointer;
     }
+  }
+
+  .trakt-comment-full {
+    line-height: 1.5;
   }
 
   .trakt-comment-preview {
