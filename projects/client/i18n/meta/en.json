@@ -18170,6 +18170,10 @@
     "button_text_share_telegram": {
       "default": "Telegram",
       "description": "Text of the share menu option that opens Telegram with the link of the current page."
+    },
+    "text_view_all": {
+      "default": "View All",
+      "description": "Text for the link at the end of a section header that opens every item in that section."
     }
   }
 }
