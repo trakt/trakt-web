@@ -463,6 +463,14 @@
   font-weight: 600;
 }
 
+@mixin label {
+  font-size: var(--font-size-text-small);
+  font-weight: 700;
+  line-height: var(--ni-16);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
 @mixin tag-box {
   padding: var(--ni-4) var(--ni-8);
   border-radius: var(--border-radius-pill);

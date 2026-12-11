@@ -9,6 +9,7 @@
   import { DpadNavigationType } from "$lib/features/navigation/models/DpadNavigationType";
   import { useNavigation } from "$lib/features/navigation/useNavigation";
   import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
+  import { useDimensionObserver } from "$lib/stores/css/useDimensionObserver.ts";
   import { scrollbarScroll } from "$lib/utils/actions/scrollbarScroll.ts";
   import { scrollToChild } from "$lib/utils/actions/scrollToChild.ts";
   import { touchScroll } from "$lib/utils/actions/touchScroll.ts";
@@ -23,8 +24,6 @@
   import { useScrollHistoryAction } from "../_internal/useScrollHistoryAction";
   import type { ListProps } from "../ListProps";
   import { resetScroll } from "./_internal/resetScroll";
-  import { useCollapsedList } from "./useCollapsedList";
-  import ListCollapseButton from "./ListCollapseButton.svelte";
   import type { ListVariant } from "./ListVariant";
   import type { ListDrilldownProps } from "./models/ListDrilldownProps";
   import type { SectionListId } from "./models/SectionListId";
@@ -52,6 +51,10 @@
     /** Floats over the list, e.g. labels pinned to its corners. */
     overlay?: Snippet;
     listActions?: Snippet;
+    /** The size of the whole set, not only what the list shows. */
+    count?: number;
+    /** Narrows the list, beside its label. */
+    filters?: Snippet;
   };
 
   const {
@@ -76,6 +79,8 @@
     onUserScroll,
     overlay,
     listActions: externalListActions,
+    count,
+    filters,
   }: SectionListProps<T> = $props();
 
   const { isEditMode, section } = useEditMode();
@@ -95,9 +100,6 @@
   const { navigation } = useNavigation();
   const isVisible = writable($navigation === "dpad");
   const isMounted = writable(false);
-  const { isCollapsed: isListCollapsed, toggle } = $derived(
-    useCollapsedList(listId),
-  );
 
   const unlockKey = $derived(contentHash ?? "");
   let unlockedKey = $state<string | null>(null);
@@ -105,32 +107,16 @@
 
   const { scrollHistory } = useScrollHistoryAction("horizontal");
 
+  // The header grows when its filters wrap or a credit sits under the label.
+  const { observedDimension: headerHeight, observeDimension: observeHeader } =
+    useDimensionObserver("height");
+
   onMount(() => {
     isMounted.set(true);
   });
 
-  const isCollapsed = $derived.by(() => {
-    if (variant !== "default" || $isEditMode) {
-      return false;
-    }
-
-    return $isListCollapsed;
-  });
-
   const hasListActions = $derived(Boolean(externalListActions));
 </script>
-
-{#snippet titleAction()}
-  {#if externalTitleAction}
-    {@render externalTitleAction()}
-  {:else if variant === "default"}
-    <ListCollapseButton
-      title={title ?? ""}
-      {isCollapsed}
-      onclick={toggle}
-    />
-  {/if}
-{/snippet}
 
 {#snippet defaultActions()}
   {@render _externalActions?.()}
@@ -157,7 +143,7 @@
 {/snippet}
 
 {#snippet listActions()}
-  <div class="section-list-actions" inert={isCollapsed}>
+  <div class="section-list-actions">
     {@render externalListActions?.()}
   </div>
 {/snippet}
@@ -166,7 +152,6 @@
   <section
     use:whenInViewport={() => isVisible.set(true)}
     class="section-list-container"
-    class:section-list-container-collapsed={isCollapsed}
     class:section-list-container-mounted={$isMounted}
     class:section-list-container-no-header={!isHeaderVisible}
     class:section-list-has-drilldown={Boolean(drilldown)}
@@ -174,21 +159,28 @@
     class:section-list-has-multiple-items={items.length > 1}
     data-dynamic-selector={`[data-dpad-navigation="${DpadNavigationType.Item}"], .${emptyStateClass}:not(:empty)`}
     data-variant={variant}
+    style:--section-list-header-height={$headerHeight > 0
+      ? `${$headerHeight}px`
+      : undefined}
   >
     {#if $isVisible}
       {#if isHeaderVisible && title}
-        <ListHeader
-          {title}
-          {subtitle}
-          {titleAction}
-          {metaInfo}
-          titleBadge={isCollapsed ? undefined : titleBadge}
-          actions={isCollapsed ? undefined : actions}
-          listActions={hasListActions ? listActions : undefined}
-          navigationType={headerNavigationType}
-          drilldown={isCollapsed ? undefined : drilldown}
-          disabled={items.length === 0 && drilldown?.mode !== "always"}
-        />
+        <div class="section-list-header" use:observeHeader>
+          <ListHeader
+            {title}
+            {subtitle}
+            {count}
+            {filters}
+            titleAction={externalTitleAction}
+            {metaInfo}
+            {titleBadge}
+            {actions}
+            listActions={hasListActions ? listActions : undefined}
+            navigationType={headerNavigationType}
+            {drilldown}
+            disabled={items.length === 0 && drilldown?.mode !== "always"}
+          />
+        </div>
       {/if}
       <div class="section-list" {@attach attachEditMode}>
         <Crossfade showA={items.length > 0}>
@@ -373,18 +365,6 @@
 
     height: var(--list-actions-height, auto);
     margin-top: var(--list-header-gap);
-  }
-
-  .section-list-container.section-list-container-collapsed {
-    min-height: var(--height-min-container);
-    height: 0;
-
-    overflow: hidden;
-
-    .section-list {
-      min-height: 0;
-      height: 0;
-    }
   }
 
   .section-list-horizontal-scroll,

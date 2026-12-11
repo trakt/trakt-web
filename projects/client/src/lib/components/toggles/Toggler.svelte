@@ -19,8 +19,8 @@
     value,
     onChange,
     options,
-    variant = "icon",
-    style = "default",
+    variant = "selected-icon",
+    style,
     ariaLabel,
     fill = false,
   }: TogglerProps = $props();
@@ -40,12 +40,12 @@
       case "text":
       case "icon-text":
         return "regular";
-      case "selected-icon":
-        return "selected-icon";
       case "selected-label":
         return "selected-label";
-      default:
+      case "icon":
         return "compact";
+      default:
+        return "selected-icon";
     }
   });
 
@@ -64,7 +64,7 @@
 
 <SegmentedSelect
   variant={selectVariant}
-  {style}
+  style={style ?? (selectVariant === "selected-icon" ? "pills" : "default")}
   {value}
   options={segmentedOptions}
   {ariaLabel}

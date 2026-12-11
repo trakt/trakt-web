@@ -25,6 +25,8 @@
     variant: externalVariant,
     titleAction,
     contentKey,
+    filters,
+    count,
   }: MediaListProps<T, M> = $props();
 
   const { list, isLoading } = $derived(
@@ -72,6 +74,8 @@
   {metaInfo}
   {drilldown}
   {titleAction}
+  {filters}
+  {count}
   actions={externalActions ? actions : undefined}
   {contentHash}
   --height-list={height}
