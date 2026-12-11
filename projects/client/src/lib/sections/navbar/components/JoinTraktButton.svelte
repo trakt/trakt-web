@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { page } from "$app/state";
   import Button from "$lib/components/buttons/Button.svelte";
   import { useAuth } from "$lib/features/auth/stores/useAuth";
   import * as m from "$lib/features/i18n/messages";
@@ -19,7 +20,8 @@
     navigationType={DpadNavigationType.Item}
     {size}
     {icon}
-    onclick={() => login("navbar")}
+    onclick={() =>
+      login("navbar", { returnTo: `${page.url.pathname}${page.url.search}` })}
   >
     {m.button_text_join_trakt()}
   </Button>

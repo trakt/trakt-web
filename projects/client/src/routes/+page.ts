@@ -10,6 +10,6 @@ export const load: PageLoad = async ({ parent, url }) => {
   redirectForAudience({
     audience: 'public',
     hasSession: oidcAuth.hasSession,
-    search: url.search,
+    url,
   });
 };

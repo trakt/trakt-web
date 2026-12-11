@@ -59,6 +59,77 @@ describe('store: useAuth', () => {
       });
     });
 
+    describe('with a return_to param', () => {
+      const loginFrom = async (returnTo: string) => {
+        globalThis.window.history.replaceState(
+          {},
+          '',
+          `/?${new URLSearchParams({ return_to: returnTo })}`,
+        );
+        const { login } = await renderStore(() => useAuth());
+        const manager = createManager({});
+
+        await login('landing-login');
+
+        return manager.signinRedirect.mock.calls.at(0)?.at(0);
+      };
+
+      afterEach(() => {
+        globalThis.window.history.replaceState({}, '', '/');
+      });
+
+      it('should carry a same-origin path through the sign in state', async () => {
+        expect(await loginFrom('/vip?source=navbar')).to.deep.include({
+          state: '/vip?source=navbar',
+        });
+      });
+
+      it('should drop a path on another origin', async () => {
+        const args = await loginFrom('https://evil.example/vip');
+
+        expect(args?.state).to.equal(undefined);
+      });
+    });
+
+    it('should carry an explicit return path through the sign in state', async () => {
+      const { login } = await renderStore(() => useAuth());
+      const manager = createManager({});
+
+      await login('navbar', { returnTo: '/settings' });
+
+      expect(manager.signinRedirect.mock.calls.at(0)?.at(0)).to.deep.include({
+        state: '/settings',
+      });
+    });
+
+    it('should fall back to the return_to param when the explicit path is the landing page', async () => {
+      globalThis.window.history.replaceState(
+        {},
+        '',
+        `/?${new URLSearchParams({ return_to: '/vip' })}`,
+      );
+      const { login } = await renderStore(() => useAuth());
+      const manager = createManager({});
+
+      await login('navbar', { returnTo: '/?return_to=/vip' });
+      globalThis.window.history.replaceState({}, '', '/');
+
+      expect(manager.signinRedirect.mock.calls.at(0)?.at(0)).to.deep.include({
+        state: '/vip',
+      });
+    });
+
+    it('should not set a sign in state without a return_to param', async () => {
+      const { login } = await renderStore(() => useAuth());
+      const manager = createManager({});
+
+      await login('navbar');
+
+      expect(manager.signinRedirect.mock.calls.at(0)?.at(0)?.state).to.equal(
+        undefined,
+      );
+    });
+
     it('should clear a previous login error when starting again', async () => {
       loginErrorStore.set(LoginErrorType.RateLimited);
       const { login } = await renderStore(() => useAuth());

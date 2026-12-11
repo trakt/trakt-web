@@ -13,6 +13,7 @@ import { mapToLoginError } from '../mapToLoginError.ts';
 import { LoginErrorType } from '../models/LoginErrorType.ts';
 import type { LoginSource } from '../models/LoginSource.ts';
 import { toLoginFailureCode } from '../toLoginFailureCode.ts';
+import { toLoginReturnPath } from '../toLoginReturnPath.ts';
 import { setToken } from '../token/index.ts';
 import { getAuthContext } from './getAuthContext.ts';
 import { getUserManager } from './userManager.ts';
@@ -35,6 +36,16 @@ function endProviderSession(manager: UserManager | null) {
       printError('Failed to end the provider session on logout:', error);
       globalThis.window?.location?.replace(origin ?? '/');
     });
+}
+
+type LoginOptions = {
+  returnTo?: string;
+};
+
+function readReturnToParam() {
+  return new URLSearchParams(globalThis.window?.location?.search).get(
+    'return_to',
+  );
 }
 
 export function useAuth() {
@@ -63,7 +74,10 @@ export function useAuth() {
     await endProviderSession(manager);
   };
 
-  const login = async (source: LoginSource) => {
+  const login = async (
+    source: LoginSource,
+    { returnTo }: LoginOptions = {},
+  ) => {
     const manager = getUserManager();
 
     loginErrorStore.clear();
@@ -79,8 +93,12 @@ export function useAuth() {
     const [language, region] = getLocale().split('-');
     const lang = region ? `${language}-${region.toUpperCase()}` : language;
 
+    const state =
+      toLoginReturnPath(returnTo) ?? toLoginReturnPath(readReturnToParam());
+
     try {
       await manager.signinRedirect({
+        state: state ?? undefined,
         extraQueryParams: {
           hide_email_form: 'true',
           lang,

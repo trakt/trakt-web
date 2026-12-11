@@ -45,13 +45,13 @@ export function useRedirect() {
       RedirectRef.NonVipRedirect,
     ].includes(ref as RedirectRef);
 
-    if (shouldAutoSignin && !isAuthorized.value) {
-      login('redirect');
-      return;
-    }
-
     const url = new URL(page.url);
     url.searchParams.delete(PARAM_NAME);
+
+    if (shouldAutoSignin && !isAuthorized.value) {
+      login('redirect', { returnTo: `${url.pathname}${url.search}` });
+      return;
+    }
 
     goto(url, {
       replaceState: true,
