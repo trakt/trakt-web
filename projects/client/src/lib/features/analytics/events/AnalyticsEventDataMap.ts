@@ -47,9 +47,10 @@ type PageViewType = { route: string };
 
 type ActionType = { action: 'add' | 'remove' };
 type RatingType =
-  | { action: 'added' | 'changed'; rating: number }
+  | { action: 'added' | 'changed'; rating: number; source?: string }
   | {
       action: 'removed';
+      source?: string;
     };
 type FilterType = { id: string; action: 'set' | 'reset'; mode: FilterMode };
 type FiltersType = { action: 'save' | 'reset' };
@@ -74,6 +75,7 @@ type CommentType = {
 type ReactionType = {
   action: 'add' | 'remove';
   type: 'comment' | MediaType;
+  source?: string;
 };
 type CalendarType = { action: 'reset' | 'next' | 'previous' };
 type CalendarFeedType = { action: 'subscribe' | 'copy'; mode: DiscoverMode };

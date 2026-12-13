@@ -18,7 +18,6 @@
   "action_toast_action_failed": "Nu a funcționat. Te rog să încerci din nou.",
   "action_toast_action_view_lists": "Vezi",
   "action_toast_action_view_smart_list": "Vezi lista",
-  "action_toast_added_to_watchlist": "<b>{title}</b> a fost adăugat(ă) la lista ta de vizionare",
   "action_toast_added_to_watchlist_generic": "Adăugat(ă) la lista ta de vizionare",
   "action_toast_cleanup_removed": "S-a eliminat <b>{title}</b>",
   "action_toast_cleanup_removed_count_one": "S-a eliminat {count} titlu",

@@ -18,7 +18,6 @@
   "action_toast_action_failed": "این عمل انجام نشد. لطفاً دوباره تلاش کنید.",
   "action_toast_action_view_lists": "مشاهده",
   "action_toast_action_view_smart_list": "مشاهده لیست",
-  "action_toast_added_to_watchlist": "<b>{title}</b> به لیست تماشای شما اضافه شد",
   "action_toast_added_to_watchlist_generic": "به لیست تماشای شما اضافه شد",
   "action_toast_cleanup_removed": "‏<b>{title}</b> حذف شد",
   "action_toast_cleanup_removed_count_one": "{count} عنوان حذف شد",

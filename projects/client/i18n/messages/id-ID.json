@@ -18,7 +18,6 @@
   "action_toast_action_failed": "Itu tidak berhasil. Silakan coba lagi.",
   "action_toast_action_view_lists": "Lihat",
   "action_toast_action_view_smart_list": "Lihat daftar",
-  "action_toast_added_to_watchlist": "<b>{title}</b> telah ditambahkan ke daftar tontonan Anda",
   "action_toast_added_to_watchlist_generic": "Ditambahkan ke daftar tontonan Anda",
   "action_toast_cleanup_removed": "Berhasil menghapus <b>{title}</b>",
   "action_toast_cleanup_removed_count_one": "Berhasil menghapus {count} judul",

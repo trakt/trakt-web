@@ -18,7 +18,6 @@
   "action_toast_action_failed": "Não foi possível concluir a ação. Tenta novamente.",
   "action_toast_action_view_lists": "Ver",
   "action_toast_action_view_smart_list": "Ver lista",
-  "action_toast_added_to_watchlist": "<b>{title}</b> adicionado à tua lista para ver",
   "action_toast_added_to_watchlist_generic": "Adicionado à tua lista para ver",
   "action_toast_cleanup_removed": "<b>{title}</b> removido",
   "action_toast_cleanup_removed_count_one": "{count} título removido",

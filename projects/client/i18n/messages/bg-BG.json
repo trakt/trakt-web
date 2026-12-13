@@ -18,7 +18,6 @@
   "action_toast_action_failed": "Това не проработи. Моля, опитайте отново.",
   "action_toast_action_view_lists": "Преглед",
   "action_toast_action_view_smart_list": "Преглед на списъка",
-  "action_toast_added_to_watchlist": "<b>{title}</b> беше добавен към списъка ви за гледане",
   "action_toast_added_to_watchlist_generic": "Добавено към списъка ви за гледане",
   "action_toast_cleanup_removed": "Премахнато: <b>{title}</b>",
   "action_toast_cleanup_removed_count_one": "Премахнато е {count} заглавие",

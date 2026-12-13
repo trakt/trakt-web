@@ -18,7 +18,6 @@
   "action_toast_action_failed": "Non ha funzionato. Riprova.",
   "action_toast_action_view_lists": "Visualizza",
   "action_toast_action_view_smart_list": "Visualizza lista",
-  "action_toast_added_to_watchlist": "<b>{title}</b> è stato aggiunto alla tua watchlist",
   "action_toast_added_to_watchlist_generic": "Aggiunto alla tua watchlist",
   "action_toast_cleanup_removed": "Rimosso <b>{title}</b>",
   "action_toast_cleanup_removed_count_one": "Rimosso {count} titolo",

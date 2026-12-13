@@ -18,7 +18,6 @@
   "action_toast_action_failed": "لم ينجح ذلك. الرجاء المحاولة مرة أخرى.",
   "action_toast_action_view_lists": "عرض",
   "action_toast_action_view_smart_list": "عرض القائمة",
-  "action_toast_added_to_watchlist": "تمت إضافة <b>{title}</b> إلى قائمة المشاهدة الخاصة بك",
   "action_toast_added_to_watchlist_generic": "تمت الإضافة إلى قائمة المشاهدة",
   "action_toast_cleanup_removed": "تمت إزالة <b>{title}</b>",
   "action_toast_cleanup_removed_count_one": "تمت إزالة {count} عنوان",

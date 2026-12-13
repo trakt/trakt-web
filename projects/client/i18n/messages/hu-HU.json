@@ -18,7 +18,6 @@
   "action_toast_action_failed": "Ez nem sikerült. Kérjük, próbálja újra.",
   "action_toast_action_view_lists": "Megtekintés",
   "action_toast_action_view_smart_list": "Lista megtekintése",
-  "action_toast_added_to_watchlist": "<b>{title}</b> hozzá lett adva a Megnézendőkhöz",
   "action_toast_added_to_watchlist_generic": "Hozzáadva a Megnézendőkhöz",
   "action_toast_cleanup_removed": "<b>{title}</b> eltávolítva",
   "action_toast_cleanup_removed_count_one": "{count} cím eltávolítva",

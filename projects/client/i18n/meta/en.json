@@ -12752,18 +12752,9 @@
       "default": "All Genres",
       "description": "Section label above the full genre catalog in the genres drawer."
     },
-    "action_toast_added_to_watchlist": {
-      "default": "<b>{title}</b> was added to your watchlist",
-      "description": "Confirmation toast shown after adding a title to the watchlist. {title} is the movie or show title.",
-      "variables": {
-        "title": {
-          "type": "string"
-        }
-      }
-    },
     "action_toast_added_to_watchlist_generic": {
       "default": "Added to your watchlist",
-      "description": "Confirmation toast shown after adding to the watchlist when no single title is available (e.g. bulk actions)."
+      "description": "Confirmation toast shown after adding to the watchlist. For a single title, the title is shown on its own line below."
     },
     "action_toast_created_smart_list": {
       "default": "<b>{title}</b> was created",

@@ -1,6 +1,7 @@
 <script lang="ts">
   import Snackbar from "$lib/components/snackbar/Snackbar.svelte";
   import { m } from "$lib/features/i18n/messages.ts";
+  import WatchlistPrompt from "$lib/sections/toast/WatchlistPrompt.svelte";
   import { actionToastStore } from "./_internal/actionToastStore.ts";
   import { ACTION_TOAST_DURATION } from "./constants/index.ts";
 
@@ -37,13 +38,31 @@
 
 {#if toast}
   {#key toast.id}
-    <Snackbar
-      open
-      onDismiss={dismiss}
-      message={toast.message}
-      action={snackbarAction}
-      variant={toast.variant}
-      dismissDurationMs={toast.durationMs ?? ACTION_TOAST_DURATION}
-    />
+    {#if toast.watchlisted}
+      <Snackbar
+        open
+        onDismiss={dismiss}
+        dismissible={false}
+        --width-snackbar="var(--ni-380)"
+        --layer-top="var(--layer-dialog)"
+      >
+        <WatchlistPrompt
+          media={toast.watchlisted}
+          message={toast.message}
+          action={snackbarAction}
+          durationMs={toast.durationMs}
+          onClose={dismiss}
+        />
+      </Snackbar>
+    {:else}
+      <Snackbar
+        open
+        onDismiss={dismiss}
+        message={toast.message}
+        action={snackbarAction}
+        variant={toast.variant}
+        dismissDurationMs={toast.durationMs ?? ACTION_TOAST_DURATION}
+      />
+    {/if}
   {/key}
 {/if}

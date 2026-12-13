@@ -18,7 +18,6 @@
   "action_toast_action_failed": "Eso no funcionó. Inténtalo de nuevo.",
   "action_toast_action_view_lists": "Ver",
   "action_toast_action_view_smart_list": "Ver lista",
-  "action_toast_added_to_watchlist": "<b>{title}</b> fue agregada a tu lista de seguimiento",
   "action_toast_added_to_watchlist_generic": "Agregado a tu lista de seguimiento",
   "action_toast_cleanup_removed": "Se eliminó <b>{title}</b>",
   "action_toast_cleanup_removed_count_one": "Se eliminó {count} título",

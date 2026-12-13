@@ -18,7 +18,6 @@
   "action_toast_action_failed": "Det fungerte ikke. Vennligst prøv igjen.",
   "action_toast_action_view_lists": "Vis",
   "action_toast_action_view_smart_list": "Vis liste",
-  "action_toast_added_to_watchlist": "<b>{title}</b> ble lagt til i ønskelisten din",
   "action_toast_added_to_watchlist_generic": "Lagt til i ønskelisten din",
   "action_toast_cleanup_removed": "Fjernet <b>{title}</b>",
   "action_toast_cleanup_removed_count_one": "Fjernet {count} tittel",
