@@ -309,6 +309,7 @@ export type AnalyticsEventDataMap = {
     source: AwardsOpenSource;
     type: 'movie' | 'show' | 'person';
   };
+  [AnalyticsEvent.PersonEpisodes]: never;
   [AnalyticsEvent.Soundtrack]: SoundtrackType;
   [AnalyticsEvent.StreamOn]: StreamOnType;
   [AnalyticsEvent.HideRecommendation]: { type: MediaType };

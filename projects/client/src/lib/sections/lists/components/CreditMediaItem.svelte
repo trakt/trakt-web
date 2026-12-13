@@ -1,10 +1,12 @@
 <script lang="ts">
   import EpisodeCountTag from "$lib/components/media/tags/EpisodeCountTag.svelte";
   import { TagIntlProvider } from "$lib/components/media/tags/TagIntlProvider";
+  import Link from "$lib/components/link/Link.svelte";
   import * as m from "$lib/features/i18n/messages";
   import SpoilerBlur from "$lib/features/spoilers/components/SpoilerBlur.svelte";
   import { useMediaSpoiler } from "$lib/features/spoilers/useMediaSpoiler.ts";
   import type { MediaCredit } from "$lib/requests/models/MediaCredits";
+  import { summaryDrawerNavigation } from "$lib/sections/summary/summaryDrawerNavigation.ts";
   import { toTranslatedJob } from "$lib/utils/formatting/string/toTranslatedJob";
   import DefaultMediaItem from "./DefaultMediaItem.svelte";
 
@@ -30,7 +32,10 @@
     return toTranslatedJob(job);
   };
 
+  const { buildPersonEpisodesDrawerLink } = summaryDrawerNavigation();
+
   const media = $derived(mediaCredit.media);
+  const episodesLink = $derived(buildPersonEpisodesDrawerLink(media.slug));
   const { isSpoilerHidden } = $derived(
     useMediaSpoiler({ media, type: media.type }),
   );
@@ -39,10 +44,18 @@
 {#snippet episodeCountTag()}
   {#if mediaCredit.episodeCount}
     <SpoilerBlur {isSpoilerHidden}>
-      <EpisodeCountTag
-        i18n={TagIntlProvider}
-        count={mediaCredit.episodeCount}
-      />
+      <Link
+        href={episodesLink.href}
+        noscroll={episodesLink.noscroll}
+        replacestate={episodesLink.replacestate}
+        color="inherit"
+        underline="hover"
+      >
+        <EpisodeCountTag
+          i18n={TagIntlProvider}
+          count={mediaCredit.episodeCount}
+        />
+      </Link>
     </SpoilerBlur>
   {/if}
 {/snippet}
