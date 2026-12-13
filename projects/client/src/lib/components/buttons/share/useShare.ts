@@ -5,6 +5,7 @@ import { useTrack } from '$lib/features/analytics/useTrack.ts';
 import { useUser } from '$lib/features/auth/stores/useUser.ts';
 import type { ShareApp } from './models/ShareApp.ts';
 import type { DrilldownSource } from '$lib/sections/lists/components/models/DrilldownSource.ts';
+import { copyToClipboard } from '$lib/utils/clipboard/copyToClipboard.ts';
 import { toShareUrl } from '$lib/utils/url/toShareUrl.ts';
 import { toTelegramShareUrl } from '$lib/utils/url/toTelegramShareUrl.ts';
 import { toWhatsAppShareUrl } from '$lib/utils/url/toWhatsAppShareUrl.ts';
@@ -92,9 +93,14 @@ export function useShare(source: DrilldownSource) {
     track({ source: source.id, type: source.type, method: app });
   };
 
+  const copyLink = async (url: string) => {
+    await copyToClipboard(toLink(url));
+    track({ source: source.id, type: source.type, method: 'copy-link' });
+  };
+
   return {
     share,
     shareOnApp,
-    toLink,
+    copyLink,
   };
 }

@@ -4,6 +4,7 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import SendToFriends from "./_internal/SendToFriends.svelte";
   import ShareOutsideOptions from "./_internal/ShareOutsideOptions.svelte";
+  import { useSocialHub } from "./useSocialHub";
   import { toSendablePath } from "./toSendablePath";
   import type { ShareSheetProps } from "./models/ShareSheetProps";
 
@@ -15,7 +16,8 @@
     onClose,
   }: ShareSheetProps & { onClose: () => void } = $props();
 
-  const sendablePath = $derived(toSendablePath(url));
+  const { isActive } = useSocialHub();
+  const sendablePath = $derived($isActive ? toSendablePath(url) : null);
 </script>
 
 {#snippet badge()}
@@ -28,17 +30,24 @@
 
 <Drawer
   {onClose}
-  title={m.header_send_to_friends()}
+  title={sendablePath ? m.header_send_to_friends() : m.button_text_share()}
   metaInfo={title}
   size="auto"
-  {badge}
+  badge={sendablePath ? badge : undefined}
 >
   <div class="trakt-share-sheet">
     {#if sendablePath}
-      <SendToFriends path={sendablePath} {onClose} />
+      <SendToFriends path={sendablePath} source={source.id} {onClose} />
     {/if}
 
-    <ShareOutsideOptions {title} {url} {image} {source} {onClose} />
+    <ShareOutsideOptions
+      {title}
+      {url}
+      {image}
+      {source}
+      {onClose}
+      hasHeading={sendablePath != null}
+    />
   </div>
 </Drawer>
 

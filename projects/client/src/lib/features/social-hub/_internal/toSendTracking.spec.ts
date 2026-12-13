@@ -5,11 +5,13 @@ describe('toSendTracking', () => {
   it('reports a full send with the shared type', () => {
     expect(
       toSendTracking({
+        source: 'watchlist-prompt',
         path: '/shows/severance/seasons/2',
         outcome: { status: 'sent', sent: [1, 2], rejected: 0 },
         totalItems: 2,
       }),
     ).toEqual({
+      source: 'watchlist-prompt',
       type: 'season',
       outcome: 'sent',
       totalItems: 2,
@@ -20,6 +22,7 @@ describe('toSendTracking', () => {
   it('reports a partial send', () => {
     expect(
       toSendTracking({
+        source: 'watchlist-prompt',
         path: '/movies/dune-2021',
         outcome: { status: 'sent', sent: [1], rejected: 2 },
         totalItems: 3,
@@ -34,11 +37,13 @@ describe('toSendTracking', () => {
   ])('maps %o to %s with no recipients', (outcome, expected) => {
     expect(
       toSendTracking({
+        source: 'watchlist-prompt',
         path: '/lists/official/best-of',
         outcome,
         totalItems: 4,
       }),
     ).toEqual({
+      source: 'watchlist-prompt',
       type: 'list',
       outcome: expected,
       totalItems: 4,
@@ -49,6 +54,7 @@ describe('toSendTracking', () => {
   it('falls back to other for an unknown path', () => {
     expect(
       toSendTracking({
+        source: 'watchlist-prompt',
         path: '/settings',
         outcome: { status: 'failed' },
         totalItems: 1,

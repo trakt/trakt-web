@@ -52,6 +52,8 @@ export const AnalyticsEvent = {
   Share: buildEventKey(ACTION_PREFIX, 'share'),
   CopyWebhook: buildEventKey(ACTION_PREFIX, 'copy-webhook'),
   ShareArrival: 'share.arrival',
+  ShareOpen: 'share.open',
+  SharePrompt: 'share.prompt',
 
   Drop: buildEventKey(MEDIA_ACTION_PREFIX, 'drop'),
   Restore: buildEventKey(MEDIA_ACTION_PREFIX, 'restore'),

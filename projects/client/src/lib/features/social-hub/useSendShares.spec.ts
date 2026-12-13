@@ -15,7 +15,11 @@ const alex = {
   username: 'alex',
   name: { full: 'Alex', first: 'Alex', last: '' },
 };
-const PARAMS = { url: '/movies/dune-2021', friends: [alex] as never };
+const PARAMS = {
+  url: '/movies/dune-2021',
+  source: 'watchlist-prompt',
+  friends: [alex] as never,
+};
 
 const currentToast = () => {
   let toast: ActionToast | null = null;

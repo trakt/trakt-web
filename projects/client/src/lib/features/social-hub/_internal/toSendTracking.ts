@@ -6,6 +6,7 @@ import { SENDABLE_ROUTES } from './SENDABLE_ROUTES.ts';
 type SendTracking = AnalyticsEventDataMap[typeof AnalyticsEvent.SocialSend];
 
 type ToSendTrackingParams = {
+  source: string;
   path: string;
   outcome: ShareSendOutcome;
   totalItems: number;
@@ -25,6 +26,7 @@ function toSendOutcome(outcome: ShareSendOutcome): SendTracking['outcome'] {
 }
 
 export function toSendTracking({
+  source,
   path,
   outcome,
   totalItems,
@@ -32,6 +34,7 @@ export function toSendTracking({
   const route = SENDABLE_ROUTES.find(({ pattern }) => pattern.test(path));
 
   return {
+    source,
     type: route?.type ?? 'other',
     outcome: toSendOutcome(outcome),
     totalItems,

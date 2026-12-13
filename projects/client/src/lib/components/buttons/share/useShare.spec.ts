@@ -85,6 +85,35 @@ describe('useShare', () => {
     });
   });
 
+  it('will copy the full link and track it', async () => {
+    user.current = new BehaviorSubject({ shareCode: 'Xk3mPq2Bf9aQ' });
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+
+    await useShare({ id: 'search-menu', type: 'movie' }).copyLink(
+      shareData.url,
+    );
+
+    expect(writeText).toHaveBeenCalledWith(
+      'https://app.trakt.tv/movies/the-matrix-1999?share=Xk3mPq2Bf9aQ',
+    );
+    expect(track).toHaveBeenCalledWith({
+      source: 'search-menu',
+      type: 'movie',
+      method: 'copy-link',
+    });
+  });
+
+  it('will not track a copy that failed', async () => {
+    user.current = new BehaviorSubject(undefined);
+    vi.stubGlobal('navigator', {});
+
+    await expect(
+      useShare({ id: 'search-menu', type: 'movie' }).copyLink(shareData.url),
+    ).rejects.toThrow();
+    expect(track).not.toHaveBeenCalled();
+  });
+
   it('will not fetch anything without a share image', async () => {
     user.current = new BehaviorSubject(undefined);
     const fetchMock = vi.fn();
