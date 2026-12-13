@@ -8,7 +8,7 @@ inputs:
     default: 'false'
 
   variant:
-    description: 'Cache namespace. The plugin writes a manifest per output structure (production builds emit message-modules, test and dev emit locale-modules), so jobs that compile differently need separate caches or the skip never matches. The test variant caches the English-only project vitest compiles into node_modules/vitest-i18n, so translation updates do not invalidate it'
+    description: 'Cache namespace. The plugin writes a manifest per output structure (production builds emit virtual-modules, test and dev emit locale-modules), so jobs that compile differently need separate caches or the skip never matches. The test variant caches the English-only project vitest compiles into node_modules/vitest-i18n, so translation updates do not invalidate it'
     required: false
     default: ''
 
