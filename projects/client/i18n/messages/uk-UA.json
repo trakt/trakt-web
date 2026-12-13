@@ -2739,6 +2739,7 @@
   "text_share_link_copy_failed": "Не вдалося скопіювати посилання",
   "text_share_not_opened": "Ще не відкрито",
   "text_share_opened_time_ago": "Відкрито {time}",
+  "text_share_prompt": "Кому варто це подивитися наступним?",
   "text_share_send_failed": "Не вдалося надіслати. Спробуйте ще раз.",
   "text_share_send_limit_reached": "Ви досягли сьогоднішнього ліміту в {limit} надсилань. Ви зможете надіслати більше завтра.",
   "text_share_sent_by_friend": "{name} надіслав(-ла)",

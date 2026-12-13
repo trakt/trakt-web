@@ -2739,6 +2739,7 @@
   "text_share_link_copy_failed": "No se pudo copiar el enlace",
   "text_share_not_opened": "Aún sin abrir",
   "text_share_opened_time_ago": "Abierto {time}",
+  "text_share_prompt": "¿Quién debería verla a continuación?",
   "text_share_send_failed": "No se pudo enviar. Inténtalo de nuevo.",
   "text_share_send_limit_reached": "Has alcanzado el límite de {limit} envíos de hoy. Podrás enviar más mañana.",
   "text_share_sent_by_friend": "Enviado por {name}",

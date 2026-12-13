@@ -2739,6 +2739,7 @@
   "text_share_link_copy_failed": "Kon de link niet kopiëren",
   "text_share_not_opened": "Nog niet geopend",
   "text_share_opened_time_ago": "Geopend {time}",
+  "text_share_prompt": "Wie moet dit hierna zien?",
   "text_share_send_failed": "Kon niet worden verzonden. Probeer het opnieuw.",
   "text_share_send_limit_reached": "Je hebt de limiet van vandaag van {limit} verzendingen bereikt. Morgen kun je weer versturen.",
   "text_share_sent_by_friend": "{name} stuurde",

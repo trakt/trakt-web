@@ -2739,6 +2739,7 @@
   "text_share_link_copy_failed": "Gagal menyalin tautan",
   "text_share_not_opened": "Belum dibuka",
   "text_share_opened_time_ago": "Dibuka {time}",
+  "text_share_prompt": "Siapa yang harus menonton ini selanjutnya?",
   "text_share_send_failed": "Gagal mengirim. Coba lagi.",
   "text_share_send_limit_reached": "Anda telah mencapai batas pengiriman hari ini sebanyak {limit}. Anda dapat mengirim lagi besok.",
   "text_share_sent_by_friend": "{name} mengirim",

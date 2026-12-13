@@ -2739,6 +2739,7 @@
   "text_share_link_copy_failed": "Nu s-a putut copia linkul",
   "text_share_not_opened": "Nedeschis încă",
   "text_share_opened_time_ago": "Deschis {time}",
+  "text_share_prompt": "Cine ar trebui să-l vadă mai departe?",
   "text_share_send_failed": "Nu s-a putut trimite. Încearcă din nou.",
   "text_share_send_limit_reached": "Ai atins limita de {limit} trimiteri pentru astăzi. Poți trimite mai multe mâine.",
   "text_share_sent_by_friend": "{name} a trimis",

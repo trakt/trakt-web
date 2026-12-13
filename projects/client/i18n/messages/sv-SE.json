@@ -2739,6 +2739,7 @@
   "text_share_link_copy_failed": "Kunde inte kopiera länken",
   "text_share_not_opened": "Inte öppnad än",
   "text_share_opened_time_ago": "Öppnad {time}",
+  "text_share_prompt": "Vem borde se den härnäst?",
   "text_share_send_failed": "Kunde inte skicka. Försök igen.",
   "text_share_send_limit_reached": "Du har nått dagens gräns på {limit} skickade. Du kan skicka fler imorgon.",
   "text_share_sent_by_friend": "{name} skickade",

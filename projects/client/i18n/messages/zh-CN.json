@@ -2739,6 +2739,7 @@
   "text_share_link_copy_failed": "无法复制链接",
   "text_share_not_opened": "尚未打开",
   "text_share_opened_time_ago": "已于 {time} 打开",
+  "text_share_prompt": "接下来推荐给谁看？",
   "text_share_send_failed": "无法发送。请重试。",
   "text_share_send_limit_reached": "你已达到今日 {limit} 次的发送上限。明天可以继续发送。",
   "text_share_sent_by_friend": "{name} 已发送",

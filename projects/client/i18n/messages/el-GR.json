@@ -2739,6 +2739,7 @@
   "text_share_link_copy_failed": "Δεν ήταν δυνατή η αντιγραφή του συνδέσμου",
   "text_share_not_opened": "Δεν έχει ανοιχτεί ακόμα",
   "text_share_opened_time_ago": "Ανοίχτηκε {time}",
+  "text_share_prompt": "Ποιος πρέπει να το δει μετά;",
   "text_share_send_failed": "Δεν ήταν δυνατή η αποστολή. Δοκιμάστε ξανά.",
   "text_share_send_limit_reached": "Φτάσατε το σημερινό όριο των {limit} αποστολών. Μπορείτε να στείλετε περισσότερα αύριο.",
   "text_share_sent_by_friend": "Στάλθηκε από {name}",
