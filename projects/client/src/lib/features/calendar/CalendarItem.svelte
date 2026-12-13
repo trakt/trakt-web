@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ShareButton from "$lib/components/buttons/share/ShareButton.svelte";
   import { EpisodeIntlProvider } from "$lib/components/episode/EpisodeIntlProvider";
   import EpisodeStatusTag from "$lib/components/episode/tags/EpisodeStatusTag.svelte";
   import AirDateTag from "$lib/components/media/tags/AirDateTag.svelte";
@@ -9,7 +10,9 @@
   import DropAction from "$lib/sections/media-actions/drop/DropAction.svelte";
   import { useIsDropped } from "$lib/sections/media-actions/drop/useIsDropped";
   import MarkAsWatchedAction from "$lib/sections/media-actions/mark-as-watched/MarkAsWatchedAction.svelte";
+  import { episodeMetaInfo } from "$lib/utils/intl/episodeMetaInfo.ts";
   import { hasAired } from "$lib/utils/media/hasAired";
+  import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
   import type { Snippet } from "svelte";
   import type { CalendarItem } from "./_internal/useCalendar";
   import CalendarMediaCard from "./CalendarMediaCard.svelte";
@@ -30,10 +33,6 @@
 
   const isDropped = $derived(
     "show" in item ? useIsDropped(item.show).isDropped : undefined,
-  );
-
-  const hasEpisodeActions = $derived(
-    hasAired(item) || !$isDropped || externalPopupActions,
   );
 </script>
 
@@ -64,6 +63,16 @@
             />
           {/if}
         </RenderFor>
+        <ShareButton
+          style="dropdown-item"
+          title={episodeMetaInfo(item, item.show.title)}
+          urlOverride={UrlBuilder.episode(
+            item.show.slug,
+            item.season,
+            item.number,
+          )}
+          source={{ id: `${source}-menu`, type: "episode" }}
+        />
       {/if}
     {/snippet}
 
@@ -72,7 +81,7 @@
       media={item.show}
       variant={variant === "default" ? "upcoming" : "calendar"}
       {source}
-      popupActions={hasEpisodeActions ? popupActions : undefined}
+      {popupActions}
     >
       {#snippet tag()}
         {#if variant === "summary"}

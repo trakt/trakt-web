@@ -166,7 +166,7 @@
   {#if externalPopupActions}
     {@render externalPopupActions()}
   {:else}
-    <DefaultMediaPopupActions {media} />
+    <DefaultMediaPopupActions {media} source={rest.source} />
   {/if}
 {/snippet}
 

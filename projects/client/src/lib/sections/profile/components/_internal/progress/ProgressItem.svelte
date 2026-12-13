@@ -1,7 +1,9 @@
 <script lang="ts">
+  import ShareButton from "$lib/components/buttons/share/ShareButton.svelte";
   import { EpisodeIntlProvider } from "$lib/components/episode/EpisodeIntlProvider.ts";
   import EpisodeRemainingTag from "$lib/components/episode/tags/EpisodeRemainingTag.svelte";
   import RenderFor from "$lib/guards/RenderFor.svelte";
+  import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
   import type { ProgressEntry } from "$lib/requests/models/ProgressEntry.ts";
   import MediaItem from "$lib/sections/lists/components/MediaItem.svelte";
   import type { ProgressListType } from "$lib/sections/profile/components/_internal/useProgressList.ts";
@@ -39,6 +41,12 @@
       type="show"
       title={entry.show.title}
       media={entry.show}
+    />
+    <ShareButton
+      style="dropdown-item"
+      title={entry.show.title}
+      urlOverride={UrlBuilder.media(entry.show.type, entry.show.slug)}
+      source={{ id: "progress-menu", type: entry.show.type }}
     />
     {#if !$isDropped}
       <DropAction

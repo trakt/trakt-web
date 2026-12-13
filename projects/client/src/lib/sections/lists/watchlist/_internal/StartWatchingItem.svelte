@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ShareButton from "$lib/components/buttons/share/ShareButton.svelte";
   import AirDateTag from "$lib/components/media/tags/AirDateTag.svelte";
   import CertificationTag from "$lib/components/media/tags/CertificationTag.svelte";
   import DurationTag from "$lib/components/media/tags/DurationTag.svelte";
@@ -12,6 +13,7 @@
   import type { Snippet } from "svelte";
   import { useLargeScreenCards } from "$lib/features/large-screen-cards/useLargeScreenCards.ts";
   import { resolveItemCardStyle } from "$lib/sections/lists/utils/resolveItemCardStyle.ts";
+  import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
   import MediaItem from "../../components/MediaItem.svelte";
   import UpNextSwipe from "../../progress/_internal/UpNextSwipe.svelte";
   import { mapToMarkAsWatchedTarget } from "./mapToMarkAsWatchedTarget";
@@ -78,6 +80,12 @@
     {...markAsWatchedTarget}
   />
   <WatchlistAction {...commonActionProps} type={entry.type} media={entry} />
+  <ShareButton
+    style="dropdown-item"
+    title={entry.title}
+    urlOverride={UrlBuilder.media(entry.type, entry.slug)}
+    source={{ id: "start-watching-menu", type: entry.type }}
+  />
 {/snippet}
 
 {#snippet metaTags(hasDuration: boolean, hasRecommendedBy: boolean)}

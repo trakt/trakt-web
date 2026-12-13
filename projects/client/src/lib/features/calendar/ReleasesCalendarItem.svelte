@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ShareButton from "$lib/components/buttons/share/ShareButton.svelte";
   import type { ReleasesCalendarEntry } from "$lib/requests/queries/calendars/releasesCalendarQuery";
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import type { ListTarget } from "$lib/models/ListTarget";
@@ -7,6 +8,8 @@
   import MarkAsWatchedAction from "$lib/sections/media-actions/mark-as-watched/MarkAsWatchedAction.svelte";
   import WatchlistAction from "$lib/sections/media-actions/watchlist/WatchlistAction.svelte";
   import { hasAired } from "$lib/utils/media/hasAired";
+  import { episodeMetaInfo } from "$lib/utils/intl/episodeMetaInfo.ts";
+  import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
   import CalendarItem from "./CalendarItem.svelte";
 
   type ReleasesCalendarItemProps = {
@@ -67,6 +70,21 @@
         })}
     />
   </RenderFor>
+  {#if "show" in item}
+    <ShareButton
+      style="dropdown-item"
+      title={episodeMetaInfo(item, item.show.title)}
+      urlOverride={UrlBuilder.episode(item.show.slug, item.season, item.number)}
+      source={{ id: "releases-menu", type: "episode" }}
+    />
+  {:else}
+    <ShareButton
+      style="dropdown-item"
+      title={item.title}
+      urlOverride={UrlBuilder.media(item.type, item.slug)}
+      source={{ id: "releases-menu", type: item.type }}
+    />
+  {/if}
 {/snippet}
 
 <CalendarItem

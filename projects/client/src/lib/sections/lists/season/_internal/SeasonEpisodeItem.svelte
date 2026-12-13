@@ -1,10 +1,9 @@
 <script lang="ts">
+  import ShareButton from "$lib/components/buttons/share/ShareButton.svelte";
   import DropdownItem from "$lib/components/dropdown/DropdownItem.svelte";
   import IconWrapper from "$lib/components/icons/IconWrapper.svelte";
   import TrackIcon from "$lib/components/icons/TrackIcon.svelte";
   import { useActionToast } from "$lib/features/action-toast/useActionToast.ts";
-  import { useAuth } from "$lib/features/auth/stores/useAuth";
-  import { useUser } from "$lib/features/auth/stores/useUser";
   import * as m from "$lib/features/i18n/messages.ts";
   import { useEpisodeSpoilerImage } from "$lib/features/spoilers/useEpisodeSpoilerImage.ts";
   import RenderFor from "$lib/guards/RenderFor.svelte";
@@ -24,6 +23,7 @@
   import { useMarkAsWatched } from "$lib/sections/media-actions/mark-as-watched/useMarkAsWatched";
   import { scrollActiveItemIntoView } from "$lib/utils/actions/scrollActiveItemIntoView";
   import { episodeMetaInfo } from "$lib/utils/intl/episodeMetaInfo";
+  import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
   import { onDestroy } from "svelte";
   import { time } from "$lib/utils/timing/time.ts";
   import { isUpcoming } from "$lib/utils/media/isUpcoming.ts";
@@ -90,13 +90,8 @@
     }),
   );
 
-  const { isAuthorized } = useAuth();
-  const { user } = useUser();
   const target = $derived<ListTarget>({ type: "episode", media: episode });
   const listMetaInfo = $derived(episodeMetaInfo(episode, show.title));
-  const hasPopupActions = $derived(
-    isActionable || ($isAuthorized && $user != null),
-  );
 
   const src = $derived(
     useEpisodeSpoilerImage({
@@ -187,6 +182,12 @@
         })}
     />
   </RenderFor>
+  <ShareButton
+    style="dropdown-item"
+    title={listMetaInfo}
+    urlOverride={UrlBuilder.episode(show.slug, episode.season, episode.number)}
+    source={{ id: `${source}-menu`, type: "episode" }}
+  />
 {/snippet}
 
 {#snippet episodeItem()}
@@ -194,7 +195,7 @@
     {episode}
     media={show}
     {style}
-    popupActions={hasPopupActions ? popupActions : undefined}
+    {popupActions}
     variant={isFuture ? "upcoming" : "default"}
     context="show"
     {source}
