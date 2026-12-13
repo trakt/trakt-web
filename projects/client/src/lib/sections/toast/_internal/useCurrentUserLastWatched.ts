@@ -22,10 +22,12 @@ function toLastWatchedMedia(
     ? {
         type: 'show' as const,
         media: activity.show,
+        watchedAt: activity.watchedAt,
       }
     : {
         type: 'movie' as const,
         media: activity.movie,
+        watchedAt: activity.watchedAt,
       };
 }
 

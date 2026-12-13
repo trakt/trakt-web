@@ -61,7 +61,7 @@
 {#if $isRateable}
   <NavbarStateSetter>
     {#snippet contextualActions()}
-      <SummaryRateNow {...target} />
+      <SummaryRateNow {...target} {title} slug={media.slug} />
     {/snippet}
   </NavbarStateSetter>
 {/if}

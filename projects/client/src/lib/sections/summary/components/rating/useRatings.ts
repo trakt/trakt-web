@@ -36,6 +36,7 @@ type RateableType = RatedMediaType;
 export type WatchlistStoreProps = {
   type: RateableType;
   id: number;
+  source?: string;
 };
 
 function toAddPayload(
@@ -73,7 +74,7 @@ function toPendingRatedEntry(
   return { id, rating, ratedAt: new Date(pending.queuedAt) };
 }
 
-export function useRatings({ type, id }: WatchlistStoreProps) {
+export function useRatings({ type, id, source }: WatchlistStoreProps) {
   const pendingRating = new BehaviorSubject<null | number>(null);
   const { ratings, favorites } = useUser();
   const { track } = useTrack(AnalyticsEvent.Rate);
@@ -176,6 +177,7 @@ export function useRatings({ type, id }: WatchlistStoreProps) {
         track({
           action: (await hasRating()) ? 'changed' : 'added',
           rating: newRating,
+          ...(source && { source }),
         });
 
         return await executeOrEnqueue({
@@ -232,7 +234,7 @@ export function useRatings({ type, id }: WatchlistStoreProps) {
     ratingSubject.next(null);
     pendingRating.next(0);
 
-    track({ action: 'removed' });
+    track({ action: 'removed', ...(source && { source }) });
 
     const outcome = await ratingRemove.mutate();
 

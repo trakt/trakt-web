@@ -61,6 +61,15 @@
 
     backdrop-filter: blur(var(--ni-16));
 
+    &:has(:global(.trakt-rate-now-container)) {
+      @include for-tablet-lg {
+        width: fit-content;
+      }
+      @include for-desktop {
+        width: fit-content;
+      }
+    }
+
     &:has(> :global([data-surface="own"])) {
       padding: 0;
       border: none;
