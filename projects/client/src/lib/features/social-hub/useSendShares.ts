@@ -12,6 +12,7 @@ import { toSendToast } from './_internal/toSendToast.ts';
 
 type SendSharesParams = {
   url: string;
+  source: string;
   friends: ReadonlyArray<UserProfile>;
 };
 
@@ -38,6 +39,7 @@ export function useSendShares() {
     notify(toSendToast({ outcome, friends: params.friends }));
     track(
       toSendTracking({
+        source: params.source,
         path: params.url,
         outcome,
         totalItems: params.friends.length,

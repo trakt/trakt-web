@@ -102,7 +102,11 @@ type DeleteAccountType = {
   action: 'start' | 'confirm' | 'complete' | 'fail';
   exportFirst?: 'yes' | 'no';
 };
-type ShareType = DrilldownType & { method?: ShareApp };
+type ShareType = DrilldownType & { method?: ShareApp | 'copy-link' };
+type SharePromptType = {
+  source: 'watchlist-prompt' | 'watched-prompt';
+  type: MediaType;
+};
 type CoverImageType = { type: ExtendedMediaType };
 type DiscoverType = SourceType & { mode: DiscoverMode };
 type RecommendedModeType = SourceType & { mode: RecommendedMode };
@@ -262,6 +266,8 @@ export type AnalyticsEventDataMap = {
   [AnalyticsEvent.SummaryDrilldown]: DrilldownType;
   [AnalyticsEvent.Search]: SearchType;
   [AnalyticsEvent.Share]: ShareType;
+  [AnalyticsEvent.ShareOpen]: DrilldownType;
+  [AnalyticsEvent.SharePrompt]: SharePromptType;
   [AnalyticsEvent.CopyWebhook]: { provider: 'plex' | 'jellyfin' };
   [AnalyticsEvent.ShareArrival]: {
     type: string;
@@ -430,6 +436,7 @@ export type AnalyticsEventDataMap = {
   [AnalyticsEvent.LivingPosterDrag]: never;
 
   [AnalyticsEvent.SocialSend]: {
+    source: string;
     type: string;
     outcome: 'sent' | 'partial' | 'rejected' | 'limit' | 'error';
     totalItems: number;

@@ -7,9 +7,10 @@
   import { useShareFriends } from "../useShareFriends";
   import FriendPicker from "./FriendPicker.svelte";
   import { MAX_FRIENDS_PER_SEND } from "./MAX_FRIENDS_PER_SEND";
+  import type { SendToFriendsProps } from "./SendToFriendsProps";
   import { toSendButtonLabel } from "./toSendButtonLabel";
 
-  const { path, onClose }: { path: string; onClose: () => void } = $props();
+  const { path, source, onClose }: SendToFriendsProps = $props();
 
   const { friends, isLoading } = useShareFriends();
   const { sendShares, isSending } = useSendShares();
@@ -30,7 +31,11 @@
   };
 
   const send = async () => {
-    const isSent = await sendShares({ url: path, friends: selected });
+    const isSent = await sendShares({
+      url: path,
+      source,
+      friends: selected,
+    });
     if (isSent) onClose();
   };
 </script>
