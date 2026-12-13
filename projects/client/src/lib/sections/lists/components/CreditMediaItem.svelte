@@ -1,4 +1,6 @@
 <script lang="ts">
+  import DropdownItem from "$lib/components/dropdown/DropdownItem.svelte";
+  import PlayIcon from "$lib/components/icons/PlayIcon.svelte";
   import EpisodeCountTag from "$lib/components/media/tags/EpisodeCountTag.svelte";
   import { TagIntlProvider } from "$lib/components/media/tags/TagIntlProvider";
   import Link from "$lib/components/link/Link.svelte";
@@ -9,6 +11,7 @@
   import { summaryDrawerNavigation } from "$lib/sections/summary/summaryDrawerNavigation.ts";
   import { toTranslatedJob } from "$lib/utils/formatting/string/toTranslatedJob";
   import DefaultMediaItem from "./DefaultMediaItem.svelte";
+  import DefaultMediaPopupActions from "./DefaultMediaPopupActions.svelte";
 
   const {
     mediaCredit,
@@ -36,6 +39,9 @@
 
   const media = $derived(mediaCredit.media);
   const episodesLink = $derived(buildPersonEpisodesDrawerLink(media.slug));
+  const hasEpisodes = $derived(
+    media.type === "show" && Boolean(mediaCredit.episodeCount),
+  );
   const { isSpoilerHidden } = $derived(
     useMediaSpoiler({ media, type: media.type }),
   );
@@ -48,8 +54,7 @@
         href={episodesLink.href}
         noscroll={episodesLink.noscroll}
         replacestate={episodesLink.replacestate}
-        color="inherit"
-        underline="hover"
+        color="accent"
       >
         <EpisodeCountTag
           i18n={TagIntlProvider}
@@ -60,6 +65,20 @@
   {/if}
 {/snippet}
 
+{#snippet popupActions()}
+  <DefaultMediaPopupActions {media} />
+  <DropdownItem
+    href={episodesLink.href}
+    noscroll={episodesLink.noscroll}
+    replacestate={episodesLink.replacestate}
+  >
+    {m.button_text_list_credited_episodes()}
+    {#snippet icon()}
+      <PlayIcon />
+    {/snippet}
+  </DropdownItem>
+{/snippet}
+
 <DefaultMediaItem
   type={media.type}
   {media}
@@ -68,6 +87,7 @@
   {mode}
   {style}
   lengthTag={media.type === "show" ? episodeCountTag : undefined}
+  popupActions={hasEpisodes ? popupActions : undefined}
   role={mediaCredit.type === "cast"
     ? toCharacter(mediaCredit.character)
     : toJob(mediaCredit.job)}

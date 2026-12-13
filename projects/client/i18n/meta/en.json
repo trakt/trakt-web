@@ -14941,6 +14941,10 @@
       "default": "Make a mixtape",
       "description": "Accessible name of the Mixtape pill in the Discover header that opens the Mixtape page. Mixtape is a feature name: keep it as Mixtape, or use the common local spelling (e.g. ミックステープ), and use the same form in every Mixtape string."
     },
+    "button_text_list_credited_episodes": {
+      "default": "List episodes",
+      "description": "Item in the menu of a show on a person's page that opens the list of episodes of that show the person is credited on."
+    },
     "button_text_start_mixtape_with_this": {
       "default": "Start a mixtape with this",
       "description": "Item in a poster's menu that opens Mixtape with that title already picked. Mixtape is a feature name: keep it as Mixtape, or use the common local spelling (e.g. ミックステープ), and use the same form in every Mixtape string."
