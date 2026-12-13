@@ -19,4 +19,5 @@ export enum SummaryDrawers {
   Awards = 'awards',
   MovieLore = 'movie-lore',
   ShowLore = 'show-lore',
+  PersonEpisodes = 'person-episodes',
 }
