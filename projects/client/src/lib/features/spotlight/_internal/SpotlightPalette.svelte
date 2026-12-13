@@ -15,6 +15,7 @@
   import type { MediaResult } from "$lib/requests/queries/search/searchMediaQuery";
   import DefaultMediaItem from "$lib/sections/lists/components/DefaultMediaItem.svelte";
   import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
+  import { getModifierKeyLabel } from "$lib/utils/devices/getModifierKeyLabel";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import type { SpotlightAction } from "../models/SpotlightAction.ts";
   import type { Snippet } from "svelte";
@@ -41,6 +42,8 @@
   let query = $state("");
   let selectedIndex = $state(0);
   let scrollElement = $state<HTMLElement | null>(null);
+
+  const modifierKey = getModifierKeyLabel(globalThis.navigator?.platform);
 
   const isDesktop = useMedia(WellKnownMediaQuery.desktop);
   const isTabletLarge = useMedia(WellKnownMediaQuery.tabletLarge);
@@ -141,6 +144,10 @@
     action.run();
   }
 
+  function openSearchPage() {
+    navigateTo(UrlBuilder.search({ mode: "media", query: trimmedQuery }));
+  }
+
   function moveSelection(delta: number) {
     if (items.length === 0) return;
 
@@ -160,6 +167,10 @@
         return;
       case "Enter":
         event.preventDefault();
+        if ((event.metaKey || event.ctrlKey) && hasQuery) {
+          openSearchPage();
+          return;
+        }
         items.at(activeIndex)?.();
         return;
     }
@@ -333,6 +344,12 @@
       <kbd data-key="return">↵</kbd>
       {m.spotlight_hint_select()}
     </span>
+    {#if hasQuery}
+      <span class="spotlight-hint">
+        <kbd>{modifierKey}</kbd><kbd data-key="return">↵</kbd>
+        {m.spotlight_hint_all_results()}
+      </span>
+    {/if}
     <span class="spotlight-hint">
       <kbd>esc</kbd>
       {m.spotlight_hint_dismiss()}

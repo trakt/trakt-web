@@ -43,7 +43,7 @@
         .filter(({ value }) => value === "people" || value === "lists")
         .map((option) => ({
           ...option,
-          href: `${UrlBuilder.search()}${buildParamString({ m: option.value })}`,
+          href: UrlBuilder.search({ mode: option.value }),
         })),
     ];
   });
