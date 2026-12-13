@@ -8,6 +8,7 @@ vi.mock('$app/state', () => ({
     route: {
       id: null,
     },
+    state: {},
   },
   navigating: {
     type: null,
