@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ShareButton from "$lib/components/buttons/share/ShareButton.svelte";
   import CardFooter from "$lib/components/card/CardFooter.svelte";
   import Link from "$lib/components/link/Link.svelte";
 
@@ -61,6 +62,12 @@
       title={media.title}
       type={media.type}
       {media}
+    />
+    <ShareButton
+      style="dropdown-item"
+      title={media.title}
+      urlOverride={UrlBuilder.media(media.type, media.slug)}
+      source={{ id: `${source}-menu`, type: media.type }}
     />
   {/if}
 {/snippet}

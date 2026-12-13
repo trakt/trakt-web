@@ -36,7 +36,7 @@
         <SparkleIcon />
       {/snippet}
     </DropdownItem>
-    <DefaultMediaPopupActions {media} />
+    <DefaultMediaPopupActions {media} source="recommended" />
     <HideRecommendationAction {media} />
   {/snippet}
 </DefaultMediaItem>
