@@ -5,6 +5,8 @@
   import PlayIcon from "$lib/components/icons/PlayIcon.svelte";
   import TabView from "$lib/components/tabs/TabView.svelte";
   import Tooltip from "$lib/components/tooltip/Tooltip.svelte";
+  import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
+  import { useTrack } from "$lib/features/analytics/useTrack.ts";
   import * as m from "$lib/features/i18n/messages.ts";
   import Spoiler from "$lib/features/spoilers/components/Spoiler.svelte";
   import { useMediaSpoiler } from "$lib/features/spoilers/useMediaSpoiler.ts";
@@ -26,10 +28,11 @@
   import { episodeNumberLabel } from "$lib/utils/intl/episodeNumberLabel.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
   import { writable } from "$lib/utils/store/WritableSubject.ts";
-  import { onMount } from "svelte";
+  import { onMount, untrack } from "svelte";
   import { fade } from "svelte/transition";
   import EpisodeInfoHeader from "./_internal/EpisodeInfoHeader.svelte";
   import EpisodeReviewsTabSkeleton from "./_internal/EpisodeReviewsTabSkeleton.svelte";
+  import type { EpisodeTab } from "./models/EpisodeTab.ts";
   import { useEpisodeAired } from "./_internal/useEpisodeAired.ts";
   import { useEpisodePeople } from "./_internal/useEpisodePeople.ts";
   import { useEpisodeStreamOn } from "./_internal/useEpisodeStreamOn.ts";
@@ -50,11 +53,32 @@
   } = $props();
 
   let isOpen = $state(false);
-  let activeTab = $state("info");
+  let activeTab = $state<EpisodeTab>("info");
+
+  const { track: trackTab } = useTrack(AnalyticsEvent.EpisodeTab);
+  const { track: trackSwitch } = useTrack(AnalyticsEvent.EpisodeSwitch);
+
+  const toTab = (value: string): EpisodeTab =>
+    value === "reviews" || value === "episodes" ? value : "info";
+
+  const selectTab = (value: string) => {
+    const tab = toTab(value);
+    if (tab === activeTab) return;
+    activeTab = tab;
+    trackTab({ tab });
+  };
 
   type StackedDrawer = "ratings" | "social" | "history" | "where-to-watch";
 
   const episodeKey = $derived(`${season}-${episode}`);
+
+  let shownEpisodeKey = untrack(() => episodeKey);
+
+  $effect(() => {
+    if (episodeKey === shownEpisodeKey) return;
+    shownEpisodeKey = episodeKey;
+    trackSwitch();
+  });
 
   let opened = $state<{ key: string; drawer: StackedDrawer }>();
   const openDrawer = $derived(
@@ -271,7 +295,7 @@
 
       <TabView
         value={activeTab}
-        onChange={(value) => (activeTab = value)}
+        onChange={selectTab}
         tabs={[
           {
             value: "info",
