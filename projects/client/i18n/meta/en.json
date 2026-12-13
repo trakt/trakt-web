@@ -11000,6 +11000,10 @@
       "default": "Give it a grade.",
       "description": "Grade-style rating prompt rotated in the Rate Now toast."
     },
+    "text_share_prompt": {
+      "default": "Who should see it next?",
+      "description": "Line in the Rate Now toast after someone rates or reacts to a title, inviting them to share it."
+    },
     "text_plex_tv_library_description": {
       "default": "Enable Trakt Plex Sync to access your Plex server media library.",
       "description": "Description shown when a user has no Plex libraries connected. This should be a short sentence."

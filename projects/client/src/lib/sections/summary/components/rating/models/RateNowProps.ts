@@ -26,5 +26,6 @@ export type RateNowProps = (
   | RateableSeason
   | RateableMedia
 ) & {
+  source?: string;
   onclick?: () => void;
 };
