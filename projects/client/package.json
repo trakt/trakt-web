@@ -75,7 +75,7 @@
     "vitest": "4.1.12"
   },
   "dependencies": {
-    "@inlang/paraglide-js": "2.29.3",
+    "@inlang/paraglide-js": "3.5.1",
     "@libn/fuzzy": "npm:@jsr/libn__fuzzy@0.4.0",
     "@sentry/sveltekit": "10.78.0",
     "@svelte-put/shortcut": "4.2.1",
