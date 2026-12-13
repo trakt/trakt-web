@@ -25,6 +25,7 @@ import type { SearchMode } from '$lib/requests/queries/search/models/SearchMode.
 import type { CtaType } from '$lib/sections/lists/components/cta/models/Cta.ts';
 import type { DiscoverMode } from '../../filters/models/DiscoverMode.ts';
 import type { FilterMode } from '../../filters/models/FilterMode.ts';
+import type { EpisodeTab } from '$lib/sections/summary/components/episode-drawer/models/EpisodeTab.ts';
 import type { InsightsOpenSource } from '$lib/sections/summary/components/sentiment/models/InsightsOpenSource.ts';
 import type { InsightsTab } from '$lib/sections/summary/components/sentiment/models/InsightsTab.ts';
 import type { TodayCloseReason } from '$lib/sections/today/models/TodayCloseReason.ts';
@@ -222,6 +223,7 @@ type MixtapeResultType = {
 
 type InsightsOpenType = { source: InsightsOpenSource; tab: InsightsTab };
 type InsightsTabType = { tab: InsightsTab };
+type EpisodeTabType = { tab: EpisodeTab };
 type RecapTabType = { tab: 'recap' | 'story' };
 type MovieLoreTabType = { tab: 'setup' | 'lore' };
 type BrandingDownloadType = {
@@ -374,6 +376,9 @@ export type AnalyticsEventDataMap = {
 
   [AnalyticsEvent.InsightsOpen]: InsightsOpenType;
   [AnalyticsEvent.InsightsTab]: InsightsTabType;
+
+  [AnalyticsEvent.EpisodeTab]: EpisodeTabType;
+  [AnalyticsEvent.EpisodeSwitch]: never;
 
   [AnalyticsEvent.MonthReviewView]: ReviewViewType;
   [AnalyticsEvent.YearReviewView]: ReviewViewType;

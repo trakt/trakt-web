@@ -24,11 +24,10 @@ and sent by `_internal/createHalEngine.ts`.
 
 ## HAL allowlist (blocking)
 
-- HAL rejects a whole batch if any event name in it isn't on its server-side
-  allowlist. `isKnownAnalyticsEvent` only checks names against the local
-  `AnalyticsEvent` list, so it can't catch this. **Get the name added to HAL
-  before the event ships**, or each batch containing it loses up to 49
-  neighbouring events.
+- HAL skips an event whose name isn't on its server-side allowlist.
+  `isKnownAnalyticsEvent` only checks names against the local `AnalyticsEvent`
+  list, so it can't catch this. **Get the name added to HAL before the event
+  ships**, or every one of those events is lost until it is.
 - Numeric fields only become queryable numbers if they're in `METRIC_KEYS`
   (`_internal/splitEventPayload.ts`) **and** in HAL's allowlist. Any other field
   is stored as a string.
