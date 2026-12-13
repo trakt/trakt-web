@@ -51,6 +51,10 @@
       "default": "Open",
       "description": "Spotlight keyboard hint label for opening the highlighted result."
     },
+    "spotlight_hint_all_results": {
+      "default": "All results",
+      "description": "Spotlight keyboard hint label for opening the search page with every result for the typed query."
+    },
     "spotlight_hint_dismiss": {
       "default": "Close",
       "description": "Spotlight keyboard hint label for dismissing the dialog."

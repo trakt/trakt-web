@@ -174,6 +174,18 @@ describe('util: UrlBuilder', () => {
     });
   });
 
+  describe('search', () => {
+    it('should build the plain search url without params', () => {
+      expect(UrlBuilder.search()).to.equal('/search');
+    });
+
+    it('should add the mode and query', () => {
+      expect(UrlBuilder.search({ mode: 'media', query: 'the bear' })).to.equal(
+        '/search?m=media&q=the+bear',
+      );
+    });
+  });
+
   describe('settings', () => {
     it('should drop a null service from the streaming service params', () => {
       expect(

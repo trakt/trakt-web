@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { isApplePlatform } from "$lib/utils/devices/isApplePlatform";
+  import { getModifierKeyLabel } from "$lib/utils/devices/getModifierKeyLabel";
   import { onMount } from "svelte";
 
   // Platform is only known in the browser; render nothing until mounted so
@@ -7,7 +7,7 @@
   let modifier = $state<string | null>(null);
 
   onMount(() => {
-    modifier = isApplePlatform(navigator.platform) ? "⌘" : "Ctrl";
+    modifier = getModifierKeyLabel(navigator.platform);
   });
 </script>
 

@@ -4,6 +4,7 @@ import type { VipUpsellSource } from '$lib/features/upsell/models/VipUpsellSourc
 import type { VipPlanDuration } from '$lib/requests/models/VipPlanDuration.ts';
 import type { MediaType } from '$lib/requests/models/MediaType.ts';
 import type { SearchParams } from '$lib/requests/models/SearchParams.ts';
+import type { SearchMode } from '$lib/requests/queries/search/models/SearchMode.ts';
 import type { PersonalListType } from '$lib/sections/lists/user/models/PersonalListType.ts';
 import type { DiscoverMode } from '../../features/filters/models/DiscoverMode.ts';
 import type { CrewPositions } from '../../requests/models/CrewPosition.ts';
@@ -13,6 +14,11 @@ import { buildParamString } from './buildParamString.ts';
 
 type TypeParams = {
   type: ExtendedMediaType | 'media';
+};
+
+type SearchPageParams = {
+  mode?: SearchMode;
+  query?: string;
 };
 
 type WellKnownQueryParams = {
@@ -190,7 +196,8 @@ export const UrlBuilder = {
         return UrlBuilder.movie(id);
     }
   },
-  search: () => '/search',
+  search: ({ mode, query }: SearchPageParams = {}) =>
+    `/search${buildParamString({ m: mode, q: query })}`,
   calendar: () => '/calendar',
   show: (id: string, params: Record<string, string | number> = {}) =>
     `/shows/${id}${buildParamString(params)}`,
