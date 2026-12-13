@@ -18,7 +18,6 @@
   "action_toast_action_failed": "Αυτό δεν λειτούργησε. Παρακαλώ δοκιμάστε ξανά.",
   "action_toast_action_view_lists": "Προβολή",
   "action_toast_action_view_smart_list": "Προβολή λίστας",
-  "action_toast_added_to_watchlist": "Το <b>{title}</b> προστέθηκε στη λίστα παρακολούθησής σας",
   "action_toast_added_to_watchlist_generic": "Προστέθηκε στη λίστα παρακολούθησής σας",
   "action_toast_cleanup_removed": "Αφαιρέθηκε το <b>{title}</b>",
   "action_toast_cleanup_removed_count_one": "Αφαιρέθηκε {count} τίτλος",

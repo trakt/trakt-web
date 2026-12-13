@@ -18,7 +18,6 @@
   "action_toast_action_failed": "Dat is mislukt. Probeer het opnieuw.",
   "action_toast_action_view_lists": "Bekijken",
   "action_toast_action_view_smart_list": "Bekijk lijst",
-  "action_toast_added_to_watchlist": "<b>{title}</b> is toegevoegd aan je kijklijst",
   "action_toast_added_to_watchlist_generic": "Toegevoegd aan je kijklijst",
   "action_toast_cleanup_removed": "<b>{title}</b> verwijderd",
   "action_toast_cleanup_removed_count_one": "{count} titel verwijderd",

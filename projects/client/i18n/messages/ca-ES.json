@@ -18,7 +18,6 @@
   "action_toast_action_failed": "No ha funcionat. Torna-ho a provar.",
   "action_toast_action_view_lists": "Mostra",
   "action_toast_action_view_smart_list": "Mostra la llista",
-  "action_toast_added_to_watchlist": "<b>{title}</b> s'ha afegit a la teva llista de seguiment",
   "action_toast_added_to_watchlist_generic": "Afegit a la teva llista de seguiment",
   "action_toast_cleanup_removed": "S'ha eliminat <b>{title}</b>",
   "action_toast_cleanup_removed_count_one": "S'ha eliminat {count} títol",

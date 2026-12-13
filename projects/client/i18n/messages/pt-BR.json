@@ -18,7 +18,6 @@
   "action_toast_action_failed": "Isso não funcionou. Por favor, tente novamente.",
   "action_toast_action_view_lists": "Ver",
   "action_toast_action_view_smart_list": "Ver lista",
-  "action_toast_added_to_watchlist": "<b>{title}</b> foi adicionado à sua lista para assistir",
   "action_toast_added_to_watchlist_generic": "Adicionado à sua lista para assistir",
   "action_toast_cleanup_removed": "Removido <b>{title}</b>",
   "action_toast_cleanup_removed_count_one": "Removido {count} título",

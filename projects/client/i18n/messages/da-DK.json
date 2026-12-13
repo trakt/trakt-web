@@ -18,7 +18,6 @@
   "action_toast_action_failed": "Det virkede ikke. Prøv venligst igen.",
   "action_toast_action_view_lists": "Vis",
   "action_toast_action_view_smart_list": "Se liste",
-  "action_toast_added_to_watchlist": "<b>{title}</b> blev føjet til din huskeliste",
   "action_toast_added_to_watchlist_generic": "Føjet til din huskeliste",
   "action_toast_cleanup_removed": "Fjernede <b>{title}</b>",
   "action_toast_cleanup_removed_count_one": "Fjernede {count} titel",

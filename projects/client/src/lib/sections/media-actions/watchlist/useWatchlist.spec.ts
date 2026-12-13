@@ -224,6 +224,31 @@ describe('useWatchlist', () => {
       );
     });
 
+    it('should pass the added title so the toast can offer to share it', async () => {
+      const { addToWatchlist } = await renderStore(() =>
+        useWatchlist({ type: 'movie', media: MovieMatrixMappedMock }),
+      );
+
+      await addToWatchlist();
+
+      expect(lastActionToast(notify)?.watchlisted).toEqual(
+        MovieMatrixMappedMock,
+      );
+    });
+
+    it('should keep the plain toast when several titles are added', async () => {
+      const { addToWatchlist } = await renderStore(() =>
+        useWatchlist({
+          type: 'movie',
+          media: [MovieMatrixMappedMock, { id: 2 }],
+        }),
+      );
+
+      await addToWatchlist();
+
+      expect(lastActionToast(notify)?.watchlisted).toBeUndefined();
+    });
+
     it('should NOT raise an action toast when the addition is queued offline', async () => {
       server.use(
         http.post('http://localhost/sync/watchlist', () =>

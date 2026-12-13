@@ -18,7 +18,6 @@
   "action_toast_action_failed": "操作失败。请再试一次。",
   "action_toast_action_view_lists": "查看",
   "action_toast_action_view_smart_list": "查看列表",
-  "action_toast_added_to_watchlist": "<b>{title}</b> 已添加到你的待看列表",
   "action_toast_added_to_watchlist_generic": "已添加到你的待看列表",
   "action_toast_cleanup_removed": "已移除 <b>{title}</b>",
   "action_toast_cleanup_removed_count_one": "已移除 {count} 项",

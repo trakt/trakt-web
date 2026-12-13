@@ -18,7 +18,6 @@
   "action_toast_action_failed": "Не вдалося. Будь ласка, спробуйте ще раз.",
   "action_toast_action_view_lists": "Переглянути",
   "action_toast_action_view_smart_list": "Переглянути список",
-  "action_toast_added_to_watchlist": "<b>{title}</b> додано до вашого Списку перегляду",
   "action_toast_added_to_watchlist_generic": "Додано до вашого Списку перегляду",
   "action_toast_cleanup_removed": "Видалено <b>{title}</b>",
   "action_toast_cleanup_removed_count_one": "Видалено {count} назву",

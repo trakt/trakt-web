@@ -18,7 +18,6 @@
   "action_toast_action_failed": "Det fungerade inte. Försök igen.",
   "action_toast_action_view_lists": "Visa",
   "action_toast_action_view_smart_list": "Visa lista",
-  "action_toast_added_to_watchlist": "<b>{title}</b> lades till i din bevakningslista",
   "action_toast_added_to_watchlist_generic": "Lades till i din bevakningslista",
   "action_toast_cleanup_removed": "Tog bort <b>{title}</b>",
   "action_toast_cleanup_removed_count_one": "Tog bort {count} titel",

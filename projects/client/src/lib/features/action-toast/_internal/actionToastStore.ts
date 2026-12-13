@@ -5,6 +5,7 @@ function createActionToastStore() {
   const current = new BehaviorSubject<ActionToast | null>(null);
 
   return {
+    current: current.asObservable(),
     subscribe: current.subscribe.bind(current),
 
     notify: (toast: Omit<ActionToast, 'id'>) => {

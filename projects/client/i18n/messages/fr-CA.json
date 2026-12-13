@@ -18,7 +18,6 @@
   "action_toast_action_failed": "Cette action a échoué. Veuillez réessayer.",
   "action_toast_action_view_lists": "Afficher",
   "action_toast_action_view_smart_list": "Voir la liste",
-  "action_toast_added_to_watchlist": "<b>{title}</b> a été ajouté à votre liste de suivi",
   "action_toast_added_to_watchlist_generic": "Ajouté à votre liste de suivi",
   "action_toast_cleanup_removed": "<b>{title}</b> retiré",
   "action_toast_cleanup_removed_count_one": "{count} titre retiré",

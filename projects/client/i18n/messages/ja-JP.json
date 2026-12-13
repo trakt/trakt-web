@@ -18,7 +18,6 @@
   "action_toast_action_failed": "失敗しました。もう一度お試しください。",
   "action_toast_action_view_lists": "表示",
   "action_toast_action_view_smart_list": "リストを表示",
-  "action_toast_added_to_watchlist": "<b>{title}</b> がウォッチリストに追加されました",
   "action_toast_added_to_watchlist_generic": "ウォッチリストに追加されました",
   "action_toast_cleanup_removed": "<b>{title}</b>を削除しました",
   "action_toast_cleanup_removed_count_one": "{count}件のタイトルを削除しました",

@@ -14,6 +14,7 @@ import { InvalidateAction } from '$lib/requests/models/InvalidateAction.ts';
 import type { MediaEntry } from '$lib/requests/models/MediaEntry.ts';
 import { manageListsDrawerStore } from '$lib/sections/components/lists-drawer/manageListsDrawerStore.ts';
 import { toBulkPayload } from '$lib/sections/media-actions/_internal/toBulkPayload.ts';
+import { SHARE_PROMPT_DURATION } from '$lib/features/toast/constants/index.ts';
 import { withPendingIntent } from '$lib/sections/media-actions/_internal/withPendingIntent.ts';
 import { useIsWatchlisted } from '$lib/stores/useIsWatchlisted.ts';
 import { anyTrue } from '$lib/utils/store/anyTrue.ts';
@@ -105,9 +106,9 @@ export function useWatchlist(props: UseWatchlistProps) {
     }
 
     notify({
-      message: singleEntry
-        ? m.action_toast_added_to_watchlist({ title: singleEntry.title })
-        : m.action_toast_added_to_watchlist_generic(),
+      message: m.action_toast_added_to_watchlist_generic(),
+      watchlisted: singleEntry,
+      durationMs: singleEntry ? SHARE_PROMPT_DURATION : undefined,
       action: singleEntry
         ? {
             text: m.action_toast_action_change_list(),

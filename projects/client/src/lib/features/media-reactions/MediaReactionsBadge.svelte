@@ -29,6 +29,7 @@
     slug,
     id,
     variant = "default",
+    source,
     onReact,
     onOpenChange,
   }: MediaReactionsBadgeProps = $props();
@@ -56,8 +57,8 @@
       $held
         .filter((entry) => entry.reaction === reaction)
         .map((entry) => entry.id),
-    react: (reaction) => react({ type, slug, reaction }),
-    remove: (ids) => remove({ type, slug, ids }),
+    react: (reaction) => react({ type, slug, reaction, source }),
+    remove: (ids) => remove({ type, slug, ids, source }),
     limit: MAX_MEDIA_REACTIONS,
   });
 
@@ -121,7 +122,7 @@
   {#snippet trigger()}
     <span
       class="trakt-media-reactions-badge"
-      class:is-bare={!hasRoom && chosen.length === 0}
+      class:is-bare={isCompact || (!hasRoom && chosen.length === 0)}
     >
       <span class="badge-mine">
         {#if current}
