@@ -2,11 +2,12 @@
   import { getYirVoice } from "../voice/getYirVoice";
   import { getLocale, languageTag } from "$lib/features/i18n";
   import * as m from "$lib/features/i18n/messages";
+  import type { YirPersonaId } from "$lib/requests/models/YirPersonaId";
   import type { YirPersonaResult } from "$lib/requests/models/YirPersonaResult";
   import { formatNumber } from "$lib/utils/format/formatNumber";
   import { toHumanDateRange } from "$lib/utils/formatting/date/toHumanDateRange";
   import { toHumanMonth } from "$lib/utils/formatting/date/toHumanMonth";
-  import { personaAccent } from "../persona/personaAccent";
+  import { personaAccentOn } from "../persona/personaAccentOn";
   import { personaCopy } from "../persona/personaCopy";
   import { personaStandings } from "../persona/personaStandings";
   import { streakRange } from "../persona/streakRange";
@@ -16,6 +17,8 @@
   const STANDINGS_LIMIT = 3;
 
   const voice = getYirVoice();
+
+  const SHAPE_CONTRAST = 3;
 
   type Standing = ReturnType<typeof personaStandings>[number];
 
@@ -40,6 +43,13 @@
     result: YirPersonaResult;
     year: number;
   } = $props();
+
+  const accentOf = (persona: YirPersonaId) =>
+    personaAccentOn({
+      id: persona,
+      on: result.persona,
+      minContrast: SHAPE_CONTRAST,
+    });
 
   const standings = $derived(
     personaStandings({ result, limit: STANDINGS_LIMIT }),
@@ -107,7 +117,7 @@
         {@const won = monthsWon(entry)}
         <li
           class:is-persona={entry.standing === "persona"}
-          style:--dot={personaAccent(entry.id)}
+          style:--dot={accentOf(entry.id)}
           style:--d="calc(var(--yir-beat) * {position} * 0.7)"
           data-reveal
         >
@@ -146,7 +156,7 @@
       </span>
       <ol>
         {#each result.monthly as entry (entry.month)}
-          <li style:--dot={personaAccent(entry.persona)}>
+          <li style:--dot={accentOf(entry.persona)}>
             <i class="yir-persona-dot"></i>
             <span class="yir-persona-month">
               {toHumanMonth(
