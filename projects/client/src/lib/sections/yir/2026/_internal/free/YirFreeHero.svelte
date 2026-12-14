@@ -1,7 +1,10 @@
 <script lang="ts">
   import CircularLogo from "$lib/components/icons/CircularLogo.svelte";
+  import Link from "$lib/components/link/Link.svelte";
+  import { useVipUpsell } from "$lib/features/upsell/useVipUpsell.ts";
   import * as m from "$lib/features/i18n/messages";
   import { formatNumber } from "$lib/utils/format/formatNumber";
+  import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import { onMount } from "svelte";
   import { yirBeats } from "../persona/yirBeats";
   import YirCountUp from "../scenes/YirCountUp.svelte";
@@ -11,6 +14,8 @@
 
   const { watched, name, avatarUrl, joinedAt, year }: YirFreeHeroProps =
     $props();
+
+  const { trackClick } = useVipUpsell(() => "yir");
 
   let isMounted = $state(false);
   onMount(() => {
@@ -56,6 +61,18 @@
           {/each}
         </div>
       {/if}
+      <div class="yir-free-hero-unlock">
+        <Link
+          href={UrlBuilder.vip("yir")}
+          color="inherit"
+          underline="none"
+          onclick={trackClick}
+        >
+          <span class="yir-free-hero-unlock-stamp">
+            {m.yir_free_unlock_persona()}
+          </span>
+        </Link>
+      </div>
       <div class="yir-free-hero-stub">
         <div class="yir-free-hero-stub-text">
           <span class="yir-free-hero-year">{year}</span>
@@ -203,6 +220,42 @@
     :global(svg) {
       width: var(--ni-20);
       height: var(--ni-20);
+    }
+  }
+
+  .yir-free-hero-unlock {
+    display: flex;
+    justify-content: center;
+  }
+
+  .yir-free-hero-unlock-stamp {
+    display: inline-block;
+    padding: var(--ni-6) var(--ni-12);
+    box-sizing: border-box;
+
+    font-family: var(--yir-font-mono);
+    font-size: var(--font-size-tag);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--color-yir-accent);
+
+    border: var(--ni-1) solid
+      color-mix(in srgb, var(--color-yir-accent) 45%, transparent);
+    border-radius: var(--border-radius-m);
+    background: color-mix(in srgb, var(--color-yir-accent) 8%, transparent);
+
+    transition: background-color var(--transition-increment) ease-in-out;
+
+    @include for-mouse {
+      &:hover {
+        background: color-mix(
+          in srgb,
+          var(--color-yir-accent) 16%,
+          transparent
+        );
+      }
     }
   }
 

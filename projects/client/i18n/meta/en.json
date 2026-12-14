@@ -7576,6 +7576,10 @@
       "default": "Member since {year}",
       "description": "Line on the hero card of the free Year in Review, built from the member's own history. {year} is the year the member joined."
     },
+    "yir_free_unlock_persona": {
+      "default": "Reveal the real one with VIP",
+      "description": "Link on the hero card of the free Year in Review, under the placeholder persona, that leads to the VIP upgrade page. \"The real one\" is the member's actual Year in Review persona."
+    },
     "yir_free_months_kicker": {
       "default": "Month by month",
       "description": "Section kicker for plays per month in the free Year in Review, built from the member's own history."
