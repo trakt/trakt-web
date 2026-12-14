@@ -1,12 +1,14 @@
 <script lang="ts">
+  import { page } from "$app/state";
+  import ShareButton from "$lib/components/buttons/share/ShareButton.svelte";
   import type { MediaEntry } from "$lib/requests/models/MediaEntry";
   import { manageListsDrawerStore } from "$lib/sections/components/lists-drawer/manageListsDrawerStore";
   import TrackAction from "$lib/sections/media-actions/mark-as-watched/TrackAction.svelte";
   import SummaryActionsBar from "$lib/sections/summary/components/_internal/SummaryActionsBar.svelte";
   import BookmarkAction from "$lib/sections/summary/components/_internal/BookmarkAction.svelte";
   import MediaPopupActions from "./MediaPopupActions.svelte";
+  import { openGraphUrlBuilder } from "$lib/sections/layout/_internal/openGraphUrlBuilder";
   import type { Snippet } from "svelte";
-  import TrailerButton from "$lib/sections/summary/components/_internal/TrailerButton.svelte";
 
   const {
     media,
@@ -19,6 +21,14 @@
     type: media.type,
     media,
   });
+
+  const image = $derived(
+    openGraphUrlBuilder({
+      url: page.url,
+      type: media.type,
+      slug: page.params.slug ?? media.slug,
+    }),
+  );
 </script>
 
 {#snippet popupActions()}
@@ -37,15 +47,15 @@
   <TrackAction {...targetProps} />
   <span class="trakt-media-actions-start">
     <BookmarkAction {media} />
-    <span class="trakt-media-actions-trailer">
-      <TrailerButton slug={media.slug} trailer={media.trailer} style="action" />
+    <span class="trakt-media-actions-share">
+      <ShareButton {title} {image} source={{ id: "media", type: media.type }} />
     </span>
   </span>
 </SummaryActionsBar>
 
 <style>
   .trakt-media-actions-start,
-  .trakt-media-actions-trailer {
+  .trakt-media-actions-share {
     display: contents;
   }
 </style>

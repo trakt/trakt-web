@@ -491,7 +491,7 @@
 
   <div class="masthead-content">
     <!--
-      Phones and tablets have no top bar of their own: back and share ride
+      Phones and tablets have no top bar of their own: back and the trailer ride
       the band above the poster, the way the live page carries them.
     -->
     <div class="masthead-topbar">
@@ -1995,7 +1995,7 @@
       /* Half the row gap: the separators sat in more air than the marks. */
       --action-row-gap: calc(var(--gap-m) / 2);
       /*
-        How far the bar runs past mark as watched: bookmark, trailer and menu,
+        How far the bar runs past mark as watched: bookmark, share and menu,
         each a 40px action button behind the bar's own gap. The bar lends that
         run to the column after it, so its own column is the pill and its
         insets - and the pill, not the bar, lands on the page's centre line.
@@ -2091,7 +2091,7 @@
         Below desktop the row is one instrument: a 60px pill with mark as
         watched dead centre. The outer columns are equal, so the centre stays
         on the page's centre line whatever each side holds - bookmark (and
-        trailer) one side, menu (and where to watch) the other. How you felt,
+        share) one side, menu (and where to watch) the other. How you felt,
         what you scored it and the heart leave for the rate row.
 
         The bar steps out of the layout (display: contents) so its pieces sit
@@ -2192,7 +2192,7 @@
         }
       }
 
-      /* Tablet: bookmark and trailer sit beside watched, not at the far end. */
+      /* Tablet: bookmark and share sit beside watched, not at the far end. */
       @include for-tablet-lg {
         --watched-width: calc(var(--ni-120) + var(--ni-20));
 
@@ -2202,7 +2202,7 @@
       }
 
       /*
-        Phone: the pill runs gutter to gutter. Bookmark and trailer spread
+        Phone: the pill runs gutter to gutter. Bookmark and share spread
         evenly through the left third, the answer and the menu through the
         right. Watched gives up width before anything overflows.
       */
@@ -2249,7 +2249,7 @@
       /*
         Phone: no divider and no chevron. The answer is one more mark in the
         bar, ahead of the menu, so the right third mirrors the left
-        (bookmark, trailer | answer, menu). A long wordmark narrows with the
+        (bookmark, share | answer, menu). A long wordmark narrows with the
         screen before the pill would.
       */
       @include for-tablet-sm-and-below {
@@ -2338,7 +2338,7 @@
 
     /*
       Desktop takes the phone's order: where to watch is one more mark in the
-      bar, ahead of the menu (watched | bookmark, trailer, logo, menu), with no
+      bar, ahead of the menu (watched | bookmark, share, logo, menu), with no
       divider or chevron, and the tray's own closing slot steps aside. The
       logo sits in a fixed 72px slot - every wordmark fits 64x22 and is scaled
       to fit, never cropped - so the bar's run past mark as watched is known up
@@ -2375,7 +2375,7 @@
 
       /*
         The bar's groups are display: contents here, so its buttons are one
-        flat row: the logo keeps its place after the trailer and the menu
+        flat row: the logo keeps its place after share and the menu
         moves to the end.
       */
       .bar-provider {
@@ -2394,16 +2394,16 @@
       /*
         Even air either side of the answer, by eye rather than by box: the
         menu's dots are a 4px column in a 40px button (18px of air) and the
-        trailer's glyph nearly fills its own (about 8px), so the answer sits
-        5px past its slot's centre, toward the menu.
+        share glyph leaves about 12px of its own, so the answer sits 2px past
+        its slot's centre, toward the menu.
       */
       .bar-provider > :global(.trakt-tooltip-trigger) {
         position: relative;
-        inset-inline-start: calc(var(--ni-4) + var(--ni-1));
+        inset-inline-start: var(--ni-2);
       }
 
       /*
-        Spread: the reactions side is often wider than bookmark, trailer,
+        Spread: the reactions side is often wider than bookmark, share,
         logo and menu, and the equal outer columns left a hole after the
         menu. Watched keeps its 126px in a column of exactly that plus the
         bar's inset, so it stays dead centre, and the bar runs on to the
@@ -2433,7 +2433,7 @@
         }
 
         :global(.trakt-queued-indicator),
-        :global(.trakt-media-actions-trailer > .trakt-tooltip-trigger),
+        :global(.trakt-media-actions-share > .trakt-tooltip-trigger),
         .bar-provider,
         :global(.trakt-media-actions-popup-button) {
           margin-inline-start: auto;

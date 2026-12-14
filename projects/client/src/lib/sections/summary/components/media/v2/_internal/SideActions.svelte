@@ -1,14 +1,10 @@
 <script lang="ts">
-  import { page } from "$app/state";
-  import ShareButton from "$lib/components/buttons/share/ShareButton.svelte";
   import type { MediaEntry } from "$lib/requests/models/MediaEntry";
   import type { MediaType } from "$lib/requests/models/MediaType";
-  import { openGraphUrlBuilder } from "$lib/sections/layout/_internal/openGraphUrlBuilder";
+  import TrailerButton from "$lib/sections/summary/components/_internal/TrailerButton.svelte";
   import NotesButton from "./NotesButton.svelte";
 
   const {
-    title,
-    type,
     variant,
     style = "action",
     media,
@@ -19,21 +15,10 @@
     style?: "action" | "dropdown-item";
     media: MediaEntry;
   } = $props();
-
-  const image = $derived(
-    openGraphUrlBuilder({
-      url: page.url,
-      type,
-      slug: page.params.slug ?? media.slug,
-    }),
-  );
 </script>
 
-<ShareButton
-  {title}
-  {image}
-  {style}
-  source={{ id: "media", type }}
-/>
+{#if media.trailer}
+  <TrailerButton slug={media.slug} trailer={media.trailer} {style} />
+{/if}
 
 <NotesButton {style} {variant} {media} />
