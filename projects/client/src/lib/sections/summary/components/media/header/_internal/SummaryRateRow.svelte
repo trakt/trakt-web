@@ -6,7 +6,7 @@
 
   /*
     How you felt, what you scored it and whether you love it, as one row of
-    three answers. On a phone it is the top half of the bottom navigation; on a
+    answers. On a phone it is the top half of the bottom navigation; on a
     tablet, which has no bottom navigation, it floats on its own. The caller
     decides when it appears: only a watched title has anything to answer.
   */
@@ -41,25 +41,35 @@
     );
 
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    align-items: stretch;
 
     box-sizing: border-box;
     width: 100%;
     height: var(--rate-row-height);
-    padding-inline: var(--ni-8);
+    padding-inline: var(--ni-4);
 
     animation: rate-row-in 200ms ease-out both;
 
-    /* The groups' own wrappers: the rating cluster is flattened so the three
+    /* The groups' own wrappers: the rating cluster is flattened so the
        answers are siblings and each can carry a hairline before it. */
-    :global(.trakt-rating-badge-cluster) {
+    :global(.trakt-rating-badge-cluster),
+    :global(.trakt-rating-badge-cluster > trakt-render-for) {
       display: contents;
     }
 
+    /*
+      Every answer grows by the same amount from its own width and centres
+      in what it got, so the air between any two answers is equal however
+      wide each one is, and a hairline on a cell's edge sits exactly midway.
+    */
+    :global(.trakt-reactions-popover-trigger),
     :global(.trakt-popover-trigger),
     :global(.trakt-favorite-action) {
       position: relative;
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     :global(.trakt-popover-trigger)::before,
@@ -67,7 +77,7 @@
       content: "";
       position: absolute;
       inset-block: calc(50% - var(--ni-12));
-      inset-inline-start: calc(-1 * var(--ni-4));
+      inset-inline-start: 0;
       width: var(--ni-1);
       background: color-mix(in srgb, var(--color-foreground) 12%, transparent);
     }
