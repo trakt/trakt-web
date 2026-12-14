@@ -64,6 +64,7 @@
         <CountBadge
           count={title.unreadCount}
           label={m.label_share_new_count()}
+          variant="neutral"
         />
       {/if}
     </div>
@@ -122,7 +123,11 @@
 
     @media (hover: hover) {
       &:hover {
-        background-color: var(--color-card-background);
+        background-color: color-mix(
+          in srgb,
+          var(--color-text-primary) 7%,
+          transparent
+        );
       }
     }
   }

@@ -18025,6 +18025,14 @@
       "default": "Earlier",
       "description": "Heading above the shares of a friend that were sent more than a week ago."
     },
+    "header_text_social_recent_shares": {
+      "default": "Recent shares",
+      "description": "Label above the friends you have shared titles with, in either direction, in the Social hub friend list."
+    },
+    "header_text_social_nothing_shared": {
+      "default": "Nothing shared yet",
+      "description": "Label above the friends who have not shared anything with you and you with them yet, in the Social hub friend list."
+    },
     "tag_text_share_kind_movie": {
       "default": "Movie",
       "description": "Small tag above a shared movie in the Social hub. Keep it short."

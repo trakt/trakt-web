@@ -51,8 +51,7 @@
     padding: var(--gap-xs) var(--gap-m);
 
     border-block-start: var(--ni-1) solid
-      color-mix(in srgb, var(--purple-500) 22%, transparent);
-    background-color: color-mix(in srgb, var(--color-shadow) 8%, transparent);
+      color-mix(in srgb, var(--color-foreground) 6%, transparent);
 
     .footer-status {
       display: inline-flex;

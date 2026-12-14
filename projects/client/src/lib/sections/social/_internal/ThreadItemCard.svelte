@@ -1,5 +1,7 @@
 <script lang="ts">
   import Link from "$lib/components/link/Link.svelte";
+  import IndicatorTags from "$lib/components/tags/IndicatorTags.svelte";
+  import WatchedTag from "$lib/components/media/tags/WatchedTag.svelte";
   import { useUser } from "$lib/features/auth/stores/useUser.ts";
   import { languageTag } from "$lib/features/i18n/index.ts";
   import * as m from "$lib/features/i18n/messages.ts";
@@ -41,6 +43,18 @@
   );
 
   const date = $derived(item.sentAt ?? item.openedAt);
+
+  const subtitle = $derived(
+    item.target.type === "episode"
+      ? m.episode_footer_season_episode({
+          seasonNumber: item.target.season,
+          episodeNumber: item.target.number,
+        })
+      : view.subtitle,
+  );
+  const tagLine = $derived(
+    [view.tag, subtitle].filter(Boolean).join(" · "),
+  );
 </script>
 
 <div class="trakt-thread-item-card" data-direction={item.direction}>
@@ -56,32 +70,34 @@
   </p>
 
   <article class="card-surface">
-    {#if isNew}
-      <span class="unread-dot" aria-hidden="true"></span>
-    {/if}
-
     <div class="card-main">
-      <div class="card-cover" aria-hidden="true">
-        <Link {href} underline="none" focusable={false}>
-          <ShareTargetCover {view} />
-        </Link>
+      <div class="card-cover">
+        <div aria-hidden="true">
+          <Link {href} underline="none" focusable={false}>
+            <ShareTargetCover {view} />
+          </Link>
+        </div>
+        {#if item.opinion?.watched}
+          <IndicatorTags>
+            <span role="img" aria-label={m.tag_text_watched()}>
+              <WatchedTag variant="full" />
+            </span>
+          </IndicatorTags>
+        {/if}
       </div>
 
       <div class="card-body">
-        <Link {href} label={view.title} underline="none">
-          <div class="card-title">
-            <span class="tag secondary">{view.tag}</span>
-            <h4 class="bold ellipsis">{view.title}</h4>
-            {#if view.subtitle}
-              <p class="small secondary ellipsis">{view.subtitle}</p>
-            {/if}
-          </div>
-        </Link>
+        <div class="card-top">
+          <span class="tag secondary bold ellipsis">{tagLine}</span>
+          <ThreadItemOpinion opinion={item.opinion} />
+        </div>
+
+        <h4 class="bold ellipsis">
+          <Link {href} color="quiet">{view.title}</Link>
+        </h4>
 
         <ThreadItemNote opinion={item.opinion} />
       </div>
-
-      <ThreadItemOpinion opinion={item.opinion} />
     </div>
 
     {#if !isReceived}
@@ -90,14 +106,22 @@
   </article>
 </div>
 
-<style>
+<style lang="scss">
+  @use "$style/scss/mixins/index" as *;
+
   .trakt-thread-item-card {
+    --share-cover-width: var(--ni-64);
+
     display: flex;
     flex-direction: column;
     gap: var(--gap-micro);
 
-    width: min(84%, var(--ni-440));
+    width: min(84%, var(--ni-480));
     min-width: 0;
+
+    @include for-mobile {
+      width: 92%;
+    }
 
     &[data-direction="received"] {
       align-self: flex-start;
@@ -108,11 +132,7 @@
       align-items: flex-end;
 
       .card-surface {
-        background-color: color-mix(
-          in srgb,
-          var(--purple-500) 22%,
-          var(--color-card-background)
-        );
+        --card-wash: 6%;
       }
     }
 
@@ -136,23 +156,32 @@
       padding: var(--ni-2) var(--ni-8);
       border-radius: var(--border-radius-l);
 
-      background-color: var(--color-background-purple);
-      color: var(--color-foreground-purple);
+      background-color: var(--color-background-indicator-tag);
+      color: var(--color-background);
+      text-transform: uppercase;
     }
 
     .card-surface {
+      --card-wash: 3.5%;
+      --card-edge: inset 0 0 0 var(--border-thickness-xxs)
+        color-mix(in srgb, var(--color-foreground) 6%, transparent);
+
       position: relative;
       width: 100%;
       overflow: hidden;
 
       border-radius: var(--border-radius-l);
-      background-color: var(--color-card-background);
-      box-shadow: var(--shadow-base);
+      background-color: color-mix(
+        in srgb,
+        var(--color-foreground) var(--card-wash),
+        transparent
+      );
+      box-shadow: var(--card-edge);
       transition: box-shadow var(--transition-increment) ease-in-out;
 
       .card-main {
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         gap: var(--gap-m);
 
         padding: var(--gap-m);
@@ -160,42 +189,42 @@
 
       .card-cover {
         display: flex;
+        flex-direction: column;
         flex-shrink: 0;
+        width: var(--share-cover-width);
       }
 
       .card-body {
         display: flex;
         flex-direction: column;
-        gap: var(--gap-s);
+        gap: var(--gap-xs);
         flex: 1;
         min-width: 0;
       }
 
-      .card-title {
+      .card-top {
         display: flex;
-        flex-direction: column;
-        gap: var(--gap-micro);
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--gap-xs);
+
+        height: var(--ni-16);
+        margin-block-start: var(--ni-4);
 
         .tag {
+          min-width: 0;
           text-transform: uppercase;
+          letter-spacing: var(--tracking-label);
         }
       }
 
-      .unread-dot {
-        position: absolute;
-        inset-block-start: var(--gap-xs);
-        inset-inline-start: var(--gap-xs);
-
-        width: var(--ni-8);
-        height: var(--ni-8);
-        border-radius: 50%;
-
-        background-color: var(--color-background-purple);
+      h4 {
+        min-width: 0;
       }
 
       @media (hover: hover) {
         &:hover {
-          box-shadow: var(--shadow-floating);
+          box-shadow: var(--card-edge), var(--shadow-floating);
         }
       }
     }

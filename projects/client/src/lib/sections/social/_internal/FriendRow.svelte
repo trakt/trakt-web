@@ -10,8 +10,13 @@
   import { toUserSlug } from "$lib/utils/profile/toUserSlug";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
 
-  const { friend, isSelected }: { friend: ShareFriend; isSelected: boolean } =
-    $props();
+  type FriendRowProps = {
+    friend: ShareFriend;
+    isSelected: boolean;
+    variant?: "default" | "compact";
+  };
+
+  const { friend, isSelected, variant = "default" }: FriendRowProps = $props();
 
   const subtitle = $derived(
     friend.lastSharedAt == null
@@ -25,24 +30,32 @@
 <Link
   href={UrlBuilder.social.friend(toUserSlug(friend.user))}
   label={toDisplayableName(friend.user)}
+  color="inherit"
   underline="none"
 >
   <div
     class="trakt-friend-row"
+    data-variant={variant}
     class:is-selected={isSelected}
     class:has-unread={friend.unreadCount > 0}
   >
-    <UserAvatar user={friend.user} linked={false} />
+    {#if variant === "compact"}
+      <UserAvatar user={friend.user} size="small" linked={false} />
+      <p class="friend-name ellipsis">{toDisplayableName(friend.user)}</p>
+    {:else}
+      <UserAvatar user={friend.user} linked={false} />
 
-    <div class="friend-text">
-      <p class="bold ellipsis">{toDisplayableName(friend.user)}</p>
-      <p class="small secondary ellipsis">{subtitle}</p>
-    </div>
+      <div class="friend-text">
+        <p class="bold ellipsis">{toDisplayableName(friend.user)}</p>
+        <p class="friend-subtitle small ellipsis">{subtitle}</p>
+      </div>
+    {/if}
 
     {#if friend.unreadCount > 0}
       <CountBadge
         count={friend.unreadCount}
         label={m.label_share_new_count()}
+        variant="neutral"
       />
     {/if}
   </div>
@@ -68,13 +81,48 @@
       min-width: 0;
     }
 
+    .friend-subtitle {
+      color: var(--color-text-secondary);
+    }
+
+    &[data-variant="compact"] {
+      gap: var(--gap-xs);
+      height: var(--ni-48);
+      padding-inline: var(--ni-8);
+
+      .friend-name {
+        flex: 1;
+        min-width: 0;
+        color: var(--color-text-secondary);
+        transition: color var(--transition-increment) ease-in-out;
+      }
+
+      &.is-selected .friend-name {
+        color: var(--color-text-primary);
+      }
+
+      @media (hover: hover) {
+        &:hover .friend-name {
+          color: var(--color-text-primary);
+        }
+      }
+    }
+
     &.is-selected {
-      background-color: var(--color-card-background);
+      background-color: color-mix(
+        in srgb,
+        var(--color-text-primary) 7%,
+        transparent
+      );
     }
 
     @media (hover: hover) {
       &:hover {
-        background-color: var(--color-card-background);
+        background-color: color-mix(
+          in srgb,
+          var(--color-text-primary) 7%,
+          transparent
+        );
       }
     }
   }

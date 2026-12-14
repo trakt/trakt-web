@@ -97,7 +97,7 @@ describe('ThreadItemCard', () => {
     await waitFor(() => {
       expect(screen.getByText(/ sent/)).toBeInTheDocument();
     });
-    expect(screen.queryByText(/ · /)).toBeNull();
+    expect(screen.queryByText(/^[A-Z][a-z]{2} \d{1,2}$/)).toBeNull();
   });
 
   it('should show the full take of the sharer on a sent title', async () => {

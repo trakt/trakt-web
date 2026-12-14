@@ -1,5 +1,6 @@
 <script lang="ts">
   import Button from "$lib/components/buttons/Button.svelte";
+  import Link from "$lib/components/link/Link.svelte";
   import { useShareThread } from "$lib/features/social-hub/useShareThread";
   import * as m from "$lib/features/i18n/messages.ts";
   import type { ShareFriend } from "$lib/requests/models/ShareFriend";
@@ -24,6 +25,9 @@
       .map((group) => ({ ...group, items: group.items.toReversed() })),
   );
   const name = $derived(toDisplayableName(friend.user));
+  const profileHref = $derived(
+    UrlBuilder.profile.user(toUserSlug(friend.user)),
+  );
 
   const groupTitles = {
     today: m.header_share_group_today,
@@ -37,7 +41,9 @@
     <UserAvatar user={friend.user} linked={false} />
 
     <div class="thread-title">
-      <h2 class="ellipsis">{name}</h2>
+      <h2 class="ellipsis">
+        <Link href={profileHref} color="quiet">{name}</Link>
+      </h2>
       <p class="small secondary">
         {#if friend.unreadCount > 0}
           {m.text_share_thread_new_count({ count: friend.unreadCount })}
@@ -46,10 +52,10 @@
     </div>
 
     <Button
-      href={UrlBuilder.profile.user(toUserSlug(friend.user))}
+      href={profileHref}
       label={m.button_text_share_friend_profile()}
       variant="secondary"
-      style="outline"
+      color="default"
       size="small"
     >
       {m.button_text_share_friend_profile()}
@@ -75,7 +81,7 @@
     <div class="thread-messages" use:scrollEndIntoView>
       {#each groups as group (group.id)}
         <div class="thread-group">
-          <h3 class="small secondary">{groupTitles[group.id]()}</h3>
+          <h3 class="label secondary">{groupTitles[group.id]()}</h3>
           {#each group.items as item (item.key)}
             <ThreadItemCard {item} friend={friend.user} />
           {/each}
@@ -90,6 +96,8 @@
     display: flex;
     flex-direction: column;
     gap: var(--gap-m);
+
+    max-width: var(--ni-768);
 
     .thread-header {
       display: flex;
@@ -119,7 +127,20 @@
       gap: var(--gap-m);
 
       h3 {
-        align-self: center;
+        display: flex;
+        align-items: center;
+        gap: var(--gap-s);
+
+        &::after {
+          content: "";
+          flex: 1;
+          height: var(--ni-1);
+          background-color: color-mix(
+            in srgb,
+            var(--color-text-primary) 10%,
+            transparent
+          );
+        }
       }
     }
   }
