@@ -117,6 +117,25 @@ describe('store: useSaveList', () => {
       expect(requestBody).to.not.have.property('sort_how');
     });
 
+    it('should return the id of the new list', async () => {
+      server.use(
+        http.post('http://localhost/users/me/lists', () =>
+          HttpResponse.json(
+            { ids: { trakt: 42, slug: 'my-list' } },
+            { status: 201 },
+          ),
+        ),
+      );
+
+      const { saveList } = await renderStore(() =>
+        useSaveList({ type: 'create' }),
+      );
+
+      expect(
+        await saveList({ name: 'My List', privacy: 'private' }),
+      ).to.deep.equal({ listId: 42 });
+    });
+
     it('should invalidate the list-created cache after saving', async () => {
       server.use(
         http.post('http://localhost/users/me/lists', () =>
