@@ -7,6 +7,7 @@
   import { createHalEngine } from "./_internal/createHalEngine";
   import { getUserAnalyticsData } from "./_internal/getUserAnalyticsData";
   import { toAnalyticsSurface } from "./_internal/toAnalyticsSurface";
+  import { toWindowWidthRange } from "./_internal/toWindowWidthRange";
 
   const { children }: ChildrenProps = $props();
 
@@ -24,6 +25,9 @@
       surface: toAnalyticsSurface({
         isLargeScreen: $isLargeScreen,
         isInstalled,
+      }),
+      ...($isLargeScreen && {
+        window_width: toWindowWidthRange(globalThis.innerWidth),
       }),
     }),
   });

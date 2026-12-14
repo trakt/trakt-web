@@ -23,7 +23,8 @@ and sent by `_internal/createHalEngine.ts`.
    spec. Example: `sections/vip/_internal/cancel/utils/toVipCancelTracking.ts`.
 
 Every event also carries `user_type` and `surface` (`mobile`, `mobile-pwa`,
-`large`, `large-pwa`). `AnalyticsProvider.svelte` adds both, so never put the
+`large`, `large-pwa`). On large screens it carries `window_width` too, as a
+range like `1440-1919`. `AnalyticsProvider.svelte` adds them, so never put the
 screen size or the PWA state in an event payload.
 
 ## HAL allowlist (blocking)
