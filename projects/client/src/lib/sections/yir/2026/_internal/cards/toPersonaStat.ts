@@ -10,12 +10,15 @@ import type { PersonaStat } from './PersonaStat.ts';
 type HighlightFormat = {
   label: () => string;
   monthsLabel?: () => string;
+  visitorLabel?: () => string;
+  visitorMonthsLabel?: () => string;
   unit?: 'percent' | 'decimal' | 'year';
 };
 
 type ToPersonaStatParams = {
   highlight: YirHighlight;
   totalMonths: number | null;
+  isMe?: boolean;
 };
 
 const FORMATS: Record<
@@ -51,7 +54,10 @@ const FORMATS: Record<
     unit: 'percent',
   },
   rewatches: { label: m.yir_2026_highlight_rewatches },
-  'top-show-episodes': { label: m.yir_2026_highlight_top_show_episodes },
+  'top-show-episodes': {
+    label: m.yir_2026_highlight_top_show_episodes,
+    visitorLabel: m.yir_2026_highlight_top_show_episodes_visitor,
+  },
   apps: { label: m.yir_2026_highlight_apps },
   shows: { label: m.yir_2026_highlight_shows },
   networks: { label: m.yir_2026_highlight_networks },
@@ -74,6 +80,8 @@ const FORMATS: Record<
   'genre-share': {
     label: m.yir_2026_highlight_genre_share,
     monthsLabel: m.yir_2026_highlight_genre_share_months,
+    visitorLabel: m.yir_2026_highlight_genre_share_visitor,
+    visitorMonthsLabel: m.yir_2026_highlight_genre_share_months_visitor,
     unit: 'percent',
   },
   movies: { label: m.yir_2026_highlight_movies },
@@ -101,6 +109,7 @@ function formatValue(value: number, unit: HighlightFormat['unit']) {
 export function toPersonaStat({
   highlight: { kind, value },
   totalMonths,
+  isMe = true,
 }: ToPersonaStatParams): PersonaStat {
   if (kind === 'months-won') {
     return {
@@ -113,10 +122,12 @@ export function toPersonaStat({
   }
 
   const format = FORMATS[kind];
-  const label =
-    totalMonths != null && format.monthsLabel != null
-      ? format.monthsLabel
-      : format.label;
+  const isPerMonth = totalMonths != null && format.monthsLabel != null;
+  const ownLabel = isPerMonth ? format.monthsLabel : format.label;
+  const visitorLabel = isPerMonth
+    ? format.visitorMonthsLabel
+    : format.visitorLabel;
+  const label = (isMe ? null : visitorLabel) ?? ownLabel ?? format.label;
 
   return {
     key: kind,

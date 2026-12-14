@@ -3,6 +3,7 @@
   import type { YirDetail } from "$lib/requests/models/YirDetail";
   import type { YirPersonaResult } from "$lib/requests/models/YirPersonaResult";
   import { buildYirScenes } from "./scenes/buildYirScenes";
+  import { getYirVoice } from "./voice/getYirVoice";
   import YirActivityScene from "./scenes/YirActivityScene.svelte";
   import YirCompaniesScene from "./scenes/YirCompaniesScene.svelte";
   import YirCountriesScene from "./scenes/YirCountriesScene.svelte";
@@ -29,7 +30,8 @@
     year: number;
   } = $props();
 
-  const scenes = $derived(buildYirScenes(detail, result));
+  const voice = getYirVoice();
+  const scenes = $derived(buildYirScenes({ detail, result, isMe: voice.isMe }));
 </script>
 
 {#each scenes as scene, position (scene.id)}

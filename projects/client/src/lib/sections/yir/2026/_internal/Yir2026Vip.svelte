@@ -19,9 +19,19 @@
   import Yir2026Scenes from "./Yir2026Scenes.svelte";
   import type { Yir2026VipProps } from "./Yir2026VipProps";
   import YirPersonaToggles from "./YirPersonaToggles.svelte";
+  import { setYirVoice } from "./voice/setYirVoice";
 
   const { detail, slug, year, name, isMe, fallback, onview }: Yir2026VipProps =
     $props();
+
+  setYirVoice({
+    get isMe() {
+      return isMe;
+    },
+    get name() {
+      return name;
+    },
+  });
 
   const { persona, isLoading: isPersonaLoading } = useYirPersona(
     fromRune(() => ({

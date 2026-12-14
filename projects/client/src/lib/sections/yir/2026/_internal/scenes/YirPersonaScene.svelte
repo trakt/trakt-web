@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { getYirVoice } from "../voice/getYirVoice";
   import { getLocale, languageTag } from "$lib/features/i18n";
   import * as m from "$lib/features/i18n/messages";
   import type { YirPersonaResult } from "$lib/requests/models/YirPersonaResult";
@@ -14,10 +15,15 @@
 
   const STANDINGS_LIMIT = 3;
 
+  const voice = getYirVoice();
+
   type Standing = ReturnType<typeof personaStandings>[number];
 
   const STANDING_LABELS: Record<Standing["standing"], () => string> = {
-    persona: m.yir_2026_persona_standing_persona,
+    persona: () =>
+      voice.isMe
+        ? m.yir_2026_persona_standing_persona()
+        : m.yir_2026_persona_standing_persona_visitor(),
     "neck-and-neck": m.yir_2026_persona_standing_neck_and_neck,
     "close-behind": m.yir_2026_persona_standing_close_behind,
     "further-back": m.yir_2026_persona_standing_further_back,
@@ -65,7 +71,19 @@
       return m.yir_2026_persona_scene_lead_strong({ persona });
     if (isDecidedByMonths)
       return m.yir_2026_persona_scene_lead_months({ persona });
-    return m.yir_2026_persona_scene_lead_leaning({ persona });
+    if (result.confidence === "strong")
+      return voice.isMe
+        ? m.yir_2026_persona_scene_lead_close({ persona })
+        : m.yir_2026_persona_scene_lead_close_visitor({
+            name: voice.name,
+            persona,
+          });
+    return voice.isMe
+      ? m.yir_2026_persona_scene_lead_leaning({ persona })
+      : m.yir_2026_persona_scene_lead_leaning_visitor({
+          name: voice.name,
+          persona,
+        });
   });
 
   const streakDates = $derived(streakRange(result.streak));
@@ -78,7 +96,9 @@
   {id}
   {index}
   kicker={m.yir_2026_persona_scene_kicker()}
-  title={m.yir_2026_persona_scene_title()}
+  title={voice.isMe
+    ? m.yir_2026_persona_scene_title()
+    : m.yir_2026_persona_scene_title_visitor()}
   {lead}
 >
   <div class="yir-persona-spectrum">

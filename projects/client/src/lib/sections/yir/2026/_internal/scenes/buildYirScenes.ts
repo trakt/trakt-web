@@ -116,10 +116,17 @@ function mediaScenes(
   ];
 }
 
-export function buildYirScenes(
-  detail: YirDetail | null,
-  result?: YirPersonaResult | null,
-): ReadonlyArray<YirSceneSpec> {
+type BuildYirScenesParams = {
+  detail: YirDetail | null;
+  result?: YirPersonaResult | null;
+  isMe?: boolean;
+};
+
+export function buildYirScenes({
+  detail,
+  result,
+  isMe = true,
+}: BuildYirScenesParams): ReadonlyArray<YirSceneSpec> {
   if (!detail) return [];
 
   const thanks = detail.thanks;
@@ -159,7 +166,7 @@ export function buildYirScenes(
           },
         ]
       : []),
-    ...(thanks && (thanks.shows.length > 0 || thanks.movies.length > 0)
+    ...(isMe && thanks && (thanks.shows.length > 0 || thanks.movies.length > 0)
       ? [
           {
             kind: 'thanks' as const,

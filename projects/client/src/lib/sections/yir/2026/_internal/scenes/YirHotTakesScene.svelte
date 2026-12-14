@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { getYirVoice } from "../voice/getYirVoice";
   import StarIcon from "$lib/components/icons/StarIcon.svelte";
   import Link from "$lib/components/link/Link.svelte";
   import * as m from "$lib/features/i18n/messages";
@@ -21,28 +22,44 @@
     takes: YirHotTakes;
   } = $props();
 
+  const voice = getYirVoice();
+
   const locale = getLocale();
   const stars = (value: number) => toUserRating(value, locale);
   const place = (value: number) => (value / MAX_RATING) * 100;
   const signed = (diff: number) =>
     `${diff > 0 ? "+" : "−"}${stars(Math.abs(diff))}`;
 
-  const lead = $derived(
-    takes.averageDiff >= 0
-      ? m.yir_2026_hot_takes_lead_hotter({
-          points: stars(takes.averageDiff),
-        })
-      : m.yir_2026_hot_takes_lead_cooler({
-          points: stars(Math.abs(takes.averageDiff)),
-        }),
-  );
+  const lead = $derived.by(() => {
+    const points = stars(Math.abs(takes.averageDiff));
+    const isHotter = takes.averageDiff >= 0;
+    if (voice.isMe) {
+      return isHotter
+        ? m.yir_2026_hot_takes_lead_hotter({ points })
+        : m.yir_2026_hot_takes_lead_cooler({ points });
+    }
+
+    const name = voice.name;
+    return isHotter
+      ? m.yir_2026_hot_takes_lead_hotter_visitor({ name, points })
+      : m.yir_2026_hot_takes_lead_cooler_visitor({ name, points });
+  });
+
+  const rowLabel = (yours: number, trakt: number) => {
+    const params = { yours: stars(yours), trakt: stars(trakt) };
+    return voice.isMe
+      ? m.yir_2026_hot_takes_row(params)
+      : m.yir_2026_hot_takes_row_visitor({ ...params, name: voice.name });
+  };
 </script>
 
 <YirScene
   {id}
   {index}
   kicker={m.yir_2026_hot_takes_kicker()}
-  title={m.yir_2026_hot_takes_title()}
+  title={voice.isMe
+    ? m.yir_2026_hot_takes_title()
+    : m.yir_2026_hot_takes_title_visitor()}
   {lead}
 >
   {#snippet children(isInView)}
@@ -74,10 +91,7 @@
             <div
               class="yir-take-meter"
               role="img"
-              aria-label={m.yir_2026_hot_takes_row({
-                yours: stars(take.yours),
-                trakt: stars(take.trakt),
-              })}
+              aria-label={rowLabel(take.yours, take.trakt)}
             >
               <span class="yir-take-track"><i></i></span>
               <span class="yir-take-value is-trakt">
@@ -85,7 +99,7 @@
                 <b><StarIcon fill="full" />{stars(take.trakt)}</b>
               </span>
               <span class="yir-take-value is-you">
-                {m.yir_2026_hot_takes_you()}
+                {voice.isMe ? m.yir_2026_hot_takes_you() : voice.name}
                 <b><StarIcon fill="full" />{stars(take.yours)}</b>
               </span>
             </div>
