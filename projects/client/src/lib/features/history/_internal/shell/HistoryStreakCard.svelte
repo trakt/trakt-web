@@ -33,7 +33,7 @@
 
 {#if $week}
   <StreakRailCard
-    variant="strip"
+    variant={layout === "phone" ? "bar" : "strip"}
     hasCaption={layout === "tablet"}
     {count}
     {isLive}

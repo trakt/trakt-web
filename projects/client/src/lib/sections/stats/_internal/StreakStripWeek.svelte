@@ -3,7 +3,10 @@
   import { getIntlLocale, languageTag } from "$lib/features/i18n/index.ts";
   import type { StreakWeek } from "./computeStreakWeek.ts";
 
-  const { week }: { week: StreakWeek } = $props();
+  const {
+    week,
+    variant = "stacked",
+  }: { week: StreakWeek; variant?: "stacked" | "inline" } = $props();
 
   const intlLocale = $derived(getIntlLocale(languageTag()));
   const toLetter = (date: Date) =>
@@ -16,15 +19,21 @@
   };
 </script>
 
-<div class="trakt-streak-strip-week" aria-hidden="true">
+<div class="trakt-streak-strip-week" data-variant={variant} aria-hidden="true">
   {#each week.days as day (day.date.getTime())}
     <div class="strip-day" class:is-today={day.isToday}>
-      <span class="strip-day-letter">{toLetter(day.date)}</span>
-      <span class="strip-day-dot" data-state={toState(day)}>
-        {#if day.count > 0}
-          <CheckIcon />
-        {/if}
-      </span>
+      {#if variant === "inline"}
+        <span class="strip-day-dot" data-state={toState(day)}>
+          {toLetter(day.date)}
+        </span>
+      {:else}
+        <span class="strip-day-letter">{toLetter(day.date)}</span>
+        <span class="strip-day-dot" data-state={toState(day)}>
+          {#if day.count > 0}
+            <CheckIcon />
+          {/if}
+        </span>
+      {/if}
     </div>
   {/each}
 </div>
@@ -94,6 +103,33 @@
 
     &[data-state="today"] {
       background-color: transparent;
+    }
+  }
+
+  .trakt-streak-strip-week[data-variant="inline"] {
+    flex: 1;
+    min-width: 0;
+    max-width: calc(264 * var(--ni-1));
+    margin-inline: auto;
+
+    .strip-day-dot {
+      width: min(var(--strip-dot-size), 100%);
+      height: auto;
+      aspect-ratio: 1;
+
+      font-size: var(--font-size-tag);
+      line-height: 1;
+      font-weight: 800;
+      color: var(--color-text-secondary);
+
+      &[data-state="done"],
+      &[data-state="today-done"] {
+        color: var(--shade-950);
+      }
+
+      &[data-state="today"] {
+        color: var(--color-text-primary);
+      }
     }
   }
 </style>

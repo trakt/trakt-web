@@ -174,7 +174,35 @@
   };
 </script>
 
-{#if variant === "strip"}
+{#if variant === "bar"}
+  <div class="trakt-streak-rail-card" data-variant="bar" data-flame={flame}>
+    <Link
+      {href}
+      {label}
+      noscroll
+      replacestate
+      disabled={isLinkDisabled}
+      color="inherit"
+    >
+      <div class="streak-bar">
+        <div class="streak-bar-lead" aria-hidden="true">
+          <span class="streak-strip-flame">
+            <StreakGlyphIcon />
+          </span>
+          <span class="streak-strip-count">{group(count)}</span>
+        </div>
+
+        <StreakStripWeek {week} variant="inline" />
+
+        {#if best > 0}
+          <span class="streak-strip-best" aria-hidden="true">
+            {m.text_history_streak_best({ count: group(best) })}
+          </span>
+        {/if}
+      </div>
+    </Link>
+  </div>
+{:else if variant === "strip"}
   <div class="trakt-streak-rail-card" data-variant="strip" data-flame={flame}>
     <Link
       {href}
@@ -473,5 +501,61 @@
     margin: 0;
     font-size: var(--font-size-text);
     color: var(--color-text-secondary);
+  }
+
+  .trakt-streak-rail-card[data-variant="bar"] :global(.trakt-link) {
+    border-radius: var(--border-radius-pill);
+  }
+
+  .streak-bar {
+    --streak-bar-height: var(--ni-36);
+    --streak-bar-inset: calc(6 * var(--ni-1));
+
+    box-sizing: border-box;
+    height: var(--streak-bar-height);
+
+    display: flex;
+    align-items: center;
+    gap: var(--gap-s);
+
+    padding-inline: var(--ni-12) var(--streak-bar-inset);
+    border-radius: var(--border-radius-pill);
+    background-color: var(--color-segmented-track-background);
+    box-shadow: inset 0 0 0 var(--border-thickness-xxs)
+      var(--color-segmented-track-border);
+  }
+
+  .streak-bar-lead {
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    gap: var(--gap-xxs);
+
+    .streak-strip-flame {
+      filter: drop-shadow(
+        0 0 var(--ni-6)
+          color-mix(
+            in srgb,
+            var(--color-calendar-streak-indicator) 55%,
+            transparent
+          )
+      );
+
+      :global(svg) {
+        width: var(--ni-20);
+        height: var(--ni-20);
+      }
+    }
+
+    .streak-strip-count {
+      font-size: var(--ni-20);
+    }
+  }
+
+  .streak-bar .streak-strip-best {
+    flex-shrink: 0;
+    padding: 0 var(--ni-10);
+    line-height: var(--ni-24);
   }
 </style>
