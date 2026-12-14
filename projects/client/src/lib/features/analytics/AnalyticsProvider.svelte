@@ -1,6 +1,6 @@
 <script lang="ts">
   import { useUser } from "$lib/features/auth/stores/useUser";
-  import { useLargeScreen } from "$lib/features/large-screen-cards/useLargeScreen";
+  import { useLargeScreen } from "$lib/stores/css/useLargeScreen";
   import { isPWA } from "$lib/utils/devices/isPWA";
   import { onDestroy } from "svelte";
   import { analyticsContextAccessors } from "./analyticsContextAccessors";

@@ -3,7 +3,7 @@
   import MediaStatusTag from "$lib/components/media/tags/MediaStatusTag.svelte";
   import ProgressTag from "$lib/components/media/tags/ProgressTag.svelte";
   import { TagIntlProvider } from "$lib/components/media/tags/TagIntlProvider";
-  import { useLargeScreen } from "$lib/features/large-screen-cards/useLargeScreen.ts";
+  import { useLargeScreen } from "$lib/stores/css/useLargeScreen.ts";
   import { resolveSummaryCardLayout } from "$lib/sections/lists/utils/resolveSummaryCardLayout.ts";
   import { useLargeScreenCards } from "$lib/features/large-screen-cards/useLargeScreenCards.ts";
   import type { Snippet } from "svelte";

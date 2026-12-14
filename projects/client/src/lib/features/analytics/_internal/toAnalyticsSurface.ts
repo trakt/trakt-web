@@ -1,4 +1,4 @@
-export type AnalyticsSurface = 'mobile' | 'mobile-pwa' | 'large' | 'large-pwa';
+type AnalyticsSurface = 'mobile' | 'mobile-pwa' | 'large' | 'large-pwa';
 
 type ToAnalyticsSurfaceProps = {
   isLargeScreen: boolean;
