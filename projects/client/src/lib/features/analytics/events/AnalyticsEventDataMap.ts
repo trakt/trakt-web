@@ -216,7 +216,7 @@ type TodayDayType = { day: TodayDayKind };
 
 type MixtapeOpenType = { source: string; type: MediaType };
 type MixtapePickType = {
-  source: 'grid' | 'search';
+  source: 'grid' | 'closest' | 'search';
   type: MediaType;
   picks: number;
 };

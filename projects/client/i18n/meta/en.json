@@ -14908,6 +14908,14 @@
       "default": "Fits with your picks",
       "description": "Heading above the grid of watched titles that share the feel of every title picked so far on the Mixtape page."
     },
+    "header_mixtape_closest": {
+      "default": "Closest in your history",
+      "description": "Heading above the grid on the Mixtape page when no watched title fits the picks well, so the nearest ones are shown instead."
+    },
+    "text_mixtape_closest": {
+      "default": "A looser match than usual",
+      "description": "Short note beside the Closest in your history heading on the Mixtape page."
+    },
     "header_mixtape_search_results": {
       "default": "Search results",
       "description": "Heading above the Mixtape grid while the user searches their own history."

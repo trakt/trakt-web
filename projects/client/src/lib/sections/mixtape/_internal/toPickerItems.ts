@@ -10,6 +10,7 @@ type PickerParams<T extends Media> = {
   fitMedia: ReadonlyArray<T>;
   picks: ReadonlyArray<number>;
   fits: ReadonlyArray<Fit>;
+  closest: ReadonlyArray<Fit>;
   query: string;
 };
 
@@ -19,6 +20,7 @@ export function toPickerItems<T extends Media>({
   fitMedia,
   picks,
   fits,
+  closest,
   query,
 }: PickerParams<T>): PickerItems<T> {
   const unpicked = history.filter(({ id }) => !picks.includes(id));
@@ -54,9 +56,16 @@ export function toPickerItems<T extends Media>({
       .filter(({ id }) => !picks.includes(id))
       .map((media) => [media.id, media]),
   );
-  const items = fits.flatMap(({ id }) => {
-    const media = byId.get(id);
-    return media ? [{ media, isOff: false }] : [];
-  });
-  return { kind: 'fits', items };
+  const toItems = (ranked: ReadonlyArray<Fit>) =>
+    ranked.flatMap(({ id }) => {
+      const media = byId.get(id);
+      return media ? [{ media, isOff: false }] : [];
+    });
+
+  const items = toItems(fits);
+  const closestItems = items.length === 0 ? toItems(closest) : [];
+
+  return closestItems.length > 0
+    ? { kind: 'closest', items: closestItems }
+    : { kind: 'fits', items };
 }

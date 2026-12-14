@@ -50,6 +50,7 @@
     picked,
     known,
     fits,
+    closest,
     isFitsSettling,
     isHistoryLoading,
     mixtape,
@@ -95,10 +96,14 @@
       fitMedia: $known,
       picks: params.picks,
       fits: $fits,
+      closest: $closest,
       query,
     }),
   );
-  const isSettling = $derived(picker.kind === "fits" && $isFitsSettling);
+  const isFitsView = $derived(
+    picker.kind === "fits" || picker.kind === "closest",
+  );
+  const isSettling = $derived(isFitsView && $isFitsSettling);
   const heldPicker$ = fromRune(() => ({
     picker,
     isSettling,
@@ -192,10 +197,10 @@
   $effect(() => {
     const key = `${params.type}:${params.picks.join()}`;
     const ranOut =
-      picker.kind === "fits" &&
+      isFitsView &&
       !isSettling &&
       !isFull &&
-      picker.items.length === 0;
+      (picker.kind === "closest" || picker.items.length === 0);
     if (!ranOut || reportedNoFits === key) return;
     reportedNoFits = key;
     trackNoFits({ type: params.type, picks: params.picks.length });
@@ -289,6 +294,8 @@
             ? m.header_mixtape_search_results()
             : shownPicker.kind === "fits"
               ? m.header_mixtape_fits()
+              : shownPicker.kind === "closest"
+              ? m.header_mixtape_closest()
               : params.type === "show"
                 ? m.header_mixtape_recent_shows()
                 : m.header_mixtape_recent_movies()}
@@ -299,6 +306,8 @@
               count: String(shownPicker.items.length),
             })}
           </span>
+        {:else if shownPicker.kind === "closest" && !isPickerLoading && !isFull}
+          <span class="small secondary">{m.text_mixtape_closest()}</span>
         {/if}
       </div>
 
