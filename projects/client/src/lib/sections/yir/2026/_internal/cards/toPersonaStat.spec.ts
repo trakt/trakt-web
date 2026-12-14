@@ -90,4 +90,33 @@ describe('util: toPersonaStat', () => {
       }).label,
     );
   });
+
+  it('should speak about the owner when someone else views the card', () => {
+    const own = toPersonaStat({
+      highlight: { kind: 'genre-share', value: 40 },
+      totalMonths: null,
+    }).label;
+    const visitor = toPersonaStat({
+      highlight: { kind: 'genre-share', value: 40 },
+      totalMonths: null,
+      isMe: false,
+    }).label;
+
+    expect(visitor).not.toBe(own);
+  });
+
+  it('should keep labels without a visitor version for visitors', () => {
+    expect(
+      toPersonaStat({
+        highlight: { kind: 'movies', value: 143 },
+        totalMonths: null,
+        isMe: false,
+      }).label,
+    ).toBe(
+      toPersonaStat({
+        highlight: { kind: 'movies', value: 143 },
+        totalMonths: null,
+      }).label,
+    );
+  });
 });

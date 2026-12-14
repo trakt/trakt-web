@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { getYirVoice } from "../voice/getYirVoice";
   import * as m from "$lib/features/i18n/messages";
   import { getLocale, languageTag } from "$lib/features/i18n";
   import { toLocaleWeekdays } from "$lib/sections/yir/_internal/toLocaleWeekdays.ts";
@@ -30,6 +31,8 @@
     stats: YirStatsCategory;
     year: number;
   } = $props();
+
+  const voice = getYirVoice();
 
   const hours = $derived(Math.round(stats.minutes.total / 60));
   const items = $derived(stats.itemsCount ?? 0);
@@ -108,11 +111,12 @@
   const kicker = $derived(
     type === "shows" ? m.yir_section_title_tv_shows() : m.yir_section_title_movies(),
   );
-  const title = $derived(
-    type === "shows"
+  const title = $derived.by(() => {
+    if (!voice.isMe) return m.yir_2026_stats_intro_visitor({ year });
+    return type === "shows"
       ? m.yir_2024_stats_intro_shows({ year })
-      : m.yir_2024_stats_intro_movies({ year }),
-  );
+      : m.yir_2024_stats_intro_movies({ year });
+  });
 </script>
 
 <YirScene {id} {index} {kicker} {title}>

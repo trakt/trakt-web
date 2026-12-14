@@ -35,12 +35,14 @@ type ToPersonaCardDataProps = {
   result: YirPersonaResult;
   persona: YirPersonaId;
   highlights: ReadonlyArray<YirHighlight>;
+  isMe?: boolean;
 };
 
 export function toPersonaCardData({
   result,
   persona,
   highlights,
+  isMe = true,
 }: ToPersonaCardDataProps): PersonaCardData {
   const copy = personaCopy(persona);
   const totalMonths = toTotalMonths({ result, highlights });
@@ -51,7 +53,7 @@ export function toPersonaCardData({
     tagline: copy.tagline,
     number: String(result.cardNumber).padStart(2, '0'),
     stats: highlights.map((highlight) =>
-      toPersonaStat({ highlight, totalMonths }),
+      toPersonaStat({ highlight, totalMonths, isMe }),
     ),
     rating: findValue(highlights, 'avg-rating'),
     share: findValue(highlights, 'top-show-share'),

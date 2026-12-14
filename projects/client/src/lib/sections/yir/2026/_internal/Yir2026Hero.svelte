@@ -37,6 +37,7 @@
       result,
       persona: result.persona,
       highlights: result.highlights,
+      isMe,
     }),
   );
   const runner = $derived(
@@ -45,6 +46,7 @@
           result,
           persona: result.runnerUp,
           highlights: result.runnerUpHighlights,
+          isMe,
         })
       : null,
   );
@@ -92,7 +94,10 @@
   </div>
 
   <div class="yir-2026-hero-copy">
-    <span class="yir-2026-hero-kicker">{revealKicker(result.confidence)}</span>
+    <span class="yir-2026-hero-kicker">{revealKicker({
+        confidence: result.confidence,
+        voice: { isMe, name },
+      })}</span>
     <h1 class="yir-2026-hero-name">{card.name}</h1>
     <p class="yir-2026-hero-tagline">{card.tagline}</p>
 
