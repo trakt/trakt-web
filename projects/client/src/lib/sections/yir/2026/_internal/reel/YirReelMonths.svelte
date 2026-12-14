@@ -5,7 +5,7 @@
   import type { YirPersonaResult } from "$lib/requests/models/YirPersonaResult";
   import { toHumanMonth } from "$lib/utils/formatting/date/toHumanMonth";
   import { fly } from "svelte/transition";
-  import { personaAccent } from "../persona/personaAccent";
+  import { personaAccentOn } from "../persona/personaAccentOn";
   import { personaCopy } from "../persona/personaCopy";
 
   const {
@@ -25,6 +25,9 @@
   const currentMonth = $derived(monthly.at(monthIndex));
 
   const language = languageTag();
+
+  const TEXT_CONTRAST = 4.5;
+  const SHAPE_CONTRAST = 3;
 </script>
 
 <div class="yir-reel-month-head">
@@ -44,9 +47,11 @@
   {#key monthIndex}
     <span
       class="yir-reel-month-persona-name"
-      style:color={personaAccent(
-        currentMonth?.persona ?? fallback,
-      )}
+      style:color={personaAccentOn({
+        id: currentMonth?.persona ?? fallback,
+        on: fallback,
+        minContrast: TEXT_CONTRAST,
+      })}
       in:fly={{ y: 24, duration: isReducedMotion ? 0 : yirBeats(3.5) }}
     >
       {personaCopy(currentMonth?.persona ?? fallback).name}
@@ -63,7 +68,11 @@
     <li
       class:is-on={index <= monthIndex}
       class:is-current={index === monthIndex}
-      style:--dot={personaAccent(entry.persona)}
+      style:--dot={personaAccentOn({
+        id: entry.persona,
+        on: fallback,
+        minContrast: SHAPE_CONTRAST,
+      })}
     >
       <i></i>
       {toHumanMonth(
