@@ -1,8 +1,14 @@
 <script lang="ts">
-  const { count, label }: { count: number; label?: string } = $props();
+  type CountBadgeProps = {
+    count: number;
+    label?: string;
+    variant?: "default" | "neutral";
+  };
+
+  const { count, label, variant = "default" }: CountBadgeProps = $props();
 </script>
 
-<trakt-count-badge class="trakt-count-badge">
+<trakt-count-badge class="trakt-count-badge" data-variant={variant}>
   {#if label}
     <span class="count-badge-label">{label}</span>
   {/if}
@@ -29,6 +35,11 @@
     font-size: var(--font-size-tag);
     font-weight: 600;
     line-height: 1;
+
+    &[data-variant="neutral"] {
+      background-color: var(--color-background-indicator-tag);
+      color: var(--color-background);
+    }
 
     .count-badge-label {
       @include visually-hidden;
