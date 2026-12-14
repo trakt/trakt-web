@@ -68,4 +68,13 @@ describe('util: buildYirScenes', () => {
     expect(scenes.at(0)?.kind).toBe('persona');
     expect(scenes.at(1)?.kind).toBe('play');
   });
+
+  it('should place hot takes before the credits', () => {
+    const kinds = buildYirScenes(YirDetailMappedMock).map(
+      (scene) => scene.kind,
+    );
+
+    expect(kinds.indexOf('hot-takes')).toBeGreaterThan(-1);
+    expect(kinds.indexOf('hot-takes')).toBeLessThan(kinds.indexOf('credits'));
+  });
 });

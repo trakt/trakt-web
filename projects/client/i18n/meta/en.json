@@ -13527,6 +13527,52 @@
         }
       }
     },
+    "yir_2026_hot_takes_kicker": {
+      "default": "Hot takes",
+      "description": "Kicker of the 2026 Year in Review scene that compares the ratings of the user with the Trakt community score."
+    },
+    "yir_2026_hot_takes_title": {
+      "default": "Where you out-scored Trakt",
+      "description": "Title of the 2026 Year in Review scene listing the titles the user rated highest above the Trakt community score."
+    },
+    "yir_2026_hot_takes_lead_hotter": {
+      "default": "Across your top-rated titles, you rated {points} above Trakt on average.",
+      "description": "Lead of the 2026 Year in Review hot takes scene when the user rates above the community on average. points is the average gap on the 5 star scale, like 0.8.",
+      "variables": {
+        "points": {
+          "type": "string"
+        }
+      }
+    },
+    "yir_2026_hot_takes_lead_cooler": {
+      "default": "Across your top-rated titles, you rated {points} below Trakt on average.",
+      "description": "Lead of the 2026 Year in Review hot takes scene when the user rates below the community on average. points is the average gap on the 5 star scale, like 0.8.",
+      "variables": {
+        "points": {
+          "type": "string"
+        }
+      }
+    },
+    "yir_2026_hot_takes_you": {
+      "default": "You",
+      "description": "Label for the rating of the user in the 2026 Year in Review hot takes scene."
+    },
+    "yir_2026_hot_takes_trakt": {
+      "default": "Trakt",
+      "description": "Label for the community rating in the 2026 Year in Review hot takes scene."
+    },
+    "yir_2026_hot_takes_row": {
+      "default": "You rated it {yours}, Trakt rates it {trakt}",
+      "description": "Accessible label for the rating comparison of one title in the 2026 Year in Review hot takes scene.",
+      "variables": {
+        "yours": {
+          "type": "string"
+        },
+        "trakt": {
+          "type": "string"
+        }
+      }
+    },
     "yir_2026_credits_kicker": {
       "default": "Credits",
       "description": "Kicker above the people section of the 2026 Year in Review, styled like film end credits."

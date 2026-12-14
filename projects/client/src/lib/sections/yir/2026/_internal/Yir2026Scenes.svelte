@@ -7,6 +7,7 @@
   import YirCountriesScene from "./scenes/YirCountriesScene.svelte";
   import YirCreditsScene from "./scenes/YirCreditsScene.svelte";
   import YirGenresScene from "./scenes/YirGenresScene.svelte";
+  import YirHotTakesScene from "./scenes/YirHotTakesScene.svelte";
   import YirPersonaScene from "./scenes/YirPersonaScene.svelte";
   import YirPlayScene from "./scenes/YirPlayScene.svelte";
   import YirRatedScene from "./scenes/YirRatedScene.svelte";
@@ -57,6 +58,8 @@
     <YirCountriesScene id={scene.id} {index} type={scene.type} group={scene.group} />
   {:else if scene.kind === "trends"}
     <YirTrendsScene id={scene.id} {index} type={scene.type} items={scene.items} {year} />
+  {:else if scene.kind === "hot-takes"}
+    <YirHotTakesScene id={scene.id} {index} takes={scene.takes} />
   {:else if scene.kind === "credits"}
     <YirCreditsScene id={scene.id} {index} {slug} {year} />
   {:else if scene.kind === "thanks"}
