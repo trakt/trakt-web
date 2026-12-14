@@ -10,10 +10,12 @@ import type {
   YirWatchedItem,
 } from '$lib/requests/models/YirDetail.ts';
 import type { MediaEntry } from '$lib/requests/models/MediaEntry.ts';
+import type { YirPersonaResult } from '$lib/requests/models/YirPersonaResult.ts';
 
 type MediaType = 'shows' | 'movies';
 
 export type YirSceneSpec =
+  | { kind: 'persona'; id: string; result: YirPersonaResult }
   | { kind: 'play'; id: string; moment: 'first' | 'last'; item: YirWatchedItem }
   | { kind: 'stats'; id: string; type: MediaType; stats: YirStatsCategory }
   | { kind: 'top'; id: string; type: MediaType; items: YirMostWatchedItem[] }
@@ -107,12 +109,16 @@ function mediaScenes(
 
 export function buildYirScenes(
   detail: YirDetail | null,
+  result?: YirPersonaResult | null,
 ): ReadonlyArray<YirSceneSpec> {
   if (!detail) return [];
 
   const thanks = detail.thanks;
 
   return [
+    ...(result
+      ? [{ kind: 'persona' as const, id: 'section-persona', result }]
+      : []),
     ...(detail.firstWatched
       ? [
           {

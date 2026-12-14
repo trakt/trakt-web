@@ -17,6 +17,9 @@
   import { reelTopTitle } from "./reelTopTitle";
   import { toPersonaCardData } from "../cards/toPersonaCardData";
   import { traitLabel } from "../persona/traitLabel";
+  import { revealKicker } from "../persona/revealKicker";
+  import { streakRange } from "../persona/streakRange";
+  import { toHumanDateRange } from "$lib/utils/formatting/date/toHumanDateRange";
   import YirHybridStamp from "../cards/YirHybridStamp.svelte";
   import YirReelCta from "./YirReelCta.svelte";
   import YirReelFlipCard from "./YirReelFlipCard.svelte";
@@ -58,6 +61,7 @@
   );
 
   const locale = getLocale();
+  const streakDates = $derived(streakRange(result.streak));
 
   const hours = $derived(
     Math.round((detail?.stats.all.minutes.total ?? 0) / 60),
@@ -136,7 +140,7 @@
   const isCtaVisible = $derived(reduced || at("card") > 0.55);
 
   const kicker = (isRunnerFace: boolean) => {
-    if (!runner) return m.yir_2026_reel_and_you_are();
+    if (!runner) return revealKicker(result.confidence);
     return isRunnerFace
       ? m.yir_2026_reel_a_little_bit({ persona: runner.name })
       : m.yir_2026_reel_but_mostly();
@@ -361,6 +365,11 @@
               reach={reach("streak")}
             />
             <span class="yir-reel-sub">{m.yir_2026_reel_days_in_row()}</span>
+            {#if streakDates}
+              <span class="yir-reel-sub">
+                {toHumanDateRange({ ...streakDates, locale })}
+              </span>
+            {/if}
           </div>
         </section>
 
@@ -410,7 +419,7 @@
             </div>
 
             <span class="yir-reel-kicker is-desktop">
-              {m.yir_2026_reel_and_you_are()}
+              {revealKicker(result.confidence)}
             </span>
             <span class="yir-reel-big is-desktop">{primary.name}</span>
             <span class="yir-reel-sub is-desktop">{primary.tagline}</span>
