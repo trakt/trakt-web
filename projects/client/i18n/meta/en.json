@@ -2500,6 +2500,18 @@
       "default": "You like",
       "description": "Section title for recommendation sources based on liked subgenres."
     },
+    "text_recommendation_no_reasons": {
+      "default": "We don't have a clear reason for this one yet. Watch, rate and favorite more titles to see why we pick them.",
+      "description": "Shown in the Why was this recommended drawer when there is no reason to list."
+    },
+    "text_vip_upsell_recommendation_reasons_title": {
+      "default": "See every reason",
+      "description": "Title of the VIP line at the end of the Why was this recommended drawer, shown to free members."
+    },
+    "text_vip_upsell_recommendation_reasons": {
+      "default": "VIPs see all the titles and people behind each pick",
+      "description": "Text of the VIP line at the end of the Why was this recommended drawer, shown to free members."
+    },
     "list_title_recommendation_sources_people": {
       "default": "You keep watching",
       "description": "Section title for a recommendation explained by a director, creator or actor the user has watched in several titles."
