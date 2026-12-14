@@ -1,4 +1,4 @@
-import { createBulkEpisodeIntl } from '$lib/features/intl-overlay/createBulkEpisodeIntl.ts';
+import { createBulkIntlOverlay } from '$lib/features/intl-overlay/createBulkIntlOverlay.ts';
 import { createBulkMediaIntl } from '$lib/features/intl-overlay/createBulkMediaIntl.ts';
 import { withOverlayLoading } from '$lib/features/intl-overlay/withOverlayLoading.ts';
 import { flattenQueryPages } from '$lib/features/query/flattenQueryPages.ts';
@@ -6,7 +6,7 @@ import {
   useAllPagesInfiniteQuery,
   useQuery,
 } from '$lib/features/query/useQuery.ts';
-import type { EpisodeEntry } from '$lib/requests/models/EpisodeEntry.ts';
+import type { CreditedEpisode } from '$lib/requests/models/CreditedEpisode.ts';
 import type { ShowEntry } from '$lib/requests/models/ShowEntry.ts';
 import { personShowEpisodesQuery } from '$lib/requests/queries/people/personShowEpisodesQuery.ts';
 import { showSummaryQuery } from '$lib/requests/queries/shows/showSummaryQuery.ts';
@@ -32,7 +32,15 @@ export function usePersonShowEpisodes(
   );
 
   const showOverlay = createBulkMediaIntl<ShowEntry>();
-  const episodesOverlay = createBulkEpisodeIntl<EpisodeEntry>();
+  const episodesOverlay = createBulkIntlOverlay<CreditedEpisode>({
+    getTargets: (entry) => [
+      {
+        id: entry.episode.id,
+        type: 'episode',
+        apply: (acc, title) => ({ ...acc, episode: { ...acc.episode, title } }),
+      },
+    ],
+  });
 
   const baseLoading = combineLatest([show, episodes]).pipe(
     map(

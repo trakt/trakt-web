@@ -1,9 +1,8 @@
 <script lang="ts">
   import DropdownItem from "$lib/components/dropdown/DropdownItem.svelte";
-  import PlayIcon from "$lib/components/icons/PlayIcon.svelte";
+  import BulletListIcon from "$lib/components/icons/BulletListIcon.svelte";
   import EpisodeCountTag from "$lib/components/media/tags/EpisodeCountTag.svelte";
   import { TagIntlProvider } from "$lib/components/media/tags/TagIntlProvider";
-  import Link from "$lib/components/link/Link.svelte";
   import * as m from "$lib/features/i18n/messages";
   import SpoilerBlur from "$lib/features/spoilers/components/SpoilerBlur.svelte";
   import { useMediaSpoiler } from "$lib/features/spoilers/useMediaSpoiler.ts";
@@ -50,17 +49,10 @@
 {#snippet episodeCountTag()}
   {#if mediaCredit.episodeCount}
     <SpoilerBlur {isSpoilerHidden}>
-      <Link
-        href={episodesLink.href}
-        noscroll={episodesLink.noscroll}
-        replacestate={episodesLink.replacestate}
-        color="accent"
-      >
-        <EpisodeCountTag
-          i18n={TagIntlProvider}
-          count={mediaCredit.episodeCount}
-        />
-      </Link>
+      <EpisodeCountTag
+        i18n={TagIntlProvider}
+        count={mediaCredit.episodeCount}
+      />
     </SpoilerBlur>
   {/if}
 {/snippet}
@@ -72,9 +64,9 @@
     noscroll={episodesLink.noscroll}
     replacestate={episodesLink.replacestate}
   >
-    {m.button_text_list_credited_episodes()}
+    {m.text_credited_episodes()}
     {#snippet icon()}
-      <PlayIcon />
+      <BulletListIcon />
     {/snippet}
   </DropdownItem>
 {/snippet}

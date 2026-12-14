@@ -2,10 +2,13 @@
   import FadeInDrawer from "$lib/components/drawer/FadeInDrawer.svelte";
   import LoadingIndicator from "$lib/components/icons/LoadingIndicator.svelte";
   import GridList from "$lib/components/lists/grid-list/GridList.svelte";
+  import TextTag from "$lib/components/tags/TextTag.svelte";
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
   import { useTrack } from "$lib/features/analytics/useTrack.ts";
   import * as m from "$lib/features/i18n/messages.ts";
   import EpisodeItem from "$lib/sections/lists/components/EpisodeItem.svelte";
+  import type { CreditedEpisode } from "$lib/requests/models/CreditedEpisode.ts";
+  import { toTranslatedJob } from "$lib/utils/formatting/string/toTranslatedJob";
   import { isUpcoming } from "$lib/utils/media/isUpcoming.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
   import { onMount } from "svelte";
@@ -24,6 +27,11 @@
   const { track } = useTrack(AnalyticsEvent.PersonEpisodes);
   onMount(() => track());
 
+  const toRole = ({ characters, jobs }: CreditedEpisode) =>
+    characters.length > 0
+      ? characters.join(", ")
+      : jobs.map((job) => toTranslatedJob(job)).join(", ");
+
   const metaInfo = $derived(
     $isLoading
       ? undefined
@@ -33,7 +41,7 @@
 
 <FadeInDrawer
   {onClose}
-  title={$show?.title ?? m.tab_text_seasons_episodes()}
+  title={$show?.title ?? m.text_credited_episodes()}
   {metaInfo}
   size="large"
 >
@@ -47,14 +55,19 @@
         items={$episodes}
         --width-item="var(--width-summary-card)"
       >
-        {#snippet item(episode)}
+        {#snippet item(credit)}
+          {@const role = toRole(credit)}
+          {#snippet roleTag()}
+            <TextTag>{role}</TextTag>
+          {/snippet}
           <EpisodeItem
-            {episode}
+            episode={credit.episode}
             {media}
-            variant={isUpcoming(episode) ? "upcoming" : "default"}
+            variant={isUpcoming(credit.episode) ? "upcoming" : "default"}
             context="show"
             style="minimal"
             source="person-episodes"
+            tag={role ? roleTag : undefined}
           />
         {/snippet}
       </GridList>
