@@ -17505,6 +17505,14 @@
       "default": "Rate something",
       "description": "Call to action on the onboarding rating step; opens the history page where watched titles can be rated."
     },
+    "onboarding_step_follow_share_cta": {
+      "default": "Share my profile",
+      "description": "Call to action on the onboarding follow step; opens the share sheet with a link to the member's own profile."
+    },
+    "onboarding_step_follow_team_cta": {
+      "default": "Meet the team",
+      "description": "Second choice on the onboarding follow step; opens the About page where the Trakt team is listed."
+    },
     "onboarding_step_follow_cta": {
       "default": "Find people",
       "description": "Call to action on the onboarding follow step; opens the About page where the Trakt team is listed."
