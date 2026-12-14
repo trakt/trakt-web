@@ -259,7 +259,7 @@
   }
 
   :global(#{$b}[data-size=tag]) {
-    --button-height: var(--ni-20);
+    --button-height: var(--button-tag-height, var(--ni-20));
     padding: var(--ni-2) var(--ni-10);
     min-width: var(--ni-48);
     box-sizing: border-box;

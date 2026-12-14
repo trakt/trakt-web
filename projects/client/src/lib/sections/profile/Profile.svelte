@@ -16,7 +16,6 @@
   import MyActivityList from "./components/MyActivityList.svelte";
   import ProfileContainer from "./components/ProfileContainer.svelte";
   import ProfileDetails from "./components/ProfileDetails.svelte";
-  import ProfilesList from "./components/ProfilesList.svelte";
   import ProgressList from "./components/ProgressList.svelte";
   import SocialHubList from "./components/SocialHubList.svelte";
   import type { DisplayableProfileProps } from "./DisplayableProfileProps.ts";
@@ -77,8 +76,6 @@
 {#if slug === "me"}
   <LibraryList mode={$mode} />
 {/if}
-
-<ProfilesList {slug} />
 
 <ProfileDrawer {slug} {profile} />
 

@@ -8,7 +8,11 @@
   import { toDisplayableName } from "$lib/utils/profile/toDisplayableName";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
 
-  const { profile, href }: { profile: UserProfile; href?: string } = $props();
+  const {
+    profile,
+    href,
+    subtitle,
+  }: { profile: UserProfile; href?: string; subtitle?: string } = $props();
   const { navigation } = useNavigation();
 </script>
 
@@ -35,6 +39,9 @@
   </Link>
   <div class="profile-footer">
     <p class="bold ellipsis">{toDisplayableName(profile)}</p>
+    {#if subtitle}
+      <p class="small secondary ellipsis">{subtitle}</p>
+    {/if}
   </div>
 </div>
 
@@ -120,10 +127,15 @@
 
   .profile-footer {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
 
     width: 100%;
     padding: 0 var(--ni-4);
     box-sizing: border-box;
+
+    p {
+      max-width: 100%;
+    }
   }
 </style>

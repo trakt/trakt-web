@@ -5599,6 +5599,33 @@
       "default": "Leaderboard",
       "description": "Label for the follows pill on a profile that opens the leaderboard."
     },
+    "text_profile_followers_count": {
+      "default": "{count} Followers",
+      "description": "Chip in the profile header with the number of followers. Opens the full social page on the followers list.",
+      "variables": {
+        "count": {
+          "type": "string"
+        }
+      }
+    },
+    "text_profile_following_count": {
+      "default": "{count} Following",
+      "description": "Chip in the profile header with the number of people the user follows. Opens the full social page on the following list.",
+      "variables": {
+        "count": {
+          "type": "string"
+        }
+      }
+    },
+    "text_profile_follow_requests_count": {
+      "default": "{count} Requests",
+      "description": "Chip in the user's own profile header with the number of pending follow requests. Opens the full social page on the requests list.",
+      "variables": {
+        "count": {
+          "type": "string"
+        }
+      }
+    },
     "text_leaderboard_following_count": {
       "default": "{count} following",
       "description": "Caption under the leaderboard pill label with the number of people the user follows.",
@@ -10440,10 +10467,6 @@
     "button_label_view_all_favorites": {
       "default": "View all favorites",
       "description": "Aria-label for the button that allows users to view all favorite movies and/or shows."
-    },
-    "button_label_view_all_social": {
-      "default": "View all social connections",
-      "description": "Aria-label for the button that allows users to view all social connections."
     },
     "drawer_title_sort": {
       "default": "Sort By",

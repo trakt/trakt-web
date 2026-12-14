@@ -19,7 +19,6 @@
     id={{ scope: "social-hub-list", key: "friends" }}
     {items}
     title={m.list_title_social_hub()}
-    --height-list="var(--height-profile-list)"
     drilldown={{
       href: UrlBuilder.social.home(),
       label: m.link_label_open_social_hub(),
@@ -39,8 +38,20 @@
   </SectionList>
 </div>
 
-<style>
+<style lang="scss">
+  @use "$style/scss/mixins/index" as *;
+
   .trakt-social-hub-friends {
+    --width-profile-item: var(--ni-104);
+    --height-profile-item: calc(var(--width-profile-item) * 1.2 + var(--ni-16));
+    --height-list: calc(
+      var(--height-profile-item) + var(--layout-scrollbar-width)
+    );
+
+    @include for-tablet-sm-and-below {
+      --width-profile-item: var(--min-profile-item-width);
+    }
+
     :global(.trakt-list-item-container) {
       gap: var(--ni-0);
     }

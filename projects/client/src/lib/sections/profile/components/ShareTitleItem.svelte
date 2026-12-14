@@ -41,7 +41,7 @@
   <div class="share-sender-tag">
     <StemTag>
       <span class="sender-avatars">
-        <AvatarStack {avatars} size="tiny" linked={false} />
+        <AvatarStack {avatars} size="small" linked={false} />
       </span>
       <p class="bold ellipsis">
         {sender ? toDisplayableName(sender) : ""}
@@ -80,13 +80,24 @@
     --color-background-stem-tag: var(--color-background-cover-tag);
     --shadow-stem-tag: var(--shadow-cover-tag);
 
+    --sender-tag-inset: calc(var(--ni-2) + var(--ni-1));
+
     min-width: 0;
+
+    :global(.trakt-stem-tag .trakt-tag) {
+      height: auto;
+      padding-block: var(--sender-tag-inset);
+      padding-inline-start: var(--sender-tag-inset);
+      padding-inline-end: var(--ni-10);
+      gap: var(--gap-xs);
+    }
+
+    :global(.trakt-stem-tag .trakt-tag p) {
+      font-size: var(--ni-12);
+    }
 
     .sender-avatars {
       display: inline-flex;
-
-      margin-block: calc((var(--ni-12) - var(--ni-18)) / 2);
-      margin-inline-start: calc(var(--ni-1) - var(--ni-8));
     }
   }
 </style>
