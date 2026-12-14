@@ -22,6 +22,10 @@ and sent by `_internal/createHalEngine.ts`.
 4. If the payload needs shaping, put that in a pure `to*Tracking` mapper with a
    spec. Example: `sections/vip/_internal/cancel/utils/toVipCancelTracking.ts`.
 
+Every event also carries `user_type` and `surface` (`mobile`, `mobile-pwa`,
+`large`, `large-pwa`). `AnalyticsProvider.svelte` adds both, so never put the
+screen size or the PWA state in an event payload.
+
 ## HAL allowlist (blocking)
 
 - HAL skips an event whose name isn't on its server-side allowlist.
