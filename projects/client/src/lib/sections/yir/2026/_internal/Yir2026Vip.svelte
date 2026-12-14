@@ -21,8 +21,16 @@
   import YirPersonaToggles from "./YirPersonaToggles.svelte";
   import { setYirVoice } from "./voice/setYirVoice";
 
-  const { detail, slug, year, name, isMe, fallback, onview }: Yir2026VipProps =
-    $props();
+  const {
+    detail,
+    slug,
+    year,
+    name,
+    isMe,
+    fallback,
+    onview,
+    slurm,
+  }: Yir2026VipProps = $props();
 
   setYirVoice({
     get isMe() {
@@ -95,7 +103,7 @@
   <YirPersonaTheme persona={$persona.persona} runnerUp={$persona.runnerUp}>
     <div class="yir-2026-page" class:is-covered={isReelOpen}>
       <ReviewPageShell id="year-in-review" headerForeground="theme">
-        <YirHeader {slug} {year} />
+        <YirHeader {slug} {year} {slurm} />
         {#key arrivals}
           <Yir2026Hero
             result={$persona}

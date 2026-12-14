@@ -14,20 +14,15 @@
   import { setMonth } from "date-fns/setMonth";
   import YirBars from "../scenes/YirBars.svelte";
   import YirScene from "../scenes/YirScene.svelte";
-  import type { FreeYearReview } from "./FreeYearReview";
   import YirFreeHero from "./YirFreeHero.svelte";
+  import type { YirFreeReviewProps } from "./YirFreeReviewProps";
 
-  const {
-    review,
-    year,
-  }: {
-    review: FreeYearReview | null;
-    year: number;
-  } = $props();
+  const { review, year, profile }: YirFreeReviewProps = $props();
 
   const MAX_TOP_TITLES = 10;
 
   const { user } = useUser();
+  const owner = $derived(profile ?? $user);
 
   const watched = $derived(review?.watched ?? null);
   const stats = $derived(review?.stats ?? null);
@@ -90,9 +85,9 @@
 <YirFreeHero
   {watched}
   {year}
-  name={$user ? toDisplayableName($user) : ""}
-  avatarUrl={$user?.avatar.url ?? ""}
-  joinedAt={$user?.joinedAt}
+  name={owner ? toDisplayableName(owner) : ""}
+  avatarUrl={owner?.avatar.url ?? ""}
+  joinedAt={owner?.joinedAt ?? undefined}
 />
 
 {#if review && !hasPlays}

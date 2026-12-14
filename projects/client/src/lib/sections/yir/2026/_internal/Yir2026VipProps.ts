@@ -9,4 +9,5 @@ export type Yir2026VipProps = {
   isMe: boolean;
   fallback: Snippet;
   onview: () => void;
+  slurm?: string;
 };

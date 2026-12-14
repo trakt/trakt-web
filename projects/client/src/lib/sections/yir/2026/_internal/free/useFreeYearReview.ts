@@ -1,5 +1,7 @@
-import { useUser } from '$lib/features/auth/stores/useUser.ts';
 import { toReviewFromWatched } from '$lib/sections/review/toReviewFromWatched.ts';
+import { useOwnerFavorites } from '$lib/sections/review/useOwnerFavorites.ts';
+import { useOwnerHistory } from '$lib/sections/review/useOwnerHistory.ts';
+import { useOwnerRatings } from '$lib/sections/review/useOwnerRatings.ts';
 import { withUserRatings } from '$lib/sections/review/withUserRatings.ts';
 import { combineLatest, map, type Observable } from 'rxjs';
 import type { FreeYearReview } from './FreeYearReview.ts';
@@ -8,10 +10,25 @@ import { toFreeYearStats } from './toFreeYearStats.ts';
 type FreeYearReviewParams = {
   year: number;
   isEnabled: boolean;
+  slurm?: string;
 };
 
 export function useFreeYearReview(params: Observable<FreeYearReviewParams>) {
-  const { history, ratings, favorites } = useUser();
+  const history = useOwnerHistory(
+    params.pipe(
+      map(({ year, isEnabled, slurm }) => ({
+        startDate: new Date(year, 0, 1),
+        endDate: new Date(year + 1, 0, 1),
+        isEnabled,
+        slurm,
+      })),
+    ),
+  );
+  const scope = params.pipe(
+    map(({ isEnabled, slurm }) => ({ isEnabled, slurm })),
+  );
+  const ratings = useOwnerRatings(scope);
+  const favorites = useOwnerFavorites(scope);
 
   const review = combineLatest([params, history, ratings, favorites]).pipe(
     map(([$params, $history, $ratings, $favorites]): FreeYearReview | null => {

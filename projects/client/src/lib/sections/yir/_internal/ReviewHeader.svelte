@@ -29,6 +29,7 @@
     shareText,
     sourceId,
     isShareable = true,
+    slurm,
   }: {
     slug: string;
     prevUrl: string;
@@ -39,9 +40,10 @@
     shareText: string;
     sourceId: string;
     isShareable?: boolean;
+    slurm?: string;
   } = $props();
 
-  const profileQuery = $derived(useQuery(userProfileQuery({ slug })));
+  const profileQuery = $derived(useQuery(userProfileQuery({ slug, slurm })));
   const profile = $derived(profileQuery.pipe(map(($q) => $q.data)));
 
   const { share } = $derived(useShare({ id: sourceId }));

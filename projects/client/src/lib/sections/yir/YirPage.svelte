@@ -1,6 +1,7 @@
 <script lang="ts">
   import { useIsMe } from "$lib/features/auth/stores/useIsMe";
   import { useUser } from "$lib/features/auth/stores/useUser";
+  import { resolveSlurm } from "$lib/features/webview/resolveSlurm.ts";
   import type { YirYear } from "$lib/requests/models/YirYear";
   import { useQuery } from "$lib/features/query/useQuery";
   import { userProfileQuery } from "$lib/requests/queries/users/userProfileQuery";
@@ -20,24 +21,48 @@
 
   const { user } = useUser();
   const { isMe } = $derived(useIsMe(slug));
+  const slurm = resolveSlurm();
+  const tokenOwnerQuery = useQuery(
+    userProfileQuery({ slug: "me", slurm, enabled: Boolean(slurm) }),
+  );
+  const tokenOwner = tokenOwnerQuery.pipe(map(($query) => $query.data));
+  const isTokenOwnerLoading = tokenOwnerQuery.pipe(map(toLoadingState));
+  const isTokenOwner = $derived(
+    Boolean(slurm) &&
+      (slug === "me" ||
+        slug.toLowerCase() === $tokenOwner?.slug?.toLowerCase()),
+  );
+  const isResolvingToken = $derived(
+    Boolean(slurm) && slug !== "me" && $isTokenOwnerLoading,
+  );
+  const ownerSlurm = $derived(isTokenOwner ? slurm : undefined);
+
   const profileQuery = useQuery(
-    fromRune(() => slug).pipe(
-      map(($slug) => userProfileQuery({ slug: $slug })),
+    fromRune(() => ({ slug, slurm: ownerSlurm })).pipe(
+      map((params) => userProfileQuery(params)),
     ),
   );
   const profile = profileQuery.pipe(map(($query) => $query.data));
   const isProfileLoading = profileQuery.pipe(map(toLoadingState));
 
+  const isOwner = $derived($isMe || isTokenOwner);
+  const isSessionOwner = $derived($isMe && !isTokenOwner);
   const isTierKnown = $derived(
-    $isMe ? Boolean($user) : Boolean($profile) || !$isProfileLoading,
+    !isResolvingToken &&
+      (isSessionOwner
+        ? Boolean($user)
+        : Boolean($profile) || !$isProfileLoading),
   );
   const canBeVip = $derived(
-    $isMe
-      ? Boolean($user?.isVip)
+    isOwner
+      ? Boolean(isSessionOwner ? $user?.isVip : $profile?.isVip)
       : Boolean($profile?.isVip || $profile?.isDirector),
   );
   const canLoadDetail = $derived(
-    year === 2026 ? canBeVip : !$isMe || Boolean($user?.isVip),
+    !isResolvingToken &&
+      (year === 2026 || isTokenOwner
+        ? canBeVip
+        : !$isMe || Boolean($user?.isVip)),
   );
   const { detail, isLoading } = $derived(
     canLoadDetail
@@ -78,6 +103,8 @@
         profile={$profile ?? null}
         {isTierKnown}
         {canBeVip}
+        {isOwner}
+        slurm={ownerSlurm}
       />
     {/snippet}
     {@render review()}
