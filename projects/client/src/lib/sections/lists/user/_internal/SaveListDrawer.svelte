@@ -13,12 +13,18 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import type { ListPrivacy } from "$lib/requests/models/ListPrivacy";
   import type { MediaListSummary } from "$lib/requests/models/MediaListSummary";
+  import { useQuery } from "$lib/features/query/useQuery.ts";
+  import { followersQuery } from "$lib/requests/queries/users/followersQuery.ts";
   import { iffy } from "$lib/utils/function/iffy";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
 
   import { writable } from "$lib/utils/store/WritableSubject.ts";
+  import { map } from "rxjs";
+  import { onMount } from "svelte";
   import { WATCHLIST_SORT_OPTIONS } from "../constants/index.ts";
   import type { SortDirection } from "../models/SortDirection.ts";
+  import ListCreatedOffer from "./ListCreatedOffer.svelte";
+  import ManageCollaboratorsDrawerHost from "./ManageCollaboratorsDrawerHost.svelte";
   import { useSaveList } from "./useSaveList";
 
 
@@ -40,6 +46,26 @@
   const isOpen = writable(true);
 
   const { user } = useUser();
+
+  const followers = useQuery(
+    user.pipe(
+      map(({ slug }) => ({
+        ...followersQuery({ slug }),
+        enabled: props.type === "create" && slug.length > 0,
+      })),
+    ),
+  );
+  let hasFollowers = $state(false);
+
+  onMount(() => {
+    const subscription = followers.subscribe(({ data }) => {
+      hasFollowers = (data?.length ?? 0) > 0;
+    });
+    return () => subscription.unsubscribe();
+  });
+
+  let createdList = $state<{ id: number; name: string } | null>(null);
+  let isAddingCollaborators = $state(false);
 
   const defaultValues = iffy(() => {
     if (props.type === "create") {
@@ -99,7 +125,7 @@
   async function handleSubmit() {
     const owner = currentListPageOwner;
 
-    const slug = await saveList({
+    const saved = await saveList({
       name: $name,
       description: $description,
       privacy: $privacy,
@@ -107,6 +133,7 @@
       sortHow: $sortHow,
     });
 
+    const slug = saved?.slug;
     if (owner && slug) {
       const target = UrlBuilder.users(owner).lists(slug);
 
@@ -117,7 +144,14 @@
       }
     }
 
-    if ($isOpen) onClose();
+    if (!$isOpen) return;
+
+    if (hasFollowers && saved?.listId) {
+      createdList = { id: saved.listId, name: $name };
+      return;
+    }
+
+    onClose();
   }
 
   const isDirty = $derived(
@@ -129,87 +163,105 @@
   );
 </script>
 
-<Drawer
-  onClose={() => {
-    isOpen.set(false);
-    onClose();
-  }}
-  size="auto"
-  title={props.type === "create"
-    ? m.page_title_create_list()
-    : m.page_title_edit_list()}
-  classList="trakt-save-list-drawer"
->
-  {#snippet badge()}
-    <ListPrivacySwitch
-      privacy={$privacy}
-      hasLegacyState
-      onChange={(next) => privacy.set(next)}
-    />
-  {/snippet}
-
-  <Form
-    onSubmit={handleSubmit}
-    onCancel={onClose}
-    disabled={$isSaving || !isDirty}
-    isCancelDisabled={$isSaving}
-    confirmButtonText={props.type === "create"
-      ? m.button_text_create()
-      : m.button_text_apply()}
-    confirmButtonLabel={props.type === "create"
-      ? m.button_label_create_list()
-      : m.button_label_apply()}
+{#if createdList && isAddingCollaborators}
+  <ManageCollaboratorsDrawerHost
+    list={{ ...createdList, user: $user }}
+    {onClose}
+  />
+{:else}
+  <Drawer
+    onClose={() => {
+      isOpen.set(false);
+      onClose();
+    }}
+    size="auto"
+    title={createdList
+      ? createdList.name
+      : props.type === "create"
+        ? m.page_title_create_list()
+        : m.page_title_edit_list()}
+    classList="trakt-save-list-drawer"
   >
-    <div class="trakt-list-properties">
-      <FormInput
-        placeholder={m.input_placeholder_lists_name()}
-        onChange={(value) => name.set(value.trim())}
-        disabled={$isSaving}
-        value={$name}
-        autofocus
-        required
-        validation={{
-          isValid: (value) => value.trim().length > 0,
-          errorText: m.validation_text_list_name(),
-        }}
-      />
-      <FormInput
-        placeholder={m.input_placeholder_lists_description()}
-        onChange={description.set}
-        disabled={$isSaving}
-        value={$description}
-      />
-      {#if props.type === "update"}
-        <div class="trakt-list-sort-order">
-          <span>{m.text_default_sort_order()}</span>
-          <div class="sort-order-controls">
-            <div class="sort-order-field">
-              <SingleSelect
-                options={sortByOptions}
-                value={$sortBy}
-                placeholder={m.text_default_sort_order()}
-                disabled={$isSaving}
-                autoWidth
-                onChange={(value) => sortBy.set(value)}
-              />
-            </div>
-            <ActionButton
-              type="button"
-              style="flat"
-              variant="secondary"
-              label={sortDirectionLabel}
-              disabled={$isSaving}
-              onclick={() =>
-                sortHow.set(currentSortHow === "asc" ? "desc" : "asc")}
-            >
-              <SortDirectionIcon direction={currentSortHow} />
-            </ActionButton>
-          </div>
-        </div>
+    {#snippet badge()}
+      {#if !createdList}
+        <ListPrivacySwitch
+          privacy={$privacy}
+          hasLegacyState
+          onChange={(next) => privacy.set(next)}
+        />
       {/if}
-    </div>
-  </Form>
-</Drawer>
+    {/snippet}
+
+    {#if createdList}
+      <ListCreatedOffer
+        onOpen={() => (isAddingCollaborators = true)}
+        {onClose}
+      />
+    {:else}
+      <Form
+        onSubmit={handleSubmit}
+        onCancel={onClose}
+        disabled={$isSaving || !isDirty}
+        isCancelDisabled={$isSaving}
+        confirmButtonText={props.type === "create"
+          ? m.button_text_create()
+          : m.button_text_apply()}
+        confirmButtonLabel={props.type === "create"
+          ? m.button_label_create_list()
+          : m.button_label_apply()}
+      >
+        <div class="trakt-list-properties">
+          <FormInput
+            placeholder={m.input_placeholder_lists_name()}
+            onChange={(value) => name.set(value.trim())}
+            disabled={$isSaving}
+            value={$name}
+            autofocus
+            required
+            validation={{
+              isValid: (value) => value.trim().length > 0,
+              errorText: m.validation_text_list_name(),
+            }}
+          />
+          <FormInput
+            placeholder={m.input_placeholder_lists_description()}
+            onChange={description.set}
+            disabled={$isSaving}
+            value={$description}
+          />
+          {#if props.type === "update"}
+            <div class="trakt-list-sort-order">
+              <span>{m.text_default_sort_order()}</span>
+              <div class="sort-order-controls">
+                <div class="sort-order-field">
+                  <SingleSelect
+                    options={sortByOptions}
+                    value={$sortBy}
+                    placeholder={m.text_default_sort_order()}
+                    disabled={$isSaving}
+                    autoWidth
+                    onChange={(value) => sortBy.set(value)}
+                  />
+                </div>
+                <ActionButton
+                  type="button"
+                  style="flat"
+                  variant="secondary"
+                  label={sortDirectionLabel}
+                  disabled={$isSaving}
+                  onclick={() =>
+                    sortHow.set(currentSortHow === "asc" ? "desc" : "asc")}
+                >
+                  <SortDirectionIcon direction={currentSortHow} />
+                </ActionButton>
+              </div>
+            </div>
+          {/if}
+        </div>
+      </Form>
+    {/if}
+  </Drawer>
+{/if}
 
 <style>
   :global(.trakt-save-list-drawer) {
@@ -246,5 +298,4 @@
       }
     }
   }
-
 </style>

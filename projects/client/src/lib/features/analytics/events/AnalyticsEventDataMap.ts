@@ -87,7 +87,14 @@ type DrilldownType = SourceType & {
 };
 type SearchType = { mode: SearchMode };
 type ListCollaboratorType = {
-  action: 'add' | 'remove' | 'leave' | 'limit-reached' | 'view-moved';
+  action:
+    | 'add'
+    | 'remove'
+    | 'leave'
+    | 'limit-reached'
+    | 'view-moved'
+    | 'offer'
+    | 'offer-open';
 };
 type ReportOpenType = { type: ReportableType };
 type ReportType = {

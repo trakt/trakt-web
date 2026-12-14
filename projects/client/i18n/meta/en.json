@@ -3741,6 +3741,18 @@
       "default": "Blocked",
       "description": "Tag shown on another user's profile when the current user has blocked them."
     },
+    "header_list_created_collaborators": {
+      "default": "List created. Make it together?",
+      "description": "Shown after creating a personal list, above the offer to add collaborators."
+    },
+    "text_list_created_collaborators": {
+      "default": "Collaborators can add and remove items. Choose from people who follow you.",
+      "description": "Text of the offer to add collaborators right after creating a personal list."
+    },
+    "button_text_add_collaborators": {
+      "default": "Add collaborators",
+      "description": "Button that opens the manage collaborators drawer right after creating a personal list."
+    },
     "page_title_manage_collaborators": {
       "default": "Manage Collaborators",
       "description": "Drawer title for managing a personal list's collaborators."

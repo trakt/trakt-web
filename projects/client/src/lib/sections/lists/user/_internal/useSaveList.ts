@@ -25,11 +25,16 @@ type UpdateListProps = {
   listId: string;
 };
 
+type SavedList = {
+  listId?: number | Nil;
+  slug?: string | Nil;
+};
+
 export type UseSaveListProps = CreateListProps | UpdateListProps;
 
 async function saveRequest(
   props: UseSaveListProps & SaveListProps,
-): Promise<string | Nil> {
+): Promise<SavedList> {
   const { type } = props;
 
   const payload = {
@@ -41,15 +46,16 @@ async function saveRequest(
 
   switch (type) {
     case 'create':
-      await createListRequest(payload);
-      return undefined;
+      return { listId: await createListRequest(payload) };
     case 'update':
-      return updateListRequest({
-        ...payload,
-        listId: props.listId,
-        sortBy: props.sortBy,
-        sortHow: props.sortHow,
-      });
+      return {
+        slug: await updateListRequest({
+          ...payload,
+          listId: props.listId,
+          sortBy: props.sortBy,
+          sortHow: props.sortHow,
+        }),
+      };
   }
 }
 

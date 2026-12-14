@@ -12,8 +12,14 @@
   import type { CollaboratorCandidate } from "./useManageCollaborators";
   import { useManageCollaborators } from "./useManageCollaborators";
 
-  const { list, onClose }: { list: MediaListSummary; onClose: () => void } =
-    $props();
+  type ManageCollaboratorsDrawerHostProps = {
+    list: Pick<MediaListSummary, "id" | "name"> & {
+      user: Parameters<typeof toUserSlug>[0];
+    };
+    onClose: () => void;
+  };
+
+  const { list, onClose }: ManageCollaboratorsDrawerHostProps = $props();
 
   const target$ = fromRune(() => list).pipe(
     map((currentList) => ({
