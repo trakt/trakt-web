@@ -2,6 +2,7 @@
   import CalendarIcon from "$lib/components/icons/CalendarIcon.svelte";
   import ClockIcon from "$lib/components/icons/ClockIcon.svelte";
   import DeleteIcon from "$lib/components/icons/DeleteIcon.svelte";
+  import FingerprintIcon from "$lib/components/icons/FingerprintIcon.svelte";
   import RatingIcon from "$lib/components/icons/RatingIcon.svelte";
   import ReorderIcon from "$lib/components/icons/ReorderIcon.svelte";
   import RemainingIcon from "$lib/components/icons/RemainingIcon.svelte";
@@ -56,8 +57,12 @@
   <RemainingIcon />
 {/if}
 
-{#if sortBy === "smart" || sortBy === "for_you"}
+{#if sortBy === "smart"}
   <SmartListIcon />
+{/if}
+
+{#if sortBy === "for_you"}
+  <FingerprintIcon />
 {/if}
 
 {#if sortBy === "cleanup"}
