@@ -77,4 +77,12 @@ describe('util: buildYirScenes', () => {
     expect(kinds.indexOf('hot-takes')).toBeGreaterThan(-1);
     expect(kinds.indexOf('hot-takes')).toBeLessThan(kinds.indexOf('credits'));
   });
+
+  it('should skip the activity scene without ratings, comments or lists', () => {
+    const kinds = buildYirScenes(YirDetailMappedMock).map(
+      (scene) => scene.kind,
+    );
+
+    expect(kinds).not.toContain('activity');
+  });
 });

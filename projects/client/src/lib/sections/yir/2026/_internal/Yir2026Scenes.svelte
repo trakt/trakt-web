@@ -3,6 +3,7 @@
   import type { YirDetail } from "$lib/requests/models/YirDetail";
   import type { YirPersonaResult } from "$lib/requests/models/YirPersonaResult";
   import { buildYirScenes } from "./scenes/buildYirScenes";
+  import YirActivityScene from "./scenes/YirActivityScene.svelte";
   import YirCompaniesScene from "./scenes/YirCompaniesScene.svelte";
   import YirCountriesScene from "./scenes/YirCountriesScene.svelte";
   import YirCreditsScene from "./scenes/YirCreditsScene.svelte";
@@ -60,6 +61,8 @@
     <YirTrendsScene id={scene.id} {index} type={scene.type} items={scene.items} {year} />
   {:else if scene.kind === "hot-takes"}
     <YirHotTakesScene id={scene.id} {index} takes={scene.takes} />
+  {:else if scene.kind === "activity"}
+    <YirActivityScene id={scene.id} {index} activity={scene.activity} />
   {:else if scene.kind === "credits"}
     <YirCreditsScene id={scene.id} {index} {slug} {year} />
   {:else if scene.kind === "thanks"}
