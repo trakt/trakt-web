@@ -87,8 +87,12 @@ export const firstSteps = defineOnboardingSet({
       icon: FollowingIcon,
       objective: () => m.onboarding_step_follow_objective(),
       action: {
-        text: () => m.onboarding_step_follow_cta(),
-        href: () => `${UrlBuilder.about()}#meet-the-team`,
+        text: () => m.onboarding_step_follow_share_cta(),
+        share: 'profile',
+        alternative: {
+          text: () => m.onboarding_step_follow_team_cta(),
+          href: () => `${UrlBuilder.about()}#meet-the-team`,
+        },
       },
       completesWith: { signal: 'following', mutations: ['user:follow'] },
       skippable: true,

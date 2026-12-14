@@ -1,6 +1,9 @@
 <script lang="ts">
   import Drawer from "$lib/components/drawer/Drawer.svelte";
+  import { useUser } from "$lib/features/auth/stores/useUser.ts";
   import { m } from "$lib/features/i18n/messages.ts";
+  import { useShareSheet } from "$lib/features/social-hub/useShareSheet.ts";
+  import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
   import OnboardingProgressSegments from "./_internal/OnboardingProgressSegments.svelte";
   import OnboardingStepRow from "./_internal/OnboardingStepRow.svelte";
   import type { ActiveOnboarding } from "./models/ActiveOnboarding.ts";
@@ -14,6 +17,21 @@
     onClose: () => void;
     onTrack: (stepId: string) => void;
   } = $props();
+
+  const { user } = useUser();
+  const { open: openShareSheet } = useShareSheet();
+
+  const shareProfile = () => {
+    if (!$user) return;
+    openShareSheet({
+      title: $user.name.first,
+      url: new URL(
+        UrlBuilder.profile.user($user.slug),
+        globalThis.location.origin,
+      ).toString(),
+      source: { id: "onboarding", type: "own" },
+    });
+  };
 
   const progress = $derived(active.progress);
   const counted = $derived(progress.done + progress.skipped);
@@ -57,6 +75,11 @@
           onGo={() => {
             onTrack(resolved.step.id);
             onClose();
+          }}
+          onShare={() => {
+            onTrack(resolved.step.id);
+            onClose();
+            shareProfile();
           }}
           onSkip={() => active.skip(resolved.step.id)}
           onUndo={() => active.unskip(resolved.step.id)}

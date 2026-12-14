@@ -10,12 +10,14 @@
     resolved,
     isFocus,
     onGo,
+    onShare,
     onSkip,
     onUndo,
   }: {
     resolved: OnboardingResolvedStep;
     isFocus: boolean;
     onGo: () => void;
+    onShare: () => void;
     onSkip: () => void;
     onUndo: () => void;
   } = $props();
@@ -66,15 +68,26 @@
         {@render skipButton()}
       {/if}
       {#if mode === "quiet" && action}
-        <Link
-          href={action.href()}
-          label={action.text()}
-          color="inherit"
-          underline="none"
-          onclick={onGo}
-        >
-          <ChevronIcon />
-        </Link>
+        {#if "share" in action}
+          <button
+            class="step-action"
+            type="button"
+            aria-label={action.text()}
+            onclick={onShare}
+          >
+            <ChevronIcon />
+          </button>
+        {:else}
+          <Link
+            href={action.href()}
+            label={action.text()}
+            color="inherit"
+            underline="none"
+            onclick={onGo}
+          >
+            <ChevronIcon />
+          </Link>
+        {/if}
       {/if}
       {#if mode === "skipped"}
         <Button
@@ -92,15 +105,27 @@
   </div>
   {#if mode === "focus" && action}
     <div class="step-focus-actions">
-      <Link
-        href={action.href()}
-        color="inherit"
-        underline="none"
-        onclick={onGo}
-      >
-        <span>{action.text()}</span>
-        <ChevronIcon />
-      </Link>
+      {#if "share" in action}
+        <button class="step-action" type="button" onclick={onShare}>
+          <span>{action.text()}</span>
+          <ChevronIcon />
+        </button>
+        <span class="step-alternative">
+          <Link href={action.alternative.href()} onclick={onGo}>
+            {action.alternative.text()}
+          </Link>
+        </span>
+      {:else}
+        <Link
+          href={action.href()}
+          color="inherit"
+          underline="none"
+          onclick={onGo}
+        >
+          <span>{action.text()}</span>
+          <ChevronIcon />
+        </Link>
+      {/if}
       {#if step.skippable}
         {@render skipButton()}
       {/if}
@@ -262,6 +287,15 @@
     flex-shrink: 0;
   }
 
+  .step-action {
+    appearance: none;
+    border: none;
+    background: none;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .step-side > .step-action,
   .step-side > :global(.trakt-link) {
     display: grid;
     place-items: center;
@@ -282,12 +316,19 @@
 
   .step-focus-actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--gap-xs);
     margin-top: var(--ni-14);
     margin-inline-start: calc(var(--ni-40) + var(--ni-14));
   }
 
+  .step-alternative {
+    padding-inline: var(--ni-8);
+    font-size: var(--ni-14);
+  }
+
+  .step-focus-actions > .step-action,
   .step-focus-actions > :global(.trakt-link) {
     display: inline-flex;
     align-items: center;
