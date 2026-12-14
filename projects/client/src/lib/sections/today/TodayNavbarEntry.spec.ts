@@ -3,15 +3,31 @@ import { ShowSiloMappedMock } from '$mocks/data/summary/shows/silo/mapped/ShowSi
 import { renderComponent } from '$test/beds/component/renderComponent.ts';
 import { setAuthorization } from '$test/beds/store/renderStore.ts';
 import { screen, waitFor, within } from '@testing-library/svelte';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { of } from 'rxjs';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import TodayNavbarEntry from './TodayNavbarEntry.svelte';
 import { useTodaySeenStories } from './useTodaySeenStories.ts';
+
+const { media } = vi.hoisted(() => ({ media: { isDesktop: false } }));
+
+vi.mock('$lib/stores/css/useMedia.ts', async (importOriginal) => {
+  const original =
+    await importOriginal<typeof import('$lib/stores/css/useMedia.ts')>();
+  return {
+    ...original,
+    useMedia: (query: string) =>
+      query === original.WellKnownMediaQuery.desktop
+        ? of(media.isDesktop)
+        : original.useMedia(query),
+  };
+});
 
 const LINK_NAME = "Open today's stories";
 
 describe('TodayNavbarEntry', () => {
   beforeEach(() => {
     setAuthorization(true);
+    media.isDesktop = false;
   });
 
   it('should invite the user to open today with the number of new stories', async () => {
@@ -37,6 +53,17 @@ describe('TodayNavbarEntry', () => {
         `story=show-${ShowSiloMappedMock.id}`,
       );
     });
+  });
+
+  it('should open the overview on desktop', async () => {
+    media.isDesktop = true;
+    renderComponent(TodayNavbarEntry, { props: {} });
+
+    const link = await screen.findByRole('link', {
+      name: 'View everything from today',
+    });
+
+    expect(link).toHaveAttribute('href', '/today');
   });
 
   it('should be quiet once every story was seen', async () => {
