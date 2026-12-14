@@ -144,19 +144,31 @@ function hasAnyId(ids: ReturnType<typeof extractIds>): boolean {
 
 type BaseItem = Omit<UniversalImportItem, 'action'>;
 
-function isShowScopedEpisode(row: TraktCsvRow, base: BaseItem): boolean {
+function isNumberedEpisode(base: BaseItem): boolean {
   return (
-    Boolean(row.media_type) &&
     base.type === 'episode' &&
     Number.isInteger(base.season) &&
     Number.isInteger(base.episode)
   );
 }
 
-function buildBaseItem(
-  row: TraktCsvRow,
-  ids: ReturnType<typeof extractIds>,
-): BaseItem {
+const SHOW_ID_KEYS = ['imdb', 'tmdb', 'tvdb'] as const;
+
+type ShowIdKeys = ReadonlySet<(typeof SHOW_ID_KEYS)[number]>;
+
+const NO_SHOW_IDS: ShowIdKeys = new Set();
+
+type BuildBaseItemParams = {
+  row: TraktCsvRow;
+  ids: ReturnType<typeof extractIds>;
+  showIdKeys: ShowIdKeys;
+};
+
+function buildBaseItem({
+  row,
+  ids,
+  showIdKeys,
+}: BuildBaseItemParams): BaseItem {
   const base: BaseItem = {
     type: toType(row.media_type || row.type),
     ids,
@@ -166,14 +178,29 @@ function buildBaseItem(
     episode: row.episode ? parseInt(row.episode, 10) : undefined,
   };
 
-  if (!isShowScopedEpisode(row, base)) return base;
+  if (!isNumberedEpisode(base)) return base;
+
+  if (row.media_type) {
+    return {
+      ...base,
+      ids: { tmdb: ids.tmdb },
+      showTvdb: ids.tvdb,
+      showImdb: ids.imdb,
+      showTmdb: ids.tmdb,
+    };
+  }
 
   return {
     ...base,
-    ids: { tmdb: ids.tmdb },
-    showTvdb: ids.tvdb,
-    showImdb: ids.imdb,
-    showTmdb: ids.tmdb,
+    ids: {
+      trakt: ids.trakt,
+      imdb: showIdKeys.has('imdb') ? undefined : ids.imdb,
+      tmdb: showIdKeys.has('tmdb') ? undefined : ids.tmdb,
+      tvdb: showIdKeys.has('tvdb') ? undefined : ids.tvdb,
+    },
+    showTvdb: showIdKeys.has('tvdb') ? ids.tvdb : undefined,
+    showImdb: showIdKeys.has('imdb') ? ids.imdb : undefined,
+    showTmdb: showIdKeys.has('tmdb') ? ids.tmdb : undefined,
   };
 }
 
@@ -229,8 +256,34 @@ function buildInferredItems(ctx: RowItemContext): UniversalImportItem[] {
   return items;
 }
 
-function parseTraktCsvRow(raw: Record<string, unknown>): UniversalImportItem[] {
-  const row = normalizeRowKeys(raw);
+// An episode id names one episode, so an id seen on two different episode
+// numbers can only be the id of the show.
+function findShowIdKeys(rows: ReadonlyArray<TraktCsvRow>): ShowIdKeys {
+  const episodes = rows
+    .map((row) =>
+      buildBaseItem({ row, ids: extractIds(row), showIdKeys: NO_SHOW_IDS }),
+    )
+    .filter(isNumberedEpisode);
+
+  return new Set(
+    SHOW_ID_KEYS.filter((key) => {
+      const numberById = new Map<string | number, string>();
+      return episodes.some(({ ids, season, episode }) => {
+        const id = ids[key];
+        if (!id) return false;
+        const number = `${season}x${episode}`;
+        const known = numberById.get(id) ?? number;
+        numberById.set(id, known);
+        return known !== number;
+      });
+    }),
+  );
+}
+
+function parseTraktCsvRow(
+  row: TraktCsvRow,
+  showIdKeys: ShowIdKeys,
+): UniversalImportItem[] {
   const ids = extractIds(row);
   const title = row.title ?? row.name ?? undefined;
   const year = row.year ? parseInt(row.year, 10) : undefined;
@@ -238,7 +291,7 @@ function parseTraktCsvRow(raw: Record<string, unknown>): UniversalImportItem[] {
   if (!hasAnyId(ids) && (!title || !year)) return [];
 
   const ctx: RowItemContext = {
-    base: buildBaseItem(row, ids),
+    base: buildBaseItem({ row, ids, showIdKeys }),
     row,
     watchedAt: toWatchedAt(row.watched_at ?? row.date_watched),
     rating: row.rating ? parseInt(row.rating, 10) : undefined,
@@ -262,6 +315,10 @@ export const TraktCsvParser: FileParser = {
     const [file] = files;
     if (!file) return [];
     const rows = (await parseCsvFile(file)) as Record<string, unknown>[];
-    return rows.flatMap(parseTraktCsvRow).filter(isValidItem);
+    const normalizedRows = rows.map(normalizeRowKeys);
+    const showIdKeys = findShowIdKeys(normalizedRows);
+    return normalizedRows
+      .flatMap((row) => parseTraktCsvRow(row, showIdKeys))
+      .filter(isValidItem);
   },
 };
