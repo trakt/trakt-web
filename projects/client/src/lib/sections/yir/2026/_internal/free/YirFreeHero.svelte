@@ -8,6 +8,7 @@
   import { onMount } from "svelte";
   import { yirBeats } from "../persona/yirBeats";
   import YirCountUp from "../scenes/YirCountUp.svelte";
+  import YirFreePersonaTeaser from "./YirFreePersonaTeaser.svelte";
   import type { YirFreeHeroProps } from "./YirFreeHeroProps";
 
   const DECK_SIZE = 3;
@@ -61,7 +62,11 @@
           {/each}
         </div>
       {/if}
-      <div class="yir-free-hero-unlock">
+      <div class="yir-free-hero-persona">
+        <span class="yir-free-hero-persona-kicker">
+          {m.yir_free_persona_kicker()}
+        </span>
+        <YirFreePersonaTeaser />
         <Link
           href={UrlBuilder.vip("yir")}
           color="inherit"
@@ -223,13 +228,17 @@
     }
   }
 
-  .yir-free-hero-unlock {
+  .yir-free-hero-persona {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ni-4);
+    text-align: center;
   }
 
   .yir-free-hero-unlock-stamp {
     display: inline-block;
+    margin-top: var(--ni-8);
     padding: var(--ni-6) var(--ni-12);
     box-sizing: border-box;
 
@@ -318,6 +327,7 @@
   }
 
   .yir-free-hero-brand span,
+  .yir-free-hero-persona-kicker,
   .yir-free-hero-since,
   .yir-free-hero-kicker,
   .yir-free-hero-totals dt {

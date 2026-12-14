@@ -7576,9 +7576,13 @@
       "default": "Member since {year}",
       "description": "Line on the hero card of the free Year in Review, built from the member's own history. {year} is the year the member joined."
     },
+    "yir_free_persona_kicker": {
+      "default": "You could be",
+      "description": "Small label on the hero card of the free Year in Review, above a Year in Review persona name. Free members don't get a persona; the card shows the personas they could get with VIP."
+    },
     "yir_free_unlock_persona": {
-      "default": "Reveal the real one with VIP",
-      "description": "Link on the hero card of the free Year in Review, under the placeholder persona, that leads to the VIP upgrade page. \"The real one\" is the member's actual Year in Review persona."
+      "default": "Find out with VIP",
+      "description": "Link on the hero card of the free Year in Review, under the \"You could be\" persona teaser, that leads to the VIP upgrade page where members get their real persona."
     },
     "yir_free_months_kicker": {
       "default": "Month by month",
