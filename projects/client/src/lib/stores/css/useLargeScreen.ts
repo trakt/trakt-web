@@ -1,4 +1,4 @@
-import { useMedia, WellKnownMediaQuery } from '$lib/stores/css/useMedia.ts';
+import { useMedia, WellKnownMediaQuery } from './useMedia.ts';
 import {
   combineLatest,
   distinctUntilChanged,

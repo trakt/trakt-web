@@ -12,7 +12,7 @@
   import TagBar from "$lib/components/tags/TagBar.svelte";
   import TextTag from "$lib/components/tags/TextTag.svelte";
   import { useSpoilerFreeEpisodeTitle } from "$lib/features/spoilers/useSpoilerFreeEpisodeTitle.ts";
-  import { useLargeScreen } from "$lib/features/large-screen-cards/useLargeScreen.ts";
+  import { useLargeScreen } from "$lib/stores/css/useLargeScreen.ts";
   import { resolveSummaryCardLayout } from "$lib/sections/lists/utils/resolveSummaryCardLayout.ts";
   import { useLargeScreenCards } from "$lib/features/large-screen-cards/useLargeScreenCards.ts";
   import RenderFor from "$lib/guards/RenderFor.svelte";
