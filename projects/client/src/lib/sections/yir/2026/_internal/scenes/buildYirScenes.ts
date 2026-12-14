@@ -11,6 +11,8 @@ import type {
 } from '$lib/requests/models/YirDetail.ts';
 import type { MediaEntry } from '$lib/requests/models/MediaEntry.ts';
 import type { YirPersonaResult } from '$lib/requests/models/YirPersonaResult.ts';
+import { deriveYirHotTakes } from './deriveYirHotTakes.ts';
+import type { YirHotTakes } from './YirHotTakes.ts';
 
 type MediaType = 'shows' | 'movies';
 
@@ -24,6 +26,7 @@ export type YirSceneSpec =
   | { kind: 'rated'; id: string; type: MediaType; items: YirTopRatedItem[] }
   | { kind: 'countries'; id: string; type: MediaType; group: YirCountriesGroup }
   | { kind: 'trends'; id: string; type: MediaType; items: YirTrendItem[] }
+  | { kind: 'hot-takes'; id: string; takes: YirHotTakes }
   | { kind: 'credits'; id: string }
   | {
       kind: 'thanks';
@@ -114,6 +117,7 @@ export function buildYirScenes(
   if (!detail) return [];
 
   const thanks = detail.thanks;
+  const takes = deriveYirHotTakes(detail.topRated);
 
   return [
     ...(result
@@ -131,6 +135,9 @@ export function buildYirScenes(
       : []),
     ...mediaScenes(detail, 'shows'),
     ...mediaScenes(detail, 'movies'),
+    ...(takes
+      ? [{ kind: 'hot-takes' as const, id: 'section-hot-takes', takes }]
+      : []),
     { kind: 'credits', id: 'section-people' },
     ...(detail.lastWatched
       ? [
