@@ -1,6 +1,5 @@
 <script lang="ts" generics="T">
   import CircularLogo from "$lib/components/icons/CircularLogo.svelte";
-  import SparkleIcon from "$lib/components/icons/SparkleIcon.svelte";
   import TrendLineUpIcon from "$lib/components/icons/TrendLineUpIcon.svelte";
   import BrainIcon from "$lib/components/icons/BrainIcon.svelte";
   import CastIcon from "$lib/components/icons/CastIcon.svelte";
@@ -9,6 +8,7 @@
   import CustomLibraryIcon from "$lib/components/icons/CustomLibraryIcon.svelte";
   import DropIcon from "$lib/components/icons/DropIcon.svelte";
   import FinaleIcon from "$lib/components/icons/FinaleIcon.svelte";
+  import FingerprintIcon from "$lib/components/icons/FingerprintIcon.svelte";
   import FollowersIcon from "$lib/components/icons/FollowersIcon.svelte";
   import FollowingIcon from "$lib/components/icons/FollowingIcon.svelte";
   import HourglassIcon from "$lib/components/icons/HourglassIcon.svelte";
@@ -158,7 +158,7 @@
 {/if}
 
 {#if option.value === "for-you"}
-  <SparkleIcon />
+  <FingerprintIcon />
 {/if}
 
 {#if option.value === "trending"}
