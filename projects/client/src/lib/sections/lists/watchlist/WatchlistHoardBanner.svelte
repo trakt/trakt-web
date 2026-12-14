@@ -319,7 +319,6 @@
         </p>
         <p class="hoard-pace secondary">
           <span>{@render emphasised(paceParts)}</span>
-          <span class="hoard-pace-separator" aria-hidden="true">·</span>
           <span>{@render emphasised(nonstopParts)}</span>
         </p>
       </div>
@@ -391,8 +390,8 @@
 
     @include for-mobile {
       column-gap: var(--gap-s);
-      row-gap: var(--gap-xs);
-      padding: var(--gap-s) var(--gap-m);
+      row-gap: var(--gap-xxs);
+      padding: var(--ni-10) var(--gap-s);
     }
   }
 
@@ -468,8 +467,38 @@
     }
   }
 
+  /*
+    The two phrases wrap only between each other. Each one carries its own
+    dot in front; the dot of whichever phrase starts a line falls inside the
+    clipped strip, so a wrapped line never starts with a separator.
+  */
   .hoard-pace {
+    --hoard-separator: var(--ni-20);
+
+    display: flex;
+    flex-wrap: wrap;
+    margin-inline-start: calc(-1 * var(--hoard-separator));
+    clip-path: inset(0 0 0 var(--hoard-separator));
+
     font-size: var(--font-size-text);
+
+    :global([dir="rtl"]) & {
+      clip-path: inset(0 var(--hoard-separator) 0 0);
+    }
+
+    > span {
+      position: relative;
+      padding-inline-start: var(--hoard-separator);
+      white-space: nowrap;
+
+      &::before {
+        content: "·" / "";
+        position: absolute;
+        inset-inline-start: 0;
+        width: var(--hoard-separator);
+        text-align: center;
+      }
+    }
 
     strong {
       color: var(--color-text-primary);
@@ -479,10 +508,6 @@
     @include for-mobile {
       display: none;
     }
-  }
-
-  .hoard-pace-separator {
-    margin-inline: var(--ni-6);
   }
 
   .hoard-level {
@@ -572,5 +597,9 @@
     grid-area: switch;
     justify-self: end;
     min-width: 0;
+
+    @include for-mobile {
+      --segmented-select-segment-height: var(--ni-24);
+    }
   }
 </style>
