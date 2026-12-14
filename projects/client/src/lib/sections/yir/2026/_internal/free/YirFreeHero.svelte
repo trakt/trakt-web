@@ -173,10 +173,10 @@
     background:
       radial-gradient(
         80% 55% at 50% 38%,
-        color-mix(in srgb, var(--color-yir-accent) 22%, transparent),
+        color-mix(in srgb, var(--color-yir-accent) 14%, transparent),
         transparent 70%
       ),
-      var(--color-yir-surface-raised);
+      var(--color-yir-ticket);
     box-shadow:
       inset 0 0 0 var(--ni-1)
         color-mix(in srgb, var(--color-yir-accent) 35%, transparent),
