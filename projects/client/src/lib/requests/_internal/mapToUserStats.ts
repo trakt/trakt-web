@@ -27,6 +27,7 @@ export function mapToUserStats(response: UserStatsResponse): UserStats {
       comments: response.episodes.comments,
     },
     network: {
+      friends: response.network.friends ?? null,
       followers: response.network.followers,
       following: response.network.following,
     },

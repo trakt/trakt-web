@@ -21,8 +21,16 @@
   <Toggler value={$current.value} onChange={changeView} {options} />
 {/snippet}
 
-{#if $current.value === "titles"}
-  <SocialHubTitles {actions} />
-{:else}
-  <SocialHubFriends {actions} />
-{/if}
+<div class="trakt-social-hub-list">
+  {#if $current.value === "titles"}
+    <SocialHubTitles {actions} />
+  {:else}
+    <SocialHubFriends {actions} />
+  {/if}
+</div>
+
+<style>
+  .trakt-social-hub-list {
+    padding-block-start: var(--gap-xs);
+  }
+</style>

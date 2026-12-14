@@ -30,6 +30,12 @@
     const requestCount = $followRequests.length;
 
     return [
+      $network?.friends != null && {
+        type: "friends" as const,
+        text: m.text_profile_friends_count({
+          count: toHumanCount($network.friends, locale),
+        }),
+      },
       $network && {
         type: "followers" as const,
         text: m.text_profile_followers_count({
@@ -54,7 +60,7 @@
 
 {#if $isLoading}
   <div class="trakt-profile-network-counts">
-    {#each ["followers", "following"] as type (type)}
+    {#each ["friends", "followers", "following"] as type (type)}
       <Skeleton
         width="var(--ni-88)"
         height="var(--ni-28)"

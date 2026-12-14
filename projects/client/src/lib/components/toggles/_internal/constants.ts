@@ -21,7 +21,7 @@ export type TogglerId =
   | 'relatedMode';
 
 type DiscoverToggleType = DiscoverMode;
-type SocialToggleType = 'following' | 'followers' | 'requests';
+type SocialToggleType = 'following' | 'followers' | 'friends' | 'requests';
 type SocialHubToggleType = 'friends' | 'titles';
 type CommentToggleType = CommentSortType;
 type TriviaToggleType = 'spoilers' | 'no-spoilers';
@@ -77,6 +77,11 @@ const social: ToggleDefinition<'social'> = {
   id: 'social',
   default: 'following',
   options: [
+    {
+      value: 'friends',
+      text: m.button_text_friends,
+      label: m.button_label_friends,
+    },
     {
       value: 'following',
       text: m.button_text_following,

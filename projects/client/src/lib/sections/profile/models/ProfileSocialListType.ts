@@ -1,1 +1,5 @@
-export type ProfileSocialListType = 'following' | 'followers' | 'requests';
+export type ProfileSocialListType =
+  | 'following'
+  | 'followers'
+  | 'friends'
+  | 'requests';

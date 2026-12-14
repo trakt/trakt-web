@@ -17,7 +17,7 @@ export const UserStatsFreeResponseMock: UserStatsResponse = {
     plays: 1,
     minutes: 66,
   },
-  network: { followers: 0, following: 0 },
+  network: { friends: 0, followers: 0, following: 0 },
   ratings: {
     total: 1,
     distribution: {

@@ -48,8 +48,6 @@
   <ProfileDetails {slug} {profile} {promotion} />
 </ProfileContainer>
 
-<FavoritesList {slug} title={m.list_title_favorites()} mode={$mode} />
-
 {#if $isMe}
   <RenderForFeature flag={FeatureFlag.SocialHub}>
     {#snippet enabled()}
@@ -57,6 +55,8 @@
     {/snippet}
   </RenderForFeature>
 {/if}
+
+<FavoritesList {slug} title={m.list_title_favorites()} mode={$mode} />
 
 {#if $isMe}
   <ScreenTime />

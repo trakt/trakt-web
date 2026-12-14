@@ -43,7 +43,10 @@
 
   .trakt-social-hub-friends {
     --width-profile-item: var(--ni-104);
-    --height-profile-item: calc(var(--width-profile-item) * 1.2 + var(--ni-16));
+    --height-profile-item: calc(
+      var(--ni-10) + var(--width-profile-item) * 0.8 + var(--gap-xs) +
+        var(--ni-16) + var(--ni-14) + var(--ni-8)
+    );
     --height-list: calc(
       var(--height-profile-item) + var(--layout-scrollbar-width)
     );

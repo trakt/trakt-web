@@ -38,6 +38,7 @@ export const UserStatsSchema = z.object({
     comments: z.number(),
   }),
   network: z.object({
+    friends: z.number().nullable(),
     followers: z.number(),
     following: z.number(),
   }),
