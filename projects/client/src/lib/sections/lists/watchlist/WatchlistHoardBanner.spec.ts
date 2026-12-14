@@ -86,23 +86,44 @@ describe('component: WatchlistHoardBanner', () => {
     expect(screen.queryByText('Shortest')).toBeNull();
   });
 
-  it('should show the time to go with the date and pace line', async () => {
+  it('should show the time to go with the pace, date and nonstop values in bold', async () => {
     renderComponent(WatchlistHoardBanner, {
       props: { ...base, pace: 126, minutes: 126 * 487 },
     });
 
     expect(await screen.findByText('16 months')).toBeInTheDocument();
     expect(screen.getByText('to go')).toBeInTheDocument();
-    expect(screen.getByText(/ · 2h 6m a night$/)).toBeInTheDocument();
+    expect(screen.getByText('2h 6m').tagName).toBe('STRONG');
+    expect(screen.getByText(/^\w{3} \d{4}$/).tagName).toBe('STRONG');
+    expect(screen.getByText(/^42d \d+h$/).tagName).toBe('STRONG');
   });
 
   it('should count the time to go at 2 hours a night without a pace', async () => {
     renderComponent(WatchlistHoardBanner, { props: base });
 
     expect(await screen.findByText('to go')).toBeInTheDocument();
-    expect(screen.queryByText('nonstop')).toBeNull();
-    expect(screen.getByText(/ · 2 h a night$/)).toBeInTheDocument();
+    expect(screen.getByText('2h').tagName).toBe('STRONG');
   });
+
+  it('should name the tier on its tag', async () => {
+    renderComponent(WatchlistHoardBanner, {
+      props: { ...base, minutes: 473 * 120, pace: 120 },
+    });
+
+    expect(await screen.findAllByText('Marathoner')).not.toHaveLength(0);
+  });
+
+  it('should show only the tag for a legendary list over both limits', async () => {
+    renderComponent(WatchlistHoardBanner, {
+      props: { ...base, itemCount: 5312, minutes: 15_000 * 120, pace: 120 },
+    });
+
+    expect(await screen.findAllByText('Legendary hoarder')).not.toHaveLength(0);
+    expect(screen.queryByText(/Watch or remove/)).toBeNull();
+    expect(screen.queryByText(/nights/)).toBeNull();
+    expect(screen.queryByRole('progressbar')).toBeNull();
+  });
+
   it('should count the nights of watching to drop a level', async () => {
     renderComponent(WatchlistHoardBanner, {
       props: { ...base, minutes: 473 * 120, pace: 120 },

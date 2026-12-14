@@ -2101,14 +2101,6 @@
       "default": "Total runtime {runtime}",
       "description": "Accessible label / tooltip for the total runtime shown next to a list."
     },
-    "text_hoard_done_default": {
-      "default": "{date} · 2 h a night",
-      "description": "Short label under the watchlist level headline: estimated finish month when watching 2 hours every night, e.g. 'Sep 2031 · 2 h a night'."
-    },
-    "text_hoard_done_pace": {
-      "default": "{date} · {pace} a night",
-      "description": "Short label under the watchlist level headline: estimated finish month at the member's own average watch time per day over the last 3 months, e.g. 'Mar 2028 · 1h 12m a night'."
-    },
     "text_hoard_to_go_label": {
       "default": "to go",
       "description": "Small label after the big time left to watch the whole watchlist, e.g. '16 months' followed by 'to go'."
@@ -2136,6 +2128,61 @@
     "text_hoard_tier_legendary_short": {
       "default": "Legendary",
       "description": "Watchlist tier name shown on a pill. Short form of 'Legendary hoarder' for compact phone layouts. This should be as short as possible."
+    },
+    "text_hoard_pace_done": {
+      "default": "At {pace} a night, done around {date}",
+      "description": "Banner line on the watchlist page: the member's nightly watch time (their own pace, or 2 h) and the estimated finish month, e.g. 'At 1h 18m a night, done around Jul 2027'.",
+      "variables": {
+        "pace": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        }
+      }
+    },
+    "text_hoard_nonstop": {
+      "default": "or {duration} nonstop",
+      "description": "Follows the pace line on the watchlist banner: the total watchlist runtime watched back to back, e.g. 'or 12d 1h nonstop'.",
+      "variables": {
+        "duration": {
+          "type": "string"
+        }
+      }
+    },
+    "text_hoard_drop_short_one": {
+      "default": "1 night to {tier}",
+      "description": "Compact phone banner on the watchlist page: one night of watching moves the list down to the smaller tier named by {tier}. This should be as short as possible.",
+      "variables": {
+        "tier": {
+          "type": "string"
+        }
+      }
+    },
+    "text_hoard_drop_short_other": {
+      "default": "{count} nights to {tier}",
+      "description": "Compact phone banner on the watchlist page: nights of watching left to move the list down to the smaller tier named by {tier}, e.g. '133 nights to Cozy'. This should be as short as possible.",
+      "variables": {
+        "count": {
+          "type": "string"
+        },
+        "tier": {
+          "type": "string"
+        }
+      }
+    },
+    "text_hoard_empty_short_one": {
+      "default": "1 night to empty",
+      "description": "Compact phone banner on the smallest watchlist tier: one night of watching finishes the whole watchlist. This should be as short as possible."
+    },
+    "text_hoard_empty_short_other": {
+      "default": "{count} nights to empty",
+      "description": "Compact phone banner on the smallest watchlist tier: nights of watching left to finish the whole watchlist, e.g. '50 nights to empty'. This should be as short as possible.",
+      "variables": {
+        "count": {
+          "type": "string"
+        }
+      }
     },
     "text_hoard_quip_sabbatical_1": {
       "default": "You don't need a vacation. You need a sabbatical.",
