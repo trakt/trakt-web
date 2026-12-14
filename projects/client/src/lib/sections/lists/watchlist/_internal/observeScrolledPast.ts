@@ -4,12 +4,23 @@ type OnScrolledPast = (isScrolledPast: boolean) => void;
 
 const NAVBAR_BOTTOM = '--navbar-actions-bottom';
 
-function toNavbarBottom(): number {
-  const value = getComputedStyle(document.documentElement).getPropertyValue(
-    NAVBAR_BOTTOM,
+function toNavbarHeight(): number {
+  const probe = document.createElement('div');
+  probe.style.cssText =
+    'position: absolute; visibility: hidden; height: calc(var(--navbar-height) + env(safe-area-inset-top, 0px));';
+  document.body.append(probe);
+  const height = probe.offsetHeight;
+  probe.remove();
+
+  return height;
+}
+
+function toTopChrome(): number {
+  const actionsBottom = Number.parseFloat(
+    getComputedStyle(document.documentElement).getPropertyValue(NAVBAR_BOTTOM),
   );
 
-  return Number.parseFloat(value) || 0;
+  return Math.max(actionsBottom || 0, toNavbarHeight());
 }
 
 export function observeScrolledPast(
@@ -27,7 +38,7 @@ export function observeScrolledPast(
       const top = entry.rootBounds?.top ?? 0;
       callback(!entry.isIntersecting && entry.boundingClientRect.bottom <= top);
     },
-    { rootMargin: `-${toNavbarBottom()}px 0px 0px 0px` },
+    { rootMargin: `-${toTopChrome()}px 0px 0px 0px` },
   );
 
   observer.observe(element);
