@@ -173,7 +173,7 @@
       justify-items: start;
       align-items: center;
       gap: var(--ni-48);
-      padding-inline: var(--ni-48);
+      padding-inline: max(var(--ni-48), var(--layout-sidebar-distance));
     }
 
     @include for-desktop {
@@ -181,7 +181,7 @@
       justify-items: start;
       align-items: center;
       gap: var(--ni-72);
-      padding-inline: var(--ni-72);
+      padding-inline: max(var(--ni-72), var(--layout-sidebar-distance));
     }
   }
 
