@@ -29,7 +29,7 @@
 
   const toRole = ({ characters, jobs }: CreditedEpisode) =>
     characters.length > 0
-      ? characters.join(", ")
+      ? m.text_credited_as_character({ character: characters.join(", ") })
       : jobs.map((job) => toTranslatedJob(job)).join(", ");
 
   const metaInfo = $derived(
@@ -58,7 +58,9 @@
         {#snippet item(credit)}
           {@const role = toRole(credit)}
           {#snippet roleTag()}
-            <TextTag>{role}</TextTag>
+            <TextTag>
+              <p class="secondary ellipsis">{role}</p>
+            </TextTag>
           {/snippet}
           <EpisodeItem
             episode={credit.episode}
