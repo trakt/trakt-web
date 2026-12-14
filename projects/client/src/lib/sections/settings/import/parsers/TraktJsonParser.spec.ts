@@ -679,6 +679,34 @@ describe('TraktJsonParser', () => {
       );
     }
 
+    it('reads a Sofa Time export zip by its file names', async () => {
+      setupZip({
+        'watchlistMovie_(2024).json': [
+          {
+            tmdb: 11,
+            imdb: 'tt0000011',
+            title: 'Made Up Movie',
+            type: 'movie',
+          },
+        ],
+        'watchedShow_(2024).json': [
+          {
+            tmdb: 22,
+            title: 'Made Up Show',
+            type: 'tv',
+            seasons: [{ number: 1, episodes: [{ number: 2 }] }],
+          },
+        ],
+      });
+
+      const result = await TraktJsonParser.parse([makeFile('export.zip')]);
+
+      expect(result.map(({ action, type }) => [action, type])).toEqual([
+        ['watchlist', 'movie'],
+        ['history', 'episode'],
+      ]);
+    });
+
     it('parses watched history from zip', async () => {
       setupZip({
         'watched/history-movies.json': [
