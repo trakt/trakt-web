@@ -140,7 +140,7 @@
       --zone-gap: var(--gap-s);
       --zone-icon-size: var(--ni-32);
       --zone-icon-padding: 0 var(--ni-6);
-      --zone-items-padding: 0;
+      --zone-items-padding: var(--ni-4) 0 0;
 
       height: auto;
       width: 100%;

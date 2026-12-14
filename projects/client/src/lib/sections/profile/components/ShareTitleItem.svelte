@@ -1,6 +1,5 @@
 <script lang="ts">
   import AvatarStack from "$lib/components/avatar-stack/AvatarStack.svelte";
-  import CountBadge from "$lib/components/badge/CountBadge.svelte";
   import CardCover from "$lib/components/card/CardCover.svelte";
   import CardFooter from "$lib/components/card/CardFooter.svelte";
   import Link from "$lib/components/link/Link.svelte";
@@ -53,8 +52,10 @@
   </div>
 {/snippet}
 
-{#snippet unreadBadge()}
-  <CountBadge count={title.unreadCount} label={m.label_share_new_count()} />
+{#snippet newTag()}
+  <div class="share-new-tag">
+    <StemTag text={m.tag_text_new()} />
+  </div>
 {/snippet}
 
 <PortraitCard>
@@ -64,7 +65,7 @@
       src={view.image ?? MEDIA_POSTER_PLACEHOLDER}
       fallback={MEDIA_POSTER_PLACEHOLDER}
       alt={view.title}
-      badge={title.unreadCount > 0 ? unreadBadge : undefined}
+      badge={title.unreadCount > 0 ? newTag : undefined}
       tag={sender ? senderTag : undefined}
     />
   </Link>
@@ -76,6 +77,11 @@
 </PortraitCard>
 
 <style>
+  .share-new-tag {
+    --color-background-stem-tag: var(--color-background-purple);
+    --color-foreground-stem-tag: var(--color-foreground-purple);
+  }
+
   .share-sender-tag {
     --color-background-stem-tag: var(--color-background-cover-tag);
     --shadow-stem-tag: var(--shadow-cover-tag);

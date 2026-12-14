@@ -7,12 +7,19 @@
   import ProfileImage from "$lib/sections/profile-banner/ProfileImage.svelte";
   import { toDisplayableName } from "$lib/utils/profile/toDisplayableName";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
+  import type { Snippet } from "svelte";
 
   const {
     profile,
     href,
     subtitle,
-  }: { profile: UserProfile; href?: string; subtitle?: string } = $props();
+    badge,
+  }: {
+    profile: UserProfile;
+    href?: string;
+    subtitle?: string;
+    badge?: Snippet;
+  } = $props();
   const { navigation } = useNavigation();
 </script>
 
@@ -38,7 +45,10 @@
     />
   </Link>
   <div class="profile-footer">
-    <p class="bold ellipsis">{toDisplayableName(profile)}</p>
+    <div class="profile-name">
+      <p class="bold ellipsis">{toDisplayableName(profile)}</p>
+      {@render badge?.()}
+    </div>
     {#if subtitle}
       <p class="small secondary ellipsis">{subtitle}</p>
     {/if}
@@ -136,6 +146,17 @@
 
     p {
       max-width: 100%;
+    }
+
+    .profile-name {
+      display: flex;
+      align-items: center;
+      gap: var(--gap-xxs);
+      max-width: 100%;
+
+      :global(.trakt-count-badge) {
+        flex-shrink: 0;
+      }
     }
   }
 </style>

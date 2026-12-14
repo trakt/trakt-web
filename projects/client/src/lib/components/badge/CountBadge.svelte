@@ -2,12 +2,12 @@
   const { count, label }: { count: number; label?: string } = $props();
 </script>
 
-<span class="trakt-count-badge tag bold">
+<trakt-count-badge class="trakt-count-badge">
   {#if label}
     <span class="count-badge-label">{label}</span>
   {/if}
   {count}
-</span>
+</trakt-count-badge>
 
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;
@@ -26,6 +26,8 @@
     background-color: var(--purple-500);
     color: var(--shade-10);
 
+    font-size: var(--font-size-tag);
+    font-weight: 600;
     line-height: 1;
 
     .count-badge-label {

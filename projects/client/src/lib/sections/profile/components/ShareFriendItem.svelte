@@ -17,32 +17,13 @@
   );
 </script>
 
-<div class="trakt-share-friend-item">
-  <ProfileItem
-    profile={friend.user}
-    href={UrlBuilder.social.friend(toUserSlug(friend.user))}
-    {subtitle}
-  />
+{#snippet unreadBadge()}
+  <CountBadge count={friend.unreadCount} label={m.label_share_new_count()} />
+{/snippet}
 
-  {#if friend.unreadCount > 0}
-    <div class="share-friend-badge">
-      <CountBadge
-        count={friend.unreadCount}
-        label={m.label_share_new_count()}
-      />
-    </div>
-  {/if}
-</div>
-
-<style>
-  .trakt-share-friend-item {
-    position: relative;
-  }
-
-  .share-friend-badge {
-    position: absolute;
-    top: var(--ni-8);
-    inset-inline-end: var(--ni-8);
-    pointer-events: none;
-  }
-</style>
+<ProfileItem
+  profile={friend.user}
+  href={UrlBuilder.social.friend(toUserSlug(friend.user))}
+  {subtitle}
+  badge={friend.unreadCount > 0 ? unreadBadge : undefined}
+/>
