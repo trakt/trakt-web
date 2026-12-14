@@ -433,7 +433,7 @@
     gap: var(--gap-xs);
   }
 
-  .streak-strip-flame {
+  .trakt-streak-rail-card .streak-strip-flame {
     --streak-glyph-fill: color-mix(
       in srgb,
       var(--color-calendar-streak-indicator) 45%,
@@ -442,14 +442,6 @@
 
     display: flex;
     color: var(--color-calendar-streak-indicator);
-    filter: drop-shadow(
-      0 0 var(--ni-10)
-        color-mix(
-          in srgb,
-          var(--color-calendar-streak-indicator) 55%,
-          transparent
-        )
-    );
 
     :global(svg) {
       width: var(--ni-32);
@@ -461,7 +453,6 @@
     --streak-glyph-fill: none;
 
     color: var(--shade-500);
-    filter: none;
   }
 
   .streak-strip-count {
@@ -473,7 +464,7 @@
     color: var(--color-text-primary);
   }
 
-  .streak-strip-unit {
+  .trakt-streak-rail-card .streak-strip-unit {
     align-self: flex-end;
     padding-block-end: var(--ni-4);
 
@@ -481,20 +472,13 @@
     color: var(--color-text-secondary);
   }
 
-  .streak-strip-best {
+  .trakt-streak-rail-card .streak-strip-best {
     margin-inline-start: auto;
-    padding: var(--ni-6) var(--ni-12);
-    border-radius: var(--border-radius-pill);
 
-    font-size: var(--font-size-text-small);
-    font-weight: 700;
+    font-size: var(--font-size-text);
+    font-weight: 600;
     white-space: nowrap;
     color: var(--color-text-secondary);
-    background-color: color-mix(
-      in srgb,
-      var(--color-foreground) 8%,
-      transparent
-    );
   }
 
   .streak-strip .streak-strip-caption {
@@ -509,7 +493,6 @@
 
   .streak-bar {
     --streak-bar-height: var(--ni-36);
-    --streak-bar-inset: calc(6 * var(--ni-1));
 
     box-sizing: border-box;
     height: var(--streak-bar-height);
@@ -518,7 +501,7 @@
     align-items: center;
     gap: var(--gap-s);
 
-    padding-inline: var(--ni-12) var(--streak-bar-inset);
+    padding-inline: var(--ni-12) var(--gap-m);
     border-radius: var(--border-radius-pill);
     background-color: var(--color-segmented-track-background);
     box-shadow: inset 0 0 0 var(--border-thickness-xxs)
@@ -533,15 +516,6 @@
     gap: var(--gap-xxs);
 
     .streak-strip-flame {
-      filter: drop-shadow(
-        0 0 var(--ni-6)
-          color-mix(
-            in srgb,
-            var(--color-calendar-streak-indicator) 55%,
-            transparent
-          )
-      );
-
       :global(svg) {
         width: var(--ni-20);
         height: var(--ni-20);
@@ -555,7 +529,5 @@
 
   .streak-bar .streak-strip-best {
     flex-shrink: 0;
-    padding: 0 var(--ni-10);
-    line-height: var(--ni-24);
   }
 </style>
