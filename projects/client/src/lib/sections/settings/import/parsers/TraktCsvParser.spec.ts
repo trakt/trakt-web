@@ -718,6 +718,74 @@ describe('TraktCsvParser', () => {
         });
       });
 
+      it('reads an id shared by several episode rows as the show id', async () => {
+        mockParseCsvFile.mockResolvedValue([
+          { type: 'episode', tmdb_id: '5000', season: '2', episode: '7' },
+          { type: 'episode', tmdb_id: '5000', season: '2', episode: '6' },
+          { type: 'episode', tmdb_id: '5001', season: '1', episode: '1' },
+        ]);
+
+        const result = await TraktCsvParser.parse([dummyFile]);
+
+        expect(result).toHaveLength(3);
+        expect(result.map((item) => item.showTmdb)).toEqual([5000, 5000, 5001]);
+        expect(result.map((item) => item.ids)).toEqual([{}, {}, {}]);
+      });
+
+      it('keeps own ids when an episode is listed twice', async () => {
+        mockParseCsvFile.mockResolvedValue([
+          { type: 'episode', tvdb: '4000', season: '2', episode: '5' },
+          { type: 'episode', tvdb: '4000', season: '2', episode: '5' },
+        ]);
+
+        const result = await TraktCsvParser.parse([dummyFile]);
+
+        expect(result.map((item) => item.ids.tvdb)).toEqual([4000, 4000]);
+        expect(result[0]?.showTvdb).toBeUndefined();
+      });
+
+      it('keeps own ids on rows with a trakt id', async () => {
+        mockParseCsvFile.mockResolvedValue([
+          { type: 'episode', trakt: '1', tmdb: '5', season: '1', episode: '1' },
+          { type: 'episode', trakt: '2', tmdb: '5', season: '1', episode: '2' },
+        ]);
+
+        const result = await TraktCsvParser.parse([dummyFile]);
+
+        expect(result.map((item) => item.ids.trakt)).toEqual([1, 2]);
+      });
+
+      it('keeps episode tvdb ids when only the imdb id is the show id', async () => {
+        mockParseCsvFile.mockResolvedValue([
+          {
+            type: 'episode',
+            imdb: 'tt0000002',
+            tvdb: '4001',
+            season: '1',
+            episode: '1',
+          },
+          {
+            type: 'episode',
+            imdb: 'tt0000002',
+            tvdb: '4002',
+            season: '1',
+            episode: '2',
+          },
+        ]);
+
+        const result = await TraktCsvParser.parse([dummyFile]);
+
+        expect(result.map((item) => item.ids)).toEqual([
+          { tvdb: 4001 },
+          { tvdb: 4002 },
+        ]);
+        expect(result.map((item) => item.showImdb)).toEqual([
+          'tt0000002',
+          'tt0000002',
+        ]);
+        expect(result[0]?.showTvdb).toBeUndefined();
+      });
+
       it('keeps a tmdb episode row without media_type on its own ids', async () => {
         mockParseCsvFile.mockResolvedValue([
           {
