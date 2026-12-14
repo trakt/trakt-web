@@ -191,6 +191,10 @@
 
       width: var(--navbar-entry-size);
 
+      .entry-stack-viewport {
+        clip-path: inset(calc(-1 * var(--entry-bleed)));
+      }
+
       .entry-stack-row {
         justify-self: stretch;
         width: auto;
