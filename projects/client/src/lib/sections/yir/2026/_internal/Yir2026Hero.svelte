@@ -8,6 +8,7 @@
   import { toGroupedNumber } from "$lib/utils/formatting/number/toGroupedNumber";
   import { toPersonaCardData } from "./cards/toPersonaCardData";
   import { traitLabel } from "./persona/traitLabel";
+  import { revealKicker } from "./persona/revealKicker";
   import YirHybridStamp from "./cards/YirHybridStamp.svelte";
   import { onMount } from "svelte";
   import YirCountUp from "./scenes/YirCountUp.svelte";
@@ -91,7 +92,7 @@
   </div>
 
   <div class="yir-2026-hero-copy">
-    <span class="yir-2026-hero-kicker">{m.yir_2026_reel_and_you_are()}</span>
+    <span class="yir-2026-hero-kicker">{revealKicker(result.confidence)}</span>
     <h1 class="yir-2026-hero-name">{card.name}</h1>
     <p class="yir-2026-hero-tagline">{card.tagline}</p>
 

@@ -1,11 +1,13 @@
 <script lang="ts">
   import * as m from "$lib/features/i18n/messages";
   import type { YirDetail } from "$lib/requests/models/YirDetail";
+  import type { YirPersonaResult } from "$lib/requests/models/YirPersonaResult";
   import { buildYirScenes } from "./scenes/buildYirScenes";
   import YirCompaniesScene from "./scenes/YirCompaniesScene.svelte";
   import YirCountriesScene from "./scenes/YirCountriesScene.svelte";
   import YirCreditsScene from "./scenes/YirCreditsScene.svelte";
   import YirGenresScene from "./scenes/YirGenresScene.svelte";
+  import YirPersonaScene from "./scenes/YirPersonaScene.svelte";
   import YirPlayScene from "./scenes/YirPlayScene.svelte";
   import YirRatedScene from "./scenes/YirRatedScene.svelte";
   import YirStatsScene from "./scenes/YirStatsScene.svelte";
@@ -15,20 +17,24 @@
 
   const {
     detail,
+    result,
     slug,
     year,
   }: {
     detail: YirDetail | null;
+    result: YirPersonaResult;
     slug: string;
     year: number;
   } = $props();
 
-  const scenes = $derived(buildYirScenes(detail));
+  const scenes = $derived(buildYirScenes(detail, result));
 </script>
 
 {#each scenes as scene, position (scene.id)}
   {@const index = position + 1}
-  {#if scene.kind === "play"}
+  {#if scene.kind === "persona"}
+    <YirPersonaScene id={scene.id} {index} result={scene.result} {year} />
+  {:else if scene.kind === "play"}
     <YirPlayScene
       id={scene.id}
       {index}

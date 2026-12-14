@@ -97,7 +97,7 @@
             onreplay={() => setReel(true)}
           />
         {/key}
-        <Yir2026Scenes {detail} {slug} {year} />
+        <Yir2026Scenes {detail} result={$persona} {slug} {year} />
         <YirUpgradeSection {slug} source="yir" />
       </ReviewPageShell>
     </div>

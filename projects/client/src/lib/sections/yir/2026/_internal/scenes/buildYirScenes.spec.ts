@@ -1,4 +1,5 @@
 import { YirDetailMappedMock } from '$mocks/data/users/mapped/YirDetailMappedMock.ts';
+import { dummyYirPersonaResult } from '$lib/requests/_internal/dummyYirPersonaResult.ts';
 import { describe, expect, it } from 'vitest';
 import { buildYirScenes } from './buildYirScenes.ts';
 
@@ -58,5 +59,13 @@ describe('util: buildYirScenes', () => {
     const ids = buildYirScenes(YirDetailMappedMock).map((scene) => scene.id);
 
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('should open with the persona scene when there is a persona', () => {
+    const result = dummyYirPersonaResult({ persona: 'critic' });
+    const scenes = buildYirScenes(YirDetailMappedMock, result);
+
+    expect(scenes.at(0)?.kind).toBe('persona');
+    expect(scenes.at(1)?.kind).toBe('play');
   });
 });
