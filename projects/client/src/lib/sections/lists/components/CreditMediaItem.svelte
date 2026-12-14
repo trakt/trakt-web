@@ -1,12 +1,16 @@
 <script lang="ts">
+  import DropdownItem from "$lib/components/dropdown/DropdownItem.svelte";
+  import BulletListIcon from "$lib/components/icons/BulletListIcon.svelte";
   import EpisodeCountTag from "$lib/components/media/tags/EpisodeCountTag.svelte";
   import { TagIntlProvider } from "$lib/components/media/tags/TagIntlProvider";
   import * as m from "$lib/features/i18n/messages";
   import SpoilerBlur from "$lib/features/spoilers/components/SpoilerBlur.svelte";
   import { useMediaSpoiler } from "$lib/features/spoilers/useMediaSpoiler.ts";
   import type { MediaCredit } from "$lib/requests/models/MediaCredits";
+  import { summaryDrawerNavigation } from "$lib/sections/summary/summaryDrawerNavigation.ts";
   import { toTranslatedJob } from "$lib/utils/formatting/string/toTranslatedJob";
   import DefaultMediaItem from "./DefaultMediaItem.svelte";
+  import DefaultMediaPopupActions from "./DefaultMediaPopupActions.svelte";
 
   const {
     mediaCredit,
@@ -30,7 +34,13 @@
     return toTranslatedJob(job);
   };
 
+  const { buildPersonEpisodesDrawerLink } = summaryDrawerNavigation();
+
   const media = $derived(mediaCredit.media);
+  const episodesLink = $derived(buildPersonEpisodesDrawerLink(media.slug));
+  const hasEpisodes = $derived(
+    media.type === "show" && Boolean(mediaCredit.episodeCount),
+  );
   const { isSpoilerHidden } = $derived(
     useMediaSpoiler({ media, type: media.type }),
   );
@@ -47,6 +57,20 @@
   {/if}
 {/snippet}
 
+{#snippet popupActions()}
+  <DefaultMediaPopupActions {media} />
+  <DropdownItem
+    href={episodesLink.href}
+    noscroll={episodesLink.noscroll}
+    replacestate={episodesLink.replacestate}
+  >
+    {m.text_credited_episodes()}
+    {#snippet icon()}
+      <BulletListIcon />
+    {/snippet}
+  </DropdownItem>
+{/snippet}
+
 <DefaultMediaItem
   type={media.type}
   {media}
@@ -55,6 +79,7 @@
   {mode}
   {style}
   lengthTag={media.type === "show" ? episodeCountTag : undefined}
+  popupActions={hasEpisodes ? popupActions : undefined}
   role={mediaCredit.type === "cast"
     ? toCharacter(mediaCredit.character)
     : toJob(mediaCredit.job)}

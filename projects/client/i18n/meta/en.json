@@ -15283,6 +15283,21 @@
       "default": "Make a mixtape",
       "description": "Accessible name of the Mixtape pill in the Discover header that opens the Mixtape page. Mixtape is a feature name: keep it as Mixtape, or use the common local spelling (e.g. ミックステープ), and use the same form in every Mixtape string."
     },
+    "text_credited_episodes": {
+      "default": "Credited episodes",
+      "description": "The episodes of a show that a person is credited on (as an actor or crew member). Used as the item in the menu of a show on a person's page that opens that list, and as the title of the list while the show's name loads."
+    },
+    "text_credited_as_character": {
+      "default": "as {character}",
+      "description": "Shown under an episode in the list of a person's credited episodes, naming the character they play in it, e.g. \"as Walter White\".",
+      "variables": {
+        "character": {
+          "type": "string",
+          "description": "The character name, or several joined with commas.",
+          "required": true
+        }
+      }
+    },
     "button_text_start_mixtape_with_this": {
       "default": "Start a mixtape with this",
       "description": "Item in a poster's menu that opens Mixtape with that title already picked. Mixtape is a feature name: keep it as Mixtape, or use the common local spelling (e.g. ミックステープ), and use the same form in every Mixtape string."

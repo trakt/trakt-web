@@ -5,6 +5,7 @@ import {
   COMMENT_ID_PARAM,
   EPISODE_PARAM,
   SEASON_PARAM,
+  CREDITED_SHOW_PARAM,
   SHOW_REPLIES_PARAM,
   SOURCE_PARAM,
   TAB_PARAM,
@@ -32,6 +33,7 @@ const summaryDrawerParams = {
   [SummaryDrawers.Awards]: { [SOURCE_PARAM]: '' },
   [SummaryDrawers.MovieLore]: { [TAB_PARAM]: '' },
   [SummaryDrawers.ShowLore]: { [TAB_PARAM]: '' },
+  [SummaryDrawers.PersonEpisodes]: { [CREDITED_SHOW_PARAM]: '' },
 } satisfies Partial<Record<SummaryDrawers, Record<string, string>>>;
 
 type CommentDrawerSource = {
@@ -83,8 +85,12 @@ export function summaryDrawerNavigation(searchParams?: URLSearchParams) {
       ? parsedEpisode
       : undefined;
 
+  const sourceCreditedShow =
+    searchParams?.get(CREDITED_SHOW_PARAM) || undefined;
+
   return {
     drawer,
+    sourceCreditedShow,
     sourceCommentId,
     showSourceReplies,
     sourceEpisode,
@@ -111,6 +117,11 @@ export function summaryDrawerNavigation(searchParams?: URLSearchParams) {
         SummaryDrawers.Seasons,
         episode != null ? { [EPISODE_PARAM]: String(episode) } : undefined,
       ),
+    /** The episodes a person is credited on in one show. */
+    buildPersonEpisodesDrawerLink: (showSlug: string) =>
+      buildDrawerLink(SummaryDrawers.PersonEpisodes, {
+        [CREDITED_SHOW_PARAM]: showSlug,
+      }),
     buildCommentsDrawerLink: (source?: CommentDrawerSource) =>
       buildDrawerLink(SummaryDrawers.Comments, toCommentDrawerParams(source)),
     buildReviewDrawerLink: (id: number) =>
