@@ -2,6 +2,7 @@
   import VipUpsellBadge from "$lib/components/badge/VipUpsellBadge.svelte";
   import Button from "$lib/components/buttons/Button.svelte";
   import CheckIcon from "$lib/components/icons/CheckIcon.svelte";
+  import Link from "$lib/components/link/Link.svelte";
   import { useAuth } from "$lib/features/auth/stores/useAuth.ts";
   import { useVipUpsell } from "$lib/features/upsell/useVipUpsell.ts";
   import * as m from "$lib/features/i18n/messages.ts";
@@ -35,6 +36,16 @@
     login("get-vip", { returnTo: vipUrl });
   };
 
+  const onBadgeClick = (event: MouseEvent) => {
+    if (!isSignInFirst) {
+      trackClick();
+      return;
+    }
+
+    event.preventDefault();
+    signInForVip();
+  };
+
   const features = $derived(
     isYear
       ? [
@@ -58,7 +69,16 @@
 
 <div class="trakt-month-review-vip-panel" use:trackImpression>
   <div class="pitch">
-    <VipUpsellBadge />
+    <Link
+      href={vipUrl}
+      label={m.link_label_get_vip()}
+      color="inherit"
+      underline="none"
+      focusable={false}
+      onclick={onBadgeClick}
+    >
+      <VipUpsellBadge />
+    </Link>
     <h2>{m.month_review_more_title({ month: periodName })}</h2>
     <p>
       {isYear ? m.year_review_more_body() : m.month_review_more_body()}
