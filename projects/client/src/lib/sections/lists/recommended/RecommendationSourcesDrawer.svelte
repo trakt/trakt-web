@@ -7,6 +7,8 @@
   import TrackIcon from "$lib/components/icons/TrackIcon.svelte";
   import StemTag from "$lib/components/tags/StemTag.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
+  import UpsellCta from "$lib/features/upsell/UpsellCta.svelte";
+  import RenderFor from "$lib/guards/RenderFor.svelte";
   import { createBulkIntlOverlay } from "$lib/features/intl-overlay/createBulkIntlOverlay.ts";
   import type { RecommendationPeopleReason } from "$lib/requests/models/RecommendationPeopleReason.ts";
   import type { RecommendationSource } from "$lib/requests/models/RecommendationSource.ts";
@@ -138,6 +140,8 @@
       <div class="recommendation-sources-loading">
         <LoadingIndicator size="large" />
       </div>
+    {:else if sources.length === 0 && people.length === 0}
+      <p class="secondary">{m.text_recommendation_no_reasons()}</p>
     {/if}
     {#each $localizedPeople.length > 0 ? $localizedPeople : people as reason (reason.person.id)}
       <div class="recommendation-sources-section">
@@ -236,6 +240,17 @@
           {/each}
         </div>
       </div>
+    {/if}
+
+    {#if !isLoading}
+      <RenderFor audience="free">
+        <UpsellCta
+          source="recommendation-reasons"
+          title={m.text_vip_upsell_recommendation_reasons_title()}
+        >
+          {m.text_vip_upsell_recommendation_reasons()}
+        </UpsellCta>
+      </RenderFor>
     {/if}
   </div>
 </Drawer>
