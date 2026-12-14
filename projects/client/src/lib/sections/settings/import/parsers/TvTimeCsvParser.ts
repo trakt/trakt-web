@@ -1,4 +1,5 @@
 import * as m from '$lib/features/i18n/messages.ts';
+import { ImportFailure } from '../ImportFailure.ts';
 import type { FileParser } from './ParserInterface.ts';
 import { TvTimeExportParser } from './TvTimeExportParser.ts';
 import { TvTimeExtractorParser } from './TvTimeExtractorParser.ts';
@@ -42,17 +43,29 @@ function isExportCsv(file: File, first: Record<string, unknown>): boolean {
   return file.name.startsWith('tvtime-') || 'series_tvdb_id' in first;
 }
 
-function toUnknownZipMessage(basenames: ReadonlyArray<string>): string {
+function toUnknownZipFailure(basenames: ReadonlyArray<string>): ImportFailure {
   if (basenames.some((name) => TRAKT_EXPORT_MARKER.test(name))) {
-    return m.import_error_tvtime_trakt_export();
+    return new ImportFailure({
+      code: 'tvtime-trakt-export',
+      message: m.import_error_tvtime_trakt_export(),
+    });
   }
   if (basenames.some((name) => GDPR_ACCOUNT_MARKERS.includes(name))) {
-    return m.import_error_tvtime_no_history();
+    return new ImportFailure({
+      code: 'tvtime-no-history',
+      message: m.import_error_tvtime_no_history(),
+    });
   }
   if (basenames.some((name) => SUMMARY_PAGE_MARKER.test(name))) {
-    return m.import_error_tvtime_summary_only();
+    return new ImportFailure({
+      code: 'tvtime-summary-only',
+      message: m.import_error_tvtime_summary_only(),
+    });
   }
-  return m.import_error_tvtime_unknown_zip();
+  return new ImportFailure({
+    code: 'tvtime-unknown-zip',
+    message: m.import_error_tvtime_unknown_zip(),
+  });
 }
 
 async function detectZipFormat(file: File): Promise<TvTimeFormat> {
@@ -61,7 +74,10 @@ async function detectZipFormat(file: File): Promise<TvTimeFormat> {
     try {
       return zipEntryBasenames(buffer);
     } catch {
-      throw new Error(m.import_error_tvtime_unreadable_zip());
+      throw new ImportFailure({
+        code: 'unreadable-zip',
+        message: m.import_error_tvtime_unreadable_zip(),
+      });
     }
   })();
 
@@ -82,7 +98,7 @@ async function detectZipFormat(file: File): Promise<TvTimeFormat> {
     return 'export';
   }
 
-  throw new Error(toUnknownZipMessage(basenames));
+  throw toUnknownZipFailure(basenames);
 }
 
 async function detectFormat(file: File): Promise<TvTimeFormat> {
@@ -137,11 +153,17 @@ export const TvTimeCsvParser: FileParser = {
     const distinct = new Set(formats.filter((format) => format !== 'unknown'));
 
     if (distinct.size === 0) {
-      throw new Error(m.import_error_tvtime_no_files());
+      throw new ImportFailure({
+        code: 'tvtime-no-files',
+        message: m.import_error_tvtime_no_files(),
+      });
     }
 
     if (distinct.size > 1) {
-      throw new Error(m.import_error_tvtime_mixed_exports());
+      throw new ImportFailure({
+        code: 'tvtime-mixed-exports',
+        message: m.import_error_tvtime_mixed_exports(),
+      });
     }
 
     const [format] = distinct;
