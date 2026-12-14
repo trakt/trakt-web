@@ -14,6 +14,8 @@
   import { useWatchListItemCount } from "./useWatchListItemCount.ts";
   import { useWatchlistRuntime } from "./useWatchlistRuntime.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
+  import HoardTierTag from "./HoardTierTag.svelte";
+  import { toHoardProgress } from "./toHoardProgress.ts";
 
   type WatchListProps = {
     type?: DiscoverMode;
@@ -44,9 +46,21 @@
       limit: DEFAULT_PAGE_SIZE,
     }),
   );
-  const { runtime } = useWatchlistRuntime(
+  const { runtime, pace } = useWatchlistRuntime(
     fromRune(() => showMeta && intent === "default" && isWholeWatchlist),
   );
+
+  const hoardTier = $derived.by(() => {
+    if (!isWholeWatchlist || intent !== "default") return null;
+    if (!$runtime || $itemCount == null) return null;
+
+    return toHoardProgress({
+      minutes: $runtime,
+      itemCount: $itemCount,
+      pace: $pace,
+      now: new Date(),
+    }).tier;
+  });
 
   const source = $derived(
     intent === "default" ? "watchlist" : "start-watching",
@@ -78,12 +92,17 @@
       <Skeleton width="var(--ni-104)" height="1lh" />
     </p>
   {:else}
-    <ListMeta
-      itemCount={$itemCount}
-      runtime={isWholeWatchlist ? $runtime : undefined}
-      {type}
-      showOwner={false}
-    />
+    <div class="watchlist-meta">
+      {#if hoardTier}
+        <HoardTierTag tier={hoardTier} />
+      {/if}
+      <ListMeta
+        itemCount={$itemCount}
+        runtime={isWholeWatchlist ? $runtime : undefined}
+        {type}
+        showOwner={false}
+      />
+    </div>
   {/if}
 {/snippet}
 
@@ -117,3 +136,13 @@
     <CtaItem {cta} variant="placeholder" />
   {/snippet}
 </DrillableMediaList>
+
+<style>
+  .watchlist-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--gap-xxs) var(--ni-10);
+    min-width: 0;
+  }
+</style>

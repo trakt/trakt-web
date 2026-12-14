@@ -2113,6 +2113,30 @@
       "default": "to go",
       "description": "Small label after the big time left to watch the whole watchlist, e.g. '16 months' followed by 'to go'."
     },
+    "text_hoard_tier_cozy": {
+      "default": "Cozy",
+      "description": "Watchlist tier name shown on a pill. Smallest tier: a watchlist you can finish soon."
+    },
+    "text_hoard_tier_binger": {
+      "default": "Binger",
+      "description": "Watchlist tier name shown on a pill. Second tier."
+    },
+    "text_hoard_tier_marathoner": {
+      "default": "Marathoner",
+      "description": "Watchlist tier name shown on a pill. Third tier."
+    },
+    "text_hoard_tier_sabbatical": {
+      "default": "Sabbatical",
+      "description": "Watchlist tier name shown on a pill. Fourth tier: a huge watchlist."
+    },
+    "text_hoard_tier_legendary": {
+      "default": "Legendary hoarder",
+      "description": "Watchlist tier name shown on a pill. Top tier: an enormous watchlist."
+    },
+    "text_hoard_tier_legendary_short": {
+      "default": "Legendary",
+      "description": "Watchlist tier name shown on a pill. Short form of 'Legendary hoarder' for compact phone layouts. This should be as short as possible."
+    },
     "text_hoard_quip_sabbatical_1": {
       "default": "You don't need a vacation. You need a sabbatical.",
       "description": "Playful line for a huge watchlist (Sabbatical level)."
