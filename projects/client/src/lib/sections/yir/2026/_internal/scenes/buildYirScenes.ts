@@ -11,6 +11,7 @@ import type {
 } from '$lib/requests/models/YirDetail.ts';
 import type { MediaEntry } from '$lib/requests/models/MediaEntry.ts';
 import type { YirPersonaResult } from '$lib/requests/models/YirPersonaResult.ts';
+import { deriveYirActivity } from './deriveYirActivity.ts';
 import { deriveYirHotTakes } from './deriveYirHotTakes.ts';
 import type { YirHotTakes } from './YirHotTakes.ts';
 
@@ -27,6 +28,11 @@ export type YirSceneSpec =
   | { kind: 'countries'; id: string; type: MediaType; group: YirCountriesGroup }
   | { kind: 'trends'; id: string; type: MediaType; items: YirTrendItem[] }
   | { kind: 'hot-takes'; id: string; takes: YirHotTakes }
+  | {
+      kind: 'activity';
+      id: string;
+      activity: ReturnType<typeof deriveYirActivity>;
+    }
   | { kind: 'credits'; id: string }
   | {
       kind: 'thanks';
@@ -118,6 +124,7 @@ export function buildYirScenes(
 
   const thanks = detail.thanks;
   const takes = deriveYirHotTakes(detail.topRated);
+  const activity = deriveYirActivity(detail.stats.all);
 
   return [
     ...(result
@@ -137,6 +144,9 @@ export function buildYirScenes(
     ...mediaScenes(detail, 'movies'),
     ...(takes
       ? [{ kind: 'hot-takes' as const, id: 'section-hot-takes', takes }]
+      : []),
+    ...(activity.length > 0
+      ? [{ kind: 'activity' as const, id: 'section-activity', activity }]
       : []),
     { kind: 'credits', id: 'section-people' },
     ...(detail.lastWatched

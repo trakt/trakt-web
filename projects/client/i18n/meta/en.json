@@ -13573,6 +13573,14 @@
         }
       }
     },
+    "yir_2026_activity_kicker": {
+      "default": "Activity",
+      "description": "Kicker of the 2026 Year in Review scene that shows how many ratings, comments and lists the user made."
+    },
+    "yir_2026_activity_title": {
+      "default": "Beyond watching",
+      "description": "Title of the 2026 Year in Review scene that shows how many ratings, comments and lists the user made."
+    },
     "yir_2026_credits_kicker": {
       "default": "Credits",
       "description": "Kicker above the people section of the 2026 Year in Review, styled like film end credits."
