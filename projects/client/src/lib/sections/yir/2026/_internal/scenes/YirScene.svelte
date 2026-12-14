@@ -70,11 +70,11 @@
     padding-inline: var(--ni-24);
 
     @include for-tablet-lg {
-      padding-inline: var(--ni-48);
+      padding-inline: max(var(--ni-48), var(--layout-sidebar-distance));
     }
 
     @include for-desktop {
-      padding-inline: var(--ni-72);
+      padding-inline: max(var(--ni-72), var(--layout-sidebar-distance));
     }
   }
 
