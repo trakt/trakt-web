@@ -14,7 +14,9 @@
   import ListReorderButton from "$lib/sections/lists/user/ListReorderButton.svelte";
   import ListSortActions from "$lib/sections/lists/user/ListSortActions.svelte";
   import { useWatchListItemCount } from "$lib/sections/lists/watchlist/useWatchListItemCount.ts";
+  import HoardMiniScale from "$lib/sections/lists/watchlist/HoardMiniScale.svelte";
   import WatchlistHoardBanner from "$lib/sections/lists/watchlist/WatchlistHoardBanner.svelte";
+  import { toHoardProgress } from "$lib/sections/lists/watchlist/toHoardProgress.ts";
   import { useWatchlistRuntime } from "$lib/sections/lists/watchlist/useWatchlistRuntime.ts";
   import { FilterKey } from "$lib/features/filters/models/Filter.ts";
   import { toReleasedOnlyUrl } from "$lib/sections/lists/watchlist/_internal/toReleasedOnlyUrl.ts";
@@ -23,6 +25,7 @@
   import { ListTarget } from "$lib/sections/smart-lists/models/ListTarget";
   import { DEFAULT_SHARE_MOVIE_COVER } from "$lib/utils/assets";
   import { DEFAULT_DRILL_SIZE } from "$lib/utils/constants.ts";
+  import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
 
   const { mode, current: currentDiscoverMode } = useDiscover();
@@ -74,6 +77,33 @@
 
   const { runtime, pace } = useWatchlistRuntime(fromRune(() => $isMe));
 
+  const isMobile = useMedia(WellKnownMediaQuery.mobile);
+
+  const hasHoardBanner = $derived(
+    $isMe && showsHoardBanner && Boolean($runtime) && $wholeItemCount != null,
+  );
+
+  let isBannerScrolledPast = $state(false);
+
+  const hoardScale = $derived.by(() => {
+    if (!hasHoardBanner || !isBannerScrolledPast) return null;
+    if (!$runtime || $wholeItemCount == null) return null;
+
+    const { tier, levelDown } = toHoardProgress({
+      minutes: $runtime,
+      itemCount: $wholeItemCount,
+      pace: $pace,
+      now: new Date(),
+    });
+    const nights = levelDown?.unit === "nights" ? levelDown : null;
+
+    return {
+      tier,
+      target: nights?.target ?? null,
+      progress: nights?.progress ?? null,
+    };
+  });
+
   const allUrl = $derived(urlBuilder({}));
 
   const shortestFirstUrl = $derived(
@@ -94,13 +124,23 @@
 </script>
 
 {#snippet listMetaInfo()}
-  <ListMeta
-    itemCount={$itemCount}
-    runtime={isWholeWatchlist ? $runtime : undefined}
-    type={$mode}
-    metaText={$currentDiscoverMode.text()}
-    showOwner={false}
-  />
+  <div class="watchlist-meta-line">
+    {#if hoardScale}
+      <HoardMiniScale
+        {...hoardScale}
+        showTarget={!$isMobile}
+        short={$isMobile}
+      />
+    {:else}
+      <ListMeta
+        itemCount={$itemCount}
+        runtime={isWholeWatchlist ? $runtime : undefined}
+        type={$mode}
+        metaText={$currentDiscoverMode.text()}
+        showOwner={false}
+      />
+    {/if}
+  </div>
 {/snippet}
 
 {#snippet listActions()}
@@ -143,7 +183,7 @@
     {/snippet}
   </ResponsiveNavbarStateSetter>
 
-  {#if $isMe && showsHoardBanner && $runtime != null && $wholeItemCount != null}
+  {#if hasHoardBanner && $runtime != null && $wholeItemCount != null}
     <WatchlistHoardBanner
       minutes={$runtime}
       itemCount={$wholeItemCount}
@@ -154,6 +194,8 @@
       {shortestFirstUrl}
       {cleanUpUrl}
       {forYouUrl}
+      onScrolledPast={(isScrolledPast) =>
+        (isBannerScrolledPast = isScrolledPast)}
     />
   {/if}
 
@@ -172,3 +214,11 @@
     onClose={() => (showReorderList = false)}
   />
 {/if}
+
+<style>
+  .watchlist-meta-line {
+    display: flex;
+    align-items: center;
+    min-height: var(--ni-20);
+  }
+</style>

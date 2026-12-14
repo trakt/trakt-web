@@ -24,6 +24,8 @@
   import { toHoardSortSegment } from "./_internal/toHoardSortSegment.ts";
   import { toHoardTierName } from "./_internal/toHoardTierName.ts";
   import { toMessageParts } from "./_internal/toMessageParts.ts";
+  import { observeScrolledPast } from "./_internal/observeScrolledPast.ts";
+  import { NOOP_FN } from "$lib/utils/constants.ts";
   import { toHoardProgress } from "./toHoardProgress.ts";
 
   const {
@@ -36,6 +38,7 @@
     shortestFirstUrl,
     cleanUpUrl,
     forYouUrl,
+    onScrolledPast,
   }: {
     minutes: number;
     itemCount: number;
@@ -46,6 +49,7 @@
     shortestFirstUrl: string;
     cleanUpUrl?: string;
     forYouUrl?: string;
+    onScrolledPast?: (isScrolledPast: boolean) => void;
   } = $props();
 
   const { track: trackSort } = useTrack(AnalyticsEvent.ListSort);
@@ -294,7 +298,11 @@
 
 {#if minutes > 0}
   <BannerContainer variant="fluid">
-    <section class="trakt-watchlist-hoard" data-tier={tier}>
+    <section
+      class="trakt-watchlist-hoard"
+      data-tier={tier}
+      use:observeScrolledPast={onScrolledPast ?? NOOP_FN}
+    >
       <div class="hoard-headline">
         <span class="hoard-phone-only">
           <HoardTierTag {tier} short />
