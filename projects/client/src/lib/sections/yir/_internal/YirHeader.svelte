@@ -9,10 +9,12 @@
     slug,
     year,
     isShareable = true,
+    slurm,
   }: {
     slug: string;
     year: YirYear;
     isShareable?: boolean;
+    slurm?: string;
   } = $props();
 
   const currentYear = new Date().getFullYear();
@@ -57,4 +59,5 @@
   {shareText}
   sourceId="yir"
   {isShareable}
+  {slurm}
 />

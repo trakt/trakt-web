@@ -3,7 +3,8 @@ import { InvalidateAction } from '$lib/requests/models/InvalidateAction.ts';
 import { toMap } from '$lib/utils/array/toMap.ts';
 import type { FavoriteMovieResponse, FavoriteShowResponse } from '@trakt/api';
 import { z } from 'zod';
-import { api, type ApiParams } from '$lib/requests/api.ts';
+import type { ApiParams } from '$lib/requests/api.ts';
+import { currentUserApi } from '$lib/requests/currentUserApi.ts';
 import { time } from '$lib/utils/timing/time.ts';
 
 const UserFavoritedMediaSchema = z.object({
@@ -20,8 +21,10 @@ function mapMovie(entry: FavoriteMovieResponse): UserFavoritedEntry {
   };
 }
 
-const favoritedMoviesRequest = ({ fetch }: ApiParams) =>
-  api({ fetch }).users.favorites.movies({
+type CurrentUserFavoritesParams = ApiParams & { slurm?: string };
+
+const favoritedMoviesRequest = ({ fetch, slurm }: CurrentUserFavoritesParams) =>
+  currentUserApi({ fetch, slurm }).users.favorites.movies({
     params: {
       id: 'me',
       sort: 'rank',
@@ -35,8 +38,8 @@ function mapShow(entry: FavoriteShowResponse): UserFavoritedEntry {
   };
 }
 
-const favoritedShowsRequest = ({ fetch }: ApiParams) =>
-  api({ fetch }).users.favorites.shows({
+const favoritedShowsRequest = ({ fetch, slurm }: CurrentUserFavoritesParams) =>
+  currentUserApi({ fetch, slurm }).users.favorites.shows({
     params: {
       id: 'me',
       sort: 'rank',
@@ -50,7 +53,7 @@ const UserFavoritesSchema = z.object({
 export type UserFavorites = z.infer<typeof UserFavoritesSchema>;
 export const currentUserFavoritesQuery = defineQuery({
   key: 'currentUserFavorites',
-  request: (params) =>
+  request: (params: CurrentUserFavoritesParams) =>
     Promise.all([
       favoritedMoviesRequest(params),
       favoritedShowsRequest(params),
@@ -59,7 +62,7 @@ export const currentUserFavoritesQuery = defineQuery({
     InvalidateAction.Favorited('movie'),
     InvalidateAction.Favorited('show'),
   ],
-  dependencies: [],
+  dependencies: (params) => [params.slurm],
   mapper: ([movieResponse, showResponse]) => {
     return {
       movies: toMap(movieResponse.body, mapMovie, (entry) => entry.id),

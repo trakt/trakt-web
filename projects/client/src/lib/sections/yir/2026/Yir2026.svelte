@@ -2,7 +2,6 @@
   import { page } from "$app/state";
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
   import { useTrack } from "$lib/features/analytics/useTrack.ts";
-  import { useIsMe } from "$lib/features/auth/stores/useIsMe";
   import { useWebviewSession } from "$lib/features/webview/useWebviewSession";
   import type { UserProfile } from "$lib/requests/models/UserProfile";
   import type { YirDetail } from "$lib/requests/models/YirDetail";
@@ -25,6 +24,8 @@
     profile,
     isTierKnown,
     canBeVip,
+    isOwner,
+    slurm,
   }: {
     detail: YirDetail | null;
     isLoading: boolean;
@@ -34,13 +35,13 @@
     profile: UserProfile | null;
     isTierKnown: boolean;
     canBeVip: boolean;
+    isOwner: boolean;
+    slurm?: string;
   } = $props();
-
-  const { isMe } = $derived(useIsMe(slug));
 
   const name = $derived(profile?.name.first || profile?.username || slug);
   const privateName = $derived.by(() => {
-    if ($isMe) return undefined;
+    if (isOwner) return undefined;
     return profile ? toDisplayableName(profile) : slug;
   });
 
@@ -48,7 +49,7 @@
   const isFree = $derived(isFreePreview || (isTierKnown && !canBeVip));
 
   const { review: freeReview } = useFreeYearReview(
-    fromRune(() => ({ year, isEnabled: isFree && $isMe })),
+    fromRune(() => ({ year, isEnabled: isFree && isOwner, slurm })),
   );
 
   const { track } = useTrack(AnalyticsEvent.YearReviewView);
@@ -65,7 +66,7 @@
     if (lastTrackedView === view) return;
 
     lastTrackedView = view;
-    track({ tier, owner: $isMe ? "me" : "other" });
+    track({ tier, owner: isOwner ? "me" : "other" });
   };
 
   $effect(() => {
@@ -81,14 +82,22 @@
     {slug}
     {year}
     {name}
-    isMe={$isMe}
+    isMe={isOwner}
     {fallback}
+    {slurm}
     onview={() => trackView("vip")}
   />
 {:else}
   <NavbarStateSetter mode={webview.isStandalone ? "hidden" : "minimal"} />
   {#if isFree}
-    <YirFree {slug} {year} review={$freeReview} {privateName} />
+    <YirFree
+      {slug}
+      {year}
+      review={$freeReview}
+      {privateName}
+      {profile}
+      {slurm}
+    />
     <YirPersonaToggles persona={null} runnerUp={null} />
   {/if}
 {/if}

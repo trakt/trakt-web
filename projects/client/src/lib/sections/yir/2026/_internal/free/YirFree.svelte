@@ -4,29 +4,20 @@
   import ReviewPageShell from "$lib/sections/yir/_internal/ReviewPageShell.svelte";
   import YirHeader from "$lib/sections/yir/_internal/YirHeader.svelte";
   import YirPersonaTheme from "../persona/YirPersonaTheme.svelte";
-  import type { FreeYearReview } from "./FreeYearReview";
+  import type { YirFreeProps } from "./YirFreeProps";
   import YirFreeReview from "./YirFreeReview.svelte";
 
-  const {
-    slug,
-    year,
-    review,
-    privateName,
-  }: {
-    slug: string;
-    year: number;
-    review: FreeYearReview | null;
-    privateName?: string;
-  } = $props();
+  const { slug, year, review, privateName, profile, slurm }: YirFreeProps =
+    $props();
 
   const { user } = useUser();
 </script>
 
 <YirPersonaTheme persona={null}>
   <ReviewPageShell id="year-in-review" headerForeground="theme">
-    <YirHeader {slug} {year} isShareable={false} />
+    <YirHeader {slug} {year} {slurm} isShareable={false} />
     {#if privateName === undefined}
-      <YirFreeReview {review} {year} />
+      <YirFreeReview {review} {year} {profile} />
     {:else}
       <div class="trakt-yir-free-private">
         <PrivateReview
