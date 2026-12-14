@@ -13,7 +13,11 @@
     onPick,
   }: MixtapePickerProps = $props();
 
-  const source = $derived(picker.kind === "search" ? "search" : "grid");
+  const source = $derived(
+    picker.kind === "search" || picker.kind === "closest"
+      ? picker.kind
+      : "grid",
+  );
   const emptyText = $derived(
     picker.kind === "search"
       ? m.text_mixtape_no_search_results()

@@ -7,5 +7,5 @@ export type MixtapePickerProps = {
   isSettling: boolean;
   isFull: boolean;
   pickHref: (media: MediaInputDefault) => string;
-  onPick: (source: 'grid' | 'search') => void;
+  onPick: (source: 'grid' | 'closest' | 'search') => void;
 };
