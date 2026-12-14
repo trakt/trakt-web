@@ -12,6 +12,7 @@
   import { InvalidateAction } from "$lib/requests/models/InvalidateAction.ts";
   import { useImportInProgress } from "$lib/stores/useImportInProgress.ts";
   import { useInvalidator } from "$lib/stores/useInvalidator";
+  import { tick } from "svelte";
   import { slide } from "svelte/transition";
   import {
     type AmbiguousImportItem,
@@ -28,6 +29,9 @@
     type UniversalImportItem,
   } from "../import/ImportTypes.ts";
   import { filterImportItemsByActionSelection } from "../import/filterImportItemsByActionSelection.ts";
+  import { findMatchingSource } from "../import/findMatchingSource.ts";
+  import { ImportFailure } from "../import/ImportFailure.ts";
+  import { toImportErrorCode } from "../import/toImportErrorCode.ts";
   import { getParser } from "../import/parsers/getParser.ts";
   import { syncToTrakt } from "../import/syncToTrakt.ts";
   import type { SyncState } from "../sync/models/SyncState.ts";
@@ -54,11 +58,14 @@
     };
   }
 
+  const IMPORT_FILE_TYPES = ".csv,.json,.zip";
+
   const { importInProgress } = useImportInProgress();
   const { invalidate } = useInvalidator();
   const { record } = useAnalytics();
 
   let abortController: AbortController | null = null;
+  let droppedFiles: ReadonlyArray<File> = [];
 
   type ImportUIState = SyncState<ImportStatus> & {
     selectedSource: ImportSource;
@@ -69,6 +76,7 @@
     unresolved: ReadonlyArray<UniversalImportItem>;
     ambiguous: ReadonlyArray<AmbiguousImportItem>;
     parseError: string | null;
+    matchingSource: ImportSource | null;
     matchProcessedCount: number;
     matchTotalCount: number;
   };
@@ -84,6 +92,7 @@
     unresolved: [],
     ambiguous: [],
     parseError: null,
+    matchingSource: null,
     totalCount: 0,
     matchProcessedCount: 0,
     matchTotalCount: 0,
@@ -126,33 +135,48 @@
     return m.import_drop_csv();
   }
 
-  async function handleFiles(files: FileList) {
-    const fileArray = Array.from(files).slice(0, sourceConfig.maxFiles);
-    const parser = getParser(state.selectedSource);
+  async function handleFiles(files: ReadonlyArray<File>) {
+    const source = state.selectedSource;
+    const parser = getParser(source);
 
+    droppedFiles = files;
     state.parseError = null;
+    state.matchingSource = null;
     state.selectedActions = defaultSelectedActions();
     state.episodeMatch = DEFAULT_EPISODE_MATCH_MODE;
     state.status = "parsing";
 
     try {
-      const parsedItems = await parser.parse(fileArray);
+      const parsedItems = await parser.parse(
+        files.slice(0, sourceConfig.maxFiles),
+      );
       if (parsedItems.length === 0) {
-        throw new Error(m.import_error_nothing_to_import());
+        throw new ImportFailure({
+          code: "nothing-to-import",
+          message: m.import_error_nothing_to_import(),
+        });
       }
 
       state.parsedItems = parsedItems;
       state.totalCount = state.parsedItems.length;
       state.status = "review";
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : String(err);
-      state.parseError = errorMessage;
-      state.status = "error";
+      const matchingSource = await findMatchingSource({
+        files,
+        failedSource: source,
+      });
 
       record(AnalyticsEvent.ImportFailed, {
-        source: state.selectedSource,
-        error: errorMessage,
+        source,
+        error: matchingSource
+          ? `wrong-source:${matchingSource}`
+          : toImportErrorCode({ error: err, stage: "read" }),
       });
+
+      if (state.selectedSource !== source) return;
+      state.parseError = err instanceof Error ? err.message : String(err);
+      state.matchingSource = matchingSource;
+      state.status = "error";
     }
   }
 
@@ -235,13 +259,12 @@
 
       state.status = "complete";
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : String(err);
-      state.parseError = errorMessage;
+      state.parseError = err instanceof Error ? err.message : String(err);
       state.status = "error";
 
       record(AnalyticsEvent.ImportFailed, {
         source: state.selectedSource,
-        error: errorMessage,
+        error: toImportErrorCode({ error: err, stage: "sync" }),
       });
     }
   }
@@ -285,6 +308,7 @@
     state.unresolved = [];
     state.ambiguous = [];
     state.parseError = null;
+    state.matchingSource = null;
     state.matchProcessedCount = 0;
     state.matchTotalCount = 0;
   }
@@ -298,10 +322,17 @@
     }
   });
 
-  function onSourceChange(value: string) {
+  async function onSourceChange(value: string) {
     const url = new URL(page.url);
     url.searchParams.set("source", value);
-    goto(url, { replaceState: true, noScroll: true, keepFocus: true });
+    await goto(url, { replaceState: true, noScroll: true, keepFocus: true });
+  }
+
+  async function switchSource(source: ImportSource) {
+    const files = droppedFiles;
+    await onSourceChange(source);
+    await tick();
+    await handleFiles(files);
   }
 
   const getTabLabel = (config: ImportSourceConfig) => {
@@ -349,10 +380,10 @@
           </p>
         {:else if state.status === "idle" || state.status === "reading"}
           <ImportDropzone
-            accept={sourceConfig.accept}
+            accept={IMPORT_FILE_TYPES}
             maxFiles={sourceConfig.maxFiles}
             prompt={getDropPrompt()}
-            onfiles={handleFiles}
+            onfiles={(files) => handleFiles(Array.from(files))}
           />
         {:else if state.status === "review"}
           <ImportSummary
@@ -397,6 +428,8 @@
           <ImportError
             config={sourceConfig}
             error={state.parseError ?? ""}
+            matchingSource={state.matchingSource}
+            onswitch={switchSource}
             onreset={reset}
           />
         {/if}

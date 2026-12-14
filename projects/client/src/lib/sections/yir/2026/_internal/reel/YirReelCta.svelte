@@ -2,6 +2,7 @@
   import { yirBeats } from "../persona/yirBeats";
   import * as m from "$lib/features/i18n/messages";
   import { fly } from "svelte/transition";
+  import { getYirVoice } from "../voice/getYirVoice";
 
   const {
     isVisible,
@@ -12,6 +13,8 @@
     isReducedMotion: boolean;
     onclose: () => void;
   } = $props();
+
+  const voice = getYirVoice();
 </script>
 
 {#if isVisible}
@@ -20,7 +23,11 @@
     transition:fly={{ y: 96, duration: isReducedMotion ? 0 : yirBeats(4.5) }}
   >
     <button class="yir-reel-cta" type="button" onclick={onclose}>
-      <span class="yir-reel-cta-label">{m.yir_2026_reel_see_stats()}</span>
+      <span class="yir-reel-cta-label">
+        {voice.isMe
+          ? m.yir_2026_reel_see_stats()
+          : m.yir_2026_reel_see_stats_visitor()}
+      </span>
       <span class="yir-reel-cta-hint">{m.yir_2026_reel_see_stats_hint()}</span>
       <span class="yir-reel-cta-arrow" aria-hidden="true">↓</span>
     </button>

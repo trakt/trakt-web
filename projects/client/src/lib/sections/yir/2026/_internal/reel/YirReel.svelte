@@ -17,6 +17,10 @@
   import { reelTopTitle } from "./reelTopTitle";
   import { toPersonaCardData } from "../cards/toPersonaCardData";
   import { traitLabel } from "../persona/traitLabel";
+  import { revealKicker } from "../persona/revealKicker";
+  import { getYirVoice } from "../voice/getYirVoice";
+  import { streakRange } from "../persona/streakRange";
+  import { toHumanDateRange } from "$lib/utils/formatting/date/toHumanDateRange";
   import YirHybridStamp from "../cards/YirHybridStamp.svelte";
   import YirReelCta from "./YirReelCta.svelte";
   import YirReelFlipCard from "./YirReelFlipCard.svelte";
@@ -40,11 +44,14 @@
     overlay?: Snippet;
   } = $props();
 
+  const voice = getYirVoice();
+
   const primary = $derived(
     toPersonaCardData({
       result,
       persona: result.persona,
       highlights: result.highlights,
+      isMe: voice.isMe,
     }),
   );
   const runner = $derived(
@@ -53,11 +60,13 @@
           result,
           persona: result.runnerUp,
           highlights: result.runnerUpHighlights,
+          isMe: voice.isMe,
         })
       : null,
   );
 
   const locale = getLocale();
+  const streakDates = $derived(streakRange(result.streak));
 
   const hours = $derived(
     Math.round((detail?.stats.all.minutes.total ?? 0) / 60),
@@ -128,7 +137,10 @@
   const chapters: Record<string, () => string> = {
     title: () => String(year),
     hours: m.yir_2026_reel_hours,
-    top: m.yir_2026_reel_number_one,
+    top: () =>
+      voice.isMe
+        ? m.yir_2026_reel_number_one()
+        : m.yir_2026_reel_their_number_one(),
     streak: m.yir_2026_reel_streak,
     monthly: m.yir_2026_reel_month_by_month,
   };
@@ -136,7 +148,9 @@
   const isCtaVisible = $derived(reduced || at("card") > 0.55);
 
   const kicker = (isRunnerFace: boolean) => {
-    if (!runner) return m.yir_2026_reel_and_you_are();
+    if (!runner) {
+      return revealKicker({ confidence: result.confidence, voice });
+    }
     return isRunnerFace
       ? m.yir_2026_reel_a_little_bit({ persona: runner.name })
       : m.yir_2026_reel_but_mostly();
@@ -277,7 +291,7 @@
     <b style:--total={total}></b>
   </div>
   <button class="yir-reel-skip" type="button" onclick={onclose}>
-    {m.yir_2026_reel_skip()}
+    {voice.isMe ? m.yir_2026_reel_skip() : m.yir_2026_reel_skip_visitor()}
   </button>
 
   <YirReelCta
@@ -317,7 +331,11 @@
           style:--p={at("hours")}
         >
           <div class="yir-reel-sticky">
-            <span class="yir-reel-kicker">{m.yir_2026_reel_you_watched()}</span>
+            <span class="yir-reel-kicker">
+              {voice.isMe
+                ? m.yir_2026_reel_you_watched()
+                : m.yir_2026_reel_name_watched({ name })}
+            </span>
             <span class="yir-reel-huge">
               {toGroupedNumber(Math.round(hours * reach("hours")), locale)}
             </span>
@@ -336,7 +354,7 @@
           style:--p={at("top")}
         >
           <div class="yir-reel-sticky">
-            <span class="yir-reel-kicker">{m.yir_2026_reel_number_one()}</span>
+            <span class="yir-reel-kicker">{chapters.top()}</span>
             <YirReelPosters {posters} />
             {#if top}
               <span class="yir-reel-big">{top.entry.title}</span>
@@ -361,6 +379,11 @@
               reach={reach("streak")}
             />
             <span class="yir-reel-sub">{m.yir_2026_reel_days_in_row()}</span>
+            {#if streakDates}
+              <span class="yir-reel-sub">
+                {toHumanDateRange({ ...streakDates, locale })}
+              </span>
+            {/if}
           </div>
         </section>
 
@@ -410,7 +433,7 @@
             </div>
 
             <span class="yir-reel-kicker is-desktop">
-              {m.yir_2026_reel_and_you_are()}
+              {revealKicker({ confidence: result.confidence, voice })}
             </span>
             <span class="yir-reel-big is-desktop">{primary.name}</span>
             <span class="yir-reel-sub is-desktop">{primary.tagline}</span>

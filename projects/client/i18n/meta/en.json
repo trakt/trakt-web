@@ -51,6 +51,10 @@
       "default": "Open",
       "description": "Spotlight keyboard hint label for opening the highlighted result."
     },
+    "spotlight_hint_all_results": {
+      "default": "All results",
+      "description": "Spotlight keyboard hint label for opening the search page with every result for the typed query."
+    },
     "spotlight_hint_dismiss": {
       "default": "Close",
       "description": "Spotlight keyboard hint label for dismissing the dialog."
@@ -2500,6 +2504,18 @@
       "default": "You like",
       "description": "Section title for recommendation sources based on liked subgenres."
     },
+    "text_recommendation_no_reasons": {
+      "default": "We don't have a clear reason for this one yet. Watch, rate and favorite more titles to see why we pick them.",
+      "description": "Shown in the Why was this recommended drawer when there is no reason to list."
+    },
+    "text_vip_upsell_recommendation_reasons_title": {
+      "default": "See every reason",
+      "description": "Title of the VIP line at the end of the Why was this recommended drawer, shown to free members."
+    },
+    "text_vip_upsell_recommendation_reasons": {
+      "default": "VIPs see all the titles and people behind each pick",
+      "description": "Text of the VIP line at the end of the Why was this recommended drawer, shown to free members."
+    },
     "list_title_recommendation_sources_people": {
       "default": "You keep watching",
       "description": "Section title for a recommendation explained by a director, creator or actor the user has watched in several titles."
@@ -3740,6 +3756,18 @@
     "tag_text_blocked_user": {
       "default": "Blocked",
       "description": "Tag shown on another user's profile when the current user has blocked them."
+    },
+    "header_list_created_collaborators": {
+      "default": "List created. Make it together?",
+      "description": "Shown after creating a personal list, above the offer to add collaborators."
+    },
+    "text_list_created_collaborators": {
+      "default": "Collaborators can add and remove items. Choose from people who follow you.",
+      "description": "Text of the offer to add collaborators right after creating a personal list."
+    },
+    "button_text_add_collaborators": {
+      "default": "Add collaborators",
+      "description": "Button that opens the manage collaborators drawer right after creating a personal list."
     },
     "page_title_manage_collaborators": {
       "default": "Manage Collaborators",
@@ -6326,6 +6354,42 @@
       "description": "Status text shown when the import encounters a fatal error.",
       "variables": {
         "message": {
+          "type": "string"
+        }
+      }
+    },
+    "import_wrong_source_title": {
+      "default": "This looks like a file for the {source} import",
+      "description": "Import error title when the uploaded file fits another import source. {source} is that source: TV Time, IMDb, Letterboxd, JSON or CSV.",
+      "variables": {
+        "source": {
+          "type": "string"
+        }
+      }
+    },
+    "import_wrong_source_description": {
+      "default": "You picked {source}, but we can read this file too.",
+      "description": "Import error text under import_wrong_source_title. {source} is the import the user had picked.",
+      "variables": {
+        "source": {
+          "type": "string"
+        }
+      }
+    },
+    "button_text_import_as": {
+      "default": "Import as {source}",
+      "description": "Button on the import error that opens the same file in the import it fits.",
+      "variables": {
+        "source": {
+          "type": "string"
+        }
+      }
+    },
+    "button_label_import_as": {
+      "default": "Import this file with the {source} import",
+      "description": "Aria-label for the import as button.",
+      "variables": {
+        "source": {
           "type": "string"
         }
       }
@@ -11000,6 +11064,10 @@
       "default": "Give it a grade.",
       "description": "Grade-style rating prompt rotated in the Rate Now toast."
     },
+    "text_share_prompt": {
+      "default": "Who should see it next?",
+      "description": "Line in the Rate Now toast after someone rates or reacts to a title, inviting them to share it."
+    },
     "text_plex_tv_library_description": {
       "default": "Enable Trakt Plex Sync to access your Plex server media library.",
       "description": "Description shown when a user has no Plex libraries connected. This should be a short sentence."
@@ -12752,18 +12820,9 @@
       "default": "All Genres",
       "description": "Section label above the full genre catalog in the genres drawer."
     },
-    "action_toast_added_to_watchlist": {
-      "default": "<b>{title}</b> was added to your watchlist",
-      "description": "Confirmation toast shown after adding a title to the watchlist. {title} is the movie or show title.",
-      "variables": {
-        "title": {
-          "type": "string"
-        }
-      }
-    },
     "action_toast_added_to_watchlist_generic": {
       "default": "Added to your watchlist",
-      "description": "Confirmation toast shown after adding to the watchlist when no single title is available (e.g. bulk actions)."
+      "description": "Confirmation toast shown after adding to the watchlist. For a single title, the title is shown on its own line below."
     },
     "action_toast_created_smart_list": {
       "default": "<b>{title}</b> was created",
@@ -13126,6 +13185,18 @@
       "default": "in your top genre in those months",
       "description": "Label under a persona highlight number on the 2026 Year in Review persona card (the number itself is shown separately). Used when the persona was picked because it won most months, so the number covers only those months."
     },
+    "yir_2026_highlight_genre_share_visitor": {
+      "default": "in their top genre",
+      "description": "Persona card stat label when viewing the 2026 Year in Review of another user: share of plays in their top genre."
+    },
+    "yir_2026_highlight_genre_share_months_visitor": {
+      "default": "in their top genre in those months",
+      "description": "Persona card stat label when viewing the 2026 Year in Review of another user: share of plays in their top genre during the months the persona won."
+    },
+    "yir_2026_highlight_top_show_episodes_visitor": {
+      "default": "episodes of their #1 show",
+      "description": "Persona card stat label when viewing the 2026 Year in Review of another user: episodes watched of their most watched show."
+    },
     "yir_2026_trait_streak_keeper": {
       "default": "Streak Keeper",
       "description": "Name of a stackable viewing trait badge shown next to the persona on the 2026 Year in Review."
@@ -13279,6 +13350,172 @@
       "default": "But mostly",
       "description": "Kicker shown once the card flips from the runner-up to the primary persona in the 2026 Year in Review reel."
     },
+    "yir_2026_reel_and_you_lean": {
+      "default": "And you lean",
+      "description": "Kicker above the persona reveal in the 2026 Year in Review when the persona won by a narrow margin, followed by the persona name."
+    },
+    "yir_2026_reel_and_name_is": {
+      "default": "And {name} is",
+      "description": "Kicker above the persona reveal when viewing the 2026 Year in Review of another user, followed by the persona name. name is the first name or username of that user.",
+      "variables": {
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "yir_2026_reel_and_name_leans": {
+      "default": "And {name} leans",
+      "description": "Kicker above the persona reveal when viewing the 2026 Year in Review of another user whose persona won narrowly, followed by the persona name. name is the first name or username of that user.",
+      "variables": {
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "yir_2026_reel_their_number_one": {
+      "default": "Their number one",
+      "description": "Kicker above the most watched title in the reel when viewing the 2026 Year in Review of another user."
+    },
+    "yir_2026_reel_name_watched": {
+      "default": "{name} watched",
+      "description": "Kicker above the total hours in the reel when viewing the 2026 Year in Review of another user. name is the first name or username of that user.",
+      "variables": {
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "yir_2026_reel_skip_visitor": {
+      "default": "Skip to the stats",
+      "description": "Button that closes the reel when viewing the 2026 Year in Review of another user."
+    },
+    "yir_2026_reel_see_stats_visitor": {
+      "default": "See all stats",
+      "description": "Button at the end of the reel when viewing the 2026 Year in Review of another user."
+    },
+    "yir_2026_persona_scene_kicker": {
+      "default": "Persona",
+      "description": "Kicker of the scene in the 2026 Year in Review that shows how the user scored on every persona."
+    },
+    "yir_2026_persona_scene_title": {
+      "default": "How you scored",
+      "description": "Title of the scene in the 2026 Year in Review that ranks the personas by the score of the user."
+    },
+    "yir_2026_persona_scene_lead_strong": {
+      "default": "{persona}, by a clear margin.",
+      "description": "Lead of the persona score scene in the 2026 Year in Review when the persona won clearly.",
+      "variables": {
+        "persona": {
+          "type": "string"
+        }
+      }
+    },
+    "yir_2026_persona_scene_lead_leaning": {
+      "default": "A close call, but you lean {persona}.",
+      "description": "Lead of the persona score scene in the 2026 Year in Review when the persona won by a narrow margin.",
+      "variables": {
+        "persona": {
+          "type": "string"
+        }
+      }
+    },
+    "yir_2026_persona_scene_lead_months": {
+      "default": "Neck and neck, but {persona} won more months.",
+      "description": "Lead of the persona score scene in the 2026 Year in Review when another persona scored slightly higher, but the persona of the user won more months.",
+      "variables": {
+        "persona": {
+          "type": "string"
+        }
+      }
+    },
+    "yir_2026_persona_scene_title_visitor": {
+      "default": "How they scored",
+      "description": "Title of the persona score scene when viewing the 2026 Year in Review of another user."
+    },
+    "yir_2026_persona_scene_lead_leaning_visitor": {
+      "default": "A close call, but {name} leans {persona}.",
+      "description": "Lead of the persona score scene when viewing the 2026 Year in Review of another user whose persona won narrowly. name is the first name or username of that user.",
+      "variables": {
+        "name": {
+          "type": "string"
+        },
+        "persona": {
+          "type": "string"
+        }
+      }
+    },
+    "yir_2026_persona_scene_lead_close": {
+      "default": "A close call, but you're {persona}.",
+      "description": "Lead of the persona score scene in the 2026 Year in Review when the persona scored high but the runner-up was close behind.",
+      "variables": {
+        "persona": {
+          "type": "string"
+        }
+      }
+    },
+    "yir_2026_persona_scene_lead_close_visitor": {
+      "default": "A close call, but {name} is {persona}.",
+      "description": "Lead of the persona score scene when viewing the 2026 Year in Review of another user whose persona scored high but the runner-up was close behind. name is the first name or username of that user.",
+      "variables": {
+        "name": {
+          "type": "string"
+        },
+        "persona": {
+          "type": "string"
+        }
+      }
+    },
+    "yir_2026_persona_standing_persona_visitor": {
+      "default": "Their persona",
+      "description": "Label next to the persona of another user in their 2026 Year in Review persona scene."
+    },
+    "yir_2026_stats_intro_visitor": {
+      "default": "In {year}, they watched",
+      "description": "Title of the shows and movies stats scenes when viewing the 2026 Year in Review of another user, followed by the hours watched.",
+      "variables": {
+        "year": {
+          "type": "number"
+        }
+      }
+    },
+    "yir_2026_persona_standing_persona": {
+      "default": "Your persona",
+      "description": "Label next to the persona of the user in the 2026 Year in Review persona scene."
+    },
+    "yir_2026_persona_standing_neck_and_neck": {
+      "default": "Neck and neck",
+      "description": "Label in the 2026 Year in Review persona scene for a persona the user scored almost as high on as their own persona."
+    },
+    "yir_2026_persona_standing_close_behind": {
+      "default": "Close behind",
+      "description": "Label in the 2026 Year in Review persona scene for a persona the user scored a little lower on than their own persona."
+    },
+    "yir_2026_persona_standing_further_back": {
+      "default": "Further back",
+      "description": "Label in the 2026 Year in Review persona scene for a persona the user scored clearly lower on than their own persona."
+    },
+    "yir_2026_persona_months_won_one": {
+      "default": "Won {count} month",
+      "description": "Number of months (singular) in which a persona was the top persona of the user, in the 2026 Year in Review persona scene.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
+    "yir_2026_persona_months_won_other": {
+      "default": "Won {count} months",
+      "description": "Number of months (plural) in which a persona was the top persona of the user, in the 2026 Year in Review persona scene.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
+    "yir_2026_persona_never_on_top": {
+      "default": "Close all year, never on top",
+      "description": "Shown in the 2026 Year in Review persona scene for a persona the user scored close to their own persona on over the year, but that never was their top persona in any single month."
+    },
     "yir_2026_reel_skip": {
       "default": "Skip to my stats",
       "description": "Button that closes the 2026 Year in Review reel and shows the themed stats page."
@@ -13390,6 +13627,103 @@
           "type": "number"
         }
       }
+    },
+    "yir_2026_hot_takes_kicker": {
+      "default": "Hot takes",
+      "description": "Kicker of the 2026 Year in Review scene that compares the ratings of the user with the Trakt community score."
+    },
+    "yir_2026_hot_takes_title": {
+      "default": "Where you out-scored Trakt",
+      "description": "Title of the 2026 Year in Review scene listing the titles the user rated highest above the Trakt community score."
+    },
+    "yir_2026_hot_takes_lead_hotter": {
+      "default": "Across your top-rated titles, you rated {points} above Trakt on average.",
+      "description": "Lead of the 2026 Year in Review hot takes scene when the user rates above the community on average. points is the average gap on the 5 star scale, like 0.8.",
+      "variables": {
+        "points": {
+          "type": "string"
+        }
+      }
+    },
+    "yir_2026_hot_takes_lead_cooler": {
+      "default": "Across your top-rated titles, you rated {points} below Trakt on average.",
+      "description": "Lead of the 2026 Year in Review hot takes scene when the user rates below the community on average. points is the average gap on the 5 star scale, like 0.8.",
+      "variables": {
+        "points": {
+          "type": "string"
+        }
+      }
+    },
+    "yir_2026_hot_takes_you": {
+      "default": "You",
+      "description": "Label for the rating of the user in the 2026 Year in Review hot takes scene."
+    },
+    "yir_2026_hot_takes_trakt": {
+      "default": "Trakt",
+      "description": "Label for the community rating in the 2026 Year in Review hot takes scene."
+    },
+    "yir_2026_hot_takes_row": {
+      "default": "You rated it {yours}, Trakt rates it {trakt}",
+      "description": "Accessible label for the rating comparison of one title in the 2026 Year in Review hot takes scene.",
+      "variables": {
+        "yours": {
+          "type": "string"
+        },
+        "trakt": {
+          "type": "string"
+        }
+      }
+    },
+    "yir_2026_hot_takes_title_visitor": {
+      "default": "Where they out-scored Trakt",
+      "description": "Title of the hot takes scene when viewing the 2026 Year in Review of another user."
+    },
+    "yir_2026_hot_takes_lead_hotter_visitor": {
+      "default": "Across their top-rated titles, {name} rated {points} above Trakt on average.",
+      "description": "Lead of the hot takes scene when viewing the 2026 Year in Review of another user who rates above the community. name is the first name or username of that user, points is the average gap on the 5 star scale, like 0.8.",
+      "variables": {
+        "name": {
+          "type": "string"
+        },
+        "points": {
+          "type": "string"
+        }
+      }
+    },
+    "yir_2026_hot_takes_lead_cooler_visitor": {
+      "default": "Across their top-rated titles, {name} rated {points} below Trakt on average.",
+      "description": "Lead of the hot takes scene when viewing the 2026 Year in Review of another user who rates below the community. name is the first name or username of that user, points is the average gap on the 5 star scale, like 0.8.",
+      "variables": {
+        "name": {
+          "type": "string"
+        },
+        "points": {
+          "type": "string"
+        }
+      }
+    },
+    "yir_2026_hot_takes_row_visitor": {
+      "default": "{name} rated it {yours}, Trakt rates it {trakt}",
+      "description": "Accessible label for one rating comparison in the hot takes scene when viewing the 2026 Year in Review of another user.",
+      "variables": {
+        "name": {
+          "type": "string"
+        },
+        "yours": {
+          "type": "string"
+        },
+        "trakt": {
+          "type": "string"
+        }
+      }
+    },
+    "yir_2026_activity_kicker": {
+      "default": "Activity",
+      "description": "Kicker of the 2026 Year in Review scene that shows how many ratings, comments and lists the user made."
+    },
+    "yir_2026_activity_title": {
+      "default": "Beyond watching",
+      "description": "Title of the 2026 Year in Review scene that shows how many ratings, comments and lists the user made."
     },
     "yir_2026_credits_kicker": {
       "default": "Credits",
@@ -14852,6 +15186,14 @@
     "header_mixtape_fits": {
       "default": "Fits with your picks",
       "description": "Heading above the grid of watched titles that share the feel of every title picked so far on the Mixtape page."
+    },
+    "header_mixtape_closest": {
+      "default": "Closest in your history",
+      "description": "Heading above the grid on the Mixtape page when no watched title fits the picks well, so the nearest ones are shown instead."
+    },
+    "text_mixtape_closest": {
+      "default": "A looser match than usual",
+      "description": "Short note beside the Closest in your history heading on the Mixtape page."
     },
     "header_mixtape_search_results": {
       "default": "Search results",
@@ -17513,6 +17855,14 @@
     "onboarding_step_rate_cta": {
       "default": "Rate something",
       "description": "Call to action on the onboarding rating step; opens the history page where watched titles can be rated."
+    },
+    "onboarding_step_follow_share_cta": {
+      "default": "Share my profile",
+      "description": "Call to action on the onboarding follow step; opens the share sheet with a link to the member's own profile."
+    },
+    "onboarding_step_follow_team_cta": {
+      "default": "Meet the team",
+      "description": "Second choice on the onboarding follow step; opens the About page where the Trakt team is listed."
     },
     "onboarding_step_follow_cta": {
       "default": "Find people",

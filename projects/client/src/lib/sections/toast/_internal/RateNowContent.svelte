@@ -1,28 +1,30 @@
 <script lang="ts">
   import ActionButton from "$lib/components/buttons/ActionButton.svelte";
   import AutoCloseButton from "$lib/components/buttons/AutoCloseButton.svelte";
+  import ShareButton from "$lib/components/buttons/share/ShareButton.svelte";
   import CloseIcon from "$lib/components/icons/CloseIcon.svelte";
   import MediaReactionsBadge from "$lib/features/media-reactions/MediaReactionsBadge.svelte";
   import { m } from "$lib/features/i18n/messages";
   import type { LastWatchedItem } from "$lib/features/toast/models/LastWatchedItem";
+  import { SHARE_PROMPT_DURATION } from "$lib/features/toast/constants/index.ts";
   import { useLastWatched } from "$lib/features/toast/useLastWatched";
   import RateNow from "$lib/sections/summary/components/rating/RateNow.svelte";
   import { shuffle } from "$lib/utils/array/shuffle";
-  import { time } from "$lib/utils/timing/time.ts";
-  import { onDestroy } from "svelte";
+  import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
+  import { onDestroy, onMount } from "svelte";
   import { getToastTitle } from "./getToastTitle";
   import type { RateNowContentProps } from "./RateNowContentProps";
   import ToastItemCard from "./ToastItemCard.svelte";
 
-  const lingerDuration = time.seconds(3);
-
-  const { lastWatched, onHold, onRelease }: RateNowContentProps = $props();
+  const { lastWatched, onShow, onHold, onRelease }: RateNowContentProps =
+    $props();
 
   let interactionCounter = $state(0);
   let isReacting = $state(false);
 
   const { dismiss } = useLastWatched();
 
+  onMount(() => onShow(lastWatched));
   onDestroy(() => onRelease());
 
   const ratingPrompts = [
@@ -38,6 +40,9 @@
 
   const title = $derived(getToastTitle(lastWatched));
   const ratingPrompt = $derived(shuffle(ratingPrompts).at(0));
+  const prompt = $derived(
+    interactionCounter > 0 ? m.text_share_prompt() : ratingPrompt,
+  );
 
   const handleDismiss = () => {
     const item: LastWatchedItem | null = lastWatched;
@@ -54,12 +59,12 @@
 </script>
 
 <div class="trakt-now-playing-container">
-  <ToastItemCard item={lastWatched} />
+  <ToastItemCard item={lastWatched} variant="poster" />
 
   <div class="trakt-now-playing-content">
     <div class="trakt-rate-now-header">
       <div class="trakt-rate-now-titles">
-        <span class="trakt-verdict secondary">{ratingPrompt}</span>
+        <span class="trakt-verdict secondary">{prompt}</span>
         <p class="trakt-title ellipsis bold">{title}</p>
       </div>
       <div class="trakt-rate-now-actions">
@@ -68,7 +73,7 @@
             <AutoCloseButton
               onclick={handleDismiss}
               label={m.button_label_dismiss()}
-              durationMs={lingerDuration}
+              durationMs={SHARE_PROMPT_DURATION}
               persistent={isReacting}
             />
           {/key}
@@ -85,14 +90,28 @@
       </div>
     </div>
     <div class="trakt-rate-now-container">
-      <RateNow {...lastWatched} variant="allow" onclick={handleInteraction} />
-      <MediaReactionsBadge
-        type={lastWatched.type}
-        slug={lastWatched.media.slug}
-        id={lastWatched.media.id}
-        variant="compact"
-        onReact={handleInteraction}
-        onOpenChange={(isOpen) => (isReacting = isOpen)}
+      <RateNow
+        {...lastWatched}
+        variant="allow"
+        source="watched-prompt"
+        onclick={handleInteraction}
+      />
+      <div class="rate-now-reaction">
+        <MediaReactionsBadge
+          type={lastWatched.type}
+          slug={lastWatched.media.slug}
+          id={lastWatched.media.id}
+          variant="compact"
+          source="watched-prompt"
+          onReact={handleInteraction}
+          onOpenChange={(isOpen) => (isReacting = isOpen)}
+        />
+      </div>
+      <ShareButton
+        size="small"
+        title={lastWatched.media.title}
+        urlOverride={UrlBuilder.media(lastWatched.type, lastWatched.media.slug)}
+        source={{ id: "watched-prompt", type: lastWatched.type }}
       />
     </div>
   </div>
@@ -123,6 +142,7 @@
     justify-content: space-between;
     align-items: flex-start;
     gap: var(--gap-m);
+    contain: inline-size;
   }
 
   .trakt-rate-now-titles {
@@ -141,6 +161,30 @@
 
     :global(.trakt-rate-now) {
       justify-content: flex-start;
+    }
+
+    .rate-now-reaction {
+      display: flex;
+    }
+
+    :global(.trakt-snackbar) & .rate-now-reaction {
+      margin-inline-start: calc(-1 * var(--ni-6));
+    }
+
+    @mixin fit-row {
+      gap: var(--gap-s);
+
+      .rate-now-reaction {
+        margin-inline-start: calc(-1 * var(--ni-6));
+      }
+    }
+
+    @include for-tablet-lg {
+      @include fit-row;
+    }
+
+    @include for-desktop {
+      @include fit-row;
     }
 
     @include for-tablet-sm-and-below {

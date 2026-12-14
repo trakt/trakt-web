@@ -9,7 +9,7 @@ import type { MediaType } from '$lib/requests/models/MediaType.ts';
 import { reactMediaRequest } from '$lib/requests/queries/media/reactMediaRequest.ts';
 import { removeMediaReactionsRequest } from '$lib/requests/queries/media/removeMediaReactionsRequest.ts';
 
-type MediaTarget = { type: MediaType; slug: string };
+type MediaTarget = { type: MediaType; slug: string; source?: string };
 type RemoveParams = MediaTarget & { ids: ReadonlyArray<number> };
 type ReactParams = MediaTarget & { reaction: MediaReaction };
 
@@ -39,13 +39,21 @@ export function useMediaReaction() {
   const remove = async (params: RemoveParams) => {
     if (params.ids.length === 0) return false;
 
-    track({ action: 'remove', type: params.type });
+    track({
+      action: 'remove',
+      type: params.type,
+      ...(params.source && { source: params.source }),
+    });
 
     return await removal.mutate(params);
   };
 
   const react = async (params: ReactParams) => {
-    track({ action: 'add', type: params.type });
+    track({
+      action: 'add',
+      type: params.type,
+      ...(params.source && { source: params.source }),
+    });
 
     return await reaction.mutate(params);
   };

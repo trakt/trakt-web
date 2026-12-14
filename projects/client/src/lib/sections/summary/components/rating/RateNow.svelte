@@ -16,6 +16,7 @@
 
   const {
     variant = "guard",
+    source,
     onclick,
     ...props
   }: RateNowProps & { variant?: "allow" | "guard" } = $props();
@@ -36,6 +37,7 @@
     useRatings({
       type,
       id,
+      source,
     }),
   );
 

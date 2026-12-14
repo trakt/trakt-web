@@ -17,6 +17,7 @@
     navigationType,
     disabled,
     activeMatch = "exact",
+    isGuarded = true,
     ...props
   }: ChildrenProps &
     HTMLAnchorProps &
@@ -26,6 +27,7 @@
       focusable?: boolean;
       navigationType?: DpadNavigationType;
       activeMatch?: "exact" | "nested";
+      isGuarded?: boolean;
     } = $props();
 
   const { guardedHref, originalHref } = $derived(useGuardedHref(props.href));
@@ -33,7 +35,7 @@
     useActiveLink($originalHref, { nested: activeMatch === "nested" }),
   );
 
-  const href = $derived($guardedHref);
+  const href = $derived(isGuarded ? $guardedHref : $originalHref);
 </script>
 
 <a

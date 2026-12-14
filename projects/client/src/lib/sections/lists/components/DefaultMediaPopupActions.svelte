@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ShareButton from "$lib/components/buttons/share/ShareButton.svelte";
   import DropdownItem from "$lib/components/dropdown/DropdownItem.svelte";
   import CassetteIcon from "$lib/components/icons/CassetteIcon.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
@@ -12,9 +13,10 @@
 
   type DefaultMediaPopupActionsProps = {
     media: MediaInputDefault;
+    source?: string;
   };
 
-  const { media }: DefaultMediaPopupActionsProps = $props();
+  const { media, source = "poster" }: DefaultMediaPopupActionsProps = $props();
 </script>
 
 <WatchlistAction
@@ -39,6 +41,12 @@
       title: media.title,
       metaInfo: media.title,
     })}
+/>
+<ShareButton
+  style="dropdown-item"
+  title={media.title}
+  urlOverride={UrlBuilder.media(media.type, media.slug)}
+  source={{ id: `${source}-menu`, type: media.type }}
 />
 <RenderFor audience="authenticated">
   <DropdownItem

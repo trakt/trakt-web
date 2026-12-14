@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ShareButton from "$lib/components/buttons/share/ShareButton.svelte";
   import { useLargeScreenCards } from "$lib/features/large-screen-cards/useLargeScreenCards.ts";
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import RateAction from "$lib/sections/media-actions/rating/RateAction.svelte";
@@ -6,6 +7,8 @@
   import WatchlistAction from "$lib/sections/media-actions/watchlist/WatchlistAction.svelte";
   import type { RateNowProps } from "$lib/sections/summary/components/rating/models/RateNowProps";
   import { episodeActivityTitle } from "$lib/utils/intl/episodeActivityTitle";
+  import { episodeMetaInfo } from "$lib/utils/intl/episodeMetaInfo.ts";
+  import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
   import ActivityItem from "../components/ActivityItem.svelte";
   import { resolveItemCardStyle } from "$lib/sections/lists/utils/resolveItemCardStyle.ts";
   import ActivitySummaryCard from "../components/ActivitySummaryCard.svelte";
@@ -55,6 +58,16 @@
 {#snippet popupActions()}
   <RenderFor audience="authenticated">
     {#if activity.type === "episode"}
+      <ShareButton
+        style="dropdown-item"
+        title={episodeMetaInfo(activity.episode, activity.show.title)}
+        urlOverride={UrlBuilder.episode(
+          activity.show.slug,
+          activity.episode.season,
+          activity.episode.number,
+        )}
+        source={{ id: "watch-history-menu", type: "episode" }}
+      />
       <RemoveFromHistoryAction
         style="dropdown-item"
         title={activity.episode.title}
@@ -66,6 +79,12 @@
         title={activity.movie.title}
         type={activity.movie.type}
         media={activity.movie}
+      />
+      <ShareButton
+        style="dropdown-item"
+        title={activity.movie.title}
+        urlOverride={UrlBuilder.media(activity.movie.type, activity.movie.slug)}
+        source={{ id: "watch-history-menu", type: activity.movie.type }}
       />
       <RemoveFromHistoryAction
         style="dropdown-item"

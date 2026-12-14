@@ -10,6 +10,7 @@ import { useLastWatched } from './useLastWatched.ts';
 const HERETIC: LastWatchedItem = {
   type: 'movie',
   media: MovieHereticMappedMock,
+  watchedAt: new Date(),
 };
 
 const isDismissed = async (item: LastWatchedItem) => {
@@ -48,8 +49,12 @@ describe('store: useLastWatched', () => {
     lastWatched.next(HERETIC);
     dismiss(ShowSiloMappedMock.id, 'show');
 
-    expect(await isDismissed({ type: 'show', media: ShowSiloMappedMock })).toBe(
-      false,
-    );
+    expect(
+      await isDismissed({
+        type: 'show',
+        media: ShowSiloMappedMock,
+        watchedAt: new Date(),
+      }),
+    ).toBe(false);
   });
 });

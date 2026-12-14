@@ -34,14 +34,15 @@
   label={m.month_review_open_review({ name, month: periodName })}
   color="inherit"
   underline="none"
+  isGuarded={false}
 >
   <span class="trakt-month-review-director-card">
     <span class="bar"></span>
-    <span class="meta bold"
-      >{month === undefined
+    <span class="meta bold">
+      {month === undefined
         ? m.yir_title_year_in_review()
-        : m.mir_title_month_in_review()}</span
-    >
+        : m.mir_title_month_in_review()}
+    </span>
     <span class="me">
       <img src={director.avatar.url} alt="" loading="lazy" />
       <span class="name">{name}</span>

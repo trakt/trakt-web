@@ -136,7 +136,7 @@
     transform: translateX(-50%);
     z-index: var(--layer-top);
 
-    width: min(var(--ni-480), calc(100dvw - var(--ni-32)));
+    width: min(var(--width-snackbar, var(--ni-480)), calc(100dvw - var(--ni-32)));
     padding: var(--ni-12) var(--ni-16);
     box-sizing: border-box;
     text-align: start;
@@ -171,5 +171,6 @@
 
   .snackbar-message {
     flex: 1;
+    min-width: 0;
   }
 </style>

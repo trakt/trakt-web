@@ -11,4 +11,4 @@ type Show = {
   media: ShowEntry;
 };
 
-export type LastWatchedItem = Movie | Show;
+export type LastWatchedItem = (Movie | Show) & { watchedAt: Date };

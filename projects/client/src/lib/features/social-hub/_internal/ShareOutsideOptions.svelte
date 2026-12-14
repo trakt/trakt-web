@@ -10,7 +10,6 @@
   import type { ShareApp } from "$lib/components/buttons/share/models/ShareApp";
   import { useActionToast } from "$lib/features/action-toast/useActionToast";
   import * as m from "$lib/features/i18n/messages.ts";
-  import { copyToClipboard } from "$lib/utils/clipboard/copyToClipboard";
   import type { ShareSheetProps } from "../models/ShareSheetProps";
 
   const {
@@ -19,17 +18,18 @@
     image,
     source,
     onClose,
-  }: ShareSheetProps & { onClose: () => void } = $props();
+    hasHeading = true,
+  }: ShareSheetProps & { onClose: () => void; hasHeading?: boolean } = $props();
 
-  const { share, shareOnApp, toLink } = $derived(useShare(source));
+  const { share, shareOnApp, copyLink } = $derived(useShare(source));
   const { notify } = useActionToast();
 
   const isNativeShareAvailable = $derived(
     browser && !!navigator.canShare && navigator.canShare({ title, url }),
   );
 
-  const copyLink = async () => {
-    const isCopied = await copyToClipboard(toLink(url)).then(
+  const copy = async () => {
+    const isCopied = await copyLink(url).then(
       () => true,
       () => false,
     );
@@ -57,7 +57,9 @@
 </script>
 
 <section class="trakt-share-outside-options">
-  <h2 class="small bold secondary">{m.header_share_sheet_share()}</h2>
+  {#if hasHeading}
+    <h2 class="small bold secondary">{m.header_share_sheet_share()}</h2>
+  {/if}
 
   <DropdownGroup>
     <DropdownItem onclick={() => sendToApp("whatsapp")}>
@@ -74,7 +76,7 @@
       {/snippet}
     </DropdownItem>
 
-    <DropdownItem onclick={copyLink}>
+    <DropdownItem onclick={copy}>
       {m.button_text_copy_link()}
       {#snippet icon()}
         <LinkIcon />

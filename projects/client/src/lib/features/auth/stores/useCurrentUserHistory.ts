@@ -30,12 +30,41 @@ type UseCurrentUserHistoryResult = {
   isLoading: Observable<boolean>;
 };
 
-export function useCurrentUserHistory(): UseCurrentUserHistoryResult {
+export type HistoryScope = {
+  slurm?: string;
+  startAt?: string;
+  endAt?: string;
+  isEnabled: boolean;
+};
+
+export function useCurrentUserHistory(
+  scope?: Observable<HistoryScope>,
+): UseCurrentUserHistoryResult {
   const moviesQuery = useAllPagesInfiniteQuery(
-    currentUserWatchedMoviesQuery({ limit: moviesHistoryLimit }),
+    scope
+      ? scope.pipe(
+          map(({ isEnabled, ...params }) => ({
+            ...currentUserWatchedMoviesQuery({
+              limit: moviesHistoryLimit,
+              ...params,
+            }),
+            enabled: isEnabled,
+          })),
+        )
+      : currentUserWatchedMoviesQuery({ limit: moviesHistoryLimit }),
   );
   const showsQuery = useAllPagesInfiniteQuery(
-    currentUserWatchedShowsQuery({ limit: showsHistoryLimit }),
+    scope
+      ? scope.pipe(
+          map(({ isEnabled, ...params }) => ({
+            ...currentUserWatchedShowsQuery({
+              limit: showsHistoryLimit,
+              ...params,
+            }),
+            enabled: isEnabled,
+          })),
+        )
+      : currentUserWatchedShowsQuery({ limit: showsHistoryLimit }),
   );
 
   const history = combineLatest([moviesQuery, showsQuery]).pipe(

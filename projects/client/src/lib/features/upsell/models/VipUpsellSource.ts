@@ -31,6 +31,7 @@ export const VipUpsellSourceSchema = z.union([
     'profile-settings',
     'profile-settings-manage',
     'reality-check',
+    'recommendation-reasons',
     'season-recap',
     'sentiment',
     'show-lore',

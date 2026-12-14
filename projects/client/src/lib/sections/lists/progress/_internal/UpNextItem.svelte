@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ShareButton from "$lib/components/buttons/share/ShareButton.svelte";
   import { useSpoilerFreeEpisodeTitle } from "$lib/features/spoilers/useSpoilerFreeEpisodeTitle.ts";
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import type { EpisodeProgressEntry } from "$lib/requests/models/EpisodeProgressEntry";
@@ -8,6 +9,8 @@
   import { of } from "rxjs";
   import DropAction from "$lib/sections/media-actions/drop/DropAction.svelte";
   import MarkAsWatchedAction from "$lib/sections/media-actions/mark-as-watched/MarkAsWatchedAction.svelte";
+  import { episodeMetaInfo } from "$lib/utils/intl/episodeMetaInfo.ts";
+  import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
   import EpisodeItem from "../../components/EpisodeItem.svelte";
   import MovieProgressItem from "./MovieProgressItem.svelte";
   import UpNextSwipe from "./UpNextSwipe.svelte";
@@ -61,6 +64,17 @@
             title={$spoilerFreeTitle}
             show={props.show}
             media={props.episode}
+          />
+
+          <ShareButton
+            style="dropdown-item"
+            title={episodeMetaInfo(props.episode, props.show.title)}
+            urlOverride={UrlBuilder.episode(
+              props.show.slug,
+              props.episode.season,
+              props.episode.number,
+            )}
+            source={{ id: "continue-watching-menu", type: "episode" }}
           />
 
           <DropAction

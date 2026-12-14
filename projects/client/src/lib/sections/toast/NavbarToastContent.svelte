@@ -1,7 +1,14 @@
 <script lang="ts">
+  import { page } from "$app/state";
+  import Snackbar from "$lib/components/snackbar/Snackbar.svelte";
+  import { useActionToast } from "$lib/features/action-toast/useActionToast.ts";
+  import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
+  import { useTrack } from "$lib/features/analytics/useTrack.ts";
+  import { useNavbarState } from "$lib/sections/navbar/useNavbarState";
   import { useLastWatched } from "$lib/features/toast/useLastWatched";
   import { useNowPlaying } from "$lib/features/toast/useNowPlaying";
   import NavbarStateSetter from "$lib/sections/navbar/NavbarStateSetter.svelte";
+  import { isWatchedSince } from "$lib/sections/toast/_internal/isWatchedSince";
   import NowPlayingContent from "$lib/sections/toast/_internal/NowPlayingContent.svelte";
   import RateNowContent from "$lib/sections/toast/_internal/RateNowContent.svelte";
   import { useCurrentUserLastWatched } from "$lib/sections/toast/_internal/useCurrentUserLastWatched";
@@ -19,6 +26,16 @@
   const { nowPlaying } = useNowPlaying();
   const { lastWatched } = useLastWatched();
   const isTrackerVisible = useOnboardingTrackerVisible();
+
+  const { state: navbarState } = useNavbarState();
+  const { current: actionToast } = useActionToast();
+  const { track } = useTrack(AnalyticsEvent.SharePrompt);
+
+  const isOnSearch = $derived(page.route.id === "/search");
+  const searchOpenedAt = $derived(isOnSearch ? new Date() : null);
+  const isBarTakenBySearch = $derived(
+    searchOpenedAt != null && $navbarState.contextualActions != null,
+  );
 
   const pinned = new BehaviorSubject<LastWatchedItem | null>(null);
 
@@ -47,6 +64,22 @@
       unsubscribeCheckInEnd.unsubscribe();
     };
   });
+
+  const isSearchPromptOpen = $derived(
+    isBarTakenBySearch &&
+      !$nowPlaying &&
+      !$actionToast?.watchlisted &&
+      $lastWatched != null &&
+      isWatchedSince($lastWatched.watchedAt, searchOpenedAt),
+  );
+
+  let lastTrackedKey: string | null = null;
+  const trackPrompt = ({ type, media }: LastWatchedItem) => {
+    if (media.key === lastTrackedKey) return;
+
+    lastTrackedKey = media.key;
+    track({ source: "watched-prompt", type });
+  };
 </script>
 
 {#snippet toastActions()}
@@ -56,6 +89,7 @@
     {#key $lastWatched.media.key}
       <RateNowContent
         lastWatched={$lastWatched}
+        onShow={trackPrompt}
         onHold={(item) => pinned.next(item)}
         onRelease={() => pinned.next(null)}
       />
@@ -66,3 +100,15 @@
 <NavbarStateSetter
   toastActions={$nowPlaying || $lastWatched ? toastActions : null}
 />
+
+{#if isSearchPromptOpen}
+  <Snackbar
+    open
+    onDismiss={() => pinned.next(null)}
+    dismissible={false}
+    --width-snackbar="var(--ni-380)"
+    --layer-top="var(--layer-dialog)"
+  >
+    {@render toastActions()}
+  </Snackbar>
+{/if}

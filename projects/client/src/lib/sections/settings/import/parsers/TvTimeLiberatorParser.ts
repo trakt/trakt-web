@@ -1,4 +1,5 @@
 import type { ImportType, UniversalImportItem } from '../ImportTypes.ts';
+import { ImportFailure } from '../ImportFailure.ts';
 import type { FileParser } from './ParserInterface.ts';
 import { parseCsvFile } from './utils/parseCsvFile.ts';
 import { parseCsvText } from './utils/parseCsvText.ts';
@@ -111,9 +112,10 @@ function unzipLiberatorEntries(buffer: ArrayBuffer) {
       isMatch: (basename) => ZIP_ENTRIES.includes(basename),
     });
   } catch {
-    throw new Error(
-      `Could not read the .zip file. Extract it and upload ${ACTIVITY_HISTORY_CSV} instead.`,
-    );
+    throw new ImportFailure({
+      code: 'unreadable-zip',
+      message: `Could not read the .zip file. Extract it and upload ${ACTIVITY_HISTORY_CSV} instead.`,
+    });
   }
 }
 

@@ -15,6 +15,7 @@ describe('toPickerItems', () => {
       searchResults: [],
       picks: [],
       fits: [],
+      closest: [],
       query: '',
     });
 
@@ -32,11 +33,45 @@ describe('toPickerItems', () => {
         { id: 3, score: 0.7 },
         { id: 2, score: 0.6 },
       ],
+      closest: [],
       query: '',
     });
 
     expect(kind).toBe('fits');
     expect(items.map(({ media }) => media.id)).toEqual([3, 2]);
+  });
+
+  it('should offer the closest titles when nothing fits', () => {
+    const { kind, items } = toPickerItems({
+      history,
+      fitMedia: [],
+      searchResults: [],
+      picks: [1],
+      fits: [],
+      closest: [
+        { id: 3, score: 0.4 },
+        { id: 2, score: 0.3 },
+      ],
+      query: '',
+    });
+
+    expect(kind).toBe('closest');
+    expect(items.map(({ media }) => media.id)).toEqual([3, 2]);
+  });
+
+  it('should ignore the closest titles while something fits', () => {
+    const { kind, items } = toPickerItems({
+      history,
+      fitMedia: [],
+      searchResults: [],
+      picks: [1],
+      fits: [{ id: 2, score: 0.6 }],
+      closest: [{ id: 3, score: 0.4 }],
+      query: '',
+    });
+
+    expect(kind).toBe('fits');
+    expect(items.map(({ media }) => media.id)).toEqual([2]);
   });
 
   it('should never offer a title that is already picked', () => {
@@ -49,6 +84,7 @@ describe('toPickerItems', () => {
         { id: 1, score: 1 },
         { id: 2, score: 0.6 },
       ],
+      closest: [],
       query: '',
     });
 
@@ -62,6 +98,7 @@ describe('toPickerItems', () => {
       searchResults: [],
       picks: [1],
       fits: [{ id: 2, score: 0.6 }],
+      closest: [],
       query: ' E',
     });
 
@@ -80,6 +117,7 @@ describe('toPickerItems', () => {
       searchResults: [],
       picks: [],
       fits: [],
+      closest: [],
       query: 'space',
     });
 
@@ -95,6 +133,7 @@ describe('toPickerItems', () => {
       searchResults: [gladiatorTwo, gladiator],
       picks: [1],
       fits: [{ id: 5, score: 0.77 }],
+      closest: [],
       query: 'glad',
     });
 
@@ -116,6 +155,7 @@ describe('toPickerItems', () => {
         { id: 2, score: 0.8 },
         { id: 5, score: 0.77 },
       ],
+      closest: [],
       query: '',
     });
 
@@ -131,6 +171,7 @@ describe('toPickerItems', () => {
       searchResults: [gladiator],
       picks: [],
       fits: [],
+      closest: [],
       query: 'star',
     });
 

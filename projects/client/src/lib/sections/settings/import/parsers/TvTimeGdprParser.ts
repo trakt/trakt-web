@@ -1,4 +1,5 @@
 import type { UniversalImportItem } from '../ImportTypes.ts';
+import { ImportFailure } from '../ImportFailure.ts';
 import type { FileParser } from './ParserInterface.ts';
 import { parseCsvText } from './utils/parseCsvText.ts';
 import { toImportISOString } from './utils/toImportISOString.ts';
@@ -535,9 +536,11 @@ function unzipGdprCsvTexts(buffer: ArrayBuffer) {
   try {
     return unzipCsvTexts({ buffer, isMatch: isGdprCsv });
   } catch {
-    throw new Error(
-      'Could not read the .zip file. If it is password protected, extract it first and upload the tracking-prod-records CSV files instead.',
-    );
+    throw new ImportFailure({
+      code: 'unreadable-zip',
+      message:
+        'Could not read the .zip file. If it is password protected, extract it first and upload the tracking-prod-records CSV files instead.',
+    });
   }
 }
 

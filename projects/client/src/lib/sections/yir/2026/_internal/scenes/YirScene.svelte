@@ -70,11 +70,11 @@
     padding-inline: var(--ni-24);
 
     @include for-tablet-lg {
-      padding-inline: var(--ni-48);
+      padding-inline: max(var(--ni-48), var(--layout-sidebar-distance));
     }
 
     @include for-desktop {
-      padding-inline: var(--ni-72);
+      padding-inline: max(var(--ni-72), var(--layout-sidebar-distance));
     }
   }
 
@@ -189,12 +189,12 @@
   }
 
   .yir-scene-title {
-    clip-path: inset(-20% -5% -20% -5%);
+    clip-path: inset(-0.3em -5% -0.5em -5%);
     transition-duration: calc(var(--yir-beat) * 4.5), calc(var(--yir-beat) * 5.5), calc(var(--yir-beat) * 5.5);
   }
 
   .trakt-yir-scene:not(.is-in) .yir-scene-title {
-    clip-path: inset(100% -5% -20% -5%);
+    clip-path: inset(100% -5% -0.5em -5%);
     transform: translateY(var(--ni-16));
   }
 

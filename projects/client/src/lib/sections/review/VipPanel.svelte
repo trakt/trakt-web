@@ -2,8 +2,10 @@
   import VipUpsellBadge from "$lib/components/badge/VipUpsellBadge.svelte";
   import Button from "$lib/components/buttons/Button.svelte";
   import CheckIcon from "$lib/components/icons/CheckIcon.svelte";
+  import { useAuth } from "$lib/features/auth/stores/useAuth.ts";
   import { useVipUpsell } from "$lib/features/upsell/useVipUpsell.ts";
   import * as m from "$lib/features/i18n/messages.ts";
+  import { resolveSlurm } from "$lib/features/webview/resolveSlurm.ts";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import DirectorCard from "./_internal/DirectorCard.svelte";
   import { useReviewDirectors } from "./_internal/useReviewDirectors.ts";
@@ -23,6 +25,15 @@
 
   const directors = useReviewDirectors();
   const { trackClick, trackImpression } = useVipUpsell(() => source);
+  const { isAuthorized, login } = useAuth();
+
+  const vipUrl = $derived(UrlBuilder.vip(source));
+  const isSignInFirst = $derived(Boolean(resolveSlurm()) && !$isAuthorized);
+
+  const signInForVip = () => {
+    trackClick();
+    login("get-vip", { returnTo: vipUrl });
+  };
 
   const features = $derived(
     isYear
@@ -55,26 +66,34 @@
     <ul class="features">
       {#each features as feature (feature)}
         <li>
-          <span class="check"><CheckIcon /></span><span class="bold"
-            >{feature()}</span
-          >
+          <span class="check"><CheckIcon /></span><span class="bold">
+            {feature()}
+          </span>
         </li>
       {/each}
     </ul>
     <div class="cta">
-      <Button
-        href={UrlBuilder.vip(source)}
-        label={m.month_review_unlock()}
-        color="purple"
-        onclick={trackClick}
-      >
-        {m.month_review_unlock()}
-      </Button>
-      <span class="note bold"
-        >{isYear
-          ? m.year_review_includes_mir()
-          : m.month_review_includes_yir()}</span
-      >
+      {#if isSignInFirst}
+        <Button
+          label={m.month_review_unlock()}
+          color="purple"
+          onclick={signInForVip}
+        >
+          {m.month_review_unlock()}
+        </Button>
+      {:else}
+        <Button
+          href={vipUrl}
+          label={m.month_review_unlock()}
+          color="purple"
+          onclick={trackClick}
+        >
+          {m.month_review_unlock()}
+        </Button>
+      {/if}
+      <span class="note bold">
+        {isYear ? m.year_review_includes_mir() : m.month_review_includes_yir()}
+      </span>
     </div>
   </div>
 
@@ -82,11 +101,11 @@
     <div class="proof">
       <div class="proof-head">
         <span class="kicker bold">{m.month_review_see_it()}</span>
-        <span class="sub"
-          >{isYear
+        <span class="sub">
+          {isYear
             ? m.year_review_see_it_body({ year })
-            : m.month_review_see_it_body({ month: periodName })}</span
-        >
+            : m.month_review_see_it_body({ month: periodName })}
+        </span>
       </div>
       <div class="fan">
         {#each $directors as director (director.username)}

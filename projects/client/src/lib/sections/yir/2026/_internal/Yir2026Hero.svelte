@@ -8,6 +8,7 @@
   import { toGroupedNumber } from "$lib/utils/formatting/number/toGroupedNumber";
   import { toPersonaCardData } from "./cards/toPersonaCardData";
   import { traitLabel } from "./persona/traitLabel";
+  import { revealKicker } from "./persona/revealKicker";
   import YirHybridStamp from "./cards/YirHybridStamp.svelte";
   import { onMount } from "svelte";
   import YirCountUp from "./scenes/YirCountUp.svelte";
@@ -36,6 +37,7 @@
       result,
       persona: result.persona,
       highlights: result.highlights,
+      isMe,
     }),
   );
   const runner = $derived(
@@ -44,6 +46,7 @@
           result,
           persona: result.runnerUp,
           highlights: result.runnerUpHighlights,
+          isMe,
         })
       : null,
   );
@@ -91,7 +94,10 @@
   </div>
 
   <div class="yir-2026-hero-copy">
-    <span class="yir-2026-hero-kicker">{m.yir_2026_reel_and_you_are()}</span>
+    <span class="yir-2026-hero-kicker">{revealKicker({
+        confidence: result.confidence,
+        voice: { isMe, name },
+      })}</span>
     <h1 class="yir-2026-hero-name">{card.name}</h1>
     <p class="yir-2026-hero-tagline">{card.tagline}</p>
 
@@ -172,7 +178,7 @@
       justify-items: start;
       align-items: center;
       gap: var(--ni-48);
-      padding-inline: var(--ni-48);
+      padding-inline: max(var(--ni-48), var(--layout-sidebar-distance));
     }
 
     @include for-desktop {
@@ -180,7 +186,7 @@
       justify-items: start;
       align-items: center;
       gap: var(--ni-72);
-      padding-inline: var(--ni-72);
+      padding-inline: max(var(--ni-72), var(--layout-sidebar-distance));
     }
   }
 

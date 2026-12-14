@@ -22,7 +22,7 @@
       title={title.item.title}
     >
       {#snippet items()}
-        <DefaultMediaPopupActions {media} />
+        <DefaultMediaPopupActions {media} source="movie-lore" />
       {/snippet}
     </PopupMenu>
   {/if}

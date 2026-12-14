@@ -6,7 +6,7 @@
   }
 }
 
-@mixin fading-divider($thickness) {
+@mixin fading-divider($thickness, $color: var(--color-foreground)) {
   content: "";
 
   position: absolute;
@@ -17,7 +17,7 @@
 
   background: radial-gradient(
     60% 100% at 50% 50%,
-    color-mix(in srgb, var(--color-foreground) 20%, transparent),
+    color-mix(in srgb, #{$color} 20%, transparent),
     transparent 70%
   );
 }

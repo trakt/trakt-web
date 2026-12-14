@@ -14,8 +14,10 @@ import {
   merge,
   type Observable,
   scan,
+  shareReplay,
   startWith,
 } from 'rxjs';
+import { findClosestTitles } from './_internal/findClosestTitles.ts';
 import { mergeMixtapeFits } from './_internal/mergeMixtapeFits.ts';
 import { scoreLocalFits } from './_internal/scoreLocalFits.ts';
 import { toSearchTerms } from './_internal/toSearchTerms.ts';
@@ -141,28 +143,38 @@ export function useMixtape(
       }),
     ),
   );
-  const localFits$ = combineLatest([
+  const localScoring$ = combineLatest([
     request$,
     known$,
     recentVectors,
     extraVectors,
   ]).pipe(
-    map(([{ picks }, items, recent, extra]) =>
-      picks.length === 0
-        ? []
-        : scoreLocalFits({
-            picks,
-            candidates: items.map(({ id }) => id),
-            vectors: {
-              cutoff: recent.data?.cutoff ?? extra.data?.cutoff ?? 1,
-              vectors: { ...recent.data?.vectors, ...extra.data?.vectors },
-            },
-          }),
+    map(([{ picks }, items, recent, extra]) => ({
+      picks,
+      candidates: items.map(({ id }) => id),
+      vectors: {
+        cutoff: recent.data?.cutoff ?? extra.data?.cutoff ?? 1,
+        vectors: { ...recent.data?.vectors, ...extra.data?.vectors },
+      },
+    })),
+    shareReplay({ bufferSize: 1, refCount: true }),
+  );
+
+  const localFits$ = localScoring$.pipe(
+    map((scoring) =>
+      scoring.picks.length === 0 ? [] : scoreLocalFits(scoring),
     ),
   );
+
   const fits$ = combineLatest([localFits$, deepFits$]).pipe(
     map(([local, deepFits]) => mergeMixtapeFits(local ?? [], deepFits)),
   );
+  const closest$ = combineLatest([localScoring$, fits$]).pipe(
+    map(([scoring, fits]) =>
+      fits.length === 0 ? findClosestTitles(scoring) : [],
+    ),
+  );
+
   const isFitsSettling$ = combineLatest([request$, localFits$, deep]).pipe(
     map(
       ([{ picks }, local, query]) =>
@@ -202,6 +214,7 @@ export function useMixtape(
     picked: picked$,
     known: known$,
     fits: fits$,
+    closest: closest$,
     isFitsSettling: isFitsSettling$,
     isHistoryLoading: history.pipe(map((query) => query.isLoading)),
     mixtape: mixtape.pipe(map((query) => query.data ?? EMPTY_MIXTAPE)),

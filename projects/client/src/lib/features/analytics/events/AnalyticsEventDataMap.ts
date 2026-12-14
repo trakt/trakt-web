@@ -25,6 +25,7 @@ import type { SearchMode } from '$lib/requests/queries/search/models/SearchMode.
 import type { CtaType } from '$lib/sections/lists/components/cta/models/Cta.ts';
 import type { DiscoverMode } from '../../filters/models/DiscoverMode.ts';
 import type { FilterMode } from '../../filters/models/FilterMode.ts';
+import type { EpisodeTab } from '$lib/sections/summary/components/episode-drawer/models/EpisodeTab.ts';
 import type { InsightsOpenSource } from '$lib/sections/summary/components/sentiment/models/InsightsOpenSource.ts';
 import type { InsightsTab } from '$lib/sections/summary/components/sentiment/models/InsightsTab.ts';
 import type { TodayCloseReason } from '$lib/sections/today/models/TodayCloseReason.ts';
@@ -47,9 +48,10 @@ type PageViewType = { route: string };
 
 type ActionType = { action: 'add' | 'remove' };
 type RatingType =
-  | { action: 'added' | 'changed'; rating: number }
+  | { action: 'added' | 'changed'; rating: number; source?: string }
   | {
       action: 'removed';
+      source?: string;
     };
 type FilterType = { id: string; action: 'set' | 'reset'; mode: FilterMode };
 type FiltersType = { action: 'save' | 'reset' };
@@ -74,6 +76,7 @@ type CommentType = {
 type ReactionType = {
   action: 'add' | 'remove';
   type: 'comment' | MediaType;
+  source?: string;
 };
 type CalendarType = { action: 'reset' | 'next' | 'previous' };
 type CalendarFeedType = { action: 'subscribe' | 'copy'; mode: DiscoverMode };
@@ -85,7 +88,14 @@ type DrilldownType = SourceType & {
 };
 type SearchType = { mode: SearchMode };
 type ListCollaboratorType = {
-  action: 'add' | 'remove' | 'leave' | 'limit-reached' | 'view-moved';
+  action:
+    | 'add'
+    | 'remove'
+    | 'leave'
+    | 'limit-reached'
+    | 'view-moved'
+    | 'offer'
+    | 'offer-open';
 };
 type ReportOpenType = { type: ReportableType };
 type ReportType = {
@@ -102,7 +112,11 @@ type DeleteAccountType = {
   action: 'start' | 'confirm' | 'complete' | 'fail';
   exportFirst?: 'yes' | 'no';
 };
-type ShareType = DrilldownType & { method?: ShareApp };
+type ShareType = DrilldownType & { method?: ShareApp | 'copy-link' };
+type SharePromptType = {
+  source: 'watchlist-prompt' | 'watched-prompt';
+  type: MediaType;
+};
 type CoverImageType = { type: ExtendedMediaType };
 type DiscoverType = SourceType & { mode: DiscoverMode };
 type RecommendedModeType = SourceType & { mode: RecommendedMode };
@@ -202,7 +216,7 @@ type TodayDayType = { day: TodayDayKind };
 
 type MixtapeOpenType = { source: string; type: MediaType };
 type MixtapePickType = {
-  source: 'grid' | 'search';
+  source: 'grid' | 'closest' | 'search';
   type: MediaType;
   picks: number;
 };
@@ -216,6 +230,7 @@ type MixtapeResultType = {
 
 type InsightsOpenType = { source: InsightsOpenSource; tab: InsightsTab };
 type InsightsTabType = { tab: InsightsTab };
+type EpisodeTabType = { tab: EpisodeTab };
 type RecapTabType = { tab: 'recap' | 'story' };
 type MovieLoreTabType = { tab: 'setup' | 'lore' };
 type BrandingDownloadType = {
@@ -262,6 +277,8 @@ export type AnalyticsEventDataMap = {
   [AnalyticsEvent.SummaryDrilldown]: DrilldownType;
   [AnalyticsEvent.Search]: SearchType;
   [AnalyticsEvent.Share]: ShareType;
+  [AnalyticsEvent.ShareOpen]: DrilldownType;
+  [AnalyticsEvent.SharePrompt]: SharePromptType;
   [AnalyticsEvent.CopyWebhook]: { provider: 'plex' | 'jellyfin' };
   [AnalyticsEvent.ShareArrival]: {
     type: string;
@@ -368,6 +385,9 @@ export type AnalyticsEventDataMap = {
   [AnalyticsEvent.InsightsOpen]: InsightsOpenType;
   [AnalyticsEvent.InsightsTab]: InsightsTabType;
 
+  [AnalyticsEvent.EpisodeTab]: EpisodeTabType;
+  [AnalyticsEvent.EpisodeSwitch]: never;
+
   [AnalyticsEvent.MonthReviewView]: ReviewViewType;
   [AnalyticsEvent.YearReviewView]: ReviewViewType;
   [AnalyticsEvent.RecapOpen]: never;
@@ -431,6 +451,7 @@ export type AnalyticsEventDataMap = {
   [AnalyticsEvent.LivingPosterDrag]: never;
 
   [AnalyticsEvent.SocialSend]: {
+    source: string;
     type: string;
     outcome: 'sent' | 'partial' | 'rejected' | 'limit' | 'error';
     totalItems: number;

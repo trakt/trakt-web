@@ -1,3 +1,5 @@
+import type { MediaEntry } from '$lib/requests/models/MediaEntry.ts';
+
 export type ActionToastAction = {
   text: string;
   label: string;
@@ -10,4 +12,5 @@ export type ActionToast = {
   action?: ActionToastAction;
   variant?: 'default' | 'error';
   durationMs?: number;
+  watchlisted?: MediaEntry;
 };

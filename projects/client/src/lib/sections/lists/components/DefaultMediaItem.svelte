@@ -7,7 +7,7 @@
   import PosterTags from "$lib/components/media/tags/PosterTags.svelte";
   import { TagIntlProvider } from "$lib/components/media/tags/TagIntlProvider";
   import TagBar from "$lib/components/tags/TagBar.svelte";
-  import { useLargeScreen } from "$lib/features/large-screen-cards/useLargeScreen.ts";
+  import { useLargeScreen } from "$lib/stores/css/useLargeScreen.ts";
   import { useLargeScreenCards } from "$lib/features/large-screen-cards/useLargeScreenCards.ts";
   import type { MediaInputDefault } from "$lib/models/MediaInput";
   import { useIsDropped } from "$lib/sections/media-actions/drop/useIsDropped";
@@ -166,7 +166,7 @@
   {#if externalPopupActions}
     {@render externalPopupActions()}
   {:else}
-    <DefaultMediaPopupActions {media} />
+    <DefaultMediaPopupActions {media} source={rest.source} />
   {/if}
 {/snippet}
 

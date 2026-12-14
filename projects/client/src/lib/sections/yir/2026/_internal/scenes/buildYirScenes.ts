@@ -10,10 +10,15 @@ import type {
   YirWatchedItem,
 } from '$lib/requests/models/YirDetail.ts';
 import type { MediaEntry } from '$lib/requests/models/MediaEntry.ts';
+import type { YirPersonaResult } from '$lib/requests/models/YirPersonaResult.ts';
+import { deriveYirActivity } from './deriveYirActivity.ts';
+import { deriveYirHotTakes } from './deriveYirHotTakes.ts';
+import type { YirHotTakes } from './YirHotTakes.ts';
 
 type MediaType = 'shows' | 'movies';
 
 export type YirSceneSpec =
+  | { kind: 'persona'; id: string; result: YirPersonaResult }
   | { kind: 'play'; id: string; moment: 'first' | 'last'; item: YirWatchedItem }
   | { kind: 'stats'; id: string; type: MediaType; stats: YirStatsCategory }
   | { kind: 'top'; id: string; type: MediaType; items: YirMostWatchedItem[] }
@@ -22,6 +27,12 @@ export type YirSceneSpec =
   | { kind: 'rated'; id: string; type: MediaType; items: YirTopRatedItem[] }
   | { kind: 'countries'; id: string; type: MediaType; group: YirCountriesGroup }
   | { kind: 'trends'; id: string; type: MediaType; items: YirTrendItem[] }
+  | { kind: 'hot-takes'; id: string; takes: YirHotTakes }
+  | {
+      kind: 'activity';
+      id: string;
+      activity: ReturnType<typeof deriveYirActivity>;
+    }
   | { kind: 'credits'; id: string }
   | {
       kind: 'thanks';
@@ -105,14 +116,27 @@ function mediaScenes(
   ];
 }
 
-export function buildYirScenes(
-  detail: YirDetail | null,
-): ReadonlyArray<YirSceneSpec> {
+type BuildYirScenesParams = {
+  detail: YirDetail | null;
+  result?: YirPersonaResult | null;
+  isMe?: boolean;
+};
+
+export function buildYirScenes({
+  detail,
+  result,
+  isMe = true,
+}: BuildYirScenesParams): ReadonlyArray<YirSceneSpec> {
   if (!detail) return [];
 
   const thanks = detail.thanks;
+  const takes = deriveYirHotTakes(detail.topRated);
+  const activity = deriveYirActivity(detail.stats.all);
 
   return [
+    ...(result
+      ? [{ kind: 'persona' as const, id: 'section-persona', result }]
+      : []),
     ...(detail.firstWatched
       ? [
           {
@@ -125,6 +149,12 @@ export function buildYirScenes(
       : []),
     ...mediaScenes(detail, 'shows'),
     ...mediaScenes(detail, 'movies'),
+    ...(takes
+      ? [{ kind: 'hot-takes' as const, id: 'section-hot-takes', takes }]
+      : []),
+    ...(activity.length > 0
+      ? [{ kind: 'activity' as const, id: 'section-activity', activity }]
+      : []),
     { kind: 'credits', id: 'section-people' },
     ...(detail.lastWatched
       ? [
@@ -136,7 +166,7 @@ export function buildYirScenes(
           },
         ]
       : []),
-    ...(thanks && (thanks.shows.length > 0 || thanks.movies.length > 0)
+    ...(isMe && thanks && (thanks.shows.length > 0 || thanks.movies.length > 0)
       ? [
           {
             kind: 'thanks' as const,

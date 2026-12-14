@@ -17,6 +17,7 @@ const MIXTAPE_PREFIX = 'mixtape';
 const SOCIAL_PREFIX = 'social';
 const RECOMMENDATIONS_PREFIX = 'recommendations';
 const INSIGHTS_PREFIX = 'insights';
+const EPISODE_PREFIX = 'episode';
 const RECAP_PREFIX = 'recap';
 const MOVIE_LORE_PREFIX = 'movie-lore';
 const SHOW_LORE_PREFIX = 'show-lore';
@@ -52,6 +53,8 @@ export const AnalyticsEvent = {
   Share: buildEventKey(ACTION_PREFIX, 'share'),
   CopyWebhook: buildEventKey(ACTION_PREFIX, 'copy-webhook'),
   ShareArrival: 'share.arrival',
+  ShareOpen: 'share.open',
+  SharePrompt: 'share.prompt',
 
   Drop: buildEventKey(MEDIA_ACTION_PREFIX, 'drop'),
   Restore: buildEventKey(MEDIA_ACTION_PREFIX, 'restore'),
@@ -147,6 +150,9 @@ export const AnalyticsEvent = {
 
   InsightsOpen: buildEventKey(INSIGHTS_PREFIX, 'open'),
   InsightsTab: buildEventKey(INSIGHTS_PREFIX, 'tab'),
+
+  EpisodeTab: buildEventKey(EPISODE_PREFIX, 'tab'),
+  EpisodeSwitch: buildEventKey(EPISODE_PREFIX, 'switch'),
 
   RecapOpen: buildEventKey(RECAP_PREFIX, 'open'),
   RecapTab: buildEventKey(RECAP_PREFIX, 'tab'),

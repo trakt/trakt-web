@@ -18,6 +18,12 @@ import { runQuery } from '$test/beds/query/runQuery.ts';
 import { http, HttpResponse } from 'msw';
 import { useRatings } from './useRatings.ts';
 
+const { track } = vi.hoisted(() => ({ track: vi.fn() }));
+
+vi.mock('$lib/features/analytics/useTrack.ts', () => ({
+  useTrack: () => ({ track }),
+}));
+
 function currentOnceLoaded(props: Parameters<typeof useRatings>[0]) {
   const { current } = useRatings(props);
   const { ratings, favorites } = useUser();
@@ -125,6 +131,43 @@ describe('useRatings', () => {
 
     const value = await waitForEmission(current, 2);
     expect(value).toBeUndefined();
+  });
+
+  it('should track where a rating was removed', async () => {
+    const { removeRating } = await renderStore(() =>
+      useRatings({
+        type: 'movie',
+        id: RATED_MOVIE_ID,
+        source: 'watched-prompt',
+      }),
+    );
+
+    await removeRating();
+
+    expect(track).toHaveBeenCalledWith({
+      action: 'removed',
+      source: 'watched-prompt',
+    });
+  });
+
+  it('should track where a rating was added', async () => {
+    const { addRating } = await renderStore(() =>
+      useRatings({
+        type: 'movie',
+        id: UNRATED_MOVIE_ID,
+        source: 'watched-prompt',
+      }),
+    );
+
+    addRating(8);
+
+    await vi.waitFor(
+      () =>
+        expect(track).toHaveBeenCalledWith(
+          expect.objectContaining({ rating: 8, source: 'watched-prompt' }),
+        ),
+      { timeout: 3000 },
+    );
   });
 
   it('should call invalidate after rating', async () => {
