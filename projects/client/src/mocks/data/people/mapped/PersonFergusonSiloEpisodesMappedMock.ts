@@ -5,6 +5,6 @@ export const PersonFergusonSiloEpisodesMappedMock = [
     key: EpisodeSiloMappedMock.key,
     episode: EpisodeSiloMappedMock,
     characters: ['Sheriff Becker'],
-    jobs: ['Director'],
+    jobs: { directing: ['Director'] },
   },
 ];

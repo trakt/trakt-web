@@ -23,6 +23,24 @@ describe('store: usePersonShowEpisodes', () => {
     expect(loaded).toEqual(PersonFergusonSiloEpisodesMappedMock);
   });
 
+  it('should only show the role of the requested position', async () => {
+    const { episodes } = await renderStore(() =>
+      usePersonShowEpisodes(
+        valueObservable({
+          slug: PersonFergusonResponseMock.ids.slug,
+          showSlug: ShowSiloResponseMock.ids.slug,
+          position: 'directing' as const,
+        }),
+      ),
+    );
+
+    const loaded = await firstValueFrom(
+      episodes.pipe(filter((value) => value.length > 0)),
+    );
+    expect(loaded.at(0)?.characters).toEqual([]);
+    expect(loaded.at(0)?.jobs).toEqual({ directing: ['Director'] });
+  });
+
   it('should load the show the episodes belong to', async () => {
     const { show } = await renderStore(() => usePersonShowEpisodes(target));
 

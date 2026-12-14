@@ -2,16 +2,14 @@
   import FadeInDrawer from "$lib/components/drawer/FadeInDrawer.svelte";
   import LoadingIndicator from "$lib/components/icons/LoadingIndicator.svelte";
   import GridList from "$lib/components/lists/grid-list/GridList.svelte";
-  import TextTag from "$lib/components/tags/TextTag.svelte";
+  import Skeleton from "$lib/components/skeleton/Skeleton.svelte";
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
   import { useTrack } from "$lib/features/analytics/useTrack.ts";
   import * as m from "$lib/features/i18n/messages.ts";
-  import EpisodeItem from "$lib/sections/lists/components/EpisodeItem.svelte";
-  import type { CreditedEpisode } from "$lib/requests/models/CreditedEpisode.ts";
-  import { toTranslatedJob } from "$lib/utils/formatting/string/toTranslatedJob";
-  import { isUpcoming } from "$lib/utils/media/isUpcoming.ts";
+  import ListMetaInfo from "$lib/sections/components/ListMetaInfo.svelte";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
   import { onMount } from "svelte";
+  import CreditedEpisodeItem from "./CreditedEpisodeItem.svelte";
   import type { PersonEpisodesTarget } from "./PersonEpisodesTarget.ts";
   import { usePersonShowEpisodes } from "./usePersonShowEpisodes.ts";
 
@@ -26,18 +24,19 @@
 
   const { track } = useTrack(AnalyticsEvent.PersonEpisodes);
   onMount(() => track());
-
-  const toRole = ({ characters, jobs }: CreditedEpisode) =>
-    characters.length > 0
-      ? characters.join(", ")
-      : jobs.map((job) => toTranslatedJob(job)).join(", ");
-
-  const metaInfo = $derived(
-    $isLoading
-      ? undefined
-      : m.tag_text_number_of_episodes({ count: $episodes.length }),
-  );
 </script>
+
+{#snippet metaInfo()}
+  {#if $isLoading}
+    <p class="bold">
+      <Skeleton width="var(--ni-56)" height="1lh" />
+    </p>
+  {:else}
+    <ListMetaInfo
+      text={m.tag_text_number_of_episodes({ count: $episodes.length })}
+    />
+  {/if}
+{/snippet}
 
 <FadeInDrawer
   {onClose}
@@ -51,24 +50,12 @@
     {:else}
       {@const media = $show}
       <GridList
-        id={`person-episodes-${target.slug}-${target.showSlug}`}
+        id={`person-episodes-${target.slug}-${target.showSlug}-${target.position}`}
         items={$episodes}
         --width-item="var(--width-summary-card)"
       >
         {#snippet item(credit)}
-          {@const role = toRole(credit)}
-          {#snippet roleTag()}
-            <TextTag>{role}</TextTag>
-          {/snippet}
-          <EpisodeItem
-            episode={credit.episode}
-            {media}
-            variant={isUpcoming(credit.episode) ? "upcoming" : "default"}
-            context="show"
-            style="minimal"
-            source="person-episodes"
-            tag={role ? roleTag : undefined}
-          />
+          <CreditedEpisodeItem {credit} show={media} />
         {/snippet}
       </GridList>
     {/if}

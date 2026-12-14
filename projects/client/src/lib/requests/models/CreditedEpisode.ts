@@ -6,7 +6,7 @@ export const CreditedEpisodeSchema = z.object({
   key: z.string(),
   episode: EpisodeEntrySchema,
   characters: z.array(z.string()),
-  jobs: z.array(z.string()),
+  jobs: z.record(z.string(), z.array(z.string())),
 });
 
 export type CreditedEpisode = z.infer<typeof CreditedEpisodeSchema>;

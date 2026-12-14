@@ -326,6 +326,7 @@
 
   .trakt-episode-tag {
     width: 100%;
+    min-width: 0;
 
     display: flex;
     align-items: center;

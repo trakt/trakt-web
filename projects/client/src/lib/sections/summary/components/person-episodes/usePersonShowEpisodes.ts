@@ -13,6 +13,7 @@ import { showSummaryQuery } from '$lib/requests/queries/shows/showSummaryQuery.t
 import { toLoadingState } from '$lib/utils/requests/toLoadingState.ts';
 import { combineLatest, type Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { filterCreditedEpisodes } from './filterCreditedEpisodes.ts';
 import type { PersonEpisodesTarget } from './PersonEpisodesTarget.ts';
 
 const PAGE_LIMIT = 100;
@@ -25,8 +26,8 @@ export function usePersonShowEpisodes(
   );
   const episodes = useAllPagesInfiniteQuery(
     target$.pipe(
-      map((target) =>
-        personShowEpisodesQuery({ ...target, limit: PAGE_LIMIT }),
+      map(({ slug, showSlug }) =>
+        personShowEpisodesQuery({ slug, showSlug, limit: PAGE_LIMIT }),
       ),
     ),
   );
@@ -59,7 +60,14 @@ export function usePersonShowEpisodes(
       showOverlay.operator,
       map(($shows) => $shows.at(0)),
     ),
-    episodes: episodes.pipe(map(flattenQueryPages), episodesOverlay.operator),
+    episodes: combineLatest([
+      episodes.pipe(map(flattenQueryPages), episodesOverlay.operator),
+      target$,
+    ]).pipe(
+      map(([$episodes, { position }]) =>
+        filterCreditedEpisodes({ episodes: $episodes, position }),
+      ),
+    ),
     isLoading: withOverlayLoading(baseLoading, intlLoading),
   };
 }

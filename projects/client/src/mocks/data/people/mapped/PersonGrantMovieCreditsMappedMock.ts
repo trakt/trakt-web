@@ -7,6 +7,7 @@ export const PersonGrantMovieCreditsMappedMock: MediaCredits = new Map([
     [
       {
         type: 'cast',
+        position: 'acting',
         key: MovieHereticMappedMock.key,
         media: MovieHereticMappedMock,
         character: 'Mr. Reed',

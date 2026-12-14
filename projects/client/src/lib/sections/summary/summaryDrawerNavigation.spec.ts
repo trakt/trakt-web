@@ -257,6 +257,31 @@ describe('summaryDrawerNavigation', () => {
       expect(params.get('view')).toBe('show-lore');
     });
 
+    it('should link to the credited episodes of a show for a position', () => {
+      const { buildPersonEpisodesDrawerLink } = summaryDrawerNavigation();
+
+      const result = summaryDrawerNavigation(
+        paramsOf(
+          buildPersonEpisodesDrawerLink({
+            showSlug: 'silo',
+            position: 'created by',
+          }).href,
+        ),
+      );
+
+      expect(result.drawer).toBe(SummaryDrawers.PersonEpisodes);
+      expect(result.sourceCreditedShow).toBe('silo');
+      expect(result.sourceCreditedPosition).toBe('created by');
+    });
+
+    it('should ignore an unknown credited position', () => {
+      const { sourceCreditedPosition } = summaryDrawerNavigation(
+        new URLSearchParams({ credited_position: 'nope' }),
+      );
+
+      expect(sourceCreditedPosition).toBeUndefined();
+    });
+
     it('should link to a review drawer for a comment', () => {
       const { buildReviewDrawerLink } = summaryDrawerNavigation();
 

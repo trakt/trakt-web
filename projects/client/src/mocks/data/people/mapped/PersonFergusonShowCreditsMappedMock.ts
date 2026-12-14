@@ -7,6 +7,7 @@ export const PersonFergusonShowCreditsMappedMock: MediaCredits = new Map([
     [
       {
         type: 'cast',
+        position: 'acting',
         media: ShowSiloMappedMock,
         key: ShowSiloMappedMock.key,
         episodeCount: 20,
@@ -19,6 +20,7 @@ export const PersonFergusonShowCreditsMappedMock: MediaCredits = new Map([
     [
       {
         type: 'crew',
+        position: 'production',
         media: ShowSiloMappedMock,
         key: ShowSiloMappedMock.key,
         episodeCount: 20,

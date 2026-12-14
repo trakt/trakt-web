@@ -37,7 +37,12 @@
   const { buildPersonEpisodesDrawerLink } = summaryDrawerNavigation();
 
   const media = $derived(mediaCredit.media);
-  const episodesLink = $derived(buildPersonEpisodesDrawerLink(media.slug));
+  const episodesLink = $derived(
+    buildPersonEpisodesDrawerLink({
+      showSlug: media.slug,
+      position: mediaCredit.position,
+    }),
+  );
   const hasEpisodes = $derived(
     media.type === "show" && Boolean(mediaCredit.episodeCount),
   );

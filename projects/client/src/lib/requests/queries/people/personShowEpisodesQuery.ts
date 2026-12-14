@@ -68,7 +68,7 @@ export const personShowEpisodesQuery = defineInfiniteQuery({
         key: entry.key,
         episode: entry,
         characters: characters ?? [],
-        jobs: Object.values(jobs ?? {}).flat(),
+        jobs: jobs ?? {},
       };
     }),
     page: extractPageMeta(response.headers),

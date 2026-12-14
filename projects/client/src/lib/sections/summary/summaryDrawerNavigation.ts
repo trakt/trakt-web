@@ -1,10 +1,15 @@
 import { DRAWER_VIEW_PARAM } from '$lib/components/drawer/constants/index.ts';
 import { drawerNavigation } from '$lib/components/drawer/drawerNavigation.ts';
+import {
+  type CrewPosition,
+  crewPositionSchema,
+} from '$lib/requests/models/CrewPosition.ts';
 import { SummaryDrawers } from '$lib/sections/summary/SummaryDrawers.ts';
 import {
   COMMENT_ID_PARAM,
   EPISODE_PARAM,
   SEASON_PARAM,
+  CREDITED_POSITION_PARAM,
   CREDITED_SHOW_PARAM,
   SHOW_REPLIES_PARAM,
   SOURCE_PARAM,
@@ -33,7 +38,10 @@ const summaryDrawerParams = {
   [SummaryDrawers.Awards]: { [SOURCE_PARAM]: '' },
   [SummaryDrawers.MovieLore]: { [TAB_PARAM]: '' },
   [SummaryDrawers.ShowLore]: { [TAB_PARAM]: '' },
-  [SummaryDrawers.PersonEpisodes]: { [CREDITED_SHOW_PARAM]: '' },
+  [SummaryDrawers.PersonEpisodes]: {
+    [CREDITED_SHOW_PARAM]: '',
+    [CREDITED_POSITION_PARAM]: '',
+  },
 } satisfies Partial<Record<SummaryDrawers, Record<string, string>>>;
 
 type CommentDrawerSource = {
@@ -87,10 +95,14 @@ export function summaryDrawerNavigation(searchParams?: URLSearchParams) {
 
   const sourceCreditedShow =
     searchParams?.get(CREDITED_SHOW_PARAM) || undefined;
+  const sourceCreditedPosition = crewPositionSchema.safeParse(
+    searchParams?.get(CREDITED_POSITION_PARAM),
+  ).data;
 
   return {
     drawer,
     sourceCreditedShow,
+    sourceCreditedPosition,
     sourceCommentId,
     showSourceReplies,
     sourceEpisode,
@@ -117,10 +129,17 @@ export function summaryDrawerNavigation(searchParams?: URLSearchParams) {
         SummaryDrawers.Seasons,
         episode != null ? { [EPISODE_PARAM]: String(episode) } : undefined,
       ),
-    /** The episodes a person is credited on in one show. */
-    buildPersonEpisodesDrawerLink: (showSlug: string) =>
+    /** The episodes a person is credited on in one show, for one position. */
+    buildPersonEpisodesDrawerLink: ({
+      showSlug,
+      position,
+    }: {
+      showSlug: string;
+      position: CrewPosition;
+    }) =>
       buildDrawerLink(SummaryDrawers.PersonEpisodes, {
         [CREDITED_SHOW_PARAM]: showSlug,
+        [CREDITED_POSITION_PARAM]: position,
       }),
     buildCommentsDrawerLink: (source?: CommentDrawerSource) =>
       buildDrawerLink(SummaryDrawers.Comments, toCommentDrawerParams(source)),
