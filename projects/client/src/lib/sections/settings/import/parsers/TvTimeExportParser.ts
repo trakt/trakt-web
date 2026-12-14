@@ -1,5 +1,6 @@
 import type { UniversalImportItem } from '../ImportTypes.ts';
 import { isPositionalItem } from '../isPositionalItem.ts';
+import { ImportFailure } from '../ImportFailure.ts';
 import type { FileParser } from './ParserInterface.ts';
 import { parseCsvText } from './utils/parseCsvText.ts';
 import { toImportISOString } from './utils/toImportISOString.ts';
@@ -286,9 +287,11 @@ function unzipExportTexts(buffer: ArrayBuffer): Entry[] {
   try {
     return unzipCsvTexts({ buffer, isMatch: isExportFile });
   } catch {
-    throw new Error(
-      'Could not read the .zip file. If it is password protected, extract it first and upload the tvtime-*.csv files inside instead.',
-    );
+    throw new ImportFailure({
+      code: 'unreadable-zip',
+      message:
+        'Could not read the .zip file. If it is password protected, extract it first and upload the tvtime-*.csv files inside instead.',
+    });
   }
 }
 

@@ -6330,6 +6330,42 @@
         }
       }
     },
+    "import_wrong_source_title": {
+      "default": "This looks like a file for the {source} import",
+      "description": "Import error title when the uploaded file fits another import source. {source} is that source: TV Time, IMDb, Letterboxd, JSON or CSV.",
+      "variables": {
+        "source": {
+          "type": "string"
+        }
+      }
+    },
+    "import_wrong_source_description": {
+      "default": "You picked {source}, but we can read this file too.",
+      "description": "Import error text under import_wrong_source_title. {source} is the import the user had picked.",
+      "variables": {
+        "source": {
+          "type": "string"
+        }
+      }
+    },
+    "button_text_import_as": {
+      "default": "Import as {source}",
+      "description": "Button on the import error that opens the same file in the import it fits.",
+      "variables": {
+        "source": {
+          "type": "string"
+        }
+      }
+    },
+    "button_label_import_as": {
+      "default": "Import this file with the {source} import",
+      "description": "Aria-label for the import as button.",
+      "variables": {
+        "source": {
+          "type": "string"
+        }
+      }
+    },
     "import_error_tvtime_unreadable_zip": {
       "default": "Could not read the .zip file. If it is password protected, extract it first and upload the CSV files inside instead.",
       "description": "TV Time import error when the uploaded .zip can't be opened. Shown inside import_status_error."
