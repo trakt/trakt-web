@@ -3,6 +3,7 @@
   import type { MediaEntry } from "$lib/requests/models/MediaEntry.ts";
   import type { MediaType } from "$lib/requests/models/MediaType.ts";
   import RatingBadge from "../../../rating/RatingBadge.svelte";
+  import SummaryRateRowReview from "./SummaryRateRowReview.svelte";
 
   /*
     How you felt, what you scored it and whether you love it, as one row of
@@ -27,6 +28,7 @@
     id={target.media.id}
   />
   <RatingBadge {target} favorite look="row" />
+  <SummaryRateRowReview {target} />
 </div>
 
 <style lang="scss">
