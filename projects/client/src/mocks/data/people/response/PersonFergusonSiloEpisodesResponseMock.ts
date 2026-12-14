@@ -3,7 +3,7 @@ import { EpisodeSiloResponseMock } from '$mocks/data/summary/episodes/silo/respo
 export const PersonFergusonSiloEpisodesResponseMock = [
   {
     characters: ['Sheriff Becker'],
-    jobs: {},
+    jobs: { directing: ['Director'] },
     episode: EpisodeSiloResponseMock,
   },
 ];

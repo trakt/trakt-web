@@ -223,11 +223,5 @@
       color: var(--color-text-secondary);
       font-size: var(--font-size-text-small);
     }
-
-    // A tag that is a link keeps the link's color, so it reads as clickable.
-    :global(.trakt-link) :global(p),
-    :global(.trakt-link) :global(.trakt-text-tag) {
-      color: inherit;
-    }
   }
 </style>
