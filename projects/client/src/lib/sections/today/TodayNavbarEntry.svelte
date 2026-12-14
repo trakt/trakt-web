@@ -4,7 +4,9 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import CrossOriginImage from "$lib/features/image/components/CrossOriginImage.svelte";
   import { DpadNavigationType } from "$lib/features/navigation/models/DpadNavigationType.ts";
+  import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia.ts";
   import { dedupe } from "$lib/utils/array/dedupe.ts";
+  import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
   import { isStorySeen } from "./_internal/isStorySeen.ts";
   import TodayFaces from "./_internal/TodayFaces.svelte";
   import { todayStoryNavigation } from "./_internal/todayStoryNavigation.ts";
@@ -22,6 +24,7 @@
   );
   const { seenStories } = useTodaySeenStories();
   const { storyLink } = todayStoryNavigation();
+  const isDesktop = useMedia(WellKnownMediaQuery.desktop);
 
   const groups = $derived(
     toStoryGroups({ forYou: $forYou ?? [], titles: $titles ?? [] }),
@@ -32,7 +35,19 @@
     ),
   );
   const target = $derived(unseen.at(0) ?? groups.at(0));
-  const link = $derived(target ? storyLink(target.key) : null);
+  const link = $derived.by(() => {
+    if (!target) return null;
+    if ($isDesktop) {
+      return {
+        href: UrlBuilder.today(),
+        label: m.button_label_view_all_today(),
+      };
+    }
+    return {
+      ...storyLink(target.key),
+      label: m.button_label_open_today_stories(),
+    };
+  });
 
   const faces = $derived(
     dedupe(
@@ -62,9 +77,9 @@
   >
     <Link
       href={link.href}
-      noscroll={link.noscroll}
-      replacestate={link.replacestate}
-      label={m.button_label_open_today_stories()}
+      noscroll={"noscroll" in link && link.noscroll}
+      replacestate={"replacestate" in link && link.replacestate}
+      label={link.label}
       navigationType={DpadNavigationType.Item}
       color="inherit"
     >
