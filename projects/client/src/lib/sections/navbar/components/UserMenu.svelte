@@ -4,7 +4,10 @@
   import LibraryIcon from "$lib/components/icons/LibraryIcon.svelte";
   import Link from "$lib/components/link/Link.svelte";
   import Tooltip from "$lib/components/tooltip/Tooltip.svelte";
+  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag";
   import * as m from "$lib/features/i18n/messages.ts";
+  import SocialNavIcon from "$lib/features/social-hub/SocialNavIcon.svelte";
+  import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import type { Snippet } from "svelte";
 
@@ -33,7 +36,13 @@
   }
 </script>
 
-{#snippet navItem(href: string, label: string, title: string, icon: Snippet)}
+{#snippet navItem(
+  href: string,
+  label: string,
+  title: string,
+  icon: Snippet,
+  activeMatch: "exact" | "nested" = "exact",
+)}
   <div class="item">
     <Tooltip
       content={title}
@@ -43,7 +52,7 @@
       delayDuration={0}
       sideOffset={16}
     >
-      <Link {href} {label}>
+      <Link {href} {label} {activeMatch}>
         {@render icon()}
         {#if isExpanded}
           <span class="item-label ellipsis bold">{title}</span>
@@ -53,6 +62,7 @@
   </div>
 {/snippet}
 
+{#snippet iconSocial()}<SocialNavIcon />{/snippet}
 {#snippet iconHistory()}<ClockIcon />{/snippet}
 {#snippet iconLibrary()}<LibraryIcon />{/snippet}
 {#snippet iconSettings()}<GearIcon />{/snippet}
@@ -67,6 +77,17 @@
   <div class="menu" class:is-visible={menuVisible}>
     <div class="items-grid">
       <nav class="items" aria-label="User menu">
+        <RenderForFeature flag={FeatureFlag.SocialHub}>
+          {#snippet enabled()}
+            {@render navItem(
+              UrlBuilder.social.home(),
+              m.button_label_social_hub(),
+              m.page_title_social_hub(),
+              iconSocial,
+              "nested",
+            )}
+          {/snippet}
+        </RenderForFeature>
         {@render navItem(
           UrlBuilder.history.home(),
           m.button_label_history(),
