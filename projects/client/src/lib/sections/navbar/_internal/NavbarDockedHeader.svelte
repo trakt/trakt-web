@@ -17,6 +17,9 @@
   const isReducedMotion = useMedia(WellKnownMediaQuery.reducedMotion);
   const fadeOptions = $derived({ duration: $isReducedMotion ? 0 : 150 });
   const isTitle = $derived(mode === "title");
+  const dockedMetaInfo = $derived(
+    isTitle ? undefined : $navbarState.header?.dockedMetaInfo,
+  );
 </script>
 
 {#if $navbarState.header?.title}
@@ -27,8 +30,15 @@
           {$navbarState.header.title}
         </h1>
       {/if}
-      <span class="docked-header-label" aria-hidden="true">
-        <ListLabel title={$navbarState.header.title} />
+      <span class="docked-header-label">
+        <span class="docked-header-label-text" aria-hidden="true">
+          <ListLabel title={$navbarState.header.title} />
+        </span>
+        {#if dockedMetaInfo}
+          <span class="docked-header-meta">
+            {@render dockedMetaInfo()}
+          </span>
+        {/if}
       </span>
     </div>
     <!-- Page controls sit beside the title, as in NavbarHeader; only the
@@ -74,9 +84,24 @@
 
   .docked-header-label {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--gap-xxs);
     min-width: 0;
     overflow: hidden;
+  }
+
+  .docked-header-label-text {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .docked-header-meta {
+    display: flex;
+    align-items: center;
+    min-height: var(--ni-20);
   }
 
   .docked-header-title-actions {
