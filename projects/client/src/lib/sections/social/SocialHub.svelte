@@ -24,7 +24,9 @@
   const { slug }: { slug?: string } = $props();
 
   const { friends, isLoading } = useShareFriends();
-  const isSplit = useMedia(WellKnownMediaQuery.desktop);
+  const isTablet = useMedia(WellKnownMediaQuery.tabletLarge);
+  const isDesktop = useMedia(WellKnownMediaQuery.desktop);
+  const isSplit = $derived($isTablet || $isDesktop);
 
   const hasShares = $derived($friends.some(({ lastSharedAt }) => lastSharedAt));
   const isEmpty = $derived(!$isLoading && !hasShares && slug == null);
@@ -35,19 +37,19 @@
       : $friends.find(({ user }) => toUserSlug(user) === slug),
   );
   const detailFriend = $derived(
-    selected ?? (slug == null && $isSplit ? $friends.at(0) : undefined),
+    selected ?? (slug == null && isSplit ? $friends.at(0) : undefined),
   );
   const isUnknownFriend = $derived(
     slug != null && !$isLoading && selected == null,
   );
 
-  const showList = $derived($isSplit || slug == null);
-  const showDetail = $derived($isSplit || slug != null);
+  const showList = $derived(isSplit || slug == null);
+  const showDetail = $derived(isSplit || slug != null);
 
   const header = $derived({
     title: m.page_title_social_hub(),
     back:
-      slug != null && !$isSplit
+      slug != null && !isSplit
         ? {
             href: UrlBuilder.social.home(),
             label: m.button_label_social_hub(),
@@ -88,7 +90,7 @@
   <Redirect to={UrlBuilder.social.home()} />
 {/if}
 
-<div class="trakt-social-hub" data-layout={$isSplit ? "split" : "single"}>
+<div class="trakt-social-hub" data-layout={isSplit ? "split" : "single"}>
   {#if isEmpty}
     <SocialEmpty />
   {:else}
@@ -120,7 +122,7 @@
             {#key detailFriend.user.id}
               <FriendThread friend={detailFriend} />
             {/key}
-          {:else if $isLoading || slug != null || $isSplit}
+          {:else if $isLoading || slug != null || isSplit}
             <FriendThreadSkeleton />
           {/if}
         </div>
@@ -129,7 +131,9 @@
   {/if}
 </div>
 
-<style>
+<style lang="scss">
+  @use "$style/scss/mixins/index" as *;
+
   .trakt-social-hub {
     display: flex;
     flex-direction: column;
@@ -166,6 +170,10 @@
             1fr
           );
         grid-template-rows: minmax(0, 1fr);
+
+        @include for-tablet-lg {
+          grid-template-columns: var(--ni-260) minmax(0, 1fr);
+        }
       }
 
       .social-hub-list,
