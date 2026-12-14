@@ -2394,12 +2394,12 @@
       /*
         Even air either side of the answer, by eye rather than by box: the
         menu's dots are a 4px column in a 40px button (18px of air) and the
-        share glyph leaves about 12px of its own, so the answer sits 2px past
+        share arrow leaves about 12px of its own, so the answer sits 3px past
         its slot's centre, toward the menu.
       */
       .bar-provider > :global(.trakt-tooltip-trigger) {
         position: relative;
-        inset-inline-start: var(--ni-2);
+        inset-inline-start: var(--ni-3);
       }
 
       /*
