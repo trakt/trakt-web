@@ -1,4 +1,6 @@
 import { chunk } from '$lib/utils/array/chunk.ts';
+import { createPacer } from '$lib/utils/timing/createPacer.ts';
+import { time } from '$lib/utils/timing/time.ts';
 import { prependHttps } from '$lib/utils/url/prependHttps.ts';
 import type {
   AmbiguousImportItem,
@@ -9,9 +11,11 @@ import type { MovieMatchQuery, MovieMatchResult } from './matchMovies.ts';
 import { MOVIE_IDS, pickIds } from './pickIds.ts';
 
 const MATCH_BATCH_SIZE = 100;
+const LOOKUP_INTERVAL = time.seconds(0.5);
 
 export type MatchMovies = (
   queries: ReadonlyArray<MovieMatchQuery>,
+  signal?: AbortSignal,
 ) => Promise<MovieMatchResult[]>;
 
 type ResolveMovieIdsParams = {
@@ -90,10 +94,13 @@ export async function resolveMovieIds({
   const resultsByIndex = new Map<number, MovieMatchResult>();
   let processed = 0;
 
+  const pace = createPacer(LOOKUP_INTERVAL);
+
   for (const batch of chunk([...queries.values()], MATCH_BATCH_SIZE)) {
+    await pace();
     if (signal?.aborted) break;
 
-    const results = await match(batch).catch(() => []);
+    const results = await match(batch, signal).catch(() => []);
     results.forEach((result) => resultsByIndex.set(result.index, result));
 
     processed += batch.length;

@@ -1,4 +1,6 @@
 import { chunk } from '$lib/utils/array/chunk.ts';
+import { createPacer } from '$lib/utils/timing/createPacer.ts';
+import { time } from '$lib/utils/timing/time.ts';
 import type { UniversalImportItem } from '../ImportTypes.ts';
 import type {
   ShowMatchCandidate,
@@ -7,10 +9,12 @@ import type {
 } from './matchShows.ts';
 import { pickIds, SHOW_IDS, toEpisodeIdPriority } from './pickIds.ts';
 
-const SHOW_LOOKUP_CONCURRENCY = 5;
+const SHOW_LOOKUP_CONCURRENCY = 3;
+const LOOKUP_INTERVAL = time.seconds(0.5) * SHOW_LOOKUP_CONCURRENCY;
 
 export type MatchShows = (
   queries: ReadonlyArray<ShowMatchQuery>,
+  signal?: AbortSignal,
 ) => Promise<ShowMatchResult[]>;
 
 type ResolveShowIdsParams = {
@@ -127,10 +131,13 @@ export async function resolveShowIds({
   const showsByIndex = new Map<number, ShowMatchCandidate>();
   let processed = 0;
 
+  const pace = createPacer(LOOKUP_INTERVAL);
+
   for (const batch of chunk([...queries.values()], SHOW_LOOKUP_CONCURRENCY)) {
+    await pace();
     if (signal?.aborted) break;
 
-    const results = await match(batch).catch(() => []);
+    const results = await match(batch, signal).catch(() => []);
     results.forEach((result) => {
       const query = batch.find(({ index }) => index === result.index);
       const show = query && pickUnambiguousShow(query, result.candidates);

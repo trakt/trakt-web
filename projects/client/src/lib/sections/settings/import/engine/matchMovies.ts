@@ -1,4 +1,5 @@
 import { rawApiFetch } from '$lib/requests/api.ts';
+import { retryWithRateLimit } from '$lib/sections/settings/sync/retryWithRateLimit.ts';
 import z from 'zod';
 
 const MovieMatchIdsSchema = z.object({
@@ -39,19 +40,22 @@ export type MovieMatchResult = z.infer<
 
 export async function matchMovies(
   queries: ReadonlyArray<MovieMatchQuery>,
+  signal?: AbortSignal,
 ): Promise<MovieMatchResult[]> {
   if (queries.length === 0) return [];
 
-  const response = await rawApiFetch({
-    path: '/v3/search/match/movies',
-    init: {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ movies: queries }),
-    },
-  });
-
-  if (!response.ok) return [];
+  const response = await retryWithRateLimit(
+    () =>
+      rawApiFetch({
+        path: '/v3/search/match/movies',
+        init: {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ movies: queries }),
+        },
+      }),
+    signal,
+  );
 
   return MovieMatchResponseSchema.parse(await response.json()).results;
 }
