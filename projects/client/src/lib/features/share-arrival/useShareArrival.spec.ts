@@ -1,16 +1,18 @@
 import { InvalidateAction } from '$lib/requests/models/InvalidateAction.ts';
 import { BehaviorSubject } from 'rxjs';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useShareArrival } from './useShareArrival.ts';
 
 const {
   isAuthorized,
+  user,
   track,
   recordShareClickRequest,
   invalidateActions,
   client,
 } = vi.hoisted(() => ({
   isAuthorized: { current: null as unknown },
+  user: { current: null as unknown },
   track: vi.fn(),
   recordShareClickRequest: vi.fn(),
   invalidateActions: vi.fn(),
@@ -27,6 +29,9 @@ vi.mock('$lib/features/query/invalidateActions.ts', () => ({
 vi.mock('$lib/features/auth/stores/useAuth.ts', () => ({
   useAuth: () => ({ isAuthorized: isAuthorized.current }),
 }));
+vi.mock('$lib/features/auth/stores/useUser.ts', () => ({
+  useUser: () => ({ user: user.current }),
+}));
 vi.mock('$lib/features/analytics/useTrack.ts', () => ({
   useTrack: () => ({ track }),
 }));
@@ -40,7 +45,20 @@ const sharedUrl = new URL(
 );
 
 describe('useShareArrival', () => {
+  beforeEach(() => {
+    user.current = new BehaviorSubject({ shareCode: 'Own0Code1234' });
+  });
   afterEach(() => vi.clearAllMocks());
+
+  it('will ignore an arrival on a link carrying your own share code', async () => {
+    isAuthorized.current = new BehaviorSubject(true);
+    user.current = new BehaviorSubject({ shareCode: 'Xk3mPq2Bf9aQ' });
+
+    await useShareArrival().report({ url: sharedUrl, route });
+
+    expect(recordShareClickRequest).not.toHaveBeenCalled();
+    expect(track).not.toHaveBeenCalled();
+  });
 
   it('will record the click for a signed-in visitor and report the outcome', async () => {
     isAuthorized.current = new BehaviorSubject(true);
