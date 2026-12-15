@@ -74,6 +74,12 @@
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
 
+    @include for-tablet-sm-and-below {
+      margin-inline: calc(-1 * var(--yir-scene-gutter));
+      padding-inline: var(--yir-scene-gutter);
+      scroll-padding-inline: var(--yir-scene-gutter);
+    }
+
     li {
       scroll-snap-align: start;
       min-width: 0;

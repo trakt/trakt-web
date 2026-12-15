@@ -67,14 +67,15 @@
     box-sizing: border-box;
     max-width: var(--ni-1280);
     margin-inline: auto;
-    padding-inline: var(--ni-24);
+    --yir-scene-gutter: var(--ni-24);
+    padding-inline: var(--yir-scene-gutter);
 
     @include for-tablet-lg {
-      padding-inline: max(var(--ni-48), var(--layout-sidebar-distance));
+      --yir-scene-gutter: max(var(--ni-48), var(--layout-sidebar-distance));
     }
 
     @include for-desktop {
-      padding-inline: max(var(--ni-72), var(--layout-sidebar-distance));
+      --yir-scene-gutter: max(var(--ni-72), var(--layout-sidebar-distance));
     }
   }
 
