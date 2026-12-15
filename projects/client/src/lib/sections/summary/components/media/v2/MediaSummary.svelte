@@ -13,7 +13,7 @@
   import MediaSummaryBody from "../MediaSummaryBody.svelte";
   import MediaActions from "./_internal/MediaActions.svelte";
   import type { Snippet } from "svelte";
-  import SideActions from "./_internal/SideActions.svelte";
+  import NotesButton from "./_internal/NotesButton.svelte";
 
   const {
     intl,
@@ -36,7 +36,7 @@
 </script>
 
 {#snippet sideActions()}
-  <SideActions {title} type={target.type} {media} />
+  <NotesButton {media} />
 {/snippet}
 
 {#snippet actions()}
