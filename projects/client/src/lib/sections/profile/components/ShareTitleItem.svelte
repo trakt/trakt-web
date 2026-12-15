@@ -78,8 +78,8 @@
 
 <style>
   .share-new-tag {
-    --color-background-stem-tag: var(--color-background-purple);
-    --color-foreground-stem-tag: var(--color-foreground-purple);
+    --color-background-stem-tag: var(--color-background-indicator-tag);
+    --color-foreground-stem-tag: var(--color-background);
   }
 
   .share-sender-tag {

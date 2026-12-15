@@ -18,7 +18,11 @@
 </script>
 
 {#snippet unreadBadge()}
-  <CountBadge count={friend.unreadCount} label={m.label_share_new_count()} />
+  <CountBadge
+    count={friend.unreadCount}
+    label={m.label_share_new_count()}
+    variant="neutral"
+  />
 {/snippet}
 
 <ProfileItem
