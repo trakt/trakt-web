@@ -1,5 +1,6 @@
 <script lang="ts">
   import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag";
+  import RenderFor from "$lib/guards/RenderFor.svelte";
   import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
   import type { MediaEntry } from "$lib/requests/models/MediaEntry";
   import type { ShowEntry } from "$lib/requests/models/ShowEntry";
@@ -14,7 +15,8 @@
   import { SummaryDrawers } from "$lib/sections/summary/SummaryDrawers.ts";
   import { summaryDrawerNavigation } from "$lib/sections/summary/summaryDrawerNavigation.ts";
   import HistoryButton from "$lib/sections/summary/components/history/HistoryButton.svelte";
-  import SideActions from "./SideActions.svelte";
+  import MediaShareButton from "./MediaShareButton.svelte";
+  import NotesButton from "./NotesButton.svelte";
 
   type MediaPopupActionsProps = {
     media: MediaEntry;
@@ -67,13 +69,11 @@
   variant="primary"
 />
 
-<SideActions
-  {title}
-  style="dropdown-item"
-  variant="primary"
-  type={media.type}
-  {media}
-/>
+<RenderFor audience="all" device={["tablet-lg", "desktop"]}>
+  <MediaShareButton {title} style="dropdown-item" {media} />
+</RenderFor>
+
+<NotesButton style="dropdown-item" variant="primary" {media} />
 
 <SetCoverImageAction
   style="dropdown-item"
