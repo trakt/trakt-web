@@ -8,6 +8,9 @@
   import { toHumanDuration } from "$lib/utils/formatting/date/toHumanDuration";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import YirScene from "./YirScene.svelte";
+  import YirRailDots from "./YirRailDots.svelte";
+  import type { YirRailProgress } from "./YirRailProgress.ts";
+  import { trackRailProgress } from "./trackRailProgress.ts";
 
   const {
     id,
@@ -25,6 +28,8 @@
   const rest = $derived(items.slice(1));
   const url = (item: YirMostWatchedItem) =>
     UrlBuilder.media(item.entry.type, item.entry.slug);
+
+  let progress = $state<YirRailProgress | null>(null);
 </script>
 
 <YirScene
@@ -62,27 +67,36 @@
   {/if}
 
   {#if rest.length > 0}
-    <ol class="yir-top-rail">
-      {#each rest as item, position (item.entry.key)}
-        <li data-reveal style:--d="calc(var(--yir-beat) * {position} * 0.6)">
-          <Link href={url(item)} color="inherit">
-            <div class="yir-top-poster">
-              <CrossOriginImage src={item.entry.poster.url.medium} alt="" />
-              <span class="yir-top-rank" aria-hidden="true">{position + 2}</span>
-            </div>
-            <span data-hover-line class="yir-top-title">{item.entry.title}</span>
-            <span class="yir-top-plays">
-              {m.yir_2024_stats_card_plays({ count: formatNumber(item.plays) })}
-            </span>
-          </Link>
-        </li>
-      {/each}
-    </ol>
+    <div class="yir-top-rail-wrap">
+      <ol class="yir-top-rail" use:trackRailProgress={(value) => (progress = value)}>
+        {#each rest as item, position (item.entry.key)}
+          <li data-reveal style:--d="calc(var(--yir-beat) * {position} * 0.6)">
+            <Link href={url(item)} color="inherit">
+              <div class="yir-top-poster">
+                <CrossOriginImage src={item.entry.poster.url.medium} alt="" />
+                <span class="yir-top-rank" aria-hidden="true">{position + 2}</span>
+              </div>
+              <span data-hover-line class="yir-top-title">{item.entry.title}</span>
+              <span class="yir-top-plays">
+                {m.yir_2024_stats_card_plays({ count: formatNumber(item.plays) })}
+              </span>
+            </Link>
+          </li>
+        {/each}
+      </ol>
+      <YirRailDots {progress} />
+    </div>
   {/if}
 </YirScene>
 
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;
+
+  .yir-top-rail-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ni-12);
+  }
 
   .yir-top-lead {
     position: relative;

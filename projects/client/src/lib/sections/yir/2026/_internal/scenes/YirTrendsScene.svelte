@@ -8,6 +8,9 @@
   import { toHumanMonth } from "$lib/utils/formatting/date/toHumanMonth";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import YirScene from "./YirScene.svelte";
+  import YirRailDots from "./YirRailDots.svelte";
+  import type { YirRailProgress } from "./YirRailProgress.ts";
+  import { trackRailProgress } from "./trackRailProgress.ts";
 
   const {
     id,
@@ -25,6 +28,8 @@
 
   const ordered = $derived([...items].sort((a, b) => a.month - b.month));
   const watched = $derived(items.filter((item) => item.watched).length);
+
+  let progress = $state<YirRailProgress | null>(null);
 </script>
 
 <YirScene
@@ -36,31 +41,40 @@
     ? m.yir_2024_trends_subtitle_shows({ year })
     : m.yir_2024_trends_subtitle_movies({ year })}
 >
-  <ol class="yir-trends">
-    {#each ordered as item, position (item.month)}
-      <li class:is-watched={item.watched} data-reveal style:--d="calc(var(--yir-beat) * {position} * 0.5)">
-        <Link href={UrlBuilder.media(item.entry.type, item.entry.slug)} color="inherit">
-          <span class="yir-trend-month">
-            {toHumanMonth(new Date(year, item.month - 1, 1), languageTag(), "short")}
-          </span>
-          <div class="yir-trend-poster">
-            <CrossOriginImage src={item.entry.poster.url.medium} alt="" />
-            <span class="yir-trend-stamp">
-              {item.watched ? m.yir_2024_trend_watched() : m.yir_2026_trend_missed()}
+  <div class="yir-trends-wrap">
+    <ol class="yir-trends" use:trackRailProgress={(value) => (progress = value)}>
+      {#each ordered as item, position (item.month)}
+        <li class:is-watched={item.watched} data-reveal style:--d="calc(var(--yir-beat) * {position} * 0.5)">
+          <Link href={UrlBuilder.media(item.entry.type, item.entry.slug)} color="inherit">
+            <span class="yir-trend-month">
+              {toHumanMonth(new Date(year, item.month - 1, 1), languageTag(), "short")}
             </span>
-          </div>
-          <span data-hover-line class="yir-trend-title">{item.entry.title}</span>
-          <span class="yir-trend-watchers">
-            {m.yir_2024_trend_watchers({ count: formatNumber(item.watchers) })}
-          </span>
-        </Link>
-      </li>
-    {/each}
-  </ol>
+            <div class="yir-trend-poster">
+              <CrossOriginImage src={item.entry.poster.url.medium} alt="" />
+              <span class="yir-trend-stamp">
+                {item.watched ? m.yir_2024_trend_watched() : m.yir_2026_trend_missed()}
+              </span>
+            </div>
+            <span data-hover-line class="yir-trend-title">{item.entry.title}</span>
+            <span class="yir-trend-watchers">
+              {m.yir_2024_trend_watchers({ count: formatNumber(item.watchers) })}
+            </span>
+          </Link>
+        </li>
+      {/each}
+    </ol>
+    <YirRailDots {progress} />
+  </div>
 </YirScene>
 
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;
+
+  .yir-trends-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ni-12);
+  }
 
   .yir-trends {
     display: grid;
