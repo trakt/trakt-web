@@ -84,7 +84,10 @@
     }
 
     @include for-tablet-sm-and-below {
-      width: var(--summary-poster-width);
+      width: min(
+        calc(var(--summary-poster-width) + var(--ni-40)),
+        var(--ni-320)
+      );
       &:global(:has(.trakt-media-actions-popup-button.is-opened)) {
         border-radius: var(--actions-bar-radius);
       }
