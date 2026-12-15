@@ -3,6 +3,8 @@
   import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
   import CaretRightIcon from "$lib/components/icons/CaretRightIcon.svelte";
   import Link from "$lib/components/link/Link.svelte";
+  import MovieIcon from "$lib/components/icons/MovieIcon.svelte";
+  import ShowIcon from "$lib/components/icons/ShowIcon.svelte";
   import * as m from "$lib/features/i18n/messages";
   import CrossOriginImage from "$lib/features/image/components/CrossOriginImage.svelte";
   import type { YirPeopleType, YirPerson } from "$lib/requests/models/YirPerson";
@@ -89,8 +91,19 @@
               <span>{m.yir_2024_people_seen_in()}</span>
               <ul>
                 {#each person.titles as title (title.key)}
-                  <li>
+                  <li class="yir-credits-title">
                     <Link href={UrlBuilder.media(title.type, String(title.traktId))} color="inherit">
+                      <span
+                        class="yir-credits-title-icon"
+                        role="img"
+                        aria-label={title.type === "movie" ? m.yir_unit_movie() : m.yir_unit_show()}
+                      >
+                        {#if title.type === "movie"}
+                          <MovieIcon />
+                        {:else}
+                          <ShowIcon />
+                        {/if}
+                      </span>
                       <span data-hover-line>{title.title}</span>
                     </Link>
                   </li>
@@ -273,6 +286,22 @@
       margin: 0;
       padding: 0;
       list-style: none;
+    }
+  }
+
+  .yir-credits-title :global(.trakt-link) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ni-6);
+  }
+
+  .yir-credits-title-icon {
+    flex: none;
+    display: inline-flex;
+
+    :global(svg) {
+      width: var(--ni-14);
+      height: var(--ni-14);
     }
   }
 
