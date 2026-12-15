@@ -1,18 +1,15 @@
 <script lang="ts">
   import { page } from "$app/state";
   import ShareButton from "$lib/components/buttons/share/ShareButton.svelte";
-  import type { MediaEntry } from "$lib/requests/models/MediaEntry";
   import { openGraphUrlBuilder } from "$lib/sections/layout/_internal/openGraphUrlBuilder";
+  import type { MediaShareButtonProps } from "./MediaShareButtonProps";
 
   const {
     title,
     style = "action",
+    iconSize,
     media,
-  }: {
-    title: string;
-    style?: "action" | "dropdown-item";
-    media: MediaEntry;
-  } = $props();
+  }: MediaShareButtonProps = $props();
 
   const image = $derived(
     openGraphUrlBuilder({
@@ -27,5 +24,6 @@
   {title}
   {image}
   {style}
+  {iconSize}
   source={{ id: "media", type: media.type }}
 />

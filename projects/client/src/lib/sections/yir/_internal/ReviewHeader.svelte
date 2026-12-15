@@ -15,7 +15,7 @@
   import Link from "$lib/components/link/Link.svelte";
   import CaretLeftIcon from "$lib/components/icons/CaretLeftIcon.svelte";
   import CaretRightIcon from "$lib/components/icons/CaretRightIcon.svelte";
-  import ShareIcon from "$lib/components/icons/ShareIcon.svelte";
+  import ShareIconExperiment from "$lib/features/experiment/ShareIconExperiment.svelte";
   import UserAvatar from "$lib/sections/lists/components/UserAvatar.svelte";
   import { trackWindowScroll } from "$lib/utils/actions/trackWindowScroll";
   import { trackElementHeight } from "$lib/utils/actions/trackElementHeight";
@@ -125,7 +125,7 @@
       onclick={() => share(shareData)}
       aria-label={m.button_label_share({ title: shareText })}
     >
-      <ShareIcon />
+      <ShareIconExperiment />
     </button>
   {/if}
 </header>

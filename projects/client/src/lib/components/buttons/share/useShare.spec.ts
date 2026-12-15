@@ -45,6 +45,26 @@ describe('useShare', () => {
     expect(track).toHaveBeenCalledOnce();
   });
 
+  it('will track the share icon variant for a signed-in user', async () => {
+    user.current = new BehaviorSubject({ id: 42, shareCode: 'Xk3mPq2Bf9aQ' });
+
+    await useShare({ id: 'summary', type: 'movie' }).share(shareData);
+
+    expect(track).toHaveBeenCalledWith({
+      source: 'summary',
+      type: 'movie',
+      experiment: expect.stringMatching(/^share-icon:(control|test)$/),
+    });
+  });
+
+  it('will track no variant while the user is still loading', async () => {
+    user.current = new BehaviorSubject(undefined);
+
+    await useShare({ id: 'summary', type: 'movie' }).share(shareData);
+
+    expect(track).toHaveBeenCalledWith({ source: 'summary', type: 'movie' });
+  });
+
   it('will fall back to share=true without a share code', async () => {
     user.current = new BehaviorSubject({ shareCode: null });
 

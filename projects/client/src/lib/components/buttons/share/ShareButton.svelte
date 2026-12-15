@@ -2,7 +2,7 @@
   import { browser } from "$app/environment";
   import { page } from "$app/state";
   import DropdownItem from "$lib/components/dropdown/DropdownItem.svelte";
-  import ShareIcon from "$lib/components/icons/ShareIcon.svelte";
+  import ShareIconExperiment from "$lib/features/experiment/ShareIconExperiment.svelte";
   import * as m from "$lib/features/i18n/messages";
   import { toSendablePath } from "$lib/features/social-hub/toSendablePath";
   import { useShareSheet } from "$lib/features/social-hub/useShareSheet";
@@ -18,6 +18,7 @@
     style?: "action" | "button" | "dropdown-item";
     source: DrilldownSource;
     size?: "normal" | "small";
+    iconSize?: "default" | "small";
     onclick?: () => void;
   };
 
@@ -28,6 +29,7 @@
     source,
     style = "action",
     size = "normal",
+    iconSize = "default",
     onclick,
   }: ShareButtonProps = $props();
 
@@ -65,7 +67,7 @@
       {size}
       onclick={share}
     >
-      <ShareIcon />
+      <ShareIconExperiment size={iconSize} />
     </ActionButton>
   {/if}
 
@@ -80,7 +82,7 @@
     >
       {m.button_text_share()}
       {#snippet icon()}
-        <ShareIcon />
+        <ShareIconExperiment size={iconSize} />
       {/snippet}
     </Button>
   {/if}
@@ -89,7 +91,7 @@
     <DropdownItem onclick={share}>
       {m.button_text_share()}
       {#snippet icon()}
-        <ShareIcon />
+        <ShareIconExperiment size={iconSize} />
       {/snippet}
     </DropdownItem>
   {/if}
