@@ -1,4 +1,7 @@
-import { PREFETCH_SHARE_PARAM } from '../requests/shouldPrefetch.ts';
+import {
+  PREFETCH_SHARE_PARAM,
+  SHARE_VIA_PARAM,
+} from '../requests/shouldPrefetch.ts';
 
 type ToShareUrlParams = {
   url: string;
@@ -13,6 +16,7 @@ export function toShareUrl({ url, shareCode }: ToShareUrlParams): string {
   if (url.startsWith('https://')) {
     const shareUrl = new URL(url);
     shareUrl.searchParams.set(PREFETCH_SHARE_PARAM, value);
+    shareUrl.searchParams.delete(SHARE_VIA_PARAM);
     return shareUrl.toString();
   }
 

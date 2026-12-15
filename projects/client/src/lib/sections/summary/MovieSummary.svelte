@@ -4,6 +4,7 @@
   import AwardsList from "$lib/sections/summary/components/awards/AwardsList.svelte";
   import * as m from "$lib/features/i18n/messages";
   import RenderFor from "$lib/guards/RenderFor.svelte";
+  import AddressBarShareCode from "$lib/features/share-link/AddressBarShareCode.svelte";
 
   import type { MediaStudio } from "$lib/requests/models/MediaStudio";
   import type { MediaVideo } from "$lib/requests/models/MediaVideo";
@@ -57,6 +58,10 @@
     {/snippet}
   </RenderForFeature>
 {/snippet}
+
+<RenderFor audience="authenticated">
+  <AddressBarShareCode />
+</RenderFor>
 
 <SummaryDrawer
   {sentiment}

@@ -22,6 +22,15 @@ describe('toShareUrl', () => {
     );
   });
 
+  it('will drop the address bar marker when re-sharing', () => {
+    expect(
+      toShareUrl({
+        url: 'https://app.trakt.tv/shows/silo?share=Abc123Def456&via=url',
+        shareCode: 'Xk3mPq2Bf9aQ',
+      }),
+    ).toBe('https://app.trakt.tv/shows/silo?share=Xk3mPq2Bf9aQ');
+  });
+
   it('will fall back to share=true without a share code', () => {
     expect(
       toShareUrl({ url: 'https://app.trakt.tv/shows/silo', shareCode: null }),
