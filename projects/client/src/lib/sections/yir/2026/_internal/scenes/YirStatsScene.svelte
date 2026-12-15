@@ -57,11 +57,9 @@
         "short",
       );
       return {
-        value: value / 60,
+        value,
         label,
-        main: m.yir_2024_stats_tooltip_hours({
-          count: formatNumber(Math.round(value / 60)),
-        }),
+        main: m.yir_2024_stats_tooltip_plays({ count: formatNumber(value) }),
         sub: toHumanMonth(setMonth(new Date(0), month), languageTag()),
       };
     }),
@@ -156,7 +154,7 @@
     <div class="yir-stats-split">
       {#if monthly.length > 0}
         <div class="yir-stats-chart" data-reveal>
-          <span class="yir-stats-label">{m.yir_2026_hours_by_month()}</span>
+          <span class="yir-stats-label">{m.yir_label_plays_by_month({ type: unit })}</span>
           <YirBars bars={monthly} active={isInView} />
         </div>
       {/if}
