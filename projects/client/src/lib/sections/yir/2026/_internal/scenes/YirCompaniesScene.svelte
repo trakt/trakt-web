@@ -65,18 +65,26 @@
         </span>
       </div>
 
-      <YirRankBars {rows} active={isInView}>
-        {#snippet leading(row)}
-          {@const logo = logos.get(row.key)}
-          <span class="yir-company-logo" aria-hidden="true">
-            {#if logo}
-              <img src={logo} alt="" loading="lazy" />
-            {:else}
-              {row.name.at(0)}
-            {/if}
+      <div class="yir-companies-list">
+        {#if companies.length > rows.length}
+          <span class="yir-companies-list-title">
+            {m.yir_2026_companies_top({ count: rows.length })}
           </span>
-        {/snippet}
-      </YirRankBars>
+        {/if}
+
+        <YirRankBars {rows} active={isInView}>
+          {#snippet leading(row)}
+            {@const logo = logos.get(row.key)}
+            <span class="yir-company-logo" aria-hidden="true">
+              {#if logo}
+                <img src={logo} alt="" loading="lazy" />
+              {:else}
+                {row.name.at(0)}
+              {/if}
+            </span>
+          {/snippet}
+        </YirRankBars>
+      </div>
     </div>
   {/snippet}
 </YirScene>
@@ -114,6 +122,20 @@
       text-transform: uppercase;
       color: var(--color-yir-text-muted);
     }
+  }
+
+  .yir-companies-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ni-16);
+  }
+
+  .yir-companies-list-title {
+    font-family: var(--yir-font-mono);
+    font-size: var(--font-size-tag);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-yir-text-muted);
   }
 
   .yir-company-logo {
