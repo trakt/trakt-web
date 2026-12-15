@@ -95,6 +95,7 @@
   let total = $state(0);
   const isReducedMotion = useMedia(WellKnownMediaQuery.reducedMotion);
   const reduced = $derived($isReducedMotion);
+  const isTouch = useMedia(WellKnownMediaQuery.touch);
 
   const at = (scene: string) => (reduced ? 1 : (progress[scene] ?? 0));
   const reach = (scene: string) => Math.min(1, at(scene) * 1.4);
@@ -265,11 +266,12 @@
     readTargets();
 
     let moving = false;
+    const easing = $isTouch ? 1 : EASING;
     const step = (current: number, next: number) => {
       const delta = next - current;
       if (Math.abs(delta) < SETTLED) return next;
       moving = true;
-      return current + delta * EASING;
+      return current + delta * easing;
     };
 
     const nextTotal = step(total, targetTotal);
