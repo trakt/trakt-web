@@ -14,6 +14,7 @@
   import { sceneProgress } from "./sceneProgress";
   import { reelStops } from "./reelStops";
   import { nextReelStop } from "./nextReelStop";
+  import { fullyPlayedTop } from "./fullyPlayedTop";
   import { time } from "$lib/utils/timing/time";
   import { shortcut, type ShortcutTrigger } from "@svelte-put/shortcut";
   import { warmImages } from "./warmImages";
@@ -291,10 +292,17 @@
     if (!frame) frame = requestAnimationFrame(measure);
   };
 
+  const jumpTop = (scene: string) => {
+    const geometryScene = geometry.scenes.at(scenes.indexOf(scene));
+    if (!geometryScene) return 0;
+    if (scene === "title" || scene === "monthly") return geometryScene.top;
+
+    return fullyPlayedTop({ ...geometryScene, viewport: geometry.viewport });
+  };
+
   const jumpTo = (scene: string) => {
-    const element = sceneElements.at(scenes.indexOf(scene));
     scroller?.scrollTo({
-      top: element?.offsetTop ?? 0,
+      top: jumpTop(scene),
       behavior: reduced ? "auto" : "smooth",
     });
   };
