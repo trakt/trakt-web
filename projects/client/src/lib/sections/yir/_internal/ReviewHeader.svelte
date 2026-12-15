@@ -18,6 +18,7 @@
   import ShareIcon from "$lib/components/icons/ShareIcon.svelte";
   import UserAvatar from "$lib/sections/lists/components/UserAvatar.svelte";
   import { trackWindowScroll } from "$lib/utils/actions/trackWindowScroll";
+  import { trackElementHeight } from "$lib/utils/actions/trackElementHeight";
 
   const {
     slug,
@@ -75,7 +76,11 @@
   }}
 />
 
-<header class="trakt-review-header" use:trackWindowScroll={"scrolled"}>
+<header
+  class="trakt-review-header"
+  use:trackWindowScroll={"scrolled"}
+  use:trackElementHeight={"--review-header-height"}
+>
   <nav class="review-header-section review-header-center">
     <Link href={prevUrl} color="inherit" label={m.yir_button_previous()}>
       <CaretLeftIcon />
@@ -127,6 +132,10 @@
 
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;
+
+  :global(html:has(.trakt-review-header)) {
+    scroll-padding-top: var(--review-header-height, 0px);
+  }
 
   .trakt-review-header {
     position: fixed;
