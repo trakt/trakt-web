@@ -93,11 +93,6 @@
                     <Link href={UrlBuilder.media(title.type, String(title.traktId))} color="inherit">
                       <span data-hover-line>{title.title}</span>
                     </Link>
-                    {#if title.type === "show" && title.episodeCount}
-                      <small>{m.yir_2024_people_episode_count({ count: title.episodeCount })}</small>
-                    {:else if title.year}
-                      <small>{title.year}</small>
-                    {/if}
                   </li>
                 {/each}
               </ul>
@@ -278,11 +273,6 @@
       margin: 0;
       padding: 0;
       list-style: none;
-    }
-
-    small {
-      margin-inline-start: var(--ni-8);
-      color: var(--color-yir-text-muted);
     }
   }
 
