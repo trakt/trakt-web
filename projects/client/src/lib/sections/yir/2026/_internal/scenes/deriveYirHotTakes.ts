@@ -5,22 +5,21 @@ import type {
 import type { YirHotTakes } from './YirHotTakes.ts';
 
 const HOT_LIMIT = 3;
+const MIN_VISIBLE_DIFF = 0.1;
 
 type YirHotTake = YirHotTakes['hot'][number];
-
-const oneDecimal = (value: number) => Math.round(value * 10) / 10;
 
 function toHotTake(item: YirTopRatedItem): YirHotTake | null {
   const score = item.entry.rating;
   if (score == null || score <= 0) return null;
 
-  const trakt = oneDecimal(score * 10);
+  const trakt = score * 10;
 
   return {
     entry: item.entry,
     yours: item.rating,
     trakt,
-    diff: oneDecimal(item.rating - trakt),
+    diff: item.rating - trakt,
   };
 }
 
@@ -32,7 +31,7 @@ export function deriveYirHotTakes(
     .filter((take) => take !== null);
 
   const hot = takes
-    .filter((take) => take.diff > 0)
+    .filter((take) => take.diff >= MIN_VISIBLE_DIFF)
     .toSorted((a, b) => b.diff - a.diff)
     .slice(0, HOT_LIMIT);
 
@@ -40,5 +39,5 @@ export function deriveYirHotTakes(
 
   const total = takes.reduce((sum, take) => sum + take.diff, 0);
 
-  return { hot, averageDiff: oneDecimal(total / takes.length) };
+  return { hot, averageDiff: total / takes.length };
 }
