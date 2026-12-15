@@ -39,6 +39,7 @@ type CheckoutRequest = {
   source: VipUpsellSource;
   flow: VipFlow;
   returnUrl: string | Nil;
+  from: string | Nil;
 };
 
 function getReturnUrl() {
@@ -75,7 +76,7 @@ export function useVip() {
   const checkout = useMutation(
     defineMutation({
       key: 'vip:start-checkout',
-      request: ({ plan, source, flow, returnUrl }: CheckoutRequest) =>
+      request: ({ plan, source, flow, returnUrl, from }: CheckoutRequest) =>
         startCheckoutQuery({
           duration: plan.type,
           ...buildCheckoutReturnUrls({
@@ -84,6 +85,7 @@ export function useVip() {
             source,
             flow,
             returnUrl,
+            from,
           }),
         }),
       invalidations: [],
@@ -137,13 +139,19 @@ export function useVip() {
     startCheckout: async (plan: VipPlan, sourceOverride?: VipUpsellSource) => {
       const params = parseVipParams(page.url);
       const source = sourceOverride ?? params.source;
-      const { flow } = params;
+      const { flow, from } = params;
       const tracking = { plan: plan.type, source, flow };
       trackUpgrade(tracking);
 
       try {
         const returnUrl = page.url.searchParams.get('return');
-        const url = await checkout.mutate({ plan, source, flow, returnUrl });
+        const url = await checkout.mutate({
+          plan,
+          source,
+          flow,
+          returnUrl,
+          from,
+        });
         if (!url) {
           trackCheckoutFailed({ ...tracking, error: 'no_checkout_url' });
         }
