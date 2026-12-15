@@ -1,6 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
 import { processChunks } from './processChunks.ts';
 
+const pace = vi.hoisted(() => vi.fn(() => Promise.resolve()));
+
+vi.mock('$lib/utils/timing/createPacer.ts', () => ({
+  createPacer: () => pace,
+}));
+
 vi.mock('./retryWithRateLimit.ts', () => ({
   retryWithRateLimit: <T>(fn: () => Promise<T>) => fn(),
 }));
@@ -13,6 +19,17 @@ const succeed =
 const fail = (message: string) => () => Promise.reject(new Error(message));
 
 describe('processChunks', () => {
+  it('should pace every request', async () => {
+    pace.mockClear();
+
+    await processChunks([[1], [2], [3]], identity, succeed('ok'), {
+      onProgress: vi.fn(),
+      onError: vi.fn(),
+    });
+
+    expect(pace).toHaveBeenCalledTimes(3);
+  });
+
   describe('happy path', () => {
     it('returns zero errors when all chunks succeed', async () => {
       const chunks = [

@@ -5,6 +5,8 @@ import { chunk } from '$lib/utils/array/chunk.ts';
 import { createSyncRunner } from './createSyncRunner.ts';
 import type { SyncEngineCallbacks } from './models/SyncEngineCallbacks.ts';
 
+const SHOW_CHUNK_SIZE = 100;
+
 export async function clearHistory(
   history: UserHistory,
   { onProgress, onError, onStart, onComplete, signal }: SyncEngineCallbacks,
@@ -36,7 +38,7 @@ export async function clearHistory(
 
     if (shows.length > 0) {
       await run(
-        chunk(shows, SYNC_CHUNK_SIZE),
+        chunk(shows, SHOW_CHUNK_SIZE),
         (batch) => batch,
         (batch) => client.sync.history.remove({ body: { shows: [...batch] } }),
       );

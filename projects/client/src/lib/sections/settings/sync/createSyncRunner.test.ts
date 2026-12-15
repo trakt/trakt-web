@@ -1,6 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createSyncRunner } from './createSyncRunner.ts';
 
+vi.mock('$lib/utils/timing/createPacer.ts', () => ({
+  createPacer: () => () => Promise.resolve(),
+}));
+
 vi.mock('./retryWithRateLimit.ts', () => ({
   retryWithRateLimit: <T>(fn: () => Promise<T>) => fn(),
 }));

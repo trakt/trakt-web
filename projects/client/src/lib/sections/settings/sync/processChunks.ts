@@ -1,4 +1,8 @@
+import { createPacer } from '$lib/utils/timing/createPacer.ts';
+import { time } from '$lib/utils/timing/time.ts';
 import { retryWithRateLimit } from './retryWithRateLimit.ts';
+
+const REQUEST_INTERVAL = time.seconds(0.5);
 
 export type ChunkCallbacks<TItem = unknown, TResponse = unknown> = {
   onProgress: (processed: number) => void;
@@ -16,8 +20,10 @@ export async function processChunks<TItem, TPayload, TResponse>(
 ): Promise<{ processed: number; errors: number }> {
   let processed = initialProcessed;
   let errors = 0;
+  const pace = createPacer(REQUEST_INTERVAL);
 
   for (const batch of chunks) {
+    await pace();
     if (signal?.aborted) break;
 
     try {
