@@ -193,7 +193,7 @@
   }
 
   .items {
-    overflow: hidden;
+    overflow-y: clip;
     min-height: 0;
     display: flex;
     flex-direction: column;
