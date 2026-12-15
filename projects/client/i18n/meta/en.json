@@ -13611,6 +13611,15 @@
         }
       }
     },
+    "yir_2026_companies_top": {
+      "default": "And here's the top {count}",
+      "description": "Heading above the ranked list in the 2026 Year in Review studios and networks scenes, shown only when the list is cut short, e.g. 'And here's the top 10'. Also shown on other people's reviews, so it avoids 'your'.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
     "yir_2026_networks_watched": {
       "default": "Networks Watched",
       "description": "Label under the number of distinct networks watched in the 2026 Year in Review networks scene, e.g. '24 Networks Watched' or '50+ Networks Watched'."
