@@ -8352,6 +8352,26 @@
       "default": "View VIP plans and switch to credit card",
       "description": "Aria-label for the button that opens the VIP plans page so a PayPal subscriber can switch to credit card."
     },
+    "header_vip_welcome": {
+      "default": "You're VIP",
+      "description": "Header for the card on the VIP manage page right after a confirmed checkout."
+    },
+    "text_vip_welcome": {
+      "default": "Thanks for supporting Trakt.",
+      "description": "Text on the VIP welcome card when there is no page to go back to."
+    },
+    "text_vip_welcome_return": {
+      "default": "Thanks for supporting Trakt. Pick up right where you left off.",
+      "description": "Text on the VIP welcome card when the user can go back to the page they opened the VIP page from."
+    },
+    "button_text_vip_return": {
+      "default": "Back to where you were",
+      "description": "Button on the VIP welcome card that takes the user back to the page they opened the VIP page from."
+    },
+    "button_label_vip_return": {
+      "default": "Go back to the page you were on before",
+      "description": "Aria-label for the button on the VIP welcome card that takes the user back to the page they opened the VIP page from."
+    },
     "tag_text_vip_deal_paypal_switch": {
       "default": "PayPal to card offer",
       "description": "Eyebrow label on the deal card shown to PayPal subscribers switching to credit card, above the headline. This should be as short as possible."

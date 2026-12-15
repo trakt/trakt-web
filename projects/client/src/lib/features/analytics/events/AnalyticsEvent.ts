@@ -109,6 +109,7 @@ export const AnalyticsEvent = {
   VipGate: buildEventKey(VIP_ACTION_PREFIX, 'vip-gate'),
   VipManage: buildEventKey(VIP_ACTION_PREFIX, 'vip-manage'),
   VipCancel: buildEventKey(VIP_ACTION_PREFIX, 'vip-cancel'),
+  VipReturn: buildEventKey(VIP_ACTION_PREFIX, 'vip-return'),
 
   SmartListDelete: buildEventKey(SMART_LIST_ACTION_PREFIX, 'delete'),
   SmartListCreate: buildEventKey(SMART_LIST_ACTION_PREFIX, 'create'),

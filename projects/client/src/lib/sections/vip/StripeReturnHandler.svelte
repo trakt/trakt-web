@@ -30,11 +30,12 @@
       return;
     }
 
-    const cleanUrl = () => {
+    const cleanUrl = (isConfirmed = false) => {
       const url = new URL(page.url);
       url.searchParams.delete("session_id");
       url.searchParams.delete("checkout");
       url.searchParams.delete("plan");
+      if (isConfirmed) url.searchParams.set("checkout", "confirmed");
       goto(url, { replaceState: true, keepFocus: true, noScroll: true });
     };
 
@@ -47,7 +48,7 @@
     confirmCheckout(sessionId).then(
       () => {
         if (tracking) trackConfirmed(tracking);
-        cleanUrl();
+        cleanUrl(Boolean(tracking));
       },
       (error) => {
         if (!tracking) return;
