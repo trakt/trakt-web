@@ -1,5 +1,5 @@
 import { MONTH_TIMING } from './MONTH_TIMING.ts';
-import { PINNED_SHARE } from './PINNED_SHARE.ts';
+import { fullyPlayedTop } from './fullyPlayedTop.ts';
 
 type ReelScene = Readonly<{ id: string; top: number; height: number }>;
 
@@ -35,7 +35,7 @@ function sceneStops({
   if (scene.id === 'card') return [scrollable];
   if (scene.id === 'monthly') return monthStops(scene, viewport, monthCount);
 
-  return [scene.top + PINNED_SHARE * pinnedOf(scene, viewport)];
+  return [fullyPlayedTop({ ...scene, viewport })];
 }
 
 export function reelStops({
