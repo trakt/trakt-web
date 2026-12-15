@@ -20,11 +20,19 @@ describe('util: deriveYirHotTakes', () => {
     });
 
     expect(result?.hot.map((take) => take.entry.key)).toEqual(['b', 'c', 'e']);
-    expect(result?.hot.at(0)).toMatchObject({
-      yours: 10,
-      trakt: 6.7,
-      diff: 3.3,
+    expect(result?.hot.at(0)?.yours).toBe(10);
+    expect(result?.hot.at(0)?.trakt).toBeCloseTo(6.69);
+    expect(result?.hot.at(0)?.diff).toBeCloseTo(3.31);
+  });
+
+  it('should keep the Trakt score unrounded so it is only rounded on display', () => {
+    const result = deriveYirHotTakes({
+      shows: [rated('a', 10, 0.765)],
+      movies: [],
     });
+
+    expect(result?.hot.at(0)?.trakt).toBeCloseTo(7.65);
+    expect(result?.hot.at(0)?.diff).toBeCloseTo(2.35);
   });
 
   it('should average the gap across every comparable title', () => {
@@ -33,7 +41,16 @@ describe('util: deriveYirHotTakes', () => {
       movies: [rated('c', 9, undefined)],
     });
 
-    expect(result?.averageDiff).toBe(0);
+    expect(result?.averageDiff).toBeCloseTo(0);
+  });
+
+  it('should skip gaps too small to show on the star scale', () => {
+    const result = deriveYirHotTakes({
+      shows: [rated('a', 8, 0.796)],
+      movies: [],
+    });
+
+    expect(result).toBeNull();
   });
 
   it('should return null when nothing beats the Trakt score', () => {
