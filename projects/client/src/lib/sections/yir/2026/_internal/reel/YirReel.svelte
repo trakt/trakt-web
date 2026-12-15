@@ -626,8 +626,11 @@
     inset: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
-    scroll-snap-type: y proximity;
     outline: none;
+
+    @include for-mouse {
+      scroll-snap-type: y proximity;
+    }
   }
 
   .yir-reel-stops {
