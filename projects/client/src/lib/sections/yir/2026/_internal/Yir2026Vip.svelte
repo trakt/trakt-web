@@ -1,18 +1,15 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
-  import { useUser } from "$lib/features/auth/stores/useUser";
   import { useWebviewSession } from "$lib/features/webview/useWebviewSession";
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import NavbarStateSetter from "$lib/sections/navbar/NavbarStateSetter.svelte";
   import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
-  import { IS_DEV } from "$lib/utils/env";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
   import { tick } from "svelte";
   import ReviewPageShell from "../../_internal/ReviewPageShell.svelte";
   import YirHeader from "../../_internal/YirHeader.svelte";
   import YirUpgradeSection from "../../_internal/YirUpgradeSection.svelte";
-  import { parsePersonaPreview } from "./parsePersonaPreview";
   import YirPersonaTheme from "./persona/YirPersonaTheme.svelte";
   import { yirBeats } from "./persona/yirBeats";
   import YirReel from "./reel/YirReel.svelte";
@@ -23,7 +20,6 @@
   import Yir2026VisitorUpsell from "./Yir2026VisitorUpsell.svelte";
   import type { Yir2026VipProps } from "./Yir2026VipProps";
   import YirPersonaPreparing from "./YirPersonaPreparing.svelte";
-  import YirPersonaToggles from "./YirPersonaToggles.svelte";
   import { setYirVoice } from "./voice/setYirVoice";
 
   const {
@@ -47,23 +43,12 @@
     },
   });
 
-  const { user } = useUser();
-
   const {
     persona,
     isYearOpen,
     isLoading: isPersonaLoading,
     preparing,
-  } = useYirPersona(
-    fromRune(() => ({
-      slug,
-      year,
-      preview:
-        $user?.isDirector || IS_DEV
-          ? parsePersonaPreview(page.url.searchParams)
-          : undefined,
-    })),
-  );
+  } = useYirPersona(fromRune(() => ({ slug, year })));
 
   const { isSeen, markSeen } = $derived(useReelSeen(year));
 
@@ -155,13 +140,7 @@
       </div>
 
       {#if isReelOpen}
-        <YirReel result={$persona} {detail} {name} {year} onclose={closeReel}>
-          {#snippet overlay()}
-            {@render toggles(true)}
-          {/snippet}
-        </YirReel>
-      {:else}
-        {@render toggles(false)}
+        <YirReel result={$persona} {detail} {name} {year} onclose={closeReel} />
       {/if}
     </YirPersonaTheme>
   {:else if $preparing && !isYearSoFarShown}
@@ -176,22 +155,12 @@
         />
       </ReviewPageShell>
     </YirPersonaTheme>
-    {@render toggles(false)}
   {:else if !$isPersonaLoading}
     {@render fallback()}
-    {@render toggles(false)}
   {/if}
 {:else}
   {@render fallback()}
 {/if}
-
-{#snippet toggles(isRaised: boolean)}
-  <YirPersonaToggles
-    persona={$persona?.persona}
-    runnerUp={$persona?.runnerUp}
-    {isRaised}
-  />
-{/snippet}
 
 <style>
   .yir-2026-page.is-covered {

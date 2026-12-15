@@ -1,25 +1,18 @@
 <script lang="ts">
   import type { YirShareOwner } from "./_internal/share/YirShareOwner";
-  import { page } from "$app/state";
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
   import { useTrack } from "$lib/features/analytics/useTrack.ts";
-  import { useUser } from "$lib/features/auth/stores/useUser";
   import { useWebviewSession } from "$lib/features/webview/useWebviewSession";
   import type { UserProfile } from "$lib/requests/models/UserProfile";
   import type { YirDetail } from "$lib/requests/models/YirDetail";
-  import RenderFor from "$lib/guards/RenderFor.svelte";
   import NavbarStateSetter from "$lib/sections/navbar/NavbarStateSetter.svelte";
-  import { IS_DEV } from "$lib/utils/env";
   import { toDisplayableName } from "$lib/utils/profile/toDisplayableName";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
   import type { Snippet } from "svelte";
   import { useFreeYearReview } from "./_internal/free/useFreeYearReview";
   import YirFree from "./_internal/free/YirFree.svelte";
   import { isYirOpen } from "./_internal/isYirOpen";
-  import { parsePersonaPreview } from "./_internal/parsePersonaPreview";
-  import { parseTierPreview } from "./_internal/parseTierPreview";
   import Yir2026Vip from "./_internal/Yir2026Vip.svelte";
-  import YirPersonaToggles from "./_internal/YirPersonaToggles.svelte";
 
   const {
     detail,
@@ -44,8 +37,6 @@
     slurm?: string;
   } = $props();
 
-  const { user } = useUser();
-
   const name = $derived(profile?.name.first || profile?.username || slug);
   const privateName = $derived.by(() => {
     if (isOwner) return undefined;
@@ -57,13 +48,10 @@
     return { slug: profile.slug, isPrivate: profile.private, slurm };
   });
 
-  const canPreview = $derived(Boolean($user?.isDirector) || IS_DEV);
-  const isOpen = $derived(canPreview || isYirOpen(new Date()));
-
-  const isFreePreview = $derived(
-    canPreview && parseTierPreview(page.url.searchParams),
+  const isOpen = $derived(
+    Boolean($user?.isDirector) || IS_DEV || isYirOpen(new Date()),
   );
-  const isFree = $derived(isFreePreview || (isTierKnown && !canBeVip));
+  const isFree = $derived(isTierKnown && !canBeVip);
 
   const { review: freeReview } = useFreeYearReview(
     fromRune(() => ({
@@ -76,15 +64,7 @@
   const { track } = useTrack(AnalyticsEvent.YearReviewView);
   let lastTrackedView: string | undefined;
 
-  const isPreview = $derived(
-    canPreview &&
-      (isFreePreview ||
-        parsePersonaPreview(page.url.searchParams) !== undefined),
-  );
-
   const trackView = (tier: "free" | "vip") => {
-    if (isPreview) return;
-
     const view = `${slug}/${year}`;
     if (lastTrackedView === view) return;
 
@@ -124,8 +104,5 @@
       {profile}
       {slurm}
     />
-    <RenderFor audience="director">
-      <YirPersonaToggles persona={null} runnerUp={null} />
-    </RenderFor>
   {/if}
 {/if}

@@ -1,5 +1,4 @@
 <script lang="ts">
-  import type { Snippet } from "svelte";
   import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
   import { getLocale } from "$lib/features/i18n";
   import * as m from "$lib/features/i18n/messages";
@@ -39,14 +38,12 @@
     name,
     year,
     onclose,
-    overlay,
   }: {
     result: YirPersonaResult;
     detail: YirDetail | null;
     name: string;
     year: number;
     onclose: () => void;
-    overlay?: Snippet;
   } = $props();
 
   const voice = getYirVoice();
@@ -307,7 +304,6 @@
     });
   };
 
-
   onMount(() => {
     readGeometry();
     measure();
@@ -551,7 +547,6 @@
       </aside>
     </div>
   </div>
-  {@render overlay?.()}
 </dialog>
 
 <style lang="scss">

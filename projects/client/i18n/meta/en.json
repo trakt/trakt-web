@@ -13875,47 +13875,6 @@
       "default": "Credits",
       "description": "Kicker above the people section of the 2026 Year in Review, styled like film end credits."
     },
-    "yir_2026_preview_title": {
-      "default": "Persona preview",
-      "description": "Toggle button of the persona preview panel. Shown in the internal persona preview panel on the 2026 Year in Review, used by staff to try out personas."
-    },
-    "yir_2026_preview_persona": {
-      "default": "Persona",
-      "description": "Label of the persona picker. Shown in the internal persona preview panel on the 2026 Year in Review, used by staff to try out personas."
-    },
-    "yir_2026_preview_real_data": {
-      "default": "Real data",
-      "description": "Persona picker option that shows the user's real persona instead of a mocked one. Shown in the internal persona preview panel on the 2026 Year in Review, used by staff to try out personas."
-    },
-    "yir_2026_preview_free": {
-      "default": "Free member",
-      "description": "Persona picker option that previews the free member version of the 2026 Year in Review. Shown in the internal persona preview panel, used by staff."
-    },
-    "yir_2026_preview_runner_up": {
-      "default": "Runner-up",
-      "description": "Label of the runner-up persona picker. Shown in the internal persona preview panel on the 2026 Year in Review, used by staff to try out personas."
-    },
-    "yir_2026_preview_runner_default": {
-      "default": "Default",
-      "description": "Option that keeps the runner-up from the data. Shown in the internal persona preview panel on the 2026 Year in Review, used by staff to try out personas."
-    },
-    "yir_2026_preview_runner_default_named": {
-      "default": "Default ({persona})",
-      "description": "Option that keeps the runner-up from the data, naming it. Shown in the internal persona preview panel on the 2026 Year in Review, used by staff to try out personas.",
-      "variables": {
-        "persona": {
-          "type": "string"
-        }
-      }
-    },
-    "yir_2026_preview_runner_none": {
-      "default": "None (no hybrid)",
-      "description": "Option that removes the runner-up so the persona is not a hybrid. Shown in the internal persona preview panel on the 2026 Year in Review, used by staff to try out personas."
-    },
-    "yir_2026_preview_play_reel": {
-      "default": "Play reel",
-      "description": "Button that plays the reel again. Shown in the internal persona preview panel on the 2026 Year in Review, used by staff to try out personas."
-    },
     "yir_2026_share_kicker": {
       "default": "Share",
       "description": "Short kicker label of the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link."
