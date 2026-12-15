@@ -19,6 +19,13 @@ describe('util: toSocialSubline', () => {
     });
   });
 
+  it('should say the title was shared when there is no activity', () => {
+    expect(toSocialSubline([])).toEqual({
+      lead: 'Shared with you',
+      rest: null,
+    });
+  });
+
   it('should drop the plays part when nobody has played it', () => {
     expect(toSocialSubline([entry(0)]).rest).toBeNull();
   });

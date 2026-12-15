@@ -7,13 +7,15 @@
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
   import UserAvatar from "$lib/sections/lists/components/UserAvatar.svelte";
   import { toDisplayableName } from "$lib/utils/profile/toDisplayableName";
+  import { useRecommendedBy } from "$lib/sections/summary/components/recommended-by/useRecommendedBy.ts";
+  import { toSocialDrawerRows } from "$lib/sections/summary/components/social/toSocialDrawerRows.ts";
   import SocialActivityLine from "$lib/sections/summary/components/social/SocialActivityLine.svelte";
   import { languageTag } from "$lib/features/i18n";
   import { toCompactTimeAgo } from "$lib/utils/formatting/date/toCompactTimeAgo.ts";
 
   /* Tablet only: the row's "when", and the quote beneath it. */
-  function toWhen(entry: MediaSocial) {
-    const date = entry.watched?.lastWatchedAt ?? entry.watchlisted?.listedAt;
+  function toWhen(entry: MediaSocial | Nil) {
+    const date = entry?.watched?.lastWatchedAt ?? entry?.watchlisted?.listedAt;
     if (!date) return null;
 
     return toCompactTimeAgo(new Date(), date, languageTag());
@@ -39,15 +41,21 @@
   /*
     Anyone you follow who is watching this right now leads the column: it is
     the one entry that changes while the page is open. They take the first
-    rows and are not repeated among the activity below.
+    rows and are not repeated among the activity below. Whoever shared the
+    title with you comes next, ahead of the feed's order, as in the drawer.
   */
-  const { entries: watching } = useFollowedWatching(fromRune(() => target));
+  const target$ = fromRune(() => target);
+  const { entries: watching } = useFollowedWatching(target$);
+  const { recommendedBy } = useRecommendedBy(target$);
 
   const liveRows = $derived(($watching ?? []).slice(0, limit));
   const liveSlugs = $derived(new Set(liveRows.map((entry) => entry.user.slug)));
+  const rows = $derived(
+    toSocialDrawerRows({ entries, recommendedBy: $recommendedBy }),
+  );
   const activityRows = $derived(
-    entries
-      .filter((entry) => !liveSlugs.has(entry.user.slug))
+    [...rows.shared, ...rows.rest]
+      .filter((row) => !liveSlugs.has(row.user.slug))
       .slice(0, Math.max(0, limit - liveRows.length)),
   );
 </script>
@@ -73,28 +81,31 @@
     </div>
   {/each}
 
-  {#each activityRows as entry (entry.key)}
+  {#each activityRows as row (row.key)}
+    {@const when = row.isShared ? null : toWhen(row.activity)}
     <div class="activity-row">
       <span class="activity-avatar">
-        <UserAvatar user={entry.user} />
+        <UserAvatar user={row.user} />
       </span>
 
       <span class="activity-info">
         <span class="activity-name-row">
           <span class="activity-name ellipsis">
-            <bdi>{toDisplayableName(entry.user)}</bdi>
+            <bdi>{toDisplayableName(row.user)}</bdi>
           </span>
-          {#if toWhen(entry)}
-            <span class="activity-when">{toWhen(entry)}</span>
+          {#if when}
+            <span class="activity-when">{when}</span>
           {/if}
         </span>
 
         <span class="activity-meta">
-          <SocialActivityLine {entry} />
+          <SocialActivityLine entry={row.activity} isShared={row.isShared} />
         </span>
 
-        {#if entry.watched?.comment}
-          <span class="activity-quote">{entry.watched.comment.comment}</span>
+        {#if row.activity?.watched?.comment}
+          <span class="activity-quote">
+            {row.activity.watched.comment.comment}
+          </span>
         {/if}
       </span>
     </div>

@@ -1,6 +1,6 @@
 import type { MediaSocial } from '$lib/requests/models/MediaSocial.ts';
 import type { RecommendedBy } from '$lib/requests/models/RecommendedBy.ts';
-import type { SocialDrawerRow } from '../models/SocialDrawerRow.ts';
+import type { SocialDrawerRow } from './models/SocialDrawerRow.ts';
 
 type ToSocialDrawerRowsProps = {
   entries: ReadonlyArray<MediaSocial>;

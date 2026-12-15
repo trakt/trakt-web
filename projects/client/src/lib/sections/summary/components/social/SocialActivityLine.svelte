@@ -1,5 +1,6 @@
 <script lang="ts">
   import BookmarkIcon from "$lib/components/icons/BookmarkIcon.svelte";
+  import ShareIcon from "$lib/components/icons/ShareIcon.svelte";
   import TrackIcon from "$lib/components/icons/TrackIcon.svelte";
   import { languageTag } from "$lib/features/i18n";
   import * as m from "$lib/features/i18n/messages.ts";
@@ -7,7 +8,7 @@
   import UserRating from "$lib/sections/components/UserRating.svelte";
   import { toHumanDuration } from "$lib/utils/formatting/date/toHumanDuration";
   import SocialActivityTag from "./_internal/SocialActivityTag.svelte";
-  import { mapToSocialActivityEntries } from "./_internal/mapToSocialActivityEntries.ts";
+  import { toSocialLineEntries } from "./_internal/toSocialLineEntries.ts";
 
   /*
     What a follow did with this title, every fact in one fixed order -
@@ -17,15 +18,21 @@
     so the two words never read as one.
 
     One line: a fact that does not fit drops off the end whole instead of
-    being cut mid-word. `detailed` is the drawer's room - time watched after
+    being cut mid-word. `isShared` opens the line with the share in place of
+    watched and watchlisted. `detailed` is the drawer's room - time watched after
     the plays, and the review as a link to it.
   */
   const {
     entry,
     detailed = false,
-  }: { entry: MediaSocial; detailed?: boolean } = $props();
+    isShared = false,
+  }: {
+    entry: MediaSocial | Nil;
+    detailed?: boolean;
+    isShared?: boolean;
+  } = $props();
 
-  const activities = $derived(mapToSocialActivityEntries(entry));
+  const activities = $derived(toSocialLineEntries({ entry, isShared }));
 </script>
 
 <span class="trakt-social-activity-line">
@@ -35,7 +42,12 @@
         <span class="activity-separator" aria-hidden="true">·</span>
       {/if}
 
-      {#if activity.type === "watch"}
+      {#if activity.type === "shared"}
+        <span class="activity-glyph is-outline" aria-hidden="true">
+          <ShareIcon />
+        </span>
+        <span class="activity-text ellipsis">{m.tag_text_shared()}</span>
+      {:else if activity.type === "watch"}
         <span class="activity-glyph" aria-hidden="true">
           <TrackIcon size="small" />
         </span>
@@ -128,7 +140,7 @@
       stroke over a fill of the same see-through colour doubles up at the
       edge - the bookmark grew a pale outline the drawer's opaque grey hid.
     */
-    :global(svg path) {
+    &:not(.is-outline) :global(svg path) {
       stroke: none;
     }
   }

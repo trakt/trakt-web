@@ -1,5 +1,6 @@
 <script lang="ts">
   import BookmarkIcon from "$lib/components/icons/BookmarkIcon.svelte";
+  import ShareIcon from "$lib/components/icons/ShareIcon.svelte";
   import LiveDot from "$lib/components/live-dot/LiveDot.svelte";
   import Link from "$lib/components/link/Link.svelte";
   import { languageTag } from "$lib/features/i18n";
@@ -9,6 +10,8 @@
   import type { MediaSocialQueryTarget } from "$lib/requests/queries/media/mediaSocialQuery.ts";
   import UserRating from "$lib/sections/components/UserRating.svelte";
   import UserAvatar from "$lib/sections/lists/components/UserAvatar.svelte";
+  import { useRecommendedBy } from "$lib/sections/summary/components/recommended-by/useRecommendedBy.ts";
+  import { toSocialDrawerRows } from "$lib/sections/summary/components/social/toSocialDrawerRows.ts";
   import { toSocialSubline } from "$lib/sections/summary/components/social/toSocialSubline.ts";
   import { useFollowedWatching } from "$lib/sections/watching-now/useFollowedWatching.ts";
   import { toCompactTimeAgo } from "$lib/utils/formatting/date/toCompactTimeAgo.ts";
@@ -40,15 +43,20 @@
     more: MoreLink;
   } = $props();
 
-  const { entries: watching } = useFollowedWatching(
-    fromRune(() => target),
+  const target$ = fromRune(() => target);
+  const { entries: watching } = useFollowedWatching(target$);
+  const { recommendedBy } = useRecommendedBy(target$);
+
+  const rows = $derived(
+    toSocialDrawerRows({ entries, recommendedBy: $recommendedBy }),
   );
 
   type Card = {
     key: string;
     user: MediaSocial["user"] | WatchingNowEntry["user"];
-    entry: MediaSocial | undefined;
+    entry: MediaSocial | Nil;
     isLive: boolean;
+    isShared: boolean;
   };
 
   const liveSlugs = $derived(
@@ -56,7 +64,8 @@
   );
 
   const cards = $derived.by<ReadonlyArray<Card>>(() => {
-    const known = new Set(entries.map((entry) => entry.user.slug));
+    const people = [...rows.shared, ...rows.rest];
+    const known = new Set(people.map((row) => row.user.slug));
     const liveOnly = ($watching ?? [])
       .filter((entry) => !known.has(entry.user.slug))
       .map((entry) => ({
@@ -64,12 +73,14 @@
         user: entry.user,
         entry: undefined,
         isLive: true,
+        isShared: false,
       }));
-    const active = entries.map((entry) => ({
-      key: entry.key,
-      user: entry.user,
-      entry,
-      isLive: liveSlugs.has(entry.user.slug),
+    const active = people.map((row) => ({
+      key: row.key,
+      user: row.user,
+      entry: row.activity,
+      isLive: liveSlugs.has(row.user.slug),
+      isShared: row.isShared,
     }));
 
     return [...liveOnly, ...active].sort(
@@ -104,7 +115,7 @@
   );
   const activitiesLine = $derived(toSocialSubline(entries));
 
-  function toWhen(entry: MediaSocial | undefined) {
+  function toWhen(entry: MediaSocial | Nil) {
     const date =
       entry?.watched?.lastWatchedAt ?? entry?.watchlisted?.listedAt;
     if (!date) return null;
@@ -153,9 +164,9 @@
   <ul class="social-scroller">
     {#each shown as card (card.key)}
       {@const rating = card.entry?.watched?.rating?.rating}
-      {@const isWatchlistedOnly =
+      {@const isWatchlistedOnly = !card.isShared &&
         card.entry?.watchlisted != null && card.entry.watched == null}
-      {@const when = toWhen(card.entry)}
+      {@const when = card.isShared ? null : toWhen(card.entry)}
       <li class="social-card" class:is-live={card.isLive}>
         <span class="social-card-avatar">
           <UserAvatar user={card.user} />
@@ -174,11 +185,16 @@
           <span class="social-card-rating">
             <UserRating {rating} />
           </span>
-        {:else}
+        {:else if !card.isShared}
           <span class="social-card-unrated">{m.text_social_not_rated()}</span>
         {/if}
 
-        {#if card.entry?.watched}
+        {#if card.isShared}
+          <span class="social-card-shared">
+            <ShareIcon />
+            {m.tag_text_shared()}
+          </span>
+        {:else if card.entry?.watched}
           <span class="social-card-plays">
             {toPlays(card.entry.watched.plays)}
           </span>
@@ -389,6 +405,7 @@
 
   .social-card-unrated,
   .social-card-watchlisted,
+  .social-card-shared,
   .social-card-plays,
   .social-card-when,
   .social-card-live {
@@ -403,7 +420,8 @@
     color: var(--color-text-quiet);
   }
 
-  .social-card-watchlisted {
+  .social-card-watchlisted,
+  .social-card-shared {
     display: inline-flex;
     align-items: center;
     justify-content: center;

@@ -11806,6 +11806,10 @@
       "default": "Watchlisted",
       "description": "Text for the tag that indicates if a movie or show is watchlisted. This should be as short and concise as possible."
     },
+    "tag_text_shared": {
+      "default": "Shared",
+      "description": "Text beside a share icon on a friend's line, shown when that friend shared this movie or show with you. Verb, past tense: they shared it. This should be as short and concise as possible."
+    },
     "tag_text_reviewed": {
       "default": "Reviewed",
       "description": "Text for the tag that indicates if a movie, show, or episode is reviewed. This should be as short and concise as possible."

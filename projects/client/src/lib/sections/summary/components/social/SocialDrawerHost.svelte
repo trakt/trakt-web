@@ -12,7 +12,7 @@
   import { useRecommendedBy } from "../recommended-by/useRecommendedBy.ts";
   import SharerOverflowRow from "./_internal/SharerOverflowRow.svelte";
   import SocialActivityRow from "./_internal/SocialActivityRow.svelte";
-  import { toSocialDrawerRows } from "./_internal/toSocialDrawerRows.ts";
+  import { toSocialDrawerRows } from "./toSocialDrawerRows.ts";
   import SummaryHeaderSubline from "../header-kit/SummaryHeaderSubline.svelte";
   import { toSocialSubline } from "./toSocialSubline.ts";
 

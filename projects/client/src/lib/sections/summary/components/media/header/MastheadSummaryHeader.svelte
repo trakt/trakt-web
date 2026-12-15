@@ -18,7 +18,7 @@
   import { useWatchCount } from "$lib/stores/useWatchCount";
   import { toTranslatedStatus } from "$lib/utils/formatting/string/toTranslatedStatus";
   import { onMount, untrack } from "svelte";
-  import { of } from "rxjs";
+  import { of, switchMap } from "rxjs";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
   import SummaryPosterTags from "../../_internal/SummaryPosterTags.svelte";
   import { getDisplayableRatings } from "$lib/components/summary/_internal/getDisplayableRatings.ts";
@@ -30,6 +30,7 @@
   import { toRecapStanding } from "../../header-kit/toRecapStanding.ts";
   import { useIsStarted } from "../../_internal/useIsStarted";
   import { useSocialActivities } from "../../_internal/useSocialActivities";
+  import { useRecommendedBy } from "../../recommended-by/useRecommendedBy.ts";
   import { useTrivia } from "../../trivia/useTrivia";
   import { summaryStageContext } from "$lib/sections/summary/_internal/summaryStageContext.ts";
   import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
@@ -310,8 +311,16 @@
   const { entries: socialEntries } = useSocialActivities(socialTarget$);
 
   const HEADER_SOCIAL_LIMIT = 3;
-  const headerSocialEntries = $derived(
-    $socialEntries.slice(0, HEADER_SOCIAL_LIMIT),
+
+  /* Someone sharing the title with you is social activity too, on its own. */
+  const recommendedBy = isAuthorized.pipe(
+    switchMap(($isAuthorized) =>
+      $isAuthorized ? useRecommendedBy(socialTarget$).recommendedBy : of(null)
+    ),
+  );
+  const hasSocial = $derived(
+    $isAuthorized &&
+      $socialEntries.length + ($recommendedBy?.users.length ?? 0) > 0,
   );
 
   /* Three overlapped avatars; the count beside them carries the total. */
@@ -881,7 +890,7 @@
         : []),
       ...(hasRecap ? [{ key: "recap", column: recapColumn }] : []),
       ...(isWatchInActions ? [] : [{ key: "watch", column: watchColumn }]),
-      ...($isAuthorized && headerSocialEntries.length > 0
+      ...(hasSocial
         ? [{ key: "social", column: socialColumn }]
         : []),
     ]}
@@ -908,7 +917,6 @@
       {/if}
     {/snippet}
 
-    {@const hasSocial = $isAuthorized && headerSocialEntries.length > 0}
     {@const tabletColumns = [
       ...(insights ? [sentimentColumn] : []),
       ...(hasRecap ? [progressColumnTablet] : []),
