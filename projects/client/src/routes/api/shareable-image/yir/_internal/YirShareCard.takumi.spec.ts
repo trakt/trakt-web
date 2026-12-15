@@ -1,6 +1,6 @@
 import type { ShareType } from '$lib/features/share/models/ShareType.ts';
 import { YirPersonaIdSchema } from '$lib/requests/models/YirPersonaId.ts';
-import { yirPersonaQuery } from '$lib/requests/queries/users/yirPersonaQuery.ts';
+import { dummyYirPersonaResult } from '$lib/requests/_internal/dummyYirPersonaResult.ts';
 import YirShareCard from '$lib/sections/yir/2026/YirShareCard.svelte';
 import { toYirShareData } from '$lib/sections/yir/2026/toYirShareData.ts';
 import { yirShareCardWidth } from '$lib/sections/yir/2026/yirShareCardWidth.ts';
@@ -34,21 +34,14 @@ function complaints(
     .filter((message) => !isPageOnlyProperty(message));
 }
 
-async function toCardHtml({
+function toCardHtml({
   persona,
   variant,
 }: {
   persona: (typeof YirPersonaIdSchema.options)[number];
   variant: ShareType;
 }) {
-  const state = await yirPersonaQuery({
-    slug: 'sean',
-    year: 2026,
-    preview: { persona },
-  }).execute();
-  const result = state?.persona;
-
-  if (!result) throw new Error(`No preview result for ${persona}`);
+  const result = dummyYirPersonaResult({ persona });
 
   const { container } = render(YirShareCard, {
     props: { data: toYirShareData({ result, user, year: 2026 }), variant },
