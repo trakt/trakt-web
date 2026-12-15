@@ -12,6 +12,10 @@
   import { flipRotation } from "./flipRotation";
   import { monthIndexFor } from "./monthIndexFor";
   import { sceneProgress } from "./sceneProgress";
+  import { reelStops } from "./reelStops";
+  import { nextReelStop } from "./nextReelStop";
+  import { time } from "$lib/utils/timing/time";
+  import { shortcut, type ShortcutTrigger } from "@svelte-put/shortcut";
   import { warmImages } from "./warmImages";
   import { reelPosters } from "./reelPosters";
   import { reelTopTitle } from "./reelTopTitle";
@@ -180,6 +184,10 @@
 
   let geometry: Geometry = { viewport: 0, scrollable: 1, scenes: [] };
 
+  const PENDING_STOP = time.seconds(1);
+  let stops = $state<ReadonlyArray<number>>([]);
+  let pendingStop: { top: number; at: number } | null = null;
+
   const readGeometry = () => {
     if (!scroller) return;
 
@@ -191,7 +199,43 @@
         height: element.offsetHeight,
       })),
     };
+
+    stops = reelStops({
+      scenes: geometry.scenes.map((scene, index) => ({
+        id: scenes.at(index) ?? "",
+        ...scene,
+      })),
+      viewport: geometry.viewport,
+      scrollable: geometry.scrollable,
+      monthCount: result.monthly.length,
+      isReduced: reduced,
+    });
   };
+
+  const pageTo =
+    (isForward: boolean, isSpace = false) =>
+    ({ originalEvent }: { originalEvent: KeyboardEvent }) => {
+      if (!scroller) return;
+      if (isSpace && originalEvent.target !== scroller) return;
+
+      const from =
+        pendingStop && performance.now() - pendingStop.at < PENDING_STOP
+          ? pendingStop.top
+          : scroller.scrollTop;
+      const next = nextReelStop({ stops, from, isForward });
+      if (next === null) return;
+
+      originalEvent.preventDefault();
+      pendingStop = { top: next, at: performance.now() };
+      scroller.scrollTo({ top: next, behavior: reduced ? "auto" : "smooth" });
+    };
+
+  const pageTriggers: ShortcutTrigger[] = [
+    { key: "PageDown", modifier: false, callback: pageTo(true) },
+    { key: "PageUp", modifier: false, callback: pageTo(false) },
+    { key: " ", modifier: false, callback: pageTo(true, true) },
+    { key: " ", modifier: "shift", callback: pageTo(false, true) },
+  ];
 
   const readTargets = () => {
     if (!scroller) return;
@@ -282,6 +326,7 @@
   bind:this={dialog}
   class="trakt-yir-reel"
   aria-label={m.yir_2026_replay()}
+  use:shortcut={{ trigger: pageTriggers }}
   oncancel={(event) => {
     event.preventDefault();
     onclose();
@@ -306,6 +351,11 @@
     {onscroll}
     tabindex="-1"
   >
+    <div class="yir-reel-stops" aria-hidden="true">
+      {#each stops as stop (stop)}
+        <span class="yir-reel-stop" style:--stop="{stop}px"></span>
+      {/each}
+    </div>
     <div class="yir-reel-stage">
       <div class="yir-reel-scenes">
         <section
@@ -576,7 +626,24 @@
     inset: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
+    scroll-snap-type: y proximity;
     outline: none;
+  }
+
+  .yir-reel-stops {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 0;
+    pointer-events: none;
+  }
+
+  .yir-reel-stop {
+    position: absolute;
+    inset-inline: 0;
+    top: var(--stop);
+    height: 0;
+    scroll-snap-align: start;
   }
 
   .yir-reel-stage {
@@ -642,6 +709,10 @@
       opacity: 1;
     }
     transform: translateY(calc((1 - min(1, var(--p) * 2)) * var(--ni-32)));
+
+    .is-monthly > & {
+      transform: none;
+    }
 
     @include split-stage {
       align-items: flex-start;
