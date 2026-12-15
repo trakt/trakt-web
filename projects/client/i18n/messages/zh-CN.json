@@ -2210,7 +2210,7 @@
   "text_cleanup_reason_taste": "不合平时口味",
   "text_cleanup_reason_trakt_rating": "Trakt 评分 {rating}",
   "text_clear_data_failed": "某些项目无法清除。请重试。",
-  "text_clear_source_custom_library": "自定义媒体库",
+  "text_clear_source_custom_library": "自定义媒体",
   "text_clear_source_history": "历史",
   "text_clear_source_ratings": "评分",
   "text_clear_source_watchlist": "待看列表",
