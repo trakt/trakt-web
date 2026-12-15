@@ -3,6 +3,9 @@ import { take } from 'rxjs';
 import { AnalyticsEvent } from '$lib/features/analytics/events/AnalyticsEvent.ts';
 import { useTrack } from '$lib/features/analytics/useTrack.ts';
 import { useUser } from '$lib/features/auth/stores/useUser.ts';
+import { Experiment } from '$lib/features/experiment/models/Experiment.ts';
+import type { ExperimentAnalyticsData } from '$lib/features/experiment/models/ExperimentAnalyticsData.ts';
+import { useExperiment } from '$lib/features/experiment/useExperiment.ts';
 import type { ShareApp } from './models/ShareApp.ts';
 import type { DrilldownSource } from '$lib/sections/lists/components/models/DrilldownSource.ts';
 import { copyToClipboard } from '$lib/utils/clipboard/copyToClipboard.ts';
@@ -41,6 +44,7 @@ const IgnoredShareErrors: ReadonlySet<string> = new Set([
 export function useShare(source: DrilldownSource) {
   const { track } = useTrack(AnalyticsEvent.Share);
   const { user } = useUser();
+  const { analytics } = useExperiment(Experiment.ShareIcon);
 
   // navigator.share needs the tap's transient activation, so the code is read
   // synchronously from the already-loaded settings instead of awaited.
@@ -51,6 +55,22 @@ export function useShare(source: DrilldownSource) {
     });
     return shareCode;
   };
+
+  const currentExperimentData = () => {
+    let data: ExperimentAnalyticsData = {};
+    analytics.pipe(take(1)).subscribe(($analytics) => {
+      data = $analytics;
+    });
+    return data;
+  };
+
+  const trackShare = (method?: ShareApp | 'copy-link') =>
+    track({
+      source: source.id,
+      type: source.type,
+      ...(method ? { method } : {}),
+      ...currentExperimentData(),
+    });
 
   const toLink = (url: string) =>
     toShareUrl({ url, shareCode: currentShareCode() });
@@ -70,7 +90,7 @@ export function useShare(source: DrilldownSource) {
 
     try {
       await navigator.share(shareData);
-      track({ source: source.id, type: source.type });
+      trackShare();
     } catch (error) {
       if (error instanceof Error && IgnoredShareErrors.has(error.name)) {
         return;
@@ -90,12 +110,12 @@ export function useShare(source: DrilldownSource) {
       '_blank',
       'noopener',
     );
-    track({ source: source.id, type: source.type, method: app });
+    trackShare(app);
   };
 
   const copyLink = async (url: string) => {
     await copyToClipboard(toLink(url));
-    track({ source: source.id, type: source.type, method: 'copy-link' });
+    trackShare('copy-link');
   };
 
   return {

@@ -3,7 +3,7 @@
   import DropdownGroup from "$lib/components/dropdown/DropdownGroup.svelte";
   import DropdownItem from "$lib/components/dropdown/DropdownItem.svelte";
   import LinkIcon from "$lib/components/icons/LinkIcon.svelte";
-  import ShareIcon from "$lib/components/icons/ShareIcon.svelte";
+  import ShareIconExperiment from "$lib/features/experiment/ShareIconExperiment.svelte";
   import TelegramIcon from "$lib/components/icons/TelegramIcon.svelte";
   import WhatsAppIcon from "$lib/components/icons/WhatsAppIcon.svelte";
   import { useShare } from "$lib/components/buttons/share/useShare";
@@ -87,7 +87,7 @@
       <DropdownItem onclick={shareVia}>
         {m.button_text_share_via()}
         {#snippet icon()}
-          <ShareIcon />
+          <ShareIconExperiment />
         {/snippet}
       </DropdownItem>
     {/if}

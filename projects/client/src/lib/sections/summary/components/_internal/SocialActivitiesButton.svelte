@@ -1,7 +1,7 @@
 <script lang="ts">
   import AvatarPill from "$lib/components/avatar-pill/AvatarPill.svelte";
   import AvatarPillSkeleton from "$lib/components/avatar-pill/AvatarPillSkeleton.svelte";
-  import ShareIcon from "$lib/components/icons/ShareIcon.svelte";
+  import ShareIconExperiment from "$lib/features/experiment/ShareIconExperiment.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
   import type { MediaSocialQueryTarget } from "$lib/requests/queries/media/mediaSocialQuery.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
@@ -74,7 +74,7 @@
 </script>
 
 {#snippet sharedBadge()}
-  <ShareIcon />
+  <ShareIconExperiment />
 {/snippet}
 
 <div class="trakt-social-activities-button-link-wrapper">

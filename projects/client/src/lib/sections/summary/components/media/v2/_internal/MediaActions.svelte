@@ -35,6 +35,6 @@
   <BookmarkAction {media} />
   <TrailerButton slug={media.slug} trailer={media.trailer} style="action" />
   <RenderFor audience="all" device={["mobile", "tablet-sm"]}>
-    <MediaShareButton {title} {media} />
+    <MediaShareButton {title} {media} iconSize="small" />
   </RenderFor>
 </SummaryActionsBar>
