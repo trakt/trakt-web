@@ -7,12 +7,14 @@
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import { markNudgeSeenRequest } from "$lib/requests/vip/markNudgeSeenRequest.ts";
   import { toGroupedNumber } from "$lib/utils/formatting/number/toGroupedNumber.ts";
-  import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
   import type { Action } from "svelte/action";
   import BannerContainer from "../_internal/BannerContainer.svelte";
   import BannerCta from "../_internal/BannerCta.svelte";
   import { toNudgeCopy } from "./_internal/toNudgeCopy.ts";
   import { useNudgeCard } from "./_internal/useNudgeCard.ts";
+  import { useVipHref } from "$lib/features/upsell/useVipHref";
+
+  const vipHref = useVipHref();
 
   const { card, hide } = useNudgeCard();
   const { trackClick, trackImpression } = useVipUpsell(() => "home-nudge");
@@ -81,7 +83,7 @@
 
       <div class="nudge-cta">
         <BannerCta
-          href={UrlBuilder.vip("home-nudge")}
+          href={vipHref("home-nudge")}
           label={m.vip_nudge_action()}
           onclick={trackClick}
         >

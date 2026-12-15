@@ -12,13 +12,15 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import { formatLocalDate } from "$lib/utils/date/formatLocalDate.ts";
   import { toHumanDay } from "$lib/utils/formatting/date/toHumanDay.ts";
-  import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
   import EmailSettings from "./_internal/EmailSettings.svelte";
   import PasskeyRow from "./_internal/PasskeyRow.svelte";
   import SettingInputDrawer from "./_internal/SettingInputDrawer.svelte";
   import SettingsGroupCard from "./_internal/SettingsGroupCard.svelte";
   import SettingsGroupRow from "./_internal/SettingsGroupRow.svelte";
   import { useSettings } from "./_internal/useSettings.ts";
+  import { useVipHref } from "$lib/features/upsell/useVipHref";
+
+  const vipHref = useVipHref();
 
   const { profile, email, isSavingSettings } = useSettings();
 
@@ -190,7 +192,7 @@
 
     <SettingsGroupRow
       title={m.button_text_manage_subscription()}
-      href={UrlBuilder.vip("account-settings")}
+      href={vipHref("account-settings")}
       variant="link"
     >
       {#snippet icon()}<StarIcon fill="none" />{/snippet}

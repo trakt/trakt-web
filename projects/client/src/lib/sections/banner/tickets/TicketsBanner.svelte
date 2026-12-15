@@ -9,9 +9,11 @@
   import type { PromotionOffer } from "$lib/requests/models/PromotionOffer";
   import { toHumanCurrency } from "$lib/utils/formatting/currency/toHumanCurrency";
   import { toHumanPlanTerm } from "$lib/utils/formatting/date/toHumanPlanTerm";
-  import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import BannerCta from "../_internal/BannerCta.svelte";
   import DismissButton from "../_internal/DismissButton.svelte";
+  import { useVipHref } from "$lib/features/upsell/useVipHref";
+
+  const vipHref = useVipHref();
 
   const { onDismiss, offer }: { onDismiss: () => void; offer: PromotionOffer } =
     $props();
@@ -70,7 +72,7 @@
 
   <div class="tickets-offer" use:trackImpression>
     <BannerCta
-      href={UrlBuilder.vip(upsellSource, offer.plan.duration)}
+      href={vipHref(upsellSource, offer.plan.duration)}
       label={m.button_text_promotion_claim()}
       onclick={trackClick}
     >

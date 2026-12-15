@@ -10,6 +10,9 @@
   import { useAllPersonalLists } from "$lib/stores/useAllPersonalLists";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
   import SaveListDrawer from "./SaveListDrawer.svelte";
+  import { useVipHref } from "$lib/features/upsell/useVipHref";
+
+  const vipHref = useVipHref();
 
   const { user } = useUser();
   const { lists, isLoading } = useAllPersonalLists();
@@ -47,7 +50,7 @@
 
     {#if isAtLimit}
       <DropdownItem
-        href={UrlBuilder.vip("lists")}
+        href={vipHref("lists")}
         label={m.link_label_get_vip()}
         onclick={trackClick}
       >

@@ -1,7 +1,9 @@
 <script lang="ts">
   import Link from "$lib/components/link/Link.svelte";
   import { useVipUpsell } from "$lib/features/upsell/useVipUpsell";
-  import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
+  import { useVipHref } from "$lib/features/upsell/useVipHref";
+
+  const vipHref = useVipHref();
 
   const { trackClick } = useVipUpsell(() => "footer");
 </script>
@@ -10,7 +12,7 @@
   <Link
     color="inherit"
     underline="none"
-    href={UrlBuilder.vip("footer")}
+    href={vipHref("footer")}
     onclick={trackClick}
   >
     <span class="bold">VIP</span>

@@ -5,12 +5,15 @@
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import FooterVipLink from "./FooterVipLink.svelte";
+  import { useVipHref } from "$lib/features/upsell/useVipHref";
+
+  const vipHref = useVipHref();
 
   const { user } = useUser();
 </script>
 
 {#snippet vipLink()}
-  <Link color="inherit" underline="none" href={UrlBuilder.vip("footer-link")}>
+  <Link color="inherit" underline="none" href={vipHref("footer-link")}>
     <span class="bold">VIP</span>
   </Link>
 {/snippet}

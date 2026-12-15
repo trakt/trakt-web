@@ -2,9 +2,11 @@
   import VipUpsellBadge from "$lib/components/badge/VipUpsellBadge.svelte";
   import Link from "$lib/components/link/Link.svelte";
   import * as m from "$lib/features/i18n/messages";
-  import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import type { UpsellCtaProps } from "./UpsellCtaProps.ts";
   import { useVipUpsell } from "./useVipUpsell";
+  import { useVipHref } from "$lib/features/upsell/useVipHref";
+
+  const vipHref = useVipHref();
 
   const {
     source,
@@ -24,7 +26,7 @@
   use:trackImpression
 >
   <Link
-    href={UrlBuilder.vip(source)}
+    href={vipHref(source)}
     label={m.link_label_get_vip()}
     color="inherit"
     onclick={trackClick}

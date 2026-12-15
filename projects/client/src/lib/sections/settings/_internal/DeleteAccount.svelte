@@ -15,12 +15,14 @@
   import { useQuery } from "$lib/features/query/useQuery.ts";
   import { deleteAccountRequest } from "$lib/requests/queries/users/deleteAccountRequest.ts";
   import { vipSubscriptionQuery } from "$lib/requests/vip/vipSubscriptionQuery.ts";
-  import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
   import { map } from "rxjs";
   import { slide } from "svelte/transition";
   import { useExportGate } from "./export-gate/useExportGate.ts";
   import SettingsGroupCard from "./SettingsGroupCard.svelte";
   import SettingsGroupRow from "./SettingsGroupRow.svelte";
+  import { useVipHref } from "$lib/features/upsell/useVipHref";
+
+  const vipHref = useVipHref();
 
   const { confirm } = useConfirm();
   const exportGate = useExportGate();
@@ -108,7 +110,7 @@
       <p class="vip-notice-text">
         <MessageWithLink
           message={m.notice_delete_account_vip()}
-          href={UrlBuilder.vip("delete-account")}
+          href={vipHref("delete-account")}
           target="_self"
           color="inherit"
         />
@@ -127,8 +129,10 @@
       label={m.button_label_delete_account()}
       color="red"
       size="small"
-      disabled={isDeleting || $clearInProgress ||
-        $vipSubscription === undefined || hasActiveVip}
+      disabled={isDeleting ||
+        $clearInProgress ||
+        $vipSubscription === undefined ||
+        hasActiveVip}
       icon={isDeleting ? loadingIcon : undefined}
       onclick={startDeletion}
     >
