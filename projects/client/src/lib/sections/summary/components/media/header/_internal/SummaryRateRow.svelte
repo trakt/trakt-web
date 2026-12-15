@@ -2,7 +2,8 @@
   import MediaReactionsBadge from "$lib/features/media-reactions/MediaReactionsBadge.svelte";
   import type { MediaEntry } from "$lib/requests/models/MediaEntry.ts";
   import type { MediaType } from "$lib/requests/models/MediaType.ts";
-  import RatingBadge from "../../../rating/RatingBadge.svelte";
+  import FavoriteAction from "$lib/sections/media-actions/favorite/FavoriteAction.svelte";
+  import RateNow from "../../../rating/RateNow.svelte";
 
   /*
     How you felt, what you scored it and whether you love it, as one row of
@@ -26,7 +27,17 @@
     slug={target.media.slug}
     id={target.media.id}
   />
-  <RatingBadge {target} favorite look="row" />
+  <div class="rate-row-stars">
+    <RateNow {...target} variant="allow" showFavorite={false} />
+  </div>
+  <div class="rate-row-heart">
+    <FavoriteAction
+      style="action"
+      title={target.media.title}
+      type={target.type}
+      id={target.media.id}
+    />
+  </div>
 </div>
 
 <style lang="scss">
@@ -50,21 +61,14 @@
 
     animation: rate-row-in 200ms ease-out both;
 
-    /* The groups' own wrappers: the rating cluster is flattened so the
-       answers are siblings and each can carry a hairline before it. */
-    :global(.trakt-rating-badge-cluster),
-    :global(.trakt-rating-badge-cluster > trakt-render-for) {
-      display: contents;
-    }
-
     /*
       Every answer grows by the same amount from its own width and centres
       in what it got, so the air between any two answers is equal however
       wide each one is, and a hairline on a cell's edge sits exactly midway.
     */
     :global(.trakt-reactions-popover-trigger),
-    :global(.trakt-popover-trigger),
-    :global(.trakt-favorite-action) {
+    .rate-row-stars,
+    .rate-row-heart {
       position: relative;
       flex: 1 1 auto;
       display: flex;
@@ -72,14 +76,35 @@
       justify-content: center;
     }
 
-    :global(.trakt-popover-trigger)::before,
-    :global(.trakt-favorite-action)::before {
+    .rate-row-stars::before,
+    .rate-row-heart::before {
       content: "";
       position: absolute;
       inset-block: calc(50% - var(--ni-12));
       inset-inline-start: 0;
       width: var(--ni-1);
       background: color-mix(in srgb, var(--color-foreground) 12%, transparent);
+    }
+
+    /*
+      Each control brings its own air: the stars none, the heart more than
+      most. Evened out, so the gaps the eye sees are the gaps the row gives.
+    */
+    .rate-row-heart :global(.trakt-favorite-action) {
+      margin-inline: calc(-1 * var(--ni-3));
+    }
+
+    .rate-row-stars {
+      padding-inline: var(--ni-6);
+
+      :global(.rating-stars-row) {
+        gap: var(--ni-6);
+      }
+
+      :global(.star-item svg) {
+        width: var(--ni-20);
+        height: var(--ni-20);
+      }
     }
 
     &[data-placement="floating"] {
