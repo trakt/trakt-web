@@ -26,22 +26,15 @@ function getVisibleBounds(node: HTMLElement): Bounds {
   const rect = node.getBoundingClientRect();
   const style = getComputedStyle(node);
 
-  if (style.direction === 'rtl') {
-    return {
-      left: rect.left,
-      right: rect.right - (parseFloat(style.paddingRight) || 0),
-    };
-  }
-
   return {
     left: rect.left + (parseFloat(style.paddingLeft) || 0),
-    right: rect.right,
+    right: rect.right - (parseFloat(style.paddingRight) || 0),
   };
 }
 
 /**
  * Indices of the first and last children that sit fully inside the node's
- * viewport, past its inline-start gutter, or `undefined` when none do.
+ * viewport, between its gutters, or `undefined` when none do.
  */
 function getVisibleRange(node: HTMLElement): VisibleRange | undefined {
   const container = getVisibleBounds(node);
