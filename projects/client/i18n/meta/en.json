@@ -15283,8 +15283,8 @@
       "default": "Make a mixtape",
       "description": "Accessible name of the Mixtape pill in the Discover header that opens the Mixtape page. Mixtape is a feature name: keep it as Mixtape, or use the common local spelling (e.g. ミックステープ), and use the same form in every Mixtape string."
     },
-    "button_text_start_mixtape_with_this": {
-      "default": "Start a mixtape with this",
+    "button_text_start_mixtape": {
+      "default": "Start a mixtape",
       "description": "Item in a poster's menu that opens Mixtape with that title already picked. Mixtape is a feature name: keep it as Mixtape, or use the common local spelling (e.g. ミックステープ), and use the same form in every Mixtape string."
     },
     "text_mixtape_strip_description": {

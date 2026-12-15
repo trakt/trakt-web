@@ -56,7 +56,7 @@
       source: "poster-menu",
     })}
   >
-    {m.button_text_start_mixtape_with_this()}
+    {m.button_text_start_mixtape()}
     {#snippet icon()}
       <CassetteIcon />
     {/snippet}
