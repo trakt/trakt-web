@@ -39,10 +39,18 @@
       ? DEFAULT_AVATAR
       : person.headshot.url.thumb;
 
-  const count = (person: YirPerson) =>
-    person.count.movies >= person.count.shows
-      ? m.yir_2024_people_movie_count({ count: person.count.movies })
-      : m.yir_2024_people_show_count({ count: person.count.shows });
+  const count = ({ count: { movies, shows } }: YirPerson) => {
+    const moviesLabel = m.yir_2024_people_movie_count({ count: movies });
+    const showsLabel = m.yir_2024_people_show_count({ count: shows });
+
+    if (shows === 0) return moviesLabel;
+    if (movies === 0) return showsLabel;
+
+    return m.yir_2026_people_movies_and_shows({
+      movies: moviesLabel,
+      shows: showsLabel,
+    });
+  };
 </script>
 
 {#if ($people?.length ?? 0) > 0}
