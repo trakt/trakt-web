@@ -902,6 +902,10 @@
       color: var(--color-yir-text-secondary);
       font: inherit;
       cursor: pointer;
+
+      &::first-letter {
+        text-transform: uppercase;
+      }
     }
   }
 
