@@ -14,10 +14,5 @@
     display: inline-flex;
     width: var(--ni-32);
     height: var(--ni-32);
-
-    :global(.trakt-user-avatar) {
-      width: 100%;
-      height: 100%;
-    }
   }
 </style>
