@@ -7,8 +7,10 @@
   import { toPromotionUpsellSource } from "$lib/features/upsell/toPromotionUpsellSource";
   import type { VipUpsellSource } from "$lib/features/upsell/models/VipUpsellSource";
   import { useVipUpsell } from "$lib/features/upsell/useVipUpsell";
-  import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import OfferChip from "./_internal/OfferChip.svelte";
+  import { useVipHref } from "$lib/features/upsell/useVipHref";
+
+  const vipHref = useVipHref();
 
   const { source }: { source: VipUpsellSource } = $props();
 
@@ -31,7 +33,7 @@
 
 <trakt-get-vip-link>
   <Link
-    href={UrlBuilder.vip(upsellSource, $offer?.plan.duration)}
+    href={vipHref(upsellSource, $offer?.plan.duration)}
     {label}
     color="inherit"
     onclick={trackClick}

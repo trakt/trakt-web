@@ -7,9 +7,11 @@
   import { useVipUpsell } from "$lib/features/upsell/useVipUpsell.ts";
   import * as m from "$lib/features/i18n/messages.ts";
   import { resolveSlurm } from "$lib/features/webview/resolveSlurm.ts";
-  import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import DirectorCard from "./_internal/DirectorCard.svelte";
   import { useReviewDirectors } from "./_internal/useReviewDirectors.ts";
+  import { useVipHref } from "$lib/features/upsell/useVipHref";
+
+  const vipHref = useVipHref();
 
   const {
     year,
@@ -28,7 +30,7 @@
   const { trackClick, trackImpression } = useVipUpsell(() => source);
   const { isAuthorized, login } = useAuth();
 
-  const vipUrl = $derived(UrlBuilder.vip(source));
+  const vipUrl = $derived(vipHref(source));
   const isSignInFirst = $derived(Boolean(resolveSlurm()) && !$isAuthorized);
 
   const signInForVip = () => {

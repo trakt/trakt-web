@@ -10,6 +10,9 @@
   import BannerCta from "../_internal/BannerCta.svelte";
   import DismissButton from "../_internal/DismissButton.svelte";
   import { useWelcomeBanner } from "./_internal/useWelcomeBanner.ts";
+  import { useVipHref } from "$lib/features/upsell/useVipHref";
+
+  const vipHref = useVipHref();
 
   const { isVisible, dismiss }: ReturnType<typeof useWelcomeBanner> = $props();
   const { trackClick, trackImpression } = useVipUpsell(() => "welcome-banner");
@@ -70,7 +73,7 @@
 
           <div class="upsell-cta" use:trackImpression>
             <BannerCta
-              href={UrlBuilder.vip("welcome-banner")}
+              href={vipHref("welcome-banner")}
               label={m.link_label_get_vip()}
               iconPosition="leading"
               onclick={trackClick}

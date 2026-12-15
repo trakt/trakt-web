@@ -1,8 +1,10 @@
 <script lang="ts">
   import type { Promotion } from "$lib/features/promotions/models/Promotion";
   import { toPromotionUpsellSource } from "$lib/features/upsell/toPromotionUpsellSource";
-  import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import BannerLink from "../../_internal/BannerLink.svelte";
+  import { useVipHref } from "$lib/features/upsell/useVipHref";
+
+  const vipHref = useVipHref();
 
   const { promotion, startDate }: { promotion: Promotion; startDate: Date } =
     $props();
@@ -11,6 +13,6 @@
   const upsellSource = $derived(toPromotionUpsellSource(promotion));
 </script>
 
-<BannerLink href={UrlBuilder.vip(upsellSource)} {upsellSource}>
+<BannerLink href={vipHref(upsellSource)} {upsellSource}>
   Get VIP & reveal your {year}
 </BannerLink>

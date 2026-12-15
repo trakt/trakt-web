@@ -6,9 +6,11 @@
   import { useCurrentUserTier } from "$lib/features/vip-veteran/stores/useCurrentUserTier.ts";
   import GetVIPLink from "$lib/sections/navbar/components/GetVIPLink.svelte";
   import ProfileImage from "$lib/sections/profile-banner/ProfileImage.svelte";
-  import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import SettingsGroupCard from "./SettingsGroupCard.svelte";
   import { useSettings } from "./useSettings";
+  import { useVipHref } from "$lib/features/upsell/useVipHref";
+
+  const vipHref = useVipHref();
 
   const { user } = useUser();
   const { profile } = useSettings();
@@ -38,7 +40,7 @@
 
     {#if $user.isVip}
       <Link
-        href={UrlBuilder.vip("profile-settings-manage")}
+        href={vipHref("profile-settings-manage")}
         color="inherit"
         label={m.button_label_manage_subscription()}
       >
