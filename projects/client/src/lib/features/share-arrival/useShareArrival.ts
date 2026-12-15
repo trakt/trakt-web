@@ -3,9 +3,11 @@ import { useTrack } from '$lib/features/analytics/useTrack.ts';
 import { invalidateActions } from '$lib/features/query/invalidateActions.ts';
 import { useQueryClient } from '$lib/features/query/_internal/queryClientContext.ts';
 import { useAuth } from '$lib/features/auth/stores/useAuth.ts';
+import { useUser } from '$lib/features/auth/stores/useUser.ts';
 import { InvalidateAction } from '$lib/requests/models/InvalidateAction.ts';
 import { recordShareClickRequest } from '$lib/requests/queries/shares/recordShareClickRequest.ts';
 import { PREFETCH_SHARE_PARAM } from '$lib/utils/requests/shouldPrefetch.ts';
+import { firstValueFrom } from 'rxjs';
 import { toShareArrivalType } from './_internal/toShareArrivalType.ts';
 import type { ShareArrivalOutcome } from './models/ShareArrivalOutcome.ts';
 
@@ -13,6 +15,7 @@ const SHARE_CODE_PATTERN = /^[0-9A-Za-z]{12}$/;
 
 export function useShareArrival() {
   const { isAuthorized } = useAuth();
+  const { user } = useUser();
   const { track } = useTrack(AnalyticsEvent.ShareArrival);
   const client = useQueryClient();
 
@@ -46,9 +49,15 @@ export function useShareArrival() {
     return outcome ?? 'failed';
   };
 
+  const isOwnCode = async (code: string) => {
+    const $user = await firstValueFrom(user);
+    return $user?.shareCode === code;
+  };
+
   const report = async ({ url, route }: { url: URL; route: string | null }) => {
     const code = url.searchParams.get(PREFETCH_SHARE_PARAM);
     if (code == null) return;
+    if (await isOwnCode(code)) return;
 
     track({
       type: toShareArrivalType(route),
