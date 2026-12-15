@@ -4,6 +4,7 @@
 
   import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag.ts";
   import RenderFor from "$lib/guards/RenderFor.svelte";
+  import AddressBarShareCode from "$lib/features/share-link/AddressBarShareCode.svelte";
   import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
   import type { MediaStudio } from "$lib/requests/models/MediaStudio";
   import type { MediaVideo } from "$lib/requests/models/MediaVideo";
@@ -78,6 +79,10 @@
     {/snippet}
   </RenderForFeature>
 {/snippet}
+
+<RenderFor audience="authenticated">
+  <AddressBarShareCode />
+</RenderFor>
 
 <SummaryDrawer
   {sentiment}
