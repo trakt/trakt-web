@@ -23,6 +23,7 @@ describe('util: buildCheckoutReturnUrls', () => {
       plan: 'two_years',
       flow: 'renew',
       checkout: null,
+      from: null,
     });
   });
 
@@ -32,6 +33,7 @@ describe('util: buildCheckoutReturnUrls', () => {
       plan: 'two_years',
       flow: 'renew',
       checkout: 'canceled',
+      from: null,
     });
   });
 
@@ -79,5 +81,18 @@ describe('util: buildCheckoutReturnUrls', () => {
     });
 
     expect(new URL(urls.successUrl).pathname).toBe('/vip');
+  });
+
+  it('should carry the page the user came from on both urls', () => {
+    const urls = buildCheckoutReturnUrls({
+      origin: ORIGIN,
+      plan: 'yearly',
+      source: 'navbar',
+      flow: 'new',
+      from: '/users/sean',
+    });
+
+    expect(parseVipParams(new URL(urls.successUrl)).from).toBe('/users/sean');
+    expect(parseVipParams(new URL(urls.cancelUrl)).from).toBe('/users/sean');
   });
 });

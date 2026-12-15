@@ -11,6 +11,7 @@ describe('util: parseVipParams', () => {
       plan: 'yearly',
       flow: 'new',
       checkout: null,
+      from: null,
     });
   });
 
@@ -20,7 +21,18 @@ describe('util: parseVipParams', () => {
       plan: null,
       flow: 'new',
       checkout: null,
+      from: null,
     });
+  });
+
+  it('should read the page the user came from', () => {
+    expect(parse('/vip?source=navbar&from=%2Fusers%2Fsean').from).toBe(
+      '/users/sean',
+    );
+  });
+
+  it('should ignore a return path on another origin', () => {
+    expect(parse('/vip?from=https%3A%2F%2Fevil.example').from).toBeNull();
   });
 
   it('should fall back to direct for an unknown source', () => {

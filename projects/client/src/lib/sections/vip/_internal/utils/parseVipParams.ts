@@ -3,6 +3,7 @@ import {
   VipFlowSchema,
 } from '$lib/features/upsell/models/VipFlow.ts';
 import type { VipUpsellSource } from '$lib/features/upsell/models/VipUpsellSource.ts';
+import { toVipReturnPath } from '$lib/features/upsell/toVipReturnPath.ts';
 import { toVipUpsellSource } from '$lib/features/upsell/toVipUpsellSource.ts';
 import {
   type VipPlanDuration,
@@ -20,6 +21,7 @@ type VipParams = {
   plan: VipPlanDuration | null;
   flow: VipFlow;
   checkout: typeof CANCELED | null;
+  from: string | null;
 };
 
 function toFlow({
@@ -43,5 +45,6 @@ export function parseVipParams(
     plan: plan.success ? plan.data : null,
     flow: toFlow(url),
     checkout: searchParams.get('checkout') === CANCELED ? CANCELED : null,
+    from: toVipReturnPath(searchParams.get('from')),
   };
 }
