@@ -194,6 +194,7 @@
     padding: var(--ni-24) 0 var(--ni-8);
     list-style: none;
     overflow-x: auto;
+    overflow-y: hidden;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
 
