@@ -26,7 +26,10 @@
   {id}
   class="trakt-yir-scene"
   class:is-in={isInView}
-  use:whenInViewport={() => (isInView = true)}
+  use:whenInViewport={{
+    callback: () => (isInView = true),
+    rootMargin: "0px 0px 50% 0px",
+  }}
 >
   <div class="yir-scene-inner">
     <header class="yir-scene-header">
