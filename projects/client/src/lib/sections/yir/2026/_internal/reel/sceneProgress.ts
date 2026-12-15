@@ -1,4 +1,5 @@
 import { clamp } from '$lib/utils/number/clamp.ts';
+import { PINNED_SHARE } from './PINNED_SHARE.ts';
 
 type SceneProgressProps = {
   scrollTop: number;
@@ -9,7 +10,6 @@ type SceneProgressProps = {
 };
 
 const LEAD = 0.6;
-const PINNED_SHARE = 0.85;
 
 export function sceneProgress({
   scrollTop,
