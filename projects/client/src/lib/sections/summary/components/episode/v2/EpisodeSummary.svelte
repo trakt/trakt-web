@@ -17,7 +17,7 @@
   import { useIsRateable } from "../../rating/_internal/useIsRateable";
   import type { EpisodeSummaryProps } from "./../../EpisodeSummaryProps";
   import EpisodeActions from "./EpisodeActions.svelte";
-  import EpisodeSideActions from "./_internal/EpisodeSideActions.svelte";
+  import EpisodeShareButton from "./_internal/EpisodeShareButton.svelte";
 
   const {
     episode,
@@ -78,7 +78,7 @@
   {/snippet}
 
   {#snippet sideActions()}
-    <EpisodeSideActions {title} />
+    <EpisodeShareButton {title} />
   {/snippet}
 
   {#snippet meta()}

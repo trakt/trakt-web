@@ -1,4 +1,5 @@
 <script lang="ts">
+  import RenderFor from "$lib/guards/RenderFor.svelte";
   import type { ListTarget } from "$lib/models/ListTarget";
   import type { EpisodeEntry } from "$lib/requests/models/EpisodeEntry";
   import type { ShowEntry } from "$lib/requests/models/ShowEntry";
@@ -10,7 +11,7 @@
   import { useIsWatched } from "$lib/sections/media-actions/mark-as-watched/useIsWatched";
   import HistoryButton from "$lib/sections/summary/components/history/HistoryButton.svelte";
   import { episodeMetaInfo } from "$lib/utils/intl/episodeMetaInfo";
-  import EpisodeSideActions from "./EpisodeSideActions.svelte";
+  import EpisodeShareButton from "./EpisodeShareButton.svelte";
 
   const {
     episode,
@@ -53,10 +54,9 @@
   variant="primary"
 />
 
-<EpisodeSideActions
-  {title}
-  style="dropdown-item"
-/>
+<RenderFor audience="all" device={["tablet-lg", "desktop"]}>
+  <EpisodeShareButton {title} style="dropdown-item" />
+</RenderFor>
 
 <SetCoverImageAction
   style="dropdown-item"
