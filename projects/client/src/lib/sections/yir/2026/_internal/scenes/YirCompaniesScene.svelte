@@ -19,6 +19,12 @@
     companies: ReadonlyArray<YirCompany>;
   } = $props();
 
+  const COMPANY_LIMIT = 50;
+
+  const isAtLimit = $derived(companies.length >= COMPANY_LIMIT);
+  const formatCount = (value: number) =>
+    `${formatNumber(Math.round(value))}${isAtLimit ? "+" : ""}`;
+
   const logos = $derived(
     new Map(companies.map((company) => [String(company.id), company.imageUrl])),
   );
@@ -49,13 +55,13 @@
           <YirCountUp
             value={companies.length}
             active={isInView}
-            format={(value) => formatNumber(Math.round(value))}
+            format={formatCount}
           />
         </b>
         <span>
           {type === "shows"
-            ? m.yir_2024_network_count()
-            : m.yir_2024_studio_count()}
+            ? m.yir_2026_networks_watched()
+            : m.yir_2026_studios_watched()}
         </span>
       </div>
 

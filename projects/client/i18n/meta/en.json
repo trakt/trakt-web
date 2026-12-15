@@ -13611,6 +13611,14 @@
         }
       }
     },
+    "yir_2026_networks_watched": {
+      "default": "Networks Watched",
+      "description": "Label under the number of distinct networks watched in the 2026 Year in Review networks scene, e.g. '24 Networks Watched' or '50+ Networks Watched'."
+    },
+    "yir_2026_studios_watched": {
+      "default": "Studios Watched",
+      "description": "Label under the number of distinct studios watched in the 2026 Year in Review studios scene, e.g. '24 Studios Watched' or '50+ Studios Watched'."
+    },
     "yir_2026_trend_missed": {
       "default": "Missed",
       "description": "Stamp on a trending title the user did not watch in the 2026 Year in Review trends scene."
