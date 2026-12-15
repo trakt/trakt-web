@@ -254,7 +254,7 @@
             sceneTop: scene.top,
             sceneHeight: scene.height,
             viewportHeight: geometry.viewport,
-            isPinnedOnly: id === "monthly",
+            isPinnedOnly: id === "monthly" || id === "title",
           }),
         ];
       }),
@@ -363,7 +363,7 @@
         <section
           class="yir-reel-scene"
           bind:this={sceneElements[0]}
-          style:--p={at("title")}
+          style:--p={reduced ? 0 : (progress.title ?? 0)}
         >
           <div class="yir-reel-sticky is-title">
             <span class="yir-reel-kicker">{m.yir_2026_reel_presents()}</span>
@@ -715,6 +715,7 @@
     }
     transform: translateY(calc((1 - min(1, var(--p) * 2)) * var(--ni-32)));
 
+    &.is-title,
     .is-monthly > & {
       transform: none;
     }
@@ -736,6 +737,11 @@
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--color-yir-text-muted);
+
+    .is-title > & {
+      opacity: calc(1 - var(--p) * 1.5);
+      translate: 0 calc(var(--p) * -1 * var(--ni-80));
+    }
   }
 
   .yir-reel-year {
@@ -745,6 +751,10 @@
     color: var(--color-yir-accent);
     transform: scale(calc(1.15 - 0.15 * var(--p)));
     transform-origin: center;
+
+    .is-title > & {
+      translate: 0 calc(var(--p) * -1 * var(--ni-32));
+    }
 
     @include split-stage {
       transform-origin: left center;
@@ -775,6 +785,11 @@
     color: var(--color-yir-text-secondary);
     max-width: 32ch;
 
+    .is-title > & {
+      opacity: calc(1 - var(--p) * 1.25);
+      translate: 0 calc(var(--p) * -1 * var(--ni-56));
+    }
+
     &.is-reveal {
       opacity: calc((var(--p) - 0.5) * 3);
       transform: translateY(calc((1 - var(--p)) * var(--ni-24)));
@@ -787,7 +802,7 @@
     font-size: var(--font-size-tag);
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    opacity: calc(1 - var(--p) * 2);
+    opacity: calc(1 - var(--p) * 3);
   }
 
   .yir-reel-card {
