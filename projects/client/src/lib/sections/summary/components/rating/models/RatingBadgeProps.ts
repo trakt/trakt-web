@@ -9,8 +9,7 @@ export type RatingBadgeProps = {
   favorite?: boolean;
   /**
    * `chip` sits among action buttons: a pill-shaped hover surface and a dot
-   * inviting a rating once watched. `mark` hugs its content. `row` is the
-   * summary rate row's: the score at 18px, or a star and the word "Rate".
+   * inviting a rating once watched. `mark` hugs its content.
    */
-  look?: 'mark' | 'chip' | 'row';
+  look?: 'mark' | 'chip';
 };

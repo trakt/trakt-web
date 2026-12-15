@@ -106,9 +106,6 @@
         {:else}
           <StarIcon fill="none" />
         {/if}
-        {#if look === "row" && state === "invite"}
-          <span class="rating-badge-text">{m.button_text_rate_row_rate()}</span>
-        {/if}
         {#if look === "chip" && state === "invite"}
           <span class="rating-badge-dot" aria-hidden="true"></span>
         {/if}
@@ -243,39 +240,6 @@
           transparent
         );
       }
-    }
-  }
-
-  .trakt-rating-badge[data-look="row"] {
-    gap: var(--ni-6);
-    min-width: var(--ni-44);
-    min-height: var(--ni-44);
-    padding: 0 var(--ni-12);
-    margin: 0;
-    border-radius: var(--border-radius-pill);
-
-    &[data-state="rated"] {
-      color: var(--color-text-primary);
-
-      :global(.trakt-user-rating) {
-        gap: var(--ni-4);
-      }
-
-      :global(.trakt-user-rating span) {
-        font-size: var(--ni-18);
-        font-weight: 800;
-      }
-
-      :global(.trakt-user-rating svg) {
-        width: var(--ni-18);
-        height: var(--ni-18);
-      }
-    }
-
-    &[data-state="invite"] .rating-badge-text {
-      font-size: calc(var(--ni-16) - var(--ni-1));
-      font-weight: 600;
-      line-height: 1;
     }
   }
 

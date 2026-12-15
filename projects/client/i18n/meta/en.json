@@ -18198,10 +18198,6 @@
       "default": "Choose country",
       "description": "Aria-label for the country picker at the top of the where-to-watch drawer."
     },
-    "button_text_rate_row_rate": {
-      "default": "Rate",
-      "description": "Short label beside the empty star in the summary rate row, shown until the viewer has rated the title."
-    },
     "drawer_title_at_a_glance": {
       "default": "{title} — at a glance",
       "description": "Title of the side drawer summarizing every header section for a movie or show."
