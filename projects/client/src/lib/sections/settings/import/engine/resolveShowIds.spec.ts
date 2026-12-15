@@ -7,6 +7,10 @@ import type {
 } from './matchShows.ts';
 import { resolveShowIds } from './resolveShowIds.ts';
 
+vi.mock('$lib/utils/timing/createPacer.ts', () => ({
+  createPacer: () => () => Promise.resolve(),
+}));
+
 function episode(
   overrides: Partial<UniversalImportItem> = {},
 ): UniversalImportItem {
@@ -77,10 +81,13 @@ describe('engine: resolveShowIds', () => {
     });
 
     expect(match).toHaveBeenCalledTimes(1);
-    expect(match).toHaveBeenCalledWith([
-      { index: 0, title: 'Made Up Show', year: undefined },
-      { index: 1, title: 'Another Show', year: undefined },
-    ]);
+    expect(match).toHaveBeenCalledWith(
+      [
+        { index: 0, title: 'Made Up Show', year: undefined },
+        { index: 1, title: 'Another Show', year: undefined },
+      ],
+      undefined,
+    );
     expect(items.map((item) => item.showTvdb)).toEqual([111, 111, 222, 111]);
   });
 
@@ -298,7 +305,7 @@ describe('engine: resolveShowIds', () => {
     expect(match).not.toHaveBeenCalled();
   });
 
-  it('should look up at most five shows at a time', async () => {
+  it('should look up at most three shows at a time', async () => {
     const titles = Array.from({ length: 12 }, (_, i) => `Show ${i}`);
     const match = matcher({});
 
@@ -307,7 +314,9 @@ describe('engine: resolveShowIds', () => {
       match,
     });
 
-    expect(match.mock.calls.map(([batch]) => batch.length)).toEqual([5, 5, 2]);
+    expect(match.mock.calls.map(([batch]) => batch.length)).toEqual([
+      3, 3, 3, 3,
+    ]);
   });
 
   it('should report progress per batch resolved', async () => {

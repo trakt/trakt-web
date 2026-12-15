@@ -3,6 +3,10 @@ import type { UniversalImportItem } from '../ImportTypes.ts';
 import type { MovieMatchResult } from './matchMovies.ts';
 import { resolveMovieIds } from './resolveMovieIds.ts';
 
+vi.mock('$lib/utils/timing/createPacer.ts', () => ({
+  createPacer: () => () => Promise.resolve(),
+}));
+
 function movie(
   overrides: Partial<UniversalImportItem> = {},
 ): UniversalImportItem {
@@ -40,9 +44,10 @@ describe('engine: resolveMovieIds', () => {
       match,
     });
 
-    expect(match).toHaveBeenCalledWith([
-      { index: 0, title: 'split', year: 2016 },
-    ]);
+    expect(match).toHaveBeenCalledWith(
+      [{ index: 0, title: 'split', year: 2016 }],
+      undefined,
+    );
     expect(items[0]).toMatchObject({
       ids: { trakt: 247643, imdb: 'tt3315656', tmdb: 358364 },
       watched_at: '2020-02-08T17:21:29.000Z',
@@ -151,9 +156,10 @@ describe('engine: resolveMovieIds', () => {
       match,
     });
 
-    expect(match).toHaveBeenCalledWith([
-      { index: 0, title: 'split', year: undefined },
-    ]);
+    expect(match).toHaveBeenCalledWith(
+      [{ index: 0, title: 'split', year: undefined }],
+      undefined,
+    );
     expect(items[0]?.ids).toEqual({
       trakt: 247643,
       imdb: 'tt3315656',
@@ -198,10 +204,13 @@ describe('engine: resolveMovieIds', () => {
     });
 
     expect(match).toHaveBeenCalledTimes(1);
-    expect(match).toHaveBeenCalledWith([
-      { index: 0, title: 'split', year: 2016 },
-      { index: 1, title: 'split', year: 1968 },
-    ]);
+    expect(match).toHaveBeenCalledWith(
+      [
+        { index: 0, title: 'split', year: 2016 },
+        { index: 1, title: 'split', year: 1968 },
+      ],
+      undefined,
+    );
     expect(items[0]?.ids.trakt).toBe(247643);
     expect(items[1]?.ids.trakt).toBe(247643);
     expect(items[2]?.ids.trakt).toBe(1968);

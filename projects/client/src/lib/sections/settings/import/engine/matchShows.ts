@@ -1,4 +1,5 @@
 import { api } from '$lib/requests/api.ts';
+import { retryWithRateLimit } from '$lib/sections/settings/sync/retryWithRateLimit.ts';
 
 const SEARCH_LIMIT = 10;
 
@@ -20,14 +21,18 @@ export type ShowMatchResult = {
   candidates: ShowMatchCandidate[];
 };
 
-async function searchShow({
-  index,
-  title,
-}: ShowMatchQuery): Promise<ShowMatchResult> {
-  const response = await api().search.exact({
-    query: { query: title, limit: SEARCH_LIMIT },
-    params: { type: 'show' },
-  });
+async function searchShow(
+  { index, title }: ShowMatchQuery,
+  signal?: AbortSignal,
+): Promise<ShowMatchResult> {
+  const response = await retryWithRateLimit(
+    () =>
+      api().search.exact({
+        query: { query: title, limit: SEARCH_LIMIT },
+        params: { type: 'show' },
+      }),
+    signal,
+  );
 
   if (response.status !== 200) return { index, candidates: [] };
 
@@ -49,10 +54,11 @@ async function searchShow({
 
 export function matchShows(
   queries: ReadonlyArray<ShowMatchQuery>,
+  signal?: AbortSignal,
 ): Promise<ShowMatchResult[]> {
   return Promise.all(
     queries.map((query) =>
-      searchShow(query).catch(() => ({
+      searchShow(query, signal).catch(() => ({
         index: query.index,
         candidates: [],
       })),
