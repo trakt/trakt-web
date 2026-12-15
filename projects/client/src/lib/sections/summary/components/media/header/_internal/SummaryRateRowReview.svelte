@@ -36,7 +36,6 @@
     >
       <span class="rate-row-review">
         <QuoteIcon />
-        <span class="rate-row-review-text">{m.tag_text_reviewed()}</span>
       </span>
     </Link>
   </span>
@@ -70,11 +69,12 @@
   .rate-row-review {
     display: inline-flex;
     align-items: center;
-    gap: var(--ni-6);
+    justify-content: center;
 
-    min-height: var(--ni-44);
-    padding: 0 var(--ni-12);
-    box-sizing: border-box;
+    width: var(--ni-44);
+    height: var(--ni-44);
+    /* Traded back, so the press surface costs the row only the glyph's width. */
+    margin-inline: calc(-1 * var(--ni-10)) calc(-1 * var(--ni-8));
     border-radius: var(--border-radius-pill);
 
     color: var(--color-text-primary);
@@ -99,11 +99,5 @@
     &:active {
       transform: scale(0.92);
     }
-  }
-
-  .rate-row-review-text {
-    font-size: calc(var(--ni-16) - var(--ni-1));
-    font-weight: 600;
-    line-height: 1;
   }
 </style>
