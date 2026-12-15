@@ -48,4 +48,33 @@ describe('StripeReturnHandler', () => {
     const [url] = vi.mocked(goto).mock.lastCall ?? [];
     expect(String(url)).not.toContain('session_id');
   });
+
+  it('should mark a confirmed checkout so the vip page can welcome the user', async () => {
+    window.history.replaceState(
+      null,
+      '',
+      '/vip?session_id=cs_test&plan=yearly&source=navbar',
+    );
+    server.use(
+      http.post(CONFIRM_URL, () => HttpResponse.json({}, { status: 200 })),
+    );
+
+    renderComponent(StripeReturnHandler, { props: {} });
+
+    await vi.waitFor(() => expect(goto).toHaveBeenCalled());
+    const [url] = vi.mocked(goto).mock.lastCall ?? [];
+    expect(new URL(String(url)).searchParams.get('checkout')).toBe('confirmed');
+  });
+
+  it('should not mark a payment method update as a new checkout', async () => {
+    server.use(
+      http.post(CONFIRM_URL, () => HttpResponse.json({}, { status: 200 })),
+    );
+
+    renderComponent(StripeReturnHandler, { props: {} });
+
+    await vi.waitFor(() => expect(goto).toHaveBeenCalled());
+    const [url] = vi.mocked(goto).mock.lastCall ?? [];
+    expect(new URL(String(url)).searchParams.has('checkout')).toBe(false);
+  });
 });

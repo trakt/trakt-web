@@ -14,13 +14,14 @@ const FLOW_BY_PATH: Readonly<Record<string, VipFlow>> = {
   '/vip/renew': 'renew',
   '/vip/cancel': 'switch',
 };
-const CANCELED = 'canceled';
+const CHECKOUT_STATES = ['canceled', 'confirmed'] as const;
+type CheckoutState = (typeof CHECKOUT_STATES)[number];
 
 type VipParams = {
   source: VipUpsellSource;
   plan: VipPlanDuration | null;
   flow: VipFlow;
-  checkout: typeof CANCELED | null;
+  checkout: CheckoutState | null;
   from: string | null;
 };
 
@@ -34,6 +35,10 @@ function toFlow({
   return FLOW_BY_PATH[pathname.replace(/\/$/, '')] ?? 'new';
 }
 
+function toCheckoutState(value: string | null): CheckoutState | null {
+  return CHECKOUT_STATES.find((state) => state === value) ?? null;
+}
+
 export function parseVipParams(
   url: Pick<URL, 'pathname' | 'searchParams'>,
 ): VipParams {
@@ -44,7 +49,7 @@ export function parseVipParams(
     source: toVipUpsellSource(searchParams.get('source')),
     plan: plan.success ? plan.data : null,
     flow: toFlow(url),
-    checkout: searchParams.get('checkout') === CANCELED ? CANCELED : null,
+    checkout: toCheckoutState(searchParams.get('checkout')),
     from: toVipReturnPath(searchParams.get('from')),
   };
 }

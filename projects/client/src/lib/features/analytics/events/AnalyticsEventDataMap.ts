@@ -349,6 +349,7 @@ export type AnalyticsEventDataMap = {
   [AnalyticsEvent.VipGate]: VipGateType;
   [AnalyticsEvent.VipManage]: never;
   [AnalyticsEvent.VipCancel]: VipCancelType;
+  [AnalyticsEvent.VipReturn]: { source: VipUpsellSource };
 
   [AnalyticsEvent.SmartListDelete]: never;
   [AnalyticsEvent.SmartListCreate]: never;

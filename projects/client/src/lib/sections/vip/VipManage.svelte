@@ -5,6 +5,7 @@
   import { useVip } from "./_internal/useVip";
   import VipContent from "./_internal/VipContent.svelte";
   import VipFeatures from "./_internal/VipFeatures.svelte";
+  import VipReturnCard from "./_internal/VipReturnCard.svelte";
 
   const { subscription, isLoading } = useVip();
 </script>
@@ -13,6 +14,7 @@
   {#if !$isLoading}
     <div class="trakt-vip-account-group">
       <AccountDetails subscription={$subscription} />
+      <VipReturnCard />
       <PaypalSwitchCard subscription={$subscription} />
     </div>
 

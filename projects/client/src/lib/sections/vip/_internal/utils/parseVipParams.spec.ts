@@ -35,6 +35,14 @@ describe('util: parseVipParams', () => {
     expect(parse('/vip?from=https%3A%2F%2Fevil.example').from).toBeNull();
   });
 
+  it('should read a confirmed checkout', () => {
+    expect(parse('/vip?checkout=confirmed').checkout).toBe('confirmed');
+  });
+
+  it('should ignore an unknown checkout state', () => {
+    expect(parse('/vip?checkout=paid').checkout).toBeNull();
+  });
+
   it('should fall back to direct for an unknown source', () => {
     expect(parse('/vip?source=<script>alert(1)</script>').source).toBe(
       'direct',
