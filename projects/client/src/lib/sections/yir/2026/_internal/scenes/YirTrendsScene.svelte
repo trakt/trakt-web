@@ -65,7 +65,7 @@
   .yir-trends {
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: minmax(var(--ni-144), 1fr);
+    grid-auto-columns: clamp(var(--ni-128), 38%, var(--ni-200));
     gap: var(--ni-20);
     margin: 0;
     padding: 0 0 var(--ni-8);
