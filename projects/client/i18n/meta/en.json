@@ -13599,10 +13599,6 @@
       "default": "Peak hour",
       "description": "Label for the hour of day with the most plays in a 2026 Year in Review stats scene."
     },
-    "yir_2026_hours_by_month": {
-      "default": "Hours by month",
-      "description": "Label above the monthly hours chart in a 2026 Year in Review stats scene."
-    },
     "yir_2026_trend_missed": {
       "default": "Missed",
       "description": "Stamp on a trending title the user did not watch in the 2026 Year in Review trends scene."
