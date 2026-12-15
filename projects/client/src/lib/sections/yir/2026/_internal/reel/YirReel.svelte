@@ -625,6 +625,7 @@
   .yir-reel-sticky {
     position: sticky;
     top: 0;
+    box-sizing: border-box;
     height: 100dvh;
     display: flex;
     flex-direction: column;
@@ -632,7 +633,7 @@
     align-items: center;
     text-align: center;
     gap: var(--ni-12);
-    padding: var(--ni-72) var(--ni-24) var(--ni-32);
+    padding: var(--ni-64) var(--ni-24);
     overflow: hidden;
     opacity: clamp(0.15, 0.15 + var(--p) * 2, 1);
 
