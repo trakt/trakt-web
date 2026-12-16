@@ -3531,7 +3531,7 @@
       }
     },
     "text_year_in_review_splash_tagline": {
-      "default": "Twelve personas. One of them is you.",
+      "default": "Twelve watcher types. One of them is you.",
       "description": "Tagline under the year in review splash title, teasing the twelve personas a user can be assigned."
     },
     "page_title_year_in_review": {
@@ -7553,11 +7553,11 @@
       "description": "Body of the placeholder shown when visiting a free member's Year in Review."
     },
     "year_review_more_body": {
-      "default": "The full review gives you a persona, where your hours went, your top genres and people, and a reel you can share.",
+      "default": "The full review gives you your watcher type, where your hours went, your top genres and people, and a reel you can share.",
       "description": "Body of the VIP panel at the end of the free Year in Review."
     },
     "year_review_feature_persona": {
-      "default": "Your persona",
+      "default": "Your watcher type",
       "description": "VIP feature in the free Year in Review upsell: the viewing persona assigned to the member."
     },
     "year_review_feature_people": {
@@ -13170,7 +13170,7 @@
       "description": "Label under a persona highlight number on the 2026 Year in Review persona card (the number itself is shown separately)."
     },
     "yir_2026_highlight_personas_in_range": {
-      "default": "personas in range",
+      "default": "watcher types in range",
       "description": "Label under a persona highlight number on the 2026 Year in Review persona card (the number itself is shown separately)."
     },
     "yir_2026_highlight_months_won": {
@@ -13415,7 +13415,7 @@
       "description": "Button at the end of the reel when viewing the 2026 Year in Review of another user."
     },
     "yir_2026_persona_scene_kicker": {
-      "default": "Persona",
+      "default": "Watcher type",
       "description": "Kicker of the scene in the 2026 Year in Review that shows how the user scored on every persona."
     },
     "yir_2026_persona_scene_title": {
@@ -13487,7 +13487,7 @@
       }
     },
     "yir_2026_persona_standing_persona_visitor": {
-      "default": "Their persona",
+      "default": "Their watcher type",
       "description": "Label next to the persona of another user in their 2026 Year in Review persona scene."
     },
     "yir_2026_stats_intro_visitor": {
@@ -13500,7 +13500,7 @@
       }
     },
     "yir_2026_persona_standing_persona": {
-      "default": "Your persona",
+      "default": "Your watcher type",
       "description": "Label next to the persona of the user in the 2026 Year in Review persona scene."
     },
     "yir_2026_persona_standing_neck_and_neck": {
@@ -13855,7 +13855,7 @@
       "description": "Shown under the hour of the day with the most logged plays (e.g. \"9:00 PM\") in the 2026 Year in Review scene that shows what all VIP members watched together."
     },
     "yir_2026_visitor_upsell": {
-      "default": "{name} already knows their persona and where they rank. Your year has a story too.",
+      "default": "{name} already knows their watcher type and where they rank. Your year has a story too.",
       "description": "Upsell for free members viewing another user's 2026 Year in Review, in its own block after the last scene. Shown under flipping persona names (\"You could be\").",
       "variables": {
         "name": {
@@ -13864,11 +13864,11 @@
       }
     },
     "yir_2026_visitor_upsell_self": {
-      "default": "Find out your persona and where you rank among VIP members.",
+      "default": "Find out your watcher type and where you rank among VIP members.",
       "description": "Upsell in its own block after the last scene of the 2026 Year in Review, shown under flipping persona names (\"You could be\") when the viewer is not a VIP member."
     },
     "yir_2026_visitor_upsell_cta": {
-      "default": "Unlock your persona",
+      "default": "Unlock your watcher type",
       "description": "Button to the VIP page in the upsell block after the last scene of the 2026 Year in Review."
     },
     "yir_2026_credits_kicker": {
@@ -13884,7 +13884,7 @@
       "description": "Title of the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link."
     },
     "yir_2026_share_lead": {
-      "default": "Your {year} persona, ready for your story, your feed or a link.",
+      "default": "Your {year} watcher card, ready for your story, your feed or a link.",
       "description": "Intro text of the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link.",
       "variables": {
         "year": {
@@ -13905,7 +13905,7 @@
       "description": "Label of the wide card that previews how the shared link looks, in the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link."
     },
     "yir_2026_share_card_alt": {
-      "default": "{format} card of your {year} Year in Review persona",
+      "default": "{format} watcher card from your {year} Year in Review",
       "description": "Alt text of a share card image, in the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link. format is the card label, e.g. Story.",
       "variables": {
         "format": {
@@ -13963,7 +13963,7 @@
       "description": "Small kicker above the title on the 2026 Year in Review while the viewer's persona is still being calculated, for example right after they became VIP."
     },
     "yir_2026_persona_preparing_title": {
-      "default": "Finding your {year} persona",
+      "default": "Finding your {year} watcher type",
       "description": "Big title on the 2026 Year in Review while the viewer's persona is still being calculated, for example right after they became VIP.",
       "variables": {
         "year": {
@@ -13972,7 +13972,7 @@
       }
     },
     "yir_2026_persona_preparing_body": {
-      "default": "We're going through your year to find your persona. This usually takes a few minutes, and it opens right here when it's ready.",
+      "default": "We're going through your year to find your watcher type. This usually takes a few minutes, and it opens right here when it's ready.",
       "description": "Text under the title on the 2026 Year in Review while the viewer's persona is still being calculated, for example right after they became VIP."
     },
     "yir_2026_persona_delayed": {
@@ -13980,7 +13980,7 @@
       "description": "Big title on the 2026 Year in Review when the viewer's persona is taking longer than expected to calculate."
     },
     "yir_2026_persona_delayed_body": {
-      "default": "We're still working out your persona. Check back in a bit, it will be waiting for you here.",
+      "default": "We're still working out your watcher type. Check back in a bit, it will be waiting for you here.",
       "description": "Text under the title on the 2026 Year in Review when the viewer's persona is taking longer than expected to calculate."
     },
     "yir_2026_persona_year_so_far": {
@@ -14803,7 +14803,7 @@
       }
     },
     "text_year_in_review_banner_tagline": {
-      "default": "Twelve personas. One of them is you.",
+      "default": "Twelve watcher types. One of them is you.",
       "description": "Tagline under the Year in Review banner title. Year in Review assigns the user one of twelve viewing personas."
     },
     "header_game_rated_higher": {
