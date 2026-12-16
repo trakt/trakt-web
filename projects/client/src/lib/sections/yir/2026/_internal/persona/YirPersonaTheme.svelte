@@ -45,6 +45,7 @@
 
 <style lang="scss">
   .trakt-yir-persona-theme {
+    font-feature-settings: "lnum" 1;
     --yir-font-mono: "JetBrains Mono", "JetBrains Mono Fallback", "JetBrains Mono Android Fallback", monospace;
     --yir-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     --yir-beat: var(--yir-beat-base);
