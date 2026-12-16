@@ -1,6 +1,7 @@
 import type { ShareThreadItem } from '$lib/requests/models/ShareThreadItem.ts';
 import { ShareFriendsMappedMock } from '$mocks/data/shares/mapped/ShareFriendsMappedMock.ts';
 import { ShareThreadMappedMock } from '$mocks/data/shares/mapped/ShareThreadMappedMock.ts';
+import { UserHistoryMappedMock } from '$mocks/data/users/mapped/UserHistoryMappedMock.ts';
 import { renderComponent } from '$test/beds/component/renderComponent.ts';
 import { setAuthorization } from '$test/beds/store/renderStore.ts';
 import { SPOILER_CLASS_NAME } from '$lib/features/spoilers/constants.ts';
@@ -106,9 +107,8 @@ describe('ThreadItemCard', () => {
     renderComponent(ThreadItemCard, { props: { item, friend } });
 
     await waitFor(() => {
-      expect(screen.getByLabelText('Watched')).toBeInTheDocument();
+      expect(screen.getByLabelText('Rated 4.5')).toBeInTheDocument();
     });
-    expect(screen.getByLabelText('Rated 4.5')).toBeInTheDocument();
     expect(screen.getAllByAltText('Heart eyes').length).toBeGreaterThan(0);
   });
 
@@ -118,10 +118,45 @@ describe('ThreadItemCard', () => {
     renderComponent(ThreadItemCard, { props: { item, friend } });
 
     await waitFor(() => {
-      expect(screen.getByLabelText('Watched')).toBeInTheDocument();
+      expect(screen.getByLabelText('Rated 4')).toBeInTheDocument();
     });
-    expect(screen.getByLabelText('Rated 4')).toBeInTheDocument();
   });
+
+  it('should not mark a title only the sharer watched', async () => {
+    const item = itemWithKey('received-movie-285613');
+    expect(item.opinion?.watched).toBe(true);
+
+    renderComponent(ThreadItemCard, { props: { item, friend } });
+
+    await screen.findByLabelText('Rated 4');
+    await expect(
+      screen.findByLabelText('Watched', undefined, { timeout: 300 }),
+    ).rejects.toThrow();
+  });
+
+  it.each(['received', 'sent'] as const)(
+    'should mark a %s title you watched, whatever the sharer did',
+    async (direction) => {
+      const [watchedId] = UserHistoryMappedMock.movies.keys();
+      const base = itemWithKey('received-movie-285613');
+      const item: ShareThreadItem = {
+        ...base,
+        direction,
+        opinion: null,
+        target: {
+          type: 'movie',
+          id: watchedId!,
+          slug: 'watched-movie',
+          title: 'Watched movie',
+          year: 2024,
+        },
+      };
+
+      renderComponent(ThreadItemCard, { props: { item, friend } });
+
+      expect(await screen.findByLabelText('Watched')).toBeInTheDocument();
+    },
+  );
 
   it('should show nothing when the sharer did nothing with the title', async () => {
     const item = itemWithKey('sent-show-1388');
@@ -158,7 +193,7 @@ describe('ThreadItemCard', () => {
     expect(screen.queryByLabelText('Watched')).toBeNull();
   });
 
-  it('should show watched over watchlisted', async () => {
+  it('should leave out the watchlist once the sharer watched it', async () => {
     const base = itemWithKey('received-movie-285613');
     const item = {
       ...base,
@@ -168,7 +203,7 @@ describe('ThreadItemCard', () => {
     renderComponent(ThreadItemCard, { props: { item, friend } });
 
     await waitFor(() => {
-      expect(screen.getByLabelText('Watched')).toBeInTheDocument();
+      expect(screen.getByLabelText('Rated 4')).toBeInTheDocument();
     });
     expect(screen.queryByLabelText('Watchlisted')).toBeNull();
   });

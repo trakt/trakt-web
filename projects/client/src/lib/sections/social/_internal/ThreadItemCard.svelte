@@ -1,7 +1,5 @@
 <script lang="ts">
   import Link from "$lib/components/link/Link.svelte";
-  import IndicatorTags from "$lib/components/tags/IndicatorTags.svelte";
-  import WatchedTag from "$lib/components/media/tags/WatchedTag.svelte";
   import { useUser } from "$lib/features/auth/stores/useUser.ts";
   import { languageTag } from "$lib/features/i18n/index.ts";
   import * as m from "$lib/features/i18n/messages.ts";
@@ -12,10 +10,12 @@
   import { toDisplayableName } from "$lib/utils/profile/toDisplayableName";
   import { toShareUrl } from "$lib/utils/url/toShareUrl";
   import ShareTargetCover from "./ShareTargetCover.svelte";
+  import ShareWatchedTag from "./ShareWatchedTag.svelte";
   import ThreadItemFooter from "./ThreadItemFooter.svelte";
   import ThreadItemNote from "./ThreadItemNote.svelte";
   import ThreadItemOpinion from "./ThreadItemOpinion.svelte";
   import { toShareTargetView } from "$lib/sections/social/toShareTargetView";
+  import { useShareTargetMedia } from "./useShareTargetMedia.ts";
 
   type ThreadItemCardProps = {
     item: ShareThreadItem;
@@ -27,6 +27,7 @@
   const { user } = useUser();
 
   const view = $derived(toShareTargetView(item.target));
+  const media = $derived(useShareTargetMedia(item.target));
   const isReceived = $derived(item.direction === "received");
   const isNew = $derived(isReceived && item.openedAt == null);
 
@@ -77,12 +78,8 @@
             <ShareTargetCover {view} />
           </Link>
         </div>
-        {#if item.opinion?.watched}
-          <IndicatorTags>
-            <span role="img" aria-label={m.tag_text_watched()}>
-              <WatchedTag variant="full" />
-            </span>
-          </IndicatorTags>
+        {#if $media}
+          <ShareWatchedTag media={$media} />
         {/if}
       </div>
 
@@ -140,7 +137,6 @@
       display: flex;
       align-items: center;
       gap: var(--gap-xs);
-      padding-inline: var(--ni-6);
     }
 
     .visually-hidden {
