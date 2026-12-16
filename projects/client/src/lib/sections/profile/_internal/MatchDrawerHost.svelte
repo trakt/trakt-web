@@ -6,12 +6,14 @@
 
   type MatchDrawerHostProps = DisplayableProfileProps & {
     onClose: () => void;
+    closesOnBack?: boolean;
   };
 
-  const { slug, profile, onClose }: MatchDrawerHostProps = $props();
+  const { slug, profile, onClose, closesOnBack }: MatchDrawerHostProps =
+    $props();
 
   const { mode } = useDiscover();
   const { match } = $derived(useMatch({ slug, mode: $mode }));
 </script>
 
-<MatchDrawer match={$match} {profile} {onClose} />
+<MatchDrawer match={$match} {profile} {onClose} {closesOnBack} />

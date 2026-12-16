@@ -166,6 +166,7 @@
     slug={toUserSlug(detailFriend.user)}
     profile={detailFriend.user}
     onClose={close}
+    closesOnBack
   />
 {/if}
 

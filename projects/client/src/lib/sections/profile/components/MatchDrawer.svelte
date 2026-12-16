@@ -9,13 +9,14 @@
   type MatchDrawerProps = {
     onClose: () => void;
     match?: UserMatch;
+    closesOnBack?: boolean;
   } & Pick<DisplayableProfileProps, "profile">;
 
-  const { onClose, match, profile }: MatchDrawerProps = $props();
+  const { onClose, match, profile, closesOnBack }: MatchDrawerProps = $props();
 
   const { user } = useUser();
 </script>
 
-<Drawer {onClose} title={m.match_drawer_title()} size="auto">
+<Drawer {onClose} title={m.match_drawer_title()} size="auto" {closesOnBack}>
   <MatchBreakdown {match} user={$user} {profile} />
 </Drawer>

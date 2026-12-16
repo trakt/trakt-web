@@ -48,6 +48,8 @@
     // Raise this drawer (and its underlay) above a base-layer drawer, so a
     // drawer stacked on top of another still closes on outside tap.
     elevated?: boolean;
+    // Phones always close on browser back; this does the same on every width.
+    closesOnBack?: boolean;
   };
 
   const {
@@ -72,6 +74,7 @@
     headerVariant = "default",
     headerSurface = "frosted",
     elevated = false,
+    closesOnBack = false,
   }: DrawerProps = $props();
 
   const isMobile = useMedia(WellKnownMediaQuery.mobile);
@@ -80,7 +83,8 @@
   let isClosedByBrowser = $state(false);
 
   useDrawerHistoryTrap({
-    isEnabled: () => $isMobile && dismissal !== "manual",
+    isEnabled: () =>
+      ($isMobile || closesOnBack) && dismissal !== "manual",
     isPresent: () => drawerElement?.dataset.present !== "false",
     onPop: () => onDismiss(),
     onBrowserTransition: () => (isClosedByBrowser = true),
