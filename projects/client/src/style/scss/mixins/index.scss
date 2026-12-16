@@ -33,6 +33,21 @@
   box-shadow: var(--shadow-menu);
 }
 
+@mixin yir-surface {
+  color: var(--shade-10);
+  background:
+    radial-gradient(
+        circle,
+        color-mix(in srgb, var(--shade-10) 7%, transparent) 0.75px,
+        transparent 1px
+      )
+      center / var(--ni-14) var(--ni-14),
+    linear-gradient(
+      color-mix(in srgb, var(--purple-900) 40%, var(--shade-940)),
+      var(--shade-930)
+    );
+}
+
 @mixin navbar-entry-surface {
   position: relative;
   display: inline-flex;
