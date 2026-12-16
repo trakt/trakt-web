@@ -100,17 +100,15 @@
     text-align: center;
 
     @include for-tablet-lg {
-      --yir-visitor-upsell-gutter: max(
-        var(--ni-48),
-        var(--layout-sidebar-distance)
-      );
+      --yir-visitor-upsell-gutter: var(--ni-48);
+
+      padding-inline-start: calc(var(--layout-sidebar-distance) + var(--ni-24));
     }
 
     @include for-desktop {
-      --yir-visitor-upsell-gutter: max(
-        var(--ni-72),
-        var(--layout-sidebar-distance)
-      );
+      --yir-visitor-upsell-gutter: var(--ni-72);
+
+      padding-inline-start: calc(var(--layout-sidebar-distance) + var(--ni-32));
 
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       align-items: center;
