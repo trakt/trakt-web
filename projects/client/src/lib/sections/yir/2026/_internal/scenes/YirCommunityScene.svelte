@@ -279,7 +279,7 @@
       display: block;
       margin-block: var(--ni-4) var(--ni-16);
       font-family: var(--yir-font-display);
-      font-size: clamp(var(--ni-64), 10cqi, var(--ni-120));
+      font-size: min(clamp(var(--ni-64), 10cqi, var(--ni-120)), 18cqi);
       font-weight: inherit;
       line-height: 1;
       color: var(--color-yir-accent);
