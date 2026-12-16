@@ -5,6 +5,7 @@ type PersonaPalette = {
   ink: string;
   accent: string;
   display: string;
+  digitWidth: number;
   body: string;
 };
 
@@ -20,6 +21,7 @@ const PALETTES: Record<YirPersonaId, PersonaPalette> = {
     accent: 'oklch(73.4% 0.186 355.3)',
     display:
       '"Dela Gothic One", "Dela Gothic One Fallback", "Dela Gothic One Android Fallback", sans-serif',
+    digitWidth: 0.92,
     body: BODY,
   },
   'day-one-devotee': {
@@ -28,6 +30,7 @@ const PALETTES: Record<YirPersonaId, PersonaPalette> = {
     accent: 'oklch(66.9% 0.219 20.9)',
     display:
       '"Archivo Black", "Archivo Black Fallback", "Archivo Black Android Fallback", sans-serif',
+    digitWidth: 0.67,
     body: BODY,
   },
   'weekend-marathoner': {
@@ -36,6 +39,7 @@ const PALETTES: Record<YirPersonaId, PersonaPalette> = {
     accent: 'oklch(53.9% 0.193 6.5)',
     display:
       '"Shrikhand", "Shrikhand Fallback", "Shrikhand Android Fallback", serif',
+    digitWidth: 0.71,
     body: BODY,
   },
   'comfort-rewatcher': {
@@ -43,6 +47,7 @@ const PALETTES: Record<YirPersonaId, PersonaPalette> = {
     ink: 'oklch(98.1% 0.030 154.7)',
     accent: 'oklch(90.3% 0.175 150.4)',
     display: '"VT323", "VT323 Fallback", "VT323 Android Fallback", monospace',
+    digitWidth: 0.4,
     body: BODY,
   },
   omnivore: {
@@ -51,6 +56,7 @@ const PALETTES: Record<YirPersonaId, PersonaPalette> = {
     accent: 'oklch(78.6% 0.130 204.3)',
     display:
       '"Bricolage Grotesque", "Bricolage Grotesque Fallback", "Bricolage Grotesque Android Fallback", sans-serif',
+    digitWidth: 0.59,
     body: '"Bricolage Grotesque", "Bricolage Grotesque Fallback", "Bricolage Grotesque Android Fallback", sans-serif',
   },
   'opening-night': {
@@ -59,6 +65,7 @@ const PALETTES: Record<YirPersonaId, PersonaPalette> = {
     accent: 'oklch(84.3% 0.141 85.5)',
     display:
       '"Abril Fatface", "Abril Fatface Fallback", "Abril Fatface Android Fallback", serif',
+    digitWidth: 0.66,
     body: BODY,
   },
   cinephile: {
@@ -67,6 +74,7 @@ const PALETTES: Record<YirPersonaId, PersonaPalette> = {
     accent: 'oklch(73.1% 0.132 73.9)',
     display:
       '"Instrument Serif", "Instrument Serif Fallback", "Instrument Serif Android Fallback", serif',
+    digitWidth: 0.46,
     body: PLEX,
   },
   critic: {
@@ -75,6 +83,7 @@ const PALETTES: Record<YirPersonaId, PersonaPalette> = {
     accent: 'oklch(50.1% 0.178 28.7)',
     display:
       '"Playfair Display", "Playfair Display Fallback", "Playfair Display Android Fallback", serif',
+    digitWidth: 0.65,
     body: PLEX,
   },
   loyalist: {
@@ -83,6 +92,7 @@ const PALETTES: Record<YirPersonaId, PersonaPalette> = {
     accent: 'oklch(78.6% 0.102 84.2)',
     display:
       '"Cormorant Garamond", "Cormorant Garamond Fallback", "Cormorant Garamond Android Fallback", serif',
+    digitWidth: 0.48,
     body: PLEX,
   },
   curator: {
@@ -90,6 +100,7 @@ const PALETTES: Record<YirPersonaId, PersonaPalette> = {
     ink: 'oklch(23.0% 0.004 106.7)',
     accent: 'oklch(50.5% 0.171 259.2)',
     display: PLEX,
+    digitWidth: 0.6,
     body: PLEX,
   },
   wildcard: {
@@ -98,6 +109,7 @@ const PALETTES: Record<YirPersonaId, PersonaPalette> = {
     accent: 'oklch(53.9% 0.193 6.5)',
     display:
       '"Abril Fatface", "Abril Fatface Fallback", "Abril Fatface Android Fallback", serif',
+    digitWidth: 0.66,
     body: BODY,
   },
   'opening-act': {
@@ -105,6 +117,7 @@ const PALETTES: Record<YirPersonaId, PersonaPalette> = {
     ink: 'oklch(95.1% 0.012 96.4)',
     accent: 'oklch(88.0% 0.135 86.1)',
     display: '"Caveat", "Caveat Fallback", "Caveat Android Fallback", cursive',
+    digitWidth: 0.45,
     body: BODY,
   },
 };
@@ -114,6 +127,7 @@ const HOUSE: PersonaPalette = {
   ink: 'var(--color-text-primary)',
   accent: 'var(--color-month-review-accent)',
   display: BODY,
+  digitWidth: 0.6,
   body: BODY,
 };
 

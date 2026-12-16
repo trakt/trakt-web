@@ -82,7 +82,7 @@
 
     <div class="yir-countries">
       <div class="yir-countries-count" data-reveal>
-        <b>
+        <b style:--yir-count-chars={formatNumber(group.countryCount).length}>
           <YirCountUp
             value={group.countryCount}
             active={isInView}
@@ -248,6 +248,7 @@
   }
 
   .yir-countries-count {
+    container-type: inline-size;
     display: flex;
     flex-direction: column;
     gap: var(--ni-8);
@@ -255,7 +256,10 @@
     b {
       font-family: var(--yir-font-display);
       font-weight: 400;
-      font-size: clamp(var(--ni-96), 16vw, var(--ni-200));
+      font-size: min(
+        clamp(var(--ni-96), 16vw, var(--ni-200)),
+        calc(100cqi / (var(--yir-count-chars) * var(--yir-digit-width)))
+      );
       line-height: 0.85;
       color: var(--color-yir-accent);
     }

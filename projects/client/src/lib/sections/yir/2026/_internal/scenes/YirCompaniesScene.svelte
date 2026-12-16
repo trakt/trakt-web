@@ -51,7 +51,7 @@
   {#snippet children(isInView)}
     <div class="yir-companies" data-reveal style:--d="calc(var(--yir-beat) * 2)">
       <div class="yir-companies-count">
-        <b>
+        <b style:--yir-count-chars={formatCount(companies.length).length}>
           <YirCountUp
             value={companies.length}
             active={isInView}
@@ -103,6 +103,7 @@
   }
 
   .yir-companies-count {
+    container-type: inline-size;
     display: flex;
     flex-direction: column;
     gap: var(--ni-8);
@@ -110,7 +111,10 @@
     b {
       font-family: var(--yir-font-display);
       font-weight: 400;
-      font-size: clamp(var(--ni-96), 16vw, var(--ni-200));
+      font-size: min(
+        clamp(var(--ni-96), 16vw, var(--ni-200)),
+        calc(100cqi / (var(--yir-count-chars) * var(--yir-digit-width)))
+      );
       line-height: 0.85;
       color: var(--color-yir-accent);
     }
