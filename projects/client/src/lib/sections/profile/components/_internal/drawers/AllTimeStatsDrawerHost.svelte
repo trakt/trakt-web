@@ -13,6 +13,7 @@
   import AllTimeReviewLink from "../AllTimeReviewLink.svelte";
   import AllTimeStatTile from "../AllTimeStatTile.svelte";
   import type { StatIconKey } from "../StatIconKey.ts";
+  import { toYearToDateYear } from "../toYearToDateYear.ts";
   import { onMount } from "svelte";
 
   const ANALYTICS_SOURCE = "all-time-stats";
@@ -25,9 +26,7 @@
 
   const { details, isLoading } = useAllTimeStatsDetails();
 
-  const now = new Date();
-  const currentYear =
-    now.getUTCMonth() === 0 ? now.getUTCFullYear() - 1 : now.getUTCFullYear();
+  const currentYear = toYearToDateYear(new Date());
   const previousYear = currentYear - 1;
 
   const { user } = useUser();

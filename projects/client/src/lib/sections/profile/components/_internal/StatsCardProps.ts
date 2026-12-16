@@ -14,5 +14,6 @@ export type StatsCardProps = {
   title: string;
   stats: StatsCardStats;
   isLoading: boolean;
+  action?: Snippet;
   footer: Snippet;
 };

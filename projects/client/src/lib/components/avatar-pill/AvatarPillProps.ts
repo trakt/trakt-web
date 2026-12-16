@@ -9,6 +9,7 @@ type AvatarPillBaseProps = {
   ariaLabel: string;
   badge?: Snippet;
   icon?: Snippet;
+  size?: 'normal' | 'small';
 };
 
 type AvatarPillLinkProps = AvatarPillBaseProps & {
