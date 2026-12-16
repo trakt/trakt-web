@@ -1,7 +1,8 @@
 <script lang="ts">
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import MonthInReview from "../month-in-review/MonthInReview.svelte";
-  import YearInReview from "../year-in-review/YearInReview.svelte";
+  import YirSplash from "../year-in-review/YirSplash.svelte";
+  import YirStrip from "../year-in-review/YirStrip.svelte";
   import BannerContainer from "./BannerContainer.svelte";
   import { useReviewBanners } from "./useReviewBanners";
 
@@ -9,15 +10,27 @@
   const { yir, mir } = useReviewBanners(now);
 </script>
 
-{#if $yir.isVisible}
-  <RenderFor audience="vip">
+{#if $yir?.moment === "splash"}
+  <YirSplash year={$yir.year} onDismiss={$yir.markSplashSeen} />
+{/if}
+
+{#if $yir?.moment === "entry"}
+  {#snippet yearInReview()}
     <BannerContainer>
-      <YearInReview onDismiss={$yir.dismiss} year={$yir.year} />
+      <YirStrip year={$yir.year} onDismiss={$yir.dismiss} />
     </BannerContainer>
+  {/snippet}
+
+  <RenderFor audience="all" device={["mobile", "tablet-sm"]}>
+    {@render yearInReview()}
+  </RenderFor>
+
+  <RenderFor audience="all" device={["tablet-lg", "desktop"]} input={["touch"]}>
+    {@render yearInReview()}
   </RenderFor>
 {/if}
 
-{#if $mir.isVisible}
+{#if $mir?.isVisible}
   {#snippet monthInReview()}
     <BannerContainer>
       <MonthInReview

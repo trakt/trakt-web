@@ -4,12 +4,13 @@ import { getNextMonth } from '$lib/utils/date/getNextMonth.ts';
 import { getPreviousMonth } from '$lib/utils/date/getPreviousMonth.ts';
 import { getStartOfWeek } from '$lib/utils/date/getStartOfWeek.ts';
 import { isFirstWeekOfMonth } from '$lib/utils/date/isFirstWeekOfMonth.ts';
-import { map } from 'rxjs';
+import { combineLatest, map } from 'rxjs';
 import { getEndOfYear } from '$lib/utils/date/getEndOfYear.ts';
 import { isInDateRange } from '$lib/utils/date/isInDateRange.ts';
 import { MIR_BANNER_ID } from '../month-in-review/constants/index.ts';
-import { YIR_BANNER_ID } from '../year-in-review/constants/index.ts';
+import { toYirMoment } from './toYirMoment.ts';
 import { useBannerDismissal } from '../useBannerDismissal.ts';
+import { useYirBannerRecord } from './useYirBannerRecord.ts';
 
 function isInYirRange(date: Date) {
   const isFirstMonth = date.getMonth() === 0;
@@ -29,15 +30,23 @@ export function useReviewBanners(date: Date) {
 
   const { isDismissed: isMirDismissed, dismiss: dismissMir } =
     useBannerDismissal(MIR_BANNER_ID, getMonthKey(date));
-  const { isDismissed: isYirDismissed, dismiss: dismissYir } =
-    useBannerDismissal(YIR_BANNER_ID, `${year}`);
+  const yirBanner = useYirBannerRecord(`yir-${year}`);
 
-  const hasMir = isMirDismissed.pipe(
-    map((isDismissed) => isFirstWeekOfMonth(date) && !isDismissed),
+  const yirMoment = yirBanner.record.pipe(
+    map((record) =>
+      toYirMoment({
+        record,
+        now: date.getTime(),
+        isInWindow: isInYirRange(date),
+      }),
+    ),
   );
 
-  const hasYir = isYirDismissed.pipe(
-    map((isDismissed) => isInYirRange(date) && !isDismissed),
+  const hasMir = combineLatest([isMirDismissed, yirMoment]).pipe(
+    map(
+      ([isDismissed, moment]) =>
+        isFirstWeekOfMonth(date) && !isDismissed && moment !== 'entry',
+    ),
   );
 
   return {
@@ -49,11 +58,12 @@ export function useReviewBanners(date: Date) {
         hiddenUntil: getNextMonth(date),
       })),
     ),
-    yir: hasYir.pipe(
-      map((isVisible) => ({
-        isVisible,
-        dismiss: dismissYir,
+    yir: yirMoment.pipe(
+      map((moment) => ({
+        moment,
         year,
+        markSplashSeen: () => yirBanner.mark('splashSeenAt'),
+        dismiss: () => yirBanner.mark('bannerDismissedAt'),
       })),
     ),
   };

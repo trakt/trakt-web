@@ -11,7 +11,7 @@
   device={["tablet-lg", "desktop"]}
   input={["mouse"]}
 >
-  {#if $mir.isVisible}
+  {#if $mir?.isVisible}
     <MonthInReviewPill
       month={$mir.month}
       hiddenUntil={$mir.hiddenUntil}

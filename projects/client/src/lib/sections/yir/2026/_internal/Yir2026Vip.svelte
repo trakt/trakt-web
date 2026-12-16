@@ -63,7 +63,7 @@
   });
 
   const isReelRequested = $derived(page.url.searchParams.get("reel") === "1");
-  const isReelOpen = $derived(isReelRequested || (isMe && !$isSeen));
+  const isReelOpen = $derived(isReelRequested || (isMe && $isSeen === false));
 
   const webview = useWebviewSession();
   const navbarMode = $derived(

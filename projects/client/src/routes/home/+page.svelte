@@ -12,6 +12,7 @@
   import WatchList from "$lib/sections/lists/watchlist/WatchList.svelte";
   import NavbarStateSetter from "$lib/sections/navbar/NavbarStateSetter.svelte";
   import MonthInReviewNavbarEntry from "$lib/sections/banner/month-in-review/MonthInReviewNavbarEntry.svelte";
+  import YirNavbarEntry from "$lib/sections/banner/year-in-review/YirNavbarEntry.svelte";
   import StreakCallout from "$lib/sections/stats/StreakCallout.svelte";
   import TodayStoryViewerHost from "$lib/sections/today/TodayStoryViewerHost.svelte";
   import { DEFAULT_SHARE_COVER } from "$lib/utils/assets";
@@ -27,6 +28,7 @@
 </script>
 
 {#snippet monthInReviewEntry()}
+  <YirNavbarEntry />
   <MonthInReviewNavbarEntry />
 {/snippet}
 
