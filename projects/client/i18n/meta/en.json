@@ -14008,12 +14008,33 @@
       }
     },
     "yir_2026_persona_preparing": {
-      "default": "Rewinding your year…",
-      "description": "Loader text on the 2026 Year in Review while the viewer's persona is still being calculated, for example right after they became VIP. Their regular stats show underneath."
+      "default": "Rewinding your year",
+      "description": "Small kicker above the title on the 2026 Year in Review while the viewer's persona is still being calculated, for example right after they became VIP."
+    },
+    "yir_2026_persona_preparing_title": {
+      "default": "Finding your {year} persona",
+      "description": "Big title on the 2026 Year in Review while the viewer's persona is still being calculated, for example right after they became VIP.",
+      "variables": {
+        "year": {
+          "type": "string"
+        }
+      }
+    },
+    "yir_2026_persona_preparing_body": {
+      "default": "We're going through your year to find your persona. This usually takes a few minutes, and it opens right here when it's ready.",
+      "description": "Text under the title on the 2026 Year in Review while the viewer's persona is still being calculated, for example right after they became VIP."
     },
     "yir_2026_persona_delayed": {
-      "default": "Your persona will be ready shortly",
-      "description": "Shown on the 2026 Year in Review when the viewer's persona is taking longer than expected to calculate. Replaces the loader; their regular stats show underneath."
+      "default": "Taking a little longer than usual",
+      "description": "Big title on the 2026 Year in Review when the viewer's persona is taking longer than expected to calculate."
+    },
+    "yir_2026_persona_delayed_body": {
+      "default": "We're still working out your persona. Check back in a bit, it will be waiting for you here.",
+      "description": "Text under the title on the 2026 Year in Review when the viewer's persona is taking longer than expected to calculate."
+    },
+    "yir_2026_persona_year_so_far": {
+      "default": "See your year so far",
+      "description": "Button on the 2026 Year in Review when the viewer's persona is taking longer than expected to calculate. Opens their regular year-to-date stats instead."
     },
     "preview_feature_title_vip_veteran": {
       "default": "VIP veteran status",
