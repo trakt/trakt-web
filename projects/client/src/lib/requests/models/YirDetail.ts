@@ -148,6 +148,26 @@ const YirGlobalTopItemSchema = z.object({
   entry: MediaEntrySchema,
 });
 
+// Year only: VIP-wide totals for the year. `beatsPercent` ranks the review
+// owner's watch time against all VIPs.
+const YirCommunityTopItemSchema = z.object({
+  plays: z.number(),
+  entry: MediaEntrySchema,
+});
+
+const YirCommunitySchema = z.object({
+  minutes: z.number(),
+  episodes: z.number(),
+  movies: z.number(),
+  topShows: YirCommunityTopItemSchema.array(),
+  topMovies: YirCommunityTopItemSchema.array(),
+  busiestHour: z.number(),
+  ratings: z.number(),
+  comments: z.number(),
+  lists: z.number(),
+  beatsPercent: z.number(),
+});
+
 const YirWatchedMovieSchema = z.object({
   type: z.literal('movie'),
   watchedAt: z.date(),
@@ -243,6 +263,7 @@ export const YirDetailSchema = z.object({
   // Month in Review only: subscription services the period's plays were
   // available on.
   streamingServices: YirStreamingServicesSchema.nullish(),
+  community: YirCommunitySchema.nullish(),
 });
 
 export type YirDetail = z.infer<typeof YirDetailSchema>;
@@ -267,3 +288,4 @@ export type YirWatchedItem = z.infer<typeof YirWatchedItemSchema>;
 export type YirWatchedMovie = z.infer<typeof YirWatchedMovieSchema>;
 export type YirWatchedEpisode = z.infer<typeof YirWatchedEpisodeSchema>;
 export type YirStreamingServices = z.infer<typeof YirStreamingServicesSchema>;
+export type YirCommunity = z.infer<typeof YirCommunitySchema>;
