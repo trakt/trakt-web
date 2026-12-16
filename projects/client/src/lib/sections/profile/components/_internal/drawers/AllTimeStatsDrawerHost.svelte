@@ -8,6 +8,7 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import UpsellCta from "$lib/features/upsell/UpsellCta.svelte";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
+  import { useIsYirOpen } from "$lib/sections/yir/useIsYirOpen.ts";
   import { useAllTimeStatsDetails } from "$lib/sections/profile/stores/useAllTimeStatsDetails.ts";
   import AllTimeReviewLink from "../AllTimeReviewLink.svelte";
   import AllTimeStatTile from "../AllTimeStatTile.svelte";
@@ -33,8 +34,14 @@
   const yearToDateHref = $derived(
     UrlBuilder.users($user.slug).yearToDate(currentYear),
   );
+  const isYearInReviewOpen = useIsYirOpen(currentYear);
+  const reviewYear = $derived($isYearInReviewOpen ? currentYear : previousYear);
   const yearInReviewHref = $derived(
-    UrlBuilder.users($user.slug).yearToDate(previousYear),
+    UrlBuilder.users($user.slug).yearToDate(reviewYear),
+  );
+  const yearToDateTarget = UrlBuilder.users("me").yearToDate(currentYear);
+  const yearInReviewTarget = $derived(
+    UrlBuilder.users("me").yearToDate(reviewYear),
   );
 
   const { track } = useTrack(AnalyticsEvent.Link);
@@ -166,26 +173,29 @@
     <div class="all-time-stats-review-links">
       <AllTimeReviewLink
         href={yearInReviewHref}
-        label={m.button_label_year_in_review({ year: `${previousYear}` })}
-        text={m.button_text_year_in_review({ year: `${previousYear}` })}
+        label={m.button_label_year_in_review({ year: `${reviewYear}` })}
+        text={m.button_text_year_in_review({ year: `${reviewYear}` })}
         onclick={() =>
-          track({ source: ANALYTICS_SOURCE, target: yearInReviewHref })}
+          track({ source: ANALYTICS_SOURCE, target: yearInReviewTarget })}
       >
         {#snippet icon()}
           <SparkleIcon />
         {/snippet}
       </AllTimeReviewLink>
 
-      <AllTimeReviewLink
-        href={yearToDateHref}
-        label={m.button_label_year_to_date()}
-        text={m.button_text_year_to_date()}
-        onclick={() => track({ source: ANALYTICS_SOURCE, target: yearToDateHref })}
-      >
-        {#snippet icon()}
-          <TrendLineUpIcon />
-        {/snippet}
-      </AllTimeReviewLink>
+      {#if !$isYearInReviewOpen}
+        <AllTimeReviewLink
+          href={yearToDateHref}
+          label={m.button_label_year_to_date()}
+          text={m.button_text_year_to_date()}
+          onclick={() =>
+            track({ source: ANALYTICS_SOURCE, target: yearToDateTarget })}
+        >
+          {#snippet icon()}
+            <TrendLineUpIcon />
+          {/snippet}
+        </AllTimeReviewLink>
+      {/if}
     </div>
   </div>
 </Drawer>
