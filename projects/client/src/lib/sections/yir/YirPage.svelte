@@ -10,6 +10,7 @@
   import { map, of } from "rxjs";
   import ReviewPageShell from "./_internal/ReviewPageShell.svelte";
   import YirHeader from "./_internal/YirHeader.svelte";
+  import YirOwnSlugAddressBar from "./_internal/YirOwnSlugAddressBar.svelte";
   import { useYirDetail } from "./_internal/useYirDetail";
   import Yir2026 from "./2026/Yir2026.svelte";
   import YirAllTime from "./all-time/YirAllTime.svelte";
@@ -88,6 +89,10 @@
     {/if}
   </ReviewPageShell>
 {/snippet}
+
+{#if slug === "me" && !slurm}
+  <YirOwnSlugAddressBar />
+{/if}
 
 {#if year === 2026}
   <Yir2026

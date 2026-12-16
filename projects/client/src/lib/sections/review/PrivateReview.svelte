@@ -1,6 +1,7 @@
 <script lang="ts">
   import Button from "$lib/components/buttons/Button.svelte";
   import LockIcon from "$lib/components/icons/LockIcon.svelte";
+  import { useUser } from "$lib/features/auth/stores/useUser";
   import * as m from "$lib/features/i18n/messages.ts";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
 
@@ -20,10 +21,11 @@
     isPrivateProfile?: boolean;
   } = $props();
 
+  const { user } = useUser();
   const ownHref = $derived(
     month === undefined
-      ? UrlBuilder.users("me").yearToDate(year)
-      : UrlBuilder.users("me").monthInReview(year, month),
+      ? UrlBuilder.users($user.slug).yearToDate(year)
+      : UrlBuilder.users($user.slug).monthInReview(year, month),
   );
 </script>
 
