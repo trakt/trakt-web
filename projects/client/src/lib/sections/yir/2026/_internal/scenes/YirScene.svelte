@@ -39,7 +39,9 @@
           title: kicker,
         })}
       </span>
-      <h2 class="yir-scene-title" data-reveal style:--d="calc(var(--yir-beat) * 0.4)">{title}</h2>
+      <h2 class="yir-scene-title" data-reveal style:--d="calc(var(--yir-beat) * 0.4)">
+        <span class="yir-scene-title-wipe"><span class="yir-scene-title-text">{title}</span></span>
+      </h2>
       {#if lead}
         <p class="yir-scene-lead" data-reveal style:--d="var(--yir-beat)">{lead}</p>
       {/if}
@@ -184,29 +186,54 @@
     z-index: var(--layer-base);
   }
 
-  .trakt-yir-scene :global([data-reveal]) {
-    transition:
-      opacity var(--yir-t-reveal) ease,
-      transform var(--yir-t-reveal) var(--yir-ease),
-      clip-path calc(var(--yir-beat) * 5.5) cubic-bezier(0.25, 1, 0.5, 1);
-    transition-delay: var(--d, 0ms);
-  }
-
   .yir-scene-title {
-    clip-path: inset(-0.3em -5% -0.5em -5%);
-    transition-duration: calc(var(--yir-beat) * 4.5), calc(var(--yir-beat) * 5.5), calc(var(--yir-beat) * 5.5);
+    transition-duration: calc(var(--yir-beat) * 4.5), calc(var(--yir-beat) * 5.5);
   }
 
   .trakt-yir-scene:not(.is-in) .yir-scene-title {
-    clip-path: inset(100% -5% -0.5em -5%);
     transform: translateY(var(--ni-16));
+  }
+
+  .yir-scene-title-wipe,
+  .yir-scene-title-text {
+    display: block;
+    font: inherit;
+  }
+
+  .yir-scene-title-wipe {
+    overflow: hidden;
+    margin: -0.3em -0.1em -0.5em;
+  }
+
+  .yir-scene-title-text {
+    padding: 0.3em 0.1em 0.5em;
+  }
+
+  .yir-scene-title-wipe,
+  .yir-scene-title-text {
+    transition: translate calc(var(--yir-beat) * 5.5) cubic-bezier(0.25, 1, 0.5, 1) var(--d, 0ms);
+  }
+
+  .trakt-yir-scene:not(.is-in) .yir-scene-title-wipe {
+    translate: 0 100%;
+  }
+
+  .trakt-yir-scene:not(.is-in) .yir-scene-title-text {
+    translate: 0 -100%;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .trakt-yir-scene::before,
     .trakt-yir-scene::after,
-    .trakt-yir-scene :global([data-reveal]) {
+    .trakt-yir-scene :global([data-reveal]),
+    .yir-scene-title-wipe,
+    .yir-scene-title-text {
       transition: none;
+    }
+
+    .trakt-yir-scene:not(.is-in) .yir-scene-title-wipe,
+    .trakt-yir-scene:not(.is-in) .yir-scene-title-text {
+      translate: none;
     }
 
     .trakt-yir-scene::before {
@@ -215,10 +242,6 @@
 
     .trakt-yir-scene::after {
       opacity: 1;
-    }
-
-    .trakt-yir-scene:not(.is-in) .yir-scene-title {
-      clip-path: none;
     }
   }
 
