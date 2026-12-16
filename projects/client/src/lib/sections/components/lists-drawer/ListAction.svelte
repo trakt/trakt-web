@@ -7,6 +7,7 @@
   import type { ListTarget } from "$lib/models/ListTarget";
   import { useListedOnIds } from "$lib/stores/useListedOnIds";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
+  import { getInlineListsHost } from "./getInlineListsHost.ts";
 
   type ListActionProps = {
     size?: "normal" | "small";
@@ -32,6 +33,16 @@
   const { isLoading } = useListedOnIds({ target$ });
 
   const isDisabled = $derived(disabled || $isLoading);
+
+  const inlineListsHost = getInlineListsHost();
+
+  const onAsk = $derived(() => {
+    if (inlineListsHost?.open({ title, target })) {
+      return;
+    }
+
+    onClick();
+  });
 </script>
 
 {#if style === "normal"}
@@ -65,7 +76,7 @@
 
 {#if style === "dropdown-item"}
   <DropdownItem
-    onclick={onClick}
+    onclick={onAsk}
     label={m.dropdown_label_add_remove_from_lists({ title })}
     disabled={isDisabled}
   >

@@ -8,6 +8,7 @@
     isRevealed: boolean;
     isMounted: boolean;
     reserve?: number;
+    isCompact?: boolean;
   };
 
   const {
@@ -22,6 +23,7 @@
     isRevealed,
     isMounted,
     reserve,
+    isCompact = false,
   }: MediaHoverDetailsProps = $props();
 
   const hasDistinctOriginalTitle = $derived(
@@ -56,6 +58,7 @@
   class="hover-veil"
   class:is-revealed={isRevealed}
   class:is-stacked={reserve != null}
+  class:is-compact={isCompact}
   style:--hover-veil-tone={media.colors?.[1]}
   style:--hover-veil-reserve={`${reserve ?? 0}px`}
   aria-hidden={!isRevealed}
@@ -270,6 +273,25 @@
 
     line-clamp: 4;
     -webkit-line-clamp: 4;
+  }
+
+  .is-compact {
+    .hover-veil-scrim {
+      background: linear-gradient(
+        to top,
+        var(--hover-veil-base) 0%,
+        color-mix(in oklab, var(--hover-veil-base) 90%, transparent) 38%,
+        color-mix(in oklab, var(--hover-veil-base) 40%, transparent) 58%,
+        transparent 74%
+      );
+    }
+
+    .hover-veil-title,
+    .hover-veil-original,
+    .hover-veil-genres,
+    .hover-veil-tagline {
+      display: none;
+    }
   }
 
   .hover-veil-bottom {

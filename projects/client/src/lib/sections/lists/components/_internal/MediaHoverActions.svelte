@@ -3,6 +3,9 @@
   import { useEditMode } from "$lib/features/edit-mode/useEditMode";
   import * as m from "$lib/features/i18n/messages.ts";
   import RenderFor from "$lib/guards/RenderFor.svelte";
+  import { createInlineListsHost } from "$lib/sections/components/lists-drawer/createInlineListsHost.ts";
+  import type { InlineListsHost } from "$lib/sections/components/lists-drawer/InlineListsHost.ts";
+  import ListsOptions from "$lib/sections/components/lists-drawer/ListsOptions.svelte";
   import { createInlineTrackHost } from "$lib/sections/media-actions/mark-as-watched/createInlineTrackHost.ts";
   import type { InlineTrackHost } from "$lib/sections/media-actions/mark-as-watched/InlineTrackHost.ts";
   import MarkAsWatchedOptions from "$lib/sections/media-actions/mark-as-watched/MarkAsWatchedOptions.svelte";
@@ -10,6 +13,10 @@
   import { hoverReveal } from "./hoverReveal.ts";
   import MediaHoverDetails from "./MediaHoverDetails.svelte";
   import type { MediaHoverCardProps } from "./MediaHoverCardProps.ts";
+
+  type SheetKind = "track" | "lists";
+
+  const ACTIVE_ATTRIBUTE = "data-hover-active";
 
   const {
     children,
@@ -23,36 +30,88 @@
 
   let isRevealed = $state(false);
   let hasRevealed = $state(false);
-  let listHeight = $state(0);
   let coverArea = $state<HTMLElement>();
   let actionsArea = $state<HTMLElement>();
+  let strip = $state<HTMLElement>();
+  let sheet = $state<HTMLElement>();
 
   let trackRequest = $state<Parameters<InlineTrackHost["open"]>[0]>();
-  let isTrackOpen = $state(false);
-  let trackSheet = $state<HTMLElement>();
+  let listsRequest = $state<Parameters<InlineListsHost["open"]>[0]>();
+  let sheetKind = $state<SheetKind>("track");
+  let isSheetOpen = $state(false);
+  let pressedItem: Element | null = null;
 
-  const closeTrack = () => {
-    isTrackOpen = false;
+  const sheetTitle = $derived(
+    sheetKind === "track" ? m.button_text_track() : m.header_manage_lists(),
+  );
+
+  const markActiveItem = (item: Element | null) => {
+    strip
+      ?.querySelectorAll(`[${ACTIVE_ATTRIBUTE}]`)
+      .forEach((element) => element.removeAttribute(ACTIVE_ATTRIBUTE));
+    item?.setAttribute(ACTIVE_ATTRIBUTE, "");
   };
 
-  const focusFirstTrackOption = async () => {
+  const closeSheet = () => {
+    isSheetOpen = false;
+    markActiveItem(null);
+  };
+
+  const focusFirstOption = async () => {
     await tick();
-    trackSheet
-      ?.querySelector<HTMLElement>("li")
-      ?.focus({ preventScroll: true });
+    sheet?.querySelector<HTMLElement>("li")?.focus({ preventScroll: true });
+  };
+
+  const toggleSheet = (kind: SheetKind) => {
+    if (isSheetOpen && sheetKind === kind) {
+      closeSheet();
+      return;
+    }
+
+    const hasFocusInside =
+      actionsArea?.contains(document.activeElement) ?? false;
+
+    sheetKind = kind;
+    isSheetOpen = true;
+    markActiveItem(pressedItem);
+
+    if (hasFocusInside) focusFirstOption();
+  };
+
+  const rememberPressedItem = (node: HTMLElement) => {
+    const remember = (event: Event) => {
+      pressedItem =
+        event.target instanceof Element ? event.target.closest("li") : null;
+    };
+
+    node.addEventListener("click", remember, true);
+    node.addEventListener("keydown", remember, true);
+
+    return {
+      destroy: () => {
+        node.removeEventListener("click", remember, true);
+        node.removeEventListener("keydown", remember, true);
+      },
+    };
   };
 
   createInlineTrackHost({
     open: (request) => {
       if (!isRevealed) return false;
 
-      const hasFocusInside =
-        actionsArea?.contains(document.activeElement) ?? false;
-
       trackRequest = request;
-      isTrackOpen = true;
+      toggleSheet("track");
 
-      if (hasFocusInside) focusFirstTrackOption();
+      return true;
+    },
+  });
+
+  createInlineListsHost({
+    open: (request) => {
+      if (!isRevealed) return false;
+
+      listsRequest = request;
+      toggleSheet("lists");
 
       return true;
     },
@@ -72,7 +131,7 @@
         {...details}
         {isRevealed}
         isMounted={hasRevealed}
-        reserve={listHeight}
+        isCompact
       />
     {/if}
   </div>
@@ -84,61 +143,70 @@
       <div
         class="hover-actions"
         class:is-revealed={isRevealed}
+        class:has-sheet={isSheetOpen}
         style:--hover-actions-tone={media.colors?.[1]}
         bind:this={actionsArea}
       >
-        {#if !hasDetails}
-          <div class="hover-actions-scrim"></div>
-        {/if}
+        <div class="hover-actions-scrim"></div>
 
         {#if hasRevealed}
           <ul
-            class="hover-actions-list"
+            class="hover-actions-strip"
             aria-label={m.button_label_popup_menu({ title: media.title })}
-            inert={isTrackOpen}
-            bind:offsetHeight={listHeight}
+            use:rememberPressedItem
+            bind:this={strip}
           >
             {@render items()}
           </ul>
         {/if}
 
-        {#if trackRequest}
+        {#if trackRequest || listsRequest}
           <div
-            class="hover-track-sheet"
-            class:is-open={isTrackOpen}
+            class="hover-sheet"
+            class:is-open={isSheetOpen}
             role="dialog"
             tabindex="-1"
-            aria-label={trackRequest.title}
-            inert={!isTrackOpen}
-            bind:this={trackSheet}
+            aria-label={sheetTitle}
+            inert={!isSheetOpen}
+            bind:this={sheet}
             onkeydown={(event) => {
               if (event.key !== "Escape") return;
               event.stopPropagation();
-              closeTrack();
+              closeSheet();
             }}
           >
-            <div class="hover-track-header">
-              <p class="hover-track-title">{m.button_text_track()}</p>
+            <div class="hover-sheet-header">
+              <p class="hover-sheet-title">{sheetTitle}</p>
               <button
                 type="button"
-                class="hover-track-close"
+                class="hover-sheet-close"
                 aria-label={m.button_label_close()}
-                onclick={closeTrack}
+                onclick={closeSheet}
               >
                 <CloseIcon />
               </button>
             </div>
 
-            <ul class="hover-actions-list hover-track-list">
-              {#key trackRequest}
-                <MarkAsWatchedOptions
-                  {...trackRequest.mediaStore}
-                  title={trackRequest.title}
-                  onWatched={trackRequest.onWatched}
-                  onDone={closeTrack}
-                />
-              {/key}
-            </ul>
+            <div class="hover-sheet-body">
+              {#if sheetKind === "track" && trackRequest}
+                <ul>
+                  {#key trackRequest}
+                    <MarkAsWatchedOptions
+                      {...trackRequest.mediaStore}
+                      title={trackRequest.title}
+                      onWatched={trackRequest.onWatched}
+                      onDone={closeSheet}
+                    />
+                  {/key}
+                </ul>
+              {/if}
+
+              {#if sheetKind === "lists" && listsRequest}
+                {#key listsRequest}
+                  <ListsOptions {...listsRequest} />
+                {/key}
+              {/if}
+            </div>
           </div>
         {/if}
       </div>
@@ -153,7 +221,7 @@
     onChange: (next) => {
       isRevealed = next;
       hasRevealed ||= next;
-      if (!next) closeTrack();
+      if (!next) closeSheet();
     },
   }}
 >
@@ -208,6 +276,17 @@
       var(--hover-actions-tone, var(--shade-940)) 72%,
       var(--shade-1000)
     );
+    --hover-actions-strip-height: var(--ni-48);
+    --hover-actions-glass: color-mix(
+      in srgb,
+      var(--color-overlay-foreground) 8%,
+      transparent
+    );
+    --hover-actions-glass-hover: color-mix(
+      in srgb,
+      var(--color-overlay-foreground) 18%,
+      transparent
+    );
 
     position: absolute;
     inset-block-start: 0;
@@ -226,37 +305,36 @@
 
   .hover-actions-scrim {
     position: absolute;
-    inset: 0;
+    inset-inline: 0;
+    inset-block-start: 0;
+    height: calc(var(--hover-actions-strip-height) * 2);
 
     background: linear-gradient(
-      to top,
-      var(--hover-actions-base) 0%,
-      color-mix(in oklab, var(--hover-actions-base) 94%, transparent) 55%,
-      color-mix(in oklab, var(--hover-actions-base) 70%, transparent) 80%,
-      color-mix(in oklab, var(--hover-actions-base) 35%, transparent) 100%
+      to bottom,
+      color-mix(in oklab, var(--hover-actions-base) 86%, transparent) 0%,
+      color-mix(in oklab, var(--hover-actions-base) 52%, transparent) 50%,
+      transparent 100%
     );
 
     opacity: 0;
-    transform: translateY(18%);
-    transition:
-      opacity 120ms var(--hover-actions-ease),
-      transform 120ms var(--hover-actions-ease);
+    transition: opacity 120ms var(--hover-actions-ease);
 
     .is-revealed & {
       opacity: 1;
-      transform: none;
-      transition-duration: 220ms, 260ms;
+      transition-duration: 220ms;
     }
   }
 
-  .hover-actions-list {
+  .hover-actions-strip {
     position: absolute;
     inset-inline: 0;
-    inset-block-end: 0;
+    inset-block-start: 0;
 
-    display: grid;
+    display: flex;
     gap: var(--ni-4);
 
+    box-sizing: border-box;
+    height: var(--hover-actions-strip-height);
     margin: 0;
     padding: var(--ni-8);
     list-style: none;
@@ -270,63 +348,74 @@
     }
   }
 
-  .hover-actions .hover-actions-list :global(li) {
-    --item-padding-block: var(--ni-6);
-    --item-padding-inline: var(--ni-10);
-    --icon-gap: var(--ni-8);
+  .hover-actions .hover-actions-strip :global(li) {
     --hover-actions-step: 0;
 
-    min-height: var(--ni-32);
+    flex: 1 1 0;
+    justify-content: center;
+
+    min-width: 0;
+    height: 100%;
+    padding: 0;
     border: none;
     border-radius: var(--border-radius-s);
 
     color: var(--color-overlay-foreground);
-    background-color: color-mix(
-      in srgb,
-      var(--color-overlay-foreground) 8%,
-      transparent
-    );
+    background-color: var(--hover-actions-glass);
 
     pointer-events: auto;
 
     opacity: 0;
-    transform: translateY(var(--ni-6));
+    transform: translateY(calc(var(--ni-6) * -1));
     transition:
       background-color var(--transition-increment) ease-in-out,
       opacity 90ms var(--hover-actions-ease),
       transform 90ms var(--hover-actions-ease);
   }
 
-  .hover-actions .hover-actions-list :global(li:hover:not([disabled="true"])),
-  .hover-actions .hover-actions-list :global(li:active) {
-    background-color: color-mix(
-      in srgb,
-      var(--color-overlay-foreground) 18%,
-      transparent
-    );
+  .hover-actions .hover-actions-strip :global(li),
+  .hover-actions .hover-actions-strip :global(li a) {
+    position: static;
   }
 
-  .hover-actions .hover-actions-list :global(li[data-color="red"]) {
-    color: var(--red-300);
+  .hover-actions .hover-actions-strip :global(li a) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
   }
 
-  .hover-actions .hover-actions-list :global(li:nth-child(2)) {
+  .hover-actions .hover-actions-strip :global(li:hover:not([disabled="true"])),
+  .hover-actions .hover-actions-strip :global(li:active) {
+    background-color: var(--hover-actions-glass-hover);
+  }
+
+  .hover-actions .hover-actions-strip :global(li[data-hover-active]),
+  .hover-actions
+    .hover-actions-strip
+    :global(li[data-hover-active]:hover:not([disabled="true"])) {
+    background-color: var(--color-overlay-foreground);
+  }
+
+  .hover-actions .hover-actions-strip :global(li:nth-child(2)) {
     --hover-actions-step: 1;
   }
 
-  .hover-actions .hover-actions-list :global(li:nth-child(3)) {
+  .hover-actions .hover-actions-strip :global(li:nth-child(3)) {
     --hover-actions-step: 2;
   }
 
-  .hover-actions .hover-actions-list :global(li:nth-child(4)) {
+  .hover-actions .hover-actions-strip :global(li:nth-child(4)) {
     --hover-actions-step: 3;
   }
 
-  .hover-actions .hover-actions-list :global(li:nth-child(n + 5)) {
+  .hover-actions .hover-actions-strip :global(li:nth-child(n + 5)) {
     --hover-actions-step: 4;
   }
 
-  .hover-actions.is-revealed .hover-actions-list :global(li) {
+  .hover-actions.is-revealed .hover-actions-strip :global(li) {
     opacity: 1;
     transform: none;
     transition-duration: var(--transition-increment), 200ms, 240ms;
@@ -335,76 +424,77 @@
   }
 
   @starting-style {
-    .hover-actions.is-revealed .hover-actions-list :global(li) {
+    .hover-actions.is-revealed .hover-actions-strip :global(li) {
       opacity: 0;
-      transform: translateY(var(--ni-6));
+      transform: translateY(calc(var(--ni-6) * -1));
     }
   }
 
-  .hover-actions .hover-actions-list :global(.item-icon) {
-    color: color-mix(
-      in srgb,
-      var(--color-overlay-foreground) 80%,
-      transparent
-    );
+  .hover-actions .hover-actions-strip :global(.item-icon) {
+    color: var(--color-overlay-foreground);
   }
 
-  .hover-actions .hover-actions-list :global(.item-icon svg) {
+  .hover-actions .hover-actions-strip :global(li[data-color="red"] .item-icon) {
+    color: var(--red-300);
+  }
+
+  .hover-actions
+    .hover-actions-strip
+    :global(li[data-hover-active] .item-icon) {
+    color: var(--hover-actions-base);
+  }
+
+  .hover-actions .hover-actions-strip :global(.item-icon svg) {
     width: var(--ni-16);
     height: var(--ni-16);
   }
 
-  .hover-actions .hover-actions-list :global(.item-label p) {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    line-clamp: 2;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-    white-space: normal;
-    text-wrap: balance;
-
-    font-size: var(--font-size-text-small);
-    font-weight: 600;
-    line-height: 1.25;
+  .hover-actions .hover-actions-strip :global(.item-end),
+  .hover-actions .hover-actions-strip :global(.item-subtitle) {
+    display: none;
   }
 
-  @container (width < 150px) {
-    .hover-actions .hover-actions-list :global(li) {
-      --item-padding-inline: var(--ni-8);
-      --icon-gap: var(--ni-6);
-    }
+  .hover-actions .hover-actions-strip :global(.item-label) {
+    position: absolute;
+    inset-inline: var(--ni-8);
+    inset-block-start: calc(100% - var(--ni-2));
 
-    .hover-actions .hover-actions-list :global(.item-label p) {
-      line-clamp: 3;
-      -webkit-line-clamp: 3;
-    }
+    display: flex;
+    justify-content: center;
+
+    pointer-events: none;
+
+    opacity: 0;
+    transition: opacity 100ms ease-in-out;
   }
 
-  @container (height < 210px) {
-    .hover-actions-list {
-      gap: var(--ni-2);
-      padding: var(--ni-6);
-    }
+  .hover-actions .hover-actions-strip :global(.item-label p) {
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: var(--ni-6) var(--ni-8);
+    border-radius: var(--border-radius-s);
 
-    .hover-actions .hover-actions-list :global(li) {
-      --item-padding-block: var(--ni-4);
+    font-size: var(--ni-12);
+    font-weight: 500;
+    line-height: 1;
 
-      min-height: var(--ni-28);
-    }
+    color: var(--color-text-primary);
+    background-color: var(--color-floating-surface);
   }
 
-  @container (orientation: landscape) {
-    .hover-actions-list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .hover-actions .hover-actions-strip :global(li:hover .item-label),
+  .hover-actions .hover-actions-strip :global(li:focus-visible .item-label) {
+    opacity: 1;
   }
 
-  .hover-track-sheet {
+  .hover-actions.has-sheet .hover-actions-strip :global(.item-label) {
+    display: none;
+  }
+
+  .hover-sheet {
     position: absolute;
     inset-inline: 0;
-    inset-block-end: 0;
-    max-height: 100%;
-    overflow-y: auto;
+    inset-block: var(--hover-actions-strip-height) 0;
 
     display: flex;
     flex-direction: column;
@@ -439,23 +529,25 @@
   }
 
   @starting-style {
-    .hover-track-sheet.is-open {
+    .hover-sheet.is-open {
       transform: translateY(100%);
     }
   }
 
-  .hover-track-header {
+  .hover-sheet-header {
+    flex-shrink: 0;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--ni-8);
 
-    padding-block-start: var(--ni-8);
-    padding-inline: var(--ni-12) var(--ni-8);
+    padding-block-start: var(--ni-4);
+    padding-inline: var(--ni-12) var(--ni-4);
   }
 
-  .hover-track-title {
-    font-size: var(--font-size-text-small);
+  .hover-sheet-title {
+    font-size: var(--font-size-tag);
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -467,7 +559,7 @@
     );
   }
 
-  .hover-track-close {
+  .hover-sheet-close {
     display: grid;
     place-items: center;
 
@@ -485,16 +577,12 @@
     transition: background-color var(--transition-increment) ease-in-out;
 
     :global(svg) {
-      width: var(--ni-16);
-      height: var(--ni-16);
+      width: var(--ni-12);
+      height: var(--ni-12);
     }
 
     &:hover {
-      background-color: color-mix(
-        in srgb,
-        var(--color-overlay-foreground) 14%,
-        transparent
-      );
+      background-color: var(--hover-actions-glass-hover);
     }
 
     &:focus-visible {
@@ -502,19 +590,82 @@
     }
   }
 
-  .hover-actions-list.hover-track-list {
-    position: static;
+  .hover-sheet-body {
+    --lists-options-gap: var(--ni-4);
+    --lists-options-title-color: color-mix(
+      in srgb,
+      var(--color-overlay-foreground) 72%,
+      transparent
+    );
+    --checkbox-icon-check-color: var(--hover-actions-base);
+
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+
+    padding: var(--ni-2) var(--ni-8) var(--ni-8);
+
+    > ul {
+      display: grid;
+      gap: var(--ni-4);
+
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    :global(.lists-options-title) {
+      padding-block-start: var(--ni-4);
+      padding-inline: var(--ni-4);
+    }
+  }
+
+  .hover-sheet .hover-sheet-body :global(li) {
+    --item-padding-block: var(--ni-4);
+    --item-padding-inline: var(--ni-10);
+    --icon-gap: var(--ni-8);
+
+    min-height: var(--ni-28);
+    border: none;
+    border-radius: var(--border-radius-s);
+
+    color: var(--color-overlay-foreground);
+    background-color: var(--hover-actions-glass);
+  }
+
+  .hover-sheet .hover-sheet-body :global(li:hover:not([disabled="true"])),
+  .hover-sheet .hover-sheet-body :global(li:active) {
+    background-color: var(--hover-actions-glass-hover);
+  }
+
+  .hover-sheet .hover-sheet-body :global(li[data-color="red"]) {
+    color: var(--red-300);
+  }
+
+  .hover-sheet .hover-sheet-body :global(.item-icon svg) {
+    width: var(--ni-16);
+    height: var(--ni-16);
+  }
+
+  .hover-sheet .hover-sheet-body :global(.item-end) {
+    display: none;
+  }
+
+  .hover-sheet .hover-sheet-body :global(.item-label p) {
+    font-size: var(--font-size-text-small);
+    font-weight: 600;
+    line-height: 1.25;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hover-track-sheet {
+    .hover-sheet {
       transform: none !important;
       transition-duration: 1ms !important;
     }
 
     .hover-actions-cover :global(.trakt-card-cover-image),
-    .hover-actions-scrim,
-    .hover-actions .hover-actions-list :global(li) {
+    .hover-actions .hover-actions-strip :global(li) {
       transform: none !important;
       transition-duration: 1ms !important;
       transition-delay: 0ms !important;
