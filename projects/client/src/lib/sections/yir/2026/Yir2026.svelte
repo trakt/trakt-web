@@ -2,17 +2,19 @@
   import type { YirShareOwner } from "./_internal/share/YirShareOwner";
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
   import { useTrack } from "$lib/features/analytics/useTrack.ts";
+  import { useUser } from "$lib/features/auth/stores/useUser";
   import { useWebviewSession } from "$lib/features/webview/useWebviewSession";
   import type { UserProfile } from "$lib/requests/models/UserProfile";
   import type { YirDetail } from "$lib/requests/models/YirDetail";
   import NavbarStateSetter from "$lib/sections/navbar/NavbarStateSetter.svelte";
+  import { IS_DEV } from "$lib/utils/env";
   import { toDisplayableName } from "$lib/utils/profile/toDisplayableName";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
   import type { Snippet } from "svelte";
   import { useFreeYearReview } from "./_internal/free/useFreeYearReview";
   import YirFree from "./_internal/free/YirFree.svelte";
-  import { isYirOpen } from "./_internal/isYirOpen";
   import Yir2026Vip from "./_internal/Yir2026Vip.svelte";
+  import { useIsYirOpen } from "../useIsYirOpen";
 
   const {
     detail,
@@ -48,8 +50,10 @@
     return { slug: profile.slug, isPrivate: profile.private, slurm };
   });
 
+  const { user } = useUser();
+  const isOpenByTime = $derived(useIsYirOpen(year));
   const isOpen = $derived(
-    Boolean($user?.isDirector) || IS_DEV || isYirOpen(new Date()),
+    Boolean($user?.isDirector) || IS_DEV || Boolean($isOpenByTime),
   );
   const isFree = $derived(isTierKnown && !canBeVip);
 
