@@ -172,7 +172,7 @@
         grid-template-rows: minmax(0, 1fr);
 
         @include for-tablet-lg {
-          grid-template-columns: var(--ni-260) minmax(0, 1fr);
+          grid-template-columns: var(--ni-280) minmax(0, 1fr);
         }
       }
 
