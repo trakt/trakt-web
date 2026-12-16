@@ -10,6 +10,10 @@
   import { personaAccent } from "../persona/personaAccent";
   import { personaCopy } from "../persona/personaCopy";
 
+  const {
+    accentOf = personaAccent,
+  }: { accentOf?: (id: YirPersonaId) => string } = $props();
+
   const PERSONAS = YirPersonaIdSchema.options;
   const HOLD = time.seconds(2.5);
   const FLIP = time.seconds(0.2);
@@ -78,7 +82,7 @@
   {#key current}
     <span
       class="persona-name"
-      style:--persona-accent={personaAccent(current)}
+      style:--persona-accent={accentOf(current)}
       style:--name-length={personaCopy(current).name.length}
       in:flip={{ from: -90, delay: FLIP, out: false }}
       out:flip={{ from: 90, delay: 0, out: true }}
@@ -101,7 +105,10 @@
       grid-area: 1 / 1;
 
       font-family: var(--yir-font-display);
-      font-size: min(var(--ni-32), calc(190cqi / var(--name-length)));
+      font-size: min(
+        var(--yir-persona-teaser-max, var(--ni-32)),
+        calc(190cqi / var(--name-length))
+      );
       font-weight: 700;
       line-height: 1;
       letter-spacing: -0.02em;

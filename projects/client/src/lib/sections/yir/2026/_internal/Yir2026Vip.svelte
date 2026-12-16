@@ -2,6 +2,7 @@
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
   import { useWebviewSession } from "$lib/features/webview/useWebviewSession";
+  import RenderFor from "$lib/guards/RenderFor.svelte";
   import NavbarStateSetter from "$lib/sections/navbar/NavbarStateSetter.svelte";
   import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
@@ -17,6 +18,7 @@
   import { useYirPersona } from "./useYirPersona";
   import Yir2026Hero from "./Yir2026Hero.svelte";
   import Yir2026Scenes from "./Yir2026Scenes.svelte";
+  import Yir2026VisitorUpsell from "./Yir2026VisitorUpsell.svelte";
   import type { Yir2026VipProps } from "./Yir2026VipProps";
   import YirPersonaToggles from "./YirPersonaToggles.svelte";
   import { setYirVoice } from "./voice/setYirVoice";
@@ -117,6 +119,11 @@
           />
         {/key}
         <Yir2026Scenes {detail} result={$persona} {slug} {shareOwner} {year} />
+        {#if !isMe}
+          <RenderFor audience="free">
+            <Yir2026VisitorUpsell persona={$persona.persona} />
+          </RenderFor>
+        {/if}
         <YirUpgradeSection {slug} source="yir" />
       </ReviewPageShell>
     </div>

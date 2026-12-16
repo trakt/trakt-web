@@ -1,4 +1,5 @@
 import type {
+  YirCommunity,
   YirCompany,
   YirCountriesGroup,
   YirDetail,
@@ -34,6 +35,7 @@ export type YirSceneSpec =
       activity: ReturnType<typeof deriveYirActivity>;
     }
   | { kind: 'credits'; id: string }
+  | { kind: 'community'; id: string; community: YirCommunity }
   | {
       kind: 'thanks';
       id: string;
@@ -163,6 +165,15 @@ export function buildYirScenes({
             id: 'section-last-play',
             moment: 'last' as const,
             item: detail.lastWatched,
+          },
+        ]
+      : []),
+    ...(detail.community
+      ? [
+          {
+            kind: 'community' as const,
+            id: 'section-community',
+            community: detail.community,
           },
         ]
       : []),
