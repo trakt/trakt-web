@@ -9,20 +9,32 @@
   import { createInlineTrackHost } from "$lib/sections/media-actions/mark-as-watched/createInlineTrackHost.ts";
   import type { InlineTrackHost } from "$lib/sections/media-actions/mark-as-watched/InlineTrackHost.ts";
   import MarkAsWatchedOptions from "$lib/sections/media-actions/mark-as-watched/MarkAsWatchedOptions.svelte";
+  import MoreIcon from "$lib/components/icons/MoreIcon.svelte";
   import { type Snippet, tick } from "svelte";
+  import { createHoverStripScope } from "./createHoverStripScope.ts";
   import { hoverReveal } from "./hoverReveal.ts";
   import MediaHoverDetails from "./MediaHoverDetails.svelte";
   import type { MediaHoverCardProps } from "./MediaHoverCardProps.ts";
 
-  type SheetKind = "track" | "lists";
+  type SheetKind = "track" | "lists" | "more";
+
+  const SHEET_TITLES: Record<SheetKind, () => string> = {
+    track: m.button_text_track,
+    lists: m.header_manage_lists,
+    more: m.tab_text_more,
+  };
 
   const ACTIVE_ATTRIBUTE = "data-hover-active";
 
   const {
     children,
     hasDetails = false,
+    orientation = "portrait",
     ...details
-  }: MediaHoverCardProps & { hasDetails?: boolean } = $props();
+  }: MediaHoverCardProps & {
+    hasDetails?: boolean;
+    orientation?: "portrait" | "landscape";
+  } = $props();
 
   const media = $derived(details.media);
 
@@ -41,9 +53,7 @@
   let isSheetOpen = $state(false);
   let pressedItem: Element | null = null;
 
-  const sheetTitle = $derived(
-    sheetKind === "track" ? m.button_text_track() : m.header_manage_lists(),
-  );
+  const sheetTitle = $derived(SHEET_TITLES[sheetKind]());
 
   const markActiveItem = (item: Element | null) => {
     strip
@@ -95,6 +105,8 @@
     };
   };
 
+  createHoverStripScope();
+
   createInlineTrackHost({
     open: (request) => {
       if (!isRevealed) return false;
@@ -144,6 +156,7 @@
         class="hover-actions"
         class:is-revealed={isRevealed}
         class:has-sheet={isSheetOpen}
+        data-orientation={orientation}
         style:--hover-actions-tone={media.colors?.[1]}
         bind:this={actionsArea}
       >
@@ -157,10 +170,26 @@
             bind:this={strip}
           >
             {@render items()}
+
+            <li class="hover-actions-more">
+              <button
+                type="button"
+                aria-label={m.button_label_popup_menu({ title: media.title })}
+                aria-expanded={isSheetOpen && sheetKind === "more"}
+                onclick={() => toggleSheet("more")}
+              >
+                <span class="item-icon">
+                  <MoreIcon />
+                </span>
+                <span class="item-label">
+                  <p class="ellipsis">{m.tab_text_more()}</p>
+                </span>
+              </button>
+            </li>
           </ul>
         {/if}
 
-        {#if trackRequest || listsRequest}
+        {#if hasRevealed}
           <div
             class="hover-sheet"
             class:is-open={isSheetOpen}
@@ -201,6 +230,13 @@
                 </ul>
               {/if}
 
+              {#if sheetKind === "more"}
+                <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
+                <ul class="hover-sheet-more" onclick={closeSheet}>
+                  {@render items()}
+                </ul>
+              {/if}
+
               {#if sheetKind === "lists" && listsRequest}
                 {#key listsRequest}
                   <ListsOptions {...listsRequest} />
@@ -216,6 +252,8 @@
 
 <div
   class="trakt-media-hover-actions"
+  class:is-revealed={isRevealed}
+  data-orientation={orientation}
   use:hoverReveal={{
     getTargets: () => [coverArea, actionsArea],
     onChange: (next) => {
@@ -232,26 +270,28 @@
   .trakt-media-hover-actions {
     --hover-actions-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-    :global(.trakt-card-action-bar) {
-      opacity: 0;
-      transition: opacity var(--transition-increment) ease-in-out;
-    }
+    @media (hover: hover) and (pointer: fine) {
+      :global(.trakt-card-action-bar) {
+        opacity: 0;
+        transition: opacity var(--transition-increment) ease-in-out;
+      }
 
-    :global(.trakt-card-action-bar > *) {
-      pointer-events: none;
-    }
+      :global(.trakt-card-action-bar > *) {
+        pointer-events: none;
+      }
 
-    :global(
-      .trakt-card-action-bar:has(:focus-visible, [data-popup-state="opened"])
-    ) {
-      opacity: 1;
-    }
+      :global(
+        .trakt-card-action-bar:has(:focus-visible, [data-popup-state="opened"])
+      ) {
+        opacity: 1;
+      }
 
-    :global(
-      .trakt-card-action-bar:has(:focus-visible, [data-popup-state="opened"])
-        > *
-    ) {
-      pointer-events: auto;
+      :global(
+        .trakt-card-action-bar:has(:focus-visible, [data-popup-state="opened"])
+          > *
+      ) {
+        pointer-events: auto;
+      }
     }
   }
 
@@ -331,13 +371,16 @@
     inset-block-start: 0;
 
     display: flex;
-    gap: var(--ni-4);
 
     box-sizing: border-box;
     height: var(--hover-actions-strip-height);
     margin: 0;
-    padding: var(--ni-8);
+    padding: var(--ni-8) var(--ni-4);
     list-style: none;
+
+    [data-orientation="landscape"] & {
+      justify-content: flex-end;
+    }
 
     visibility: hidden;
     transition: visibility 0s linear 120ms;
@@ -355,10 +398,11 @@
     justify-content: center;
 
     min-width: 0;
-    height: 100%;
+    min-height: 0;
+    height: var(--ni-32);
     padding: 0;
     border: none;
-    border-radius: var(--border-radius-s);
+    border-radius: 0;
 
     color: var(--color-overlay-foreground);
     background-color: transparent;
@@ -368,7 +412,6 @@
     opacity: 0;
     transform: translateY(calc(var(--ni-6) * -1));
     transition:
-      background-color var(--transition-increment) ease-in-out,
       opacity 90ms var(--hover-actions-ease),
       transform 90ms var(--hover-actions-ease);
   }
@@ -376,6 +419,102 @@
   .hover-actions .hover-actions-strip :global(li),
   .hover-actions .hover-actions-strip :global(li a) {
     position: static;
+  }
+
+  .hover-actions
+    .hover-actions-strip:has(:global(.trakt-hover-strip-edge))
+    :global(li) {
+    display: none;
+  }
+
+  .hover-actions
+    .hover-actions-strip
+    :global(
+      .trakt-hover-strip-edge[data-edge="start"]
+        ~ li:not(.trakt-hover-strip-edge):not(.hover-actions-more):not(
+          .history-play-menu-group-item
+        ):not(.trakt-hover-strip-edge[data-edge="end"] ~ li)
+    ),
+  .hover-actions
+    .hover-actions-strip:has(:global(.trakt-hover-strip-edge[data-edge="end"]))
+    .hover-actions-more.hover-actions-more,
+  .hover-actions
+    .hover-actions-strip
+    :global(
+      .trakt-hover-strip-edge[data-edge="start"]
+        ~ li:not(.trakt-hover-strip-edge[data-edge="end"] ~ li)
+        li
+    ) {
+    display: flex;
+  }
+
+  .hover-actions
+    .hover-actions-strip
+    :global(
+      .trakt-hover-strip-edge[data-edge="start"]
+        ~ li.history-play-menu-group-item:not(
+          .trakt-hover-strip-edge[data-edge="end"] ~ li
+        )
+    ),
+  .hover-actions .hover-actions-strip :global(.history-play-menu-group) {
+    display: contents;
+  }
+
+  .hover-actions
+    .hover-actions-strip
+    :global(.trakt-hover-strip-edge[data-edge="end"] ~ li),
+  .hover-actions .hover-actions-strip :global(li.trakt-hover-strip-edge) {
+    display: none;
+  }
+
+  .hover-actions[data-orientation="landscape"]
+    .hover-actions-strip
+    :global(li) {
+    flex: 0 0 var(--ni-32);
+  }
+
+  .hover-actions-more {
+    display: none;
+    align-items: center;
+
+    button {
+      all: unset;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 100%;
+      height: 100%;
+
+      cursor: pointer;
+      user-select: none;
+    }
+
+    button:focus-visible {
+      outline: var(--border-thickness-xs) solid currentColor;
+      outline-offset: calc(var(--ni-2) * -1);
+    }
+  }
+
+  .hover-sheet .hover-sheet-body .hover-sheet-more {
+    :global(li.history-play-menu-group-item),
+    :global(.history-play-menu-group) {
+      display: contents;
+    }
+
+    :global(
+      .trakt-hover-strip-edge[data-edge="start"]
+        ~ li:not(.trakt-hover-strip-edge[data-edge="end"] ~ li)
+    ) {
+      display: none;
+    }
+  }
+
+  .hover-actions[data-orientation="landscape"]
+    .hover-actions-strip
+    :global(.item-label) {
+    justify-content: flex-end;
   }
 
   .hover-actions .hover-actions-strip :global(li a) {
@@ -389,13 +528,19 @@
 
   .hover-actions .hover-actions-strip :global(li:hover:not([disabled="true"])),
   .hover-actions .hover-actions-strip :global(li:active) {
+    background-color: transparent;
+  }
+
+  .hover-actions
+    .hover-actions-strip
+    :global(li:hover:not([disabled="true"]) .item-icon),
+  .hover-actions .hover-actions-strip :global(li:active .item-icon) {
     background-color: var(--hover-actions-glass-hover);
   }
 
-  .hover-actions .hover-actions-strip :global(li[data-hover-active]),
   .hover-actions
     .hover-actions-strip
-    :global(li[data-hover-active]:hover:not([disabled="true"])) {
+    :global(li[data-hover-active] .item-icon.item-icon) {
     background-color: var(--color-overlay-foreground);
   }
 
@@ -418,9 +563,8 @@
   .hover-actions.is-revealed .hover-actions-strip :global(li) {
     opacity: 1;
     transform: none;
-    transition-duration: var(--transition-increment), 200ms, 240ms;
-    transition-delay: 0ms, calc(40ms + var(--hover-actions-step) * 25ms),
-      calc(40ms + var(--hover-actions-step) * 25ms);
+    transition-duration: 200ms, 240ms;
+    transition-delay: calc(40ms + var(--hover-actions-step) * 25ms);
   }
 
   @starting-style {
@@ -431,7 +575,16 @@
   }
 
   .hover-actions .hover-actions-strip :global(.item-icon) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: min(var(--ni-32), 100%);
+    height: var(--ni-32);
+    border-radius: var(--border-radius-s);
+
     color: var(--color-overlay-foreground);
+    transition: background-color var(--transition-increment) ease-in-out;
   }
 
   .hover-actions .hover-actions-strip :global(li[data-color="red"] .item-icon) {
@@ -525,6 +678,20 @@
       transition:
         transform 320ms var(--hover-actions-ease),
         visibility 0s;
+    }
+  }
+
+  [data-orientation="landscape"] .hover-sheet {
+    inset-block-start: 0;
+    border-radius: 0;
+  }
+
+  [data-orientation="landscape"] .hover-sheet-body {
+    padding-block-end: var(--ni-4);
+
+    > ul,
+    :global(.trakt-lists-options ul) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
@@ -653,6 +820,13 @@
   }
 
   .hover-sheet .hover-sheet-body :global(.item-label p) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    line-clamp: 2;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    white-space: normal;
+
     font-size: var(--font-size-text-small);
     font-weight: 600;
     line-height: 1.25;

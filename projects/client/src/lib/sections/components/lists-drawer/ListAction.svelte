@@ -80,7 +80,7 @@
     label={m.dropdown_label_add_remove_from_lists({ title })}
     disabled={isDisabled}
   >
-    {`${m.button_text_manage_lists()}…`}
+    {`${inlineListsHost ? m.button_text_manage() : m.button_text_manage_lists()}…`}
     {#snippet icon()}
       <ListIcon />
     {/snippet}

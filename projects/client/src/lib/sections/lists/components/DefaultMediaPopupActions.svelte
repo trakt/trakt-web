@@ -10,6 +10,7 @@
   import MarkAsWatchedAction from "$lib/sections/media-actions/mark-as-watched/MarkAsWatchedAction.svelte";
   import ShareAction from "$lib/sections/media-actions/share/ShareAction.svelte";
   import WatchlistAction from "$lib/sections/media-actions/watchlist/WatchlistAction.svelte";
+  import HoverStripEdge from "./HoverStripEdge.svelte";
 
   type DefaultMediaPopupActionsProps = {
     media: MediaInputDefault;
@@ -18,6 +19,7 @@
   const { media }: DefaultMediaPopupActionsProps = $props();
 </script>
 
+<HoverStripEdge edge="start" />
 <MarkAsWatchedAction
   style="dropdown-item"
   title={media.title}
@@ -46,6 +48,7 @@
   title={media.title}
   source="card-menu"
 />
+<HoverStripEdge edge="end" />
 <RenderFor audience="authenticated">
   <DropdownItem
     href={UrlBuilder.mixtape({
