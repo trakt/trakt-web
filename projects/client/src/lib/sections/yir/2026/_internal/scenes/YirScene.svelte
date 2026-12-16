@@ -20,6 +20,7 @@
   } = $props();
 
   let isInView = $state(false);
+  let isHeaderInView = $state(false);
 </script>
 
 <section
@@ -32,7 +33,11 @@
   }}
 >
   <div class="yir-scene-inner">
-    <header class="yir-scene-header">
+    <header
+      class="yir-scene-header"
+      class:is-in={isHeaderInView}
+      use:whenInViewport={() => (isHeaderInView = true)}
+    >
       <span class="yir-scene-kicker" data-reveal>
         {m.yir_2026_scene_kicker({
           number: String(index).padStart(2, "0"),
@@ -186,11 +191,23 @@
     z-index: var(--layer-base);
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .yir-scene-header:not(.is-in) [data-reveal] {
+      opacity: 0;
+      transform: translateY(var(--ni-32));
+    }
+
+    .yir-scene-header.is-in [data-reveal] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
   .yir-scene-title {
     transition-duration: calc(var(--yir-beat) * 4.5), calc(var(--yir-beat) * 5.5);
   }
 
-  .trakt-yir-scene:not(.is-in) .yir-scene-title {
+  .yir-scene-header:not(.is-in) .yir-scene-title {
     transform: translateY(var(--ni-16));
   }
 
@@ -214,11 +231,11 @@
     transition: translate calc(var(--yir-beat) * 5.5) cubic-bezier(0.25, 1, 0.5, 1) var(--d, 0ms);
   }
 
-  .trakt-yir-scene:not(.is-in) .yir-scene-title-wipe {
+  .yir-scene-header:not(.is-in) .yir-scene-title-wipe {
     translate: 0 100%;
   }
 
-  .trakt-yir-scene:not(.is-in) .yir-scene-title-text {
+  .yir-scene-header:not(.is-in) .yir-scene-title-text {
     translate: 0 -100%;
   }
 
@@ -231,8 +248,8 @@
       transition: none;
     }
 
-    .trakt-yir-scene:not(.is-in) .yir-scene-title-wipe,
-    .trakt-yir-scene:not(.is-in) .yir-scene-title-text {
+    .yir-scene-header:not(.is-in) .yir-scene-title-wipe,
+    .yir-scene-header:not(.is-in) .yir-scene-title-text {
       translate: none;
     }
 
