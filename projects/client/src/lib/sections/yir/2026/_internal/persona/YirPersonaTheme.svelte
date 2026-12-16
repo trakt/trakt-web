@@ -36,6 +36,7 @@
   style:--yir-persona-ink={palette.ink}
   style:--yir-persona-accent={palette.accent}
   style:--yir-font-display={palette.display}
+  style:--yir-digit-width={palette.digitWidth}
   style:--yir-font-body={palette.body}
   style:--yir-beat-base="{yirBeats(1)}ms"
 >

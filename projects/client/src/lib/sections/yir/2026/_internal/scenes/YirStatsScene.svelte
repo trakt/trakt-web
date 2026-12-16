@@ -120,7 +120,10 @@
 <YirScene {id} {index} {kicker} {title}>
   {#snippet children(isInView)}
     <div class="yir-stats-hero" data-reveal style:--d="calc(var(--yir-beat) * 2)">
-      <span class="yir-stats-hours">
+      <span
+        class="yir-stats-hours"
+        style:--yir-count-chars={formatNumber(hours).length}
+      >
         <YirCountUp value={hours} active={isInView} format={(value) => formatNumber(Math.round(value))} />
       </span>
       <span class="yir-stats-of">
@@ -191,6 +194,7 @@
   @use "$style/scss/mixins/index" as *;
 
   .yir-stats-hero {
+    container-type: inline-size;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -199,7 +203,10 @@
 
   .yir-stats-hours {
     font-family: var(--yir-font-display);
-    font-size: clamp(var(--ni-96), 20vw, var(--ni-240));
+    font-size: min(
+      clamp(var(--ni-96), 20vw, var(--ni-240)),
+      calc(100cqi / (var(--yir-count-chars) * var(--yir-digit-width)))
+    );
     line-height: 0.85;
     color: var(--color-yir-accent);
   }
