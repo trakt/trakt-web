@@ -110,5 +110,9 @@
     inset-block-start: var(--ni-4);
     inset-inline-end: var(--ni-4);
     z-index: var(--layer-raised);
+
+    border-radius: var(--border-radius-pill);
+    background: color-mix(in srgb, var(--shade-1000) 30%, transparent);
+    backdrop-filter: blur(var(--ni-4));
   }
 </style>
