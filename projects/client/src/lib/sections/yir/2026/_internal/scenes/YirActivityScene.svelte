@@ -23,7 +23,7 @@
 
   const UNITS = {
     ratings: [m.yir_unit_rating, m.yir_unit_ratings],
-    comments: [m.yir_unit_comment, m.yir_unit_comments],
+    comments: [m.yir_unit_review, m.yir_unit_reviews],
     lists: [m.yir_unit_list, m.yir_unit_lists],
   } as const;
 
