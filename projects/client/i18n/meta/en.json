@@ -3804,17 +3804,9 @@
       "default": "Social",
       "description": "Title for lists containing the profiles the user follows or profiles that follow the user. This title should be as short and concise as possible."
     },
-    "button_label_social_hub_friends": {
-      "default": "Friends",
-      "description": "Aria-label for the button that toggles the profile Social Hub list to show the friends titles are shared with."
-    },
-    "button_label_social_hub_titles": {
-      "default": "Titles",
-      "description": "Aria-label for the button that toggles the profile Social Hub list to show every title shared between friends."
-    },
-    "list_title_social_hub": {
-      "default": "Social",
-      "description": "Title for the profile list of friends the user exchanges title shares with in the Social hub. This title should be as short and concise as possible."
+    "list_title_shared_with_you": {
+      "default": "Shared with you",
+      "description": "Title of the list of movies, shows and other titles that friends sent to the user. Shown on the user's own profile and as the option in the Social hub that lists those titles. This should be as short as possible."
     },
     "list_placeholder_followers": {
       "default": "There is no one here (yet).",
@@ -4715,6 +4707,10 @@
     "text_cta_activity": {
       "default": "Keep adding more from our team.",
       "description": "Call to action text shown in the social activity list, encouraging users to follow members of the Trakt Team."
+    },
+    "text_cta_shared_with_you": {
+      "default": "Share a title with a friend. What they send you shows up right here.",
+      "description": "Text shown on the user's own profile when no friend has sent them a title yet. It explains how sharing titles between friends works."
     },
     "text_cta_personal_activity": {
       "default": "Watch it. Track it. Your viewing history updates in real time, right here.",
@@ -17956,10 +17952,6 @@
     "tab_text_social_friends": {
       "default": "Friends",
       "description": "Label of the option in the Social hub that lists the friends titles are shared with. This should be as short as possible."
-    },
-    "tab_text_social_titles": {
-      "default": "Titles",
-      "description": "Label of the option in the Social hub that lists every title shared between friends, one row per title. This should be as short as possible."
     },
     "text_share_title_received_from": {
       "default": "From {names}",

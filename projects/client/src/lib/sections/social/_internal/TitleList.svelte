@@ -23,7 +23,7 @@
     {/each}
   </div>
 {:else}
-  <nav class="trakt-title-list" aria-label={m.tab_text_social_titles()}>
+  <nav class="trakt-title-list" aria-label={m.list_title_shared_with_you()}>
     {#each titles as title (title.key)}
       <TitleRow {title} />
     {/each}

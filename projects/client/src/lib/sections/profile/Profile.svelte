@@ -17,7 +17,7 @@
   import ProfileContainer from "./components/ProfileContainer.svelte";
   import ProfileDetails from "./components/ProfileDetails.svelte";
   import ProgressList from "./components/ProgressList.svelte";
-  import SocialHubList from "./components/SocialHubList.svelte";
+  import SharedWithYouList from "./components/SharedWithYouList.svelte";
   import type { DisplayableProfileProps } from "./DisplayableProfileProps.ts";
   import ProfileDrawer from "./ProfileDrawer.svelte";
   import VipStreakAnniversaryDialog from "./vip-streak/VipStreakAnniversaryDialog.svelte";
@@ -51,7 +51,7 @@
 {#if $isMe}
   <RenderForFeature flag={FeatureFlag.SocialHub}>
     {#snippet enabled()}
-      <SocialHubList />
+      <SharedWithYouList />
     {/snippet}
   </RenderForFeature>
 {/if}

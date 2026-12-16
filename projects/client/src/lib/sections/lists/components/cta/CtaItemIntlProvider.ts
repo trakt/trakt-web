@@ -34,6 +34,8 @@ export const CtaItemIntlProvider: CtaItemIntl = {
       }
       case 'social':
         return m.text_cta_activity();
+      case 'shared-with-you':
+        return m.text_cta_shared_with_you();
       case 'personal-activity':
         return m.text_cta_personal_activity();
       case 'watchlist': {

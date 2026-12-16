@@ -63,7 +63,7 @@
 
   const viewOptions = $derived([
     { value: "friends" as const, text: m.tab_text_social_friends() },
-    { value: "titles" as const, text: m.tab_text_social_titles() },
+    { value: "titles" as const, text: m.list_title_shared_with_you() },
   ]);
 
   const { track } = useTrack(AnalyticsEvent.SocialView);

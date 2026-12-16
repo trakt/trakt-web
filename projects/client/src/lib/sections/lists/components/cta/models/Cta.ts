@@ -9,6 +9,7 @@ export type CtaType =
   | 'watchlist'
   | 'favorites'
   | 'social'
+  | 'shared-with-you'
   | 'personal-list'
   | 'smart-list'
   | 'progress'

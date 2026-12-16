@@ -80,7 +80,9 @@ describe('SocialHub', () => {
   it('should keep the chosen view in the url', async () => {
     renderComponent(SocialHub, { props: {} });
 
-    await userEvent.click(await screen.findByRole('radio', { name: 'Titles' }));
+    await userEvent.click(
+      await screen.findByRole('radio', { name: 'Shared with you' }),
+    );
 
     const [url] = vi.mocked(goto).mock.calls.at(-1)!;
     expect(String(url)).toContain('view=titles');
@@ -89,7 +91,9 @@ describe('SocialHub', () => {
   it('should track the view the user switches to', async () => {
     renderComponent(SocialHub, { props: {} });
 
-    await userEvent.click(await screen.findByRole('radio', { name: 'Titles' }));
+    await userEvent.click(
+      await screen.findByRole('radio', { name: 'Shared with you' }),
+    );
 
     expect(useTrack).toHaveBeenCalledWith(AnalyticsEvent.SocialView);
     expect(track).toHaveBeenCalledOnce();
@@ -124,7 +128,9 @@ describe('SocialHub', () => {
     await waitFor(() => {
       expect(screen.getByRole('link', { name: 'Dune' })).toBeInTheDocument();
     });
-    expect(screen.getByRole('radio', { name: 'Titles' })).toBeChecked();
+    expect(
+      screen.getByRole('radio', { name: 'Shared with you' }),
+    ).toBeChecked();
     expect(screen.getAllByRole('link')).toHaveLength(
       ShareTitlesMappedMock.length,
     );

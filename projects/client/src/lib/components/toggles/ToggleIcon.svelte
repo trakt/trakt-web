@@ -63,10 +63,6 @@
   <FriendsIcon />
 {/if}
 
-{#if option.value === "titles"}
-  <MediaIcon />
-{/if}
-
 {#if option.value === "requests"}
   <HourglassIcon />
 {/if}

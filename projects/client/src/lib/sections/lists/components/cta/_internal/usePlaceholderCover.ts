@@ -52,6 +52,7 @@ function mediaTypeToQuery(type: MediaType, isFuture?: boolean) {
 function ctaToQuery(cta: MediaCta | ListCta) {
   switch (cta.type) {
     case 'released':
+    case 'shared-with-you':
       return mediaTypeToQuery('movie');
     case 'up-next':
     case 'progress':

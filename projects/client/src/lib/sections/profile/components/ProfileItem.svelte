@@ -7,19 +7,8 @@
   import ProfileImage from "$lib/sections/profile-banner/ProfileImage.svelte";
   import { toDisplayableName } from "$lib/utils/profile/toDisplayableName";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
-  import type { Snippet } from "svelte";
 
-  const {
-    profile,
-    href,
-    subtitle,
-    badge,
-  }: {
-    profile: UserProfile;
-    href?: string;
-    subtitle?: string;
-    badge?: Snippet;
-  } = $props();
+  const { profile }: { profile: UserProfile } = $props();
   const { navigation } = useNavigation();
 </script>
 
@@ -33,7 +22,7 @@
 >
   <Link
     focusable={false}
-    href={href ?? UrlBuilder.profile.user(profile.slug ?? "")}
+    href={UrlBuilder.profile.user(profile.slug ?? "")}
     color="inherit"
   >
     <ProfileImage
@@ -45,13 +34,7 @@
     />
   </Link>
   <div class="profile-footer">
-    <div class="profile-name">
-      <p class="bold ellipsis">{toDisplayableName(profile)}</p>
-      {@render badge?.()}
-    </div>
-    {#if subtitle}
-      <p class="small secondary ellipsis">{subtitle}</p>
-    {/if}
+    <p class="bold ellipsis">{toDisplayableName(profile)}</p>
   </div>
 </div>
 
@@ -137,26 +120,10 @@
 
   .profile-footer {
     display: flex;
-    flex-direction: column;
-    align-items: center;
+    justify-content: center;
 
     width: 100%;
     padding: 0 var(--ni-4);
     box-sizing: border-box;
-
-    p {
-      max-width: 100%;
-    }
-
-    .profile-name {
-      display: flex;
-      align-items: center;
-      gap: var(--gap-xxs);
-      max-width: 100%;
-
-      :global(.trakt-count-badge) {
-        flex-shrink: 0;
-      }
-    }
   }
 </style>
