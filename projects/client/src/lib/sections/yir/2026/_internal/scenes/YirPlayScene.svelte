@@ -131,15 +131,6 @@
     }
   }
 
-  .yir-play-frame {
-    clip-path: inset(0 round var(--border-radius-m));
-    transition: clip-path calc(var(--yir-beat) * 14) cubic-bezier(0.7, 0, 0.2, 1) calc(var(--yir-beat) * 2);
-  }
-
-  .yir-play:not(.is-in) .yir-play-frame {
-    clip-path: inset(18% 0 round var(--border-radius-m));
-  }
-
   @media (hover: hover) {
     .yir-play-frame :global(img) {
       transition: transform calc(var(--yir-beat) * 24) var(--yir-ease), scale calc(var(--yir-beat) * 12) var(--yir-ease);
@@ -147,14 +138,6 @@
 
     .yir-play:hover .yir-play-frame :global(img) {
       scale: 1.03;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .yir-play-frame,
-    .yir-play:not(.is-in) .yir-play-frame {
-      clip-path: none;
-      transition: none;
     }
   }
 </style>
