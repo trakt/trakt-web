@@ -1,5 +1,6 @@
 import type { MovieResponse, ShowResponse } from '@trakt/api';
 import type {
+  YirCommunity,
   YirCompany,
   YirCountriesGroup,
   YirDetail,
@@ -145,6 +146,19 @@ type RawThanks = {
   movies?: Array<{ movie: MovieResponse }>;
 };
 
+type RawCommunity = {
+  minutes: number;
+  episodes: number;
+  movies: number;
+  top_shows: Array<{ watchers: number; show: ShowResponse }>;
+  top_movies: Array<{ watchers: number; movie: MovieResponse }>;
+  busiest_hour: number;
+  ratings: number;
+  comments: number;
+  lists: number;
+  beats_percent: number;
+};
+
 type RawStreamingServices = {
   country: string;
   services: Array<{
@@ -204,6 +218,7 @@ export type RawYirResponse = {
   } | null;
   thanks?: RawThanks;
   streaming_services?: RawStreamingServices | null;
+  community?: RawCommunity | null;
 };
 
 function mapStatsCategory(raw: RawStatsCategory): YirStatsCategory {
@@ -348,6 +363,31 @@ function mapThanks(raw: RawThanks): {
   };
 }
 
+function mapCommunity(
+  raw: RawCommunity | null | undefined,
+): YirCommunity | undefined {
+  if (!raw) return undefined;
+
+  return {
+    minutes: raw.minutes,
+    episodes: raw.episodes,
+    movies: raw.movies,
+    topShows: raw.top_shows.map((item) => ({
+      plays: item.watchers,
+      entry: mapToShowEntry(item.show),
+    })),
+    topMovies: raw.top_movies.map((item) => ({
+      plays: item.watchers,
+      entry: mapToMovieEntry(item.movie),
+    })),
+    busiestHour: raw.busiest_hour,
+    ratings: raw.ratings,
+    comments: raw.comments,
+    lists: raw.lists,
+    beatsPercent: raw.beats_percent,
+  };
+}
+
 function mapStreamingServices(
   raw: RawStreamingServices | null | undefined,
 ): YirStreamingServices | undefined {
@@ -441,5 +481,6 @@ export function mapToYirDetail(response: RawYirResponse): YirDetail {
       : undefined,
     thanks: mapThanks(response.thanks ?? {}),
     streamingServices: mapStreamingServices(response.streaming_services),
+    community: mapCommunity(response.community),
   };
 }

@@ -1,3 +1,7 @@
+import { MovieMatrixMappedMock } from '$mocks/data/summary/movies/matrix/MovieMatrixMappedMock.ts';
+import { MovieMatrixResponseMock } from '$mocks/data/summary/movies/matrix/MovieMatrixResponseMock.ts';
+import { ShowDevsMappedMock } from '$mocks/data/summary/shows/devs/ShowDevsMappedMock.ts';
+import { ShowDevsResponseMock } from '$mocks/data/summary/shows/devs/ShowDevsResponseMock.ts';
 import { describe, expect, it } from 'vitest';
 import { mapToYirDetail, type RawYirResponse } from './mapToYirDetail.ts';
 
@@ -164,6 +168,46 @@ describe('mapToYirDetail', () => {
       expect(result.globalTop).toBeUndefined();
       expect(result.stats.shows.distributions).toBeUndefined();
       expect(result.stats.shows.ratingsDistribution).toBeUndefined();
+    });
+  });
+
+  describe('community', () => {
+    it('should map the VIP community stats, reading watchers as plays', () => {
+      const result = mapToYirDetail(
+        baseResponse({
+          community: {
+            minutes: 9_000_000,
+            episodes: 400_000,
+            movies: 30_000,
+            top_shows: [{ watchers: 900, show: ShowDevsResponseMock }],
+            top_movies: [{ watchers: 700, movie: MovieMatrixResponseMock }],
+            busiest_hour: 21,
+            ratings: 5_000,
+            comments: 600,
+            lists: 70,
+            beats_percent: 50,
+          },
+        }),
+      );
+
+      expect(result.community).toEqual({
+        minutes: 9_000_000,
+        episodes: 400_000,
+        movies: 30_000,
+        topShows: [{ plays: 900, entry: ShowDevsMappedMock }],
+        topMovies: [{ plays: 700, entry: MovieMatrixMappedMock }],
+        busiestHour: 21,
+        ratings: 5_000,
+        comments: 600,
+        lists: 70,
+        beatsPercent: 50,
+      });
+    });
+
+    it('should leave community undefined when the API sends null', () => {
+      const result = mapToYirDetail(baseResponse({ community: null }));
+
+      expect(result.community).toBeUndefined();
     });
   });
 });
