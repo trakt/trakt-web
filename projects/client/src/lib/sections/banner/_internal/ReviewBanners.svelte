@@ -1,5 +1,7 @@
 <script lang="ts">
+  import { useSeasonalTheme } from "$lib/features/theme/useSeasonalTheme";
   import RenderFor from "$lib/guards/RenderFor.svelte";
+  import { debounceTime } from "rxjs";
   import MonthInReview from "../month-in-review/MonthInReview.svelte";
   import YirSplash from "../year-in-review/YirSplash.svelte";
   import YirStrip from "../year-in-review/YirStrip.svelte";
@@ -8,9 +10,11 @@
 
   const now = new Date();
   const { yir, mir } = useReviewBanners(now);
+  const { hasSplashScreen } = useSeasonalTheme();
+  const isSeasonalSplashOpen = hasSplashScreen.pipe(debounceTime(0));
 </script>
 
-{#if $yir?.moment === "splash"}
+{#if $yir?.moment === "splash" && $isSeasonalSplashOpen === false}
   <YirSplash year={$yir.year} onDismiss={$yir.markSplashSeen} />
 {/if}
 

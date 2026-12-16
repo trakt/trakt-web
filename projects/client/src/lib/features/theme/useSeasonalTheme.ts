@@ -70,9 +70,9 @@ const activeTheme = new Observable<SeasonalThemeId | null>((subscriber) => {
   return () => observer.disconnect();
 }).pipe(distinctUntilChanged(), shareReplay({ bufferSize: 1, refCount: true }));
 
-export function useSeasonalTheme() {
-  const dismissedTheme = new BehaviorSubject<SeasonalThemeId | null>(null);
+const dismissedTheme = new BehaviorSubject<SeasonalThemeId | null>(null);
 
+export function useSeasonalTheme() {
   return {
     activeTheme,
     hasSplashScreen: combineLatest([activeTheme, dismissedTheme]).pipe(
