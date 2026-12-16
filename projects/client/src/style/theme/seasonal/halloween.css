@@ -1,5 +1,5 @@
 :root {
-  &[data-seasonal-theme="halloween"] {
+  &[data-seasonal-theme="halloween"]:not([data-seasonal-paused]) {
     --purple-50: oklch(97.0% 0.0172 52);
     --purple-60: oklch(95.2% 0.0277 52);
     --purple-70: oklch(93.7% 0.0366 52);

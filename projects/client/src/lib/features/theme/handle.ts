@@ -1,5 +1,6 @@
 import { ThemeEndpoint } from '$lib/features/theme/ThemeEndpoint.ts';
 import { THEME_COOKIE_NAME } from '$lib/features/theme/constants.ts';
+import { isSeasonalPausedPath } from '$lib/features/theme/_internal/isSeasonalPausedPath.ts';
 import { renderSeasonalCover } from '$lib/features/theme/_internal/renderSeasonalCover.ts';
 import { Theme } from '$lib/features/theme/models/Theme.ts';
 import { coerceTheme } from '$lib/features/theme/utils/coerceTheme.ts';
@@ -50,11 +51,14 @@ export const handle: Handle = async ({ event, resolve }) => {
     transformPageChunk: ({ html }) => {
       const theme = event.locals.theme;
       const scope = 'none';
+      const cover = isSeasonalPausedPath(event.url.pathname)
+        ? ''
+        : renderSeasonalCover(new Date());
 
       return html
         .replace(THEME_PLACEHOLDER, `${theme}`)
         .replace(THEME_SCOPE_PLACEHOLDER, `${scope}`)
-        .replace(SEASONAL_COVER_PLACEHOLDER, renderSeasonalCover(new Date()));
+        .replace(SEASONAL_COVER_PLACEHOLDER, cover);
     },
   });
 

@@ -9,7 +9,11 @@ import {
 import { untrack } from 'svelte';
 import { z } from 'zod';
 import { safeLocalStorage } from '../../utils/storage/safeStorage.ts';
-import { SEASONAL_SPLASH_DISMISSAL_KEY, SEASONAL_THEMES } from './constants.ts';
+import {
+  SEASONAL_PAUSED_ATTRIBUTE,
+  SEASONAL_SPLASH_DISMISSAL_KEY,
+  SEASONAL_THEMES,
+} from './constants.ts';
 import type { SeasonalThemeId } from './models/SeasonalThemeId.ts';
 import { buildLocalDate } from './utils/buildLocalDate.ts';
 import { resolveSeasonalWindow } from './utils/resolveSeasonalWindow.ts';
@@ -26,6 +30,10 @@ function isSeasonalThemeId(value: string | null): value is SeasonalThemeId {
 }
 
 function readSeasonalTheme(): SeasonalThemeId | null {
+  if (document.documentElement.hasAttribute(SEASONAL_PAUSED_ATTRIBUTE)) {
+    return null;
+  }
+
   const value = document.documentElement.getAttribute(SEASONAL_THEME_ATTRIBUTE);
   return isSeasonalThemeId(value) ? value : null;
 }
@@ -64,7 +72,7 @@ const activeTheme = new Observable<SeasonalThemeId | null>((subscriber) => {
   const observer = new MutationObserver(emitTheme);
   observer.observe(document.documentElement, {
     attributes: true,
-    attributeFilter: [SEASONAL_THEME_ATTRIBUTE],
+    attributeFilter: [SEASONAL_THEME_ATTRIBUTE, SEASONAL_PAUSED_ATTRIBUTE],
   });
 
   return () => observer.disconnect();
