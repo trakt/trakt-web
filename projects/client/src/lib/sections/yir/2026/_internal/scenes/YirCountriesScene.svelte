@@ -66,14 +66,18 @@
     >
       <div class="yir-map-grid" aria-hidden="true"></div>
       <div class="yir-map-scan" aria-hidden="true"></div>
-      <YirCountriesMap
-        countries={[...group.countries]}
-        highlight="var(--color-yir-accent)"
-      >
-        {#snippet tooltip({ country })}
-          <YirTooltip main={name(country.code)} sub={unit(country.count)} />
-        {/snippet}
-      </YirCountriesMap>
+      <div class="yir-map-wipe">
+        <div class="yir-map-wipe-content">
+          <YirCountriesMap
+            countries={[...group.countries]}
+            highlight="var(--color-yir-accent)"
+          >
+            {#snippet tooltip({ country })}
+              <YirTooltip main={name(country.code)} sub={unit(country.count)} />
+            {/snippet}
+          </YirCountriesMap>
+        </div>
+      </div>
     </div>
 
     <div class="yir-countries">
@@ -109,10 +113,12 @@
     );
     --color-map-chart-border: var(--color-yir-background);
 
+    --yir-map-padding: clamp(var(--ni-12), 3cqi, var(--ni-40));
+
     position: relative;
     width: 100%;
     aspect-ratio: 2.26;
-    padding: clamp(var(--ni-12), 3%, var(--ni-40));
+    padding: var(--yir-map-padding);
     border-radius: var(--border-radius-xl);
     overflow: hidden;
     background: radial-gradient(
@@ -121,18 +127,33 @@
       transparent 100%
     );
 
-    > :global(*:not(.yir-map-grid, .yir-map-scan)) {
-      position: relative;
+    .yir-map-wipe {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .yir-map-wipe-content {
+      box-sizing: border-box;
       height: 100%;
+      padding: var(--yir-map-padding);
+    }
+
+    .yir-map-wipe,
+    .yir-map-wipe-content {
+      transition: translate calc(var(--yir-beat) * 18) cubic-bezier(0.65, 0, 0.35, 1) calc(var(--yir-beat) * 3);
+    }
+
+    &:not(.is-in) .yir-map-wipe {
+      translate: -100% 0;
+    }
+
+    &:not(.is-in) .yir-map-wipe-content {
+      translate: 100% 0;
     }
 
     :global(.trakt-country-map svg) {
       overflow: visible;
-    }
-
-    :global(.trakt-country-map) {
-      clip-path: inset(-20% 100% -20% -20%);
-      transition: clip-path calc(var(--yir-beat) * 18) cubic-bezier(0.65, 0, 0.35, 1) calc(var(--yir-beat) * 3);
     }
 
     :global(.country) {
@@ -146,10 +167,6 @@
         0 0 var(--ni-10)
           color-mix(in srgb, var(--color-yir-accent) 80%, transparent)
       );
-    }
-
-    &.is-in :global(.trakt-country-map) {
-      clip-path: inset(-20%);
     }
 
   }
@@ -208,8 +225,9 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .yir-map :global(.trakt-country-map) {
-      clip-path: none;
+    .yir-map .yir-map-wipe,
+    .yir-map .yir-map-wipe-content {
+      translate: none;
       transition: none;
     }
 
