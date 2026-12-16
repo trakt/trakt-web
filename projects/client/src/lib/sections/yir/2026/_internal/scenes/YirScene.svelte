@@ -81,11 +81,13 @@
     padding-inline: var(--yir-scene-gutter);
 
     @include for-tablet-lg {
-      --yir-scene-gutter: max(var(--ni-48), var(--layout-sidebar-distance));
+      --yir-scene-gutter: var(--ni-48);
+      padding-inline-start: calc(var(--layout-sidebar-distance) + var(--ni-24));
     }
 
     @include for-desktop {
-      --yir-scene-gutter: max(var(--ni-72), var(--layout-sidebar-distance));
+      --yir-scene-gutter: var(--ni-72);
+      padding-inline-start: calc(var(--layout-sidebar-distance) + var(--ni-32));
     }
   }
 
