@@ -9,6 +9,7 @@
   import { onMount } from "svelte";
   import { isErrorExempt } from "./_internal/errorExemptions.ts";
   import { isInjectedScriptError } from "./_internal/isInjectedScriptError.ts";
+  import { isOptionalQuery } from "./_internal/isOptionalQuery.ts";
   import { mapToWellKnownError } from "./_internal/mapToWellKnownError";
   import { FETCH_ERROR_EVENT } from "./constants";
   import { EXTENSION_PROTOCOLS } from "./constants/index.ts";
@@ -41,6 +42,8 @@
   onMount(() => {
     const handler = (event: Event) => {
       const { detail } = event as CustomEvent<CustomFetchError>;
+      if (isOptionalQuery(detail.key)) return;
+
       fetchError = mapToWellKnownError(detail);
 
       if (fetchError?.type !== WellKnownErrorType.ServerError) return;
