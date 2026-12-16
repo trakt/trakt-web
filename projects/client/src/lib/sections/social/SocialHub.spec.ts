@@ -21,9 +21,22 @@ vi.mock('$lib/features/analytics/useTrack.ts', () => ({ useTrack }));
 
 const [withShares] = ShareFriendsMappedMock;
 
+const renderHub = (props: { slug?: string } = {}) =>
+  renderComponent(SocialHub, { props, withFilters: true });
+
+const serveMatch = (resolver: () => Response) =>
+  server.use(http.get('http://localhost/v3/users/:slug/match', resolver));
+
+const matchOf = (score: number) => ({
+  score,
+  breakdown: { subgenres: score, favorites: score },
+  shared: { subgenres: [], favorites: { movies: [], shows: [] } },
+});
+
 describe('SocialHub', () => {
   beforeEach(() => {
     setAuthorization(true);
+    Element.prototype.scrollIntoView = vi.fn();
   });
 
   afterEach(() => {
@@ -33,7 +46,7 @@ describe('SocialHub', () => {
   });
 
   it('should list the friends with their unread count', async () => {
-    renderComponent(SocialHub, { props: {} });
+    renderHub();
 
     await waitFor(() => {
       expect(
@@ -46,9 +59,7 @@ describe('SocialHub', () => {
   });
 
   it('should open the shares with a friend', async () => {
-    renderComponent(SocialHub, {
-      props: { slug: toUserSlug(withShares!.user) },
-    });
+    renderHub({ slug: toUserSlug(withShares!.user) });
 
     await waitFor(() => {
       expect(screen.getByText('Severance')).toBeInTheDocument();
@@ -63,7 +74,7 @@ describe('SocialHub', () => {
       ),
     );
 
-    renderComponent(SocialHub, { props: {} });
+    renderHub();
 
     await waitFor(() => {
       expect(screen.getByText('No shares yet')).toBeInTheDocument();
@@ -71,25 +82,25 @@ describe('SocialHub', () => {
   });
 
   it('should list the friends by default', async () => {
-    renderComponent(SocialHub, { props: {} });
+    renderHub();
 
     expect(await screen.findByRole('radio', { name: 'Friends' })).toBeChecked();
     expect(screen.queryByText('Dune')).toBeNull();
   });
 
   it('should keep the chosen view in the url', async () => {
-    renderComponent(SocialHub, { props: {} });
+    renderHub();
 
     await userEvent.click(
       await screen.findByRole('radio', { name: 'Shared with you' }),
     );
 
     const [url] = vi.mocked(goto).mock.calls.at(-1)!;
-    expect(String(url)).toContain('view=titles');
+    expect(String(url)).toContain('list=titles');
   });
 
   it('should track the view the user switches to', async () => {
-    renderComponent(SocialHub, { props: {} });
+    renderHub();
 
     await userEvent.click(
       await screen.findByRole('radio', { name: 'Shared with you' }),
@@ -101,9 +112,9 @@ describe('SocialHub', () => {
   });
 
   it('should not track the view on first load', async () => {
-    window.history.pushState({}, '', '/social?view=titles');
+    window.history.pushState({}, '', '/social?list=titles');
 
-    renderComponent(SocialHub, { props: {} });
+    renderHub();
 
     await screen.findByRole('link', { name: 'Dune' });
 
@@ -111,7 +122,7 @@ describe('SocialHub', () => {
   });
 
   it('should not track picking the view that is already open', async () => {
-    renderComponent(SocialHub, { props: {} });
+    renderHub();
 
     await userEvent.click(
       await screen.findByRole('radio', { name: 'Friends' }),
@@ -121,9 +132,9 @@ describe('SocialHub', () => {
   });
 
   it('should list one row per shared title in the titles view', async () => {
-    window.history.pushState({}, '', '/social?view=titles');
+    window.history.pushState({}, '', '/social?list=titles');
 
-    renderComponent(SocialHub, { props: {} });
+    renderHub();
 
     await waitFor(() => {
       expect(screen.getByRole('link', { name: 'Dune' })).toBeInTheDocument();
@@ -137,9 +148,9 @@ describe('SocialHub', () => {
   });
 
   it('should open a received title with the share code of the sender', async () => {
-    window.history.pushState({}, '', '/social?view=titles');
+    window.history.pushState({}, '', '/social?list=titles');
 
-    renderComponent(SocialHub, { props: {} });
+    renderHub();
 
     const link = await screen.findByRole('link', { name: 'Dune' });
 
@@ -147,9 +158,9 @@ describe('SocialHub', () => {
   });
 
   it('should open a title that was only sent without a share code', async () => {
-    window.history.pushState({}, '', '/social?view=titles');
+    window.history.pushState({}, '', '/social?list=titles');
 
-    renderComponent(SocialHub, { props: {} });
+    renderHub();
 
     const link = await screen.findByRole('link', { name: 'The Bear' });
 
@@ -157,19 +168,70 @@ describe('SocialHub', () => {
   });
 
   it('should show an empty state when no title was shared', async () => {
-    window.history.pushState({}, '', '/social?view=titles');
+    window.history.pushState({}, '', '/social?list=titles');
     server.use(
       http.get('http://localhost/v3/shares/titles', () =>
         HttpResponse.json([]),
       ),
     );
 
-    renderComponent(SocialHub, { props: {} });
+    renderHub();
 
     await waitFor(() => {
       expect(
         screen.getByText('Nothing shared with you yet'),
       ).toBeInTheDocument();
+    });
+  });
+
+  describe('taste match', () => {
+    const slug = toUserSlug(withShares!.user);
+
+    it('should show the score with its label', async () => {
+      serveMatch(() => HttpResponse.json(matchOf(78)));
+
+      renderHub({ slug });
+
+      const pill = await screen.findByRole('link', { name: /Co-stars/ });
+
+      expect(pill).toHaveTextContent('78%');
+      expect(pill).toHaveTextContent('Co-stars');
+    });
+
+    it('should open the match drawer without losing the list', async () => {
+      window.history.pushState({}, '', `/social/${slug}?list=titles`);
+      serveMatch(() => HttpResponse.json(matchOf(78)));
+
+      renderHub({ slug });
+
+      const pill = await screen.findByRole('link', { name: /Co-stars/ });
+      const href = new URL(pill.getAttribute('href')!, window.location.href);
+
+      expect(href.searchParams.get('view')).toBe('match');
+      expect(href.searchParams.get('list')).toBe('titles');
+    });
+
+    it('should show nothing when the match is empty', async () => {
+      serveMatch(() => HttpResponse.json(matchOf(0)));
+
+      renderHub({ slug });
+
+      await screen.findByText('Severance');
+      await waitFor(() => {
+        expect(screen.queryByRole('status')).toBeNull();
+      });
+      expect(screen.queryByText(/^\d+%$/)).toBeNull();
+    });
+
+    it('should link the name to the profile', async () => {
+      renderHub({ slug });
+
+      const name = await screen.findByRole('link', {
+        name: withShares!.user.name.full,
+      });
+
+      expect(name).toHaveAttribute('href', `/profile/${slug}`);
+      expect(screen.queryByRole('link', { name: 'Profile' })).toBeNull();
     });
   });
 });

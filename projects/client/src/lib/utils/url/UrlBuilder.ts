@@ -234,7 +234,7 @@ export const UrlBuilder = {
   },
   social: {
     home: () => '/social',
-    titles: () => '/social?view=titles',
+    titles: () => '/social?list=titles',
     friend: (slug: string) => `/social/${slug}`,
   },
   profile: {

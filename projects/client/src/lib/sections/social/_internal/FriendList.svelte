@@ -73,7 +73,6 @@
     gap: var(--gap-xxs);
 
     h3 {
-      padding-inline: var(--ni-12);
       padding-block-end: var(--gap-xs);
     }
   }

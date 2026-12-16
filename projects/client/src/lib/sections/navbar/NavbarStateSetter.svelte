@@ -17,6 +17,7 @@
     leadingActions,
     entryLeadingActions,
     header,
+    contentWidth,
     sidebar,
   }: NavbarStateSetterProps = $props();
 
@@ -34,6 +35,7 @@
       leadingActions,
       entryLeadingActions,
       header,
+      contentWidth,
       sidebar,
     });
   });

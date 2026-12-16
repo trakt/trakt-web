@@ -7,6 +7,11 @@
   import SegmentedSelect from "$lib/components/select/SegmentedSelect.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
   import { useShareFriends } from "$lib/features/social-hub/useShareFriends";
+  import MatchDrawerHost from "$lib/sections/profile/_internal/MatchDrawerHost.svelte";
+  import {
+    profileDrawerNavigation,
+    ProfileDrawers,
+  } from "$lib/sections/profile/_internal/profileDrawerNavigation.ts";
   import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
   import { toUserSlug } from "$lib/utils/profile/toUserSlug";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
@@ -14,12 +19,18 @@
   import FriendList from "./_internal/FriendList.svelte";
   import FriendThread from "./_internal/FriendThread.svelte";
   import FriendThreadSkeleton from "./_internal/FriendThreadSkeleton.svelte";
+  import SocialColumn from "./_internal/SocialColumn.svelte";
   import SocialEmpty from "./_internal/SocialEmpty.svelte";
   import TitlesPanel from "./_internal/TitlesPanel.svelte";
 
   type SocialView = "friends" | "titles";
 
-  const VIEW_PARAM = "view";
+  // Not "view": that one opens drawers, and the match drawer opens here.
+  const LIST_PARAM = "list";
+
+  const LIST_WIDTH = "var(--ni-300)";
+  const GUTTER = "var(--ni-40)";
+  const HUB_WIDTH = `calc(${LIST_WIDTH} + ${GUTTER} + var(--ni-768))`;
 
   const { slug }: { slug?: string } = $props();
 
@@ -58,13 +69,17 @@
   });
 
   const view = $derived<SocialView>(
-    page.url.searchParams.get(VIEW_PARAM) === "titles" ? "titles" : "friends",
+    page.url.searchParams.get(LIST_PARAM) === "titles" ? "titles" : "friends",
   );
 
   const viewOptions = $derived([
     { value: "friends" as const, text: m.tab_text_social_friends() },
     { value: "titles" as const, text: m.list_title_shared_with_you() },
   ]);
+
+  const { drawer, close } = $derived(
+    profileDrawerNavigation(page.url.searchParams),
+  );
 
   const { track } = useTrack(AnalyticsEvent.SocialView);
 
@@ -75,44 +90,59 @@
     const url = new URL(page.url);
 
     if (value === "titles") {
-      url.searchParams.set(VIEW_PARAM, value);
+      url.searchParams.set(LIST_PARAM, value);
     } else {
-      url.searchParams.delete(VIEW_PARAM);
+      url.searchParams.delete(LIST_PARAM);
     }
 
     goto(url, { replaceState: true, keepFocus: true, noScroll: true });
   };
 </script>
 
-<ResponsiveNavbarStateSetter {header} />
+<ResponsiveNavbarStateSetter
+  {header}
+  contentWidth={isSplit ? HUB_WIDTH : null}
+/>
 
 {#if isUnknownFriend}
   <Redirect to={UrlBuilder.social.home()} />
 {/if}
 
-<div class="trakt-social-hub" data-layout={isSplit ? "split" : "single"}>
+<div
+  class="trakt-social-hub"
+  data-layout={isSplit ? "split" : "single"}
+  style:--social-hub-width={HUB_WIDTH}
+  style:--social-list-width={LIST_WIDTH}
+  style:--social-gutter={GUTTER}
+>
   {#if isEmpty}
     <SocialEmpty />
   {:else}
     <div class="social-hub-body">
       {#if showList}
         <div class="social-hub-list">
-          <SegmentedSelect
-            options={viewOptions}
-            value={view}
-            ariaLabel={m.label_social_hub_views()}
-            onChange={changeView}
-          />
+          <SocialColumn>
+            {#snippet head()}
+              <SegmentedSelect
+                options={viewOptions}
+                value={view}
+                ariaLabel={m.label_social_hub_views()}
+                onChange={changeView}
+              />
+            {/snippet}
 
-          {#if view === "titles"}
-            <TitlesPanel />
-          {:else}
-            <FriendList
-              friends={$friends}
-              isLoading={$isLoading}
-              selectedSlug={detailFriend ? toUserSlug(detailFriend.user) : null}
-            />
-          {/if}
+            {#if view === "titles"}
+              <TitlesPanel />
+            {:else}
+              <FriendList
+                friends={$friends}
+                isLoading={$isLoading}
+                selectedSlug={detailFriend
+                  ? toUserSlug(detailFriend.user)
+                  : null}
+              />
+            {/if}
+          </SocialColumn>
         </div>
       {/if}
 
@@ -131,59 +161,42 @@
   {/if}
 </div>
 
-<style lang="scss">
-  @use "$style/scss/mixins/index" as *;
+{#if drawer === ProfileDrawers.Match && detailFriend}
+  <MatchDrawerHost
+    slug={toUserSlug(detailFriend.user)}
+    profile={detailFriend.user}
+    onClose={close}
+  />
+{/if}
 
+<style>
   .trakt-social-hub {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-m);
+    margin-inline: max(
+      var(--layout-distance-side),
+      calc((100% - var(--social-hub-width)) / 2)
+    );
 
-    margin: 0 var(--layout-distance-side);
-
-    .social-hub-body {
-      display: grid;
-      gap: var(--gap-l);
-      align-items: start;
-    }
-
-    .social-hub-list {
+    .social-hub-list,
+    .social-hub-detail {
       display: flex;
       flex-direction: column;
-      gap: var(--gap-s);
       min-width: 0;
-    }
-
-    .social-hub-detail {
-      min-width: 0;
+      min-height: 0;
     }
 
     &[data-layout="split"] {
+      --social-column-overflow: auto;
+      --social-column-bleed: var(--ni-16);
+
       height: calc(100dvh - var(--navbar-height) - var(--gap-m));
 
       .social-hub-body {
-        flex: 1;
-        min-height: 0;
-
-        grid-template-columns: minmax(var(--ni-280), var(--ni-320)) minmax(
-            0,
-            1fr
-          );
+        display: grid;
+        grid-template-columns: var(--social-list-width) minmax(0, 1fr);
         grid-template-rows: minmax(0, 1fr);
+        column-gap: var(--social-gutter);
 
-        @include for-tablet-lg {
-          grid-template-columns: var(--ni-280) minmax(0, 1fr);
-        }
-      }
-
-      .social-hub-list,
-      .social-hub-detail {
-        align-self: stretch;
-        overflow-y: auto;
-      }
-
-      .social-hub-detail {
-        padding: var(--gap-xs) var(--gap-s) var(--gap-m);
+        height: 100%;
       }
     }
   }

@@ -7,7 +7,13 @@
   import { useMatch } from "../_internal/useMatch.ts";
   import { matchLabel } from "./_internal/matchLabel.ts";
 
-  const { slug }: { slug: string } = $props();
+  type MatchPillProps = {
+    slug: string;
+    /** verdict: the score in a chip with its label spelled out beside it. */
+    variant?: "meter" | "verdict";
+  };
+
+  const { slug, variant = "meter" }: MatchPillProps = $props();
 
   const { mode } = useDiscover();
   const { match, isLoading, band } = $derived(useMatch({ slug, mode: $mode }));
@@ -23,7 +29,7 @@
   <!-- Placeholder mirrors the loaded pill's outer dimensions (padding,
        border, radius) so the surrounding profile-user-details column does
        not jump when the real score lands. -->
-  <div class="trakt-match-pill-link-wrapper">
+  <div class="trakt-match-pill-link-wrapper" data-variant={variant}>
     <div
       class="trakt-match-pill"
       role="status"
@@ -40,7 +46,7 @@
     </div>
   </div>
 {:else if $match}
-  <div class="trakt-match-pill-link-wrapper">
+  <div class="trakt-match-pill-link-wrapper" data-variant={variant}>
     <Link
       {...drawerLink}
       color="inherit"
@@ -51,13 +57,18 @@
         data-band={$band}
         style:--fill={`${score}%`}
       >
-        <span class="trakt-match-pill-anchor">{m.match_pill_anchor()}</span>
-        <span class="trakt-match-pill-score bold">
-          {score}<span class="trakt-match-pill-suffix small">%</span>
-        </span>
-        <span class="trakt-match-pill-caret" aria-hidden="true">
-          <CaretRightIcon />
-        </span>
+        {#if variant === "verdict"}
+          <span class="trakt-match-pill-chip bold">{score}%</span>
+          <span class="bold">{label}</span>
+        {:else}
+          <span class="trakt-match-pill-anchor">{m.match_pill_anchor()}</span>
+          <span class="trakt-match-pill-score bold">
+            {score}<span class="trakt-match-pill-suffix small">%</span>
+          </span>
+          <span class="trakt-match-pill-caret" aria-hidden="true">
+            <CaretRightIcon />
+          </span>
+        {/if}
       </span>
     </Link>
   </div>
@@ -70,6 +81,12 @@
 
     :global(.trakt-link) {
       text-decoration: none;
+    }
+
+    &[data-variant="verdict"] {
+      align-self: center;
+      flex-shrink: 0;
+      margin-top: 0;
     }
   }
 
@@ -130,6 +147,48 @@
         transform: none;
       }
     }
+  }
+
+  [data-variant="verdict"] .trakt-match-pill {
+    --chip-inset: var(--ni-4);
+    --pill-wash: 5%;
+
+    gap: var(--gap-xs);
+    height: var(--ni-36);
+    padding-inline: var(--chip-inset) var(--ni-14);
+
+    background: color-mix(
+      in srgb,
+      var(--color-foreground) var(--pill-wash),
+      transparent
+    );
+    border-color: color-mix(in srgb, var(--color-foreground) 14%, transparent);
+
+    font-size: var(--font-size-text);
+    transition-property: transform, background;
+
+    &[data-loading="true"] {
+      padding-inline: var(--ni-14);
+    }
+
+    @media (hover: hover) {
+      &:not([data-loading="true"]):hover {
+        --pill-wash: 10%;
+      }
+    }
+  }
+
+  .trakt-match-pill-chip {
+    display: inline-flex;
+    align-items: center;
+
+    height: calc(var(--ni-36) - 2 * (var(--chip-inset) + var(--ni-1)));
+    padding-inline: var(--ni-8);
+    border-radius: var(--border-radius-pill);
+
+    background-color: var(--color-background-indicator-tag);
+    color: var(--color-background);
+    font-variant-numeric: tabular-nums;
   }
 
   .trakt-match-pill-score {

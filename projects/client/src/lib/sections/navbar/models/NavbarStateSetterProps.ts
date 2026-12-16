@@ -19,6 +19,8 @@ export type NavbarStateSetterProps = {
   leadingActions?: Snippet;
   entryLeadingActions?: Snippet;
   header?: NavbarHeaderState;
+  /** CSS length. Lines the header up with a page narrower than the default. */
+  contentWidth?: string | null;
   sidebar?: {
     mode: 'default' | 'fixed';
   };

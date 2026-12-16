@@ -1,40 +1,36 @@
 <script lang="ts">
   import Skeleton from "$lib/components/skeleton/Skeleton.svelte";
+  import SocialColumn from "./SocialColumn.svelte";
   import ThreadGroupSkeleton from "./ThreadGroupSkeleton.svelte";
 </script>
 
 <div class="trakt-friend-thread-skeleton" aria-hidden="true">
-  <div class="thread-header">
-    <Skeleton width="var(--ni-44)" height="var(--ni-44)" radius="50%" />
+  <SocialColumn>
+    {#snippet head()}
+      <div class="thread-header">
+        <Skeleton width="var(--ni-36)" height="var(--ni-36)" radius="50%" />
+        <Skeleton width="40%" height="var(--ni-20)" />
+      </div>
+    {/snippet}
 
-    <div class="thread-title">
-      <Skeleton width="40%" height="var(--ni-20)" />
-      <Skeleton width="25%" height="var(--ni-12)" />
-    </div>
-  </div>
-
-  <ThreadGroupSkeleton />
+    <ThreadGroupSkeleton />
+  </SocialColumn>
 </div>
 
 <style>
   .trakt-friend-thread-skeleton {
     display: flex;
     flex-direction: column;
-    gap: var(--gap-m);
+    flex: 1;
+
+    min-height: 0;
 
     .thread-header {
       display: flex;
       align-items: center;
       gap: var(--gap-s);
 
-      min-height: var(--ni-52);
-
-      .thread-title {
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-xs);
-        flex: 1;
-      }
+      width: 100%;
     }
   }
 </style>

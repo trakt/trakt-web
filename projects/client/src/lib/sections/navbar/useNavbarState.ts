@@ -25,6 +25,7 @@ type NavbarState = {
   leadingActions?: Snippet;
   entryLeadingActions?: Snippet;
   header?: NavbarHeaderState;
+  contentWidth: string | null;
   sidebar: {
     mode: 'default' | 'fixed';
   };
@@ -53,6 +54,7 @@ const initialNavbarState: NavbarState = {
   leadingActions: undefined,
   entryLeadingActions: undefined,
   header: undefined,
+  contentWidth: null,
   sidebar: {
     mode: 'default',
   },

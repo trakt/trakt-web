@@ -24,6 +24,7 @@
   class:is-hidden={$navbarState.mode === "minimal" && !$isEditMode}
   class:has-actions={Boolean($navbarState.actions) ||
     Boolean($navbarState.contentToggle)}
+  style:--navbar-content-width={$navbarState.contentWidth}
   use:trackElementBottom={"--navbar-actions-bottom"}
   use:trackWindowScroll={"trakt-navbar-actions-scroll"}
 >
@@ -110,14 +111,25 @@
     gap: var(--gap-m);
     padding: var(--gap-m);
     margin-top: env(safe-area-inset-top);
+    --navbar-content-margin: max(
+      var(--layout-distance-side),
+      calc(
+        (
+            100% - var(--scrollbar-width, 0px) -
+              var(--layout-sidebar-distance) -
+              var(--navbar-content-width, 100%)
+          ) /
+          2
+      )
+    );
     padding-inline-start: calc(
-      var(--layout-distance-side) + var(--layout-sidebar-distance)
+      var(--navbar-content-margin) + var(--layout-sidebar-distance)
     );
     /* bits-ui's scroll lock drops the page scrollbar, widening the viewport
        this fixed bar is sized against. It publishes the reclaimed width as
        --scrollbar-width; absorb it so the bar's contents stay put. */
     padding-inline-end: calc(
-      var(--layout-distance-side) + var(--scrollbar-width, 0px)
+      var(--navbar-content-margin) + var(--scrollbar-width, 0px)
     );
 
     &::before {
