@@ -1,4 +1,5 @@
 <script lang="ts">
+  import HoverStripEdge from "$lib/sections/lists/components/HoverStripEdge.svelte";
   import DropdownItem from "$lib/components/dropdown/DropdownItem.svelte";
   import CalendarIcon from "$lib/components/icons/CalendarIcon.svelte";
   import CommentIcon from "$lib/components/icons/CommentIcon.svelte";
@@ -72,7 +73,11 @@
   };
 </script>
 
-{#each groups as group (group.join())}
+{#each groups as group, index (group.join())}
+  {#if index === 0}
+    <HoverStripEdge edge="start" />
+  {/if}
+
   <li class="history-play-menu-group-item" role="none">
     <ul class="history-play-menu-group" role="group">
       {#each group as id (id)}
@@ -161,6 +166,10 @@
       {/each}
     </ul>
   </li>
+
+  {#if index === 0}
+    <HoverStripEdge edge="end" />
+  {/if}
 {/each}
 
 <style lang="scss">

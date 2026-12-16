@@ -1,4 +1,6 @@
 <script lang="ts">
+  import type { Snippet } from "svelte";
+  import MediaHoverStrip from "$lib/sections/lists/components/MediaHoverStrip.svelte";
   import PopupMenu from "$lib/components/buttons/popup/PopupMenu.svelte";
   import CardActionBar from "$lib/components/card/CardActionBar.svelte";
   import CardCover from "$lib/components/card/CardCover.svelte";
@@ -79,7 +81,27 @@
     </span>
   {/snippet}
 
-  <HistoryCardFrame>
+  {#snippet menuItems()}
+    <RenderFor audience="authenticated">
+      <HistoryPlayMenuHost {entries} />
+    </RenderFor>
+  {/snippet}
+
+  {#snippet cover()}
+    <CardCover
+      title={first.show.title}
+      src={$src ?? EPISODE_COVER_PLACEHOLDER}
+      fallback={first.show.cover.url.thumb}
+      alt={first.show.title}
+      tag={coverTags}
+      badge={coverBadge}
+    />
+  {/snippet}
+
+  {#snippet card(
+    coverWrapper?: Snippet<[Snippet]>,
+    actionsWrapper?: Snippet<[Snippet]>,
+  )}
     <LandscapeCard>
       <CardActionBar>
         {#snippet actions()}
@@ -89,13 +111,13 @@
             {heading}
           >
             {#snippet items()}
-              <RenderFor audience="authenticated">
-                <HistoryPlayMenuHost {entries} />
-              </RenderFor>
+              {@render menuItems()}
             {/snippet}
           </PopupMenu>
         {/snippet}
       </CardActionBar>
+
+      {@render actionsWrapper?.(menuItems)}
 
       <div class="history-stack-cover">
         {#each layers as layer (layer.entry.key)}
@@ -110,14 +132,11 @@
             first.episode.number,
           )}
         >
-          <CardCover
-            title={first.show.title}
-            src={$src ?? EPISODE_COVER_PLACEHOLDER}
-            fallback={first.show.cover.url.thumb}
-            alt={first.show.title}
-            tag={coverTags}
-            badge={coverBadge}
-          />
+          {#if coverWrapper}
+            {@render coverWrapper(cover)}
+          {:else}
+            {@render cover()}
+          {/if}
         </Link>
       </div>
 
@@ -130,6 +149,10 @@
         </p>
       </CardFooter>
     </LandscapeCard>
+  {/snippet}
+
+  <HistoryCardFrame>
+    <MediaHoverStrip media={first.show} children={card} />
   </HistoryCardFrame>
 {/if}
 
