@@ -4,6 +4,7 @@
   import TrendLineUpIcon from "$lib/components/icons/TrendLineUpIcon.svelte";
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
   import { useTrack } from "$lib/features/analytics/useTrack.ts";
+  import { useUser } from "$lib/features/auth/stores/useUser";
   import * as m from "$lib/features/i18n/messages.ts";
   import UpsellCta from "$lib/features/upsell/UpsellCta.svelte";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
@@ -28,8 +29,13 @@
     now.getUTCMonth() === 0 ? now.getUTCFullYear() - 1 : now.getUTCFullYear();
   const previousYear = currentYear - 1;
 
-  const yearToDateHref = UrlBuilder.users("me").yearToDate(currentYear);
-  const yearInReviewHref = UrlBuilder.users("me").yearToDate(previousYear);
+  const { user } = useUser();
+  const yearToDateHref = $derived(
+    UrlBuilder.users($user.slug).yearToDate(currentYear),
+  );
+  const yearInReviewHref = $derived(
+    UrlBuilder.users($user.slug).yearToDate(previousYear),
+  );
 
   const { track } = useTrack(AnalyticsEvent.Link);
   const { track: trackDrilldown } = useTrack(AnalyticsEvent.Drilldown);
