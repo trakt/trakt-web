@@ -11,6 +11,7 @@ type CheckoutReturnParams = {
   source: VipUpsellSource;
   flow: VipFlow;
   returnUrl?: string | Nil;
+  returnTo?: string | Nil;
 };
 
 export function buildCheckoutReturnUrls({
@@ -19,10 +20,12 @@ export function buildCheckoutReturnUrls({
   source,
   flow,
   returnUrl,
+  returnTo,
 }: CheckoutReturnParams) {
   const success = new URL(UrlBuilder.vip(source), origin);
   success.searchParams.set('plan', plan);
   success.searchParams.set('flow', flow);
+  if (returnTo) success.searchParams.set('return', returnTo);
 
   const cancel = new URL(success);
   cancel.searchParams.set('checkout', 'canceled');
