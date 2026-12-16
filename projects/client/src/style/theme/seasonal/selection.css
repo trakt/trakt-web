@@ -1,4 +1,4 @@
-:root[data-seasonal-theme] ::selection {
+:root[data-seasonal-theme]:not([data-seasonal-paused]) ::selection {
   color: var(--shade-10);
   background-color: var(--purple-500);
 }

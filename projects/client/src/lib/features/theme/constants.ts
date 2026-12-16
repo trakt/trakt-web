@@ -3,6 +3,7 @@ import type { SeasonalThemeId } from './models/SeasonalThemeId.ts';
 
 export const THEME_COOKIE_NAME = 'trakt-theme';
 export const SEASONAL_SPLASH_DISMISSAL_KEY = 'trakt_seasonal_splash_dismissal';
+export const SEASONAL_PAUSED_ATTRIBUTE = 'data-seasonal-paused';
 export const SEASONAL_THEMES: Record<SeasonalThemeId, SeasonalThemeConfig> = {
   halloween: {
     id: 'halloween',

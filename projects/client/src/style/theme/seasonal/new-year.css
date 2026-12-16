@@ -1,5 +1,5 @@
 :root {
-  &[data-seasonal-theme="new-year"] {
+  &[data-seasonal-theme="new-year"]:not([data-seasonal-paused]) {
     --purple-50: oklch(97.0% 0.0118 78);
     --purple-60: oklch(95.2% 0.0189 78);
     --purple-70: oklch(93.7% 0.025 78);

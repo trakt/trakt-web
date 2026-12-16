@@ -1,6 +1,7 @@
 <script lang="ts">
   import { useIsMe } from "$lib/features/auth/stores/useIsMe";
   import { useUser } from "$lib/features/auth/stores/useUser";
+  import SeasonalPause from "$lib/features/theme/components/SeasonalPause.svelte";
   import { resolveSlurm } from "$lib/features/webview/resolveSlurm.ts";
   import type { YirYear } from "$lib/requests/models/YirYear";
   import { useQuery } from "$lib/features/query/useQuery";
@@ -89,6 +90,8 @@
     {/if}
   </ReviewPageShell>
 {/snippet}
+
+<SeasonalPause />
 
 {#if slug === "me" && !slurm}
   <YirOwnSlugAddressBar />
