@@ -5,6 +5,7 @@
   import { useIsMe } from "$lib/features/auth/stores/useIsMe";
   import { useUser } from "$lib/features/auth/stores/useUser";
   import * as m from "$lib/features/i18n/messages.ts";
+  import { useIsYirOpen } from "$lib/sections/yir/useIsYirOpen.ts";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import ExternalLinkIcon from "$lib/components/icons/ExternalLinkIcon.svelte";
   import AllTimeLink from "./AllTimeLink.svelte";
@@ -27,6 +28,14 @@
   const href = $derived(UrlBuilder.users(ytdSlug).yearToDate(currentYear));
   const { track } = useTrack(AnalyticsEvent.Link);
 
+  const isYearInReviewOpen = useIsYirOpen(currentYear);
+  const label = $derived(
+    $isYearInReviewOpen
+      ? m.yir_title_year_in_review()
+      : m.button_text_year_to_date(),
+  );
+  const [labelTop, ...labelRest] = $derived(label.split(" "));
+
   // FIXME: replace with all time stats
 </script>
 
@@ -39,8 +48,10 @@
 
       <div class="ytd-label-and-icon">
         <div class="ytd-labels">
-          <span class="uppercase">Year</span>
-          <span class="uppercase">to Date</span>
+          <span class="uppercase">{labelTop}</span>
+          {#if labelRest.length > 0}
+            <span class="uppercase">{labelRest.join(" ")}</span>
+          {/if}
         </div>
         <ExternalLinkIcon />
       </div>
