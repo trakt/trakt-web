@@ -5,6 +5,7 @@
   import { buildYirScenes } from "./scenes/buildYirScenes";
   import { getYirVoice } from "./voice/getYirVoice";
   import YirActivityScene from "./scenes/YirActivityScene.svelte";
+  import YirCommunityScene from "./scenes/YirCommunityScene.svelte";
   import YirCompaniesScene from "./scenes/YirCompaniesScene.svelte";
   import YirCountriesScene from "./scenes/YirCountriesScene.svelte";
   import YirCreditsScene from "./scenes/YirCreditsScene.svelte";
@@ -71,6 +72,8 @@
     <YirActivityScene id={scene.id} {index} activity={scene.activity} />
   {:else if scene.kind === "credits"}
     <YirCreditsScene id={scene.id} {index} {slug} {year} />
+  {:else if scene.kind === "community"}
+    <YirCommunityScene id={scene.id} {index} community={scene.community} {year} />
   {:else if scene.kind === "thanks"}
     <YirThanksScene
       id={scene.id}
