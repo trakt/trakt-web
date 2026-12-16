@@ -1,5 +1,6 @@
 <script lang="ts">
   import PopupMenu from "$lib/components/buttons/popup/PopupMenu.svelte";
+  import MediaHoverStrip from "./MediaHoverStrip.svelte";
   import CardActionBar from "$lib/components/card/CardActionBar.svelte";
   import CardCover from "$lib/components/card/CardCover.svelte";
   import CardFooter from "$lib/components/card/CardFooter.svelte";
@@ -84,7 +85,10 @@
       </TagBar>
     {/snippet}
 
-    {#snippet seasonCard(coverWrapper?: Snippet<[Snippet]>)}
+    {#snippet seasonCard(
+      coverWrapper?: Snippet<[Snippet]>,
+      actionsWrapper?: Snippet<[Snippet]>,
+    )}
       {#snippet seasonCover()}
         <CardCover
           title={seasonLabel(season.number)}
@@ -110,6 +114,8 @@
               </PopupMenu>
             {/snippet}
           </CardActionBar>
+
+          {@render actionsWrapper?.(popupActions)}
         {/if}
 
         <Link
@@ -153,6 +159,12 @@
       <MediaHoverCard
         {media}
         title={media.title}
+        children={seasonCard}
+      />
+    {:else if popupActions}
+      <MediaHoverStrip
+        {media}
+        orientation="portrait"
         children={seasonCard}
       />
     {:else}

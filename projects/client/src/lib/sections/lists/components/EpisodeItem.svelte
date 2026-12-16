@@ -22,6 +22,7 @@
   import type { Snippet } from "svelte";
   import ActivityDateTag from "./_internal/ActivityDateTag.svelte";
   import MediaHoverCard from "./_internal/MediaHoverCard.svelte";
+  import MediaHoverStrip from "./MediaHoverStrip.svelte";
   import { resolveItemCardStyle } from "$lib/sections/lists/utils/resolveItemCardStyle.ts";
   import SummaryCardRating from "./SummaryCardRating.svelte";
   import EpisodeCard from "./EpisodeCard.svelte";
@@ -274,13 +275,17 @@
     />
   {/if}
 
-  {#snippet episodeCard(coverWrapper?: Snippet<[Snippet]>)}
+  {#snippet episodeCard(
+    coverWrapper?: Snippet<[Snippet]>,
+    actionsWrapper?: Snippet<[Snippet]>,
+  )}
     <EpisodeCard
       {...props}
       {tag}
       {action}
       urlOverride={props.urlOverride}
       {coverWrapper}
+      {actionsWrapper}
       indicators={hasIndicators ? indicatorTags : undefined}
     />
   {/snippet}
@@ -300,8 +305,10 @@
         runtime={isActivity && hasSingleEpisodeRuntime ? runtime : undefined}
         children={episodeCard}
       />
-    {:else}
+    {:else if isListItem || !props.popupActions}
       {@render episodeCard()}
+    {:else}
+      <MediaHoverStrip media={props.media} children={episodeCard} />
     {/if}
   {/if}
 {/snippet}

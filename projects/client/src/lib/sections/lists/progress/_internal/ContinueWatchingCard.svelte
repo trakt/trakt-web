@@ -25,6 +25,8 @@
   import { multicast } from "$lib/utils/store/multicast.ts";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import type { ContinueWatchingCardProps } from "./ContinueWatchingCardProps.ts";
+  import MediaHoverStrip from "$lib/sections/lists/components/MediaHoverStrip.svelte";
+  import type { Snippet } from "svelte";
   import ContinueWatchingCheck from "./ContinueWatchingCheck.svelte";
   import {
     type ContinueWatchingChipIntl,
@@ -109,12 +111,28 @@
   const { track } = useTrack(AnalyticsEvent.SummaryDrilldown);
 </script>
 
-<div
-  class="trakt-continue-watching-card"
-  data-status={status}
-  class:is-caught-up={chip.isCaughtUp}
-  style:--continue-watching-progress="{progress}%"
->
+{#snippet still()}
+  <div class="still">
+    <CardCover
+      title={show.title}
+      src={$src ?? EPISODE_COVER_PLACEHOLDER}
+      alt={`${show.title} - ${$spoilerFreeTitle}`}
+      tag={chipTag}
+    />
+
+    <!-- Its own clipping layer, so the cover keeps its hover outline. -->
+    <div class="still-overlay">
+      <span class="progress-track" aria-hidden="true">
+        <span class="progress-fill"></span>
+      </span>
+    </div>
+  </div>
+{/snippet}
+
+{#snippet card(
+  coverWrapper?: Snippet<[Snippet]>,
+  actionsWrapper?: Snippet<[Snippet]>,
+)}
   <LandscapeCard>
     {#if popupActions}
       <CardActionBar>
@@ -129,6 +147,8 @@
           </PopupMenu>
         {/snippet}
       </CardActionBar>
+
+      {@render actionsWrapper?.(popupActions)}
     {/if}
 
     <Link
@@ -138,21 +158,11 @@
       replacestate={episodeLink.replacestate}
       onclick={() => track({ source: "continue-watching", type: "episode" })}
     >
-      <div class="still">
-        <CardCover
-          title={show.title}
-          src={$src ?? EPISODE_COVER_PLACEHOLDER}
-          alt={`${show.title} - ${$spoilerFreeTitle}`}
-          tag={chipTag}
-        />
-
-        <!-- Its own clipping layer, so the cover keeps its hover outline. -->
-        <div class="still-overlay">
-          <span class="progress-track" aria-hidden="true">
-            <span class="progress-fill"></span>
-          </span>
-        </div>
-      </div>
+      {#if coverWrapper}
+        {@render coverWrapper(still)}
+      {:else}
+        {@render still()}
+      {/if}
     </Link>
 
     <CardFooter action={hasMarkAsWatched ? check : undefined}>
@@ -173,6 +183,15 @@
       </p>
     </CardFooter>
   </LandscapeCard>
+{/snippet}
+
+<div
+  class="trakt-continue-watching-card"
+  data-status={status}
+  class:is-caught-up={chip.isCaughtUp}
+  style:--continue-watching-progress="{progress}%"
+>
+  <MediaHoverStrip media={show} children={card} />
 </div>
 
 {#snippet chipTag()}

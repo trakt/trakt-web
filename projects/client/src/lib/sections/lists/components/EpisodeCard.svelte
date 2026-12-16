@@ -37,6 +37,7 @@
     source,
     indicators,
     coverWrapper,
+    actionsWrapper,
     ...rest
   }: EpisodeCardProps = $props();
 
@@ -139,6 +140,10 @@
 {:else}
   <LandscapeCard>
     {@render popupActions()}
+
+    {#if externalPopupActions}
+      {@render actionsWrapper?.(externalPopupActions)}
+    {/if}
 
     <Link
       focusable={false}

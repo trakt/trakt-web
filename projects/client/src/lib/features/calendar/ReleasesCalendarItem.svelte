@@ -1,4 +1,5 @@
 <script lang="ts">
+  import HoverStripEdge from "$lib/sections/lists/components/HoverStripEdge.svelte";
   import type { ReleasesCalendarEntry } from "$lib/requests/queries/calendars/releasesCalendarQuery";
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import type { ListTarget } from "$lib/models/ListTarget";
@@ -52,6 +53,7 @@
 </script>
 
 {#snippet popupActions()}
+  <HoverStripEdge edge="start" />
   <RenderFor audience="authenticated">
     {#if hasAired(item)}
       {#if !("show" in item)}
