@@ -361,7 +361,7 @@
     border-radius: var(--border-radius-s);
 
     color: var(--color-overlay-foreground);
-    background-color: var(--hover-actions-glass);
+    background-color: transparent;
 
     pointer-events: auto;
 
