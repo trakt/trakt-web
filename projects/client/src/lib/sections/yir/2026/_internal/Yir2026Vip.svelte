@@ -59,6 +59,12 @@
 
   const { isSeen, markSeen } = $derived(useReelSeen(year));
 
+  let isYearSoFarShown = $state(false);
+
+  const showYearSoFar = () => {
+    isYearSoFarShown = true;
+  };
+
   $effect(() => {
     if ($persona) onview();
   });
@@ -143,10 +149,20 @@
       {@render toggles(false)}
     {/if}
   </YirPersonaTheme>
+{:else if $preparing && !isYearSoFarShown}
+  <YirPersonaTheme persona={null}>
+    <ReviewPageShell id="year-in-review" headerForeground="theme">
+      <YirHeader {slug} {year} {slurm} />
+      <YirPersonaPreparing
+        {year}
+        {detail}
+        isDelayed={$preparing === "delayed"}
+        onyearsofar={showYearSoFar}
+      />
+    </ReviewPageShell>
+  </YirPersonaTheme>
+  {@render toggles(false)}
 {:else if !$isPersonaLoading}
-  {#if $preparing}
-    <YirPersonaPreparing isDelayed={$preparing === "delayed"} />
-  {/if}
   {@render fallback()}
   {@render toggles(false)}
 {/if}
