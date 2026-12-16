@@ -44,11 +44,16 @@
       {#each activity as entry, position (entry.kind)}
         <div data-reveal style:--d="calc(var(--yir-beat) * {position} * 0.8)">
           <dd>
-            <YirCountUp
-              value={entry.count}
-              active={isInView}
-              format={(value) => formatNumber(value)}
-            />
+            <span
+              class="yir-activity-count"
+              style:--yir-count-chars={formatNumber(entry.count).length}
+            >
+              <YirCountUp
+                value={entry.count}
+                active={isInView}
+                format={(value) => formatNumber(value)}
+              />
+            </span>
           </dd>
           <dt>
             <span class="yir-activity-icon" aria-hidden="true">
@@ -84,12 +89,21 @@
     }
 
     dd {
+      container-type: inline-size;
       margin: 0;
       font-family: var(--yir-font-display);
       font-size: clamp(var(--ni-48), 8cqi, var(--ni-120));
       line-height: 1;
       color: var(--color-yir-accent);
       font-variant-numeric: tabular-nums;
+    }
+
+    .yir-activity-count {
+      display: block;
+      font-size: min(
+        1em,
+        calc(100cqi / (var(--yir-count-chars) * var(--yir-digit-width)))
+      );
     }
 
     dt {
