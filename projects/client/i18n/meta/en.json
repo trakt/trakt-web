@@ -7345,6 +7345,14 @@
       "default": "comments",
       "description": "Plural unit noun for comments, shown next to a count in Year/Month in Review."
     },
+    "yir_unit_review": {
+      "default": "review",
+      "description": "Singular unit noun for a review (a comment on a movie, show, season or episode), shown next to a count in Year in Review."
+    },
+    "yir_unit_reviews": {
+      "default": "reviews",
+      "description": "Plural unit noun for reviews (comments on movies, shows, seasons or episodes), shown next to a count in Year in Review."
+    },
     "yir_unit_list": {
       "default": "list",
       "description": "Singular unit noun for a list, shown next to a count in Year/Month in Review."
