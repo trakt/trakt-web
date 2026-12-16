@@ -3521,6 +3521,19 @@
       "default": "Year to date",
       "description": "Title for the year to date page."
     },
+    "header_year_in_review_splash": {
+      "default": "Your {year} Year in Review is here!",
+      "description": "Title of the full screen splash announcing that the user's year in review is available.",
+      "variables": {
+        "year": {
+          "type": "string"
+        }
+      }
+    },
+    "text_year_in_review_splash_tagline": {
+      "default": "Twelve personas. One of them is you.",
+      "description": "Tagline under the year in review splash title, teasing the twelve personas a user can be assigned."
+    },
     "page_title_year_in_review": {
       "default": "{year} in review",
       "description": "Title for the year in review page.",
