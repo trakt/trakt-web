@@ -8,6 +8,8 @@
   import { useLargeScreenCards } from "$lib/features/large-screen-cards/useLargeScreenCards.ts";
   import type { Snippet } from "svelte";
   import ActivityDateTag from "./_internal/ActivityDateTag.svelte";
+  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag.ts";
+  import { useFeatureFlag } from "$lib/features/feature-flag/useFeatureFlag.ts";
   import MediaHoverCard from "./_internal/MediaHoverCard.svelte";
   import { resolveItemCardStyle } from "$lib/sections/lists/utils/resolveItemCardStyle.ts";
   import MediaCard from "./MediaCard.svelte";
@@ -40,8 +42,11 @@
 
   const isCover = $derived(resolvedStyle === "cover");
 
+  const { isEnabled } = useFeatureFlag();
+  const isHoverEverywhere = isEnabled(FeatureFlag.PosterHoverActions);
+
   const hasHoverCard = $derived(
-    isCover && style === "summary" &&
+    isCover && (style === "summary" || $isHoverEverywhere) &&
       (props.variant == null || props.variant === "start" ||
         props.variant === "credit" || props.variant === "progress" ||
         props.variant === "next" || props.variant === "activity"),
