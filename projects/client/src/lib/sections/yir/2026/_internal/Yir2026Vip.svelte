@@ -1,12 +1,14 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
+  import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
+  import { useTrack } from "$lib/features/analytics/useTrack.ts";
   import { useWebviewSession } from "$lib/features/webview/useWebviewSession";
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import NavbarStateSetter from "$lib/sections/navbar/NavbarStateSetter.svelte";
   import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
-  import { tick } from "svelte";
+  import { onMount, tick } from "svelte";
   import ReviewPageShell from "../../_internal/ReviewPageShell.svelte";
   import YirHeader from "../../_internal/YirHeader.svelte";
   import YirUpgradeSection from "../../_internal/YirUpgradeSection.svelte";
@@ -77,6 +79,19 @@
     return goto(url, { replaceState: true, noScroll: true, keepFocus: true });
   };
 
+  const { track: trackReel } = useTrack(AnalyticsEvent.YearReviewReel);
+  const reelOwner = $derived(isMe ? "me" : "other");
+
+  onMount(() => {
+    if (!isReelRequested) return;
+    trackReel({ trigger: "link", owner: reelOwner });
+  });
+
+  const replayReel = () => {
+    trackReel({ trigger: "replay", owner: reelOwner });
+    setReel(true);
+  };
+
   const isReducedMotion = useMedia(WellKnownMediaQuery.reducedMotion);
 
   let arrivals = $state(0);
@@ -120,7 +135,7 @@
               {isMe}
               isMorphTarget={!isReelOpen}
               hasArrived={arrivals > 0}
-              onreplay={() => setReel(true)}
+              onreplay={replayReel}
             />
           {/key}
           <Yir2026Scenes

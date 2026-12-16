@@ -166,6 +166,7 @@ export const AnalyticsEvent = {
   ShowLoreReveal: buildEventKey(SHOW_LORE_PREFIX, 'reveal'),
   MonthReviewView: buildEventKey(MONTH_REVIEW_PREFIX, 'view'),
   YearReviewView: buildEventKey(YEAR_REVIEW_PREFIX, 'view'),
+  YearReviewReel: buildEventKey(YEAR_REVIEW_PREFIX, 'reel'),
 
   BrandingDownload: buildEventKey(BRANDING_PREFIX, 'download'),
 

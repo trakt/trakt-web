@@ -246,6 +246,11 @@ type ReviewViewType = {
   owner: 'me' | 'other';
 };
 
+type ReviewReelType = {
+  trigger: 'replay' | 'link';
+  owner: 'me' | 'other';
+};
+
 type OnboardingStepType = {
   step: 'intro' | 'import' | 'outro';
   action: 'view' | 'skip' | 'complete';
@@ -391,6 +396,7 @@ export type AnalyticsEventDataMap = {
 
   [AnalyticsEvent.MonthReviewView]: ReviewViewType;
   [AnalyticsEvent.YearReviewView]: ReviewViewType;
+  [AnalyticsEvent.YearReviewReel]: ReviewReelType;
   [AnalyticsEvent.RecapOpen]: never;
   [AnalyticsEvent.RecapTab]: RecapTabType;
   [AnalyticsEvent.RecapReveal]: never;
