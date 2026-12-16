@@ -11,7 +11,9 @@
   aria-label={m.yir_2026_top_rated_rating({ rating })}
 >
   <span aria-hidden="true">★★★★★</span>
-  <span class="yir-stars-fill" aria-hidden="true">★★★★★</span>
+  <span class="yir-stars-fill" aria-hidden="true">
+    <span class="yir-stars-fill-content">★★★★★</span>
+  </span>
 </span>
 
 <style>
@@ -25,24 +27,34 @@
 
   .yir-stars-fill {
     position: absolute;
-    inset: 0;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: var(--fill);
+    overflow: hidden;
     color: var(--color-yir-accent);
-    clip-path: inset(0 calc(100% - var(--fill)) 0 0);
+    translate: calc(var(--rtl-sign) * -100%) 0;
   }
 
-  .yir-stars-fill {
-    clip-path: inset(0 100% 0 0);
-    transition: clip-path calc(var(--yir-beat) * 11) var(--yir-ease);
+  .yir-stars-fill-content {
+    display: block;
+    translate: calc(var(--rtl-sign) * 100%) 0;
+  }
+
+  .yir-stars-fill,
+  .yir-stars-fill-content {
+    transition: translate calc(var(--yir-beat) * 11) var(--yir-ease);
     transition-delay: calc(var(--d, 0ms) + var(--yir-beat) * 4);
   }
 
-  :global(.is-in) .yir-stars-fill {
-    clip-path: inset(0 calc(100% - var(--fill)) 0 0);
+  :global(.is-in) .yir-stars-fill,
+  :global(.is-in) .yir-stars-fill-content {
+    translate: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .yir-stars-fill {
-      clip-path: inset(0 calc(100% - var(--fill)) 0 0);
+    .yir-stars-fill,
+    .yir-stars-fill-content {
+      translate: none;
       transition: none;
     }
   }
