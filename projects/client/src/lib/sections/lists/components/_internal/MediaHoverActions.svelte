@@ -311,8 +311,8 @@
 
     background: linear-gradient(
       to bottom,
-      color-mix(in oklab, var(--hover-actions-base) 86%, transparent) 0%,
-      color-mix(in oklab, var(--hover-actions-base) 52%, transparent) 50%,
+      color-mix(in oklab, var(--shade-1000) 72%, transparent) 0%,
+      color-mix(in oklab, var(--shade-1000) 46%, transparent) 50%,
       transparent 100%
     );
 
