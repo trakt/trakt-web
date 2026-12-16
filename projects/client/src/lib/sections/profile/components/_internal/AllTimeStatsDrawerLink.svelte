@@ -1,4 +1,5 @@
 <script lang="ts">
+  import AvatarPill from "$lib/components/avatar-pill/AvatarPill.svelte";
   import Button from "$lib/components/buttons/Button.svelte";
   import CaretRightIcon from "$lib/components/icons/CaretRightIcon.svelte";
   import ClockIcon from "$lib/components/icons/ClockIcon.svelte";
@@ -12,25 +13,39 @@
   const { buildAllTimeStatsDrawerLink } = profileDrawerNavigation();
 </script>
 
-<div class="trakt-all-time-stats-drawer-link">
-  {#if variant === "link"}
-    <Link {...buildAllTimeStatsDrawerLink()} color="inherit">
-      <ClockIcon />
-      <p class="bold">{m.button_text_all_time_stats()}</p>
-    </Link>
-  {:else}
-    <Button
-      {...buildAllTimeStatsDrawerLink()}
-      label={m.button_label_all_time_stats()}
-      size="small"
-    >
-      <p class="capitalize">{m.button_text_all_time_stats()}</p>
-      {#snippet icon()}
-        <CaretRightIcon />
-      {/snippet}
-    </Button>
-  {/if}
-</div>
+{#if variant === "inline"}
+  {@const drawerLink = buildAllTimeStatsDrawerLink()}
+  <AvatarPill
+    avatars={[]}
+    countLabel={null}
+    label={m.button_text_all_time_stats()}
+    href={drawerLink.href}
+    noscroll={drawerLink.noscroll}
+    replacestate={drawerLink.replacestate}
+    ariaLabel={m.button_label_all_time_stats()}
+    size="small"
+  />
+{:else}
+  <div class="trakt-all-time-stats-drawer-link">
+    {#if variant === "link"}
+      <Link {...buildAllTimeStatsDrawerLink()} color="inherit">
+        <ClockIcon />
+        <p class="bold">{m.button_text_all_time_stats()}</p>
+      </Link>
+    {:else}
+      <Button
+        {...buildAllTimeStatsDrawerLink()}
+        label={m.button_label_all_time_stats()}
+        size="small"
+      >
+        <p class="capitalize">{m.button_text_all_time_stats()}</p>
+        {#snippet icon()}
+          <CaretRightIcon />
+        {/snippet}
+      </Button>
+    {/if}
+  </div>
+{/if}
 
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;

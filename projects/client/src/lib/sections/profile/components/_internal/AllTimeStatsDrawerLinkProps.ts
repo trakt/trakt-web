@@ -1,3 +1,3 @@
 export type AllTimeStatsDrawerLinkProps = {
-  variant?: 'button' | 'link';
+  variant?: 'button' | 'link' | 'inline';
 };

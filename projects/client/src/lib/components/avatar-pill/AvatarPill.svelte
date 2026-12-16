@@ -18,6 +18,7 @@
     onclick,
     noscroll,
     replacestate,
+    size = "normal",
   }: AvatarPillProps = $props();
 
   const hasAvatars = $derived(avatars.length > 0);
@@ -28,6 +29,7 @@
   <span
     class="trakt-avatar-pill"
     class:has-avatars={hasAvatars}
+    data-size={size}
     style:--pill-avatar-count={avatars.length}
     style:--pill-mobile-avatar-limit={MOBILE_AVATAR_LIMIT}
   >
@@ -65,7 +67,7 @@
       <span class="pill-lines">
         <span
           class="pill-text"
-          class:tag={hasCaption}
+          class:tag={hasCaption || size === "small"}
           class:bold={hasCaption}
         >
           {label}
@@ -317,6 +319,11 @@
       width: var(--ni-14);
       height: var(--ni-14);
     }
+  }
+
+  .trakt-avatar-pill[data-size="small"] .pill-caret :global(svg) {
+    width: var(--ni-12);
+    height: var(--ni-12);
   }
 
   .trakt-avatar-pill:hover .pill-caret {
