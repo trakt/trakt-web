@@ -24,6 +24,7 @@
   class:is-hidden={$navbarState.mode === "minimal" && !$isEditMode}
   class:has-actions={Boolean($navbarState.actions) ||
     Boolean($navbarState.contentToggle)}
+  class:is-contained={$navbarState.contentWidth != null}
   style:--navbar-content-width={$navbarState.contentWidth}
   use:trackElementBottom={"--navbar-actions-bottom"}
   use:trackWindowScroll={"trakt-navbar-actions-scroll"}
@@ -213,6 +214,11 @@
     display: flex;
     align-items: center;
     gap: var(--gap-s);
+  }
+
+  /* The icon, not its tap target, ends on the edge of the page below. */
+  .is-contained .trakt-navbar-actions-right {
+    margin-inline-end: calc(-1 * var(--ni-12));
   }
 
   .trakt-navbar-actions.has-actions {

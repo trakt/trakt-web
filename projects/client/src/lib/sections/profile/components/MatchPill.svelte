@@ -178,7 +178,7 @@
     }
   }
 
-  .trakt-match-pill-chip {
+  [data-variant="verdict"] .trakt-match-pill-chip {
     display: inline-flex;
     align-items: center;
 
