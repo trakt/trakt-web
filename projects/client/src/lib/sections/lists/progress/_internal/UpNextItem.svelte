@@ -1,5 +1,4 @@
 <script lang="ts">
-  import HoverStripEdge from "$lib/sections/lists/components/HoverStripEdge.svelte";
   import { useLargeScreenCards } from "$lib/features/large-screen-cards/useLargeScreenCards.ts";
   import { useSpoilerFreeEpisodeTitle } from "$lib/features/spoilers/useSpoilerFreeEpisodeTitle.ts";
   import { resolveItemCardStyle } from "$lib/sections/lists/utils/resolveItemCardStyle.ts";
@@ -53,7 +52,6 @@
 {#if "episode" in props}
   {#snippet popupActions()}
     <RenderFor audience="authenticated">
-      <HoverStripEdge edge="start" />
       <MarkAsWatchedAction
         style="dropdown-item"
         type="episode"
@@ -61,7 +59,6 @@
         show={props.show}
         media={props.episode}
       />
-      <HoverStripEdge edge="end" />
 
       <CoreMenuActions
         title={$spoilerFreeTitle}
