@@ -63,11 +63,13 @@
   {#key isDone ? -1 : monthIndex}
     <span
       class="yir-reel-month-persona-name"
-      style:color={personaAccentOn({
-        id: headPersona,
-        on: fallback,
-        minContrast: TEXT_CONTRAST,
-      })}
+      style:color={isDone
+        ? undefined
+        : personaAccentOn({
+            id: headPersona,
+            on: fallback,
+            minContrast: TEXT_CONTRAST,
+          })}
       in:fly={{ y: 24, duration: isReducedMotion ? 0 : yirBeats(3.5) }}
     >
       {isDone ? overall : personaCopy(headPersona).name}
@@ -166,6 +168,14 @@
       font-family: var(--yir-font-display);
       line-height: 1;
       max-width: 18ch;
+    }
+
+    &.is-done .yir-reel-month-persona-name {
+      font-family: var(--yir-font-body);
+      font-size: var(--font-size-title);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--color-yir-text-primary);
     }
   }
 

@@ -32,6 +32,7 @@
   import { streakRange } from "../persona/streakRange";
   import { toHumanDateRange } from "$lib/utils/formatting/date/toHumanDateRange";
   import { toHumanDuration } from "$lib/utils/formatting/date/toHumanDuration";
+  import MessageWithBold from "$lib/components/text/MessageWithBold.svelte";
   import YirHybridStamp from "../cards/YirHybridStamp.svelte";
   import YirReelCta from "./YirReelCta.svelte";
   import YirReelFlipCard from "./YirReelFlipCard.svelte";
@@ -104,6 +105,15 @@
   const isTouch = useMedia(WellKnownMediaQuery.touch);
 
   const at = (scene: string) => (reduced ? 1 : (progress[scene] ?? 0));
+  const rarityCopy = $derived(
+    m
+      .yir_2026_rarity({ percent: result.rarity, persona: primary.name })
+      .replace(
+        new RegExp(`(%\\s?)?${result.rarity}(\\s?%)?`),
+        (percent) => `<b>${percent}</b>`,
+      ),
+  );
+
   const monthIndex = $derived(
     monthIndexFor(at("monthly"), result.monthly.length),
   );
@@ -488,7 +498,9 @@
             <span class="yir-reel-kicker">{m.yir_2026_reel_presents()}</span>
             <span class="yir-reel-year">{year}</span>
             <span class="yir-reel-sub">
-              {m.yir_2026_reel_your_year({ name })}
+              <MessageWithBold
+                message={m.yir_2026_reel_your_year({ name: `<b>${name}</b>` })}
+              />
             </span>
             <span class="yir-reel-cue" aria-hidden="true">
               {m.yir_2026_reel_scroll()} ↓
@@ -511,7 +523,7 @@
               {toGroupedNumber(Math.round(hours * at("hours")), locale)}
             </span>
             <span class="yir-reel-sub">{m.yir_2026_reel_hours()}</span>
-            <span class="yir-reel-sub is-reveal">
+            <span class="yir-reel-sub is-strong is-reveal">
               {m.yir_2026_reel_days_of_screen({
                 days: (hours / 24).toFixed(1),
               })}
@@ -546,7 +558,7 @@
             <YirReelRing days={result.streak.longest} reach={at("streak")} />
             <span class="yir-reel-sub">{m.yir_2026_reel_days_in_row()}</span>
             {#if streakDates}
-              <span class="yir-reel-sub is-dates">
+              <span class="yir-reel-sub is-strong">
                 {toHumanDateRange({ ...streakDates, locale })}
               </span>
             {/if}
@@ -612,10 +624,7 @@
               </span>
             {/if}
             <span class="yir-reel-sub">
-              {m.yir_2026_rarity({
-                percent: result.rarity,
-                persona: primary.name,
-              })}
+              <MessageWithBold message={rarityCopy} />
             </span>
             <ul class="yir-reel-traits">
               {#each result.traits as trait (trait)}
@@ -942,7 +951,8 @@
       translate: 0 calc(var(--p) * -1 * var(--ni-56));
     }
 
-    &.is-dates {
+    &.is-strong,
+    :global(b) {
       font-weight: 700;
       color: var(--color-yir-text-primary);
     }
