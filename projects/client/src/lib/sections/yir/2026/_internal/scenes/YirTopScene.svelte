@@ -115,10 +115,6 @@
         aspect-ratio: 3 / 2;
       }
 
-      .yir-top-board .yir-top-rank.is-lead {
-        font-size: clamp(var(--ni-40), 7vh, var(--ni-72));
-      }
-
       .yir-top-board .yir-top-lead-title {
         font-size: clamp(var(--ni-32), 6vh, var(--ni-56));
       }
@@ -165,7 +161,7 @@
       place-items: center;
       min-inline-size: 1.4em;
       padding: 0.16em 0.34em 0.1em;
-      font-size: clamp(var(--ni-40), 7vw, var(--ni-96));
+      font-size: clamp(var(--ni-24), 3vw, var(--ni-40));
       background: var(--color-yir-badge-background);
       border-start-start-radius: var(--border-radius-m);
       border-end-end-radius: var(--border-radius-m);
