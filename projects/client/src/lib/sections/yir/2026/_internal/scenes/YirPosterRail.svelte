@@ -106,14 +106,19 @@
   .rail-poster .rail-rank {
     position: absolute;
     inset-inline-start: calc(-1 * var(--ni-8));
-    bottom: calc(-1 * var(--ni-8));
+    --rail-rank-stroke: var(--ni-8);
+
+    // The box is trimmed to the digits, so the outline's lower edge lands on
+    // the poster's bottom edge in every persona font.
+    bottom: calc(var(--rail-rank-stroke) / 2);
     font-family: var(--yir-font-display);
     font-size: clamp(var(--ni-56), 28cqi, var(--ni-80));
     line-height: 0.8;
+    text-box: trim-both cap alphabetic;
     color: var(--color-yir-rank-fill);
-    -webkit-text-stroke: var(--ni-8) var(--color-yir-rank-stroke);
+    -webkit-text-stroke: var(--rail-rank-stroke) var(--color-yir-rank-stroke);
     paint-order: stroke fill;
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: lining-nums tabular-nums;
     transition:
       scale calc(var(--yir-beat) * 14) var(--yir-ease),
       color calc(var(--yir-beat) * 3) ease;

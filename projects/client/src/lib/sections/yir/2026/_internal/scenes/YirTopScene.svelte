@@ -107,7 +107,7 @@
 
         :global(.rail-list .rail-poster .rail-rank) {
           font-size: clamp(var(--ni-32), 30cqi, var(--ni-80));
-          -webkit-text-stroke-width: var(--ni-6);
+          --rail-rank-stroke: var(--ni-6);
         }
       }
 
