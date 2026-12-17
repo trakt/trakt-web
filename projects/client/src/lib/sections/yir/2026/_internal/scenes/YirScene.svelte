@@ -2,6 +2,7 @@
   import * as m from "$lib/features/i18n/messages";
   import { whenInViewport } from "$lib/utils/actions/whenInViewport";
   import type { Snippet } from "svelte";
+  import { whenRevealed } from "./whenRevealed";
 
   const {
     id,
@@ -36,7 +37,7 @@
     <header
       class="yir-scene-header"
       class:is-in={isHeaderInView}
-      use:whenInViewport={() => (isHeaderInView = true)}
+      use:whenRevealed={() => (isHeaderInView = true)}
     >
       <span class="yir-scene-kicker" data-reveal>
         {m.yir_2026_scene_kicker({
