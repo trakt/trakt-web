@@ -98,6 +98,7 @@
 
   const leaveReel = () => {
     if (isMe) markSeen();
+    scrollTo({ top: 0, behavior: "instant" });
     return setReel(false);
   };
 
