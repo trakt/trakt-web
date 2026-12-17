@@ -61,8 +61,8 @@
     aspect-ratio: 5 / 7;
     border-radius: var(--border-radius-xl);
     overflow: hidden;
-    box-shadow: 0 var(--ni-24) var(--ni-48) calc(-1 * var(--ni-22))
-      color-mix(in srgb, var(--color-shadow) 55%, transparent);
+    box-shadow: 0 var(--ni-16) var(--ni-32) calc(-1 * var(--ni-16))
+      color-mix(in srgb, var(--color-shadow) 40%, transparent);
     transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
     transition: transform var(--transition-increment) ease-out;
   }
