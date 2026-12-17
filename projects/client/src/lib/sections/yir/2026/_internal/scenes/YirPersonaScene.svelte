@@ -7,6 +7,7 @@
   import { formatNumber } from "$lib/utils/format/formatNumber";
   import { toHumanDateRange } from "$lib/utils/formatting/date/toHumanDateRange";
   import { toHumanMonth } from "$lib/utils/formatting/date/toHumanMonth";
+  import MessageWithBold from "$lib/components/text/MessageWithBold.svelte";
   import { personaAccentOn } from "../persona/personaAccentOn";
   import { personaCopy } from "../persona/personaCopy";
   import { personaStandings } from "../persona/personaStandings";
@@ -58,14 +59,15 @@
     personaStandings({ result, limit: STANDINGS_LIMIT }),
   );
 
+  const monthsOnTop = (months: number) =>
+    toPluralMessage(
+      months,
+      m.yir_2026_persona_months_won_one,
+      m.yir_2026_persona_months_won_other,
+    );
+
   const monthsWon = (entry: Standing) => {
-    if (entry.monthsWon > 0) {
-      return toPluralMessage(
-        entry.monthsWon,
-        m.yir_2026_persona_months_won_one,
-        m.yir_2026_persona_months_won_other,
-      );
-    }
+    if (entry.monthsWon > 0) return monthsOnTop(entry.monthsWon);
 
     return entry.standing === "neck-and-neck" ||
       entry.standing === "close-behind"
@@ -83,10 +85,8 @@
       )
       .map((id) => ({
         id,
-        won: toPluralMessage(
+        won: monthsOnTop(
           result.monthly.filter((entry) => entry.persona === id).length,
-          m.yir_2026_persona_months_won_one,
-          m.yir_2026_persona_months_won_other,
         ),
       })),
   );
@@ -145,6 +145,12 @@
   const streakDates = $derived(streakRange(result.streak));
 </script>
 
+{#snippet monthsLabel(message: string)}
+  <span class="yir-persona-won">
+    <MessageWithBold {message} />
+  </span>
+{/snippet}
+
 <YirScene
   {id}
   {index}
@@ -177,7 +183,7 @@
                 {STANDING_LABELS[entry.standing]()}
               </span>
               {#if won}
-                <span class="yir-persona-won">{won}</span>
+                {@render monthsLabel(won)}
               {/if}
             </span>
           </li>
@@ -207,7 +213,7 @@
                     {personaCopy(contender.id).basis}
                   </span>
                 </span>
-                <span class="yir-persona-won">{contender.won}</span>
+                {@render monthsLabel(contender.won)}
               </li>
             {/each}
           </ol>
@@ -417,6 +423,11 @@
   .yir-persona-won {
     font-size: var(--font-size-tag);
     color: var(--color-yir-text-muted);
+
+    :global(b) {
+      font-weight: 700;
+      color: var(--color-yir-text-primary);
+    }
   }
 
   .yir-persona-dot {
