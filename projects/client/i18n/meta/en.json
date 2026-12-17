@@ -13133,6 +13133,18 @@
       "default": "Not enough watching yet to read a pattern.",
       "description": "Plain explanation of what the \"Opening Act\" persona is based on in the 2026 Year in Review, shown under the persona name. Factual, no jokes."
     },
+    "yir_2026_persona_contenders_summary": {
+      "default": "Also topped a month: {personas}",
+      "description": "Collapsed toggle under the 2026 Year in Review persona standings. {personas} is a localized list of other persona names that won at least one month, e.g. \"Day-One Devotee and The Cinephile\". Opens a list explaining each of them."
+    },
+    "yir_2026_persona_contenders_more_one": {
+      "default": "{count} more",
+      "description": "Last item in the list of other persona names in the 2026 Year in Review \"Also topped a month\" line, used when there are more than shown, e.g. \"Day-One Devotee, The Cinephile and {count} more\". {count} is the number of personas not named. Singular form."
+    },
+    "yir_2026_persona_contenders_more_other": {
+      "default": "{count} more",
+      "description": "Last item in the list of other persona names in the 2026 Year in Review \"Also topped a month\" line, used when there are more than shown, e.g. \"Day-One Devotee, The Cinephile and {count} more\". {count} is the number of personas not named. Plural form."
+    },
     "yir_2026_highlight_anime_episodes": {
       "default": "anime episodes",
       "description": "Label under a persona highlight number on the 2026 Year in Review persona card (the number itself is shown separately)."
