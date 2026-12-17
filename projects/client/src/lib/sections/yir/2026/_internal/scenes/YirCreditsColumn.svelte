@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from "svelte";
   import { yirBeats } from "../persona/yirBeats";
   import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
   import CaretRightIcon from "$lib/components/icons/CaretRightIcon.svelte";
@@ -14,6 +15,7 @@
   import { useYirPeople } from "$lib/sections/yir/_internal/useYirPeople";
   import { cubicOut } from "svelte/easing";
   import { slide } from "svelte/transition";
+  import { yirSceneMemory } from "./yirSceneMemory";
 
   const {
     slug,
@@ -29,9 +31,11 @@
 
   const { people } = $derived(useYirPeople({ slug, year, type }));
 
-  let openId = $state<number | null>(null);
+  const memoryKey = untrack(() => `credits-${type}`);
+  let openId = $state<number | null>(yirSceneMemory.read(memoryKey));
   const toggle = (id: number) => {
     openId = openId === id ? null : id;
+    yirSceneMemory.write(memoryKey, openId);
   };
 
   const isReducedMotion = useMedia(WellKnownMediaQuery.reducedMotion);
