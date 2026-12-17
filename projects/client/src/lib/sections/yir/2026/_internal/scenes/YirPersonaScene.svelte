@@ -469,11 +469,15 @@
 
     ol {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(var(--ni-104), 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: var(--ni-16);
       margin: 0;
       padding: 0;
       list-style: none;
+
+      @container (min-width: 40rem) {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
     }
 
     li {
