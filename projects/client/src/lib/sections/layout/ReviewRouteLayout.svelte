@@ -4,6 +4,7 @@
   import TraktPage from "$lib/sections/layout/TraktPage.svelte";
   import TraktPageCoverSetter from "$lib/sections/layout/TraktPageCoverSetter.svelte";
   import NavbarStateSetter from "$lib/sections/navbar/NavbarStateSetter.svelte";
+  import QuietToasts from "$lib/sections/toast/QuietToasts.svelte";
   import type { Snippet } from "svelte";
 
   const {
@@ -30,6 +31,7 @@
 
 <TraktPage {audience} {image} {title} mode="content-only">
   <NavbarStateSetter mode={navbarMode} sidebar={{ mode: "fixed" }} />
+  <QuietToasts />
 
   <TraktPageCoverSetter />
 
