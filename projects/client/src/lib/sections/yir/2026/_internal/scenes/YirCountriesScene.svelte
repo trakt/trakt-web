@@ -249,7 +249,11 @@
         display: grid;
         grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
         align-items: center;
-        gap: var(--ni-48);
+        gap: var(--ni-64);
+      }
+
+      .yir-countries-board .yir-map {
+        margin-inline-start: calc(-1 * var(--ni-48));
       }
 
       .yir-countries-board .yir-countries {
