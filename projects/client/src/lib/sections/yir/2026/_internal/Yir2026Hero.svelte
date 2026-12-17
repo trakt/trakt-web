@@ -84,6 +84,12 @@
   );
 
   const locale = getLocale();
+  const totalChars = $derived(
+    totals.reduce(
+      (sum, total) => sum + toGroupedNumber(total.value, locale).length,
+      0,
+    ),
+  );
 </script>
 
 <section class="trakt-yir-2026-hero" id="section-totals">
@@ -116,12 +122,16 @@
     <dl
       class="yir-2026-hero-totals"
       class:is-pending={isTotalsPending}
+      style:--yir-total-chars={totalChars}
+      style:--yir-total-count={totals.length}
       onanimationstart={(event) => {
         if (event.target === event.currentTarget) isCounting = true;
       }}
     >
       {#each totals as total (total.key)}
-        <div>
+        <div
+          style:--yir-count-chars={toGroupedNumber(total.value, locale).length}
+        >
           <dt>{total.label}</dt>
           <dd>
             <YirCountUp
@@ -269,11 +279,21 @@
   }
 
   .yir-2026-hero-totals {
+    --yir-totals-gap: var(--ni-24);
+
     display: flex;
     flex-wrap: wrap;
-    justify-content: inherit;
-    gap: var(--ni-24);
+    justify-content: center;
+    gap: var(--yir-totals-gap);
     margin: var(--ni-8) 0 0;
+
+    @include for-tablet-lg {
+      justify-content: flex-start;
+    }
+
+    @include for-desktop {
+      justify-content: flex-start;
+    }
 
     div {
       display: flex;
@@ -288,7 +308,19 @@
     dd {
       margin: 0;
       font-family: var(--yir-font-display);
-      font-size: clamp(var(--ni-40), 9cqi, var(--ni-80));
+      font-size: max(
+        var(--ni-28),
+        min(
+          clamp(var(--ni-40), 9cqi, var(--ni-80)),
+          calc(
+            (100cqi - (var(--yir-total-count) - 1) * var(--yir-totals-gap)) /
+              (var(--yir-total-chars) * var(--yir-digit-width))
+          )
+        )
+      );
+      min-inline-size: calc(
+        var(--yir-count-chars) * var(--yir-digit-width) * 1em
+      );
       line-height: 1;
       color: var(--color-yir-accent);
       font-variant-numeric: tabular-nums;
