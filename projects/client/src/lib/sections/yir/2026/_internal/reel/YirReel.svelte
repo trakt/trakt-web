@@ -149,6 +149,7 @@
   };
 
   const isCtaVisible = $derived(reduced || at("card") > 0.55);
+  const isSkipVisible = $derived(!isCtaVisible && at("hours") > 0);
 
   const kicker = (isRunnerFace: boolean) => {
     if (!runner) {
@@ -341,7 +342,13 @@
   <div class="yir-reel-progress" aria-hidden="true">
     <b style:--total={total}></b>
   </div>
-  <button class="yir-reel-skip" type="button" onclick={onclose}>
+  <button
+    class="yir-reel-skip"
+    class:is-visible={isSkipVisible}
+    type="button"
+    inert={!isSkipVisible}
+    onclick={onclose}
+  >
     {voice.isMe ? m.yir_2026_reel_skip() : m.yir_2026_reel_skip_visitor()}
   </button>
 
@@ -613,17 +620,35 @@
   .yir-reel-skip {
     position: absolute;
     -webkit-tap-highlight-color: transparent;
-    top: calc(env(safe-area-inset-top, 0) + var(--ni-16));
-    inset-inline-end: var(--ni-16);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + var(--ni-24));
+    inset-inline-end: calc(
+      var(--ni-16) +
+        max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))
+    );
     z-index: var(--layer-raised);
-    padding: var(--ni-8) var(--ni-16);
+    padding: var(--ni-6) var(--ni-12);
     border-radius: var(--border-radius-xxl);
-    border: var(--ni-1) solid var(--color-yir-border-subtle);
-    background: var(--color-yir-scrim);
-    color: var(--color-yir-text-primary);
+    border: none;
+    background: none;
+    color: var(--color-yir-text-muted);
     font: inherit;
     font-size: var(--font-size-tag);
     cursor: pointer;
+
+    opacity: 0;
+    transition:
+      opacity var(--yir-t-quick) var(--yir-ease),
+      color var(--transition-increment) ease-out;
+
+    &.is-visible {
+      opacity: 1;
+    }
+
+    @include for-mouse {
+      &:hover {
+        color: var(--color-yir-text-primary);
+      }
+    }
   }
 
   .yir-reel-scroller {
