@@ -23,6 +23,7 @@
   import Yir2026VisitorUpsell from "./Yir2026VisitorUpsell.svelte";
   import type { Yir2026VipProps } from "./Yir2026VipProps";
   import YirPersonaPreparing from "./YirPersonaPreparing.svelte";
+  import { toYirShareSheet } from "./share/toYirShareSheet";
   import { setYirVoice } from "./voice/setYirVoice";
 
   const {
@@ -64,6 +65,21 @@
 
   $effect(() => {
     if ($persona) onview();
+  });
+
+  const shareSheet = $derived.by(() => {
+    if (shareOwner?.isPrivate) return undefined;
+
+    const ownerSlug = shareOwner?.slug ?? slug;
+    if (ownerSlug === "me") return undefined;
+
+    return toYirShareSheet({
+      slug: ownerSlug,
+      name,
+      year,
+      origin: page.url.origin,
+      hasImages: shareOwner != null,
+    });
   });
 
   const isReelRequested = $derived(page.url.searchParams.get("reel") === "1");
@@ -135,7 +151,7 @@
     <YirPersonaTheme persona={$persona.persona} runnerUp={$persona.runnerUp}>
       <div class="yir-2026-page" class:is-covered={isReelOpen}>
         <ReviewPageShell id="year-in-review" headerForeground="theme">
-          <YirHeader {slug} {year} {slurm} />
+          <YirHeader {slug} {year} {slurm} {shareSheet} />
           {#key arrivals}
             <Yir2026Hero
               result={$persona}
