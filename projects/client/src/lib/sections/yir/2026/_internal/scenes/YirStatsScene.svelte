@@ -207,6 +207,9 @@
       clamp(var(--ni-96), 20vw, var(--ni-240)),
       calc(100cqi / (var(--yir-count-chars) * var(--yir-digit-width)))
     );
+    min-inline-size: calc(
+      var(--yir-count-chars) * var(--yir-digit-width) * 1em
+    );
     line-height: 0.85;
     color: var(--color-yir-accent);
   }
