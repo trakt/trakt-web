@@ -981,6 +981,10 @@
     opacity: var(--appear);
     transform: translateY(calc((1 - var(--appear)) * var(--ni-48)))
       scale(calc(0.85 + 0.15 * var(--appear)));
+
+    &.is-mobile {
+      margin-block-end: var(--ni-16);
+    }
   }
 
   .yir-reel-traits {
