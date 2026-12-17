@@ -11,6 +11,7 @@
   import { isWatchedSince } from "$lib/sections/toast/_internal/isWatchedSince";
   import NowPlayingContent from "$lib/sections/toast/_internal/NowPlayingContent.svelte";
   import RateNowContent from "$lib/sections/toast/_internal/RateNowContent.svelte";
+  import { isToastQuiet } from "$lib/sections/toast/_internal/isToastQuiet";
   import { useCurrentUserLastWatched } from "$lib/sections/toast/_internal/useCurrentUserLastWatched";
   import { useCurrentUserNowWatching } from "$lib/sections/toast/_internal/useCurrentUserNowWatching";
   import { useCheckInEnd } from "$lib/sections/toast/_internal/useCheckInEnd";
@@ -66,7 +67,8 @@
   });
 
   const isSearchPromptOpen = $derived(
-    isBarTakenBySearch &&
+    !$isToastQuiet &&
+      isBarTakenBySearch &&
       !$nowPlaying &&
       !$actionToast?.watchlisted &&
       $lastWatched != null &&
@@ -98,7 +100,9 @@
 {/snippet}
 
 <NavbarStateSetter
-  toastActions={$nowPlaying || $lastWatched ? toastActions : null}
+  toastActions={!$isToastQuiet && ($nowPlaying || $lastWatched)
+    ? toastActions
+    : null}
 />
 
 {#if isSearchPromptOpen}
