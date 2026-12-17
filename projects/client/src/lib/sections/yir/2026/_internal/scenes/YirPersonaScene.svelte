@@ -7,6 +7,7 @@
   import { formatNumber } from "$lib/utils/format/formatNumber";
   import { toHumanDateRange } from "$lib/utils/formatting/date/toHumanDateRange";
   import { toHumanMonth } from "$lib/utils/formatting/date/toHumanMonth";
+  import { toPercentage } from "$lib/utils/formatting/number/toPercentage";
   import { personaAccentOn } from "../persona/personaAccentOn";
   import { personaCopy } from "../persona/personaCopy";
   import { personaStandings } from "../persona/personaStandings";
@@ -58,18 +59,27 @@
     personaStandings({ result, limit: STANDINGS_LIMIT }),
   );
 
-  const monthsWon = (entry: Standing) => {
-    if (entry.monthsWon > 0) {
-      return toPluralMessage(
-        entry.monthsWon,
-        m.yir_2026_persona_months_won_one,
-        m.yir_2026_persona_months_won_other,
-      );
-    }
+  type Share = { before: string; percent: string; after: string };
+
+  const PERCENT_SLOT = "\u0001";
+  const shareOfYear = (months: number): Share => {
+    const [before = "", after = ""] = m
+      .yir_2026_persona_share_of_year({ percent: PERCENT_SLOT })
+      .split(PERCENT_SLOT);
+
+    return {
+      before,
+      percent: toPercentage(months / result.monthly.length, locale),
+      after,
+    };
+  };
+
+  const monthsWon = (entry: Standing): Share | null => {
+    if (entry.monthsWon > 0) return shareOfYear(entry.monthsWon);
 
     return entry.standing === "neck-and-neck" ||
       entry.standing === "close-behind"
-      ? m.yir_2026_persona_never_on_top()
+      ? { before: m.yir_2026_persona_never_on_top(), percent: "", after: "" }
       : null;
   };
 
@@ -83,10 +93,8 @@
       )
       .map((id) => ({
         id,
-        won: toPluralMessage(
+        won: shareOfYear(
           result.monthly.filter((entry) => entry.persona === id).length,
-          m.yir_2026_persona_months_won_one,
-          m.yir_2026_persona_months_won_other,
         ),
       })),
   );
@@ -145,6 +153,12 @@
   const streakDates = $derived(streakRange(result.streak));
 </script>
 
+{#snippet share(parts: Share)}
+  <span class="yir-persona-won">
+    {parts.before}<b>{parts.percent}</b>{parts.after}
+  </span>
+{/snippet}
+
 <YirScene
   {id}
   {index}
@@ -177,7 +191,7 @@
                 {STANDING_LABELS[entry.standing]()}
               </span>
               {#if won}
-                <span class="yir-persona-won">{won}</span>
+                {@render share(won)}
               {/if}
             </span>
           </li>
@@ -207,7 +221,7 @@
                     {personaCopy(contender.id).basis}
                   </span>
                 </span>
-                <span class="yir-persona-won">{contender.won}</span>
+                {@render share(contender.won)}
               </li>
             {/each}
           </ol>
@@ -417,6 +431,11 @@
   .yir-persona-won {
     font-size: var(--font-size-tag);
     color: var(--color-yir-text-muted);
+
+    b {
+      font-weight: 700;
+      color: var(--color-yir-text-primary);
+    }
   }
 
   .yir-persona-dot {

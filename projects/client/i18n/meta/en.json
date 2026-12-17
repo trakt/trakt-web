@@ -13620,6 +13620,15 @@
         }
       }
     },
+    "yir_2026_persona_share_of_year": {
+      "default": "{percent} of the year",
+      "description": "Share of the year's months in which a persona was the top persona of the user, in the 2026 Year in Review persona scene. {percent} is an already formatted percentage, e.g. \"92%\".",
+      "variables": {
+        "percent": {
+          "type": "string"
+        }
+      }
+    },
     "yir_2026_persona_never_on_top": {
       "default": "Close all year, never on top",
       "description": "Shown in the 2026 Year in Review persona scene for a persona the user scored close to their own persona on over the year, but that never was their top persona in any single month."
