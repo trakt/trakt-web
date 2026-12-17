@@ -20,6 +20,7 @@
   .trakt-yir-stars {
     position: relative;
     display: inline-block;
+    width: max-content;
     letter-spacing: 0.08em;
     color: var(--color-yir-separator);
     white-space: nowrap;
