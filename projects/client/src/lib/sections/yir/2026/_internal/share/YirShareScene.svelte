@@ -2,15 +2,20 @@
   import { page } from "$app/state";
   import { useShare } from "$lib/components/buttons/share/useShare";
   import { useActionToast } from "$lib/features/action-toast/useActionToast";
+  import ArrowDownToLineIcon from "$lib/components/icons/ArrowDownToLineIcon.svelte";
+  import ExternalLinkIcon from "$lib/components/icons/ExternalLinkIcon.svelte";
   import ShareIconExperiment from "$lib/features/experiment/ShareIconExperiment.svelte";
   import * as m from "$lib/features/i18n/messages";
   import { SHARE_TYPE_DIMENSIONS } from "$lib/features/share/models/ShareType";
-  import { useShareSheet } from "$lib/features/social-hub/useShareSheet";
-  import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import YirScene from "../scenes/YirScene.svelte";
   import { canShareImageFile } from "$lib/features/share/canShareImageFile";
   import { shareImageFile } from "$lib/features/share/shareImageFile";
+  import { resolveSlurm } from "$lib/features/webview/resolveSlurm";
+  import { downloadFile } from "$lib/utils/file/downloadFile";
+  import { toImageShareMode } from "./toImageShareMode";
+  import { toYirCardImage } from "./toYirCardImage";
   import { toYirShareSheet } from "./toYirShareSheet";
+  import YirShareDrawer from "./YirShareDrawer.svelte";
   import type { YirShareOwner } from "./YirShareOwner";
   import YirShareTile from "./YirShareTile.svelte";
 
@@ -25,14 +30,7 @@
   const SOURCE = { id: "yir", type: "link" } as const;
   const { width, height } = SHARE_TYPE_DIMENSIONS["open-graph"];
 
-  const imageUrl = $derived(
-    UrlBuilder.api.yirShareableImage({
-      slug: owner.slug,
-      year,
-      shape: "og",
-      slurm: owner.isPrivate ? owner.slurm : undefined,
-    }),
-  );
+  const cardImage = $derived(toYirCardImage({ owner, year }));
 
   const sheet = $derived(
     toYirShareSheet({
@@ -47,30 +45,44 @@
     m.page_title_user_year_in_review({ name: owner.name, year: String(year) }),
   );
 
-  const { open: openShareSheet } = useShareSheet();
   const { trackShare } = useShare(SOURCE);
   const { notify } = useActionToast();
 
   let file = $state<File>();
+  let isShareOpen = $state(false);
 
-  const canShare = $derived(
-    !owner.isPrivate || (file ? canShareImageFile(file) : false),
-  );
+  const imageMode = toImageShareMode({
+    canShareFiles: canShareImageFile(
+      new File([], "image.jpg", { type: "image/jpeg" }),
+    ),
+    isWebview: Boolean(resolveSlurm()),
+  });
+  const isImageOpened = $derived(owner.isPrivate && imageMode === "open");
+  const isSaved = $derived(owner.isPrivate && imageMode === "save");
+  const canShare = $derived(!owner.isPrivate || file != null);
+
+  const saveImage = (image: File) => {
+    downloadFile(image, image.name);
+    trackShare("save-image");
+  };
 
   const shareImage = (image: File) =>
     shareImageFile({ file: image, title: sheet.title })
-      .then((isShared) => isShared && trackShare())
+      .then((isShared) => isShared && trackShare("image"))
       .catch(() =>
         notify({ message: m.yir_2026_share_failed(), variant: "error" }),
       );
 
   const share = () => {
     if (!owner.isPrivate) {
-      openShareSheet(sheet);
+      isShareOpen = true;
       return;
     }
 
-    if (file) shareImage(file);
+    if (!file) return;
+    if (imageMode === "share") return shareImage(file);
+
+    saveImage(file);
   };
 </script>
 
@@ -84,12 +96,12 @@
     : m.yir_2026_share_lead_link({ year: String(year) })}
 >
   <div class="yir-share" data-reveal style:--d="calc(var(--yir-beat) * 2)">
-    {#key imageUrl}
+    {#key cardImage.url}
       <YirShareTile
         label={alt}
         {alt}
-        src={imageUrl}
-        fileName={`trakt-${year}.jpg`}
+        src={cardImage.url}
+        fileName={cardImage.fileName}
         ratio={width / height}
         onready={(ready) => (file = ready)}
       >
@@ -97,14 +109,36 @@
       </YirShareTile>
     {/key}
 
-    {#if canShare}
+    {#if isImageOpened}
+      <a
+        class="yir-share-button"
+        href={cardImage.url}
+        target="_blank"
+        onclick={() => trackShare("open-image")}
+      >
+        <ExternalLinkIcon />
+        <span class="yir-share-button-label">
+          {m.yir_2026_share_open_image()}
+        </span>
+      </a>
+    {:else if canShare}
       <button class="yir-share-button" type="button" onclick={share}>
-        <ShareIconExperiment />
-        <span class="yir-share-button-label">{m.button_text_share()}</span>
+        {#if isSaved}
+          <ArrowDownToLineIcon />
+        {:else}
+          <ShareIconExperiment />
+        {/if}
+        <span class="yir-share-button-label">
+          {isSaved ? m.button_text_save_image() : m.button_text_share()}
+        </span>
       </button>
     {/if}
   </div>
 </YirScene>
+
+{#if isShareOpen}
+  <YirShareDrawer {sheet} onClose={() => (isShareOpen = false)} />
+{/if}
 
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;
@@ -148,6 +182,7 @@
     );
     color: var(--color-yir-accent);
     font: inherit;
+    text-decoration: none;
     cursor: pointer;
     transition:
       scale var(--transition-increment) ease-out,

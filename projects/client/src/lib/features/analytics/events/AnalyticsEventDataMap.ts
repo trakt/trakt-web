@@ -1,5 +1,5 @@
 import type { ExperimentAnalyticsData } from '$lib/features/experiment/models/ExperimentAnalyticsData.ts';
-import type { ShareApp } from '$lib/components/buttons/share/models/ShareApp.ts';
+import type { ShareMethod } from '$lib/components/buttons/share/models/ShareMethod.ts';
 import type { IssueReportTrackingType } from '$lib/features/issue-report/models/IssueReportTrackingType.ts';
 import type { LivingPosterTiltOutcome } from '$lib/features/living-poster/models/LivingPosterTiltOutcome.ts';
 import type { LoginSource } from '$lib/features/auth/models/LoginSource.ts';
@@ -114,7 +114,7 @@ type DeleteAccountType = {
   exportFirst?: 'yes' | 'no';
 };
 type ShareType = DrilldownType &
-  ExperimentAnalyticsData & { method?: ShareApp | 'copy-link' };
+  ExperimentAnalyticsData & { method?: ShareMethod };
 type SharePromptType = {
   source: 'watchlist-prompt' | 'watched-prompt';
   type: MediaType;

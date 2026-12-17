@@ -7,6 +7,7 @@ import { Experiment } from '$lib/features/experiment/models/Experiment.ts';
 import type { ExperimentAnalyticsData } from '$lib/features/experiment/models/ExperimentAnalyticsData.ts';
 import { useExperiment } from '$lib/features/experiment/useExperiment.ts';
 import type { ShareApp } from './models/ShareApp.ts';
+import type { ShareMethod } from './models/ShareMethod.ts';
 import type { DrilldownSource } from '$lib/sections/lists/components/models/DrilldownSource.ts';
 import { copyToClipboard } from '$lib/utils/clipboard/copyToClipboard.ts';
 import { toShareUrl } from '$lib/utils/url/toShareUrl.ts';
@@ -16,6 +17,7 @@ import { toWhatsAppShareUrl } from '$lib/utils/url/toWhatsAppShareUrl.ts';
 type ShareData = {
   title: string;
   url: string;
+  text?: string;
   image?: string;
 };
 
@@ -64,7 +66,7 @@ export function useShare(source: DrilldownSource) {
     return data;
   };
 
-  const trackShare = (method?: ShareApp | 'copy-link') =>
+  const trackShare = (method?: ShareMethod) =>
     track({
       source: source.id,
       type: source.type,
