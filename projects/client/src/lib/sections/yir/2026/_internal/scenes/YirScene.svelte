@@ -2,6 +2,7 @@
   import * as m from "$lib/features/i18n/messages";
   import { whenInViewport } from "$lib/utils/actions/whenInViewport";
   import type { Snippet } from "svelte";
+  import { fitScene } from "./fitScene";
   import { whenRevealed } from "./whenRevealed";
 
   const {
@@ -29,6 +30,7 @@
   data-scroll-anchor
   class="trakt-yir-scene"
   class:is-in={isInView}
+  use:fitScene
   use:whenInViewport={{
     callback: () => (isInView = true),
     rootMargin: "0px 0px 50% 0px",
@@ -69,6 +71,23 @@
     color: var(--color-yir-text-primary);
     content-visibility: auto;
     contain-intrinsic-size: auto 100dvh;
+
+    @include for-mouse {
+      display: flex;
+      flex-direction: column;
+      --font-size-tag: min(
+        calc(var(--ni-12) / var(--yir-fit, 1)),
+        var(--ni-16)
+      );
+      box-sizing: border-box;
+      min-height: 100dvh;
+      contain-intrinsic-size: auto 50dvh;
+      padding-block: calc(
+          var(--review-header-height, var(--ni-72)) +
+            clamp(var(--ni-32), 6vh, var(--ni-64))
+        )
+        var(--ni-24);
+    }
   }
 
   .yir-scene-inner {
@@ -79,17 +98,35 @@
     box-sizing: border-box;
     max-width: var(--ni-1280);
     margin-inline: auto;
-    --yir-scene-gutter: var(--ni-24);
+    --yir-scene-gutter-base: var(--ni-24);
+    --yir-scene-lead-base: var(--yir-scene-gutter-base);
+    --yir-scene-gutter: calc(
+      var(--yir-scene-gutter-base) / var(--yir-fit-width, 1)
+    );
     padding-inline: var(--yir-scene-gutter);
+    padding-inline-start: calc(
+      var(--yir-scene-lead-base) / var(--yir-fit-width, 1)
+    );
 
     @include for-tablet-lg {
-      --yir-scene-gutter: var(--ni-48);
-      padding-inline-start: calc(var(--layout-sidebar-distance) + var(--ni-24));
+      --yir-scene-gutter-base: var(--ni-48);
+      --yir-scene-lead-base: calc(
+        var(--layout-sidebar-distance) + var(--ni-24)
+      );
     }
 
     @include for-desktop {
-      --yir-scene-gutter: var(--ni-72);
-      padding-inline-start: calc(var(--layout-sidebar-distance) + var(--ni-32));
+      --yir-scene-gutter-base: var(--ni-72);
+      --yir-scene-lead-base: calc(
+        var(--layout-sidebar-distance) + var(--ni-32)
+      );
+    }
+
+    @include for-mouse {
+      zoom: var(--yir-fit, 1);
+      width: 100%;
+      max-width: calc(var(--ni-1280) / var(--yir-fit-width, 1));
+      gap: clamp(var(--ni-24), min(5vw, 4.5vh), var(--ni-64));
     }
   }
 
@@ -105,6 +142,13 @@
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--color-yir-text-accent);
+
+    @include for-mouse {
+      font-size: min(
+        calc(var(--ni-10) * 1.3 / var(--yir-fit, 1)),
+        var(--ni-18)
+      );
+    }
   }
 
   .yir-scene-title {
@@ -115,6 +159,10 @@
     max-width: 16ch;
     overflow-wrap: break-word;
     text-wrap: balance;
+
+    @include for-mouse {
+      font-size: clamp(var(--ni-32), min(8cqi, 9vh), var(--ni-96));
+    }
   }
 
   .yir-scene-lead {

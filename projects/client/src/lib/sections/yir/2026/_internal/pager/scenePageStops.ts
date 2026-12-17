@@ -16,6 +16,8 @@ const TALL_SCENE_STEP = 0.85;
 const LEAD = 24;
 
 function stopsWithin(scene: Scene, viewport: number, header: number) {
+  if (Math.abs(scene.height - viewport) <= 1) return [scene.top];
+
   const room = viewport - header;
   const contentTop = scene.top + scene.padStart;
   const content = scene.height - scene.padStart - scene.padEnd;

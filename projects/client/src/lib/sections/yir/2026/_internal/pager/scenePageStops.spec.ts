@@ -33,6 +33,20 @@ describe('util: scenePageStops', () => {
     expect(stops).toEqual([0, 666, 1270, 1874, 2600]);
   });
 
+  it('should stop once at the top of a scene that is exactly one screen', () => {
+    const stops = scenePageStops({
+      scenes: [
+        { top: 0, height: 900, padStart: 0, padEnd: 0 },
+        { top: 900, height: 900, padStart: 100, padEnd: 24 },
+      ],
+      viewport: 900,
+      header: 60,
+      scrollable: 900,
+    });
+
+    expect(stops).toEqual([0, 900]);
+  });
+
   it('should keep every stop inside the scrollable range', () => {
     const stops = scenePageStops({
       scenes: [

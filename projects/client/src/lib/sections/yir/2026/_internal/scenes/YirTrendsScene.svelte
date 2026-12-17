@@ -116,6 +116,12 @@
       grid-auto-flow: row;
       grid-template-columns: repeat(6, minmax(0, 1fr));
       overflow: visible;
+
+      @include for-mouse {
+        max-inline-size: calc(
+          4 * (30vh - var(--ni-56)) + 5 * var(--ni-20)
+        );
+      }
     }
   }
 

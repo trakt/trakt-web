@@ -56,6 +56,8 @@
 </YirScene>
 
 <style lang="scss">
+  @use "$style/scss/mixins/index" as *;
+
   .yir-play {
     display: flex;
     flex-direction: column;
@@ -97,6 +99,22 @@
 
   .is-in .yir-play-frame :global(img) {
     transform: scale(1);
+  }
+
+  @include for-mouse {
+    .yir-play-frame {
+      aspect-ratio: auto;
+      height: min(calc(100cqi / 2.39), 46vh);
+    }
+
+    figcaption {
+      gap: var(--ni-8);
+    }
+
+    figcaption .yir-play-title {
+      font-size: clamp(var(--ni-32), min(5vw, 7vh), var(--ni-72));
+      line-height: 1.1;
+    }
   }
 
   figcaption {

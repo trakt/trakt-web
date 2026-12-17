@@ -132,6 +132,11 @@
     @include for-desktop {
       grid-template-columns: minmax(0, var(--ni-380)) minmax(0, 1fr);
     }
+
+    @include for-mouse {
+      --yir-rated-row-pad: clamp(var(--ni-6), 1.5vh, var(--ni-16));
+      align-items: center;
+    }
   }
 
   .yir-rated-poster {
@@ -195,7 +200,7 @@
       grid-template-columns: auto minmax(0, 1fr) auto;
       align-items: center;
       gap: var(--ni-16);
-      padding-block: var(--ni-16);
+      padding-block: var(--yir-rated-row-pad, var(--ni-16));
       border-bottom: var(--ni-1) solid var(--color-yir-separator);
     }
   }
