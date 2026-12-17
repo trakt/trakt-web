@@ -46,7 +46,9 @@
       id="{id}-rail"
       class="yir-trends"
       data-scroll-rail
-      use:trackRailProgress={(value) => (progress = value)}>
+      use:trackRailProgress={(value) => {
+        progress = value;
+      }}>
       {#each ordered as item, position (item.month)}
         <li class:is-watched={item.watched} data-reveal style:--d="calc(var(--yir-beat) * {position} * 0.5)">
           <Link href={UrlBuilder.media(item.entry.type, item.entry.slug)} color="inherit">
