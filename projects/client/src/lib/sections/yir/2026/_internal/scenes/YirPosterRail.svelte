@@ -6,13 +6,17 @@
   import type { YirRailProgress } from "./YirRailProgress.ts";
   import { trackRailProgress } from "./trackRailProgress.ts";
 
-  const { items, startRank, meta }: YirPosterRailProps = $props();
+  const { id, items, startRank, meta }: YirPosterRailProps = $props();
 
   let progress = $state<YirRailProgress | null>(null);
 </script>
 
 <div class="trakt-yir-poster-rail">
-  <ol class="rail-list" use:trackRailProgress={(value) => (progress = value)}>
+  <ol
+    {id}
+    class="rail-list"
+    data-scroll-rail
+    use:trackRailProgress={(value) => (progress = value)}>
     {#each items as item, position (item.key)}
       <li data-reveal style:--d="calc(var(--yir-beat) * {position} * 0.6)">
         <Link href={item.href} color="inherit">
