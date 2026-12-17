@@ -10,7 +10,7 @@
   import { traitLabel } from "./persona/traitLabel";
   import { revealKicker } from "./persona/revealKicker";
   import YirHybridStamp from "./cards/YirHybridStamp.svelte";
-  import { onMount } from "svelte";
+  import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
   import YirCountUp from "./scenes/YirCountUp.svelte";
   import YirPersonaCard from "./cards/YirPersonaCard.svelte";
 
@@ -21,6 +21,7 @@
     isMe,
     isMorphTarget = true,
     hasArrived = false,
+    isTotalsPending = false,
     onreplay,
   }: {
     result: YirPersonaResult;
@@ -29,6 +30,7 @@
     isMe: boolean;
     isMorphTarget?: boolean;
     hasArrived?: boolean;
+    isTotalsPending?: boolean;
     onreplay: () => void;
   } = $props();
 
@@ -51,10 +53,8 @@
       : null,
   );
 
-  let isMounted = $state(false);
-  onMount(() => {
-    isMounted = true;
-  });
+  const isReducedMotion = useMedia(WellKnownMediaQuery.reducedMotion);
+  let isCounting = $state(false);
 
   const totals = $derived(
     [
@@ -109,14 +109,20 @@
       {m.yir_2026_rarity({ percent: result.rarity, persona: card.name })}
     </p>
 
-    <dl class="yir-2026-hero-totals">
+    <dl
+      class="yir-2026-hero-totals"
+      class:is-pending={isTotalsPending}
+      onanimationstart={(event) => {
+        if (event.target === event.currentTarget) isCounting = true;
+      }}
+    >
       {#each totals as total (total.key)}
         <div>
           <dt>{total.label}</dt>
           <dd>
             <YirCountUp
               value={total.value}
-              active={isMounted}
+              active={(isCounting || $isReducedMotion) && !isTotalsPending}
               format={(value) => toGroupedNumber(Math.round(value), locale)}
               duration={yirBeats(18)}
             />
@@ -368,6 +374,10 @@
     .yir-2026-hero-copy > :global(:nth-child(#{$i})) {
       animation-delay: calc(var(--yir-beat) * #{1.5 + $i * 0.7});
     }
+  }
+
+  .yir-2026-hero-copy > .yir-2026-hero-totals.is-pending {
+    animation-play-state: paused;
   }
 
   .yir-2026-hero-traits li {

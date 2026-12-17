@@ -26,6 +26,7 @@
 
   const {
     detail,
+    isDetailLoading,
     slug,
     year,
     name,
@@ -138,6 +139,7 @@
               {isMe}
               isMorphTarget={!isReelOpen}
               hasArrived={arrivals > 0}
+              isTotalsPending={isDetailLoading && !detail}
               onreplay={replayReel}
             />
           {/key}
