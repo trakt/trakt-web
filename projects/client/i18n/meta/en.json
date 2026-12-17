@@ -12997,6 +12997,10 @@
       "default": "Subs on, arcs long, never skipping the opening.",
       "description": "One-line tagline under the \"Anime Voyager\" persona name on the 2026 Year in Review persona card."
     },
+    "yir_2026_persona_anime_voyager_basis": {
+      "default": "Anime made up a big part of your episodes.",
+      "description": "Plain explanation of what the \"Anime Voyager\" persona is based on in the 2026 Year in Review, shown under the persona name. Factual, no jokes."
+    },
     "yir_2026_persona_day_one_devotee_name": {
       "default": "Day-One Devotee",
       "description": "Name of the \"Day-One Devotee\" viewer persona on the 2026 Year in Review persona card."
@@ -13004,6 +13008,10 @@
     "yir_2026_persona_day_one_devotee_tagline": {
       "default": "Spoilers can't catch you.",
       "description": "One-line tagline under the \"Day-One Devotee\" persona name on the 2026 Year in Review persona card."
+    },
+    "yir_2026_persona_day_one_devotee_basis": {
+      "default": "New episodes within 3 days of airing, and long daily streaks.",
+      "description": "Plain explanation of what the \"Day-One Devotee\" persona is based on in the 2026 Year in Review, shown under the persona name. Factual, no jokes."
     },
     "yir_2026_persona_weekend_marathoner_name": {
       "default": "Weekend Marathoner",
@@ -13013,6 +13021,10 @@
       "default": "Friday starts a season. Sunday ends it.",
       "description": "One-line tagline under the \"Weekend Marathoner\" persona name on the 2026 Year in Review persona card."
     },
+    "yir_2026_persona_weekend_marathoner_basis": {
+      "default": "Weekend sessions, and days with 4 or more episodes of one show.",
+      "description": "Plain explanation of what the \"Weekend Marathoner\" persona is based on in the 2026 Year in Review, shown under the persona name. Factual, no jokes."
+    },
     "yir_2026_persona_comfort_rewatcher_name": {
       "default": "Comfort Rewatcher",
       "description": "Name of the \"Comfort Rewatcher\" viewer persona on the 2026 Year in Review persona card."
@@ -13020,6 +13032,10 @@
     "yir_2026_persona_comfort_rewatcher_tagline": {
       "default": "You know how it ends. That's the point.",
       "description": "One-line tagline under the \"Comfort Rewatcher\" persona name on the 2026 Year in Review persona card."
+    },
+    "yir_2026_persona_comfort_rewatcher_basis": {
+      "default": "Going back to shows and movies you've already seen.",
+      "description": "Plain explanation of what the \"Comfort Rewatcher\" persona is based on in the 2026 Year in Review, shown under the persona name. Factual, no jokes."
     },
     "yir_2026_persona_omnivore_name": {
       "default": "The Omnivore",
@@ -13029,6 +13045,10 @@
       "default": "Crime, anime, reality, prestige. All of it.",
       "description": "One-line tagline under the \"The Omnivore\" persona name on the 2026 Year in Review persona card."
     },
+    "yir_2026_persona_omnivore_basis": {
+      "default": "A wide spread of shows, genres and networks.",
+      "description": "Plain explanation of what the \"Omnivore\" persona is based on in the 2026 Year in Review, shown under the persona name. Factual, no jokes."
+    },
     "yir_2026_persona_opening_night_name": {
       "default": "Opening Night",
       "description": "Name of the \"Opening Night\" viewer persona on the 2026 Year in Review persona card."
@@ -13036,6 +13056,10 @@
     "yir_2026_persona_opening_night_tagline": {
       "default": "First in line, checked in before the trailers end.",
       "description": "One-line tagline under the \"Opening Night\" persona name on the 2026 Year in Review persona card."
+    },
+    "yir_2026_persona_opening_night_basis": {
+      "default": "Movies over shows, and fresh releases from this year or last.",
+      "description": "Plain explanation of what the \"Opening Night\" persona is based on in the 2026 Year in Review, shown under the persona name. Factual, no jokes."
     },
     "yir_2026_persona_cinephile_name": {
       "default": "The Cinephile",
@@ -13045,6 +13069,10 @@
       "default": "Two hours is a warm-up.",
       "description": "One-line tagline under the \"The Cinephile\" persona name on the 2026 Year in Review persona card."
     },
+    "yir_2026_persona_cinephile_basis": {
+      "default": "Mostly movies, with a soft spot for older films and long runtimes.",
+      "description": "Plain explanation of what the \"The Cinephile\" persona is based on in the 2026 Year in Review, shown under the persona name. Factual, no jokes."
+    },
     "yir_2026_persona_critic_name": {
       "default": "The Critic",
       "description": "Name of the \"The Critic\" viewer persona on the 2026 Year in Review persona card."
@@ -13052,6 +13080,10 @@
     "yir_2026_persona_critic_tagline": {
       "default": "You don't watch things. You judge them.",
       "description": "One-line tagline under the \"The Critic\" persona name on the 2026 Year in Review persona card."
+    },
+    "yir_2026_persona_critic_basis": {
+      "default": "Rating a lot of what you watch, and using the whole scale.",
+      "description": "Plain explanation of what the \"The Critic\" persona is based on in the 2026 Year in Review, shown under the persona name. Factual, no jokes."
     },
     "yir_2026_persona_loyalist_name": {
       "default": "The Loyalist",
@@ -13061,6 +13093,10 @@
       "default": "One world, fully committed.",
       "description": "One-line tagline under the \"The Loyalist\" persona name on the 2026 Year in Review persona card."
     },
+    "yir_2026_persona_loyalist_basis": {
+      "default": "Coming back to one show, and one genre, again and again.",
+      "description": "Plain explanation of what the \"The Loyalist\" persona is based on in the 2026 Year in Review, shown under the persona name. Factual, no jokes."
+    },
     "yir_2026_persona_curator_name": {
       "default": "The Curator",
       "description": "Name of the \"The Curator\" viewer persona on the 2026 Year in Review persona card."
@@ -13068,6 +13104,10 @@
     "yir_2026_persona_curator_tagline": {
       "default": "Fewer things, better things.",
       "description": "One-line tagline under the \"The Curator\" persona name on the 2026 Year in Review persona card."
+    },
+    "yir_2026_persona_curator_basis": {
+      "default": "Few networks, and high ratings for what you watch.",
+      "description": "Plain explanation of what the \"The Curator\" persona is based on in the 2026 Year in Review, shown under the persona name. Factual, no jokes."
     },
     "yir_2026_persona_wildcard_name": {
       "default": "The Wildcard",
@@ -13077,6 +13117,10 @@
       "default": "No box fits you. That's the whole point.",
       "description": "One-line tagline under the \"The Wildcard\" persona name on the 2026 Year in Review persona card."
     },
+    "yir_2026_persona_wildcard_basis": {
+      "default": "No single habit stood out over this stretch.",
+      "description": "Plain explanation of what the \"Wildcard\" persona is based on in the 2026 Year in Review, shown under the persona name. Factual, no jokes."
+    },
     "yir_2026_persona_opening_act_name": {
       "default": "The Opening Act",
       "description": "Name of the \"The Opening Act\" viewer persona on the 2026 Year in Review persona card."
@@ -13084,6 +13128,10 @@
     "yir_2026_persona_opening_act_tagline": {
       "default": "Your story's just starting.",
       "description": "One-line tagline under the \"The Opening Act\" persona name on the 2026 Year in Review persona card."
+    },
+    "yir_2026_persona_opening_act_basis": {
+      "default": "Not enough watching yet to read a pattern.",
+      "description": "Plain explanation of what the \"Opening Act\" persona is based on in the 2026 Year in Review, shown under the persona name. Factual, no jokes."
     },
     "yir_2026_highlight_anime_episodes": {
       "default": "anime episodes",

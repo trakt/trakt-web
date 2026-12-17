@@ -122,7 +122,10 @@
           data-reveal
         >
           <i class="yir-persona-dot"></i>
-          <span class="yir-persona-name">{personaCopy(entry.id).name}</span>
+          <span class="yir-persona-label">
+            <span class="yir-persona-name">{personaCopy(entry.id).name}</span>
+            <span class="yir-persona-basis">{personaCopy(entry.id).basis}</span>
+          </span>
           <span class="yir-persona-meta">
             <span class="yir-persona-standing">
               {STANDING_LABELS[entry.standing]()}
@@ -215,6 +218,18 @@
     font-size: clamp(var(--ni-20), 2.6vw, var(--ni-32));
     line-height: 1.1;
     overflow-wrap: break-word;
+  }
+
+  .yir-persona-label {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ni-4);
+    min-inline-size: 0;
+  }
+
+  .yir-persona-basis {
+    font-size: var(--font-size-tag);
+    color: var(--color-yir-text-muted);
   }
 
   .is-persona .yir-persona-name {
