@@ -69,9 +69,7 @@
   const isReelOpen = $derived(isReelRequested || (isMe && $isSeen === false));
 
   const webview = useWebviewSession();
-  const navbarMode = $derived(
-    webview.isStandalone || isReelOpen ? "hidden" : "minimal",
-  );
+  const navbarMode = $derived(webview.isStandalone ? "hidden" : "minimal");
 
   const setReel = (open: boolean) => {
     const url = new URL(page.url);
