@@ -10,6 +10,7 @@ export function useClientRecord<K extends ClientRecordKey>(key: K) {
 
   return {
     entries: store.value,
+    isResolved: store.isResolved,
     entry: (id: string) =>
       store.value.pipe(
         map((record): E | undefined => record[id]),

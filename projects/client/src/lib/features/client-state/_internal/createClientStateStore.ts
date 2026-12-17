@@ -189,6 +189,10 @@ export function createClientStateStore<T>({
       filter(([, $isSettled]) => $isSettled && isLoaded),
       map(([$value]) => $value),
     ),
+    isResolved: combineLatest([session, remote]).pipe(
+      map(([$session, $remote]) => $session.isSynced || $remote === null),
+      distinctUntilChanged(),
+    ),
     current: () => value.value,
     update,
   };
