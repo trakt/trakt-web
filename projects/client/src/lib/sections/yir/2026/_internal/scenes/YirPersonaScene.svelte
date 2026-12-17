@@ -12,9 +12,12 @@
   import { personaStandings } from "../persona/personaStandings";
   import { streakRange } from "../persona/streakRange";
   import { toPluralMessage } from "$lib/utils/formatting/string/toPluralMessage";
+  import CaretRightIcon from "$lib/components/icons/CaretRightIcon.svelte";
   import YirScene from "./YirScene.svelte";
 
   const STANDINGS_LIMIT = 3;
+  const locale = getLocale();
+  const language = languageTag();
 
   const voice = getYirVoice();
 
@@ -70,6 +73,49 @@
       : null;
   };
 
+  const contenders = $derived(
+    [...new Set(result.monthly.map((entry) => entry.persona))]
+      .filter(
+        (id) =>
+          id !== "wildcard" &&
+          id !== "opening-act" &&
+          !standings.some((entry) => entry.id === id),
+      )
+      .map((id) => ({
+        id,
+        won: toPluralMessage(
+          result.monthly.filter((entry) => entry.persona === id).length,
+          m.yir_2026_persona_months_won_one,
+          m.yir_2026_persona_months_won_other,
+        ),
+      })),
+  );
+
+  const CONTENDERS_NAMED = 2;
+
+  const contenderNames = $derived.by(() => {
+    const names = contenders.map(({ id }) => personaCopy(id).name);
+    if (names.length <= CONTENDERS_NAMED + 1) return names;
+
+    return [
+      ...names.slice(0, CONTENDERS_NAMED),
+      toPluralMessage(
+        names.length - CONTENDERS_NAMED,
+        m.yir_2026_persona_contenders_more_one,
+        m.yir_2026_persona_contenders_more_other,
+      ),
+    ];
+  });
+
+  const contendersSummary = $derived(
+    m.yir_2026_persona_contenders_summary({
+      personas: new Intl.ListFormat(language, {
+        style: "long",
+        type: "conjunction",
+      }).format(contenderNames),
+    }),
+  );
+
   const persona = $derived(personaCopy(result.persona).name);
   const isDecidedByMonths = $derived(
     !!result.runnerUp &&
@@ -97,9 +143,6 @@
   });
 
   const streakDates = $derived(streakRange(result.streak));
-
-  const locale = getLocale();
-  const language = languageTag();
 </script>
 
 <YirScene
@@ -112,31 +155,65 @@
   {lead}
 >
   <div class="yir-persona-spectrum">
-    <ol class="yir-persona-standings">
-      {#each standings as entry, position (entry.id)}
-        {@const won = monthsWon(entry)}
-        <li
-          class:is-persona={entry.standing === "persona"}
-          style:--dot={accentOf(entry.id)}
-          style:--d="calc(var(--yir-beat) * {position} * 0.7)"
+    <div class="yir-persona-ranking">
+      <ol class="yir-persona-standings">
+        {#each standings as entry, position (entry.id)}
+          {@const won = monthsWon(entry)}
+          <li
+            class:is-persona={entry.standing === "persona"}
+            style:--dot={accentOf(entry.id)}
+            style:--d="calc(var(--yir-beat) * {position} * 0.7)"
+            data-reveal
+          >
+            <i class="yir-persona-dot"></i>
+            <span class="yir-persona-label">
+              <span class="yir-persona-name">{personaCopy(entry.id).name}</span>
+              <span class="yir-persona-basis">
+                {personaCopy(entry.id).basis}
+              </span>
+            </span>
+            <span class="yir-persona-meta">
+              <span class="yir-persona-standing">
+                {STANDING_LABELS[entry.standing]()}
+              </span>
+              {#if won}
+                <span class="yir-persona-won">{won}</span>
+              {/if}
+            </span>
+          </li>
+        {/each}
+      </ol>
+
+      {#if contenders.length > 0}
+        <details
+          class="yir-persona-contenders"
+          style:--d="calc(var(--yir-beat) * {standings.length} * 0.7)"
           data-reveal
         >
-          <i class="yir-persona-dot"></i>
-          <span class="yir-persona-label">
-            <span class="yir-persona-name">{personaCopy(entry.id).name}</span>
-            <span class="yir-persona-basis">{personaCopy(entry.id).basis}</span>
-          </span>
-          <span class="yir-persona-meta">
-            <span class="yir-persona-standing">
-              {STANDING_LABELS[entry.standing]()}
+          <summary>
+            {contendersSummary}<span class="yir-persona-caret">
+              <CaretRightIcon />
             </span>
-            {#if won}
-              <span class="yir-persona-won">{won}</span>
-            {/if}
-          </span>
-        </li>
-      {/each}
-    </ol>
+          </summary>
+          <ol>
+            {#each contenders as contender (contender.id)}
+              <li style:--dot={accentOf(contender.id)}>
+                <i class="yir-persona-dot"></i>
+                <span class="yir-persona-label">
+                  <span class="yir-persona-name">
+                    {personaCopy(contender.id).name}
+                  </span>
+                  <span class="yir-persona-basis">
+                    {personaCopy(contender.id).basis}
+                  </span>
+                </span>
+                <span class="yir-persona-won">{contender.won}</span>
+              </li>
+            {/each}
+          </ol>
+        </details>
+      {/if}
+    </div>
 
     {#if result.streak.longest > 0}
       <dl class="yir-persona-facts" data-reveal>
@@ -218,6 +295,68 @@
     font-size: clamp(var(--ni-20), 2.6vw, var(--ni-32));
     line-height: 1.1;
     overflow-wrap: break-word;
+  }
+
+  .yir-persona-ranking {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ni-24);
+  }
+
+  .yir-persona-contenders {
+    summary {
+      display: block;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      list-style: none;
+      font-size: var(--font-size-tag);
+      color: var(--color-yir-text-muted);
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+    }
+
+    .yir-persona-caret {
+      display: inline-flex;
+      vertical-align: middle;
+      margin-inline-start: var(--ni-8);
+      inline-size: 0.75em;
+      block-size: 0.75em;
+
+      :global(svg) {
+        inline-size: 100%;
+        block-size: 100%;
+      }
+
+      transform: rotate(calc(var(--rtl-sign) * 90deg));
+      transition: transform var(--transition-increment) ease-out;
+    }
+
+    &[open] .yir-persona-caret {
+      transform: rotate(calc(var(--rtl-sign) * -90deg));
+    }
+
+    ol {
+      display: flex;
+      flex-direction: column;
+      gap: var(--ni-12);
+      margin: 0;
+      padding: var(--ni-16) 0 0;
+      list-style: none;
+    }
+
+    li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--ni-16);
+    }
+
+    .yir-persona-name {
+      font-family: inherit;
+      font-size: var(--font-size-text);
+    }
   }
 
   .yir-persona-label {
