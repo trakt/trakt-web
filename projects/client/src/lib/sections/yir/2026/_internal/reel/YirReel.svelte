@@ -363,6 +363,7 @@
     bind:this={scroller}
     {onscroll}
     tabindex="-1"
+    autofocus
   >
     <div class="yir-reel-stops" aria-hidden="true">
       {#each stops as stop (stop)}
