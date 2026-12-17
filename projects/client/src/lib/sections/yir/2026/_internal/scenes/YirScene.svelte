@@ -26,6 +26,7 @@
 
 <section
   {id}
+  data-scroll-anchor
   class="trakt-yir-scene"
   class:is-in={isInView}
   use:whenInViewport={{

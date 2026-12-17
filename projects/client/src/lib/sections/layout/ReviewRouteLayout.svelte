@@ -6,6 +6,7 @@
   import NavbarStateSetter from "$lib/sections/navbar/NavbarStateSetter.svelte";
   import QuietToasts from "$lib/sections/toast/QuietToasts.svelte";
   import type { Snippet } from "svelte";
+  import { useDeferredScrollRestore } from "./_internal/useDeferredScrollRestore";
 
   const {
     user,
@@ -27,6 +28,8 @@
   // screen; otherwise keep the minimal navbar.
   const webview = useWebviewSession();
   const navbarMode = $derived(webview.isStandalone ? "hidden" : "minimal");
+
+  useDeferredScrollRestore();
 </script>
 
 <TraktPage {audience} {image} {title} mode="content-only">
