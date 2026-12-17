@@ -21,8 +21,8 @@
             <span class="rail-rank" aria-hidden="true">{position + startRank}</span>
           </div>
           <span data-hover-line class="rail-title">{item.title}</span>
-          {@render meta(position)}
         </Link>
+        {@render meta(position)}
       </li>
     {/each}
   </ol>
@@ -58,6 +58,9 @@
     }
 
     li {
+      display: flex;
+      flex-direction: column;
+      gap: var(--ni-8);
       scroll-snap-align: start;
       min-width: 0;
     }

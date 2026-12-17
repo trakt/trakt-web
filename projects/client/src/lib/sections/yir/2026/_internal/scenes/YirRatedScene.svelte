@@ -9,6 +9,8 @@
   import { getLocale } from "$lib/features/i18n";
   import { toUserRating } from "$lib/utils/formatting/number/toUserRating";
   import YirStars from "./YirStars.svelte";
+  import YirPosterRail from "./YirPosterRail.svelte";
+  import RenderFor from "$lib/guards/RenderFor.svelte";
 
   const {
     id,
@@ -24,6 +26,11 @@
 
   let activeIndex = $state(0);
   const active = $derived(items.at(activeIndex) ?? items.at(0));
+  const ranked = $derived(items.slice(0, 10));
+  const lead = $derived(ranked.at(0));
+  const rest = $derived(ranked.slice(1));
+  const url = (item: YirTopRatedItem) =>
+    UrlBuilder.media(item.entry.type, item.entry.slug);
 </script>
 
 <YirScene
@@ -50,28 +57,57 @@
       </div>
     {/if}
 
-    <ol class="yir-rated-list">
-      {#each items.slice(0, 10) as item, position (item.entry.key)}
-        <li
-          class:is-active={position === activeIndex}
-          data-reveal
-          style:--d="calc(var(--yir-beat) * {position} * 0.5)"
-          onpointerenter={(event) => {
-            if (event.pointerType === "mouse") activeIndex = position;
-          }}
-          onfocusin={() => (activeIndex = position)}
-        >
-          <span class="yir-rated-rank">{String(position + 1).padStart(2, "0")}</span>
-          <Link
-            href={UrlBuilder.media(item.entry.type, item.entry.slug)}
-            color="inherit"
+    <RenderFor audience="all" device={["desktop"]}>
+      <ol class="yir-rated-list">
+        {#each ranked as item, position (item.entry.key)}
+          <li
+            class:is-active={position === activeIndex}
+            data-reveal
+            style:--d="calc(var(--yir-beat) * {position} * 0.5)"
+            onpointerenter={(event) => {
+              if (event.pointerType === "mouse") activeIndex = position;
+            }}
+            onfocusin={() => (activeIndex = position)}
           >
-            <span data-hover-line class="yir-rated-title">{item.entry.title}</span>
+            <span class="yir-rated-rank">{String(position + 1).padStart(2, "0")}</span>
+            <Link
+              href={url(item)}
+              color="inherit"
+            >
+              <span data-hover-line class="yir-rated-title">{item.entry.title}</span>
+            </Link>
+            <YirStars rating={item.rating} />
+          </li>
+        {/each}
+      </ol>
+    </RenderFor>
+
+    <RenderFor audience="all" device={["mobile", "tablet-sm", "tablet-lg"]}>
+      {#if lead}
+        <div class="yir-rated-lead">
+          <Link href={url(lead)} color="inherit">
+            <span data-hover-line class="yir-rated-title">{lead.entry.title}</span>
           </Link>
-          <YirStars rating={item.rating} />
-        </li>
-      {/each}
-    </ol>
+          <YirStars rating={lead.rating} />
+        </div>
+      {/if}
+
+      {#if rest.length > 0}
+        <YirPosterRail
+          items={rest.map((item) => ({
+            key: item.entry.key,
+            href: url(item),
+            posterUrl: item.entry.poster.url.medium,
+            title: item.entry.title,
+          }))}
+          startRank={2}
+        >
+          {#snippet meta(position)}
+            <YirStars rating={rest[position]?.rating ?? 0} />
+          {/snippet}
+        </YirPosterRail>
+      {/if}
+    </RenderFor>
   </div>
 </YirScene>
 
@@ -157,6 +193,14 @@
     li.is-active {
       border-bottom-color: var(--color-yir-accent);
     }
+  }
+
+  .yir-rated-lead {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ni-12);
+    text-align: center;
   }
 
   .yir-rated-rank {
