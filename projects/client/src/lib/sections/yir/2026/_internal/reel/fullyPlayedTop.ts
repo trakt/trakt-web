@@ -4,8 +4,14 @@ type FullyPlayedTopProps = Readonly<{
   top: number;
   height: number;
   viewport: number;
+  pinnedShare?: number;
 }>;
 
-export function fullyPlayedTop({ top, height, viewport }: FullyPlayedTopProps) {
-  return top + PINNED_SHARE * Math.max(1, height - viewport);
+export function fullyPlayedTop({
+  top,
+  height,
+  viewport,
+  pinnedShare = PINNED_SHARE,
+}: FullyPlayedTopProps) {
+  return top + pinnedShare * Math.max(1, height - viewport);
 }

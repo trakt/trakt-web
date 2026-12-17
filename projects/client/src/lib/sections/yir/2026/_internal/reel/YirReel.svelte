@@ -11,9 +11,15 @@
   import { flipRotation } from "./flipRotation";
   import { monthIndexFor } from "./monthIndexFor";
   import { sceneProgress } from "./sceneProgress";
+  import { PINNED_SHARE } from "./PINNED_SHARE";
+  import { reelSceneStops } from "./reelSceneStops";
   import { reelStops } from "./reelStops";
+  import { cardRunnerTop } from "./cardRunnerTop";
+  import { chapterFills } from "./chapterFills";
   import { nextReelStop } from "./nextReelStop";
-  import { fullyPlayedTop } from "./fullyPlayedTop";
+  import { swipeTarget } from "./swipeTarget";
+  import { isNewWheelGesture } from "./isNewWheelGesture";
+  import { isPageInFlight } from "./isPageInFlight";
   import { time } from "$lib/utils/timing/time";
   import { shortcut, type ShortcutTrigger } from "@svelte-put/shortcut";
   import { warmImages } from "./warmImages";
@@ -88,6 +94,7 @@
 
   let dialog = $state<HTMLDialogElement>();
   let scroller = $state<HTMLElement>();
+  let stage = $state<HTMLElement>();
   let sceneElements = $state<HTMLElement[]>([]);
   let progress = $state<Record<string, number>>({});
   let total = $state(0);
@@ -96,8 +103,6 @@
   const isTouch = useMedia(WellKnownMediaQuery.touch);
 
   const at = (scene: string) => (reduced ? 1 : (progress[scene] ?? 0));
-  const reach = (scene: string) => Math.min(1, at(scene) * 1.4);
-
   const monthIndex = $derived(
     monthIndexFor(at("monthly"), result.monthly.length),
   );
@@ -170,8 +175,19 @@
   const desktopKicker = $derived(kicker(isDesktopRunnerFace));
 
   let frame = 0;
-  const EASING = 0.14;
   const SETTLED = 0.001;
+  const GLIDE = time.seconds(0.25);
+  const MONTHS_PLAY = time.seconds(2.4);
+  const FRAME = time.fps(60);
+
+  let isFingerDown = false;
+  let swipeFrom = 0;
+  let lastStepAt = 0;
+
+  const easingFor = (elapsed: number) => {
+    if (isFingerDown) return 1;
+    return 1 - Math.exp(-elapsed / GLIDE);
+  };
 
   let target: Record<string, number> = {};
   let targetTotal = 0;
@@ -186,49 +202,113 @@
 
   const PENDING_STOP = time.seconds(1);
   let stops = $state<ReadonlyArray<number>>([]);
-  let pendingStop: { top: number; at: number } | null = null;
+  let sceneStops = $state<ReadonlyArray<number>>([]);
+  let reelLength = $state(1);
+  const fills = $derived(
+    chapterFills({ ends: stops.slice(1), position: total * reelLength }),
+  );
+  let pendingStop: { top: number; at: number; isForward: boolean } | null =
+    null;
+  let isFastForward = false;
 
   const readGeometry = () => {
-    if (!scroller) return;
+    if (!scroller || !stage) return;
 
     geometry = {
       viewport: scroller.clientHeight,
-      scrollable: Math.max(1, scroller.scrollHeight - scroller.clientHeight),
+      scrollable: Math.max(1, stage.offsetHeight - scroller.clientHeight),
       scenes: sceneElements.map((element) => ({
         top: element.offsetTop,
         height: element.offsetHeight,
       })),
     };
 
-    stops = reelStops({
+    sceneStops = reelSceneStops({
       scenes: geometry.scenes.map((scene, index) => ({
         id: scenes.at(index) ?? "",
         ...scene,
       })),
       viewport: geometry.viewport,
       scrollable: geometry.scrollable,
-      monthCount: result.monthly.length,
       isReduced: reduced,
+      isTouch: $isTouch,
     });
+
+    const card = geometry.scenes.at(scenes.indexOf("card"));
+    const runnerStop =
+      runner && card && $isTouch && !reduced
+        ? [Math.round(cardRunnerTop({ ...card, viewport: geometry.viewport }))]
+        : [];
+
+    stops = reelStops([...sceneStops, ...runnerStop]);
+    reelLength = geometry.scrollable;
+  };
+
+  const fastForward = (top: number) => {
+    if (!scroller) return;
+
+    isFastForward = true;
+    scroller.scrollTo({ top, behavior: "auto" });
+    if (!frame) frame = requestAnimationFrame(measure);
+  };
+
+  const pageReel = (isForward: boolean) => {
+    if (!scroller) return false;
+
+    const now = performance.now();
+    if (
+      pendingStop &&
+      isPageInFlight({
+        pending: pendingStop,
+        isForward,
+        scrollTop: scroller.scrollTop,
+        now,
+        isAnimating: frame !== 0,
+      })
+    ) {
+      fastForward(pendingStop.top);
+      pendingStop = { ...pendingStop, at: 0 };
+      return true;
+    }
+
+    const from =
+      pendingStop && performance.now() - pendingStop.at < PENDING_STOP
+        ? pendingStop.top
+        : scroller.scrollTop;
+    const next = nextReelStop({ stops, from, isForward });
+    if (next === null) return false;
+
+    pendingStop = { top: next, at: now, isForward };
+    scroller.scrollTo({ top: next, behavior: reduced ? "auto" : "smooth" });
+    return true;
   };
 
   const pageTo =
     (isForward: boolean, isSpace = false) =>
     ({ originalEvent }: { originalEvent: KeyboardEvent }) => {
-      if (!scroller) return;
       if (isSpace && originalEvent.target !== scroller) return;
-
-      const from =
-        pendingStop && performance.now() - pendingStop.at < PENDING_STOP
-          ? pendingStop.top
-          : scroller.scrollTop;
-      const next = nextReelStop({ stops, from, isForward });
-      if (next === null) return;
-
-      originalEvent.preventDefault();
-      pendingStop = { top: next, at: performance.now() };
-      scroller.scrollTo({ top: next, behavior: reduced ? "auto" : "smooth" });
+      if (pageReel(isForward)) originalEvent.preventDefault();
     };
+
+  let lastWheel = { at: 0, delta: 0 };
+  let lastPageAt = 0;
+
+  const onWheel = (event: WheelEvent) => {
+    if (event.ctrlKey) return;
+    if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+
+    event.preventDefault();
+    const now = performance.now();
+    const isNew = isNewWheelGesture({
+      gap: now - lastWheel.at,
+      sincePage: now - lastPageAt,
+      delta: event.deltaY,
+      previousDelta: lastWheel.delta,
+    });
+    lastWheel = { at: now, delta: event.deltaY };
+
+    if (isNew && pageReel(event.deltaY > 0)) lastPageAt = now;
+  };
 
   const pageTriggers: ShortcutTrigger[] = [
     { key: "PageDown", modifier: false, callback: pageTo(true) },
@@ -254,6 +334,7 @@
             sceneHeight: scene.height,
             viewportHeight: geometry.viewport,
             isPinnedOnly: id === "monthly" || id === "title",
+            pinnedShare: $isTouch ? 1 : PINNED_SHARE,
           }),
         ];
       }),
@@ -264,13 +345,19 @@
     frame = 0;
     readTargets();
 
+    const now = performance.now();
+    const elapsed = Math.min(now - lastStepAt, FRAME);
+    const easing = isFastForward ? 1 : easingFor(elapsed);
+    const isPaced = !isFingerDown;
+    lastStepAt = now;
+
     let moving = false;
-    const easing = $isTouch ? 1 : EASING;
-    const step = (current: number, next: number) => {
+    const step = (current: number, next: number, limit = Infinity) => {
       const delta = next - current;
       if (Math.abs(delta) < SETTLED) return next;
       moving = true;
-      return current + delta * easing;
+      const eased = delta * easing;
+      return current + Math.sign(eased) * Math.min(Math.abs(eased), limit);
     };
 
     const nextTotal = step(total, targetTotal);
@@ -278,29 +365,41 @@
 
     for (const [scene, value] of Object.entries(target)) {
       const current = progress[scene] ?? 0;
-      const next = step(current, value);
+      const limit =
+        isPaced && !isFastForward && scene === "monthly"
+          ? elapsed / MONTHS_PLAY
+          : Infinity;
+      const next = step(current, value, limit);
       if (next !== current) progress[scene] = next;
     }
     latchLive();
 
     if (moving) frame = requestAnimationFrame(measure);
+    else isFastForward = false;
+  };
+
+  const onTouchStart = () => {
+    isFingerDown = true;
+    swipeFrom = scroller?.scrollTop ?? 0;
+  };
+
+  const onTouchEnd = () => {
+    isFingerDown = false;
+    if (!scroller) return;
+
+    scroller.scrollTo({
+      top: swipeTarget({ stops, from: swipeFrom, to: scroller.scrollTop }),
+      behavior: reduced ? "auto" : "smooth",
+    });
   };
 
   const onscroll = () => {
     if (!frame) frame = requestAnimationFrame(measure);
   };
 
-  const jumpTop = (scene: string) => {
-    const geometryScene = geometry.scenes.at(scenes.indexOf(scene));
-    if (!geometryScene) return 0;
-    if (scene === "title" || scene === "monthly") return geometryScene.top;
-
-    return fullyPlayedTop({ ...geometryScene, viewport: geometry.viewport });
-  };
-
   const jumpTo = (scene: string) => {
     scroller?.scrollTo({
-      top: jumpTop(scene),
+      top: sceneStops.at(scenes.indexOf(scene)) ?? 0,
       behavior: reduced ? "auto" : "smooth",
     });
   };
@@ -314,6 +413,11 @@
       onscroll();
     });
     if (scroller) resize.observe(scroller);
+    scroller?.addEventListener("wheel", onWheel, { passive: false });
+    scroller?.addEventListener("touchstart", onTouchStart, { passive: true });
+    scroller?.addEventListener("touchend", onTouchEnd);
+    scroller?.addEventListener("touchcancel", onTouchEnd);
+    if (stage) resize.observe(stage);
     sceneElements.forEach((element) => element && resize.observe(element));
     if (typeof dialog?.showModal === "function") dialog.showModal();
     else dialog?.setAttribute("open", "");
@@ -324,6 +428,10 @@
     return () => {
       cancelAnimationFrame(frame);
       resize.disconnect();
+      scroller?.removeEventListener("wheel", onWheel);
+      scroller?.removeEventListener("touchstart", onTouchStart);
+      scroller?.removeEventListener("touchend", onTouchEnd);
+      scroller?.removeEventListener("touchcancel", onTouchEnd);
       stopWarming();
     };
   });
@@ -340,7 +448,9 @@
   }}
 >
   <div class="yir-reel-progress" aria-hidden="true">
-    <b style:--total={total}></b>
+    {#each fills as fill, index (index)}
+      <b class:is-done={fill >= 1} style:--fill={fill}></b>
+    {/each}
   </div>
   <button
     class="yir-reel-skip"
@@ -352,11 +462,7 @@
     {voice.isMe ? m.yir_2026_reel_skip() : m.yir_2026_reel_skip_visitor()}
   </button>
 
-  <YirReelCta
-    isVisible={isCtaVisible}
-    isReducedMotion={reduced}
-    {onclose}
-  />
+  <YirReelCta isVisible={isCtaVisible} isReducedMotion={reduced} {onclose} />
 
   <div
     class="yir-reel-scroller"
@@ -370,7 +476,7 @@
         <span class="yir-reel-stop" style:--stop="{stop}px"></span>
       {/each}
     </div>
-    <div class="yir-reel-stage">
+    <div class="yir-reel-stage" bind:this={stage}>
       <div class="yir-reel-scenes">
         <section
           class="yir-reel-scene"
@@ -401,7 +507,7 @@
                 : m.yir_2026_reel_name_watched({ name })}
             </span>
             <span class="yir-reel-huge">
-              {toGroupedNumber(Math.round(hours * reach("hours")), locale)}
+              {toGroupedNumber(Math.round(hours * at("hours")), locale)}
             </span>
             <span class="yir-reel-sub">{m.yir_2026_reel_hours()}</span>
             <span class="yir-reel-sub is-reveal">
@@ -438,10 +544,7 @@
         >
           <div class="yir-reel-sticky">
             <span class="yir-reel-kicker">{m.yir_2026_reel_streak()}</span>
-            <YirReelRing
-              days={result.streak.longest}
-              reach={reach("streak")}
-            />
+            <YirReelRing days={result.streak.longest} reach={at("streak")} />
             <span class="yir-reel-sub">{m.yir_2026_reel_days_in_row()}</span>
             {#if streakDates}
               <span class="yir-reel-sub">
@@ -467,11 +570,9 @@
                 {monthIndex}
                 {year}
                 fallback={result.persona}
+                overall={primary.name}
                 isReducedMotion={reduced}
               />
-              <span class="yir-reel-sub">
-                {m.yir_2026_reel_mostly({ persona: primary.name })}
-              </span>
             </div>
           </section>
         {/if}
@@ -524,7 +625,10 @@
             </ul>
 
             <span class="yir-reel-finale-spacer" aria-hidden="true"></span>
-            <nav class="yir-reel-chapters" aria-label={m.yir_2026_reel_jump_back()}>
+            <nav
+              class="yir-reel-chapters"
+              aria-label={m.yir_2026_reel_jump_back()}
+            >
               <span>{m.yir_2026_reel_jump_back()}</span>
               {#each scenes.slice(0, -1) as scene (scene)}
                 <button type="button" onclick={() => jumpTo(scene)}>
@@ -599,21 +703,33 @@
 
   .yir-reel-progress {
     position: absolute;
-    inset-inline: 0;
-    top: env(safe-area-inset-top, 0);
+    inset-inline: var(--ni-12);
+    top: calc(env(safe-area-inset-top, 0px) + var(--ni-8));
+    display: flex;
+    gap: var(--ni-4);
     height: var(--ni-4);
     z-index: var(--layer-raised);
-    background: var(--color-yir-separator);
+    pointer-events: none;
 
     b {
-      display: block;
+      flex: 1;
       height: 100%;
-      background: var(--color-yir-accent);
-      transform-origin: left;
-      transform: scaleX(var(--total));
+      border-radius: var(--border-radius-xxl);
+      background:
+        linear-gradient(var(--color-yir-accent), var(--color-yir-accent))
+          no-repeat 0 0 / calc(var(--fill) * 100%) 100%,
+        var(--color-yir-separator);
+      transition: opacity var(--yir-t-quick) var(--yir-ease);
+      opacity: 0.7;
+
+      &.is-done {
+        opacity: 1;
+      }
 
       :global([dir="rtl"]) & {
-        transform-origin: right;
+        background-position:
+          100% 0,
+          0 0;
       }
     }
   }
@@ -662,6 +778,10 @@
     @include for-mouse {
       scroll-snap-type: y proximity;
     }
+
+    @include for-touch {
+      scroll-snap-type: y mandatory;
+    }
   }
 
   .yir-reel-stops {
@@ -678,6 +798,10 @@
     top: var(--stop);
     height: 0;
     scroll-snap-align: start;
+
+    @include for-touch {
+      scroll-snap-stop: always;
+    }
   }
 
   .yir-reel-stage {
@@ -863,7 +987,6 @@
     }
   }
 
-
   @mixin finale-clears-cta {
     box-sizing: border-box;
     height: auto;
@@ -965,7 +1088,8 @@
   }
 
   .yir-reel-side-sticky {
-    animation: side-enter calc(var(--yir-beat) * 9) var(--yir-ease) calc(var(--yir-beat) * 2) both;
+    animation: side-enter calc(var(--yir-beat) * 9) var(--yir-ease)
+      calc(var(--yir-beat) * 2) both;
     position: sticky;
     top: 0;
     height: 100dvh;

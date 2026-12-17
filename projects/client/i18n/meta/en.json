@@ -13425,14 +13425,9 @@
       "default": "Month by month",
       "description": "Kicker above the monthly persona scene of the 2026 Year in Review reel."
     },
-    "yir_2026_reel_mostly": {
-      "default": "Mostly {persona}",
-      "description": "Summary under the monthly persona scene of the 2026 Year in Review reel.",
-      "variables": {
-        "persona": {
-          "type": "string"
-        }
-      }
+    "yir_2026_reel_mostly_label": {
+      "default": "Mostly",
+      "description": "Muted label shown once the monthly persona scene of the 2026 Year in Review reel reaches its end, directly above the name of the persona the user was most of the year."
     },
     "yir_2026_reel_and_you_are": {
       "default": "And you are",
