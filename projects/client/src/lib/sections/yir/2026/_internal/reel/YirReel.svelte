@@ -1,6 +1,6 @@
 <script lang="ts">
   import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
-  import { getLocale } from "$lib/features/i18n";
+  import { getLocale, languageTag } from "$lib/features/i18n";
   import * as m from "$lib/features/i18n/messages";
   import type { YirDetail } from "$lib/requests/models/YirDetail";
   import type { YirPersonaResult } from "$lib/requests/models/YirPersonaResult";
@@ -31,6 +31,7 @@
   import { getYirVoice } from "../voice/getYirVoice";
   import { streakRange } from "../persona/streakRange";
   import { toHumanDateRange } from "$lib/utils/formatting/date/toHumanDateRange";
+  import { toHumanDuration } from "$lib/utils/formatting/date/toHumanDuration";
   import YirHybridStamp from "../cards/YirHybridStamp.svelte";
   import YirReelCta from "./YirReelCta.svelte";
   import YirReelFlipCard from "./YirReelFlipCard.svelte";
@@ -529,9 +530,7 @@
             {#if top}
               <span class="yir-reel-big">{top.entry.title}</span>
               <span class="yir-reel-sub">
-                {m.yir_2026_reel_plays({
-                  count: toGroupedNumber(top.plays, locale),
-                })}
+                {toHumanDuration({ minutes: top.minutes }, languageTag())}
               </span>
             {/if}
           </div>
