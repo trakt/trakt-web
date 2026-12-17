@@ -87,18 +87,16 @@
     overflow: hidden;
     border-radius: var(--border-radius-l);
     background: var(--color-yir-surface-raised);
-    box-shadow: 0 var(--ni-24) var(--ni-48)
-      color-mix(in srgb, var(--color-shadow) 40%, transparent);
+    box-shadow: 0 var(--ni-24) var(--ni-48) calc(-1 * var(--ni-22))
+      color-mix(in srgb, var(--color-shadow) 55%, transparent);
   }
 
   .yir-share-tile[data-state="ready"] .yir-share-tile-frame {
     box-shadow:
       0 0 0 var(--ni-2)
         color-mix(in srgb, var(--color-yir-accent) 55%, transparent),
-      0 var(--ni-24) var(--ni-48)
-        color-mix(in srgb, var(--color-shadow) 70%, transparent),
-      0 0 var(--ni-32)
-        color-mix(in srgb, var(--color-yir-accent) 20%, transparent);
+      0 var(--ni-24) var(--ni-48) calc(-1 * var(--ni-22))
+        color-mix(in srgb, var(--color-shadow) 55%, transparent);
   }
 
   .yir-share-tile-image {
