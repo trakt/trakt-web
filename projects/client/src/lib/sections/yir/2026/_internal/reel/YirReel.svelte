@@ -547,7 +547,7 @@
             <YirReelRing days={result.streak.longest} reach={at("streak")} />
             <span class="yir-reel-sub">{m.yir_2026_reel_days_in_row()}</span>
             {#if streakDates}
-              <span class="yir-reel-sub">
+              <span class="yir-reel-sub is-dates">
                 {toHumanDateRange({ ...streakDates, locale })}
               </span>
             {/if}
@@ -941,6 +941,11 @@
     .is-title > & {
       opacity: calc(1 - var(--p) * 1.25);
       translate: 0 calc(var(--p) * -1 * var(--ni-56));
+    }
+
+    &.is-dates {
+      font-weight: 700;
+      color: var(--color-yir-text-primary);
     }
 
     &.is-reveal {
