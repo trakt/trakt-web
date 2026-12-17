@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { ShareSheetProps } from "$lib/features/social-hub/models/ShareSheetProps";
   import { m } from "$lib/paraglide/messages";
   import type { YirYear } from "$lib/requests/models/YirYear";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
@@ -10,11 +11,13 @@
     slug,
     year,
     isShareable = true,
+    shareSheet,
     slurm,
   }: {
     slug: string;
     year: YirYear;
     isShareable?: boolean;
+    shareSheet?: ShareSheetProps;
     slurm?: string;
   } = $props();
 
@@ -63,5 +66,6 @@
   {shareText}
   sourceId="yir"
   {isShareable}
+  {shareSheet}
   {slurm}
 />
