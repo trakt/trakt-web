@@ -8,6 +8,7 @@ describe('toShareArrivalType', () => {
       toShareArrivalType('/shows/[slug]/seasons/[season]/episodes/[episode]'),
     ).toBe('episode');
     expect(toShareArrivalType('/users/[user]/lists/[list]')).toBe('list');
+    expect(toShareArrivalType('/users/[user]/year/[year]')).toBe('yir');
   });
 
   it('will fall back to other for non-item pages and unmatched routes', () => {

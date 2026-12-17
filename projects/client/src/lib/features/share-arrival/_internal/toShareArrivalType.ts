@@ -6,6 +6,7 @@ const SHARE_ARRIVAL_TYPE_BY_ROUTE: Readonly<Record<string, string>> = {
   '/people/[slug]': 'person',
   '/users/[user]/lists/[list]': 'list',
   '/lists/official/[list]': 'list',
+  '/users/[user]/year/[year]': 'yir',
 };
 
 export function toShareArrivalType(route: string | null): string {

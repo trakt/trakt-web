@@ -16,7 +16,7 @@
   const { watched, name, avatarUrl, joinedAt, year }: YirFreeHeroProps =
     $props();
 
-  const { trackClick } = useVipUpsell(() => "yir");
+  const { trackClick, trackImpression } = useVipUpsell(() => "yir");
 
   let isMounted = $state(false);
   onMount(() => {
@@ -62,7 +62,7 @@
           {/each}
         </div>
       {/if}
-      <div class="yir-free-hero-persona">
+      <div class="yir-free-hero-persona" use:trackImpression>
         <span class="yir-free-hero-persona-kicker">
           {m.yir_free_persona_kicker()}
         </span>
