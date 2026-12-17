@@ -77,8 +77,8 @@
                 <span class="yir-top-rank" aria-hidden="true">{position + 2}</span>
               </div>
               <span data-hover-line class="yir-top-title">{item.entry.title}</span>
-              <span class="yir-top-plays">
-                {m.yir_2024_stats_card_plays({ count: formatNumber(item.plays) })}
+              <span class="yir-top-time">
+                {toHumanDuration({ minutes: item.minutes }, languageTag())}
               </span>
             </Link>
           </li>
@@ -262,7 +262,7 @@
     white-space: nowrap;
   }
 
-  .yir-top-plays {
+  .yir-top-time {
     font-family: var(--yir-font-mono);
     font-size: var(--font-size-tag);
     color: var(--color-yir-text-muted);
