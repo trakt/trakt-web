@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
+  import { whenRevealed } from "./whenRevealed";
 
   type Row = {
     key: string;
@@ -19,9 +20,15 @@
   } = $props();
 
   const max = $derived(Math.max(1, ...rows.map((row) => row.value)));
+
+  let isRevealed = $state(false);
 </script>
 
-<ol class="trakt-yir-rank-bars" class:is-active={active}>
+<ol
+  class="trakt-yir-rank-bars"
+  class:is-active={active && isRevealed}
+  use:whenRevealed={() => (isRevealed = true)}
+>
   {#each rows as row, index (row.key)}
     <li style:--v={row.value / max} style:--d="calc(var(--yir-beat) * {index} * 0.7)" data-reveal>
       <span class="yir-rank">{String(index + 1).padStart(2, "0")}</span>
