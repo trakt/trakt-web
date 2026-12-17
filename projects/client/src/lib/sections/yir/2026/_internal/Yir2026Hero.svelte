@@ -13,6 +13,7 @@
   import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
   import YirCountUp from "./scenes/YirCountUp.svelte";
   import YirPersonaCard from "./cards/YirPersonaCard.svelte";
+  import { settleArrival } from "./settleArrival";
 
   const {
     result,
@@ -21,6 +22,7 @@
     isMe,
     isMorphTarget = true,
     hasArrived = false,
+    isMorphing = false,
     isTotalsPending = false,
     onreplay,
   }: {
@@ -30,6 +32,7 @@
     isMe: boolean;
     isMorphTarget?: boolean;
     hasArrived?: boolean;
+    isMorphing?: boolean;
     isTotalsPending?: boolean;
     onreplay: () => void;
   } = $props();
@@ -89,6 +92,7 @@
     class="yir-2026-hero-card"
     class:has-arrived={hasArrived}
     style:view-transition-name={isMorphTarget ? "yir-persona-card" : null}
+    use:settleArrival={{ isArrived: hasArrived, isMorphing }}
   >
     <YirPersonaCard {card} />
   </div>
@@ -469,5 +473,6 @@
 
   .yir-2026-hero-card.has-arrived {
     animation: hero-float 7s ease-in-out var(--yir-t-hero) infinite alternate;
+
   }
 </style>

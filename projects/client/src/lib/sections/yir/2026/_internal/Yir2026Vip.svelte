@@ -94,6 +94,7 @@
   const isReducedMotion = useMedia(WellKnownMediaQuery.reducedMotion);
 
   let arrivals = $state(0);
+  let isMorphing = $state(false);
 
   const leaveReel = () => {
     if (isMe) markSeen();
@@ -107,6 +108,7 @@
     }
 
     const root = document.documentElement;
+    isMorphing = true;
     root.dataset.yirTransition = "";
     root.style.setProperty("--yir-beat", `${yirBeats(1)}ms`);
     const transition = document.startViewTransition(async () => {
@@ -115,6 +117,7 @@
       await tick();
     });
     transition.finished.finally(() => {
+      isMorphing = false;
       delete root.dataset.yirTransition;
       root.style.removeProperty("--yir-beat");
     });
@@ -137,6 +140,7 @@
               {isMe}
               isMorphTarget={!isReelOpen}
               hasArrived={arrivals > 0}
+              {isMorphing}
               isTotalsPending={isDetailLoading && !detail}
               onreplay={replayReel}
             />
