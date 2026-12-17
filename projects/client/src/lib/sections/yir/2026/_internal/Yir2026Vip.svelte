@@ -96,11 +96,14 @@
 
   let arrivals = $state(0);
 
-  const closeReel = () => {
+  const leaveReel = () => {
     if (isMe) markSeen();
+    return setReel(false);
+  };
 
+  const closeReel = () => {
     if ($isReducedMotion || !document.startViewTransition) {
-      setReel(false);
+      leaveReel();
       return;
     }
 
@@ -109,7 +112,7 @@
     root.style.setProperty("--yir-beat", `${yirBeats(1)}ms`);
     const transition = document.startViewTransition(async () => {
       arrivals += 1;
-      await setReel(false);
+      await leaveReel();
       await tick();
     });
     transition.finished.finally(() => {
