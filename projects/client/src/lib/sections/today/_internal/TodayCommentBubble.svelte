@@ -3,6 +3,7 @@
   import { lineClamp } from "$lib/components/text/lineClamp.ts";
   import * as m from "$lib/features/i18n/messages.ts";
   import CrossOriginImage from "$lib/features/image/components/CrossOriginImage.svelte";
+  import MarkdownText from "$lib/sections/components/markdown/MarkdownText.svelte";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
   import type { TodayFriendAction } from "../models/TodayFriendAction.ts";
 
@@ -22,7 +23,9 @@
     {#if comment.isSpoiler}
       <p class="tag uppercase bold bubble-spoiler">{m.text_spoiler()}</p>
     {:else}
-      <p class="small" use:lineClamp={{ lines }}>{comment.text}</p>
+      <div class="bubble-text" use:lineClamp={{ lines }}>
+        <MarkdownText text={comment.text} />
+      </div>
     {/if}
     {#if comment.gif && !comment.isSpoiler}
       <div class="bubble-gif">
@@ -67,6 +70,14 @@
         &:hover {
           border-color: var(--color-text-emphasis);
         }
+      }
+    }
+
+    .bubble-text {
+      --font-size-text: var(--font-size-text-small);
+
+      :global(*) {
+        margin-block: 0;
       }
     }
 
