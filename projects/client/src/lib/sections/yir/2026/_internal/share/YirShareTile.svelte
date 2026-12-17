@@ -6,15 +6,8 @@
   import { readFileAsDataUrl } from "$lib/features/share/readFileAsDataUrl";
   import type { YirShareTileProps } from "./YirShareTileProps";
 
-  const {
-    label,
-    alt,
-    src,
-    fileName,
-    ratio,
-    actions,
-    onready,
-  }: YirShareTileProps = $props();
+  const { label, alt, src, fileName, ratio, actions }: YirShareTileProps =
+    $props();
 
   type TileState =
     | { status: "idle" | "loading" | "failed" }
@@ -28,7 +21,6 @@
     try {
       const file = await loadShareImageFileOnce({ url: src, fileName, fetch });
       tile = { status: "ready", file, preview: await readFileAsDataUrl(file) };
-      onready?.(file);
     } catch {
       tile = { status: "failed" };
     }

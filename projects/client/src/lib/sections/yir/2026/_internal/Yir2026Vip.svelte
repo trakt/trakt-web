@@ -23,7 +23,6 @@
   import Yir2026VisitorUpsell from "./Yir2026VisitorUpsell.svelte";
   import type { Yir2026VipProps } from "./Yir2026VipProps";
   import YirPersonaPreparing from "./YirPersonaPreparing.svelte";
-  import { toYirCardImage } from "./share/toYirCardImage";
   import { toYirShareSheet } from "./share/toYirShareSheet";
   import { warmShareImageFiles } from "./share/warmShareImageFiles";
   import YirShareDrawer from "./share/YirShareDrawer.svelte";
@@ -73,8 +72,6 @@
   let isShareOpen = $state(false);
 
   const shareSheet = $derived.by(() => {
-    if (shareOwner?.isPrivate) return undefined;
-
     const ownerSlug = shareOwner?.slug ?? slug;
     if (ownerSlug === "me") return undefined;
 
@@ -84,15 +81,9 @@
       year,
       origin: page.url.origin,
       hasImages: shareOwner != null,
+      isPrivate: shareOwner?.isPrivate ?? false,
+      slurm: shareOwner?.isPrivate ? shareOwner.slurm : undefined,
     });
-  });
-
-  const shareImages = $derived.by(() => {
-    if (!shareOwner) return [];
-    if (shareOwner.isPrivate)
-      return [toYirCardImage({ owner: shareOwner, year })];
-
-    return shareSheet?.storyImage ? [shareSheet.storyImage] : [];
   });
 
   const isSaveData = () =>
@@ -105,7 +96,7 @@
   $effect(() => {
     if (isSaveData()) return;
     return warmShareImageFiles({
-      sources: shareImages,
+      sources: shareSheet?.images ?? [],
       fetch: lowPriorityFetch,
     });
   });

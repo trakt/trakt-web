@@ -13999,6 +13999,30 @@
       "default": "Open image",
       "description": "Button that opens a year in review share image on its own so it can be saved or shared from there. Shown inside the mobile apps, where the image cannot be shared or downloaded directly, in the share drawer and the share section of the 2026 Year in Review."
     },
+    "yir_2026_share_group_messaging": {
+      "default": "Messaging",
+      "description": "Heading above the messaging apps (WhatsApp, Telegram) in the share drawer of the 2026 Year in Review."
+    },
+    "yir_2026_share_group_socials": {
+      "default": "Socials",
+      "description": "Heading above the option to share a ready-made image to social media, in the share drawer of the 2026 Year in Review."
+    },
+    "yir_2026_share_group_other": {
+      "default": "Other",
+      "description": "Heading above the remaining share options (copy link, share via the device), in the share drawer of the 2026 Year in Review."
+    },
+    "yir_2026_share_pick_image": {
+      "default": "Pick an image",
+      "description": "Title of the step in the 2026 Year in Review share drawer where you choose between the square feed image and the tall story image to share."
+    },
+    "yir_2026_share_image_feed": {
+      "default": "Feed",
+      "description": "Label under the square image made for a social media feed post, in the image picker of the 2026 Year in Review share drawer."
+    },
+    "yir_2026_share_image_story": {
+      "default": "Story",
+      "description": "Label under the tall image made for a social media story, in the image picker of the 2026 Year in Review share drawer."
+    },
     "yir_2026_share_load_failed": {
       "default": "This card didn't load",
       "description": "Shown in place of a share card image that failed to load, next to a retry button, in the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link."

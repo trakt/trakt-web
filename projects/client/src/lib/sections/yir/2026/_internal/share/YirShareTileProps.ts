@@ -7,5 +7,4 @@ export type YirShareTileProps = {
   fileName: string;
   ratio: number;
   actions: Snippet<[File]>;
-  onready?: (file: File) => void;
 };

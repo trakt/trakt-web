@@ -8,6 +8,8 @@ type YirShareSheetParams = {
   year: number;
   origin: string;
   hasImages: boolean;
+  isPrivate: boolean;
+  slurm?: string;
 };
 
 export function toYirShareSheet({
@@ -16,16 +18,37 @@ export function toYirShareSheet({
   year,
   origin,
   hasImages,
+  isPrivate,
+  slurm,
 }: YirShareSheetParams): YirShareSheet {
   return {
     title: m.yir_2026_share_text_named({ name, year: String(year) }),
     url: `${origin}${UrlBuilder.users(slug).yearToDate(year)}`,
     image: UrlBuilder.api.yirShareableImage({ slug, year, shape: 'og' }),
-    storyImage: hasImages
-      ? {
-          url: UrlBuilder.api.yirShareableImage({ slug, year, shape: 'story' }),
-          fileName: `trakt-${year}.jpg`,
-        }
-      : undefined,
+    isPrivate,
+    images: hasImages
+      ? [
+          {
+            format: 'feed',
+            url: UrlBuilder.api.yirShareableImage({
+              slug,
+              year,
+              shape: 'cover',
+              slurm,
+            }),
+            fileName: `trakt-${year}-feed.jpg`,
+          },
+          {
+            format: 'story',
+            url: UrlBuilder.api.yirShareableImage({
+              slug,
+              year,
+              shape: 'story',
+              slurm,
+            }),
+            fileName: `trakt-${year}-story.jpg`,
+          },
+        ]
+      : [],
   };
 }
