@@ -1008,6 +1008,10 @@
     box-sizing: border-box;
     height: auto;
     min-height: 100dvh;
+    padding-top: max(
+      var(--ni-64),
+      calc(env(safe-area-inset-top, 0px) + var(--ni-40))
+    );
     padding-bottom: calc(var(--ni-160) + env(safe-area-inset-bottom, 0px));
   }
 
