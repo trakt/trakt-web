@@ -114,22 +114,26 @@
 
   .yir-top-rank {
     font-family: var(--yir-font-display);
-    line-height: 0.8;
-    color: transparent;
-    -webkit-text-stroke: var(--ni-2) var(--color-yir-accent);
+    line-height: 1;
     font-variant-numeric: tabular-nums;
 
     &.is-lead {
       position: absolute;
-      inset-inline-start: var(--ni-16);
-      top: 0;
-      font-size: clamp(var(--ni-120), 22vw, var(--ni-320));
-      color: var(--color-yir-accent);
-      -webkit-text-stroke: 0;
-      transform: translateY(-40%);
-      text-shadow: 0 var(--ni-8) var(--ni-32)
-        color-mix(in srgb, var(--color-yir-background) 60%, transparent);
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      display: grid;
+      place-items: center;
+      min-inline-size: 1.4em;
+      padding: 0.16em 0.34em 0.1em;
+      font-size: clamp(var(--ni-40), 7vw, var(--ni-96));
+      background: var(--color-yir-badge-background);
+      border-start-start-radius: var(--border-radius-m);
+      border-end-end-radius: var(--border-radius-m);
     }
+  }
+
+  :global(.trakt-link) .yir-top-rank {
+    color: var(--color-yir-badge-foreground);
   }
 
   .yir-top-lead-copy {
