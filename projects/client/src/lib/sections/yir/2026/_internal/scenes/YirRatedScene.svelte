@@ -190,10 +190,6 @@
       padding-block: var(--ni-16);
       border-bottom: var(--ni-1) solid var(--color-yir-separator);
     }
-
-    li.is-active {
-      border-bottom-color: var(--color-yir-accent);
-    }
   }
 
   .yir-rated-lead {
@@ -241,30 +237,6 @@
     animation: rated-score-pop calc(var(--yir-beat) * 5) cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--yir-beat) * 1.2) both;
   }
 
-  .yir-rated-list li {
-    position: relative;
-
-    &::after {
-      content: "";
-      position: absolute;
-      inset-inline: 0;
-      bottom: calc(-1 * var(--ni-1));
-      height: var(--ni-2);
-      background: var(--color-yir-accent);
-      transform: scaleX(0);
-      transform-origin: left center;
-      transition: transform calc(var(--yir-beat) * 5) var(--yir-ease);
-
-      :global([dir="rtl"]) & {
-        transform-origin: right center;
-      }
-    }
-
-    &.is-active::after {
-      transform: scaleX(1);
-    }
-  }
-
   .yir-rated-title,
   .yir-rated-rank {
     transition: color var(--yir-t-quick) ease;
@@ -288,10 +260,6 @@
     .yir-rated-poster :global(img),
     .yir-rated-score {
       animation: none;
-    }
-
-    .yir-rated-list li::after {
-      transition: none;
     }
   }
 </style>
