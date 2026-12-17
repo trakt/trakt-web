@@ -5,6 +5,7 @@ import type {
   YirHighlightKind,
 } from '$lib/requests/models/YirPersonaResult.ts';
 import { toGroupedNumber } from '$lib/utils/formatting/number/toGroupedNumber.ts';
+import { toUserRating } from '$lib/utils/formatting/number/toUserRating.ts';
 import type { PersonaStat } from './PersonaStat.ts';
 
 type HighlightFormat = {
@@ -12,7 +13,7 @@ type HighlightFormat = {
   monthsLabel?: () => string;
   visitorLabel?: () => string;
   visitorMonthsLabel?: () => string;
-  unit?: 'percent' | 'decimal' | 'year';
+  unit?: 'percent' | 'decimal' | 'year' | 'rating';
 };
 
 type ToPersonaStatParams = {
@@ -70,8 +71,8 @@ const FORMATS: Record<
   'avg-vintage': { label: m.yir_2026_highlight_avg_vintage, unit: 'year' },
   'pre-2000': { label: m.yir_2026_highlight_pre_2000 },
   ratings: { label: m.yir_2026_highlight_ratings },
-  'avg-rating': { label: m.yir_2026_highlight_avg_rating, unit: 'decimal' },
-  'perfect-tens': { label: m.yir_2026_highlight_perfect_tens },
+  'avg-rating': { label: m.yir_2026_highlight_avg_rating, unit: 'rating' },
+  'perfect-tens': { label: m.yir_2026_highlight_five_star_ratings },
   'top-show-share': {
     label: m.yir_2026_highlight_top_show_share,
     monthsLabel: m.yir_2026_highlight_top_show_share_months,
@@ -101,6 +102,8 @@ function formatValue(value: number, unit: HighlightFormat['unit']) {
       );
     case 'year':
       return String(value);
+    case 'rating':
+      return toUserRating(value, locale);
     default:
       return toGroupedNumber(value, locale);
   }
