@@ -216,7 +216,9 @@
               id="{id}-{top.key}-rail"
               class="yir-community-rail"
               data-scroll-rail
-              use:trackRailProgress={(value) => (progress[top.key] = value)}
+              use:trackRailProgress={(value) => {
+                progress[top.key] = value;
+              }}
             >
               {#each top.items as item, position (item.entry.key)}
                 <li>

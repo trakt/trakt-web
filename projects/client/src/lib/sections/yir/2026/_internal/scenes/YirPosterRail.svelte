@@ -16,7 +16,9 @@
     {id}
     class="rail-list"
     data-scroll-rail
-    use:trackRailProgress={(value) => (progress = value)}>
+    use:trackRailProgress={(value) => {
+      progress = value;
+    }}>
     {#each items as item, position (item.key)}
       <li data-reveal style:--d="calc(var(--yir-beat) * {position} * 0.6)">
         <Link href={item.href} color="inherit">
