@@ -1,6 +1,7 @@
 <script lang="ts">
   import YirTooltip from "$lib/sections/yir/_internal/YirTooltip.svelte";
   import { tooltipEdge } from "./tooltipEdge";
+  import { whenRevealed } from "./whenRevealed";
 
   type Bar = {
     value: number;
@@ -25,13 +26,15 @@
   const peak = $derived(bars.findIndex((bar) => bar.value === max));
 
   let hovered = $state<number | null>(null);
+  let isRevealed = $state(false);
 
 
 </script>
 
 <div
   class="trakt-yir-bars"
-  class:is-active={active}
+  class:is-active={active && isRevealed}
+  use:whenRevealed={() => (isRevealed = true)}
   style:--bars={bars.length}
   style:--height={height}
 >
