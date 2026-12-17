@@ -88,6 +88,7 @@
     aspect-ratio: 2 / 3;
     border-radius: var(--border-radius-s);
     background: var(--color-yir-surface-chip);
+    transition: transform var(--transition-increment) ease-out;
 
     :global(img) {
       position: absolute;
@@ -97,27 +98,31 @@
       height: 100%;
       object-fit: cover;
       border-radius: inherit;
-      transition: transform var(--transition-increment) ease-out;
     }
   }
 
   .rail-rank {
     position: absolute;
-    inset-inline-start: calc(-1 * var(--ni-8));
-    bottom: calc(-1 * var(--ni-8));
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    display: grid;
+    place-items: center;
+    min-inline-size: 1.4em;
+    padding: 0.2em 0.3em 0.14em;
     font-family: var(--yir-font-display);
-    font-size: clamp(var(--ni-56), 28cqi, var(--ni-80));
-    line-height: 0.8;
-    color: transparent;
-    -webkit-text-stroke: var(--ni-2) var(--color-yir-accent);
+    font-size: clamp(var(--ni-20), 16cqi, var(--ni-32));
+    line-height: 1;
     font-variant-numeric: tabular-nums;
-    transition:
-      scale calc(var(--yir-beat) * 14) var(--yir-ease),
-      color calc(var(--yir-beat) * 3) ease;
+    background: var(--color-yir-badge-background);
+    border-start-end-radius: var(--border-radius-s);
+    border-end-start-radius: inherit;
+  }
+
+  :global(.trakt-link) .rail-rank {
+    color: var(--color-yir-badge-foreground);
   }
 
   .rail-title {
-    margin-top: var(--ni-20);
     font-weight: 600;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -125,14 +130,8 @@
   }
 
   @include for-mouse {
-    .rail-list li:hover .rail-poster :global(img) {
+    .rail-list li:hover .rail-poster {
       transform: translateY(calc(-1 * var(--ni-6)));
-    }
-  }
-
-  @media (hover: hover) {
-    .rail-list li:hover .rail-rank {
-      color: var(--color-yir-accent);
     }
   }
 </style>
