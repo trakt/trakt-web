@@ -39,6 +39,7 @@
     ? m.yir_2024_most_watched_shows()
     : m.yir_2024_most_watched_movies()}
 >
+  <div class="yir-top-board">
   {#if lead}
     <Link href={url(lead)} color="inherit">
       <article class="yir-top-lead" data-reveal style:--d="calc(var(--yir-beat) * 2)">
@@ -83,10 +84,40 @@
       {/snippet}
     </YirPosterRail>
   {/if}
+  </div>
 </YirScene>
 
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;
+
+  .yir-top-board {
+    display: contents;
+  }
+
+  @include for-mouse {
+    @include for-desktop {
+      .yir-top-board {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        align-items: start;
+        gap: var(--ni-48);
+
+        :global(.rail-list) {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+          gap: var(--ni-16);
+          padding-block-start: 0;
+        }
+      }
+
+      .yir-top-board .yir-top-cover {
+        aspect-ratio: 3 / 2;
+      }
+
+      .yir-top-board .yir-top-lead-title {
+        font-size: clamp(var(--ni-32), 6vh, var(--ni-56));
+      }
+    }
+  }
 
   .yir-top-lead {
     position: relative;

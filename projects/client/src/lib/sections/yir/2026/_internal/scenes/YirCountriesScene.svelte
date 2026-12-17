@@ -49,6 +49,7 @@
     : m.yir_2024_most_watched_movie_countries()}
 >
   {#snippet children(isInView)}
+    <div class="yir-countries-board">
     <div
       class="yir-map"
       role="presentation"
@@ -92,6 +93,7 @@
         <span>{m.yir_2024_country_count()}</span>
       </div>
       <YirRankBars {rows} active={isInView} />
+    </div>
     </div>
   {/snippet}
 </YirScene>
@@ -236,6 +238,33 @@
     }
   }
 
+
+  .yir-countries-board {
+    display: contents;
+  }
+
+  @include for-mouse {
+    @include for-desktop {
+      .yir-countries-board {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        align-items: center;
+        gap: var(--ni-48);
+      }
+
+      .yir-countries-board .yir-countries {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--ni-24);
+      }
+
+      .yir-countries-board .yir-countries-count b {
+        font-size: min(
+          clamp(var(--ni-72), 16vh, var(--ni-160)),
+          calc(100cqi / (var(--yir-count-chars) * var(--yir-digit-width)))
+        );
+      }
+    }
+  }
 
   .yir-countries {
     display: grid;

@@ -180,9 +180,18 @@
         transparent 70%
       ),
       var(--color-yir-background);
+
+    @include for-mouse {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-sizing: border-box;
+      min-height: 100dvh;
+    }
   }
 
   .yir-2026-hero-inner {
+    width: 100%;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
@@ -214,6 +223,13 @@
       gap: var(--ni-72);
       padding-inline: calc(var(--layout-sidebar-distance) + var(--ni-32))
         var(--ni-72);
+    }
+
+    @include for-mouse {
+      padding-block: calc(
+          var(--review-header-height, var(--ni-72)) + var(--ni-24)
+        )
+        var(--ni-24);
     }
   }
 

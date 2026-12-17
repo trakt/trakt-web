@@ -119,6 +119,7 @@
 
 <YirScene {id} {index} {kicker} {title}>
   {#snippet children(isInView)}
+    <div class="yir-stats-board">
     <div class="yir-stats-hero" data-reveal style:--d="calc(var(--yir-beat) * 2)">
       <span
         class="yir-stats-hours"
@@ -132,9 +133,9 @@
     </div>
 
     {#if weekly.length > 0}
-      <div class="yir-stats-chart" data-reveal style:--d="calc(var(--yir-beat) * 2.8)">
+      <div class="yir-stats-chart is-weekly" data-reveal style:--d="calc(var(--yir-beat) * 2.8)">
         <span class="yir-stats-label">{m.yir_label_plays_by_week({ type: unit })}</span>
-        <YirBars bars={weekly} active={isInView} labelEvery={4} height="clamp(var(--ni-120), 22vw, var(--ni-240))" />
+        <YirBars bars={weekly} active={isInView} labelEvery={4} height="var(--yir-stats-weekly-height)" />
       </div>
     {/if}
 
@@ -187,11 +188,80 @@
         {/each}
       </tbody>
     </table>
+    </div>
   {/snippet}
 </YirScene>
 
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;
+
+  .yir-stats-board {
+    --yir-stats-weekly-height: clamp(var(--ni-120), 22vw, var(--ni-240));
+    display: contents;
+  }
+
+  @include for-mouse {
+    @include for-desktop {
+      .yir-stats-board {
+        --yir-stats-weekly-height: clamp(
+          var(--ni-120),
+          min(22vw, 26vh),
+          var(--ni-240)
+        );
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        grid-template-areas:
+          "hero weekly"
+          "facts weekly"
+          "rates split";
+        align-items: end;
+        column-gap: var(--ni-64);
+        row-gap: var(--ni-32);
+      }
+
+      .yir-stats-hero {
+        grid-area: hero;
+      }
+
+      .yir-stats-chart.is-weekly {
+        grid-area: weekly;
+      }
+
+      .yir-stats-facts {
+        grid-area: facts;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .yir-stats-board .yir-stats-facts dd {
+        font-size: clamp(var(--ni-24), 3.6vh, var(--ni-36));
+      }
+
+      .yir-stats-split {
+        grid-area: split;
+        align-items: end;
+      }
+
+      .yir-stats-rates {
+        grid-area: rates;
+      }
+
+      .yir-stats-board .yir-stats-hours {
+        font-size: min(
+          clamp(var(--ni-96), 20vw, var(--ni-240)),
+          22vh,
+          calc(100cqi / (var(--yir-count-chars) * var(--yir-digit-width)))
+        );
+      }
+
+      .yir-stats-board .yir-stats-rates td {
+        font-size: clamp(var(--ni-24), 3.4vh, var(--ni-40));
+      }
+
+      .yir-stats-board .yir-stats-rates :is(th, td) {
+        padding-block: var(--ni-8);
+      }
+    }
+  }
 
   .yir-stats-hero {
     container-type: inline-size;
