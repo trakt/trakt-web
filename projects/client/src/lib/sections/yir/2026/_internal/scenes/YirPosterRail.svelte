@@ -1,0 +1,131 @@
+<script lang="ts">
+  import Link from "$lib/components/link/Link.svelte";
+  import CrossOriginImage from "$lib/features/image/components/CrossOriginImage.svelte";
+  import YirRailDots from "./YirRailDots.svelte";
+  import type { YirPosterRailProps } from "./YirPosterRailProps.ts";
+  import type { YirRailProgress } from "./YirRailProgress.ts";
+  import { trackRailProgress } from "./trackRailProgress.ts";
+
+  const { items, startRank, meta }: YirPosterRailProps = $props();
+
+  let progress = $state<YirRailProgress | null>(null);
+</script>
+
+<div class="trakt-yir-poster-rail">
+  <ol class="rail-list" use:trackRailProgress={(value) => (progress = value)}>
+    {#each items as item, position (item.key)}
+      <li data-reveal style:--d="calc(var(--yir-beat) * {position} * 0.6)">
+        <Link href={item.href} color="inherit">
+          <div class="rail-poster">
+            <CrossOriginImage src={item.posterUrl} alt="" />
+            <span class="rail-rank" aria-hidden="true">{position + startRank}</span>
+          </div>
+          <span data-hover-line class="rail-title">{item.title}</span>
+          {@render meta(position)}
+        </Link>
+      </li>
+    {/each}
+  </ol>
+  <YirRailDots {progress} />
+</div>
+
+<style lang="scss">
+  @use "$style/scss/mixins/index" as *;
+
+  .trakt-yir-poster-rail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ni-12);
+  }
+
+  .rail-list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(var(--ni-128), 38%, var(--ni-200));
+    gap: var(--ni-24);
+    margin: 0;
+    padding: var(--ni-24) 0 var(--ni-8);
+    list-style: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    @include for-tablet-sm-and-below {
+      margin-inline: calc(-1 * var(--yir-scene-gutter));
+      padding-inline: var(--yir-scene-gutter);
+      scroll-padding-inline: var(--yir-scene-gutter);
+    }
+
+    li {
+      scroll-snap-align: start;
+      min-width: 0;
+    }
+
+    :global(a) {
+      display: flex;
+      flex-direction: column;
+      gap: var(--ni-8);
+    }
+
+    @include for-desktop {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(auto-fill, minmax(var(--ni-160), 1fr));
+      overflow: visible;
+    }
+  }
+
+  .rail-poster {
+    container-type: inline-size;
+    position: relative;
+    aspect-ratio: 2 / 3;
+    border-radius: var(--border-radius-s);
+    background: var(--color-yir-surface-chip);
+
+    :global(img) {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+      transition: transform var(--transition-increment) ease-out;
+    }
+  }
+
+  .rail-rank {
+    position: absolute;
+    inset-inline-start: calc(-1 * var(--ni-8));
+    bottom: calc(-1 * var(--ni-8));
+    font-family: var(--yir-font-display);
+    font-size: clamp(var(--ni-56), 28cqi, var(--ni-80));
+    line-height: 0.8;
+    color: transparent;
+    -webkit-text-stroke: var(--ni-2) var(--color-yir-accent);
+    font-variant-numeric: tabular-nums;
+    transition:
+      scale calc(var(--yir-beat) * 14) var(--yir-ease),
+      color calc(var(--yir-beat) * 3) ease;
+  }
+
+  .rail-title {
+    margin-top: var(--ni-20);
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @include for-mouse {
+    .rail-list li:hover .rail-poster :global(img) {
+      transform: translateY(calc(-1 * var(--ni-6)));
+    }
+  }
+
+  @media (hover: hover) {
+    .rail-list li:hover .rail-rank {
+      color: var(--color-yir-accent);
+    }
+  }
+</style>

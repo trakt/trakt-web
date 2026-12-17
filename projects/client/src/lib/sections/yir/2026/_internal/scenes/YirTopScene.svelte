@@ -8,9 +8,7 @@
   import { toHumanDuration } from "$lib/utils/formatting/date/toHumanDuration";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import YirScene from "./YirScene.svelte";
-  import YirRailDots from "./YirRailDots.svelte";
-  import type { YirRailProgress } from "./YirRailProgress.ts";
-  import { trackRailProgress } from "./trackRailProgress.ts";
+  import YirPosterRail from "./YirPosterRail.svelte";
 
   const {
     id,
@@ -28,8 +26,6 @@
   const rest = $derived(items.slice(1));
   const url = (item: YirMostWatchedItem) =>
     UrlBuilder.media(item.entry.type, item.entry.slug);
-
-  let progress = $state<YirRailProgress | null>(null);
 </script>
 
 <YirScene
@@ -67,36 +63,26 @@
   {/if}
 
   {#if rest.length > 0}
-    <div class="yir-top-rail-wrap">
-      <ol class="yir-top-rail" use:trackRailProgress={(value) => (progress = value)}>
-        {#each rest as item, position (item.entry.key)}
-          <li data-reveal style:--d="calc(var(--yir-beat) * {position} * 0.6)">
-            <Link href={url(item)} color="inherit">
-              <div class="yir-top-poster">
-                <CrossOriginImage src={item.entry.poster.url.medium} alt="" />
-                <span class="yir-top-rank" aria-hidden="true">{position + 2}</span>
-              </div>
-              <span data-hover-line class="yir-top-title">{item.entry.title}</span>
-              <span class="yir-top-time">
-                {toHumanDuration({ minutes: item.minutes }, languageTag())}
-              </span>
-            </Link>
-          </li>
-        {/each}
-      </ol>
-      <YirRailDots {progress} />
-    </div>
+    <YirPosterRail
+      items={rest.map((item) => ({
+        key: item.entry.key,
+        href: url(item),
+        posterUrl: item.entry.poster.url.medium,
+        title: item.entry.title,
+      }))}
+      startRank={2}
+    >
+      {#snippet meta(position)}
+        <span class="yir-top-time">
+          {toHumanDuration({ minutes: rest[position]?.minutes ?? 0 }, languageTag())}
+        </span>
+      {/snippet}
+    </YirPosterRail>
   {/if}
 </YirScene>
 
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;
-
-  .yir-top-rail-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: var(--ni-12);
-  }
 
   .yir-top-lead {
     position: relative;
@@ -185,83 +171,6 @@
     line-height: 0.95;
   }
 
-  .yir-top-rail {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: clamp(var(--ni-128), 38%, var(--ni-200));
-    gap: var(--ni-24);
-    margin: 0;
-    padding: var(--ni-24) 0 var(--ni-8);
-    list-style: none;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-
-    @include for-tablet-sm-and-below {
-      margin-inline: calc(-1 * var(--yir-scene-gutter));
-      padding-inline: var(--yir-scene-gutter);
-      scroll-padding-inline: var(--yir-scene-gutter);
-    }
-
-    li {
-      scroll-snap-align: start;
-      min-width: 0;
-    }
-
-    :global(a) {
-      display: flex;
-      flex-direction: column;
-      gap: var(--ni-8);
-    }
-
-    @include for-desktop {
-      grid-auto-flow: row;
-      grid-template-columns: repeat(auto-fill, minmax(var(--ni-160), 1fr));
-      overflow: visible;
-    }
-  }
-
-  .yir-top-poster {
-    container-type: inline-size;
-    position: relative;
-    aspect-ratio: 2 / 3;
-    border-radius: var(--border-radius-s);
-    background: var(--color-yir-surface-chip);
-
-    :global(img) {
-      position: absolute;
-      inset: 0;
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: inherit;
-      transition: transform var(--transition-increment) ease-out;
-    }
-
-    .yir-top-rank {
-      position: absolute;
-      inset-inline-start: calc(-1 * var(--ni-8));
-      bottom: calc(-1 * var(--ni-8));
-      font-size: clamp(var(--ni-56), 28cqi, var(--ni-80));
-    }
-  }
-
-  @include for-mouse {
-    .yir-top-rail li:hover .yir-top-poster :global(img) {
-      transform: translateY(calc(-1 * var(--ni-6)));
-    }
-  }
-
-  .yir-top-title {
-    margin-top: var(--ni-20);
-    font-weight: 600;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
   .yir-top-time {
     font-family: var(--yir-font-mono);
     font-size: var(--font-size-tag);
@@ -293,9 +202,6 @@
       scale: 1.04;
     }
 
-    .yir-top-rail li:hover .yir-top-rank {
-      color: var(--color-yir-accent);
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
