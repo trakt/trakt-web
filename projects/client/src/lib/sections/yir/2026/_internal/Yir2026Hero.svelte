@@ -193,6 +193,11 @@
     padding: calc(var(--ni-104) + env(safe-area-inset-top, 0px)) var(--ni-24)
       var(--ni-72);
 
+    @include for-mobile {
+      gap: var(--ni-20);
+      padding-block-start: calc(var(--ni-80) + env(safe-area-inset-top, 0px));
+    }
+
     @include for-tablet-lg {
       grid-template-columns: minmax(0, var(--ni-340)) minmax(0, 1fr);
       justify-items: start;
@@ -216,6 +221,12 @@
     justify-self: center;
     width: min(100%, var(--ni-340));
     margin-inline: auto;
+
+    // Phones size the card from the screen height, so the copy and the reel
+    // button under it stay above the bottom bar.
+    @include for-mobile {
+      width: min(100%, var(--ni-340), max(var(--ni-200), 30svh));
+    }
 
     @include for-tablet-lg {
       justify-self: start;
