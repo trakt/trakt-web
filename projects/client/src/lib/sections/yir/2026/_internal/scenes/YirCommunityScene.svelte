@@ -282,10 +282,10 @@
     @include for-desktop {
       .yir-community-board {
         display: grid;
-        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
         grid-template-areas:
-          "rank together"
-          "prime added"
+          "together rank"
+          "added prime"
           "tops tops";
         align-items: end;
         column-gap: var(--ni-64);
