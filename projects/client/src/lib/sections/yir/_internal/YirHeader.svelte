@@ -2,6 +2,7 @@
   import { m } from "$lib/paraglide/messages";
   import type { YirYear } from "$lib/requests/models/YirYear";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
+  import { useIsYirOpen } from "../useIsYirOpen";
 
   import ReviewHeader from "./ReviewHeader.svelte";
 
@@ -21,13 +22,16 @@
   const isAllTime = $derived(year === "all");
   const numericYear = $derived(year === "all" ? currentYear : year);
   const isCurrentYear = $derived(year === currentYear);
+  const isReviewOpen = $derived(useIsYirOpen(numericYear));
 
   // Period nav loops: …2023 → 2024 → current year → all-time → (current year).
   // All-time is the terminal step, so it has no "next".
   const hasNext = $derived(!isAllTime);
 
   const periodLabel = $derived(
-    isCurrentYear ? m.yir_title_year_to_date() : m.yir_title_year_in_review(),
+    isCurrentYear && !$isReviewOpen
+      ? m.yir_title_year_to_date()
+      : m.yir_title_year_in_review(),
   );
   const yearLabel = $derived(isAllTime ? m.yir_label_all_time() : String(year));
 
