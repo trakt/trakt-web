@@ -180,6 +180,7 @@
   lead={m.yir_2026_community_lead({ year: String(year) })}
 >
   {#snippet children(isInView)}
+    <div class="yir-community-board">
     {#if rankCopy}
       <p
         class="yir-community-rank-line"
@@ -266,11 +267,67 @@
         {m.yir_2026_community_prime_time_caption()}
       </span>
     </div>
+    </div>
   {/snippet}
 </YirScene>
 
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;
+
+  .yir-community-board {
+    display: contents;
+  }
+
+  @include for-mouse {
+    @include for-desktop {
+      .yir-community-board {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        grid-template-areas:
+          "rank together"
+          "prime added"
+          "tops tops";
+        align-items: end;
+        column-gap: var(--ni-64);
+        row-gap: var(--ni-32);
+
+        > .yir-community-group:nth-of-type(1) {
+          grid-area: together;
+        }
+
+        > .yir-community-group:nth-of-type(2) {
+          grid-area: added;
+        }
+      }
+
+      .yir-community-board .yir-community-rank-line {
+        grid-area: rank;
+
+        :global(b) {
+          margin-block-end: var(--ni-8);
+          font-size: min(clamp(var(--ni-56), 10cqi, var(--ni-120)), 13vh);
+        }
+      }
+
+      .yir-community-board .yir-community-prime {
+        grid-area: prime;
+      }
+
+      .yir-community-board .yir-community-tops {
+        grid-area: tops;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--ni-48);
+      }
+
+      .yir-community-board .yir-community-rail {
+        grid-auto-flow: column;
+        grid-template-columns: none;
+        grid-auto-columns: minmax(0, 1fr);
+        gap: var(--ni-16);
+        overflow: visible;
+      }
+    }
+  }
 
   .yir-community-rank-line {
     margin: 0;
