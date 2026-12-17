@@ -26,6 +26,7 @@
   import { toYirShareSheet } from "./share/toYirShareSheet";
   import { warmShareImageFiles } from "./share/warmShareImageFiles";
   import YirShareDrawer from "./share/YirShareDrawer.svelte";
+  import YirScenePager from "./pager/YirScenePager.svelte";
   import { setYirVoice } from "./voice/setYirVoice";
 
   const {
@@ -229,6 +230,8 @@
           onopen={trackReelOpen}
           onclose={closeReel}
         />
+      {:else}
+        <YirScenePager />
       {/if}
     </YirPersonaTheme>
   {:else if $preparing && !isYearSoFarShown}
