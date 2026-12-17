@@ -4,14 +4,38 @@
   import type { PersonaCardProps } from "./PersonaCardProps";
   const { card, live }: PersonaCardProps = $props();
   const fill = $derived(`${Math.round(((card.rating ?? 7) / 10) * 100)}%`);
+
+  const STAR_SIZE = 24;
+  const STAR_GAP = 2;
+  const STAR_COUNT = 5;
+
+  const starPoints = (index: number) => {
+    const center = index * (STAR_SIZE + STAR_GAP) + STAR_SIZE / 2;
+    return Array.from({ length: 10 }, (_, point) => {
+      const radius = point % 2 === 0 ? STAR_SIZE / 2 : STAR_SIZE / 5;
+      const angle = (point * Math.PI) / 5 - Math.PI / 2;
+      return `${(center + radius * Math.cos(angle)).toFixed(2)},${(STAR_SIZE / 2 + radius * Math.sin(angle)).toFixed(2)}`;
+    }).join(" ");
+  };
+
+  const stars = Array.from({ length: STAR_COUNT }, (_, index) => starPoints(index));
+  const viewBox = `0 0 ${STAR_COUNT * (STAR_SIZE + STAR_GAP) - STAR_GAP} ${STAR_SIZE}`;
 </script>
+
+{#snippet starRow(color: string)}
+  <svg {viewBox}>
+    {#each stars as points, index (index)}
+      <polygon {points} fill={color} />
+    {/each}
+  </svg>
+{/snippet}
 
 <div class="root" class:is-live={live}>
   <div class="mast" aria-hidden="true">The Trakt Review</div>
   <div class="date" aria-hidden="true"><span>YEAR-END EDITION</span><span>No. {card.number}</span><span>2026</span></div>
   <div class="kick" aria-hidden="true">VERDICT</div>
   <div class="name">{card.name}</div>
-  <div class="stars" style="--fill: {fill}" aria-hidden="true">★★★★★<span>★★★★★</span></div>
+  <div class="stars" style="--fill: {fill}" aria-hidden="true">{@render starRow("#d8cfbb")}<span>{@render starRow("#b3261e")}</span></div>
   <div class="quote">“{card.tagline}”</div>
   <div class="stamp" aria-hidden="true">FILED</div>
   <div class="cols">
@@ -71,16 +95,15 @@
   .stars {
     position: relative;
     align-self: flex-start;
-    font-size: 8.5cqw;
-    letter-spacing: 0.6cqw;
-    line-height: 1;
     margin-top: 3cqw;
-    color: #d8cfbb;
+  }
+  .stars svg {
+    display: block;
+    width: 40cqw;
   }
   .stars span {
     position: absolute;
     inset: 0;
-    color: #b3261e;
     clip-path: inset(0 calc(100% - var(--fill)) 0 0);
   }
   .quote {
