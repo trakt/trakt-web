@@ -13854,6 +13854,10 @@
       "default": "Activity",
       "description": "Kicker of the 2026 Year in Review scene that shows how many ratings, comments and lists the user made."
     },
+    "yir_2026_activity_recent": {
+      "default": "Most recent",
+      "description": "Small label above the posters of the titles the user rated most recently, under the ratings count in the 2026 Year in Review activity scene."
+    },
     "yir_2026_activity_title": {
       "default": "Beyond watching",
       "description": "Title of the 2026 Year in Review scene that shows how many ratings, comments and lists the user made."

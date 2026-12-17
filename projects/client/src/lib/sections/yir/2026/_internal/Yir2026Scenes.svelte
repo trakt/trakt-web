@@ -69,7 +69,13 @@
   {:else if scene.kind === "hot-takes"}
     <YirHotTakesScene id={scene.id} {index} takes={scene.takes} />
   {:else if scene.kind === "activity"}
-    <YirActivityScene id={scene.id} {index} activity={scene.activity} />
+    <YirActivityScene
+      id={scene.id}
+      {index}
+      activity={scene.activity}
+      {slug}
+      {year}
+    />
   {:else if scene.kind === "credits"}
     <YirCreditsScene id={scene.id} {index} {slug} {year} />
   {:else if scene.kind === "community"}
