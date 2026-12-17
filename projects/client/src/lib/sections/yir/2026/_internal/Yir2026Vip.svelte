@@ -215,6 +215,31 @@
     height: 100%;
   }
 
+  :global(:root[data-yir-transition] .trakt-mobile-navbar) {
+    view-transition-name: yir-mobile-navbar;
+  }
+
+  :global(
+    :root[data-yir-transition]::view-transition-group(yir-mobile-navbar)
+  ) {
+    z-index: 2;
+  }
+
+  :global(:root[data-yir-transition]::view-transition-old(yir-mobile-navbar)) {
+    display: none;
+  }
+
+  :global(:root[data-yir-transition]::view-transition-new(yir-mobile-navbar)) {
+    animation: yir-navbar-in calc(var(--yir-beat) * 8)
+      cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--yir-beat) * 1.2) both;
+  }
+
+  @keyframes -global-yir-navbar-in {
+    from {
+      opacity: 0;
+    }
+  }
+
   @keyframes -global-yir-reel-out {
     to {
       opacity: 0;
