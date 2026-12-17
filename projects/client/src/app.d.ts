@@ -203,6 +203,7 @@ declare global {
       preservedFilters?: Record<string, string>;
       isPlayingGame?: boolean;
       drawerTraps?: string[];
+      yirScenes?: Record<string, number | null>;
     }
     // interface Platform {}
     interface Platform {

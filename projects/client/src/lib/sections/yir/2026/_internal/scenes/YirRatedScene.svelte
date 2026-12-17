@@ -1,10 +1,12 @@
 <script lang="ts">
+  import { untrack } from "svelte";
   import Link from "$lib/components/link/Link.svelte";
   import * as m from "$lib/features/i18n/messages";
   import CrossOriginImage from "$lib/features/image/components/CrossOriginImage.svelte";
   import type { YirTopRatedItem } from "$lib/requests/models/YirDetail";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import YirScene from "./YirScene.svelte";
+  import { yirSceneMemory } from "./yirSceneMemory";
   import StarIcon from "$lib/components/icons/StarIcon.svelte";
   import { getLocale } from "$lib/features/i18n";
   import { toUserRating } from "$lib/utils/formatting/number/toUserRating";
@@ -24,7 +26,13 @@
     items: ReadonlyArray<YirTopRatedItem>;
   } = $props();
 
-  let activeIndex = $state(0);
+  const memoryKey = untrack(() => `rated-${type}`);
+  let activeIndex = $state(yirSceneMemory.read(memoryKey) ?? 0);
+  const activate = (position: number) => {
+    if (position === activeIndex) return;
+    activeIndex = position;
+    yirSceneMemory.write(memoryKey, position);
+  };
   const active = $derived(items.at(activeIndex) ?? items.at(0));
   const ranked = $derived(items.slice(0, 10));
   const lead = $derived(ranked.at(0));
@@ -65,9 +73,9 @@
             data-reveal
             style:--d="calc(var(--yir-beat) * {position} * 0.5)"
             onpointerenter={(event) => {
-              if (event.pointerType === "mouse") activeIndex = position;
+              if (event.pointerType === "mouse") activate(position);
             }}
-            onfocusin={() => (activeIndex = position)}
+            onfocusin={() => activate(position)}
           >
             <span class="yir-rated-rank">{String(position + 1).padStart(2, "0")}</span>
             <Link
