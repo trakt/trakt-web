@@ -8,8 +8,9 @@
   import { useShareSheet } from "$lib/features/social-hub/useShareSheet";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import YirScene from "../scenes/YirScene.svelte";
-  import { canShareImageFile } from "./canShareImageFile";
-  import { shareImageFile } from "./shareImageFile";
+  import { canShareImageFile } from "$lib/features/share/canShareImageFile";
+  import { shareImageFile } from "$lib/features/share/shareImageFile";
+  import { toYirShareSheet } from "./toYirShareSheet";
   import type { YirShareOwner } from "./YirShareOwner";
   import YirShareTile from "./YirShareTile.svelte";
 
@@ -33,11 +34,14 @@
     }),
   );
 
-  const title = $derived(
-    m.yir_2026_share_text_named({ name: owner.name, year: String(year) }),
-  );
-  const pageUrl = $derived(
-    `${page.url.origin}${UrlBuilder.users(owner.slug).yearToDate(year)}`,
+  const sheet = $derived(
+    toYirShareSheet({
+      slug: owner.slug,
+      name: owner.name,
+      year,
+      origin: page.url.origin,
+      hasImages: true,
+    }),
   );
   const alt = $derived(
     m.page_title_user_year_in_review({ name: owner.name, year: String(year) }),
@@ -54,7 +58,7 @@
   );
 
   const shareImage = (image: File) =>
-    shareImageFile({ file: image, title })
+    shareImageFile({ file: image, title: sheet.title })
       .then((isShared) => isShared && trackShare())
       .catch(() =>
         notify({ message: m.yir_2026_share_failed(), variant: "error" }),
@@ -62,7 +66,7 @@
 
   const share = () => {
     if (!owner.isPrivate) {
-      openShareSheet({ title, url: pageUrl, image: imageUrl, source: SOURCE });
+      openShareSheet(sheet);
       return;
     }
 

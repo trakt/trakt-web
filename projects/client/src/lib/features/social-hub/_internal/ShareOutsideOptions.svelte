@@ -11,11 +11,13 @@
   import { useActionToast } from "$lib/features/action-toast/useActionToast";
   import * as m from "$lib/features/i18n/messages.ts";
   import type { ShareSheetProps } from "../models/ShareSheetProps";
+  import ShareImageRows from "./ShareImageRows.svelte";
 
   const {
     title,
     url,
     image,
+    images,
     source,
     onClose,
     hasHeading = true,
@@ -90,6 +92,10 @@
           <ShareIconExperiment />
         {/snippet}
       </DropdownItem>
+    {/if}
+
+    {#if images?.length}
+      <ShareImageRows {title} {url} {images} {source} {onClose} />
     {/if}
   </DropdownGroup>
 </section>
