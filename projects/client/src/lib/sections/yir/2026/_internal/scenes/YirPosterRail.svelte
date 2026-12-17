@@ -105,12 +105,8 @@
 
   .rail-poster .rail-rank {
     position: absolute;
-    inset-block-end: 0;
-    inset-inline-start: 0;
-    display: grid;
-    place-items: center;
-    min-inline-size: 1.4em;
-    padding: 0.2em 0.3em 0.14em;
+    inset-inline-start: calc(-1 * var(--ni-8));
+    bottom: calc(-1 * var(--ni-8));
     font-family: var(--yir-font-display);
     font-size: clamp(var(--ni-56), 28cqi, var(--ni-80));
     line-height: 0.8;
@@ -118,13 +114,9 @@
     -webkit-text-stroke: var(--ni-8) var(--color-yir-rank-stroke);
     paint-order: stroke fill;
     font-variant-numeric: tabular-nums;
-    background: var(--color-yir-badge-background);
-    border-start-end-radius: var(--border-radius-s);
-    border-end-start-radius: inherit;
-  }
-
-  :global(.trakt-link) .rail-rank {
-    color: var(--color-yir-badge-foreground);
+    transition:
+      scale calc(var(--yir-beat) * 14) var(--yir-ease),
+      color calc(var(--yir-beat) * 3) ease;
   }
 
   .rail-title {
