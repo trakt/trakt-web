@@ -304,6 +304,25 @@
   }
 
   .yir-persona-contenders {
+    --contenders-duration: calc(var(--yir-beat) * 3);
+
+    interpolate-size: allow-keywords;
+
+    &::details-content {
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        block-size var(--contenders-duration) cubic-bezier(0.2, 0.8, 0.2, 1),
+        opacity var(--contenders-duration) ease-out,
+        content-visibility var(--contenders-duration) allow-discrete;
+    }
+
+    &[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+
     summary {
       display: block;
       cursor: pointer;
