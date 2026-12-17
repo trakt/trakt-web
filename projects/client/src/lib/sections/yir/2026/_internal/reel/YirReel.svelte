@@ -692,6 +692,12 @@
   }
 
   .trakt-yir-reel {
+    --yir-reel-bars-top: calc(env(safe-area-inset-top, 0px) + var(--ni-8));
+    --yir-reel-bars-height: var(--ni-4);
+    --yir-reel-safe-top: calc(
+      var(--yir-reel-bars-top) + var(--yir-reel-bars-height) + var(--ni-24)
+    );
+
     position: fixed;
     inset: 0;
     width: 100%;
@@ -715,10 +721,10 @@
   .yir-reel-progress {
     position: absolute;
     inset-inline: var(--ni-12);
-    top: calc(env(safe-area-inset-top, 0px) + var(--ni-8));
+    top: var(--yir-reel-bars-top);
     display: flex;
     gap: var(--ni-4);
-    height: var(--ni-4);
+    height: var(--yir-reel-bars-height);
     z-index: var(--layer-raised);
     pointer-events: none;
 
@@ -865,11 +871,12 @@
     height: 100dvh;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: safe center;
     align-items: center;
     text-align: center;
     gap: var(--ni-12);
-    padding: var(--ni-64) var(--ni-24);
+    padding: max(var(--ni-64), var(--yir-reel-safe-top)) var(--ni-24)
+      var(--ni-64);
     overflow: hidden;
     opacity: clamp(0.15, 0.15 + var(--p) * 2, 1);
 
@@ -890,7 +897,7 @@
     }
 
     @include short-stage {
-      padding-block: var(--ni-48) var(--ni-16);
+      padding-block: max(var(--ni-48), var(--yir-reel-safe-top)) var(--ni-16);
       gap: var(--ni-6);
     }
   }
@@ -1008,6 +1015,7 @@
     box-sizing: border-box;
     height: auto;
     min-height: 100dvh;
+    padding-top: max(var(--ni-64), var(--yir-reel-safe-top));
     padding-bottom: calc(var(--ni-160) + env(safe-area-inset-bottom, 0px));
   }
 
