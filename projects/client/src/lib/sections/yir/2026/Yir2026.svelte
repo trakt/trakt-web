@@ -48,7 +48,7 @@
 
   const shareOwner = $derived.by((): YirShareOwner | undefined => {
     if (!isOwner || !profile?.slug) return undefined;
-    return { slug: profile.slug, isPrivate: profile.private, slurm };
+    return { slug: profile.slug, name, isPrivate: profile.private, slurm };
   });
 
   const { user } = useUser();

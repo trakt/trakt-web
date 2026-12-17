@@ -3534,6 +3534,18 @@
       "default": "Twelve watcher types. One of them is you.",
       "description": "Tagline under the year in review splash title, teasing the twelve personas a user can be assigned."
     },
+    "page_title_user_year_in_review": {
+      "default": "{name}'s {year} in review",
+      "description": "Browser and link preview title of someone's Year in Review page, with their first name or username.",
+      "variables": {
+        "name": {
+          "type": "string"
+        },
+        "year": {
+          "type": "string"
+        }
+      }
+    },
     "page_title_year_in_review": {
       "default": "{year} in review",
       "description": "Title for the year in review page.",
@@ -13958,32 +13970,20 @@
       "default": "Take your year with you",
       "description": "Title of the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link."
     },
-    "yir_2026_share_lead": {
-      "default": "Your {year} watcher card, ready for your story, your feed or a link.",
-      "description": "Intro text of the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link.",
+    "yir_2026_share_lead_link": {
+      "default": "Send your link and your {year} watcher card shows up with it.",
+      "description": "Lead of the share scene at the end of the 2026 Year in Review, where the owner shares the link to their page.",
       "variables": {
         "year": {
           "type": "string"
         }
       }
     },
-    "yir_2026_share_format_story": {
-      "default": "Story",
-      "description": "Label of the tall share card made for stories, in the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link."
-    },
-    "yir_2026_share_format_feed": {
-      "default": "Post",
-      "description": "Label of the square share card made for feed posts, in the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link."
-    },
-    "yir_2026_share_format_link": {
-      "default": "Link",
-      "description": "Label of the wide card that previews how the shared link looks, in the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link."
-    },
-    "yir_2026_share_card_alt": {
-      "default": "{format} watcher card from your {year} Year in Review",
-      "description": "Alt text of a share card image, in the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link. format is the card label, e.g. Story.",
+    "yir_2026_share_text_named": {
+      "default": "{name}'s {year} on Trakt",
+      "description": "Message sent along with the link when someone shares their own 2026 Year in Review. It names the sharer (first name or username), because the person receiving it reads it.",
       "variables": {
-        "format": {
+        "name": {
           "type": "string"
         },
         "year": {
@@ -13991,47 +13991,13 @@
         }
       }
     },
-    "yir_2026_share_text": {
-      "default": "My {year} on Trakt",
-      "description": "Title passed to the system share sheet when sharing a card, in the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link.",
-      "variables": {
-        "year": {
-          "type": "string"
-        }
-      }
-    },
-    "yir_2026_share_download": {
-      "default": "Download",
-      "description": "Button that saves a share card image to the device, in the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link."
-    },
-    "yir_2026_share_link_row": {
-      "default": "Or share your link",
-      "description": "Text next to the share link and copy link buttons below the share cards on phones, in the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link."
-    },
     "yir_2026_share_failed": {
       "default": "Couldn't share. Try downloading it instead.",
       "description": "Error toast when sharing a share card image fails, in the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link."
     },
-    "yir_2026_share_open_image": {
-      "default": "Open image",
-      "description": "Button that opens a share card image on its own so it can be saved or shared from there, shown inside the mobile apps in the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link."
-    },
     "yir_2026_share_load_failed": {
       "default": "This card didn't load",
       "description": "Shown in place of a share card image that failed to load, next to a retry button, in the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link."
-    },
-    "yir_2026_share_carousel_label": {
-      "default": "Share cards",
-      "description": "Accessible label of the swipeable list of share cards, in the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link."
-    },
-    "yir_2026_share_go_to": {
-      "default": "Show the {format} card",
-      "description": "Accessible label of a dot that scrolls to one share card in the swipeable list, in the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link.",
-      "variables": {
-        "format": {
-          "type": "string"
-        }
-      }
     },
     "yir_2026_persona_preparing": {
       "default": "Rewinding your year",
