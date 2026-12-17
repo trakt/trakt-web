@@ -112,8 +112,11 @@
     min-inline-size: 1.4em;
     padding: 0.2em 0.3em 0.14em;
     font-family: var(--yir-font-display);
-    font-size: clamp(var(--ni-20), 16cqi, var(--ni-32));
-    line-height: 1;
+    font-size: clamp(var(--ni-56), 28cqi, var(--ni-80));
+    line-height: 0.8;
+    color: var(--color-yir-rank-fill);
+    -webkit-text-stroke: var(--ni-8) var(--color-yir-rank-stroke);
+    paint-order: stroke fill;
     font-variant-numeric: tabular-nums;
     background: var(--color-yir-badge-background);
     border-start-end-radius: var(--border-radius-s);
@@ -134,6 +137,12 @@
   @include for-mouse {
     .rail-list li:hover .rail-poster {
       transform: translateY(calc(-1 * var(--ni-6)));
+    }
+  }
+
+  @media (hover: hover) {
+    .rail-list li:hover .rail-poster .rail-rank {
+      color: var(--color-yir-accent);
     }
   }
 </style>
