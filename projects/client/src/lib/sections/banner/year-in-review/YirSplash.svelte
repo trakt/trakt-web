@@ -1,6 +1,8 @@
 <script lang="ts">
   import Button from "$lib/components/buttons/Button.svelte";
   import CircularLogo from "$lib/components/icons/CircularLogo.svelte";
+  import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
+  import { useTrack } from "$lib/features/analytics/useTrack.ts";
   import { useUser } from "$lib/features/auth/stores/useUser";
   import * as m from "$lib/features/i18n/messages.ts";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
@@ -8,11 +10,19 @@
   import { fade } from "svelte/transition";
   import { time } from "$lib/utils/timing/time.ts";
   import DismissButton from "../_internal/DismissButton.svelte";
+  import { YIR_LINK_TARGET } from "./_internal/YIR_LINK_TARGET.ts";
   import YirPosterRibbons from "./_internal/YirPosterRibbons.svelte";
 
   const { year, onDismiss }: { year: number; onDismiss: () => void } = $props();
 
   const { user } = useUser();
+  const { track } = useTrack(AnalyticsEvent.Link);
+
+  const href = $derived(UrlBuilder.users($user.slug).yearToDate(year));
+  const onContinue = () => {
+    track({ target: YIR_LINK_TARGET, source: "yir-splash" });
+    onDismiss();
+  };
   const title = $derived(m.header_year_in_review_splash({ year: `${year}` }));
 
   let dialog: HTMLDialogElement | undefined = $state();
@@ -56,10 +66,10 @@
       </div>
 
       <Button
-        href={UrlBuilder.users($user.slug).yearToDate(year)}
+        {href}
         label={m.button_text_continue()}
         color="purple"
-        onclick={onDismiss}
+        onclick={onContinue}
       >
         {m.button_text_continue()}
       </Button>

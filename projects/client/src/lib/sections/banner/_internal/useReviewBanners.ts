@@ -22,7 +22,6 @@ export function useReviewBanners(date: Date) {
     map(([record, isOpen]) =>
       toYirMoment({
         record,
-        now: Date.now(),
         isInWindow: isOpen && isBeforeWindowEnd,
       }),
     ),

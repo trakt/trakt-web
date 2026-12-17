@@ -1,28 +1,18 @@
-import { time } from '$lib/utils/timing/time.ts';
 import type { YirBannerRecord } from './YirBannerRecord.ts';
 
-export const YIR_ENTRY_DELAY = time.hours(48);
-
-export type YirMoment = 'splash' | 'entry' | null;
+export type YirMoment = 'splash' | 'entry' | 'compact' | null;
 
 type ToYirMomentProps = {
   record: YirBannerRecord | undefined;
-  now: number;
   isInWindow: boolean;
-  entryDelay?: number;
 };
 
 export function toYirMoment({
   record,
-  now,
   isInWindow,
-  entryDelay = YIR_ENTRY_DELAY,
 }: ToYirMomentProps): YirMoment {
   if (!isInWindow) return null;
+  if (record?.splashSeenAt == null) return 'splash';
 
-  const splashSeenAt = record?.splashSeenAt;
-  if (splashSeenAt == null) return 'splash';
-  if (record?.bannerDismissedAt != null) return null;
-
-  return now - splashSeenAt >= entryDelay ? 'entry' : null;
+  return record.bannerDismissedAt == null ? 'entry' : 'compact';
 }

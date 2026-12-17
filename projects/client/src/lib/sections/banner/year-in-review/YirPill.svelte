@@ -9,30 +9,23 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import { DpadNavigationType } from "$lib/features/navigation/models/DpadNavigationType.ts";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
+  import { YIR_LINK_TARGET } from "./_internal/YIR_LINK_TARGET.ts";
   import YirPosterRibbons from "./_internal/YirPosterRibbons.svelte";
 
-  const { year, onDismiss }: { year: number; onDismiss: () => void } = $props();
+  const { year }: { year: number } = $props();
 
   const { user } = useUser();
   const { track } = useTrack(AnalyticsEvent.Link);
 
   const href = $derived(UrlBuilder.users($user.slug).yearToDate(year));
-  const trackOpen = (source: string) => () => track({ target: href, source });
+  const trackOpen = (source: string) => () =>
+    track({ target: YIR_LINK_TARGET, source });
 </script>
 
 {#snippet tooltip()}
   <div class="pill-tooltip">
     <p class="small">{m.text_year_in_review_splash_tagline()}</p>
     <div class="pill-tooltip-actions">
-      <Button
-        size="small"
-        style="ghost"
-        color="default"
-        label={m.button_text_hide()}
-        onclick={onDismiss}
-      >
-        {m.button_text_hide()}
-      </Button>
       <Button
         {href}
         size="small"

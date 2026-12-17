@@ -247,7 +247,7 @@ type ReviewViewType = {
 };
 
 type ReviewReelType = {
-  trigger: 'replay' | 'link';
+  trigger: 'replay' | 'link' | 'auto';
   owner: 'me' | 'other';
 };
 
