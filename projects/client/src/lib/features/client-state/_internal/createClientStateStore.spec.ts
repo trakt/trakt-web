@@ -221,6 +221,32 @@ describe('createClientStateStore', () => {
     expect(values).to.deep.equal([{ yir: '2026' }]);
   });
 
+  it('should resolve only once the server value arrived', () => {
+    localStorage.clear();
+    const remote$ = new BehaviorSubject<ClientState | Nil>(undefined);
+    const store = createClientStateStore({
+      definition,
+      userId: new BehaviorSubject(42),
+      remote: remote$,
+      save: vi.fn(() => Promise.resolve(true)),
+      storage: localStorage,
+    });
+    const resolved: Array<boolean> = [];
+    store.isResolved.subscribe((isResolved) => resolved.push(isResolved));
+
+    remote$.next({ test_state: { yir: '2026' } });
+
+    expect(resolved).to.deep.equal([false, true]);
+  });
+
+  it('should resolve on the local value when there is no server value', () => {
+    const { store } = setup({ userId: 0, remote: null });
+    const resolved: Array<boolean> = [];
+    store.isResolved.subscribe((isResolved) => resolved.push(isResolved));
+
+    expect(resolved).to.deep.equal([true]);
+  });
+
   it('should never save for guests', () => {
     const { store, save } = setup({ userId: 0, remote: {} });
 
