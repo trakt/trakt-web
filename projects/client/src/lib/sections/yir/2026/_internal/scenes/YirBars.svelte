@@ -51,9 +51,6 @@
     >
       <div class="yir-bar-track" style:--v={bar.value / max}>
         <i style:--d="calc(var(--yir-beat) * {Math.min(index * 0.18, 9)})"></i>
-        {#if index === peak}
-          <b class="yir-bar-peak" aria-hidden="true"></b>
-        {/if}
         {#if hovered === index}
           <div class="yir-bar-tooltip" data-edge={tooltipEdge(index, bars.length)} aria-hidden="true">
             <YirTooltip main={bar.main} sub={bar.sub} />
@@ -160,49 +157,6 @@
     }
   }
 
-  .yir-bar-peak {
-    position: absolute;
-    inset-inline-start: 50%;
-    bottom: calc(var(--v) * 100% + var(--ni-6));
-    width: var(--ni-8);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--color-yir-accent);
-    translate: -50% 0;
-    transform: scale(0);
-    transition: transform calc(var(--yir-beat) * 5) cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--yir-beat) * 11);
-  }
-
-  .is-active .yir-bar-peak {
-    transform: scale(1);
-  }
-
-  .yir-bar-peak::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: var(--color-yir-accent);
-    opacity: 0;
-  }
-
-  .is-active .yir-bar-peak::after {
-    animation: peak-pulse 2.6s ease-out 1.6s infinite;
-  }
-
-  @keyframes peak-pulse {
-    0% {
-      opacity: 0.6;
-      transform: scale(1);
-    }
-    70%,
-    100% {
-      opacity: 0;
-      transform: scale(4);
-    }
-  }
-
-
   @media (hover: hover) {
     .trakt-yir-bars:hover .yir-bar:not(:hover) i {
       opacity: 0.45;
@@ -215,18 +169,6 @@
     .yir-bar:hover .yir-bar-label {
       visibility: visible;
       color: var(--color-yir-text-primary);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .yir-bar-peak {
-      transform: scale(1);
-      transition: none;
-      animation: none;
-    }
-
-    .is-active .yir-bar-peak::after {
-      animation: none;
     }
   }
 
