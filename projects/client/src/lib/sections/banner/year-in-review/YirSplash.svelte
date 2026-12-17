@@ -18,6 +18,12 @@
   const { user } = useUser();
   const { track } = useTrack(AnalyticsEvent.Link);
 
+  const { track: trackDismiss } = useTrack(AnalyticsEvent.BannerDismiss);
+  const dismiss = () => {
+    trackDismiss({ id: "yir-splash", value: String(year) });
+    onDismiss();
+  };
+
   const href = $derived(UrlBuilder.users($user.slug).yearToDate(year));
   const onContinue = () => {
     track({ target: YIR_LINK_TARGET, source: "yir-splash" });
@@ -42,14 +48,14 @@
   transition:fade={{ duration: time.seconds(0.35) }}
   oncancel={(event) => {
     event.preventDefault();
-    onDismiss();
+    dismiss();
   }}
 >
   <div class="yir-splash-card">
     <header class="yir-splash-header">
       <CircularLogo />
       <div class="yir-splash-close">
-        <DismissButton {onDismiss} />
+        <DismissButton onDismiss={dismiss} />
       </div>
     </header>
 

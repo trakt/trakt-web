@@ -18,6 +18,12 @@
   const { user } = useUser();
   const { track } = useTrack(AnalyticsEvent.Link);
 
+  const { track: trackDismiss } = useTrack(AnalyticsEvent.BannerDismiss);
+  const dismiss = () => {
+    trackDismiss({ id: "yir-banner", value: String(year) });
+    onDismiss();
+  };
+
   const href = $derived(UrlBuilder.users($user.slug).yearToDate(year));
   const onclick = () =>
     track({ target: YIR_LINK_TARGET, source: "yir-banner" });
@@ -52,7 +58,7 @@
   </Link>
   {#if !isCompact}
     <div class="strip-close">
-      <DismissButton {onDismiss} />
+      <DismissButton onDismiss={dismiss} />
     </div>
   {/if}
 </div>
