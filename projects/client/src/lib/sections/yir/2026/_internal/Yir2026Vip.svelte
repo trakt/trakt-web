@@ -8,6 +8,7 @@
   import NavbarStateSetter from "$lib/sections/navbar/NavbarStateSetter.svelte";
   import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
+  import { runViewTransition } from "$lib/utils/transitions/runViewTransition.ts";
   import { onMount, tick } from "svelte";
   import ReviewPageShell from "../../_internal/ReviewPageShell.svelte";
   import YirHeader from "../../_internal/YirHeader.svelte";
@@ -112,15 +113,17 @@
     isMorphing = true;
     root.dataset.yirTransition = "";
     root.style.setProperty("--yir-beat", `${yirBeats(1)}ms`);
-    const transition = document.startViewTransition(async () => {
-      arrivals += 1;
-      await leaveReel();
-      await tick();
-    });
-    transition.finished.finally(() => {
-      isMorphing = false;
-      delete root.dataset.yirTransition;
-      root.style.removeProperty("--yir-beat");
+    runViewTransition({
+      update: async () => {
+        arrivals += 1;
+        await leaveReel();
+        await tick();
+      },
+      onFinish: () => {
+        isMorphing = false;
+        delete root.dataset.yirTransition;
+        root.style.removeProperty("--yir-beat");
+      },
     });
   };
 </script>
