@@ -13146,16 +13146,16 @@
       "description": "Plain explanation of what the \"Opening Act\" persona is based on in the 2026 Year in Review, shown under the persona name. Factual, no jokes."
     },
     "yir_2026_persona_contenders_summary": {
-      "default": "Also topped a month: {personas}",
-      "description": "Collapsed toggle under the 2026 Year in Review persona standings. {personas} is a localized list of other persona names that won at least one month, e.g. \"Day-One Devotee and The Cinephile\". Opens a list explaining each of them."
+      "default": "Also on top for a month: {personas}",
+      "description": "Collapsed toggle under the 2026 Year in Review persona standings. {personas} is a localized list of the other persona names that were on top for at least one month, e.g. \"Day-One Devotee and The Cinephile\". Opens a list explaining each of them."
     },
     "yir_2026_persona_contenders_more_one": {
       "default": "{count} more",
-      "description": "Last item in the list of other persona names in the 2026 Year in Review \"Also topped a month\" line, used when there are more than shown, e.g. \"Day-One Devotee, The Cinephile and {count} more\". {count} is the number of personas not named. Singular form."
+      "description": "Last item in the list of other persona names in the 2026 Year in Review \"Also on top for a month\" line, used when there are more than shown, e.g. \"Day-One Devotee, The Cinephile and {count} more\". {count} is the number of personas not named. Singular form."
     },
     "yir_2026_persona_contenders_more_other": {
       "default": "{count} more",
-      "description": "Last item in the list of other persona names in the 2026 Year in Review \"Also topped a month\" line, used when there are more than shown, e.g. \"Day-One Devotee, The Cinephile and {count} more\". {count} is the number of personas not named. Plural form."
+      "description": "Last item in the list of other persona names in the 2026 Year in Review \"Also on top for a month\" line, used when there are more than shown, e.g. \"Day-One Devotee, The Cinephile and {count} more\". {count} is the number of personas not named. Plural form."
     },
     "yir_2026_highlight_anime_episodes": {
       "default": "anime episodes",
@@ -13603,8 +13603,8 @@
       "description": "Label in the 2026 Year in Review persona scene for a persona the user scored clearly lower on than their own persona."
     },
     "yir_2026_persona_months_won_one": {
-      "default": "Won {count} month",
-      "description": "Number of months (singular) in which a persona was the top persona of the user, in the 2026 Year in Review persona scene.",
+      "default": "<b>{count}</b> month on top",
+      "description": "Number of months (singular) in which a persona was the top persona of the user, in the 2026 Year in Review persona scene, e.g. \"1 month on top\". Keep the <b></b> tags around the number: it is shown in bold.",
       "variables": {
         "count": {
           "type": "number"
@@ -13612,8 +13612,8 @@
       }
     },
     "yir_2026_persona_months_won_other": {
-      "default": "Won {count} months",
-      "description": "Number of months (plural) in which a persona was the top persona of the user, in the 2026 Year in Review persona scene.",
+      "default": "<b>{count}</b> months on top",
+      "description": "Number of months (plural) in which a persona was the top persona of the user, in the 2026 Year in Review persona scene, e.g. \"4 months on top\". Keep the <b></b> tags around the number: it is shown in bold.",
       "variables": {
         "count": {
           "type": "number"
