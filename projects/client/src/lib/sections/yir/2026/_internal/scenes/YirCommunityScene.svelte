@@ -462,15 +462,16 @@
     }
   }
 
-  .yir-community-rank {
+  .yir-community-poster .yir-community-rank {
     position: absolute;
     inset-inline-start: calc(-1 * var(--ni-8));
     bottom: calc(-1 * var(--ni-8));
     font-family: var(--yir-font-display);
     font-size: clamp(var(--ni-56), 28cqi, var(--ni-80));
     line-height: 0.8;
-    color: transparent;
-    -webkit-text-stroke: var(--ni-2) var(--color-yir-accent);
+    color: var(--color-yir-rank-fill);
+    -webkit-text-stroke: var(--ni-8) var(--color-yir-rank-stroke);
+    paint-order: stroke fill;
     font-variant-numeric: tabular-nums;
   }
 
