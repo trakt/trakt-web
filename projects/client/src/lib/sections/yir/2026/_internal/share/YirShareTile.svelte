@@ -2,8 +2,8 @@
   import Skeleton from "$lib/components/skeleton/Skeleton.svelte";
   import * as m from "$lib/features/i18n/messages";
   import { whenInViewport } from "$lib/utils/actions/whenInViewport";
-  import { loadShareImageFileOnce } from "./loadShareImageFileOnce";
-  import { readFileAsDataUrl } from "./readFileAsDataUrl";
+  import { loadShareImageFileOnce } from "$lib/features/share/loadShareImageFileOnce";
+  import { readFileAsDataUrl } from "$lib/features/share/readFileAsDataUrl";
   import type { YirShareTileProps } from "./YirShareTileProps";
 
   const {

@@ -18751,6 +18751,18 @@
       "default": "Couldn't send. Try again.",
       "description": "Message when sending a title to friends failed."
     },
+    "button_text_share_image": {
+      "default": "Share image…",
+      "description": "Row in the share menu that opens the device's share sheet with a ready-made image, for example to post on social media."
+    },
+    "button_text_save_image": {
+      "default": "Save image",
+      "description": "Row in the share menu that downloads a ready-made image, shown where the device cannot share image files."
+    },
+    "text_share_image_failed": {
+      "default": "Couldn't share that image. Try again.",
+      "description": "Toast shown when sharing a ready-made image from the share menu fails."
+    },
     "header_share_sheet_share": {
       "default": "Share",
       "description": "Heading above the ways to share a title outside the app (copy link, share, email) in the share menu."
