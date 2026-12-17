@@ -287,6 +287,11 @@
   }
 
   @include for-mouse {
+    .trakt-yir-scene :global([data-hover-line]) {
+      inline-size: fit-content;
+      max-inline-size: 100%;
+    }
+
     .trakt-yir-scene :global(.trakt-link:hover [data-hover-line]),
     .trakt-yir-scene :global(.trakt-link:hover[data-hover-line]),
     .trakt-yir-scene :global(.trakt-link:focus-visible [data-hover-line]) {
