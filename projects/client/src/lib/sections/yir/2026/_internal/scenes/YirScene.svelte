@@ -114,6 +114,7 @@
     line-height: 0.95;
     max-width: 16ch;
     overflow-wrap: break-word;
+    text-wrap: balance;
   }
 
   .yir-scene-lead {
