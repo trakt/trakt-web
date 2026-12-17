@@ -1,6 +1,7 @@
 import type { Snippet } from 'svelte';
 
 export type YirPosterRailProps = {
+  id: string;
   items: ReadonlyArray<{
     key: string;
     href: string;

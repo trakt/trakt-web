@@ -213,7 +213,9 @@
           <h3 class="yir-community-label">{top.title}</h3>
           <div class="yir-community-rail-wrap">
             <ol
+              id="{id}-{top.key}-rail"
               class="yir-community-rail"
+              data-scroll-rail
               use:trackRailProgress={(value) => (progress[top.key] = value)}
             >
               {#each top.items as item, position (item.entry.key)}

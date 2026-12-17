@@ -64,6 +64,7 @@
 
   {#if rest.length > 0}
     <YirPosterRail
+      id="{id}-rail"
       items={rest.map((item) => ({
         key: item.entry.key,
         href: url(item),
