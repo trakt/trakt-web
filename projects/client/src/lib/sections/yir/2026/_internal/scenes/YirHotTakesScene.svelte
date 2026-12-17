@@ -96,11 +96,11 @@
               <span class="yir-take-track"><i></i></span>
               <span class="yir-take-value is-trakt">
                 {m.yir_2026_hot_takes_trakt()}
-                <b><StarIcon fill="full" />{stars(take.trakt)}</b>
+                <b>{stars(take.trakt)}<StarIcon fill="full" /></b>
               </span>
               <span class="yir-take-value is-you">
                 {voice.isMe ? m.yir_2026_hot_takes_you() : voice.name}
-                <b><StarIcon fill="full" />{stars(take.yours)}</b>
+                <b>{stars(take.yours)}<StarIcon fill="full" /></b>
               </span>
             </div>
           </div>
