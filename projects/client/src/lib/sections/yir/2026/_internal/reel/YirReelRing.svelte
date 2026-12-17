@@ -9,18 +9,28 @@
 
   const RING = 2 * Math.PI * 44;
   const STREAK_GOAL = 210;
+
+  const share = $derived(Math.min(1, days / STREAK_GOAL));
 </script>
 
 <div class="yir-reel-ring">
   <svg viewBox="0 0 100 100" aria-hidden="true">
     <circle class="track" cx="50" cy="50" r="44" />
     <circle
+      class="goal"
+      cx="50"
+      cy="50"
+      r="44"
+      stroke-dasharray={RING}
+      stroke-dashoffset={RING * (1 - share)}
+    />
+    <circle
       class="arc"
       cx="50"
       cy="50"
       r="44"
       stroke-dasharray={RING}
-      stroke-dashoffset={RING * (1 - reach * Math.min(1, days / STREAK_GOAL))}
+      stroke-dashoffset={RING * (1 - reach * share)}
     />
   </svg>
   <span class="yir-reel-ring-count">{Math.round(days * reach)}</span>
@@ -48,6 +58,15 @@
 
     .track {
       stroke: var(--color-yir-separator);
+    }
+
+    .goal {
+      stroke: color-mix(
+        in srgb,
+        var(--color-yir-accent) 30%,
+        var(--color-yir-separator)
+      );
+      stroke-linecap: round;
     }
 
     .arc {
