@@ -27,10 +27,19 @@ describe('util: toPersonaStat', () => {
   it('should keep one decimal for decimal kinds', () => {
     expect(
       toPersonaStat({
-        highlight: { kind: 'avg-rating', value: 7.24 },
+        highlight: { kind: 'plays-per-day', value: 7.24 },
         totalMonths: null,
       }).value,
     ).toBe('7.2');
+  });
+
+  it('should show the average rating on the five star scale', () => {
+    expect(
+      toPersonaStat({
+        highlight: { kind: 'avg-rating', value: 6.3 },
+        totalMonths: null,
+      }).value,
+    ).toBe('3.2');
   });
 
   it('should group rewatches as a plain count', () => {
