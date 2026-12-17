@@ -3565,7 +3565,7 @@
   "yir_2026_reel_hours": "ώρες",
   "yir_2026_reel_jump_back": "Μετάβαση πίσω στο",
   "yir_2026_reel_month_by_month": "Μήνα με τον μήνα",
-  "yir_2026_reel_mostly": "Κυρίως {persona}",
+  "yir_2026_reel_mostly_label": "Κυρίως",
   "yir_2026_reel_name_watched": "{name} παρακολούθησε",
   "yir_2026_reel_number_one": "Ο νούμερο ένα σας",
   "yir_2026_reel_plays": "{count} προβολές",

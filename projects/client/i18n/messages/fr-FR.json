@@ -3565,7 +3565,7 @@
   "yir_2026_reel_hours": "heures",
   "yir_2026_reel_jump_back": "Revenir à",
   "yir_2026_reel_month_by_month": "Mois par mois",
-  "yir_2026_reel_mostly": "Principalement {persona}",
+  "yir_2026_reel_mostly_label": "Principalement",
   "yir_2026_reel_name_watched": "{name} a regardé",
   "yir_2026_reel_number_one": "Votre numéro un",
   "yir_2026_reel_plays": "{count} vues",

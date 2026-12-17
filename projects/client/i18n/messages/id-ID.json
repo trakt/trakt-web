@@ -3565,7 +3565,7 @@
   "yir_2026_reel_hours": "jam",
   "yir_2026_reel_jump_back": "Lompat kembali ke",
   "yir_2026_reel_month_by_month": "Bulan demi bulan",
-  "yir_2026_reel_mostly": "Sebagian besar {persona}",
+  "yir_2026_reel_mostly_label": "Sebagian besar",
   "yir_2026_reel_name_watched": "{name} menonton",
   "yir_2026_reel_number_one": "Nomor satu Anda",
   "yir_2026_reel_plays": "{count} putaran",

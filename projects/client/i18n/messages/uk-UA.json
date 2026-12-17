@@ -3565,7 +3565,7 @@
   "yir_2026_reel_hours": "години",
   "yir_2026_reel_jump_back": "Повернутися до",
   "yir_2026_reel_month_by_month": "Місяць за місяцем",
-  "yir_2026_reel_mostly": "Переважно {persona}",
+  "yir_2026_reel_mostly_label": "Здебільшого",
   "yir_2026_reel_name_watched": "{name} переглянув(-ла)",
   "yir_2026_reel_number_one": "Ваш номер один",
   "yir_2026_reel_plays": "{count} переглядів",

@@ -3565,7 +3565,7 @@
   "yir_2026_reel_hours": "hores",
   "yir_2026_reel_jump_back": "Torna a",
   "yir_2026_reel_month_by_month": "Mes a mes",
-  "yir_2026_reel_mostly": "Majoritàriament {persona}",
+  "yir_2026_reel_mostly_label": "Majoritàriament",
   "yir_2026_reel_name_watched": "{name} va veure",
   "yir_2026_reel_number_one": "El teu número u",
   "yir_2026_reel_plays": "{count} reproduccions",

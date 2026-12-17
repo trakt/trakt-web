@@ -3565,7 +3565,7 @@
   "yir_2026_reel_hours": "小时",
   "yir_2026_reel_jump_back": "跳回",
   "yir_2026_reel_month_by_month": "逐月回顾",
-  "yir_2026_reel_mostly": "主要是 {persona}",
+  "yir_2026_reel_mostly_label": "主要是",
   "yir_2026_reel_name_watched": "{name} 观看了",
   "yir_2026_reel_number_one": "您的榜首",
   "yir_2026_reel_plays": "{count} 次播放",

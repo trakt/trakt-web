@@ -3565,7 +3565,7 @@
   "yir_2026_reel_hours": "órák",
   "yir_2026_reel_jump_back": "Ugrás vissza ide",
   "yir_2026_reel_month_by_month": "Havi bontásban",
-  "yir_2026_reel_mostly": "Leginkább {persona}",
+  "yir_2026_reel_mostly_label": "Többnyire",
   "yir_2026_reel_name_watched": "{name} ennyit nézett:",
   "yir_2026_reel_number_one": "A te első számú kedvenced",
   "yir_2026_reel_plays": "{count} lejátszás",

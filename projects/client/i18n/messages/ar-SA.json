@@ -3565,7 +3565,7 @@
   "yir_2026_reel_hours": "ساعات",
   "yir_2026_reel_jump_back": "العودة إلى",
   "yir_2026_reel_month_by_month": "شهرًا بشهر",
-  "yir_2026_reel_mostly": "غالبًا {persona}",
+  "yir_2026_reel_mostly_label": "غالباً",
   "yir_2026_reel_name_watched": "{name} شاهد",
   "yir_2026_reel_number_one": "الأول الخاص بك",
   "yir_2026_reel_plays": "{count} يلعب",

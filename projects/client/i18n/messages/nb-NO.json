@@ -3565,7 +3565,7 @@
   "yir_2026_reel_hours": "timer",
   "yir_2026_reel_jump_back": "Hopp tilbake til",
   "yir_2026_reel_month_by_month": "Måned for måned",
-  "yir_2026_reel_mostly": "Stort sett {persona}",
+  "yir_2026_reel_mostly_label": "Stort sett",
   "yir_2026_reel_name_watched": "{name} så",
   "yir_2026_reel_number_one": "Din nummer én",
   "yir_2026_reel_plays": "{count} avspillinger",

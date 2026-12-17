@@ -3565,7 +3565,7 @@
   "yir_2026_reel_hours": "часове",
   "yir_2026_reel_jump_back": "Върнете се към",
   "yir_2026_reel_month_by_month": "Месец по месец",
-  "yir_2026_reel_mostly": "Предимно {persona}",
+  "yir_2026_reel_mostly_label": "Предимно",
   "yir_2026_reel_name_watched": "{name} изгледа",
   "yir_2026_reel_number_one": "Вашето номер едно",
   "yir_2026_reel_plays": "{count} гледания",

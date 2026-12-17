@@ -3565,7 +3565,7 @@
   "yir_2026_reel_hours": "saat",
   "yir_2026_reel_jump_back": "Geri dön",
   "yir_2026_reel_month_by_month": "Aylara göre",
-  "yir_2026_reel_mostly": "Çoğunlukla {persona}",
+  "yir_2026_reel_mostly_label": "Çoğunlukla",
   "yir_2026_reel_name_watched": "{name} izledi",
   "yir_2026_reel_number_one": "Bir numaranız",
   "yir_2026_reel_plays": "{count} oynatma",

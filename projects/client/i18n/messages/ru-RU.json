@@ -3565,7 +3565,7 @@
   "yir_2026_reel_hours": "часы",
   "yir_2026_reel_jump_back": "Вернуться к",
   "yir_2026_reel_month_by_month": "Месяц за месяцем",
-  "yir_2026_reel_mostly": "В основном {persona}",
+  "yir_2026_reel_mostly_label": "В основном",
   "yir_2026_reel_name_watched": "{name} посмотрел(а)",
   "yir_2026_reel_number_one": "Ваше главное",
   "yir_2026_reel_plays": "{count} просмотров",

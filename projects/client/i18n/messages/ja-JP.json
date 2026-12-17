@@ -3565,7 +3565,7 @@
   "yir_2026_reel_hours": "時間",
   "yir_2026_reel_jump_back": "に戻る",
   "yir_2026_reel_month_by_month": "月ごとに",
-  "yir_2026_reel_mostly": "ほとんどが{persona}",
+  "yir_2026_reel_mostly_label": "主に",
   "yir_2026_reel_name_watched": "{name}が視聴したのは",
   "yir_2026_reel_number_one": "あなたの一番",
   "yir_2026_reel_plays": "{count}回再生",

@@ -3565,7 +3565,7 @@
   "yir_2026_reel_hours": "timer",
   "yir_2026_reel_jump_back": "Spring tilbage til",
   "yir_2026_reel_month_by_month": "Måned for måned",
-  "yir_2026_reel_mostly": "Mest {persona}",
+  "yir_2026_reel_mostly_label": "For det meste",
   "yir_2026_reel_name_watched": "{name} så",
   "yir_2026_reel_number_one": "Din nummer ét",
   "yir_2026_reel_plays": "{count} visninger",

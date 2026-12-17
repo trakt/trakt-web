@@ -3565,7 +3565,7 @@
   "yir_2026_reel_hours": "ساعات",
   "yir_2026_reel_jump_back": "بازگشت به",
   "yir_2026_reel_month_by_month": "ماه به ماه",
-  "yir_2026_reel_mostly": "بیشتر {persona}",
+  "yir_2026_reel_mostly_label": "بیشتر",
   "yir_2026_reel_name_watched": "{name} تماشا کرد",
   "yir_2026_reel_number_one": "شماره یک شما",
   "yir_2026_reel_plays": "{count} پخش",

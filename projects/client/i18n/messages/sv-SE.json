@@ -3565,7 +3565,7 @@
   "yir_2026_reel_hours": "timmar",
   "yir_2026_reel_jump_back": "Hoppa tillbaka till",
   "yir_2026_reel_month_by_month": "Månad för månad",
-  "yir_2026_reel_mostly": "Mestadels {persona}",
+  "yir_2026_reel_mostly_label": "Mestadels",
   "yir_2026_reel_name_watched": "{name} tittade på",
   "yir_2026_reel_number_one": "Din etta",
   "yir_2026_reel_plays": "{count} visningar",
