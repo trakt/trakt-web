@@ -56,7 +56,9 @@
           class:is-active={position === activeIndex}
           data-reveal
           style:--d="calc(var(--yir-beat) * {position} * 0.5)"
-          onpointerenter={() => (activeIndex = position)}
+          onpointerenter={(event) => {
+            if (event.pointerType === "mouse") activeIndex = position;
+          }}
           onfocusin={() => (activeIndex = position)}
         >
           <span class="yir-rated-rank">{String(position + 1).padStart(2, "0")}</span>
