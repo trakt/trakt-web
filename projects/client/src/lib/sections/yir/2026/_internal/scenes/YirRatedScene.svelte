@@ -50,8 +50,8 @@
             class="yir-rated-score"
             aria-label={m.yir_2026_top_rated_rating({ rating: active.rating })}
           >
-            <StarIcon fill="full" />
             {toUserRating(active.rating, getLocale())}
+            <StarIcon fill="full" />
           </span>
         {/key}
       </div>
