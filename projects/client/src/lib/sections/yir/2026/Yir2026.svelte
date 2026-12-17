@@ -18,6 +18,7 @@
 
   const {
     detail,
+    isLoading,
     slug,
     year,
     fallback,
@@ -88,6 +89,7 @@
 {:else if !isFree && isTierKnown}
   <Yir2026Vip
     {detail}
+    isDetailLoading={isLoading}
     {slug}
     {year}
     {name}

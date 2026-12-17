@@ -4,6 +4,7 @@ import type { YirShareOwner } from './share/YirShareOwner.ts';
 
 export type Yir2026VipProps = {
   detail: YirDetail | null;
+  isDetailLoading: boolean;
   slug: string;
   year: number;
   name: string;
