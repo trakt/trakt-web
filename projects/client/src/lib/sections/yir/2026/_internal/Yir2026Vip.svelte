@@ -23,7 +23,10 @@
   import Yir2026VisitorUpsell from "./Yir2026VisitorUpsell.svelte";
   import type { Yir2026VipProps } from "./Yir2026VipProps";
   import YirPersonaPreparing from "./YirPersonaPreparing.svelte";
+  import { toYirCardImage } from "./share/toYirCardImage";
   import { toYirShareSheet } from "./share/toYirShareSheet";
+  import { warmShareImageFiles } from "./share/warmShareImageFiles";
+  import YirShareDrawer from "./share/YirShareDrawer.svelte";
   import { setYirVoice } from "./voice/setYirVoice";
 
   const {
@@ -67,6 +70,8 @@
     if ($persona) onview();
   });
 
+  let isShareOpen = $state(false);
+
   const shareSheet = $derived.by(() => {
     if (shareOwner?.isPrivate) return undefined;
 
@@ -79,6 +84,29 @@
       year,
       origin: page.url.origin,
       hasImages: shareOwner != null,
+    });
+  });
+
+  const shareImages = $derived.by(() => {
+    if (!shareOwner) return [];
+    if (shareOwner.isPrivate)
+      return [toYirCardImage({ owner: shareOwner, year })];
+
+    return shareSheet?.storyImage ? [shareSheet.storyImage] : [];
+  });
+
+  const isSaveData = () =>
+    (navigator as Navigator & { connection?: { saveData?: boolean } })
+      .connection?.saveData === true;
+
+  const lowPriorityFetch: typeof globalThis.fetch = (input, init) =>
+    fetch(input, { ...init, priority: "low" });
+
+  $effect(() => {
+    if (isSaveData()) return;
+    return warmShareImageFiles({
+      sources: shareImages,
+      fetch: lowPriorityFetch,
     });
   });
 
@@ -151,7 +179,12 @@
     <YirPersonaTheme persona={$persona.persona} runnerUp={$persona.runnerUp}>
       <div class="yir-2026-page" class:is-covered={isReelOpen}>
         <ReviewPageShell id="year-in-review" headerForeground="theme">
-          <YirHeader {slug} {year} {slurm} {shareSheet} />
+          <YirHeader
+            {slug}
+            {year}
+            {slurm}
+            onShare={shareSheet ? () => (isShareOpen = true) : undefined}
+          />
           {#key arrivals}
             <Yir2026Hero
               result={$persona}
@@ -180,6 +213,13 @@
           <YirUpgradeSection {slug} source="yir" />
         </ReviewPageShell>
       </div>
+
+      {#if shareSheet && isShareOpen}
+        <YirShareDrawer
+          sheet={shareSheet}
+          onClose={() => (isShareOpen = false)}
+        />
+      {/if}
 
       {#if isReelOpen}
         <YirReel result={$persona} {detail} {name} {year} onclose={closeReel} />

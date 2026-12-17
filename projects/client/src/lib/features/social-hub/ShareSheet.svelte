@@ -12,7 +12,6 @@
     title,
     url,
     image,
-    images,
     source,
     onClose,
   }: ShareSheetProps & { onClose: () => void } = $props();
@@ -45,7 +44,6 @@
       {title}
       {url}
       {image}
-      {images}
       {source}
       {onClose}
       hasHeading={sendablePath != null}

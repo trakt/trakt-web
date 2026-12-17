@@ -13995,6 +13995,10 @@
       "default": "Couldn't share. Try downloading it instead.",
       "description": "Error toast when sharing a share card image fails, in the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link."
     },
+    "yir_2026_share_open_image": {
+      "default": "Open image",
+      "description": "Button that opens a year in review share image on its own so it can be saved or shared from there. Shown inside the mobile apps, where the image cannot be shared or downloaded directly, in the share drawer and the share section of the 2026 Year in Review."
+    },
     "yir_2026_share_load_failed": {
       "default": "This card didn't load",
       "description": "Shown in place of a share card image that failed to load, next to a retry button, in the share section at the end of your own 2026 Year in Review, where you share your persona as an image or a link."

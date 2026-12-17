@@ -6,8 +6,6 @@
   import { map } from "rxjs";
 
   import { useShare } from "$lib/components/buttons/share/useShare";
-  import type { ShareSheetProps } from "$lib/features/social-hub/models/ShareSheetProps";
-  import { useShareSheet } from "$lib/features/social-hub/useShareSheet";
   import { useQuery } from "$lib/features/query/useQuery";
   import { m } from "$lib/paraglide/messages";
   import { userProfileQuery } from "$lib/requests/queries/users/userProfileQuery";
@@ -32,7 +30,7 @@
     shareText,
     sourceId,
     isShareable = true,
-    shareSheet,
+    onShare,
     slurm,
   }: {
     slug: string;
@@ -44,7 +42,7 @@
     shareText: string;
     sourceId: string;
     isShareable?: boolean;
-    shareSheet?: ShareSheetProps;
+    onShare?: () => void;
     slurm?: string;
   } = $props();
 
@@ -61,18 +59,16 @@
     url: browser ? page.url.toString() : "",
   });
 
-  const { open: openShareSheet } = useShareSheet();
-
   const canShareNatively = $derived(
     browser && !!navigator.canShare && navigator.canShare(shareData),
   );
   const canShare = $derived(
-    isShareable && (shareSheet != null || canShareNatively),
+    isShareable && (onShare != null || canShareNatively),
   );
 
-  const onShare = () => {
-    if (shareSheet) {
-      openShareSheet(shareSheet);
+  const shareReview = () => {
+    if (onShare) {
+      onShare();
       return;
     }
 
@@ -137,7 +133,7 @@
   {#if canShare}
     <button
       class="review-header-share"
-      onclick={onShare}
+      onclick={shareReview}
       aria-label={m.button_label_share({ title: shareText })}
     >
       <ShareIconExperiment />
