@@ -6,18 +6,24 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
   import DismissButton from "../_internal/DismissButton.svelte";
+  import { YIR_LINK_TARGET } from "./_internal/YIR_LINK_TARGET.ts";
   import YirPosterRibbons from "./_internal/YirPosterRibbons.svelte";
 
-  const { year, onDismiss }: { year: number; onDismiss: () => void } = $props();
+  const {
+    year,
+    isCompact,
+    onDismiss,
+  }: { year: number; isCompact: boolean; onDismiss: () => void } = $props();
 
   const { user } = useUser();
   const { track } = useTrack(AnalyticsEvent.Link);
 
   const href = $derived(UrlBuilder.users($user.slug).yearToDate(year));
-  const onclick = () => track({ target: href, source: "yir-banner" });
+  const onclick = () =>
+    track({ target: YIR_LINK_TARGET, source: "yir-banner" });
 </script>
 
-<div class="trakt-yir-strip">
+<div class="trakt-yir-strip" data-variant={isCompact ? "compact" : "full"}>
   <Link
     {href}
     {onclick}
@@ -26,20 +32,29 @@
     underline="none"
   >
     <span class="strip-copy">
-      <span class="bold strip-title">
-        {m.header_year_in_review_splash({ year: `${year}` })}
-      </span>
-      <span class="small strip-tagline">
-        {m.text_year_in_review_splash_tagline()}
-      </span>
+      {#if isCompact}
+        <span class="small bold">{year}</span>
+        <span class="tag bold uppercase strip-kicker">
+          {m.mir_banner_in_review()}
+        </span>
+      {:else}
+        <span class="bold strip-title">
+          {m.header_year_in_review_splash({ year: `${year}` })}
+        </span>
+        <span class="small strip-tagline">
+          {m.text_year_in_review_splash_tagline()}
+        </span>
+      {/if}
     </span>
     <span class="strip-ribbons">
       <YirPosterRibbons size="compact" />
     </span>
   </Link>
-  <div class="strip-close">
-    <DismissButton {onDismiss} />
-  </div>
+  {#if !isCompact}
+    <div class="strip-close">
+      <DismissButton {onDismiss} />
+    </div>
+  {/if}
 </div>
 
 <style lang="scss">
@@ -69,6 +84,19 @@
       height: 100%;
       color: inherit;
     }
+
+    &[data-variant="compact"] {
+      height: var(--ni-56);
+
+      .strip-copy {
+        gap: var(--ni-2);
+        line-height: 1;
+      }
+
+      .strip-ribbons {
+        width: 40%;
+      }
+    }
   }
 
   .strip-copy {
@@ -94,8 +122,13 @@
     overflow: hidden;
   }
 
-  .strip-tagline {
+  .strip-tagline,
+  .strip-kicker {
     color: color-mix(in srgb, var(--shade-10) 70%, transparent);
+  }
+
+  .strip-kicker {
+    letter-spacing: 0.12em;
   }
 
   .strip-ribbons {

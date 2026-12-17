@@ -45,12 +45,14 @@
     detail,
     name,
     year,
+    onopen,
     onclose,
   }: {
     result: YirPersonaResult;
     detail: YirDetail | null;
     name: string;
     year: number;
+    onopen: () => void;
     onclose: () => void;
   } = $props();
 
@@ -416,6 +418,7 @@
   };
 
   onMount(() => {
+    onopen();
     readGeometry();
     measure();
 

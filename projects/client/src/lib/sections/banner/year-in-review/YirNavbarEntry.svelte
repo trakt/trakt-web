@@ -11,7 +11,7 @@
   device={["tablet-lg", "desktop"]}
   input={["mouse"]}
 >
-  {#if $yir?.moment === "entry"}
-    <YirPill year={$yir.year} onDismiss={$yir.dismiss} />
+  {#if $yir?.moment === "entry" || $yir?.moment === "compact"}
+    <YirPill year={$yir.year} />
   {/if}
 </RenderFor>

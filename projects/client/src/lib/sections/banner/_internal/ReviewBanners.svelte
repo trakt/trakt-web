@@ -18,10 +18,14 @@
   <YirSplash year={$yir.year} onDismiss={$yir.markSplashSeen} />
 {/if}
 
-{#if $yir?.moment === "entry"}
+{#if $yir?.moment === "entry" || $yir?.moment === "compact"}
   {#snippet yearInReview()}
     <BannerContainer>
-      <YirStrip year={$yir.year} onDismiss={$yir.dismiss} />
+      <YirStrip
+        year={$yir.year}
+        isCompact={$yir.moment === "compact"}
+        onDismiss={$yir.dismiss}
+      />
     </BannerContainer>
   {/snippet}
 

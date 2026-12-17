@@ -9,7 +9,7 @@
   import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
   import { runViewTransition } from "$lib/utils/transitions/runViewTransition.ts";
-  import { onMount, tick } from "svelte";
+  import { tick } from "svelte";
   import ReviewPageShell from "../../_internal/ReviewPageShell.svelte";
   import YirHeader from "../../_internal/YirHeader.svelte";
   import YirUpgradeSection from "../../_internal/YirUpgradeSection.svelte";
@@ -126,13 +126,21 @@
   const { track: trackReel } = useTrack(AnalyticsEvent.YearReviewReel);
   const reelOwner = $derived(isMe ? "me" : "other");
 
-  onMount(() => {
-    if (!isReelRequested) return;
-    trackReel({ trigger: "link", owner: reelOwner });
-  });
+  let isReplayRequested = false;
+
+  const toReelTrigger = () => {
+    if (isReplayRequested) return "replay";
+    if (isReelRequested) return "link";
+    return "auto";
+  };
+
+  const trackReelOpen = () => {
+    trackReel({ trigger: toReelTrigger(), owner: reelOwner });
+    isReplayRequested = false;
+  };
 
   const replayReel = () => {
-    trackReel({ trigger: "replay", owner: reelOwner });
+    isReplayRequested = true;
     setReel(true);
   };
 
@@ -222,7 +230,14 @@
       {/if}
 
       {#if isReelOpen}
-        <YirReel result={$persona} {detail} {name} {year} onclose={closeReel} />
+        <YirReel
+          result={$persona}
+          {detail}
+          {name}
+          {year}
+          onopen={trackReelOpen}
+          onclose={closeReel}
+        />
       {/if}
     </YirPersonaTheme>
   {:else if $preparing && !isYearSoFarShown}
