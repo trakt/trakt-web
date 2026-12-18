@@ -9,6 +9,7 @@
   import { getLocale } from "$lib/features/i18n";
   import { toUserRating } from "$lib/utils/formatting/number/toUserRating";
   import YirStars from "./YirStars.svelte";
+  import YirLeadRank from "./YirLeadRank.svelte";
   import YirPosterRail from "./YirPosterRail.svelte";
   import RenderFor from "$lib/guards/RenderFor.svelte";
 
@@ -43,17 +44,28 @@
 >
   <div class="yir-rated">
     {#if active}
-      <div class="yir-rated-poster" data-reveal style:--d="calc(var(--yir-beat) * 2)">
+      <div
+        class="yir-rated-poster"
+        data-reveal
+        style:--d="calc(var(--yir-beat) * 2)"
+      >
         {#key active.entry.key}
           <CrossOriginImage src={active.entry.poster.url.medium} alt="" />
-          <span
-            class="yir-rated-score"
-            aria-label={m.yir_2026_top_rated_rating({ rating: active.rating })}
-          >
-            {toUserRating(active.rating, getLocale())}
-            <StarIcon fill="full" />
-          </span>
+          <RenderFor audience="all" device={["desktop"]}>
+            <span
+              class="yir-rated-score"
+              aria-label={m.yir_2026_top_rated_rating({
+                rating: active.rating,
+              })}
+            >
+              {toUserRating(active.rating, getLocale())}
+              <StarIcon fill="full" />
+            </span>
+          </RenderFor>
         {/key}
+        <RenderFor audience="all" device={["mobile", "tablet-sm", "tablet-lg"]}>
+          <YirLeadRank />
+        </RenderFor>
       </div>
     {/if}
 
@@ -69,12 +81,13 @@
             }}
             onfocusin={() => (activeIndex = position)}
           >
-            <span class="yir-rated-rank">{String(position + 1).padStart(2, "0")}</span>
-            <Link
-              href={url(item)}
-              color="inherit"
-            >
-              <span data-hover-line class="yir-rated-title">{item.entry.title}</span>
+            <span class="yir-rated-rank">
+              {String(position + 1).padStart(2, "0")}
+            </span>
+            <Link href={url(item)} color="inherit">
+              <span data-hover-line class="yir-rated-title">
+                {item.entry.title}
+              </span>
             </Link>
             <YirStars rating={item.rating} />
           </li>
@@ -86,7 +99,9 @@
       {#if lead}
         <div class="yir-rated-lead">
           <Link href={url(lead)} color="inherit">
-            <span data-hover-line class="yir-rated-title">{lead.entry.title}</span>
+            <span data-hover-line class="yir-rated-title">
+              {lead.entry.title}
+            </span>
           </Link>
           <YirStars rating={lead.rating} />
         </div>
@@ -114,25 +129,31 @@
 
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;
+  @use "./yirLeadRank" as *;
 
   .yir-rated {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--ni-48);
+    gap: var(--ni-16);
     align-items: start;
 
     @include for-desktop {
       grid-template-columns: minmax(0, var(--ni-380)) minmax(0, 1fr);
+      gap: var(--ni-48);
     }
   }
 
   .yir-rated-poster {
     position: relative;
-    width: min(100%, var(--ni-320));
+    width: min(100%, var(--ni-220));
     aspect-ratio: 2 / 3;
     justify-self: center;
     border-radius: var(--border-radius-m);
     background: var(--color-yir-surface-chip);
+
+    @include for-tablet-lg-and-below {
+      @include yir-lead-rank-host(var(--ni-96));
+    }
 
     @include for-desktop {
       position: sticky;
@@ -173,7 +194,6 @@
       height: 0.8em;
     }
   }
-
 
   .yir-rated-list {
     display: flex;
@@ -234,7 +254,8 @@
   }
 
   .yir-rated-score {
-    animation: rated-score-pop calc(var(--yir-beat) * 5) cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--yir-beat) * 1.2) both;
+    animation: rated-score-pop calc(var(--yir-beat) * 5)
+      cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--yir-beat) * 1.2) both;
   }
 
   .yir-rated-title,
