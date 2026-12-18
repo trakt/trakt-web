@@ -81,7 +81,9 @@
             <span class="trigger-icon">{@render icon()}</span>
           {/if}
           <span class="trigger-label ellipsis capitalize">{triggerLabel}</span>
-          {@render selectedOption?.tag?.(selectedOption)}
+          {#if variant !== "pill"}
+            {@render selectedOption?.tag?.(selectedOption)}
+          {/if}
           <DropdownCaretIcon {open} />
         </button>
       {/if}
@@ -261,6 +263,44 @@
             color: var(--color-text-primary);
           }
         }
+      }
+    }
+
+    /* Beside a section label: the height, caps and stroke of its filter pills. */
+    &[data-variant="pill"] {
+      --button-height: calc(var(--ni-24) + var(--ni-2));
+
+      max-width: 100%;
+      padding: 0 var(--ni-12);
+      gap: var(--ni-6);
+
+      border-radius: var(--border-radius-pill);
+      border-color: var(--color-segmented-track-border);
+      background-color: var(--color-segmented-track-background);
+      color: var(--color-text-primary);
+
+      /* Set on the span itself: the global sheet sizes every bare span. */
+      .trigger-label {
+        @include label;
+        line-height: 1;
+      }
+
+      :global(.trakt-dropdown-caret) {
+        width: var(--ni-10);
+        height: var(--ni-10);
+      }
+
+      &:not([data-disabled]) {
+        @include for-mouse {
+          &:hover,
+          &:focus-visible {
+            border-color: var(--color-filter-chip-border-hover);
+          }
+        }
+      }
+
+      &[data-disabled] {
+        opacity: 0.4;
       }
     }
   }
