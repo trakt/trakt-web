@@ -182,16 +182,17 @@
       var(--color-yir-background);
 
     @include for-mouse {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      box-sizing: border-box;
-      min-height: 100dvh;
+      :global(:where([data-yir-paged])) & {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        box-sizing: border-box;
+        min-height: 100dvh;
+      }
     }
   }
 
   .yir-2026-hero-inner {
-    width: 100%;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
@@ -225,11 +226,17 @@
         var(--ni-72);
     }
 
+    :global(:where([data-yir-paged])) & {
+      width: 100%;
+    }
+
     @include for-mouse {
-      padding-block: calc(
-          var(--review-header-height, var(--ni-72)) + var(--ni-24)
-        )
-        var(--ni-24);
+      :global(:where([data-yir-paged])) & {
+        padding-block: calc(
+            var(--review-header-height, var(--ni-72)) + var(--ni-24)
+          )
+          var(--ni-24);
+      }
     }
   }
 

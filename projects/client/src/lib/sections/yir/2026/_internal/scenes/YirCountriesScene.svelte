@@ -245,23 +245,23 @@
 
   @include for-mouse {
     @include for-desktop {
-      .yir-countries-board {
+      :global(:where([data-yir-paged])) .yir-countries-board {
         display: grid;
         grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
         align-items: center;
         gap: var(--ni-64);
       }
 
-      .yir-countries-board .yir-map {
+      :global(:where([data-yir-paged])) .yir-countries-board .yir-map {
         margin-inline-start: calc(-1 * var(--ni-48));
       }
 
-      .yir-countries-board .yir-countries {
+      :global(:where([data-yir-paged])) .yir-countries-board .yir-countries {
         grid-template-columns: minmax(0, 1fr);
         gap: var(--ni-24);
       }
 
-      .yir-countries-board .yir-countries-count b {
+      :global(:where([data-yir-paged])) .yir-countries-board .yir-countries-count b {
         font-size: min(
           clamp(var(--ni-72), 16vh, var(--ni-160)),
           calc(100cqi / (var(--yir-count-chars) * var(--yir-digit-width)))

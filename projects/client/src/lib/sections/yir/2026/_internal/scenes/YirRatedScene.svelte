@@ -126,8 +126,10 @@
     }
 
     @include for-mouse {
-      --yir-rated-row-pad: clamp(var(--ni-6), 1.5vh, var(--ni-16));
-      align-items: center;
+      :global(:where([data-yir-paged])) & {
+        --yir-rated-row-pad: clamp(var(--ni-6), 1.5vh, var(--ni-16));
+        align-items: center;
+      }
     }
   }
 

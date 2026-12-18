@@ -3,6 +3,8 @@
   import { page } from "$app/state";
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
   import { useTrack } from "$lib/features/analytics/useTrack.ts";
+  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag";
+  import { useFeatureFlag } from "$lib/features/feature-flag/useFeatureFlag";
   import { useWebviewSession } from "$lib/features/webview/useWebviewSession";
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import NavbarStateSetter from "$lib/sections/navbar/NavbarStateSetter.svelte";
@@ -136,6 +138,8 @@
     setReel(true);
   };
 
+  const isPaged = useFeatureFlag().isEnabled(FeatureFlag.YirPaging);
+
   const isReducedMotion = useMedia(WellKnownMediaQuery.reducedMotion);
 
   let arrivals = $state(0);
@@ -177,7 +181,11 @@
 {#if $isYearOpen}
   {#if $persona}
     <YirPersonaTheme persona={$persona.persona} runnerUp={$persona.runnerUp}>
-      <div class="yir-2026-page" class:is-covered={isReelOpen}>
+      <div
+        class="yir-2026-page"
+        class:is-covered={isReelOpen}
+        data-yir-paged={$isPaged ? "" : undefined}
+      >
         <ReviewPageShell id="year-in-review" headerForeground="theme">
           <YirHeader
             {slug}
@@ -230,7 +238,7 @@
           onopen={trackReelOpen}
           onclose={closeReel}
         />
-      {:else}
+      {:else if $isPaged}
         <YirScenePager />
       {/if}
     </YirPersonaTheme>

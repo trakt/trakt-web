@@ -279,7 +279,7 @@
 
   @include for-mouse {
     @include for-desktop {
-      .yir-community-board {
+      :global(:where([data-yir-paged])) .yir-community-board {
         display: grid;
         grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
         grid-template-areas:
@@ -299,7 +299,7 @@
         }
       }
 
-      .yir-community-board .yir-community-rank-line {
+      :global(:where([data-yir-paged])) .yir-community-board .yir-community-rank-line {
         grid-area: rank;
 
         :global(b) {
@@ -308,17 +308,17 @@
         }
       }
 
-      .yir-community-board .yir-community-prime {
+      :global(:where([data-yir-paged])) .yir-community-board .yir-community-prime {
         grid-area: prime;
       }
 
-      .yir-community-board .yir-community-tops {
+      :global(:where([data-yir-paged])) .yir-community-board .yir-community-tops {
         grid-area: tops;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: var(--ni-48);
       }
 
-      .yir-community-board .yir-community-rail {
+      :global(:where([data-yir-paged])) .yir-community-board .yir-community-rail {
         grid-auto-flow: column;
         grid-template-columns: none;
         grid-auto-columns: minmax(0, 1fr);

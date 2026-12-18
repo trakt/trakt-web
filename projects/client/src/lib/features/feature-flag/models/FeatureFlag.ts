@@ -9,4 +9,5 @@ export enum FeatureFlag {
   CharacterPortraits = 'character-portraits',
   MovieLore = 'movie-lore',
   SocialHub = 'social-hub',
+  YirPaging = 'yir-paging',
 }

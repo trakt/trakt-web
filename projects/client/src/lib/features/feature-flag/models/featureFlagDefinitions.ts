@@ -103,4 +103,11 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
     }),
     audience: 'vip',
   },
+  [FeatureFlag.YirPaging]: {
+    icon: SparkleStarIcon,
+    title: () => m.preview_feature_title_yir_paging(),
+    addedAt: new Date('2026-12-18'),
+    description: () => m.preview_feature_description_yir_paging(),
+    audience: 'director',
+  },
 };

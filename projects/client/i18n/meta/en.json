@@ -18518,6 +18518,14 @@
       "default": "Send titles, people and lists straight to friends and see what they sent you. Only VIP friends can receive. Shares from friends wait for you here until you turn this on.",
       "description": "Description of the Social hub preview feature."
     },
+    "preview_feature_title_yir_paging": {
+      "default": "Year in Review paging",
+      "description": "Product feature name for the preview feature that pages the Year in Review one scene at a time on desktop."
+    },
+    "preview_feature_description_yir_paging": {
+      "default": "Desktop pages the review one scene at a time.",
+      "description": "Description of the Year in Review paging preview feature."
+    },
     "link_label_open_social_hub": {
       "default": "Open the Social hub",
       "description": "Accessible label for the arrow next to the Social hub preview feature that opens the Social hub."

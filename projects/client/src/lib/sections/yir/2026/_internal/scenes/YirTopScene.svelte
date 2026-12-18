@@ -96,7 +96,7 @@
 
   @include for-mouse {
     @include for-desktop {
-      .yir-top-board {
+      :global(:where([data-yir-paged])) .yir-top-board {
         display: grid;
         grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
         align-items: start;
@@ -109,11 +109,11 @@
         }
       }
 
-      .yir-top-board .yir-top-cover {
+      :global(:where([data-yir-paged])) .yir-top-board .yir-top-cover {
         aspect-ratio: 3 / 2;
       }
 
-      .yir-top-board .yir-top-lead-title {
+      :global(:where([data-yir-paged])) .yir-top-board .yir-top-lead-title {
         font-size: clamp(var(--ni-32), 6vh, var(--ni-56));
       }
     }

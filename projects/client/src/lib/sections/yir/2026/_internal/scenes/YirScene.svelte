@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag";
+  import { useFeatureFlag } from "$lib/features/feature-flag/useFeatureFlag";
   import * as m from "$lib/features/i18n/messages";
   import { whenInViewport } from "$lib/utils/actions/whenInViewport";
   import type { Snippet } from "svelte";
@@ -21,6 +23,8 @@
     children: Snippet<[boolean]>;
   } = $props();
 
+  const isPaged = useFeatureFlag().isEnabled(FeatureFlag.YirPaging);
+
   let isInView = $state(false);
   let isHeaderInView = $state(false);
 </script>
@@ -30,7 +34,7 @@
   data-scroll-anchor
   class="trakt-yir-scene"
   class:is-in={isInView}
-  use:fitScene
+  use:fitScene={$isPaged}
   use:whenInViewport={{
     callback: () => (isInView = true),
     rootMargin: "0px 0px 50% 0px",
@@ -73,20 +77,22 @@
     contain-intrinsic-size: auto 100dvh;
 
     @include for-mouse {
-      display: flex;
-      flex-direction: column;
-      --font-size-tag: min(
-        calc(var(--ni-12) / var(--yir-fit, 1)),
-        var(--ni-16)
-      );
-      box-sizing: border-box;
-      min-height: 100dvh;
-      contain-intrinsic-size: auto 50dvh;
-      padding-block: calc(
-          var(--review-header-height, var(--ni-72)) +
-            clamp(var(--ni-32), 6vh, var(--ni-64))
-        )
-        var(--ni-24);
+      :global(:where([data-yir-paged])) & {
+        display: flex;
+        flex-direction: column;
+        --font-size-tag: min(
+          calc(var(--ni-12) / var(--yir-fit, 1)),
+          var(--ni-16)
+        );
+        box-sizing: border-box;
+        min-height: 100dvh;
+        contain-intrinsic-size: auto 50dvh;
+        padding-block: calc(
+            var(--review-header-height, var(--ni-72)) +
+              clamp(var(--ni-32), 6vh, var(--ni-64))
+          )
+          var(--ni-24);
+      }
     }
   }
 
@@ -123,10 +129,12 @@
     }
 
     @include for-mouse {
-      zoom: var(--yir-fit, 1);
-      width: 100%;
-      max-width: calc(var(--ni-1280) / var(--yir-fit-width, 1));
-      gap: clamp(var(--ni-24), min(5vw, 4.5vh), var(--ni-64));
+      :global(:where([data-yir-paged])) & {
+        zoom: var(--yir-fit, 1);
+        width: 100%;
+        max-width: calc(var(--ni-1280) / var(--yir-fit-width, 1));
+        gap: clamp(var(--ni-24), min(5vw, 4.5vh), var(--ni-64));
+      }
     }
   }
 
@@ -144,10 +152,12 @@
     color: var(--color-yir-text-accent);
 
     @include for-mouse {
-      font-size: min(
-        calc(var(--ni-10) * 1.3 / var(--yir-fit, 1)),
-        var(--ni-18)
-      );
+      :global(:where([data-yir-paged])) & {
+        font-size: min(
+          calc(var(--ni-10) * 1.3 / var(--yir-fit, 1)),
+          var(--ni-18)
+        );
+      }
     }
   }
 
@@ -161,7 +171,9 @@
     text-wrap: balance;
 
     @include for-mouse {
-      font-size: clamp(var(--ni-32), min(8cqi, 9vh), var(--ni-96));
+      :global(:where([data-yir-paged])) & {
+        font-size: clamp(var(--ni-32), min(8cqi, 9vh), var(--ni-96));
+      }
     }
   }
 

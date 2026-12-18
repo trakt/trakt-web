@@ -202,7 +202,7 @@
 
   @include for-mouse {
     @include for-desktop {
-      .yir-stats-board {
+      :global(:where([data-yir-paged])) .yir-stats-board {
         --yir-stats-weekly-height: clamp(
           var(--ni-120),
           min(22vw, 26vh),
@@ -219,33 +219,33 @@
         row-gap: var(--ni-32);
       }
 
-      .yir-stats-hero {
+      :global(:where([data-yir-paged])) .yir-stats-hero {
         grid-area: hero;
       }
 
-      .yir-stats-chart.is-weekly {
+      :global(:where([data-yir-paged])) .yir-stats-chart.is-weekly {
         grid-area: weekly;
       }
 
-      .yir-stats-facts {
+      :global(:where([data-yir-paged])) .yir-stats-facts {
         grid-area: facts;
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .yir-stats-board .yir-stats-facts dd {
+      :global(:where([data-yir-paged])) .yir-stats-board .yir-stats-facts dd {
         font-size: clamp(var(--ni-24), 3.6vh, var(--ni-36));
       }
 
-      .yir-stats-split {
+      :global(:where([data-yir-paged])) .yir-stats-split {
         grid-area: split;
         align-items: end;
       }
 
-      .yir-stats-rates {
+      :global(:where([data-yir-paged])) .yir-stats-rates {
         grid-area: rates;
       }
 
-      .yir-stats-board .yir-stats-hours {
+      :global(:where([data-yir-paged])) .yir-stats-board .yir-stats-hours {
         font-size: min(
           clamp(var(--ni-96), 20vw, var(--ni-240)),
           22vh,
@@ -253,11 +253,11 @@
         );
       }
 
-      .yir-stats-board .yir-stats-rates td {
+      :global(:where([data-yir-paged])) .yir-stats-board .yir-stats-rates td {
         font-size: clamp(var(--ni-24), 3.4vh, var(--ni-40));
       }
 
-      .yir-stats-board .yir-stats-rates :is(th, td) {
+      :global(:where([data-yir-paged])) .yir-stats-board .yir-stats-rates :is(th, td) {
         padding-block: var(--ni-8);
       }
     }

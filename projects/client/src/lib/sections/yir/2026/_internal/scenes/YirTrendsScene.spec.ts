@@ -1,10 +1,11 @@
+import { renderComponent } from '$test/beds/component/renderComponent.ts';
 import { ShowSiloMappedMock } from '$mocks/data/summary/shows/silo/mapped/ShowSiloMappedMock.ts';
-import { render } from '@testing-library/svelte';
+import { waitFor } from '@testing-library/svelte';
 import { describe, expect, it } from 'vitest';
 import YirTrendsScene from './YirTrendsScene.svelte';
 
 describe('YirTrendsScene', () => {
-  it('should render every month when the same title trends twice', () => {
+  it('should render every month when the same title trends twice', async () => {
     const items = [1, 2].map((month) => ({
       month,
       watchers: 10,
@@ -12,10 +13,12 @@ describe('YirTrendsScene', () => {
       entry: ShowSiloMappedMock,
     }));
 
-    const { container } = render(YirTrendsScene, {
+    const { container } = renderComponent(YirTrendsScene, {
       props: { id: 'trends', index: 0, type: 'shows', items, year: 2026 },
     });
 
-    expect(container.querySelectorAll('.yir-trends li')).toHaveLength(2);
+    await waitFor(() =>
+      expect(container.querySelectorAll('.yir-trends li')).toHaveLength(2),
+    );
   });
 });

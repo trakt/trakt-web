@@ -118,9 +118,11 @@
       overflow: visible;
 
       @include for-mouse {
-        max-inline-size: calc(
-          4 * (30vh - var(--ni-56)) + 5 * var(--ni-20)
-        );
+        :global(:where([data-yir-paged])) & {
+          max-inline-size: calc(
+            4 * (30vh - var(--ni-56)) + 5 * var(--ni-20)
+          );
+        }
       }
     }
   }

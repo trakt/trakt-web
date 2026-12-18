@@ -9,7 +9,10 @@ const PASSES = 6;
 type Range = Readonly<{ fits: number; overflows: number }>;
 type Settled = Readonly<{ height: number; width: number; room: number }>;
 
-export function fitScene(scene: HTMLElement): ActionReturn<undefined> {
+export function fitScene(
+  scene: HTMLElement,
+  enabled: boolean,
+): ActionReturn<boolean> {
   const inner = scene.firstElementChild;
   const mouse = globalThis.matchMedia(WellKnownMediaQuery.mouse);
   let settled: Settled | null = null;
@@ -83,15 +86,34 @@ export function fitScene(scene: HTMLElement): ActionReturn<undefined> {
   };
 
   const observer = new ResizeObserver(fit);
-  if (inner) observer.observe(inner);
-  globalThis.addEventListener('resize', fit);
-  mouse.addEventListener('change', fit);
+
+  const engage = () => {
+    if (inner) observer.observe(inner);
+    globalThis.addEventListener('resize', fit);
+    mouse.addEventListener('change', fit);
+    fit();
+  };
+
+  const release = () => {
+    observer.disconnect();
+    globalThis.removeEventListener('resize', fit);
+    mouse.removeEventListener('change', fit);
+    scene.style.removeProperty(FIT_PROPERTY);
+    scene.style.removeProperty(WIDTH_PROPERTY);
+    settled = null;
+  };
+
+  if (enabled) engage();
 
   return {
+    update(isEnabled) {
+      if (isEnabled === enabled) return;
+      enabled = isEnabled;
+      if (enabled) engage();
+      else release();
+    },
     destroy() {
-      observer.disconnect();
-      globalThis.removeEventListener('resize', fit);
-      mouse.removeEventListener('change', fit);
+      if (enabled) release();
     },
   };
 }
