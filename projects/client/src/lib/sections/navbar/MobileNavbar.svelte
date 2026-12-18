@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { afterNavigate } from "$app/navigation";
   import CodeIcon from "$lib/components/icons/CodeIcon.svelte";
   import DiscoverIcon from "$lib/components/icons/DiscoverIcon.svelte";
   import HomeIcon from "$lib/components/icons/mobile/HomeIcon.svelte";
@@ -14,6 +15,7 @@
   import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
   import { useDimensionObserver } from "$lib/stores/css/useDimensionObserver";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
+  import { onMount } from "svelte";
   import { fade } from "svelte/transition";
   import ProfileLink from "./components/ProfileLink.svelte";
   import { useNavbarState } from "./useNavbarState";
@@ -25,6 +27,32 @@
   const { observedDimension, observeDimension } =
     useDimensionObserver("height");
 
+  let isBrowserTransition = $state(false);
+  const pending = { frame: 0 };
+
+  onMount(() => {
+    const onpopstate = (event: PopStateEvent) => {
+      isBrowserTransition = event.hasUAVisualTransition;
+    };
+
+    globalThis.addEventListener("popstate", onpopstate);
+    return () => {
+      globalThis.removeEventListener("popstate", onpopstate);
+      cancelAnimationFrame(pending.frame);
+    };
+  });
+
+  afterNavigate(() => {
+    if (!isBrowserTransition) return;
+
+    cancelAnimationFrame(pending.frame);
+    pending.frame = requestAnimationFrame(() => {
+      pending.frame = requestAnimationFrame(() => {
+        isBrowserTransition = false;
+      });
+    });
+  });
+
   const hasContextualActions = $derived(
     !!$navbarState.contextualActions || !!$navbarState.toastActions,
   );
@@ -34,6 +62,7 @@
   <div
     class="trakt-mobile-navbar"
     class:has-contextual-content={hasContextualActions}
+    class:is-browser-transition={isBrowserTransition}
     style="--contextual-height: {$observedDimension}px;"
   >
     {#if $navbarState.toastActions || $navbarState.contextualActions}
@@ -147,6 +176,10 @@
 
     &.has-contextual-content {
       gap: var(--gap-m);
+    }
+
+    &.is-browser-transition {
+      transition: none;
     }
   }
 
