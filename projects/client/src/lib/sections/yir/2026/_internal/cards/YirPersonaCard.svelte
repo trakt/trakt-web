@@ -52,6 +52,7 @@
   .trakt-yir-persona-card {
     perspective: 1000px;
     width: 100%;
+    text-align: start;
   }
 
   .yir-persona-card-frame {
