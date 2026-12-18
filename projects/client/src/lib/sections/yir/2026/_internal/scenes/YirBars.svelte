@@ -162,13 +162,12 @@
 
   .yir-bar-peak {
     position: absolute;
-    inset-inline-start: 50%;
+    inset-inline-start: calc(50% - var(--ni-8) / 2);
     bottom: calc(var(--v) * 100% + var(--ni-6));
     width: var(--ni-8);
     aspect-ratio: 1;
     border-radius: 50%;
     background: var(--color-yir-accent);
-    translate: -50% 0;
     transform: scale(0);
     transition: transform calc(var(--yir-beat) * 5) cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--yir-beat) * 11);
   }
