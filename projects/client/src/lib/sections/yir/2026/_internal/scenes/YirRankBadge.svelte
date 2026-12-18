@@ -1,8 +1,11 @@
 <script lang="ts">
-  const { rank }: { rank: number } = $props();
+  const { rank, size = "small" }: { rank: number; size?: "small" | "large" } =
+    $props();
 </script>
 
-<span class="trakt-yir-rank-badge" aria-hidden="true">{rank}</span>
+<span class="trakt-yir-rank-badge" data-size={size} aria-hidden="true">
+  {rank}
+</span>
 
 <style lang="scss">
   .trakt-yir-rank-badge {
@@ -19,6 +22,12 @@
     line-height: 1;
     text-align: center;
     font-variant-numeric: lining-nums tabular-nums;
+
+    &[data-size="large"] {
+      inset-inline-start: calc(-1 * var(--ni-12));
+      bottom: calc(-1 * var(--ni-12));
+      font-size: var(--ni-32);
+    }
   }
 
   :global(.trakt-link) .trakt-yir-rank-badge {

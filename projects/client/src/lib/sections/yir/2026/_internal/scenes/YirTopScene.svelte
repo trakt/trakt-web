@@ -9,6 +9,7 @@
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import YirScene from "./YirScene.svelte";
   import YirPosterRail from "./YirPosterRail.svelte";
+  import YirRankBadge from "./YirRankBadge.svelte";
 
   const {
     id,
@@ -42,10 +43,12 @@
   {#if lead}
     <Link href={url(lead)} color="inherit">
       <article class="yir-top-lead" data-reveal style:--d="calc(var(--yir-beat) * 2)">
-        <div class="yir-top-cover">
-          <CrossOriginImage src={lead.entry.cover.url.medium} alt="" />
+        <div class="yir-top-figure">
+          <div class="yir-top-cover">
+            <CrossOriginImage src={lead.entry.cover.url.medium} alt="" />
+          </div>
+          <YirRankBadge rank={1} size="large" />
         </div>
-        <span class="yir-top-rank is-lead" aria-hidden="true">1</span>
         <div class="yir-top-lead-copy">
           <span data-hover-line class="yir-top-lead-title">{lead.entry.title}</span>
           <dl>
@@ -122,6 +125,10 @@
     gap: var(--ni-24);
   }
 
+  .yir-top-figure {
+    position: relative;
+  }
+
   .yir-top-cover {
     position: relative;
     aspect-ratio: 2.39 / 1;
@@ -141,30 +148,6 @@
       height: 100%;
       object-fit: cover;
     }
-  }
-
-  .yir-top-rank {
-    font-family: var(--yir-font-display);
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-
-    &.is-lead {
-      position: absolute;
-      inset-block-start: 0;
-      inset-inline-start: 0;
-      display: grid;
-      place-items: center;
-      min-inline-size: 1.4em;
-      padding: 0.16em 0.34em 0.1em;
-      font-size: clamp(var(--ni-24), 3vw, var(--ni-40));
-      background: var(--color-yir-badge-background);
-      border-start-start-radius: var(--border-radius-m);
-      border-end-end-radius: var(--border-radius-m);
-    }
-  }
-
-  :global(.trakt-link) .yir-top-rank {
-    color: var(--color-yir-badge-foreground);
   }
 
   .yir-top-lead-copy {
@@ -213,24 +196,8 @@
     color: var(--color-yir-text-muted);
   }
 
-  .yir-top-rank.is-lead {
-    transition:
-      opacity calc(var(--yir-beat) * 9) ease calc(var(--yir-beat) * 5),
-      translate calc(var(--yir-beat) * 9) var(--yir-ease) calc(var(--yir-beat) * 5),
-      scale calc(var(--yir-beat) * 9) var(--yir-ease) calc(var(--yir-beat) * 5);
-  }
-
-  :global(.trakt-yir-scene:not(.is-in)) .yir-top-rank.is-lead {
-    opacity: 0;
-    translate: -0.2em 0;
-    scale: 0.85;
-  }
-
-  .yir-top-cover :global(img),
-  .yir-top-rank {
-    transition:
-      scale calc(var(--yir-beat) * 14) var(--yir-ease),
-      color calc(var(--yir-beat) * 3) ease;
+  .yir-top-cover :global(img) {
+    transition: scale calc(var(--yir-beat) * 14) var(--yir-ease);
   }
 
   @media (hover: hover) {
@@ -240,13 +207,4 @@
 
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .yir-top-rank.is-lead,
-    :global(.trakt-yir-scene:not(.is-in)) .yir-top-rank.is-lead {
-      opacity: 1;
-      translate: none;
-      scale: none;
-      transition: none;
-    }
-  }
 </style>
