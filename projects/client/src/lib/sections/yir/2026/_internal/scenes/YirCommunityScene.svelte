@@ -20,6 +20,7 @@
   import YirCountUp from "./YirCountUp.svelte";
   import YirRailDots from "./YirRailDots.svelte";
   import type { YirRailProgress } from "./YirRailProgress.ts";
+  import YirRankBadge from "./YirRankBadge.svelte";
   import YirScene from "./YirScene.svelte";
   import type { YirCommunitySceneProps } from "./YirCommunitySceneProps.ts";
   import { toYirCommunityRank } from "./toYirCommunityRank.ts";
@@ -231,9 +232,7 @@
                         src={item.entry.poster.url.medium}
                         alt=""
                       />
-                      <span class="yir-community-rank" aria-hidden="true">
-                        {position + 1}
-                      </span>
+                      <YirRankBadge rank={position + 1} />
                     </div>
                     <span data-hover-line class="yir-community-title">
                       {item.entry.title}
@@ -462,19 +461,6 @@
         transform: translateY(calc(-1 * var(--ni-4)));
       }
     }
-  }
-
-  .yir-community-poster .yir-community-rank {
-    position: absolute;
-    inset-inline-start: calc(-1 * var(--ni-8));
-    bottom: calc(-1 * var(--ni-8));
-    font-family: var(--yir-font-display);
-    font-size: clamp(var(--ni-56), 28cqi, var(--ni-80));
-    line-height: 0.8;
-    color: var(--color-yir-rank-fill);
-    -webkit-text-stroke: var(--ni-8) var(--color-yir-rank-stroke);
-    paint-order: stroke fill;
-    font-variant-numeric: tabular-nums;
   }
 
   .yir-community-label {
