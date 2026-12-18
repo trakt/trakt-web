@@ -1,7 +1,7 @@
 <script lang="ts">
   import { browser } from "$app/environment";
   import { goto } from "$app/navigation";
-  import { page } from "$app/state";
+  import { navigating, page } from "$app/state";
   import { shortcut } from "@svelte-put/shortcut";
   import { map } from "rxjs";
 
@@ -45,6 +45,8 @@
     onShare?: () => void;
     slurm?: string;
   } = $props();
+
+  const isReturning = navigating.type === "popstate";
 
   const profileQuery = $derived(useQuery(userProfileQuery({ slug, slurm })));
   const profile = $derived(profileQuery.pipe(map(($q) => $q.data)));
@@ -122,6 +124,7 @@
           isVip: $profile.isVip || $profile.isDirector,
         }}
         size="small"
+        animate={!isReturning}
       />
       <span class="review-header-username">
         <Link href={UrlBuilder.profile.user(slug)} color="inherit">

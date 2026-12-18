@@ -14,6 +14,7 @@
     icon?: Snippet;
     onClick?: () => void;
     linked?: boolean;
+    animate?: boolean;
   };
 
   const {
@@ -22,6 +23,7 @@
     icon,
     onClick,
     linked = true,
+    animate = true,
   }: UserAvatarProps = $props();
 </script>
 
@@ -35,6 +37,7 @@
       <CrossOriginImage
         src={user.avatar.url}
         alt={m.image_alt_user_avatar({ username: user.username })}
+        {animate}
       />
     </UserTierRing>
 
