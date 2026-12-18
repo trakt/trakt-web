@@ -2,6 +2,7 @@
   import Link from "$lib/components/link/Link.svelte";
   import CrossOriginImage from "$lib/features/image/components/CrossOriginImage.svelte";
   import YirRailDots from "./YirRailDots.svelte";
+  import YirRankBadge from "./YirRankBadge.svelte";
   import type { YirPosterRailProps } from "./YirPosterRailProps.ts";
   import type { YirRailProgress } from "./YirRailProgress.ts";
   import { trackRailProgress } from "./trackRailProgress.ts";
@@ -24,7 +25,7 @@
         <Link href={item.href} color="inherit">
           <div class="rail-poster">
             <CrossOriginImage src={item.posterUrl} alt="" />
-            <span class="rail-rank" aria-hidden="true">{position + startRank}</span>
+            <YirRankBadge rank={position + startRank} />
           </div>
           <span data-hover-line class="rail-title">{item.title}</span>
         </Link>
@@ -90,6 +91,7 @@
     aspect-ratio: 2 / 3;
     border-radius: var(--border-radius-s);
     background: var(--color-yir-surface-chip);
+    transition: transform var(--transition-increment) ease-out;
 
     :global(img) {
       position: absolute;
@@ -99,28 +101,10 @@
       height: 100%;
       object-fit: cover;
       border-radius: inherit;
-      transition: transform var(--transition-increment) ease-out;
     }
   }
 
-  .rail-poster .rail-rank {
-    position: absolute;
-    inset-inline-start: calc(-1 * var(--ni-8));
-    bottom: calc(-1 * var(--ni-8));
-    font-family: var(--yir-font-display);
-    font-size: clamp(var(--ni-56), 28cqi, var(--ni-80));
-    line-height: 0.8;
-    color: var(--color-yir-rank-fill);
-    -webkit-text-stroke: var(--ni-8) var(--color-yir-rank-stroke);
-    paint-order: stroke fill;
-    font-variant-numeric: tabular-nums;
-    transition:
-      scale calc(var(--yir-beat) * 14) var(--yir-ease),
-      color calc(var(--yir-beat) * 3) ease;
-  }
-
   .rail-title {
-    margin-top: var(--ni-20);
     font-weight: 600;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -128,14 +112,8 @@
   }
 
   @include for-mouse {
-    .rail-list li:hover .rail-poster :global(img) {
+    .rail-list li:hover .rail-poster {
       transform: translateY(calc(-1 * var(--ni-6)));
-    }
-  }
-
-  @media (hover: hover) {
-    .rail-list li:hover .rail-poster .rail-rank {
-      color: var(--color-yir-accent);
     }
   }
 </style>

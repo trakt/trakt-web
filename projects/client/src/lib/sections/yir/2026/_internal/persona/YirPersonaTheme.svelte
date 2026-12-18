@@ -4,7 +4,6 @@
   import type { Snippet } from "svelte";
   import { personaFonts } from "./personaFonts";
   import { personaPalette } from "./personaPalette";
-  import { contrastedAccent } from "./contrastedAccent";
   import { yirBeats } from "./yirBeats";
 
   const {
@@ -18,16 +17,6 @@
   } = $props();
 
   const palette = $derived(personaPalette(persona));
-
-  const RANK_FILL = "oklch(99.0% 0.004 300)";
-  const RANK_CONTRAST = 4.5;
-  const rankStroke = $derived(
-    contrastedAccent({
-      color: palette.accent,
-      against: RANK_FILL,
-      minContrast: RANK_CONTRAST,
-    }),
-  );
 
   const fontsUrl = $derived(
     personaFonts(
@@ -46,8 +35,6 @@
   style:--yir-persona-background={palette.background}
   style:--yir-persona-ink={palette.ink}
   style:--yir-persona-accent={palette.accent}
-  style:--yir-rank-fill={RANK_FILL}
-  style:--yir-rank-stroke={rankStroke}
   style:--yir-font-display={palette.display}
   style:--yir-digit-width={palette.digitWidth}
   style:--yir-font-body={palette.body}
@@ -86,8 +73,6 @@
     --color-yir-upgrade-glow: color-mix(in srgb, var(--yir-persona-accent) 60%, transparent);
     --yir-poster-ground: color-mix(in srgb, var(--yir-persona-accent) 18%, var(--shade-1000));
     --color-yir-poster-foreground: var(--shade-10);
-    --color-yir-rank-fill: var(--yir-rank-fill);
-    --color-yir-rank-stroke: var(--yir-rank-stroke);
     --color-yir-poster-background: var(--yir-poster-ground);
     --color-yir-poster-surface: color-mix(in srgb, var(--shade-10) 6%, var(--yir-poster-ground));
     --color-yir-poster-surface-raised: color-mix(in srgb, var(--shade-10) 12%, var(--yir-poster-ground));
