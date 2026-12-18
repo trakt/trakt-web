@@ -1,8 +1,9 @@
 <script lang="ts">
-  import { navigating } from "$app/state";
+  import { navigating, page } from "$app/state";
   import * as m from "$lib/features/i18n/messages";
   import { whenInViewport } from "$lib/utils/actions/whenInViewport";
   import type { Snippet } from "svelte";
+  import { rememberScene } from "./rememberScene";
   import { useSkipAnimationsOnReturn } from "./useSkipAnimationsOnReturn";
   import { whenRevealed } from "./whenRevealed";
 
@@ -23,6 +24,7 @@
   } = $props();
 
   const isReturning = navigating.type === "popstate";
+  const sceneKey = $derived(`${page.url.pathname}#${id}`);
 
   let isInView = $state(isReturning);
   let isHeaderInView = $state(isReturning);
@@ -36,6 +38,7 @@
   class="trakt-yir-scene"
   class:is-in={isInView}
   use:skipAnimationsOnReturn
+  use:rememberScene={sceneKey}
   use:whenInViewport={{
     callback: () => (isInView = true),
     rootMargin: "0px 0px 50% 0px",
@@ -75,7 +78,7 @@
     background: var(--color-yir-background);
     color: var(--color-yir-text-primary);
     content-visibility: auto;
-    contain-intrinsic-size: auto 100dvh;
+    contain-intrinsic-size: auto var(--yir-scene-height, 100dvh);
   }
 
   .yir-scene-inner {
