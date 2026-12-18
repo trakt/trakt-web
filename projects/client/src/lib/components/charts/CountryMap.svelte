@@ -1,19 +1,23 @@
 <script lang="ts">
   import * as m from "$lib/features/i18n/messages.ts";
   import { useDimensionObserver } from "$lib/stores/css/useDimensionObserver";
-  import { geoNaturalEarth1, geoPath } from "d3";
   import { onMount } from "svelte";
   import { createMapInteraction } from "./_internal/createMapInteraction.svelte.ts";
   import {
     type CountryFeature,
     loadCountryFeatures,
   } from "./_internal/loadCountryFeatures.ts";
+  import { projectCountries } from "./_internal/projectCountries.ts";
   import type {
     CountryMapProps,
     CountryMapTooltipArgs,
   } from "./models/CountryMapProps.ts";
 
-  const { data, tooltip, label = m.chart_label_country_map() }: CountryMapProps = $props();
+  const {
+    data,
+    tooltip,
+    label = m.chart_label_country_map(),
+  }: CountryMapProps = $props();
 
   // When the pointer is within this many px of the map's top edge, flip the
   // tooltip below the pointer so it isn't clipped by the map's container.
@@ -38,14 +42,16 @@
   // World geometry is static and loaded once; onMount (not $effect) since there
   // are no reactive deps, just a mount-time fetch. The guard drops a late
   // resolution if we unmount first. loadCountryFeatures caches across instances.
-  let features = $state<CountryFeature[]>([]);
+  let features = $state.raw<CountryFeature[]>([]);
   onMount(() => {
     let active = true;
     loadCountryFeatures()
       .then((collection) => {
         if (active) features = collection.features;
       })
-      .catch(() => {/* loadCountryFeatures already logs the failure */});
+      .catch(() => {
+        /* loadCountryFeatures already logs the failure */
+      });
     return () => {
       active = false;
     };
@@ -81,24 +87,13 @@
     const height = $observedHeight;
     if (width === 0 || height === 0 || features.length === 0) return [];
 
-    const projection = geoNaturalEarth1().fitSize([width, height], {
-      type: "FeatureCollection",
-      features,
-    });
-    const toPath = geoPath(projection);
-
-    return features.map((feature) => {
-      const code = feature.properties.code;
-      const value = valueByCode.get(code);
+    return projectCountries({ features, width, height }).map((country) => {
+      const value = valueByCode.get(country.code);
       const interactive = value != null;
-      const [cx, cy] = toPath.centroid(feature);
       return {
-        code,
+        ...country,
         value,
         interactive,
-        cx,
-        cy,
-        path: toPath(feature) ?? "",
         fill: interactive ? fillFor(value) : "var(--color-map-chart-missing)",
       };
     });
