@@ -2,6 +2,7 @@
   import "./fallback-fonts.css";
   import type { YirPersonaId } from "$lib/requests/models/YirPersonaId";
   import type { Snippet } from "svelte";
+  import { loadPersonaFonts } from "./loadPersonaFonts";
   import { personaFonts } from "./personaFonts";
   import { personaPalette } from "./personaPalette";
   import { contrastedAccent } from "./contrastedAccent";
@@ -33,11 +34,9 @@
       [persona, runnerUp].filter((id): id is YirPersonaId => id != null),
     ),
   );
-</script>
 
-<svelte:head>
-  <link href={fontsUrl} rel="stylesheet" />
-</svelte:head>
+  $effect(() => loadPersonaFonts(fontsUrl));
+</script>
 
 <div
   class="trakt-yir-persona-theme"
