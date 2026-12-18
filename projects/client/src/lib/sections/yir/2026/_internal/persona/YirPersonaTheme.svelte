@@ -4,6 +4,7 @@
   import type { Snippet } from "svelte";
   import { personaFonts } from "./personaFonts";
   import { personaPalette } from "./personaPalette";
+  import { contrastedAccent } from "./contrastedAccent";
   import { yirBeats } from "./yirBeats";
 
   const {
@@ -17,6 +18,15 @@
   } = $props();
 
   const palette = $derived(personaPalette(persona));
+
+  const BADGE_CONTRAST = 4.5;
+  const badgeBackground = $derived(
+    contrastedAccent({
+      color: palette.accent,
+      against: palette.background,
+      minContrast: BADGE_CONTRAST,
+    }),
+  );
 
   const fontsUrl = $derived(
     personaFonts(
@@ -35,6 +45,7 @@
   style:--yir-persona-background={palette.background}
   style:--yir-persona-ink={palette.ink}
   style:--yir-persona-accent={palette.accent}
+  style:--yir-badge-background={badgeBackground}
   style:--yir-font-display={palette.display}
   style:--yir-digit-width={palette.digitWidth}
   style:--yir-font-body={palette.body}
@@ -66,7 +77,7 @@
     --color-yir-border-subtle: color-mix(in srgb, var(--yir-persona-ink) 30%, var(--yir-persona-background));
     --color-yir-separator: color-mix(in srgb, var(--yir-persona-ink) 16%, var(--yir-persona-background));
     --color-yir-arrow: color-mix(in srgb, var(--yir-persona-ink) 40%, var(--yir-persona-background));
-    --color-yir-badge-background: var(--yir-persona-accent);
+    --color-yir-badge-background: var(--yir-badge-background);
     --color-yir-badge-foreground: var(--yir-persona-background);
     --color-yir-title-chip-background: color-mix(in srgb, var(--yir-persona-background) 70%, transparent);
     --color-yir-tooltip-background: color-mix(in srgb, var(--yir-persona-background) 94%, var(--yir-persona-ink));
