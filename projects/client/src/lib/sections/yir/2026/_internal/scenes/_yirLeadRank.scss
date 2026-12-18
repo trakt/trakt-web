@@ -1,0 +1,8 @@
+@mixin yir-lead-rank-host(
+  $size: clamp(var(--ni-120), 22vw, var(--ni-320))
+) {
+  --yir-lead-rank-size: #{$size};
+
+  position: relative;
+  margin-block-start: calc(var(--yir-lead-rank-size) * 0.8 * 0.4);
+}
