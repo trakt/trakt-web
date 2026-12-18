@@ -2,8 +2,9 @@
   import { navigating, page } from "$app/state";
   import * as m from "$lib/features/i18n/messages";
   import { whenInViewport } from "$lib/utils/actions/whenInViewport";
-  import type { Snippet } from "svelte";
+  import { untrack, type Snippet } from "svelte";
   import { rememberScene } from "./rememberScene";
+  import { sceneMemory } from "./sceneMemory";
   import { useSkipAnimationsOnReturn } from "./useSkipAnimationsOnReturn";
   import { whenRevealed } from "./whenRevealed";
 
@@ -26,10 +27,20 @@
   const isReturning = navigating.type === "popstate";
   const sceneKey = $derived(`${page.url.pathname}#${id}`);
 
+  const isDeferred = untrack(
+    () =>
+      isReturning &&
+      sceneMemory.heights.has(sceneKey) &&
+      !sceneMemory.nearby.has(sceneKey),
+  );
+
+  let isMounted = $state(!isDeferred);
+
   let isInView = $state(isReturning);
   let isHeaderInView = $state(isReturning);
 
   const skipAnimationsOnReturn = useSkipAnimationsOnReturn();
+  const whenNearViewport = whenInViewport;
 </script>
 
 <section
@@ -39,33 +50,41 @@
   class:is-in={isInView}
   use:skipAnimationsOnReturn
   use:rememberScene={sceneKey}
+  use:whenNearViewport={{
+    callback: () => (isMounted = true),
+    rootMargin: "100% 0px 100% 0px",
+  }}
   use:whenInViewport={{
     callback: () => (isInView = true),
     rootMargin: "0px 0px 50% 0px",
   }}
 >
-  <div class="yir-scene-inner">
-    <header
-      class="yir-scene-header"
-      class:is-in={isHeaderInView}
-      use:whenRevealed={() => (isHeaderInView = true)}
-    >
-      <span class="yir-scene-kicker" data-reveal>
-        {m.yir_2026_scene_kicker({
-          number: String(index).padStart(2, "0"),
-          title: kicker,
-        })}
-      </span>
-      <h2 class="yir-scene-title" data-reveal style:--d="calc(var(--yir-beat) * 0.4)">
-        <span class="yir-scene-title-wipe"><span class="yir-scene-title-text">{title}</span></span>
-      </h2>
-      {#if lead}
-        <p class="yir-scene-lead" data-reveal style:--d="var(--yir-beat)">{lead}</p>
-      {/if}
-    </header>
+  {#if !isMounted}
+    <div class="yir-scene-placeholder"></div>
+  {:else}
+    <div class="yir-scene-inner">
+      <header
+        class="yir-scene-header"
+        class:is-in={isHeaderInView}
+        use:whenRevealed={() => (isHeaderInView = true)}
+      >
+        <span class="yir-scene-kicker" data-reveal>
+          {m.yir_2026_scene_kicker({
+            number: String(index).padStart(2, "0"),
+            title: kicker,
+          })}
+        </span>
+        <h2 class="yir-scene-title" data-reveal style:--d="calc(var(--yir-beat) * 0.4)">
+          <span class="yir-scene-title-wipe"><span class="yir-scene-title-text">{title}</span></span>
+        </h2>
+        {#if lead}
+          <p class="yir-scene-lead" data-reveal style:--d="var(--yir-beat)">{lead}</p>
+        {/if}
+      </header>
 
-    {@render children(isInView)}
-  </div>
+      {@render children(isInView)}
+    </div>
+  {/if}
 </section>
 
 <style lang="scss">
@@ -79,6 +98,10 @@
     color: var(--color-yir-text-primary);
     content-visibility: auto;
     contain-intrinsic-size: auto var(--yir-scene-height, 100dvh);
+  }
+
+  .yir-scene-placeholder {
+    block-size: var(--yir-scene-height);
   }
 
   .yir-scene-inner {
