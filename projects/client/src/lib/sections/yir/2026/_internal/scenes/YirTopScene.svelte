@@ -9,6 +9,7 @@
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import YirScene from "./YirScene.svelte";
   import YirPosterRail from "./YirPosterRail.svelte";
+  import YirRankBadge from "./YirRankBadge.svelte";
 
   const {
     id,
@@ -41,10 +42,12 @@
   {#if lead}
     <Link href={url(lead)} color="inherit">
       <article class="yir-top-lead" data-reveal style:--d="calc(var(--yir-beat) * 2)">
-        <div class="yir-top-cover">
-          <CrossOriginImage src={lead.entry.cover.url.medium} alt="" />
+        <div class="yir-top-figure">
+          <div class="yir-top-cover">
+            <CrossOriginImage src={lead.entry.cover.url.medium} alt="" />
+          </div>
+          <YirRankBadge rank={1} size="large" />
         </div>
-        <span class="yir-top-rank is-lead" aria-hidden="true">1</span>
         <div class="yir-top-lead-copy">
           <span data-hover-line class="yir-top-lead-title">{lead.entry.title}</span>
           <dl>
@@ -91,6 +94,10 @@
     gap: var(--ni-24);
   }
 
+  .yir-top-figure {
+    position: relative;
+  }
+
   .yir-top-cover {
     position: relative;
     aspect-ratio: 2.39 / 1;
@@ -109,26 +116,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-    }
-  }
-
-  .yir-top-rank {
-    font-family: var(--yir-font-display);
-    line-height: 0.8;
-    color: transparent;
-    -webkit-text-stroke: var(--ni-2) var(--color-yir-accent);
-    font-variant-numeric: tabular-nums;
-
-    &.is-lead {
-      position: absolute;
-      inset-inline-start: var(--ni-16);
-      top: 0;
-      font-size: clamp(var(--ni-120), 22vw, var(--ni-320));
-      color: var(--color-yir-accent);
-      -webkit-text-stroke: 0;
-      transform: translateY(-40%);
-      text-shadow: 0 var(--ni-8) var(--ni-32)
-        color-mix(in srgb, var(--color-yir-background) 60%, transparent);
     }
   }
 
@@ -178,24 +165,8 @@
     color: var(--color-yir-text-muted);
   }
 
-  .yir-top-rank.is-lead {
-    transition:
-      opacity calc(var(--yir-beat) * 9) ease calc(var(--yir-beat) * 5),
-      translate calc(var(--yir-beat) * 9) var(--yir-ease) calc(var(--yir-beat) * 5),
-      scale calc(var(--yir-beat) * 9) var(--yir-ease) calc(var(--yir-beat) * 5);
-  }
-
-  :global(.trakt-yir-scene:not(.is-in)) .yir-top-rank.is-lead {
-    opacity: 0;
-    translate: -0.2em 0;
-    scale: 0.85;
-  }
-
-  .yir-top-cover :global(img),
-  .yir-top-rank {
-    transition:
-      scale calc(var(--yir-beat) * 14) var(--yir-ease),
-      color calc(var(--yir-beat) * 3) ease;
+  .yir-top-cover :global(img) {
+    transition: scale calc(var(--yir-beat) * 14) var(--yir-ease);
   }
 
   @media (hover: hover) {
@@ -205,13 +176,4 @@
 
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .yir-top-rank.is-lead,
-    :global(.trakt-yir-scene:not(.is-in)) .yir-top-rank.is-lead {
-      opacity: 1;
-      translate: none;
-      scale: none;
-      transition: none;
-    }
-  }
 </style>
