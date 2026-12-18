@@ -1,6 +1,11 @@
 import type { YirRailProgress } from './YirRailProgress.ts';
 import { railProgress } from './railProgress.ts';
 
+type OnChange = (progress: YirRailProgress | null) => void;
+
+const queue = new Map<HTMLElement, OnChange>();
+const state = { frame: 0 };
+
 function cardStep(node: HTMLElement) {
   const [first, second] = Array.from(node.children);
   if (!(first instanceof HTMLElement) || !(second instanceof HTMLElement)) {
@@ -10,39 +15,43 @@ function cardStep(node: HTMLElement) {
   return Math.abs(second.offsetLeft - first.offsetLeft);
 }
 
-export function trackRailProgress(
-  node: HTMLElement,
-  onChange: (progress: YirRailProgress | null) => void,
-) {
-  const state = { frame: 0 };
+const measure = (node: HTMLElement) =>
+  railProgress({
+    scrolled: node.scrollLeft,
+    scrollWidth: node.scrollWidth,
+    clientWidth: node.clientWidth,
+    step: cardStep(node),
+  });
 
-  const measure = () => {
-    state.frame = 0;
-    onChange(
-      railProgress({
-        scrolled: node.scrollLeft,
-        scrollWidth: node.scrollWidth,
-        clientWidth: node.clientWidth,
-        step: cardStep(node),
-      }),
-    );
-  };
+function flush() {
+  state.frame = 0;
+  const measured = Array.from(queue, ([node, onChange]) => ({
+    onChange,
+    progress: measure(node),
+  }));
+  queue.clear();
 
-  const schedule = () => {
-    if (state.frame) return;
-    state.frame = requestAnimationFrame(measure);
-  };
+  measured.forEach(({ onChange, progress }) => onChange(progress));
+}
 
-  const observer = new ResizeObserver(schedule);
+function schedule(node: HTMLElement, onChange: OnChange) {
+  queue.set(node, onChange);
+  state.frame ||= requestAnimationFrame(flush);
+}
+
+export function trackRailProgress(node: HTMLElement, onChange: OnChange) {
+  const update = () => schedule(node, onChange);
+
+  const observer = new ResizeObserver(update);
   observer.observe(node);
-  node.addEventListener('scroll', schedule, { passive: true });
-  schedule();
+  node.addEventListener('scroll', update, { passive: true });
+  update();
 
   return {
     destroy() {
-      cancelAnimationFrame(state.frame);
+      queue.delete(node);
       observer.disconnect();
-      node.removeEventListener('scroll', schedule);
+      node.removeEventListener('scroll', update);
     },
   };
 }
