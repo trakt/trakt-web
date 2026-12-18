@@ -2,6 +2,7 @@
   import Link from "$lib/components/link/Link.svelte";
   import CrossOriginImage from "$lib/features/image/components/CrossOriginImage.svelte";
   import YirRailDots from "./YirRailDots.svelte";
+  import YirRankBadge from "./YirRankBadge.svelte";
   import type { YirPosterRailProps } from "./YirPosterRailProps.ts";
   import type { YirRailProgress } from "./YirRailProgress.ts";
   import { trackRailProgress } from "./trackRailProgress.ts";
@@ -24,7 +25,7 @@
         <Link href={item.href} color="inherit">
           <div class="rail-poster">
             <CrossOriginImage src={item.posterUrl} alt="" />
-            <span class="rail-rank" aria-hidden="true">{position + startRank}</span>
+            <YirRankBadge rank={position + startRank} />
           </div>
           <span data-hover-line class="rail-title">{item.title}</span>
         </Link>
@@ -103,27 +104,6 @@
     }
   }
 
-  .rail-poster .rail-rank {
-    position: absolute;
-    inset-inline-start: calc(-1 * var(--ni-8));
-    --rail-rank-stroke: var(--ni-8);
-
-    // The box is trimmed to the digits, so the outline's lower edge lands on
-    // the poster's bottom edge in every persona font.
-    bottom: calc(var(--rail-rank-stroke) / 2);
-    font-family: var(--yir-font-display);
-    font-size: clamp(var(--ni-56), 28cqi, var(--ni-80));
-    line-height: 0.8;
-    text-box: trim-both cap alphabetic;
-    color: var(--color-yir-rank-fill);
-    -webkit-text-stroke: var(--rail-rank-stroke) var(--color-yir-rank-stroke);
-    paint-order: stroke fill;
-    font-variant-numeric: lining-nums tabular-nums;
-    transition:
-      scale calc(var(--yir-beat) * 14) var(--yir-ease),
-      color calc(var(--yir-beat) * 3) ease;
-  }
-
   .rail-title {
     font-weight: 600;
     overflow: hidden;
@@ -134,12 +114,6 @@
   @include for-mouse {
     .rail-list li:hover .rail-poster {
       transform: translateY(calc(-1 * var(--ni-6)));
-    }
-  }
-
-  @media (hover: hover) {
-    .rail-list li:hover .rail-poster .rail-rank {
-      color: var(--color-yir-accent);
     }
   }
 </style>

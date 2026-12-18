@@ -104,11 +104,6 @@
           gap: var(--ni-16);
           padding-block-start: 0;
         }
-
-        :global(.rail-list .rail-poster .rail-rank) {
-          font-size: clamp(var(--ni-32), 30cqi, var(--ni-80));
-          --rail-rank-stroke: var(--ni-6);
-        }
       }
 
       .yir-top-board .yir-top-cover {
