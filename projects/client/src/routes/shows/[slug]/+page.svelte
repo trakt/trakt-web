@@ -1,6 +1,6 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
-  import { page } from "$app/state";
+  import { navigating, page } from "$app/state";
   import { useParameters } from "$lib/features/parameters/useParameters";
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import TraktPage from "$lib/sections/layout/TraktPage.svelte";
@@ -74,7 +74,21 @@
     if (!isNaN(currentSeason)) return;
     if ($show == null || isNaN(effectiveSeason)) return;
 
-    goToSeason($show.slug, effectiveSeason);
+    const slug = $show.slug;
+    const season = effectiveSeason;
+    const pathname = page.url.pathname;
+    const state = { isCurrent: true };
+
+    const arrived = navigating.complete?.catch(() => undefined);
+
+    (arrived ?? Promise.resolve()).then(() => {
+      if (!state.isCurrent || page.url.pathname !== pathname) return;
+      goToSeason(slug, season);
+    });
+
+    return () => {
+      state.isCurrent = false;
+    };
   });
 
   const hasCoreData = $derived(
