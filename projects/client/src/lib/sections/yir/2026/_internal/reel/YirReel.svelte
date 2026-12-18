@@ -598,17 +598,19 @@
         >
           <div class="yir-reel-sticky">
             <span class="yir-reel-kicker is-mobile">{mobileKicker}</span>
-            <div
-              class="yir-reel-card is-mobile"
-              style:--rotation="{mobileRotation}deg"
-              style:--appear={Math.min(1, flip.mobile * 3)}
-            >
-              <YirReelFlipCard
-                {primary}
-                {runner}
-                faces={live.mobile}
-                isFlipped={mobileRotation >= 90}
-              />
+            <div class="yir-reel-card-slot is-mobile">
+              <div
+                class="yir-reel-card is-mobile"
+                style:--rotation="{mobileRotation}deg"
+                style:--appear={Math.min(1, flip.mobile * 3)}
+              >
+                <YirReelFlipCard
+                  {primary}
+                  {runner}
+                  faces={live.mobile}
+                  isFlipped={mobileRotation >= 90}
+                />
+              </div>
             </div>
 
             <span class="yir-reel-kicker is-desktop">
@@ -990,8 +992,20 @@
       scale(calc(0.85 + 0.15 * var(--appear)));
 
     &.is-mobile {
-      margin-block-end: var(--ni-16);
+      width: min(78vw, calc(62dvh * 5 / 7), calc(100cqh * 5 / 7));
     }
+  }
+
+  .yir-reel-card-slot {
+    flex: 0 1 min(calc(78vw * 7 / 5), 62dvh);
+    align-self: stretch;
+    min-height: var(--ni-240);
+    margin-block-end: var(--ni-16);
+
+    container-type: size;
+    display: grid;
+    justify-items: center;
+    align-items: start;
   }
 
   .yir-reel-traits {
@@ -1020,11 +1034,13 @@
     height: auto;
     min-height: 100dvh;
     padding-top: max(var(--ni-64), var(--yir-reel-safe-top));
-    padding-bottom: calc(var(--ni-160) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(var(--ni-120) + env(safe-area-inset-bottom, 0px));
   }
 
   .is-finale .yir-reel-sticky {
     @include finale-clears-cta;
+    height: 100dvh;
+    min-height: min-content;
 
     @include split-stage {
       box-sizing: content-box;
@@ -1040,7 +1056,7 @@
 
   .yir-reel-finale-spacer {
     display: block;
-    flex: 1 0 var(--ni-24);
+    flex: 1 0 var(--ni-12);
 
     @include split-stage {
       flex: initial;
