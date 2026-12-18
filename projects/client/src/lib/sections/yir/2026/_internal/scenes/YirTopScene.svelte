@@ -86,9 +86,12 @@
   @use "$style/scss/mixins/index" as *;
 
   .yir-top-lead {
+    --yir-lead-rank-size: clamp(var(--ni-120), 22vw, var(--ni-320));
+
     position: relative;
     display: grid;
     gap: var(--ni-24);
+    margin-block-start: calc(var(--yir-lead-rank-size) * 0.8 * 0.4);
   }
 
   .yir-top-cover {
@@ -123,7 +126,7 @@
       position: absolute;
       inset-inline-start: var(--ni-16);
       top: 0;
-      font-size: clamp(var(--ni-120), 22vw, var(--ni-320));
+      font-size: var(--yir-lead-rank-size);
       color: var(--color-yir-accent);
       -webkit-text-stroke: 0;
       transform: translateY(-40%);
