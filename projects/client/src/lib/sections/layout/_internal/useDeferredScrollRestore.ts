@@ -80,12 +80,17 @@ function targetTop(spot: ScrollSpot): number | null {
   );
 }
 
+const SUBPIXEL_TOLERANCE = 1;
+
+const canReach = (max: number, target: number) =>
+  max + SUBPIXEL_TOLERANCE >= target;
+
 const maxScrollTop = () =>
   document.documentElement.scrollHeight - window.innerHeight;
 
 function restoreRail(id: string, left: number): boolean {
   const rail = document.getElementById(id);
-  if (!rail || rail.scrollWidth - rail.clientWidth < Math.abs(left)) {
+  if (!rail || !canReach(rail.scrollWidth - rail.clientWidth, Math.abs(left))) {
     return false;
   }
 
@@ -110,7 +115,7 @@ function scrollWhenReachable(spot: ScrollSpot): () => void {
 
   function tryPage() {
     const top = targetTop(spot);
-    if (top === null || maxScrollTop() < top) return;
+    if (top === null || !canReach(maxScrollTop(), top)) return;
 
     window.scrollTo({ top, behavior: 'instant' });
     pending.page = false;
