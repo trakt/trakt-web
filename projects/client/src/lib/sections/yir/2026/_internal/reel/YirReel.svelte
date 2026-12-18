@@ -14,6 +14,7 @@
   import { PINNED_SHARE } from "./PINNED_SHARE";
   import { reelSceneStops } from "./reelSceneStops";
   import { reelStops } from "./reelStops";
+  import { cardGlide } from "./cardGlide";
   import { cardRunnerTop } from "./cardRunnerTop";
   import { chapterFills } from "./chapterFills";
   import { nextReelStop } from "./nextReelStop";
@@ -184,6 +185,38 @@
   const isDesktopRunnerFace = $derived(flip.desktop < 0.6);
   const stampReveal = (rotation: number) =>
     clamp({ value: (rotation - 135) / 45, min: 0, max: 1 });
+  const factsReveal = (rotation: number) =>
+    runner ? stampReveal(rotation) : 1;
+
+  let glide = $state(0);
+  let finaleKicker = $state<HTMLElement>();
+  let cardSlot = $state<HTMLElement>();
+
+  const measureGlide = (sticky: HTMLElement) => {
+    if (!cardSlot) return;
+
+    const style = getComputedStyle(sticky);
+    const top = finaleKicker?.offsetHeight
+      ? finaleKicker.offsetTop
+      : cardSlot.offsetTop;
+
+    glide = cardGlide({
+      areaTop: parseFloat(style.paddingTop),
+      areaBottom: sticky.clientHeight - parseFloat(style.paddingBottom),
+      cardTop: top,
+      cardBottom: cardSlot.offsetTop + cardSlot.offsetHeight,
+    });
+  };
+
+  const trackGlide = (sticky: HTMLElement) => {
+    const observer = new ResizeObserver(() => measureGlide(sticky));
+    observer.observe(sticky);
+    if (cardSlot) observer.observe(cardSlot);
+
+    return { destroy: () => observer.disconnect() };
+  };
+
+  const cardGlideNow = $derived(glide * (1 - factsReveal(mobileRotation)));
   const mobileKicker = $derived(kicker(isMobileRunnerFace));
   const desktopKicker = $derived(kicker(isDesktopRunnerFace));
 
@@ -596,9 +629,19 @@
           bind:this={sceneElements[scenes.length - 1]}
           style:--p={at("card")}
         >
-          <div class="yir-reel-sticky">
-            <span class="yir-reel-kicker is-mobile">{mobileKicker}</span>
-            <div class="yir-reel-card-slot is-mobile">
+          <div class="yir-reel-sticky" use:trackGlide>
+            <span
+              class="yir-reel-kicker is-mobile"
+              bind:this={finaleKicker}
+              style:--glide="{cardGlideNow}px"
+            >
+              {mobileKicker}
+            </span>
+            <div
+              class="yir-reel-card-slot is-mobile"
+              bind:this={cardSlot}
+              style:--glide="{cardGlideNow}px"
+            >
               <div
                 class="yir-reel-card is-mobile"
                 style:--rotation="{mobileRotation}deg"
@@ -628,10 +671,18 @@
                 <YirHybridStamp name={runner.name} />
               </span>
             {/if}
-            <span class="yir-reel-sub">
+            <span
+              class="yir-reel-sub yir-reel-after-flip"
+              style:--reveal-mobile={factsReveal(mobileRotation)}
+              style:--reveal-desktop={factsReveal(desktopRotation)}
+            >
               <MessageWithBold message={rarityCopy} />
             </span>
-            <ul class="yir-reel-traits">
+            <ul
+              class="yir-reel-traits yir-reel-after-flip"
+              style:--reveal-mobile={factsReveal(mobileRotation)}
+              style:--reveal-desktop={factsReveal(desktopRotation)}
+            >
               {#each result.traits as trait (trait)}
                 <li>{traitLabel(trait)}</li>
               {/each}
@@ -639,8 +690,12 @@
 
             <span class="yir-reel-finale-spacer" aria-hidden="true"></span>
             <nav
-              class="yir-reel-chapters"
+              class="yir-reel-chapters yir-reel-after-flip"
               aria-label={m.yir_2026_reel_jump_back()}
+              style:--reveal-mobile={factsReveal(mobileRotation)}
+              style:--reveal-desktop={factsReveal(desktopRotation)}
+              data-hidden-mobile={factsReveal(mobileRotation) < 1}
+              data-hidden-desktop={factsReveal(desktopRotation) < 1}
             >
               <span>{m.yir_2026_reel_jump_back()}</span>
               {#each scenes.slice(0, -1) as scene (scene)}
@@ -996,6 +1051,11 @@
     }
   }
 
+  .yir-reel-kicker.is-mobile,
+  .yir-reel-card-slot {
+    translate: 0 var(--glide, 0px);
+  }
+
   .yir-reel-card-slot {
     flex: 0 1 min(calc(78vw * 7 / 5), 62dvh);
     align-self: stretch;
@@ -1098,7 +1158,12 @@
     }
   }
 
-  .yir-reel-hybrid {
+  .yir-reel-chapters[data-hidden-mobile="true"] {
+    pointer-events: none;
+  }
+
+  .yir-reel-hybrid,
+  .yir-reel-after-flip {
     --reveal: var(--reveal-mobile);
 
     opacity: var(--reveal);
@@ -1111,8 +1176,17 @@
   }
 
   @include split-stage {
-    .yir-reel-hybrid {
+    .yir-reel-hybrid,
+    .yir-reel-after-flip {
       --reveal: var(--reveal-desktop);
+    }
+
+    .yir-reel-chapters {
+      pointer-events: auto;
+
+      &[data-hidden-desktop="true"] {
+        pointer-events: none;
+      }
     }
 
     .is-mobile {
