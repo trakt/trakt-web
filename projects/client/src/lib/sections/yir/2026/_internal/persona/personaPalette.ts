@@ -96,9 +96,9 @@ const PALETTES: Record<YirPersonaId, PersonaPalette> = {
     body: PLEX,
   },
   curator: {
-    background: 'oklch(89.6% 0.012 259.8)',
-    ink: 'oklch(23.0% 0.004 106.7)',
-    accent: 'oklch(50.5% 0.171 259.2)',
+    background: 'oklch(89.5% 0.030 125.0)',
+    ink: 'oklch(23.0% 0.020 150.0)',
+    accent: 'oklch(43.0% 0.095 155.0)',
     display: PLEX,
     digitWidth: 0.6,
     body: PLEX,

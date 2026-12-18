@@ -3,9 +3,9 @@
 <script lang="ts">
   import type { PersonaCardProps } from "./PersonaCardProps";
   const FIELDS = [
-    { color: "#96f2d7", flex: 3 },
-    { color: "#e9c46a", flex: 1.2 },
-    { color: "#2f7fd8", flex: 2 },
+    { color: "#d9623b", flex: 3 },
+    { color: "#f0e6d2", flex: 1.2 },
+    { color: "#e8b4a8", flex: 2 },
   ];
   const { card, live }: PersonaCardProps = $props();
   const media = $derived(
@@ -59,7 +59,7 @@
   .art {
     width: 100%;
     height: 100%;
-    background: #16457a;
+    background: #1f4a37;
     display: flex;
     flex-direction: column;
     gap: 2cqw;
