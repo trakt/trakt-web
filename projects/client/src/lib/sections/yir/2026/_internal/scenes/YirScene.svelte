@@ -1,7 +1,9 @@
 <script lang="ts">
+  import { navigating } from "$app/state";
   import * as m from "$lib/features/i18n/messages";
   import { whenInViewport } from "$lib/utils/actions/whenInViewport";
   import type { Snippet } from "svelte";
+  import { useSkipAnimationsOnReturn } from "./useSkipAnimationsOnReturn";
   import { whenRevealed } from "./whenRevealed";
 
   const {
@@ -20,8 +22,12 @@
     children: Snippet<[boolean]>;
   } = $props();
 
-  let isInView = $state(false);
-  let isHeaderInView = $state(false);
+  const isReturning = navigating.type === "popstate";
+
+  let isInView = $state(isReturning);
+  let isHeaderInView = $state(isReturning);
+
+  const skipAnimationsOnReturn = useSkipAnimationsOnReturn();
 </script>
 
 <section
@@ -29,6 +35,7 @@
   data-scroll-anchor
   class="trakt-yir-scene"
   class:is-in={isInView}
+  use:skipAnimationsOnReturn
   use:whenInViewport={{
     callback: () => (isInView = true),
     rootMargin: "0px 0px 50% 0px",
