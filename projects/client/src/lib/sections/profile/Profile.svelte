@@ -1,6 +1,8 @@
 <script lang="ts">
   import { useIsMe } from "$lib/features/auth/stores/useIsMe.ts";
+  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag.ts";
   import { useDiscover } from "$lib/features/filters/useDiscover.ts";
+  import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
   import { m } from "$lib/features/i18n/messages.ts";
   import { useVipVeteran } from "$lib/features/vip-veteran/stores/useVipVeteran.ts";
   import { useVipVeteranMoments } from "$lib/features/vip-veteran/stores/useVipVeteranMoments.ts";
@@ -14,8 +16,8 @@
   import MyActivityList from "./components/MyActivityList.svelte";
   import ProfileContainer from "./components/ProfileContainer.svelte";
   import ProfileDetails from "./components/ProfileDetails.svelte";
-  import ProfilesList from "./components/ProfilesList.svelte";
   import ProgressList from "./components/ProgressList.svelte";
+  import SocialHubList from "./components/SocialHubList.svelte";
   import type { DisplayableProfileProps } from "./DisplayableProfileProps.ts";
   import ProfileDrawer from "./ProfileDrawer.svelte";
   import VipStreakAnniversaryDialog from "./vip-streak/VipStreakAnniversaryDialog.svelte";
@@ -46,6 +48,14 @@
   <ProfileDetails {slug} {profile} {promotion} />
 </ProfileContainer>
 
+{#if $isMe}
+  <RenderForFeature flag={FeatureFlag.SocialHub}>
+    {#snippet enabled()}
+      <SocialHubList />
+    {/snippet}
+  </RenderForFeature>
+{/if}
+
 <FavoritesList {slug} title={m.list_title_favorites()} mode={$mode} />
 
 {#if $isMe}
@@ -66,8 +76,6 @@
 {#if slug === "me"}
   <LibraryList mode={$mode} />
 {/if}
-
-<ProfilesList {slug} />
 
 <ProfileDrawer {slug} {profile} />
 

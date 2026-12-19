@@ -13,7 +13,7 @@
   import ThreadItemFooter from "./ThreadItemFooter.svelte";
   import ThreadItemNote from "./ThreadItemNote.svelte";
   import ThreadItemOpinion from "./ThreadItemOpinion.svelte";
-  import { toShareTargetView } from "./toShareTargetView";
+  import { toShareTargetView } from "$lib/sections/social/toShareTargetView";
 
   type ThreadItemCardProps = {
     item: ShareThreadItem;

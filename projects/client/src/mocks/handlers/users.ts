@@ -277,6 +277,12 @@ export const users = [
       return HttpResponse.json(UserFollowersResponseMock);
     },
   ),
+  http.get(
+    `http://localhost/users/${UserProfileHarryMappedMock.slug}/friends`,
+    () => {
+      return HttpResponse.json(UserFollowersResponseMock);
+    },
+  ),
   http.get('http://localhost/users/:id/smart-lists', () => {
     return HttpResponse.json(SmartListDefinitionsResponseMock);
   }),

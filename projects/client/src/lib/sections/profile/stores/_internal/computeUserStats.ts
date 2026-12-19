@@ -97,6 +97,7 @@ export function computeUserStats({
       comments: 0,
     },
     network: {
+      friends: null,
       followers: 0,
       following: 0,
     },

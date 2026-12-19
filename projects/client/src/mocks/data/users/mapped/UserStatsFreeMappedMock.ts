@@ -25,6 +25,7 @@ export const UserStatsFreeMappedMock: UserStats = {
     comments: 0,
   },
   network: {
+    friends: 0,
     followers: 0,
     following: 0,
   },

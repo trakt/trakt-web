@@ -25,6 +25,7 @@ export const UserStatsMappedMock: UserStats = {
     comments: 3,
   },
   network: {
+    friends: 5,
     followers: 10,
     following: 20,
   },

@@ -22,7 +22,7 @@
 
 {#if aboutText}
   <div class="trakt-profile-about">
-    <span class="secondary bold">{aboutHeader}</span>
+    <span class="about-header secondary bold">{aboutHeader}</span>
     <RenderFor audience="all" device={["desktop", "tablet-lg"]}>
       <ShadowScroller>
         <p>{aboutText}</p>
@@ -42,6 +42,10 @@
     display: flex;
     flex-direction: column;
     gap: var(--gap-xs);
+
+    .about-header {
+      text-box: trim-start cap alphabetic;
+    }
 
     :global(.trakt-shadow-wrapper) {
       flex: 1 1 0;
