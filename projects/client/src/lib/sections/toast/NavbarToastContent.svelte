@@ -17,7 +17,7 @@
   import { useCheckInEnd } from "$lib/sections/toast/_internal/useCheckInEnd";
   import { useOnboardingTrackerVisible } from "$lib/features/onboarding/useOnboardingTrackerVisible";
   import type { LastWatchedItem } from "$lib/features/toast/models/LastWatchedItem";
-  import { BehaviorSubject, combineLatest, map } from "rxjs";
+  import { BehaviorSubject, combineLatest, filter, map } from "rxjs";
   import { onMount } from "svelte";
 
   const { nowWatching } = useCurrentUserNowWatching();
@@ -39,6 +39,10 @@
   );
 
   const pinned = new BehaviorSubject<LastWatchedItem | null>(null);
+
+  const shownLastWatched = lastWatched.pipe(
+    filter((item): item is LastWatchedItem => item != null),
+  );
 
   onMount(() => {
     const unsubscribeNowWatching = nowWatching.subscribe((val) =>
@@ -90,7 +94,7 @@
   {:else if $lastWatched}
     {#key $lastWatched.media.key}
       <RateNowContent
-        lastWatched={$lastWatched}
+        lastWatched={$shownLastWatched}
         onShow={trackPrompt}
         onHold={(item) => pinned.next(item)}
         onRelease={() => pinned.next(null)}
