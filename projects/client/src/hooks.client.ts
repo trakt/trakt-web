@@ -12,6 +12,7 @@ import { isChunkParseError } from '$lib/features/errors/isChunkParseError.ts';
 import { isInjectedScriptEvent } from '$lib/features/errors/isInjectedScriptEvent.ts';
 import { ignoreScriptedRejectionCalls } from '$lib/features/errors/ignoreScriptedRejectionCalls.ts';
 import { isScriptedRejectionEvent } from '$lib/features/errors/isScriptedRejectionEvent.ts';
+import { isUnloadAbortError } from '$lib/features/errors/isUnloadAbortError.ts';
 import { toHandledErrorContext } from '$lib/features/errors/toHandledErrorContext.ts';
 import { toRejectionBreadcrumb } from '$lib/features/errors/toRejectionBreadcrumb.ts';
 import { trackPageLifecycle } from '$lib/features/errors/trackPageLifecycle.ts';
@@ -348,8 +349,12 @@ const sentryHandleError = handleErrorWithSentry(
   },
 );
 
-export const handleError: HandleClientError = (input) =>
-  Sentry.withScope((scope) => {
+export const handleError: HandleClientError = (input) => {
+  const isUnloading = readPageLifecycle?.().isUnloading ?? false;
+  if (isUnloadAbortError({ error: input.error, isUnloading })) return;
+
+  return Sentry.withScope((scope) => {
     scope.setContext('sveltekit_error', toHandledErrorContext(input));
     return sentryHandleError(input);
   });
+};
