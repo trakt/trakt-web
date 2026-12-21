@@ -30,15 +30,18 @@
     cancelText={$activeConfirmation.cancelText}
     operation={$activeConfirmation.operation}
     challenge={$activeConfirmation.challenge}
-    preflight={$activeConfirmation.preflight}
+    preflight={$activeConfirmation?.preflight}
     content={ContentComponent ? contentSlot : undefined}
     onAction={(action, isPreflightEnabled) => {
+      const confirmation = $activeConfirmation;
+      if (!confirmation) return;
+
       if (action === "confirm") {
-        $activeConfirmation.onConfirm(isPreflightEnabled);
+        confirmation.onConfirm(isPreflightEnabled);
       }
 
       if (action === "cancel") {
-        $activeConfirmation.onCancel?.();
+        confirmation.onCancel?.();
       }
 
       hideConfirmation();
