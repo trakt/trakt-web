@@ -21,7 +21,7 @@
   // never routes through OG, then strip the param from the URL.
   onMount(() => {
     const sessionId = page.url.searchParams.get("session_id");
-    const { plan, source, flow, checkout } = parseVipParams(page.url);
+    const { plan, source, flow, checkout, from } = parseVipParams(page.url);
     // Payment method updates also return with a session_id but carry no plan,
     // so only checkout returns count as funnel steps.
     const tracking = plan ? { plan, source, flow } : null;
@@ -48,6 +48,10 @@
     confirmCheckout(sessionId).then(
       () => {
         if (tracking) trackConfirmed(tracking);
+        if (tracking && source === "yir-email" && from) {
+          goto(from, { replaceState: true });
+          return;
+        }
         cleanUrl(Boolean(tracking));
       },
       (error) => {

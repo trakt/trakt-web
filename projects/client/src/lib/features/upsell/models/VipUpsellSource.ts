@@ -45,6 +45,7 @@ export const VipUpsellSourceSchema = z.union([
     'yir',
     'yir-all-time',
     'yir-community',
+    'yir-email',
   ]),
   z.custom<`promotion-${string}`>(
     (value) =>

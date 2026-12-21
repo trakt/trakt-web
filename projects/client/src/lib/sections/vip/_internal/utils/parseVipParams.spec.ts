@@ -31,6 +31,20 @@ describe('util: parseVipParams', () => {
     );
   });
 
+  it('should read the Year in Review email return path as the origin page', () => {
+    expect(
+      parse('/vip?source=yir-email&return=%2Fusers%2Fme%2Fyear%2F2026').from,
+    ).toBe('/users/me/year/2026');
+  });
+
+  it('should prefer from over the Year in Review email return path', () => {
+    expect(
+      parse(
+        '/vip?source=yir-email&return=%2Fusers%2Fme%2Fyear%2F2026&from=%2Fusers%2Fsean',
+      ).from,
+    ).toBe('/users/sean');
+  });
+
   it('should ignore a return path on another origin', () => {
     expect(parse('/vip?from=https%3A%2F%2Fevil.example').from).toBeNull();
   });
