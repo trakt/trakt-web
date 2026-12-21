@@ -171,7 +171,7 @@
     var(--max-list-profile-item-count)
   );
 
-  @supports (-moz-appearance: none) {
+  @include without-length-division {
     --list-profile-item-count: var(--max-list-profile-item-count);
   }
 
@@ -223,7 +223,7 @@
     var(--max-pulse-item-count)
   );
 
-  @supports (-moz-appearance: none) {
+  @include without-length-division {
     --pulse-item-count: var(--max-pulse-item-count);
   }
 
