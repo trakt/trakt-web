@@ -148,4 +148,18 @@ describe('util: createIdbStore', () => {
     await expect(store('readonly', () => 'ok')).resolves.toBe('ok');
     expect(open).toHaveBeenCalledTimes(2);
   });
+  it('should reject instead of throwing when the browser refuses to open the database', async () => {
+    const refused = new DOMException('refused', 'InvalidStateError');
+    vi.stubGlobal('indexedDB', {
+      open: vi.fn(() => {
+        throw refused;
+      }),
+    });
+
+    const store = createIdbStore('db', 'items');
+
+    await expect(store('readonly', (objectStore) => objectStore)).rejects.toBe(
+      refused,
+    );
+  });
 });

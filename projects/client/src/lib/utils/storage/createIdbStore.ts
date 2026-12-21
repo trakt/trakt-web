@@ -27,12 +27,8 @@ function abortUpgrade(request: IDBOpenDBRequest) {
   }
 }
 
-export function createIdbStore(dbName: string, storeName: string): UseStore {
-  let pending: Promise<IDBDatabase> | undefined;
-
-  const getDatabase = () => {
-    if (pending) return pending;
-
+function openDatabase(dbName: string, storeName: string): Promise<IDBDatabase> {
+  try {
     const request = indexedDB.open(dbName);
     request.onupgradeneeded = () => {
       try {
@@ -42,7 +38,19 @@ export function createIdbStore(dbName: string, storeName: string): UseStore {
       }
     };
 
-    const opened = toDatabase(request);
+    return toDatabase(request);
+  } catch (error) {
+    return Promise.reject(error);
+  }
+}
+
+export function createIdbStore(dbName: string, storeName: string): UseStore {
+  let pending: Promise<IDBDatabase> | undefined;
+
+  const getDatabase = () => {
+    if (pending) return pending;
+
+    const opened = openDatabase(dbName, storeName);
     pending = opened;
     opened.then(
       (db) => {
