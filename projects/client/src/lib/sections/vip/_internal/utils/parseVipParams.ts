@@ -9,6 +9,7 @@ import {
   type VipPlanDuration,
   VipPlanDurationSchema,
 } from '$lib/requests/models/VipPlanDuration.ts';
+import { toYirEmailReturnPath } from './toYirEmailReturnPath.ts';
 
 const FLOW_BY_PATH: Readonly<Record<string, VipFlow>> = {
   '/vip/renew': 'renew',
@@ -50,6 +51,7 @@ export function parseVipParams(
     plan: plan.success ? plan.data : null,
     flow: toFlow(url),
     checkout: toCheckoutState(searchParams.get('checkout')),
-    from: toVipReturnPath(searchParams.get('from')),
+    from:
+      toVipReturnPath(searchParams.get('from')) ?? toYirEmailReturnPath(url),
   };
 }
