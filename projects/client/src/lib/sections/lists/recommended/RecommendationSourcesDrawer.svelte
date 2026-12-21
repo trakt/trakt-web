@@ -192,7 +192,7 @@
           "activity",
         )}
         <div class="recommendation-sources-items">
-          {#each activitySources as source (source.id)}
+          {#each activitySources as source (source.media.key)}
             <RecommendationSourceItem {source} />
           {/each}
         </div>
@@ -206,7 +206,7 @@
           "favorite",
         )}
         <div class="recommendation-sources-items">
-          {#each favoriteSources as source (source.id)}
+          {#each favoriteSources as source (source.media.key)}
             <RecommendationSourceItem {source} />
           {/each}
         </div>
@@ -232,7 +232,7 @@
                 {/each}
               </div>
               <div class="recommendation-sources-items">
-                {#each group.sources as source (source.id)}
+                {#each group.sources as source (source.media.key)}
                   <RecommendationSourceItem {source} />
                 {/each}
               </div>

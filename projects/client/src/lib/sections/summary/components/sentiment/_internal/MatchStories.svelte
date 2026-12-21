@@ -76,7 +76,7 @@
     {:else if sources.length > 0}
       <InsightsStory title={m.text_match_because_liked()} detail={likedTitles}>
         {#snippet art()}
-          {#each sources as source (source.id)}
+          {#each sources as source (source.media.key)}
             <StoryPoster
               src={source.media.poster.url.thumb}
               title={source.media.title}
