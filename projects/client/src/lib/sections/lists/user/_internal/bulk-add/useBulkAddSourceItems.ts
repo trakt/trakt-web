@@ -3,7 +3,7 @@ import { userListItemsQuery } from '$lib/requests/queries/users/userListItemsQue
 import { usePaginatedListQuery } from '$lib/sections/lists/stores/usePaginatedListQuery.ts';
 import { map } from 'rxjs';
 import type { BulkAddSource } from './BulkAddSource.ts';
-import { toBulkAddItem } from './toBulkAddItem.ts';
+import { toBulkAddItems } from './toBulkAddItems.ts';
 
 const PAGE_SIZE = 50;
 
@@ -28,7 +28,7 @@ export function useBulkAddSourceItems(source: BulkAddSource) {
     useSourceQuery(source);
 
   return {
-    items: list.pipe(map(($list) => $list.flatMap(toBulkAddItem))),
+    items: list.pipe(map(toBulkAddItems)),
     isLoading,
     hasNextPage,
     fetchNextPage,
