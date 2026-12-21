@@ -414,7 +414,7 @@
       overflow-x: hidden;
       --list-end-fade: var(--list-mask-offset);
 
-      @supports (-moz-appearance: none) {
+      @include without-length-division {
         overflow-x: auto;
         --list-end-fade: var(--ni-0);
       }

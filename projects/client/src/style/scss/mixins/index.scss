@@ -248,11 +248,18 @@
   #{$itemCountVariable}: clamp(1, $calculatedItemCount, $maxItemCount);
 
   /*
-    Firefox does not properly strip units, for now we fall back
-    to the max item count and allow users to scroll
+    Firefox does not properly strip units and Chrome below 140 cannot divide
+    lengths, for now we fall back to the max item count and allow users to scroll
   */
-  @supports (-moz-appearance: none) {
+  @include without-length-division {
     #{$itemCountVariable}: $maxItemCount;
+  }
+}
+
+@mixin without-length-division {
+  @supports (-moz-appearance: none) or
+    (not (width: calc(1px * round(down, 2px / 1px, 1)))) {
+    @content;
   }
 }
 
