@@ -2,7 +2,8 @@ import * as m from '$lib/features/i18n/messages.ts';
 import { assertDefined } from '$lib/utils/assert/assertDefined.ts';
 import { PersonFergusonShowCreditsMappedMock } from '$mocks/data/people/mapped/PersonFergusonShowCreditsMappedMock.ts';
 import { renderComponent } from '$test/beds/component/renderComponent.ts';
-import { screen } from '@testing-library/svelte';
+import { setAuthorization } from '$test/beds/store/renderStore.ts';
+import { fireEvent, screen } from '@testing-library/svelte';
 import { describe, expect, it } from 'vitest';
 import CreditMediaItem from './CreditMediaItem.svelte';
 
@@ -23,5 +24,20 @@ describe('component: CreditMediaItem', () => {
       expect(await screen.findByText(creditEpisodes)).toBeInTheDocument();
       expect(screen.queryByText(showEpisodes)).not.toBeInTheDocument();
     });
+  });
+
+  it('should link to the credited episodes for the position of the credit', async () => {
+    setAuthorization(true);
+    renderComponent(CreditMediaItem, {
+      props: { mediaCredit: credit, source: 'credits' },
+    });
+
+    await fireEvent.click(await screen.findByRole('button'));
+
+    const label = await screen.findByText(m.text_credited_episodes());
+    const href = assertDefined(label.closest('a')).href;
+    const params = new URL(href).searchParams;
+    expect(params.get('credited_show')).toBe(credit.media.slug);
+    expect(params.get('credited_position')).toBe('acting');
   });
 });

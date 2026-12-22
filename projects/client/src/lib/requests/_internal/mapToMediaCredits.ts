@@ -1,5 +1,6 @@
 import { mapToMovieEntry } from '$lib/requests/_internal/mapToMovieEntry.ts';
 import { mapToShowEntry } from '$lib/requests/_internal/mapToShowEntry.ts';
+import { toCharacterPosition } from '$lib/utils/media/toCharacterPosition.ts';
 import type { CrewPosition } from '$lib/requests/models/CrewPosition.ts';
 import type {
   MediaCredit,
@@ -24,22 +25,6 @@ type EntryResponse =
   | {
       show: ShowResponse;
     };
-
-const WELL_KNOWN_ROLES: Partial<
-  Record<CrewPosition, (value: string) => boolean>
-> = {
-  self: (value: string) => {
-    const patterns = ['self (', 'self -'];
-    return patterns.some((p) => value.startsWith(p));
-  },
-  narrator: (value: string) => {
-    const patterns = ['narrator ('];
-    return patterns.some((p) => value.startsWith(p));
-  },
-  unknown: (value: string) => {
-    return value.trim() === '';
-  },
-};
 
 function mapToMediaEntry(entryResponse: EntryResponse) {
   if ('movie' in entryResponse) {
@@ -71,37 +56,35 @@ export function mapToMediaCredits(
   const credits = new Map<CrewPosition, MediaCredit[]>();
 
   (response.cast ?? []).forEach((entry) => {
-    const character = entry.character.toLowerCase();
-
-    const wellKnownRole = Object.entries(WELL_KNOWN_ROLES).find(
-      ([role, isMatch]) => character === role || isMatch(character),
-    )?.[0] as CrewPosition | undefined;
-
-    const key = wellKnownRole ?? 'acting';
-    const entries = credits.get(key) ?? credits.set(key, []).get(key);
+    const position = toCharacterPosition(entry.character);
+    const entries =
+      credits.get(position) ?? credits.set(position, []).get(position);
     const media = mapToMediaEntry(entry);
 
     entries?.push({
       ...toCredit(media, entry),
+      position,
       type: 'cast',
       character: entry.character,
     });
   });
 
   const crewResponse = Object.entries(response.crew ?? {});
-  crewResponse.forEach(([position, entries]) => {
+  crewResponse.forEach(([department, entries]) => {
+    const position = department as CrewPosition;
     const mediaEntries = entries.map((entry: CrewEntry) => {
       const media = mapToMediaEntry(entry);
       return {
         ...toCredit(media, entry),
+        position,
         type: 'crew',
         job: entry.job,
       };
     });
 
-    const existingEntries = credits.get(position as CrewPosition);
+    const existingEntries = credits.get(position);
     credits.set(
-      position as CrewPosition,
+      position,
       existingEntries ? [...existingEntries, ...mediaEntries] : mediaEntries,
     );
   });

@@ -61,7 +61,10 @@
     flex-grow: 1;
   }
 
-  .trakt-summary-card-bottom-bar[data-layout="large"]
+  .trakt-summary-card-bottom-bar:is(
+      [data-layout="large"],
+      [data-layout="minimal"]
+    )
     .trakt-summary-bottom-bar-tags {
     min-width: 0;
   }
