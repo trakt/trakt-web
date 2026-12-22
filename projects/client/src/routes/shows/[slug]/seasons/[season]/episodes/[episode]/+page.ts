@@ -1,4 +1,5 @@
 import { episodeSummaryQuery } from '$lib/requests/queries/episode/episodeSummaryQuery.ts';
+import { showSummaryQuery } from '$lib/requests/queries/shows/showSummaryQuery.ts';
 import { assertDefined } from '$lib/utils/assert/assertDefined.ts';
 import { shouldPrefetch } from '$lib/utils/requests/shouldPrefetch.ts';
 import { UrlBuilder } from '$lib/utils/url/UrlBuilder.ts';
@@ -21,13 +22,16 @@ export const load: PageLoad = async ({ parent, params, fetch, url }) => {
   }
 
   if (shouldPrefetch({ isBot, url })) {
-    await queryClient.prefetchQuery(
-      episodeSummaryQuery({
-        slug,
-        episode,
-        season,
-        fetch,
-      }),
-    );
+    await Promise.all([
+      queryClient.prefetchQuery(
+        episodeSummaryQuery({
+          slug,
+          episode,
+          season,
+          fetch,
+        }),
+      ),
+      queryClient.prefetchQuery(showSummaryQuery({ slug, fetch })),
+    ]);
   }
 };
