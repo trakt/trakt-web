@@ -295,6 +295,8 @@
 
       .greeting-title {
         padding-inline: 0.1em;
+        padding-block-end: 0.2em;
+        margin-block-end: -0.2em;
 
         font-family: "Trakt Christmas Display", Georgia, serif;
         font-size: clamp(var(--ni-40), min(10vw, 9vh), var(--ni-80));
