@@ -14,6 +14,8 @@
   import Footer from "../footer/Footer.svelte";
   import type { NavbarEntry } from "../navbar/models/NavbarEntry.ts";
   import NavbarStateSetter from "../navbar/NavbarStateSetter.svelte";
+  import type { Breadcrumb } from "./_internal/Breadcrumb.ts";
+  import { createBreadcrumbLd } from "./_internal/createBreadcrumbLd.ts";
   import { createMediaLd } from "./_internal/createMediaLd.ts";
   import { isNoIndexPath } from "./_internal/isNoIndexPath.ts";
   import type { MediaInfo } from "./_internal/MediaInfo.ts";
@@ -31,6 +33,7 @@
     filterScope?: FilterScope;
     isIndexable?: boolean;
     navbarEntry?: NavbarEntry;
+    breadcrumbs?: ReadonlyArray<Breadcrumb>;
   };
 
   const {
@@ -45,6 +48,7 @@
     filterScope = "local",
     isIndexable = true,
     navbarEntry,
+    breadcrumbs,
   }: ChildrenProps & TraktPageProps & AudienceProps = $props();
 
   const websiteName = "Trakt Web";
@@ -200,6 +204,11 @@
   const jsonLdScriptTag = $derived(
     jsonLd == null ? null : toJsonLdScriptTag(jsonLd),
   );
+  const breadcrumbLdScriptTag = $derived(
+    breadcrumbs == null
+      ? null
+      : toJsonLdScriptTag(createBreadcrumbLd(breadcrumbs)),
+  );
 
   const dynamicContentProps = $derived(
     hasDynamicContent
@@ -245,6 +254,9 @@
 
   {#if jsonLdScriptTag != null}
     {@html jsonLdScriptTag}
+  {/if}
+  {#if breadcrumbLdScriptTag != null}
+    {@html breadcrumbLdScriptTag}
   {/if}
 </svelte:head>
 
