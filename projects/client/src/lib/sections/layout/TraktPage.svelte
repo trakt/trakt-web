@@ -3,6 +3,7 @@
   import { toLoginReturnPath } from "$lib/features/auth/toLoginReturnPath.ts";
   import FilterScopeSetter from "$lib/features/filters/FilterScopeSetter.svelte";
   import type { FilterScope } from "$lib/features/filters/models/FilterScope.ts";
+  import { SEO_ORIGIN } from "$lib/features/seo/seoOrigin.ts";
   import { getLanguageAndRegion } from "$lib/features/i18n";
   import { DpadNavigationType } from "$lib/features/navigation/models/DpadNavigationType";
   import RenderFor from "$lib/guards/RenderFor.svelte";
@@ -131,7 +132,7 @@
     info?.overview ? truncateDescription(info.overview) : fallbackDescription,
   );
 
-  const canonicalUrl = $derived(`${page.url.origin}${page.url.pathname}`);
+  const canonicalUrl = $derived(`${SEO_ORIGIN}${page.url.pathname}`);
 
   const ogLocale = $derived.by(() => {
     const { language, region } = getLanguageAndRegion();

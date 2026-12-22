@@ -39,9 +39,9 @@ Then(
       'link[rel="canonical"]',
       (el) => el.getAttribute('href') ?? '',
     );
-    const { origin, pathname } = new URL(page.url());
-    expect(canonical, 'canonical should match origin + pathname').toBe(
-      `${origin}${pathname}`,
+    const { pathname } = new URL(page.url());
+    expect(canonical, 'canonical should point at production').toBe(
+      `https://app.trakt.tv${pathname}`,
     );
 
     const description = await metaContent(page, 'meta[name="description"]');
