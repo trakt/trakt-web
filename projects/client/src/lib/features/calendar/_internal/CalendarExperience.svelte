@@ -21,6 +21,7 @@
   import CalendarToolbar from "./CalendarToolbar.svelte";
   import CalendarMonthGrid from "./CalendarMonthGrid.svelte";
   import { scrollToCalendarDay } from "./scrollToCalendarDay.ts";
+  import { settleNavigation } from "./settleNavigation.ts";
   import { toMonthGridRange } from "./toMonthGridRange.ts";
   import { calendarViewParam } from "./calendarViewParam.ts";
   import CalendarWeekdayRow from "./CalendarWeekdayRow.svelte";
@@ -147,12 +148,16 @@
 
   const monthRange = $derived(toMonthGridRange(selectedDate, getLocale()));
   const monthStart = $derived(monthRange.start.getTime());
-  const monthDays = $derived(monthRange.days);
+
+  const settledMonthStart = fromRune(() => monthStart).pipe(settleNavigation());
+  const settledMonthDays = $derived(
+    toMonthGridRange(new Date($settledMonthStart), getLocale()).days,
+  );
 
   const { calendar: monthCalendar, isLoading: isMonthLoading } = $derived(
     useSource({
-      start: new Date(monthStart),
-      days: monthDays,
+      start: new Date($settledMonthStart),
+      days: settledMonthDays,
       type: $mode,
       filter: $filterMap,
       episodeType,
@@ -160,6 +165,9 @@
   );
 
   const monthAllDays = $derived($monthCalendar ?? []);
+  const isMonthPending = $derived(
+    $isMonthLoading || $settledMonthStart !== monthStart,
+  );
 
   let selectedDay = $state<{ date: Date; items: T[] } | null>(null);
   const isBarPinned = $derived($isDocked || calendarView === "day");
@@ -316,7 +324,7 @@
               activeDate={selectedDate}
               preview={monthPreview}
               variant={isMonthOnly ? "fill" : "default"}
-              isLoading={isMonthOnly && $isMonthLoading}
+              isLoading={isMonthOnly && isMonthPending}
               onSelectDay={isMonthOnly
                 ? (day) => (selectedDay = day)
                 : jumpToDay}

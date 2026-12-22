@@ -1,8 +1,17 @@
-import { BehaviorSubject, combineLatest, map, type Observable } from 'rxjs';
+import {
+  BehaviorSubject,
+  combineLatest,
+  distinctUntilChanged,
+  filter,
+  map,
+  type Observable,
+} from 'rxjs';
 import { onDestroy } from 'svelte';
 import { useCalendarPeriod } from '../context/useCalendarPeriod.ts';
+import type { CalendarChunk } from '../models/CalendarChunk.ts';
 import type { CalendarPeriodOptions } from '../models/CalendarPeriodOptions.ts';
 import { createCalendarChunkRegistry } from './createCalendarChunkRegistry.ts';
+import { settleNavigation } from './settleNavigation.ts';
 import { toCalendarPeriods } from './toCalendarPeriods.ts';
 import { toChunkStateKey } from './toChunkStateKey.ts';
 import { toLoadDirection } from './toLoadDirection.ts';
@@ -12,6 +21,9 @@ type UseCalendarBoardParams = CalendarPeriodOptions & {
   fingerprint: Observable<string>;
   findEarlierDate?: (before: Date) => Promise<Date | Nil>;
 };
+
+const toAnchorKey = (chunks: ReadonlyArray<CalendarChunk>) =>
+  chunks.find((chunk) => chunk.isAnchor)?.key;
 
 export function useCalendarBoard<T>({
   emptyWeekLimit,
@@ -23,7 +35,18 @@ export function useCalendarBoard<T>({
   const registry = createCalendarChunkRegistry<T>();
   const knownEmpty = new BehaviorSubject<ReadonlySet<string>>(new Set());
 
-  const sources = combineLatest([period.chunks, fingerprint, knownEmpty]).pipe(
+  const settledAnchor = period.chunks.pipe(
+    map(toAnchorKey),
+    distinctUntilChanged(),
+    settleNavigation(),
+  );
+
+  const settledChunks = combineLatest([period.chunks, settledAnchor]).pipe(
+    filter(([chunks, anchor]) => toAnchorKey(chunks) === anchor),
+    map(([chunks]) => chunks),
+  );
+
+  const sources = combineLatest([settledChunks, fingerprint, knownEmpty]).pipe(
     map(([chunks, prefix, empty]) =>
       chunks
         .map((chunk) => ({
