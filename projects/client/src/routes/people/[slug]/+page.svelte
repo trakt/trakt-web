@@ -1,11 +1,13 @@
 <script lang="ts">
   import { page } from "$app/state";
+  import * as m from "$lib/features/i18n/messages.ts";
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import { crewPositionSchema } from "$lib/requests/models/CrewPosition";
   import TraktPage from "$lib/sections/layout/TraktPage.svelte";
   import NavbarStateSetter from "$lib/sections/navbar/NavbarStateSetter.svelte";
   import PeopleSummary from "$lib/sections/summary/PeopleSummary.svelte";
   import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
+  import { toPlainText } from "$lib/utils/markdown/toPlainText.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
   import type { PageProps } from "./$types";
   import { usePerson } from "./usePerson";
@@ -25,6 +27,12 @@
     return { movies, shows };
   });
 
+  const overview = $derived(
+    $person &&
+      (toPlainText($person.biography) ||
+        m.page_description_person({ name: $person.name })),
+  );
+
   const isTabletLarge = useMedia(WellKnownMediaQuery.tabletLarge);
   const isDesktop = useMedia(WellKnownMediaQuery.desktop);
 
@@ -37,6 +45,7 @@
   audience="all"
   title={$person?.name}
   image={$person?.headshot?.url.medium}
+  info={overview ? { overview } : undefined}
 >
   <RenderFor audience="authenticated">
     <NavbarStateSetter mode={navbarMode} hasFilters />
