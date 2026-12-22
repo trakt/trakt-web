@@ -2242,6 +2242,8 @@
   "text_created_by": "Készítette: <a>{name}</a>",
   "text_created_by_plain": "Készítette: {name}",
   "text_created_by_short": "Készítette",
+  "text_credited_as_character": "mint {character}",
+  "text_credited_episodes": "Feltüntetett epizódok",
   "text_cta_activity": "Kövesd a csapatunk többi tagját is.",
   "text_cta_activity_list": "Szerezz gyorsan barátokat: kövesd a Trakt csapatát, és nézd meg, ők mit néznek éppen!",
   "text_cta_collab_lists": "Listák, amelyeknek kurátora vagy. Dolgozz együtt másokkal, és kövessétek nyomon a filmeket és sorozatokat együtt.",

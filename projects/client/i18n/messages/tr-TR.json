@@ -2242,6 +2242,8 @@
   "text_created_by": "Yaratan: <a>{name}</a>",
   "text_created_by_plain": "Yaratan: {name}",
   "text_created_by_short": "Yaratan",
+  "text_credited_as_character": "{character} rolünde",
+  "text_credited_episodes": "Yer aldığı bölümler",
   "text_cta_activity": "Ekibimizden daha fazlasını eklemeye devam edin.",
   "text_cta_activity_list": "Trakt Ekibini takip ederek hızla arkadaş edinmeye başlayın ve ne izlediklerini keşfedin.",
   "text_cta_collab_lists": "Küratörlüğüne yardım ettiğiniz listeler. Başkalarıyla çalışın ve filmleri ve dizileri birlikte takip edin.",

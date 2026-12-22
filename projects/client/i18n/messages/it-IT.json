@@ -2242,6 +2242,8 @@
   "text_created_by": "Creato da <a>{name}</a>",
   "text_created_by_plain": "Creato da {name}",
   "text_created_by_short": "Creato da",
+  "text_credited_as_character": "nel ruolo di {character}",
+  "text_credited_episodes": "Episodi accreditati",
   "text_cta_activity": "Continua ad aggiungere altri membri del nostro team.",
   "text_cta_activity_list": "Inizia a fare amicizia velocemente seguendo il Team Trakt ed esplora cosa stanno guardando.",
   "text_cta_collab_lists": "Liste che aiuti a curare. Collabora con altri e tieni traccia di film e serie TV insieme.",

@@ -2242,6 +2242,8 @@
   "text_created_by": "Stworzył(a): <a>{name}</a>",
   "text_created_by_plain": "Stworzył(a): {name}",
   "text_created_by_short": "Stworzył(a):",
+  "text_credited_as_character": "jako {character}",
+  "text_credited_episodes": "Odcinki z udziałem",
   "text_cta_activity": "Dodaj więcej od naszego zespołu.",
   "text_cta_activity_list": "Dodaj członków zespołu Trakt do obserwowanych osób i śledź to co oglądają.",
   "text_cta_collab_lists": "Listy, które pomagasz tworzyć. Współpracuj z innymi i śledź filmy oraz seriale razem.",

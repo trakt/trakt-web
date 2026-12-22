@@ -2242,6 +2242,8 @@
   "text_created_by": "Створено <a>{name}</a>",
   "text_created_by_plain": "Створено {name}",
   "text_created_by_short": "Створено",
+  "text_credited_as_character": "у ролі {character}",
+  "text_credited_episodes": "Епізоди в титрах",
   "text_cta_activity": "Продовжуйте додавати більше від нашої команди.",
   "text_cta_activity_list": "Почніть швидко заводити друзів, стежачи за командою Trakt та дізнаючись, що вони дивляться.",
   "text_cta_collab_lists": "Списки, які ви допомагаєте створювати. Працюйте з іншими та відстежуйте фільми й серіали разом.",

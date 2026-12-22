@@ -2242,6 +2242,8 @@
   "text_created_by": "ایجاد شده توسط <a>{name}</a>",
   "text_created_by_plain": "ایجاد شده توسط {name}",
   "text_created_by_short": "ایجاد شده توسط",
+  "text_credited_as_character": "در نقش {character}",
+  "text_credited_episodes": "قسمت‌های ثبت‌شده در تیتراژ",
   "text_cta_activity": "از تیم ما بیشتر اضافه کنید.",
   "text_cta_activity_list": "با دنبال کردن تیم Trakt به سرعت دوستان پیدا کنید و ببینید آنها چه چیزی تماشا می‌کنند.",
   "text_cta_collab_lists": "لیست‌هایی که در مدیریت آنها کمک می‌کنید. با دیگران کار کنید و فیلم‌ها و نمایش‌ها را با هم ردیابی کنید.",

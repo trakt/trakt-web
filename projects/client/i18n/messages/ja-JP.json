@@ -2242,6 +2242,8 @@
   "text_created_by": "作成者: <a>{name}</a>",
   "text_created_by_plain": "作成者: {name}",
   "text_created_by_short": "作成者",
+  "text_credited_as_character": "{character} 役",
+  "text_credited_episodes": "クレジットされたエピソード",
   "text_cta_activity": "私たちのチームからもっと追加し続けましょう。",
   "text_cta_activity_list": "Traktチームをフォローして、彼らが何を観ているか探索し、すぐに友達を作りましょう。",
   "text_cta_collab_lists": "キュレーションを手伝っているリスト。他のユーザーと協力して、映画や番組を一緒に追跡しましょう。",

@@ -2242,6 +2242,8 @@
   "text_created_by": "Gemaakt door <a>{name}</a>",
   "text_created_by_plain": "Gemaakt door {name}",
   "text_created_by_short": "Gemaakt door",
+  "text_credited_as_character": "als {character}",
+  "text_credited_episodes": "Gecrediteerde afleveringen",
   "text_cta_activity": "Blijf meer toevoegen van ons team.",
   "text_cta_activity_list": "Begin snel vrienden te maken door het Trakt-team te volgen en ontdek wat zij kijken.",
   "text_cta_collab_lists": "Lijsten die je helpt samenstellen. Werk samen met anderen en volg samen films en series.",

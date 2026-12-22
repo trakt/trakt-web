@@ -2242,6 +2242,8 @@
   "text_created_by": "إنشاء <a>{name}</a>",
   "text_created_by_plain": "تم إنشاؤها بواسطة {name}",
   "text_created_by_short": "تم إنشاؤها بواسطة",
+  "text_credited_as_character": "بدور {character}",
+  "text_credited_episodes": "الحلقات المشارك بها",
   "text_cta_activity": "استمر في إضافة المزيد من فريقنا.",
   "text_cta_activity_list": "ابدأ بتكوين صداقات بسرعة من خلال متابعة فريق Trakt واستكشف ما يشاهدونه.",
   "text_cta_collab_lists": "القوائم التي تساعد في تنظيمها. اعمل مع الآخرين وتتبع الأفلام والعروض معًا.",

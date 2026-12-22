@@ -2242,6 +2242,8 @@
   "text_created_by": "Създаден от <a>{name}</a>",
   "text_created_by_plain": "Създаден от {name}",
   "text_created_by_short": "Създаден от",
+  "text_credited_as_character": "като {character}",
+  "text_credited_episodes": "Епизоди с участие",
   "text_cta_activity": "Продължавайте да добавяте още от нашия екип.",
   "text_cta_activity_list": "Започни да създаваш приятелства бързо, като следваш екипа на Trakt и изследваш какво гледат те.",
   "text_cta_collab_lists": "Списъци, които помагате да поддържате. Работете с други и проследявайте филми и предавания заедно.",

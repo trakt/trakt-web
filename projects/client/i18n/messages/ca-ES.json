@@ -2242,6 +2242,8 @@
   "text_created_by": "Creada per <a>{name}</a>",
   "text_created_by_plain": "Creada per {name}",
   "text_created_by_short": "Creada per",
+  "text_credited_as_character": "com a {character}",
+  "text_credited_episodes": "Episodis acreditats",
   "text_cta_activity": "Continua afegint més del nostre equip.",
   "text_cta_activity_list": "Comença a fer amics ràpidament seguint l'Equip de Trakt i explora què estan veient.",
   "text_cta_collab_lists": "Llistes que ajudes a curar. Treballa amb altres i segueix pel·lícules i sèries junts.",

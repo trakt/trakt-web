@@ -2242,6 +2242,8 @@
   "text_created_by": "Skapad av <a>{name}</a>",
   "text_created_by_plain": "Skapad av {name}",
   "text_created_by_short": "Skapad av",
+  "text_credited_as_character": "som {character}",
+  "text_credited_episodes": "Krediterade avsnitt",
   "text_cta_activity": "Fortsätt att lägga till fler från vårt team.",
   "text_cta_activity_list": "Börja skaffa vänner snabbt genom att följa Trakt-teamet och utforska vad de tittar på.",
   "text_cta_collab_lists": "Listor du hjälper till att kurera. Samarbeta med andra och spåra filmer och serier tillsammans.",

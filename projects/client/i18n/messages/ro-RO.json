@@ -2242,6 +2242,8 @@
   "text_created_by": "Creat de <a>{name}</a>",
   "text_created_by_plain": "Creat de {name}",
   "text_created_by_short": "Creat de",
+  "text_credited_as_character": "ca {character}",
+  "text_credited_episodes": "Episoade creditate",
   "text_cta_activity": "Continuă să adaugi mai multe de la echipa noastră.",
   "text_cta_activity_list": "Începe să-ți faci prieteni rapid urmărind Echipa Trakt și explorează ce vizionează ei.",
   "text_cta_collab_lists": "Liste pe care le ajuți să le gestionezi. Lucrează cu alții și urmărește filme și seriale împreună.",

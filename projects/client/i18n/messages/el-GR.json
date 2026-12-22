@@ -2242,6 +2242,8 @@
   "text_created_by": "Δημιουργήθηκε από <a>{name}</a>",
   "text_created_by_plain": "Δημιουργήθηκε από {name}",
   "text_created_by_short": "Δημιουργήθηκε από",
+  "text_credited_as_character": "ως {character}",
+  "text_credited_episodes": "Επεισόδια με συμμετοχή",
   "text_cta_activity": "Συνεχίστε να προσθέτετε περισσότερα από την ομάδα μας.",
   "text_cta_activity_list": "Ξεκινήστε να κάνετε φίλους γρήγορα ακολουθώντας την ομάδα Trakt και εξερευνήστε τι παρακολουθούν.",
   "text_cta_collab_lists": "Λίστες που βοηθάτε να επιμεληθείτε. Συνεργαστείτε με άλλους και παρακολουθήστε ταινίες και σειρές μαζί.",

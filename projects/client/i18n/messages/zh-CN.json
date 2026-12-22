@@ -2242,6 +2242,8 @@
   "text_created_by": "创作者：<a>{name}</a>",
   "text_created_by_plain": "创作者：{name}",
   "text_created_by_short": "创作者",
+  "text_credited_as_character": "饰演 {character}",
+  "text_credited_episodes": "演职单集",
   "text_cta_activity": "继续添加我们团队的更多成员。",
   "text_cta_activity_list": "关注 Trakt 团队，快速结交朋友，探索他们正在观看的内容。",
   "text_cta_collab_lists": "你协助管理的列表。与他人合作，一同追踪电影和节目。",

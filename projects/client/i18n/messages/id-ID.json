@@ -2242,6 +2242,8 @@
   "text_created_by": "Dibuat oleh <a>{name}</a>",
   "text_created_by_plain": "Dibuat oleh {name}",
   "text_created_by_short": "Dibuat oleh",
+  "text_credited_as_character": "sebagai {character}",
+  "text_credited_episodes": "Episode yang dikreditkan",
   "text_cta_activity": "Terus tambahkan lebih banyak dari tim kami.",
   "text_cta_activity_list": "Mulai berteman dengan cepat dengan mengikuti Tim Trakt dan jelajahi apa yang mereka tonton.",
   "text_cta_collab_lists": "Daftar yang Anda bantu kurasi. Bekerja dengan orang lain dan lacak film serta acara bersama.",

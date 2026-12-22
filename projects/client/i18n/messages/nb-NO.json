@@ -2242,6 +2242,8 @@
   "text_created_by": "Skapt av <a>{name}</a>",
   "text_created_by_plain": "Skapt av {name}",
   "text_created_by_short": "Skapt av",
+  "text_credited_as_character": "som {character}",
+  "text_credited_episodes": "Krediterte episoder",
   "text_cta_activity": "Fortsett å legge til mer fra teamet vårt.",
   "text_cta_activity_list": "Begynn å få venner raskt ved å følge Trakt-teamet og utforske hva de ser på.",
   "text_cta_collab_lists": "Lister du bidrar til å kuratere. Samarbeid med andre og spor filmer og serier sammen.",

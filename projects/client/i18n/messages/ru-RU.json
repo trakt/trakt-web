@@ -2242,6 +2242,8 @@
   "text_created_by": "Создан <a>{name}</a>",
   "text_created_by_plain": "Создан {name}",
   "text_created_by_short": "Создан",
+  "text_credited_as_character": "в роли {character}",
+  "text_credited_episodes": "Эпизоды с участием",
   "text_cta_activity": "Продолжайте добавлять больше от нашей команды.",
   "text_cta_activity_list": "Начните быстро заводить друзей, подписавшись на команду Trakt и узнайте, что они смотрят.",
   "text_cta_collab_lists": "Списки, которые вы помогаете курировать. Работайте с другими и отслеживайте фильмы и шоу вместе.",
