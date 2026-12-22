@@ -28,4 +28,12 @@ describe('util: toMonthGridRange', () => {
 
     expect(start.toDateString()).toBe('Mon Sep 28 2026');
   });
+
+  it('should resolve the start of a grid back to the same grid', () => {
+    const grid = toMonthGridRange(new Date(2026, 9, 15), 'en');
+    const { start, days } = toMonthGridRange(grid.start, 'en');
+
+    expect(start).toEqual(grid.start);
+    expect(days).toBe(grid.days);
+  });
 });

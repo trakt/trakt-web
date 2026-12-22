@@ -2,7 +2,7 @@ import { getStartOfWeek } from '$lib/utils/date/getStartOfWeek.ts';
 import { addDays } from 'date-fns/addDays';
 import { subYears } from 'date-fns/subYears';
 import { BehaviorSubject, firstValueFrom, of } from 'rxjs';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { CalendarContext } from '../context/CalendarContext.ts';
 import type { CalendarChunk } from '../models/CalendarChunk.ts';
 import { useCalendarBoard } from './useCalendarBoard.ts';
@@ -45,7 +45,7 @@ const toEmptyResult = (chunk: CalendarChunk) => ({
 });
 
 const createBoard = (
-  findEarlierDate: (before: Date) => Promise<Date | Nil>,
+  findEarlierDate?: (before: Date) => Promise<Date | Nil>,
 ) => {
   const ctx: CalendarContext = {
     range: new BehaviorSubject({ anchor: ANCHOR, earlier: 0, later: 0 }),
@@ -188,6 +188,60 @@ describe('store: useCalendarBoard', () => {
       expect(board.earliestChunk()?.start.getTime()).toBeGreaterThan(
         earlierPlay.getTime(),
       );
+    });
+  });
+
+  describe('navigation', () => {
+    beforeEach(() => {
+      vi.useFakeTimers();
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    const trackLoads = (board: Board) => {
+      const loaded = new Set<string>();
+      board.sources.subscribe((sources) =>
+        sources.forEach(({ key }) => loaded.add(key)),
+      );
+      return loaded;
+    };
+
+    it('should load a single step without waiting', () => {
+      const { board } = createBoard();
+      const loaded = trackLoads(board);
+      vi.advanceTimersByTime(300);
+
+      board.previous();
+
+      expect(loaded.size).toBe(2);
+    });
+
+    it('should skip the weeks passed over by a rapid run', () => {
+      const { board } = createBoard();
+      const loaded = trackLoads(board);
+      vi.advanceTimersByTime(300);
+
+      Array.from({ length: 52 }).forEach(() => {
+        board.previous();
+        vi.advanceTimersByTime(10);
+      });
+      expect(loaded.size).toBe(2);
+
+      vi.advanceTimersByTime(300);
+      expect(loaded.size).toBe(3);
+      expect([...loaded].at(-1)).toContain(board.earliestChunk()?.key);
+    });
+
+    it('should load more weeks without waiting', () => {
+      const { board } = createBoard();
+      const loaded = trackLoads(board);
+
+      board.loadMore();
+      board.loadMore();
+
+      expect(loaded.size).toBe(3);
     });
   });
 });
