@@ -239,7 +239,7 @@
     margin: 0;
     font-family: var(--yir-font-display);
     font-size: clamp(var(--ni-32), min(9vw, 8dvh), var(--ni-80));
-    line-height: 0.95;
+    line-height: 1.1;
     overflow-wrap: break-word;
   }
 

@@ -1,12 +1,9 @@
 import { defineQuery } from '$lib/features/query/defineQuery.ts';
-import {
-  mapToYirDetail,
-  type RawYirResponse,
-} from '$lib/requests/_internal/mapToYirDetail.ts';
 import type { ApiParams } from '$lib/requests/api.ts';
-import { time } from '$lib/utils/timing/time.ts';
 import { fetchReviewResource } from '../../_internal/fetchReviewResource.ts';
-import { YirDetailSchema } from '../../models/YirDetail.ts';
+import { toReviewDetailState } from '../../_internal/toReviewDetailState.ts';
+import { toReviewTtl } from '../../_internal/toReviewTtl.ts';
+import { ReviewDetailStateSchema } from '../../models/ReviewDetailState.ts';
 
 export type MirDetailParams = {
   slug: string;
@@ -35,9 +32,7 @@ const mirDetailRequest = async ({
     return { body: null, status: 204 };
   }
 
-  return response.ok
-    ? { body: (await response.json()) as RawYirResponse, status: 200 }
-    : { body: null, status: response.status };
+  return toReviewDetailState(response);
 };
 
 export const mirDetailQuery = defineQuery({
@@ -50,7 +45,7 @@ export const mirDetailQuery = defineQuery({
     params.slurm,
   ],
   request: mirDetailRequest,
-  mapper: (response) => (response.body ? mapToYirDetail(response.body) : null),
-  schema: YirDetailSchema.nullable(),
-  ttl: time.hours(1),
+  mapper: (response) => response.body,
+  schema: ReviewDetailStateSchema.nullable(),
+  ttl: toReviewTtl,
 });

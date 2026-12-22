@@ -5,6 +5,7 @@
   import { useTrack } from "$lib/features/analytics/useTrack.ts";
   import { useWebviewSession } from "$lib/features/webview/useWebviewSession";
   import RenderFor from "$lib/guards/RenderFor.svelte";
+  import ReviewPreparing from "$lib/sections/review/ReviewPreparing.svelte";
   import NavbarStateSetter from "$lib/sections/navbar/NavbarStateSetter.svelte";
   import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
@@ -22,6 +23,7 @@
   import Yir2026Scenes from "./Yir2026Scenes.svelte";
   import Yir2026VisitorUpsell from "./Yir2026VisitorUpsell.svelte";
   import type { Yir2026VipProps } from "./Yir2026VipProps";
+  import YirNoPlays from "./YirNoPlays.svelte";
   import YirPersonaPreparing from "./YirPersonaPreparing.svelte";
   import { toYirShareSheet } from "./share/toYirShareSheet";
   import { warmShareImageFiles } from "./share/warmShareImageFiles";
@@ -31,6 +33,7 @@
   const {
     detail,
     isDetailLoading,
+    reviewPreparing,
     slug,
     year,
     name,
@@ -53,20 +56,30 @@
   const {
     persona,
     isYearOpen,
+    hasNoPlays,
     isLoading: isPersonaLoading,
     preparing,
   } = useYirPersona(fromRune(() => ({ slug, year })));
 
   const { isSeen, markSeen } = $derived(useReelSeen(year));
 
+  const isWaitingForReview = $derived(isMe && reviewPreparing != null);
+  const isFirstReelPending = $derived(
+    isMe && $isSeen === false && isDetailLoading && !reviewPreparing && !detail,
+  );
+
   let isYearSoFarShown = $state(false);
+
+  const isDelayed = $derived(
+    $preparing === "delayed" || (isMe && reviewPreparing === "delayed"),
+  );
 
   const showYearSoFar = () => {
     isYearSoFarShown = true;
   };
 
   $effect(() => {
-    if ($persona) onview();
+    if ($persona && !isWaitingForReview && !isYearSoFarShown) onview();
   });
 
   let isShareOpen = $state(false);
@@ -174,7 +187,7 @@
 <NavbarStateSetter mode={navbarMode} />
 
 {#if $isYearOpen}
-  {#if $persona}
+  {#if $persona && !isWaitingForReview && !isFirstReelPending && !isYearSoFarShown}
     <YirPersonaTheme persona={$persona.persona} runnerUp={$persona.runnerUp}>
       <div class="yir-2026-page" class:is-covered={isReelOpen}>
         <ReviewPageShell id="year-in-review" headerForeground="theme">
@@ -204,6 +217,9 @@
             {shareOwner}
             {year}
           />
+          {#if reviewPreparing}
+            <ReviewPreparing state={reviewPreparing} />
+          {/if}
           {#if !isMe}
             <RenderFor audience="free">
               <Yir2026VisitorUpsell persona={$persona.persona} />
@@ -231,19 +247,26 @@
         />
       {/if}
     </YirPersonaTheme>
-  {:else if $preparing && !isYearSoFarShown}
+  {:else if ($preparing || ($persona && isWaitingForReview)) && !isYearSoFarShown}
     <YirPersonaTheme persona={null}>
       <ReviewPageShell id="year-in-review" headerForeground="theme">
-        <YirHeader {slug} {year} {slurm} />
+        <YirHeader {slug} {year} {slurm} isShareable={false} />
         <YirPersonaPreparing
           {year}
           {detail}
-          isDelayed={$preparing === "delayed"}
+          {isDelayed}
           onyearsofar={showYearSoFar}
         />
       </ReviewPageShell>
     </YirPersonaTheme>
-  {:else if !$isPersonaLoading}
+  {:else if $hasNoPlays}
+    <YirPersonaTheme persona={null}>
+      <ReviewPageShell id="year-in-review" headerForeground="theme">
+        <YirHeader {slug} {year} {slurm} />
+        <YirNoPlays {year} />
+      </ReviewPageShell>
+    </YirPersonaTheme>
+  {:else if !$isPersonaLoading && !isFirstReelPending}
     {@render fallback()}
   {/if}
 {:else}

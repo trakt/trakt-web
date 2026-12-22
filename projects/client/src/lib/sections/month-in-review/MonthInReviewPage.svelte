@@ -23,6 +23,7 @@
   import LedgerSection from "./_internal/layout/LedgerSection.svelte";
   import ReviewHero from "./_internal/layout/ReviewHero.svelte";
   import ReviewOutro from "./_internal/layout/ReviewOutro.svelte";
+  import ReviewPreparing from "$lib/sections/review/ReviewPreparing.svelte";
   import PrivateReview from "$lib/sections/review/PrivateReview.svelte";
   import { trackReviewDrilldown } from "$lib/sections/review/trackReviewDrilldown.ts";
   import ReviewTopBar from "./_internal/layout/ReviewTopBar.svelte";
@@ -91,7 +92,11 @@
     m.month_review_label_active_days(),
     ...(isVipShaped ? [m.month_review_label_hours()] : []),
   ]);
-  const { review: vipReview, isLoading: isVipLoading } = useVipMonthReview(
+  const {
+    review: vipReview,
+    isLoading: isVipLoading,
+    preparing,
+  } = useVipMonthReview(
     fromRune(() => ({
       slug,
       year,
@@ -106,7 +111,7 @@
     isOwner &&
       isTierKnown &&
       !isResolvingToken &&
-      (!canBeVip || (!$isVipLoading && !$vipReview)),
+      (!canBeVip || (!$isVipLoading && !$preparing && !$vipReview)),
   );
   const { review: freeReview, isLoading: isFreeLoading } = useFreeMonthReview(
     fromRune(() => ({
@@ -124,11 +129,13 @@
     isResolvingOwner ||
       isResolvingToken ||
       (!isSessionOwner && $isProfileLoading) ||
-      (canBeVip && $isVipLoading) ||
+      (canBeVip && $isVipLoading && !$preparing) ||
       (needsFree && $isFreeLoading),
   );
   const review = $derived(isLoading ? null : ($vipReview ?? $freeReview));
-  const isPrivate = $derived(!isOwner && !isLoading && !review && !!$profile);
+  const isPrivate = $derived(
+    !isOwner && !isLoading && !$preparing && !review && !!$profile,
+  );
 
   const shareUrl = $derived(
     $profile?.slug
@@ -136,8 +143,20 @@
       : undefined,
   );
   const canShare = $derived(
-    canBeVip && Boolean(shareUrl) && review?.tier !== "free" && !isPrivate,
+    canBeVip &&
+      Boolean(shareUrl) &&
+      review?.tier !== "free" &&
+      !isPrivate &&
+      !$preparing,
   );
+
+  const period = $derived(`${slug}/${year}/${month}`);
+  let preparedPeriod = $state<string>();
+  const wasPreparing = $derived(preparedPeriod === period);
+
+  $effect(() => {
+    if ($preparing) preparedPeriod = period;
+  });
 
   const { track: trackView } = useTrack(AnalyticsEvent.MonthReviewView);
   const { track: trackDrilldown } = useTrack(AnalyticsEvent.SummaryDrilldown);
@@ -146,7 +165,6 @@
   $effect(() => {
     if (!review) return;
 
-    const period = `${slug}/${year}/${month}`;
     if (lastTrackedView === period) return;
 
     lastTrackedView = period;
@@ -201,7 +219,9 @@
       {month}
       {subtitle}
       {isLoading}
-      scrollIntro={review ? review.tier === "vip" : isVipShaped}
+      isPreparing={!isLoading && Boolean($preparing)}
+      scrollIntro={!wasPreparing &&
+        (review ? review.tier === "vip" : isVipShaped)}
       titles={review?.titles ?? []}
     >
       {#snippet stats()}
@@ -221,6 +241,8 @@
               label={m.month_review_label_hours()}
             />
           {/if}
+        {:else if !isLoading && $preparing}
+          <ReviewPreparing state={$preparing} align="start" />
         {:else if isLoading}
           {#each loadingStatLabels as label, index (index)}
             <Stat value={null} {label} />
@@ -283,7 +305,9 @@
         </LedgerSection>
       {/if}
 
-      <ReviewOutro {slug} {year} {month} showYear={review?.tier === "vip"} />
+      {#if isLoading || !$preparing}
+        <ReviewOutro {slug} {year} {month} showYear={review?.tier === "vip"} />
+      {/if}
     </main>
   </div>
 </div>

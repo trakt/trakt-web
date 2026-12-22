@@ -24,6 +24,7 @@ const closed = {
   isPreparing: false,
   isRetryable: false,
   isYearOpen: false,
+  hasNoPlays: false,
 };
 
 describe('util: toYirPersonaState', () => {
@@ -42,6 +43,7 @@ describe('util: toYirPersonaState', () => {
       isPreparing: true,
       isRetryable: false,
       isYearOpen: true,
+      hasNoPlays: false,
     });
   });
 
@@ -65,6 +67,20 @@ describe('util: toYirPersonaState', () => {
     );
 
     expect(state).toEqual({ ...closed, isRetryable: true, isYearOpen: true });
+  });
+
+  it('should report no plays when nothing was watched this year', async () => {
+    const state = await toYirPersonaState(json({ error: 'no_plays' }, 404));
+
+    expect(state).toEqual({ ...closed, isYearOpen: true, hasNoPlays: true });
+  });
+
+  it('should not report no plays when the persona is missing for another reason', async () => {
+    const state = await toYirPersonaState(
+      json({ error: 'persona_not_found' }, 404),
+    );
+
+    expect(state.hasNoPlays).toBe(false);
   });
 
   it('should keep the year open when the persona is not found', async () => {
