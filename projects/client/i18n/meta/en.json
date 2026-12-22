@@ -925,6 +925,10 @@
       "default": "Track your shows and movies with Trakt Web — discover what's trending, get personalized recommendations, and never miss what's next.",
       "description": "Meta description for the homepage."
     },
+    "page_description_person": {
+      "default": "Discover movies and TV shows with {name} on Trakt.",
+      "description": "Fallback meta description for a person page when the person has no biography. {name} is the person's name."
+    },
     "tag_text_play": {
       "default": "{number} play",
       "description": "Text for the tag that shows a single play of a movie or episode. This should be as short as possible.",
