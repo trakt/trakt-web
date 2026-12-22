@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { toEpisodePageTitle } from "$lib/features/seo/toEpisodePageTitle.ts";
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import TraktPage from "$lib/sections/layout/TraktPage.svelte";
   import NavbarStateSetter from "$lib/sections/navbar/NavbarStateSetter.svelte";
@@ -17,12 +18,26 @@
 
   const { episode, seasons, crew, streamOn, intl, show, showIntl, isLoading } =
     useEpisode(params$);
+
+  const episodeTitle = $derived($intl?.title ?? $episode?.title);
+  const showTitle = $derived($showIntl?.title ?? $show?.title);
+
+  const title = $derived(
+    $episode && episodeTitle && showTitle
+      ? toEpisodePageTitle({
+          showTitle,
+          episodeTitle,
+          season: $episode.season,
+          number: $episode.number,
+        })
+      : episodeTitle,
+  );
 </script>
 
 <TraktPage
   audience="all"
-  title={$intl?.title ?? $episode?.title}
-  info={$episode}
+  {title}
+  info={$episode && { ...$episode, name: episodeTitle }}
   image={$episode?.cover.url}
   type="episode"
   hasDynamicContent={true}

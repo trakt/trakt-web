@@ -189,7 +189,7 @@
 
     return createMediaLd({
       type,
-      title: _title,
+      title: _info?.name ?? _title,
       url: canonicalUrl,
       description,
       image: _image,

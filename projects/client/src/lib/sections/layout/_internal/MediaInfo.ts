@@ -1,4 +1,5 @@
 export type MediaInfo = {
+  name?: string;
   overview: string;
   runtime?: number;
   year?: number | Nil;
