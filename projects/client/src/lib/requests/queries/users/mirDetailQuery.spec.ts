@@ -16,7 +16,7 @@ describe('mirDetailQuery', () => {
       factory: () =>
         createTestBedQuery(
           mirDetailQuery({ slug: 'me', month: 5, year: 2025 }),
-        ).pipe(map((query) => query.data)),
+        ).pipe(map((query) => query.data?.detail)),
     });
 
   it('should map the streaming services (Month in Review only)', async () => {

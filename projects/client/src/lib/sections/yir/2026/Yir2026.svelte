@@ -6,6 +6,7 @@
   import { useWebviewSession } from "$lib/features/webview/useWebviewSession";
   import type { UserProfile } from "$lib/requests/models/UserProfile";
   import type { YirDetail } from "$lib/requests/models/YirDetail";
+  import type { PreparingState } from "$lib/sections/review/PreparingState.ts";
   import NavbarStateSetter from "$lib/sections/navbar/NavbarStateSetter.svelte";
   import { IS_DEV } from "$lib/utils/env";
   import { toDisplayableName } from "$lib/utils/profile/toDisplayableName";
@@ -19,6 +20,7 @@
   const {
     detail,
     isLoading,
+    reviewPreparing,
     slug,
     year,
     fallback,
@@ -30,6 +32,7 @@
   }: {
     detail: YirDetail | null;
     isLoading: boolean;
+    reviewPreparing: PreparingState | null;
     slug: string;
     year: number;
     fallback: Snippet;
@@ -90,6 +93,7 @@
   <Yir2026Vip
     {detail}
     isDetailLoading={isLoading}
+    {reviewPreparing}
     {slug}
     {year}
     {name}

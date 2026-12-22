@@ -6,6 +6,7 @@ export const YirPersonaStateSchema = z.object({
   isPreparing: z.boolean(),
   isRetryable: z.boolean(),
   isYearOpen: z.boolean(),
+  hasNoPlays: z.boolean(),
 });
 
 export type YirPersonaState = z.infer<typeof YirPersonaStateSchema>;

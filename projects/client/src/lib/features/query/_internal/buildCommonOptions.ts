@@ -1,8 +1,17 @@
 import type { ApiParams } from '$lib/requests/api.ts';
 
-export function buildCommonOptions<TRequestParams extends ApiParams>(
+type Ttl<TData> = number | Nil | ((data: TData | Nil) => number);
+
+function toStaleTime<TData>(ttl: Ttl<TData>) {
+  if (typeof ttl !== 'function') return ttl ?? undefined;
+
+  return ({ state }: { state: { data: unknown } }) =>
+    ttl(state.data as TData | Nil);
+}
+
+export function buildCommonOptions<TRequestParams extends ApiParams, TData>(
   params: {
-    ttl: number | Nil;
+    ttl: Ttl<TData>;
     refetchOnWindowFocus?: boolean;
     refetchInterval?: number;
     retry?: number;
@@ -11,7 +20,7 @@ export function buildCommonOptions<TRequestParams extends ApiParams>(
   requestParams: TRequestParams,
 ) {
   return {
-    staleTime: params.ttl == null ? undefined : params.ttl,
+    staleTime: toStaleTime(params.ttl),
     refetchOnWindowFocus: params.refetchOnWindowFocus,
     refetchInterval: params.refetchInterval,
     retry: params.retry,

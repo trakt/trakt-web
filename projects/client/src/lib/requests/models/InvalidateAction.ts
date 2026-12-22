@@ -18,6 +18,7 @@ type MediaSyncType = 'connections' | 'runs';
 type RewatchingType = 'show';
 type ShareType = 'click' | 'send';
 type YirPersonaType = 'ready';
+type YirReviewType = 'ready';
 
 const INVALIDATION_ID = 'invalidate' as const;
 
@@ -48,6 +49,7 @@ export type InvalidateActionOptions =
   | `${typeof INVALIDATION_ID}:media_sync:${MediaSyncType}`
   | `${typeof INVALIDATION_ID}:share:${ShareType}`
   | `${typeof INVALIDATION_ID}:yir_persona:${YirPersonaType}`
+  | `${typeof INVALIDATION_ID}:yir_review:${YirReviewType}`
   | `${typeof INVALIDATION_ID}:app_revoke`;
 
 type TypeDataMap = {
@@ -78,6 +80,7 @@ type TypeDataMap = {
   media_sync: MediaSyncType;
   share: ShareType;
   yir_persona: YirPersonaType;
+  yir_review: YirReviewType;
   app_revoke: null;
 };
 
@@ -196,5 +199,6 @@ export const InvalidateAction = {
 
   Yir: {
     PersonaReady: buildInvalidationKey('yir_persona', 'ready'),
+    ReviewReady: buildInvalidationKey('yir_review', 'ready'),
   },
 };

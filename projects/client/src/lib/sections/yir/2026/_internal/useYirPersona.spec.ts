@@ -47,4 +47,17 @@ describe('useYirPersona', () => {
 
     expect(await run('missing')).toBe(true);
   });
+
+  it('should report no plays once the API confirms it', async () => {
+    respondWith({ error: 'no_plays' }, 404);
+
+    const hasNoPlays = await runQuery({
+      factory: () =>
+        useYirPersona(new BehaviorSubject({ slug: 'idle', year: 2026 }))
+          .hasNoPlays,
+      waitFor: Boolean,
+    });
+
+    expect(hasNoPlays).toBe(true);
+  });
 });

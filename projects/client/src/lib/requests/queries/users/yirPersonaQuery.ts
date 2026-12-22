@@ -29,10 +29,13 @@ const yirPersonaRequest = async ({
 
 export const yirPersonaQuery = defineQuery({
   key: 'yirPersona',
-  invalidations: [InvalidateAction.Vip.Updated],
+  invalidations: [
+    InvalidateAction.Vip.Updated,
+    InvalidateAction.Yir.ReviewReady,
+  ],
   dependencies: (params) => [params.slug, params.year, params.slurm],
   request: yirPersonaRequest,
   mapper: (response) => response.body,
   schema: YirPersonaStateSchema,
-  ttl: time.hours(1),
+  ttl: (state) => (state?.persona ? time.hours(1) : 0),
 });

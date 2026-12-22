@@ -13,6 +13,7 @@
     subtitle,
     titles,
     isLoading,
+    isPreparing,
     scrollIntro,
     stats,
   }: {
@@ -21,6 +22,7 @@
     subtitle: string;
     titles: ReadonlyArray<ReviewTitle>;
     isLoading: boolean;
+    isPreparing: boolean;
     scrollIntro: boolean;
     stats: Snippet;
   } = $props();
@@ -65,8 +67,8 @@
       <div class="stats">{@render stats()}</div>
     </div>
 
-    {#if isLoading || titles.length > 0}
-      <PosterDeck {titles} {isLoading} />
+    {#if isLoading || isPreparing || titles.length > 0}
+      <PosterDeck {titles} isLoading={isLoading || isPreparing} />
     {/if}
   </section>
   <div class="travel" aria-hidden="true">

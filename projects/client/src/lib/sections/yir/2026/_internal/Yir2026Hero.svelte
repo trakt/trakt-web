@@ -145,14 +145,16 @@
       {/each}
     </dl>
 
-    <div class="yir-2026-hero-traits">
-      <span class="yir-2026-hero-kicker">{m.yir_2026_traits()}</span>
-      <ul>
-        {#each result.traits as trait (trait)}
-          <li>{traitLabel(trait)}</li>
-        {/each}
-      </ul>
-    </div>
+    {#if result.traits.length > 0}
+      <div class="yir-2026-hero-traits">
+        <span class="yir-2026-hero-kicker">{m.yir_2026_traits()}</span>
+        <ul>
+          {#each result.traits as trait (trait)}
+            <li>{traitLabel(trait)}</li>
+          {/each}
+        </ul>
+      </div>
+    {/if}
 
     <button class="yir-2026-hero-replay" type="button" onclick={onreplay}>
       <PlayArrowIcon />

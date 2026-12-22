@@ -27,6 +27,7 @@ describe('yirPersonaQuery', () => {
       isPreparing: true,
       isRetryable: false,
       isYearOpen: true,
+      hasNoPlays: false,
     });
   });
 
@@ -44,6 +45,7 @@ describe('yirPersonaQuery', () => {
       isPreparing: false,
       isRetryable: false,
       isYearOpen: true,
+      hasNoPlays: false,
     });
   });
 
@@ -61,6 +63,7 @@ describe('yirPersonaQuery', () => {
       isPreparing: false,
       isRetryable: true,
       isYearOpen: true,
+      hasNoPlays: false,
     });
   });
 });

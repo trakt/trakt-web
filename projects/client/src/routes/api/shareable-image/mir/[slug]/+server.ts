@@ -1,6 +1,7 @@
 import MirShareCard from '$lib/features/share/MirShareCard.svelte';
 import type { MirShareData } from '$lib/features/share/models/MirShareData.ts';
 import { mirDetailQuery } from '$lib/requests/queries/users/mirDetailQuery.ts';
+import type { YirDetail } from '$lib/requests/models/YirDetail.ts';
 import type { UserProfile } from '$lib/requests/models/UserProfile.ts';
 import { userProfileQuery } from '$lib/requests/queries/users/userProfileQuery.ts';
 import { DEFAULT_SHARE_COVER } from '$lib/utils/assets.ts';
@@ -18,7 +19,7 @@ import { withImageFallbacks } from '../_internal/withImageFallbacks.ts';
 
 type MirImageSource = {
   profile: UserProfile;
-  loadDetail: () => ReturnType<ReturnType<typeof mirDetailQuery>['execute']>;
+  loadDetail: () => Promise<YirDetail | null>;
 };
 
 const SETTLED_MONTH_CACHE = 'public, max-age=86400, s-maxage=86400';
@@ -82,6 +83,7 @@ export const GET: RequestHandler = (event) => {
         loadDetail: () =>
           mirDetailQuery({ slug, year, month, fetch })
             .execute()
+            .then((state) => state?.detail ?? null)
             .catch(() => null),
       };
     },

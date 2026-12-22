@@ -7500,6 +7500,22 @@
       "default": "Nothing watched in {month}.",
       "description": "Shown in Month in Review when the month has no plays. {month} is the month's name."
     },
+    "review_preparing_title": {
+      "default": "This review is on its way",
+      "description": "Title in Month in Review and Year in Review while the review is still being built, for example right after someone became VIP or added plays. Also shown to people looking at someone else's review."
+    },
+    "review_preparing_body": {
+      "default": "The plays are still being added up. This usually takes a few minutes, and the review opens right here when it's ready.",
+      "description": "Text under the title in Month in Review and Year in Review while the review is still being built. Also shown to people looking at someone else's review."
+    },
+    "review_delayed_title": {
+      "default": "Taking a little longer than usual",
+      "description": "Title in Month in Review and Year in Review when building the review takes longer than 10 minutes. Also shown to people looking at someone else's review."
+    },
+    "review_delayed_body": {
+      "default": "The plays are still being added up. You can leave this page and come back later.",
+      "description": "Text under the title in Month in Review and Year in Review when building the review takes longer than 10 minutes. Also shown to people looking at someone else's review."
+    },
     "month_review_section_watched": {
       "default": "What you watched",
       "description": "Section label in Month in Review for the titles watched that month."
@@ -14045,7 +14061,7 @@
       }
     },
     "yir_2026_persona_preparing_body": {
-      "default": "We're going through your year to find your watcher type. This usually takes a few minutes, and it opens right here when it's ready.",
+      "default": "We're putting your year together. This usually takes a few minutes, and it opens right here when it's ready.",
       "description": "Text under the title on the 2026 Year in Review while the viewer's persona is still being calculated, for example right after they became VIP."
     },
     "yir_2026_persona_delayed": {
@@ -14053,8 +14069,17 @@
       "description": "Big title on the 2026 Year in Review when the viewer's persona is taking longer than expected to calculate."
     },
     "yir_2026_persona_delayed_body": {
-      "default": "We're still working out your watcher type. Check back in a bit, it will be waiting for you here.",
+      "default": "We're still putting your year together. You can leave this page and come back later, we'll keep working on it.",
       "description": "Text under the title on the 2026 Year in Review when the viewer's persona is taking longer than expected to calculate."
+    },
+    "yir_2026_no_plays_body": {
+      "default": "Add what you watched in {year} to your history, and your Year in Review will show up here.",
+      "description": "Text on your own 2026 Year in Review when you have no plays in that year. Shown under a title saying nothing was watched.",
+      "variables": {
+        "year": {
+          "type": "string"
+        }
+      }
     },
     "yir_2026_persona_year_so_far": {
       "default": "See your year so far",

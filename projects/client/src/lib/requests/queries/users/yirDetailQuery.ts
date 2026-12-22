@@ -1,10 +1,10 @@
 import { defineQuery } from '$lib/features/query/defineQuery.ts';
 import type { ApiParams } from '$lib/requests/api.ts';
-import { time } from '$lib/utils/timing/time.ts';
 import { fetchReviewResource } from '../../_internal/fetchReviewResource.ts';
-import { mapToYirDetail } from '../../_internal/mapToYirDetail.ts';
+import { toReviewDetailState } from '../../_internal/toReviewDetailState.ts';
+import { toReviewTtl } from '../../_internal/toReviewTtl.ts';
 import { InvalidateAction } from '../../models/InvalidateAction.ts';
-import { YirDetailSchema } from '../../models/YirDetail.ts';
+import { ReviewDetailStateSchema } from '../../models/ReviewDetailState.ts';
 import type { YirYear } from '../../models/YirYear.ts';
 
 export type YirDetailParams = {
@@ -25,9 +25,7 @@ const yirDetailRequest = async ({
     slurm,
   });
 
-  return response.ok
-    ? { body: await response.json(), status: 200 }
-    : { body: null, status: response.status };
+  return toReviewDetailState(response);
 };
 
 export const yirDetailQuery = defineQuery({
@@ -35,7 +33,7 @@ export const yirDetailQuery = defineQuery({
   invalidations: [InvalidateAction.Yir.PersonaReady],
   dependencies: (params) => [params.slug, params.year, params.slurm],
   request: yirDetailRequest,
-  mapper: (response) => (response.body ? mapToYirDetail(response.body) : null),
-  schema: YirDetailSchema.nullable(),
-  ttl: time.hours(1),
+  mapper: (response) => response.body,
+  schema: ReviewDetailStateSchema.nullable(),
+  ttl: toReviewTtl,
 });
