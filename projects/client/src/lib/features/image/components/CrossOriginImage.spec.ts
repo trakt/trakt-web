@@ -2,6 +2,7 @@ import { MEDIA_POSTER_PLACEHOLDER } from '$lib/utils/assets.ts';
 import { fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { server } from '$mocks/server.ts';
 import { http, HttpResponse } from 'msw';
+import { mount, unmount } from 'svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import CrossOriginImage from './CrossOriginImage.svelte';
 
@@ -57,6 +58,36 @@ describe('CrossOriginImage', () => {
     await fireEvent.error(screen.getByRole('img'));
 
     await waitFor(() => expect(onmissing).toHaveBeenCalledOnce());
+  });
+
+  it('should ignore an error from an image that is no longer rendered', () => {
+    const errors: unknown[] = [];
+    const onWindowError = (event: ErrorEvent) => errors.push(event.error);
+    window.addEventListener('error', onWindowError);
+
+    type User = { avatar: { url: string } };
+    const user: { current: User | undefined } = {
+      current: { avatar: { url: SEASON_POSTER } },
+    };
+    const target = document.body.appendChild(document.createElement('div'));
+    const component = mount(CrossOriginImage, {
+      target,
+      props: {
+        alt: 'avatar',
+        get src() {
+          return (user.current as User).avatar.url;
+        },
+      },
+    });
+    const image = target.querySelector('img');
+
+    unmount(component);
+    user.current = undefined;
+    image?.dispatchEvent(new Event('error'));
+
+    window.removeEventListener('error', onWindowError);
+    target.remove();
+    expect(errors).toEqual([]);
   });
 
   describe('localized posters', () => {
