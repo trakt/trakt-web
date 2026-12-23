@@ -5,7 +5,6 @@
   import Skeleton from "$lib/components/skeleton/Skeleton.svelte";
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
   import { useTrack } from "$lib/features/analytics/useTrack.ts";
-  import { useFilter } from "$lib/features/filters/useFilter.ts";
   import * as m from "$lib/features/i18n/messages.ts";
   import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
@@ -41,7 +40,6 @@
   const QUIET_ACTION_COUNT = 4;
   const CARD_SKELETON_COUNT = 6;
 
-  const { filterMap } = useFilter();
   const { track: trackGrouping } = useTrack(AnalyticsEvent.TodayGrouping);
   const { track: trackDay } = useTrack(AnalyticsEvent.TodayDay);
   const params = $derived(todayOverviewParams(page.url.searchParams));
@@ -51,9 +49,11 @@
   const range = fromRune(() => dayRange);
   const ranges = fromRune(() => toActivityRanges({ dayKey, now }));
 
-  const { activities, forYou, isLoading } = $derived(
-    useTodayStories({ type: "media", filter: $filterMap, range, ranges }),
-  );
+  const { activities, forYou, isLoading } = useTodayStories({
+    type: "media",
+    range,
+    ranges,
+  });
 
   const { storyLink } = todayStoryNavigation();
 
