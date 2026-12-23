@@ -100,6 +100,9 @@
   };
 
   const handleError: ImageProps["onerror"] = (ev) => {
+    const image = ev.currentTarget;
+    if (!(image instanceof HTMLImageElement) || !image.isConnected) return;
+
     _onerror?.(ev);
 
     const failedSrc = src;
