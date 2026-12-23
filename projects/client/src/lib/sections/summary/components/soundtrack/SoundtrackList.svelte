@@ -1,8 +1,6 @@
 <script lang="ts">
   import ListHeader from "$lib/components/lists/ListHeader.svelte";
-  import ListCollapseButton from "$lib/components/lists/section-list/ListCollapseButton.svelte";
   import type { ListDrilldownProps } from "$lib/components/lists/section-list/models/ListDrilldownProps";
-  import { useCollapsedList } from "$lib/components/lists/section-list/useCollapsedList";
   import * as m from "$lib/features/i18n/messages.ts";
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import type { MediaEntry } from "$lib/requests/models/MediaEntry";
@@ -31,23 +29,10 @@
     label: m.button_label_view_soundtrack(),
   });
 
-  const { isCollapsed: isListCollapsed, toggle } = $derived(
-    useCollapsedList(`soundtrack-list-${media.type}-${media.slug}`),
-  );
-  const isCollapsed = $derived($isListCollapsed);
-
   const visibleTracks = $derived($tracks.slice(0, maxRows));
   const summary = $derived(toSoundtrackSummary($tracks));
   const hasMore = $derived($tracks.length > maxRows);
 </script>
-
-{#snippet titleAction()}
-  <ListCollapseButton
-    title={m.list_title_soundtrack()}
-    {isCollapsed}
-    onclick={toggle}
-  />
-{/snippet}
 
 {#snippet upsell()}
   <SoundtrackUpsell />
@@ -72,14 +57,11 @@
   >
     <ListHeader
       title={m.list_title_soundtrack()}
-      {titleAction}
-      drilldown={isCollapsed ? undefined : sectionDrilldown}
+      drilldown={sectionDrilldown}
     />
-    {#if !isCollapsed}
-      <div class="soundtrack-content" transition:slide={{ duration: 150 }}>
-        {@render content()}
-      </div>
-    {/if}
+    <div class="soundtrack-content">
+      {@render content()}
+    </div>
   </section>
 {/snippet}
 

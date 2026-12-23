@@ -1,7 +1,5 @@
 <script lang="ts">
   import ListHeader from "$lib/components/lists/ListHeader.svelte";
-  import ListCollapseButton from "$lib/components/lists/section-list/ListCollapseButton.svelte";
-  import { useCollapsedList } from "$lib/components/lists/section-list/useCollapsedList";
   import type { ListDrilldownProps } from "$lib/components/lists/section-list/models/ListDrilldownProps";
   import Link from "$lib/components/link/Link.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
@@ -21,7 +19,6 @@
   import { toNearestAwardYear } from "./_internal/toNearestAwardYear.ts";
   import { useCareerStart } from "./_internal/useCareerStart.ts";
   import { useAwards } from "./useAwards.ts";
-  import { slide } from "svelte/transition";
   import { toAwardCategoryName } from "./_internal/toAwardCategoryName.ts";
 
   const LIST_LIMIT = 3;
@@ -69,11 +66,6 @@
     announced?.entries.map(toEntryLabel).join(", ") ??
       m.aria_label_award_timeline(),
   );
-
-  const { isCollapsed: isListCollapsed, toggle } = $derived(
-    useCollapsedList(`awards-timeline-${slug}`),
-  );
-  const isCollapsed = $derived($isListCollapsed);
 
   const { buildDrawerLink } = summaryDrawerNavigation();
   const drilldown: ListDrilldownProps = $derived({
@@ -155,14 +147,6 @@
   }
 </script>
 
-{#snippet titleAction()}
-  <ListCollapseButton
-    title={m.list_title_awards()}
-    {isCollapsed}
-    onclick={toggle}
-  />
-{/snippet}
-
 {#snippet liveLine()}
   <AwardsLiveLine text={liveText ?? ""} />
 {/snippet}
@@ -171,161 +155,158 @@
   <section class="trakt-person-awards-timeline">
     <ListHeader
       title={m.list_title_awards()}
-      {titleAction}
-      titleBadge={liveText && !isCollapsed ? liveLine : undefined}
-      drilldown={isCollapsed ? undefined : drilldown}
+      titleBadge={liveText ? liveLine : undefined}
+      {drilldown}
     />
 
-    {#if !isCollapsed}
-      <div class="timeline-content" transition:slide={{ duration: 150 }}>
-        <article class="timeline-card">
-          <div class="timeline-headline">
-            <p class="headline-text" data-kind={headline?.kind}>
-              <MessageWithBold message={headline?.message ?? ""} />
-            </p>
-            <p class="small secondary">
-              {m.text_award_career_since({
-                ceremony: topGroup.name,
-                year: timeline.start,
-              })}
-            </p>
-          </div>
+    <div class="timeline-content">
+      <article class="timeline-card">
+        <div class="timeline-headline">
+          <p class="headline-text" data-kind={headline?.kind}>
+            <MessageWithBold message={headline?.message ?? ""} />
+          </p>
+          <p class="small secondary">
+            {m.text_award_career_since({
+              ceremony: topGroup.name,
+              year: timeline.start,
+            })}
+          </p>
+        </div>
 
-          <div
-            class="timeline-track"
-            data-layout={timeline.milestones.length > 0
-              ? `milestones-${timeline.milestones.length}`
-              : "dots"}
-            {...isScrubbable
-              ? {
-                  role: "slider",
-                  tabindex: 0,
-                  "aria-label": m.aria_label_award_timeline(),
-                  "aria-valuemin": timeline.years.at(0)?.year,
-                  "aria-valuemax": timeline.years.at(-1)?.year,
-                  "aria-valuenow": announced?.year,
-                  "aria-valuetext": selectedText,
-                  onpointerdown: scrub,
-                  onpointermove: scrub,
-                  onpointerleave: release,
-                  onkeydown: navigate,
-                  onblur: () => (selectedYear = null),
-                }
-              : {}}
-          >
-            <span class="timeline-axis"></span>
+        <div
+          class="timeline-track"
+          data-layout={timeline.milestones.length > 0
+            ? `milestones-${timeline.milestones.length}`
+            : "dots"}
+          {...isScrubbable
+            ? {
+                role: "slider",
+                tabindex: 0,
+                "aria-label": m.aria_label_award_timeline(),
+                "aria-valuemin": timeline.years.at(0)?.year,
+                "aria-valuemax": timeline.years.at(-1)?.year,
+                "aria-valuenow": announced?.year,
+                "aria-valuetext": selectedText,
+                onpointerdown: scrub,
+                onpointermove: scrub,
+                onpointerleave: release,
+                onkeydown: navigate,
+                onblur: () => (selectedYear = null),
+              }
+            : {}}
+        >
+          <span class="timeline-axis"></span>
 
-            {#each timeline.ticks as tick (tick.key)}
-              <span
-                class="timeline-tick small"
-                class:is-now={tick.isNow}
-                style:--timeline-x="{tick.x}%"
-              >
-                {tick.isNow ? m.text_award_timeline_now() : tick.year}
+          {#each timeline.ticks as tick (tick.key)}
+            <span
+              class="timeline-tick small"
+              class:is-now={tick.isNow}
+              style:--timeline-x="{tick.x}%"
+            >
+              {tick.isNow ? m.text_award_timeline_now() : tick.year}
+            </span>
+          {/each}
+
+          {#if selected}
+            <span
+              class="timeline-cursor"
+              style:--timeline-x="{selected.x}%"
+              aria-hidden="true"
+            ></span>
+            <span
+              class="timeline-cursor-label small bold"
+              class:is-won={selected.isWon}
+              style:--timeline-x="{selected.x}%"
+              aria-hidden="true"
+            >
+              {selected.year}
+            </span>
+          {/if}
+
+          {#each timeline.years as year (year.key)}
+            <span
+              class="timeline-dot"
+              class:is-won={year.isWon}
+              class:is-selected={year.year === selectedYear}
+              style:--timeline-x="{year.x}%"
+              aria-hidden="true"
+            ></span>
+          {/each}
+
+          {#each timeline.winLabels as label (label.key)}
+            <span
+              class="timeline-win-label small bold"
+              class:is-low={label.isLow}
+              class:is-dimmed={selected != null}
+              style:--timeline-x="{label.x}%"
+            >
+              {label.year}
+            </span>
+          {/each}
+
+          {#each timeline.milestones as milestone (milestone.entry.key)}
+            <div
+              class="timeline-milestone"
+              class:is-won={milestone.entry.won === true}
+              class:is-below={milestone.isBelow}
+              data-align={milestone.align}
+              style:--timeline-x="{milestone.x}%"
+            >
+              {#if milestone.entry.won}
+                <AwardTag won={true} variant="inline" />
+              {/if}
+              <span class="bold">
+                {toAwardCategoryName(milestone.entry.category)}
               </span>
-            {/each}
+              <span class="small secondary">
+                <Link
+                  href={toMediaHref(milestone.entry)}
+                  color="accent"
+                  underline="hover"
+                >
+                  {milestone.entry.media?.title}
+                </Link>
+                · {milestone.entry.year}
+              </span>
+            </div>
+          {/each}
+        </div>
 
-            {#if selected}
-              <span
-                class="timeline-cursor"
-                style:--timeline-x="{selected.x}%"
-                aria-hidden="true"
-              ></span>
-              <span
-                class="timeline-cursor-label small bold"
-                class:is-won={selected.isWon}
-                style:--timeline-x="{selected.x}%"
-                aria-hidden="true"
-              >
-                {selected.year}
+        {#if timeline.milestones.length === 0}
+          <div class="timeline-legend small secondary">
+            {#if wins.length > 0}
+              <span class="legend-item">
+                <i class="legend-dot is-won"></i>{m.tag_text_award_won()}
               </span>
             {/if}
+            <span class="legend-item">
+              <i class="legend-dot"></i>{m.tag_text_award_nominee()}
+            </span>
+          </div>
 
-            {#each timeline.years as year (year.key)}
-              <span
-                class="timeline-dot"
-                class:is-won={year.isWon}
-                class:is-selected={year.year === selectedYear}
-                style:--timeline-x="{year.x}%"
-                aria-hidden="true"
-              ></span>
-            {/each}
-
-            {#each timeline.winLabels as label (label.key)}
-              <span
-                class="timeline-win-label small bold"
-                class:is-low={label.isLow}
-                class:is-dimmed={selected != null}
-                style:--timeline-x="{label.x}%"
-              >
-                {label.year}
-              </span>
-            {/each}
-
-            {#each timeline.milestones as milestone (milestone.entry.key)}
-              <div
-                class="timeline-milestone"
-                class:is-won={milestone.entry.won === true}
-                class:is-below={milestone.isBelow}
-                data-align={milestone.align}
-                style:--timeline-x="{milestone.x}%"
-              >
-                {#if milestone.entry.won}
-                  <AwardTag won={true} variant="inline" />
-                {/if}
-                <span class="bold">
-                  {toAwardCategoryName(milestone.entry.category)}
-                </span>
-                <span class="small secondary">
+          <ul class="timeline-list" style:--timeline-list-rows={restingRows}>
+            {#each listed as entry (entry.key)}
+              <li class="timeline-list-item">
+                <AwardTag won={entry.won} variant="inline" />
+                <span class="small ellipsis">
+                  {toAwardCategoryName(entry.category)} ·
                   <Link
-                    href={toMediaHref(milestone.entry)}
+                    href={toMediaHref(entry)}
                     color="accent"
                     underline="hover"
                   >
-                    {milestone.entry.media?.title}
-                  </Link>
-                  · {milestone.entry.year}
-                </span>
-              </div>
-            {/each}
-          </div>
-
-          {#if timeline.milestones.length === 0}
-            <div class="timeline-legend small secondary">
-              {#if wins.length > 0}
-                <span class="legend-item">
-                  <i class="legend-dot is-won"></i>{m.tag_text_award_won()}
-                </span>
-              {/if}
-              <span class="legend-item">
-                <i class="legend-dot"></i>{m.tag_text_award_nominee()}
-              </span>
-            </div>
-
-            <ul class="timeline-list" style:--timeline-list-rows={restingRows}>
-              {#each listed as entry (entry.key)}
-                <li class="timeline-list-item">
-                  <AwardTag won={entry.won} variant="inline" />
-                  <span class="small ellipsis">
-                    {toAwardCategoryName(entry.category)} ·
-                    <Link
-                      href={toMediaHref(entry)}
-                      color="accent"
-                      underline="hover"
+                    <span class="timeline-link small"
+                      >{entry.media?.title}</span
                     >
-                      <span class="timeline-link small"
-                        >{entry.media?.title}</span
-                      >
-                    </Link>
-                    <span class="small secondary">{entry.year}</span>
-                  </span>
-                </li>
-              {/each}
-            </ul>
-          {/if}
-        </article>
-      </div>
-    {/if}
+                  </Link>
+                  <span class="small secondary">{entry.year}</span>
+                </span>
+              </li>
+            {/each}
+          </ul>
+        {/if}
+      </article>
+    </div>
   </section>
 {/if}
 
