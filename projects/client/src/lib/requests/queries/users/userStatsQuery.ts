@@ -28,6 +28,7 @@ export const UserStatsResponseSchema = z.object({
   seasons: simpleStatsSchema,
   episodes: mediaStatsSchema,
   network: z.object({
+    friends: z.number().int().nullish(),
     followers: z.number().int(),
     following: z.number().int(),
   }),

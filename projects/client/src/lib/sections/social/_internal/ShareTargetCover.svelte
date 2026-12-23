@@ -2,7 +2,7 @@
   import ListIcon from "$lib/components/icons/mobile/ListIcon.svelte";
   import CrossOriginImage from "$lib/features/image/components/CrossOriginImage.svelte";
   import { MEDIA_POSTER_PLACEHOLDER } from "$lib/utils/assets";
-  import type { ShareTargetView } from "./ShareTargetView";
+  import type { ShareTargetView } from "$lib/sections/social/ShareTargetView";
 
   const { view }: { view: ShareTargetView } = $props();
 </script>

@@ -3861,9 +3861,25 @@
       "default": "Social",
       "description": "Title for lists containing the profiles the user follows or profiles that follow the user. This title should be as short and concise as possible."
     },
+    "button_label_social_hub_friends": {
+      "default": "Friends",
+      "description": "Aria-label for the button that toggles the profile Social Hub list to show the friends titles are shared with."
+    },
+    "button_label_social_hub_titles": {
+      "default": "Titles",
+      "description": "Aria-label for the button that toggles the profile Social Hub list to show every title shared between friends."
+    },
+    "list_title_social_hub": {
+      "default": "Social",
+      "description": "Title for the profile list of friends the user exchanges title shares with in the Social hub. This title should be as short and concise as possible."
+    },
     "list_placeholder_followers": {
       "default": "There is no one here (yet).",
       "description": "Placeholder text shown when there are no followers for a profile."
+    },
+    "list_placeholder_friends": {
+      "default": "There is no one here (yet).",
+      "description": "Placeholder text shown when a profile has no friends, people they follow who follow them back."
     },
     "list_placeholder_following": {
       "default": "There is no one here (yet).",
@@ -5083,6 +5099,14 @@
       "default": "Followers",
       "description": "Aria-label for the button that allows users to toggle the social list to view who their followers are."
     },
+    "button_label_friends": {
+      "default": "Friends",
+      "description": "Aria-label for the button that allows users to toggle the social list to view their friends, people they follow who follow them back."
+    },
+    "button_text_friends": {
+      "default": "Friends",
+      "description": "Text for the button that allows users to toggle the social list to view their friends, people they follow who follow them back."
+    },
     "button_label_follow_requests": {
       "default": "Follow requests",
       "description": "Aria-label for the button that allows users to toggle the social list to view incoming follow requests."
@@ -5643,6 +5667,42 @@
     "text_leaderboard": {
       "default": "Leaderboard",
       "description": "Label for the follows pill on a profile that opens the leaderboard."
+    },
+    "text_profile_followers_count": {
+      "default": "{count} Followers",
+      "description": "Chip in the profile header with the number of followers. Opens the full social page on the followers list.",
+      "variables": {
+        "count": {
+          "type": "string"
+        }
+      }
+    },
+    "text_profile_following_count": {
+      "default": "{count} Following",
+      "description": "Chip in the profile header with the number of people the user follows. Opens the full social page on the following list.",
+      "variables": {
+        "count": {
+          "type": "string"
+        }
+      }
+    },
+    "text_profile_friends_count": {
+      "default": "{count} Friends",
+      "description": "Chip in the profile header with the number of friends, people the user follows who follow them back. Opens the full social page on the friends list.",
+      "variables": {
+        "count": {
+          "type": "string"
+        }
+      }
+    },
+    "text_profile_follow_requests_count": {
+      "default": "{count} Requests",
+      "description": "Chip in the user's own profile header with the number of pending follow requests. Opens the full social page on the requests list.",
+      "variables": {
+        "count": {
+          "type": "string"
+        }
+      }
     },
     "text_leaderboard_following_count": {
       "default": "{count} following",
@@ -10573,10 +10633,6 @@
     "button_label_view_all_favorites": {
       "default": "View all favorites",
       "description": "Aria-label for the button that allows users to view all favorite movies and/or shows."
-    },
-    "button_label_view_all_social": {
-      "default": "View all social connections",
-      "description": "Aria-label for the button that allows users to view all social connections."
     },
     "drawer_title_sort": {
       "default": "Sort By",
