@@ -5,5 +5,6 @@ import type { FormInputProps } from './FormInputProps.ts';
 export type FormRichTextAreaProps = FormInputProps & {
   actions?: Snippet;
   mentions?: ReadonlyArray<RichTextMention>;
+  mentionImage?: Snippet<[RichTextMention]>;
   attachment?: Snippet;
 };

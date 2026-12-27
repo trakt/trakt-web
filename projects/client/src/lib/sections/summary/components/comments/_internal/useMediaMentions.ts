@@ -3,8 +3,10 @@ import { useQuery } from '$lib/features/query/useQuery.ts';
 import { episodePeopleQuery } from '$lib/requests/queries/episode/episodePeopleQuery.ts';
 import { moviePeopleQuery } from '$lib/requests/queries/movies/moviePeopleQuery.ts';
 import { showPeopleQuery } from '$lib/requests/queries/shows/showPeopleQuery.ts';
-import { map, type Observable } from 'rxjs';
+import { friendsQuery } from '$lib/requests/queries/users/friendsQuery.ts';
+import { combineLatest, map, type Observable } from 'rxjs';
 import type { CommentTypeProps } from '../CommentsProps.ts';
+import { toFriendMentions } from './toFriendMentions.ts';
 import { toMediaMentions } from './toMediaMentions.ts';
 
 export type MediaMentionSource = { slug: string } & CommentTypeProps;
@@ -26,13 +28,16 @@ const toPeopleQuery = (source: MediaMentionSource) => {
 };
 
 export function useMediaMentions(source$: Observable<MediaMentionSource>) {
-  const query = useQuery(source$.pipe(map(toPeopleQuery)));
+  const people = useQuery(source$.pipe(map(toPeopleQuery)));
+  const friends = useQuery(friendsQuery({ slug: 'me' }));
 
   return {
-    mentions: query.pipe(
+    mentions: combineLatest([friends, people]).pipe(
       map(
-        ($query): ReadonlyArray<RichTextMention> =>
-          $query.data ? toMediaMentions($query.data) : [],
+        ([$friends, $people]): ReadonlyArray<RichTextMention> => [
+          ...toFriendMentions($friends.data ?? []),
+          ...($people.data ? toMediaMentions($people.data) : []),
+        ],
       ),
     ),
   };

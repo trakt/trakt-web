@@ -5,7 +5,12 @@ const member = (key: string, name: string, characterName: string) => ({
   key,
   name,
   characterName,
-  headshot: { url: {} as never },
+  headshot: {
+    url: {
+      medium: `https://media.trakt.tv/${key}-medium.webp` as const,
+      thumb: `https://media.trakt.tv/${key}-thumb.webp` as const,
+    },
+  },
 });
 
 describe('util: toMediaMentions', () => {
@@ -18,6 +23,8 @@ describe('util: toMediaMentions', () => {
       name: 'Steve Carell',
       href: 'https://app.trakt.tv/people/steve-carell',
       detail: 'Michael Scott',
+      imageUrl: 'https://media.trakt.tv/steve-carell-thumb.webp',
+      group: 'cast',
     });
   });
 

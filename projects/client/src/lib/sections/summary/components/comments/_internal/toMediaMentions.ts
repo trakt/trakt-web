@@ -12,5 +12,7 @@ export function toMediaMentions({
     name: member.name,
     href: `${SEO_ORIGIN}${UrlBuilder.people(member.key)}`,
     detail: member.characterName || undefined,
+    imageUrl: member.headshot.url.thumb,
+    group: 'cast',
   }));
 }

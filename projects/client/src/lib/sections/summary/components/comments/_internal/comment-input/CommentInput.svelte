@@ -2,6 +2,7 @@
   import DismissibleError from "$lib/components/errors/DismissibleError.svelte";
   import Form from "$lib/components/form/Form.svelte";
   import FormRichTextArea from "$lib/components/form/FormRichTextArea.svelte";
+  import type { RichTextMention } from "$lib/components/rich-text/RichTextMention.ts";
   import GifButton from "$lib/features/gif-picker/GifButton.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
@@ -18,6 +19,7 @@
     useMediaMentions,
     type MediaMentionSource,
   } from "../useMediaMentions.ts";
+  import MentionImage from "../MentionImage.svelte";
   import ComposerGif from "./ComposerGif.svelte";
   import SpoilerSwitch from "./SpoilerSwitch.svelte";
   import { toCommentDraftGif } from "./toCommentDraftGif.ts";
@@ -92,6 +94,10 @@
   />
 {/snippet}
 
+{#snippet mentionImage(mention: RichTextMention)}
+  <MentionImage {mention} />
+{/snippet}
+
 {#snippet selectedGif()}
   <ComposerGif {gif} disabled={$isCommenting} onRemove={() => (gif = null)} />
 {/snippet}
@@ -127,6 +133,7 @@
         disabled={$isCommenting}
         autofocus
         mentions={$mentions}
+        {mentionImage}
         {actions}
         attachment={selectedGif}
         --rich-textarea-min-height="var(--ni-96)"

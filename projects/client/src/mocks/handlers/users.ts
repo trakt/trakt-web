@@ -188,6 +188,9 @@ export const users = [
   http.get('http://localhost/users/me/following', () => {
     return HttpResponse.json(UserFollowingResponseMock);
   }),
+  http.get('http://localhost/users/me/friends', () => {
+    return HttpResponse.json(UserFollowingResponseMock);
+  }),
   http.get('http://localhost/users/requests', () => {
     return HttpResponse.json(UserFollowRequestsResponseMock);
   }),

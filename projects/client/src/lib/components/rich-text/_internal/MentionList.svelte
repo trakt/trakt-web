@@ -8,6 +8,7 @@
     header,
     emptyText,
     id,
+    mentionImage,
   }: MentionListProps = $props();
 </script>
 
@@ -37,10 +38,13 @@
             class:is-active={index === activeIndex}
             onclick={() => onPick(mention)}
           >
-            <span class="bold ellipsis">{mention.name}</span>
-            {#if mention.detail}
-              <span class="secondary tag ellipsis">{mention.detail}</span>
-            {/if}
+            {@render mentionImage?.(mention)}
+            <span class="mention-text">
+              <span class="bold ellipsis">{mention.name}</span>
+              {#if mention.detail}
+                <span class="secondary tag ellipsis">{mention.detail}</span>
+              {/if}
+            </span>
           </button>
         </li>
       {/each}
@@ -90,7 +94,7 @@
       width: 100%;
 
       display: flex;
-      align-items: baseline;
+      align-items: center;
       gap: var(--gap-xs);
 
       padding: var(--ni-8);
@@ -108,6 +112,13 @@
       &:focus-visible {
         outline: var(--border-thickness-xs) solid var(--color-input-focus);
       }
+    }
+
+    .mention-text {
+      display: flex;
+      align-items: baseline;
+      gap: var(--gap-xs);
+      min-width: 0;
     }
 
     .mention-empty {
