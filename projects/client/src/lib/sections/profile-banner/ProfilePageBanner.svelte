@@ -11,6 +11,7 @@
   import VipStreakBadge from "$lib/sections/profile/vip-streak/VipStreakBadge.svelte";
   import MatchPill from "$lib/sections/profile/components/MatchPill.svelte";
   import ProfileAbout from "$lib/sections/profile/components/ProfileAbout.svelte";
+  import WatchWithFriendButton from "$lib/sections/watch-with/WatchWithFriendButton.svelte";
   import { toDisplayableName } from "$lib/utils/profile/toDisplayableName";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
@@ -107,6 +108,7 @@
         {/if}
         <RenderFor audience="authenticated">
           {#if !$isMe}
+            <WatchWithFriendButton {slug} />
             <ProfileOverflowMenu {profile} {slug} />
           {:else}
             <SettingsButton style="action" />

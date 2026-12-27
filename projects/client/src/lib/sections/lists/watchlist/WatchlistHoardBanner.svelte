@@ -1,8 +1,10 @@
 <script lang="ts">
+  import { goto } from "$app/navigation";
   import BroomIcon from "$lib/components/icons/BroomIcon.svelte";
   import BulletListIcon from "$lib/components/icons/BulletListIcon.svelte";
   import ClockIcon from "$lib/components/icons/ClockIcon.svelte";
   import FingerprintIcon from "$lib/components/icons/FingerprintIcon.svelte";
+  import FriendsIcon from "$lib/components/icons/FriendsIcon.svelte";
   import Toggler from "$lib/components/toggles/Toggler.svelte";
   import type { ToggleOption } from "$lib/components/toggles/ToggleOption.ts";
   import { FOR_YOU_SORT_OPTION } from "$lib/sections/lists/user/constants/FOR_YOU_SORT_OPTION.ts";
@@ -39,6 +41,7 @@
     shortestFirstUrl,
     cleanUpUrl,
     forYouUrl,
+    watchWithUrl,
   }: {
     minutes: number;
     itemCount: number;
@@ -49,10 +52,12 @@
     shortestFirstUrl: string;
     cleanUpUrl?: string;
     forYouUrl?: string;
+    watchWithUrl?: string;
   } = $props();
 
   const { track: trackSort } = useTrack(AnalyticsEvent.ListSort);
   const { track: trackCleanup } = useTrack(AnalyticsEvent.WatchlistCleanup);
+  const { track: trackWatchWith } = useTrack(AnalyticsEvent.WatchWithOpen);
 
   const TIER_NAMES: Record<HoardTier, string> = {
     cozy: "Cozy",
@@ -150,6 +155,10 @@
   );
 
   const isMobile = useMedia(WellKnownMediaQuery.mobile);
+  const isDesktop = useMedia(WellKnownMediaQuery.desktop);
+  const isCompactSwitch = $derived(
+    $isMobile || (watchWithUrl != null && !$isDesktop),
+  );
 
   const allOption = $derived<ToggleOption<HoardSortSegment>>({
     value: "all",
@@ -178,6 +187,16 @@
                   label: m.button_label_clean_up,
                   icon: cleanUpIcon,
                   href: cleanUpUrl,
+                },
+              ]
+            : []),
+          ...(watchWithUrl
+            ? [
+                {
+                  value: "watch-with" as const,
+                  text: m.button_label_watch_with,
+                  label: m.button_label_watch_with,
+                  icon: watchWithIcon,
                 },
               ]
             : []),
@@ -216,6 +235,10 @@
         return trackSort({ sortBy: "runtime", sortHow: "asc" });
       case "all":
         return trackSort({ sortBy: "default", sortHow: "desc" });
+      case "watch-with":
+        if (!watchWithUrl) return;
+        trackWatchWith({ source: "watchlist" });
+        goto(watchWithUrl);
     }
   };
 </script>
@@ -232,6 +255,10 @@
   <BroomIcon />
 {/snippet}
 
+{#snippet watchWithIcon()}
+  <FriendsIcon />
+{/snippet}
+
 {#snippet shortestIcon()}
   <ClockIcon />
 {/snippet}
@@ -241,7 +268,7 @@
     value={selectedSegment}
     options={sortOptions}
     onChange={onSortChange}
-    variant={$isMobile ? "selected-label" : "icon-text"}
+    variant={isCompactSwitch ? "selected-label" : "icon-text"}
     ariaLabel={m.button_label_sort_list()}
   />
 {/snippet}
