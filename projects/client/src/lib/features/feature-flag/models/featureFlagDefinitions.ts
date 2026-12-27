@@ -103,4 +103,15 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
     }),
     audience: 'vip',
   },
+  [FeatureFlag.WatchWith]: {
+    icon: FriendsIcon,
+    title: () => m.preview_feature_title_watch_with(),
+    addedAt: new Date('2026-12-27'),
+    description: () => m.preview_feature_description_watch_with(),
+    featureLink: () => ({
+      href: UrlBuilder.watchWith(),
+      label: () => m.link_label_open_watch_with(),
+    }),
+    audience: 'vip',
+  },
 };

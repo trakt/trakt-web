@@ -468,4 +468,7 @@ export type AnalyticsEventDataMap = {
     successCount: number;
   };
   [AnalyticsEvent.SocialView]: { view: 'friends' | 'titles' };
+  [AnalyticsEvent.WatchWithOpen]: { source: 'watchlist' | 'profile' };
+  [AnalyticsEvent.WatchWithFind]: { friends: string };
+  [AnalyticsEvent.WatchWithResult]: { position: string };
 };
