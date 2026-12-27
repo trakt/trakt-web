@@ -20,7 +20,7 @@ const friendsRequest = ({ fetch, slug }: FriendsParams) =>
 
 export const friendsQuery = defineQuery({
   key: 'friends',
-  invalidations: [InvalidateAction.User.Follow],
+  invalidations: [InvalidateAction.User.Follow, InvalidateAction.User.Block],
   dependencies: (params: FriendsParams) => [params.slug],
   request: friendsRequest,
   mapper: (response) => {
