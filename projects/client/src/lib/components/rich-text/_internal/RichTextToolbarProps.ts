@@ -9,4 +9,5 @@ export type RichTextToolbarProps = {
   disabled: boolean;
   mentions: ReadonlyArray<RichTextMention>;
   actions?: Snippet;
+  mentionImage?: Snippet<[RichTextMention]>;
 };

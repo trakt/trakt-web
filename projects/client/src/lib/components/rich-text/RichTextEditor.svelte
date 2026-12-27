@@ -24,6 +24,7 @@
     autofocus = false,
     mentions = [],
     describedBy,
+    mentionImage,
     toolbarActions,
     field,
   }: RichTextEditorProps = $props();
@@ -48,7 +49,7 @@
   let activeIndex = $state(0);
 
   const suggestions = $derived(
-    suggestion
+    suggestion && !suggestion.query.startsWith(" ")
       ? toMentionMatches({
           mentions,
           query: suggestion.query,
@@ -162,6 +163,7 @@
       mentions={suggestions}
       onPick={pickSuggestion}
       {activeIndex}
+      {mentionImage}
     />
   {/if}
 
@@ -170,6 +172,7 @@
     {toolbarState}
     {disabled}
     {mentions}
+    {mentionImage}
     actions={toolbarActions}
   />
 </div>

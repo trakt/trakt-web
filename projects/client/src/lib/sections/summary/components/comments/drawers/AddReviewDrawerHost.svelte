@@ -3,6 +3,7 @@
   import DismissibleError from "$lib/components/errors/DismissibleError.svelte";
   import Form from "$lib/components/form/Form.svelte";
   import FormRichTextArea from "$lib/components/form/FormRichTextArea.svelte";
+  import type { RichTextMention } from "$lib/components/rich-text/RichTextMention.ts";
   import { ConfirmationType } from "$lib/features/confirmation/models/ConfirmationType.ts";
   import { useConfirm } from "$lib/features/confirmation/useConfirm.ts";
   import GifButton from "$lib/features/gif-picker/GifButton.svelte";
@@ -12,6 +13,7 @@
   import { toTranslatedErrorComment } from "$lib/utils/formatting/string/toTranslatedErrorComment.ts";
   import { iffy } from "$lib/utils/function/iffy.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
+  import MentionImage from "../_internal/MentionImage.svelte";
   import ComposerGif from "../_internal/comment-input/ComposerGif.svelte";
   import SpoilerSwitch from "../_internal/comment-input/SpoilerSwitch.svelte";
   import { toCommentDraftGif } from "../_internal/comment-input/toCommentDraftGif.ts";
@@ -158,6 +160,10 @@
   />
 {/snippet}
 
+{#snippet mentionImage(mention: RichTextMention)}
+  <MentionImage {mention} />
+{/snippet}
+
 {#snippet selectedGif()}
   <ComposerGif {gif} disabled={$isCommenting} onRemove={() => (gif = null)} />
 {/snippet}
@@ -201,6 +207,7 @@
         value={comment}
         {actions}
         mentions={$mentions}
+        {mentionImage}
         validation={gif
           ? undefined
           : {

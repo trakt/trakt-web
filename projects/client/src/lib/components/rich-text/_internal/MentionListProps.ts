@@ -8,4 +8,5 @@ export type MentionListProps = {
   header?: Snippet;
   emptyText?: string;
   id?: string;
+  mentionImage?: Snippet<[RichTextMention]>;
 };

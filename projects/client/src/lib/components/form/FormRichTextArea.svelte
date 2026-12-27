@@ -19,6 +19,7 @@
     validation,
     actions,
     mentions,
+    mentionImage,
     attachment,
   }: FormRichTextAreaProps = $props();
 
@@ -70,6 +71,7 @@
     {disabled}
     {autofocus}
     {mentions}
+    {mentionImage}
     {field}
     describedBy={hintId}
     toolbarActions={actions}

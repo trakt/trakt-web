@@ -10,6 +10,7 @@ export type RichTextEditorProps = {
   autofocus?: boolean;
   mentions?: ReadonlyArray<RichTextMention>;
   describedBy?: string;
+  mentionImage?: Snippet<[RichTextMention]>;
   toolbarActions?: Snippet;
   field?: Snippet<[Snippet]>;
 };

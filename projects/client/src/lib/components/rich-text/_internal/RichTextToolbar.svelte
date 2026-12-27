@@ -8,6 +8,7 @@
   import { fly, slide } from "svelte/transition";
   import type { RichTextMention } from "../RichTextMention.ts";
   import { insertMention } from "./insertMention.ts";
+  import { removeMention } from "./removeMention.ts";
   import { stepActiveIndex } from "./stepActiveIndex.ts";
   import MentionList from "./MentionList.svelte";
   import type { RichTextToolbarProps } from "./RichTextToolbarProps.ts";
@@ -24,6 +25,7 @@
     disabled,
     mentions,
     actions,
+    mentionImage,
   }: RichTextToolbarProps = $props();
 
   let isPickerOpen = $state(false);
@@ -52,7 +54,7 @@
     if (!editor) return;
 
     if (toolbarState.link) {
-      editor.chain().focus().extendMarkRange("link").unsetLink().run();
+      removeMention(editor);
       return;
     }
 
@@ -114,7 +116,8 @@
           onPick={pick}
           {activeIndex}
           id={mentionListId}
-          emptyText={m.text_no_matching_cast()}
+          emptyText={m.text_no_matching_people()}
+          {mentionImage}
         >
           {#snippet header()}
             <span class="mention-search-icon" aria-hidden="true">
@@ -133,8 +136,8 @@
               autocomplete="off"
               autocapitalize="off"
               spellcheck="false"
-              aria-label={m.input_label_mention_search()}
-              placeholder={m.input_placeholder_mention_search()}
+              aria-label={m.input_label_people_search()}
+              placeholder={m.input_placeholder_people_search()}
               bind:value={() => query, (next) => {
                 query = next;
                 activeIndex = 0;
@@ -186,7 +189,7 @@
               type="button"
               label={toolbarState.link
                 ? m.button_label_format_remove_mention()
-                : m.button_label_format_mention()}
+                : m.button_label_format_mention_people()}
               style="ghost"
               size="small"
               color={toolbarState.link ? "purple" : "default"}
