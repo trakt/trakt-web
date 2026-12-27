@@ -4,6 +4,7 @@
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent";
   import { useTrack } from "$lib/features/analytics/useTrack";
   import { onMount } from "svelte";
+  import type { CheckoutState } from "./_internal/models/CheckoutState";
   import { parseVipParams } from "./_internal/utils/parseVipParams";
   import { toVipFailureCode } from "./_internal/utils/toVipFailureCode";
   import { useVip } from "./_internal/useVip";
@@ -30,12 +31,12 @@
       return;
     }
 
-    const cleanUrl = (isConfirmed = false) => {
+    const cleanUrl = (state?: CheckoutState) => {
       const url = new URL(page.url);
       url.searchParams.delete("session_id");
       url.searchParams.delete("checkout");
       url.searchParams.delete("plan");
-      if (isConfirmed) url.searchParams.set("checkout", "confirmed");
+      if (state) url.searchParams.set("checkout", state);
       goto(url, { replaceState: true, keepFocus: true, noScroll: true });
     };
 
@@ -52,7 +53,7 @@
           goto(from, { replaceState: true });
           return;
         }
-        cleanUrl(Boolean(tracking));
+        cleanUrl(tracking ? "confirmed" : "card-updated");
       },
       (error) => {
         if (!tracking) return;

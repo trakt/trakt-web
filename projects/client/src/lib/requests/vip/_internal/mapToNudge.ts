@@ -13,6 +13,7 @@ export function mapToNudge(response: NudgeResponse | Nil): Nudge | null {
 
   if (!nudge) return null;
   if (nudge.type === 'vip') return { type: 'vip' };
+  if (nudge.type === 'payment_failed') return { type: 'payment_failed' };
   if (nudge.type !== 'limit') return null;
 
   const limit = LIMIT_BY_METRIC.get(nudge.limit ?? '');

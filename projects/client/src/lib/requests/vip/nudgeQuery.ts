@@ -32,6 +32,7 @@ export const nudgeQuery = defineQuery({
     InvalidateAction.Note.Add('show'),
     InvalidateAction.Note.Delete('movie'),
     InvalidateAction.Note.Delete('show'),
+    InvalidateAction.Vip.Updated,
   ],
   dependencies: [],
   request: nudgeRequest,

@@ -9,14 +9,16 @@ import {
   type VipPlanDuration,
   VipPlanDurationSchema,
 } from '$lib/requests/models/VipPlanDuration.ts';
+import {
+  type CheckoutState,
+  CheckoutStateSchema,
+} from '../models/CheckoutState.ts';
 import { toYirEmailReturnPath } from './toYirEmailReturnPath.ts';
 
 const FLOW_BY_PATH: Readonly<Record<string, VipFlow>> = {
   '/vip/renew': 'renew',
   '/vip/cancel': 'switch',
 };
-const CHECKOUT_STATES = ['canceled', 'confirmed'] as const;
-type CheckoutState = (typeof CHECKOUT_STATES)[number];
 
 type VipParams = {
   source: VipUpsellSource;
@@ -37,7 +39,7 @@ function toFlow({
 }
 
 function toCheckoutState(value: string | null): CheckoutState | null {
-  return CHECKOUT_STATES.find((state) => state === value) ?? null;
+  return CheckoutStateSchema.safeParse(value).data ?? null;
 }
 
 export function parseVipParams(

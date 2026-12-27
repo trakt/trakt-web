@@ -5,6 +5,7 @@
   import { useUser } from "$lib/features/auth/stores/useUser";
   import { filter, take } from "rxjs";
   import { onMount } from "svelte";
+  import PaymentFailedCard from "./_internal/PaymentFailedCard.svelte";
   import StickyJoin from "./_internal/StickyJoin.svelte";
   import Subscriptions from "./_internal/Subscriptions.svelte";
   import UpsellFooter from "./_internal/UpsellFooter.svelte";
@@ -31,6 +32,7 @@
 </script>
 
 <VipContent>
+  <PaymentFailedCard />
   <Subscriptions />
   <VipFeatures />
   <UpsellFooter />

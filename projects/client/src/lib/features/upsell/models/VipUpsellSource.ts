@@ -23,6 +23,7 @@ export const VipUpsellSourceSchema = z.union([
     'movie-lore',
     'navbar',
     'navbar-mobile',
+    'payment-failed',
     'plex-settings-add-server',
     'plex-settings-collection-limit',
     'plex-settings-sync',

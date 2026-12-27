@@ -41,7 +41,12 @@ function toMeter({ used, total }: { used: number; total: number }): NudgeMeter {
   };
 }
 
-export function toNudgeCard({ nudge, limits }: ToNudgeCardParams): NudgeCard {
+export function toNudgeCard({
+  nudge,
+  limits,
+}: ToNudgeCardParams): NudgeCard | null {
+  if (nudge.type === 'payment_failed') return null;
+
   if (nudge.type === 'vip') {
     return {
       kind: 'feature',

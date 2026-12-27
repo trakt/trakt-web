@@ -8384,6 +8384,51 @@
       "default": "View VIP plans and switch to credit card",
       "description": "Aria-label for the button that opens the VIP plans page so a PayPal subscriber can switch to credit card."
     },
+    "header_vip_payment_failed_banner": {
+      "default": "Your VIP payment didn't go through",
+      "description": "Title of the home page banner shown to a member whose VIP renewal payment failed."
+    },
+    "text_vip_payment_failed_banner": {
+      "default": "Update your card and your VIP comes back.",
+      "description": "Text of the home page banner shown to a member whose VIP renewal payment failed."
+    },
+    "header_vip_payment_failed": {
+      "default": "Your payment didn't go through",
+      "description": "Header of the card at the top of the VIP page for a member whose VIP renewal payment failed."
+    },
+    "text_vip_payment_failed": {
+      "default": "Your VIP stopped on {date}. Add a card that works and we'll charge the unpaid renewal right away, so your VIP comes back.",
+      "description": "Text of the card at the top of the VIP page for a member whose VIP renewal payment failed.",
+      "variables": {
+        "date": {
+          "type": "string"
+        }
+      }
+    },
+    "header_vip_card_updated": {
+      "default": "Your new card is saved",
+      "description": "Header of the card at the top of the VIP page right after a member replaced the card of a failed VIP renewal."
+    },
+    "text_vip_card_updated": {
+      "default": "We're charging your renewal now. Your VIP is usually back within a minute. If not, your new card may have been declined.",
+      "description": "Text of the card at the top of the VIP page right after a member replaced the card of a failed VIP renewal."
+    },
+    "button_text_vip_update_card": {
+      "default": "Update card",
+      "description": "Text of the button that lets a member replace the card of a failed VIP renewal. This should be as short as possible."
+    },
+    "button_label_vip_update_card": {
+      "default": "Update the card for your VIP renewal",
+      "description": "Aria-label of the button that lets a member replace the card of a failed VIP renewal."
+    },
+    "button_text_vip_check_again": {
+      "default": "Check again",
+      "description": "Text of the button that checks whether VIP is back after the card was replaced. This should be as short as possible."
+    },
+    "button_label_vip_check_again": {
+      "default": "Check whether your VIP is back",
+      "description": "Aria-label of the button that checks whether VIP is back after the card was replaced."
+    },
     "header_vip_welcome": {
       "default": "You're VIP",
       "description": "Header for the card on the VIP manage page right after a confirmed checkout."

@@ -7,6 +7,7 @@
   import PromotionBanners from "./_internal/PromotionBanners.svelte";
   import ReviewBanners from "./_internal/ReviewBanners.svelte";
   import NudgeBanner from "./nudge/NudgeBanner.svelte";
+  import PaymentFailedBanner from "./payment-failed/PaymentFailedBanner.svelte";
   import { useWelcomeBanner } from "./welcome/_internal/useWelcomeBanner.ts";
   import WelcomeBanner from "./welcome/WelcomeBanner.svelte";
 
@@ -22,6 +23,8 @@
 </RenderFor>
 
 <RenderFor audience="free">
+  <PaymentFailedBanner />
+
   {#if !$isWelcomeVisible && !$promotion && !$offer}
     <NudgeBanner />
   {/if}

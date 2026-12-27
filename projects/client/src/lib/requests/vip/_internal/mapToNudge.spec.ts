@@ -20,6 +20,12 @@ describe('util: mapToNudge', () => {
     expect(mapToNudge({ nudge: { type: 'vip' } })).toEqual({ type: 'vip' });
   });
 
+  it('should map the failed payment notice', () => {
+    expect(mapToNudge({ nudge: { type: 'payment_failed' } })).toEqual({
+      type: 'payment_failed',
+    });
+  });
+
   it.each([
     ['watchlist_items', 'watchlistItems'],
     ['total_list_items', 'totalListItems'],

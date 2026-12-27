@@ -1,7 +1,7 @@
 <script lang="ts">
   import { m } from "$lib/features/i18n/messages";
   import { type VipSubscription } from "$lib/requests/models/VipSubscription";
-  import CreditCardIcon from "./icons/CreditCardIcon.svelte";
+  import CreditCardIcon from "$lib/components/icons/CreditCardIcon.svelte";
   import SubscriptionDetail from "./SubscriptionDetail.svelte";
   import { toPaymentMethodLabel } from "./utils/toPaymentMethodLabel";
 
