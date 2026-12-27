@@ -11,6 +11,7 @@ export type NudgeLimit = z.infer<typeof NudgeLimitSchema>;
 
 export const NudgeSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('vip') }),
+  z.object({ type: z.literal('payment_failed') }),
   z.object({
     type: z.literal('limit'),
     limit: NudgeLimitSchema,

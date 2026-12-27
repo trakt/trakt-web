@@ -18,6 +18,12 @@ const limitNudge = (
 ): Nudge => ({ type: 'limit', limit, used, total });
 
 describe('util: toNudgeCard', () => {
+  it('should leave a failed payment to its own banner', () => {
+    expect(toNudgeCard({ nudge: { type: 'payment_failed' }, limits })).toBe(
+      null,
+    );
+  });
+
   describe('for the feature nudge', () => {
     it('should read the VIP amounts from the user limits', () => {
       expect(toNudgeCard({ nudge: { type: 'vip' }, limits })).toEqual({
@@ -77,7 +83,7 @@ describe('util: toNudgeCard', () => {
   describe('meter', () => {
     const meterOf = (used: number, total: number) => {
       const card = toNudgeCard({ nudge: limitNudge(used, total), limits });
-      if (card.kind !== 'limit') throw new Error('expected a limit card');
+      if (card?.kind !== 'limit') throw new Error('expected a limit card');
 
       return card.meter;
     };

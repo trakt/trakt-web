@@ -9,7 +9,7 @@
   import { type VipTransaction } from "$lib/requests/models/VipTransaction";
   import { toHumanCurrency } from "$lib/utils/formatting/currency/toHumanCurrency";
   import { toHumanDay } from "$lib/utils/formatting/date/toHumanDay";
-  import CreditCardIcon from "./icons/CreditCardIcon.svelte";
+  import CreditCardIcon from "$lib/components/icons/CreditCardIcon.svelte";
   import CrownIcon from "./icons/CrownIcon.svelte";
   import SyncIcon from "./icons/SyncIcon.svelte";
   import { toPaymentMethodLabel } from "./utils/toPaymentMethodLabel";

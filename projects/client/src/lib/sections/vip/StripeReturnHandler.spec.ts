@@ -108,6 +108,8 @@ describe('StripeReturnHandler', () => {
 
     await vi.waitFor(() => expect(goto).toHaveBeenCalled());
     const [url] = vi.mocked(goto).mock.lastCall ?? [];
-    expect(new URL(String(url)).searchParams.has('checkout')).toBe(false);
+    expect(new URL(String(url)).searchParams.get('checkout')).toBe(
+      'card-updated',
+    );
   });
 });

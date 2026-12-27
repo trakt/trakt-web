@@ -53,6 +53,10 @@ describe('util: parseVipParams', () => {
     expect(parse('/vip?checkout=confirmed').checkout).toBe('confirmed');
   });
 
+  it('should read a card update', () => {
+    expect(parse('/vip?checkout=card-updated').checkout).toBe('card-updated');
+  });
+
   it('should ignore an unknown checkout state', () => {
     expect(parse('/vip?checkout=paid').checkout).toBeNull();
   });
