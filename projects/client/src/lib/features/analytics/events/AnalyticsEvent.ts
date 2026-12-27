@@ -15,6 +15,7 @@ const DATA_CLEAR_ACTION_PREFIX = 'data-clear';
 const TODAY_PREFIX = 'today';
 const MIXTAPE_PREFIX = 'mixtape';
 const SOCIAL_PREFIX = 'social';
+const WATCH_WITH_PREFIX = 'watch-with';
 const RECOMMENDATIONS_PREFIX = 'recommendations';
 const INSIGHTS_PREFIX = 'insights';
 const EPISODE_PREFIX = 'episode';
@@ -218,4 +219,7 @@ export const AnalyticsEvent = {
 
   SocialSend: buildEventKey(SOCIAL_PREFIX, 'send'),
   SocialView: buildEventKey(SOCIAL_PREFIX, 'view'),
+  WatchWithOpen: buildEventKey(WATCH_WITH_PREFIX, 'open'),
+  WatchWithFind: buildEventKey(WATCH_WITH_PREFIX, 'find'),
+  WatchWithResult: buildEventKey(WATCH_WITH_PREFIX, 'result'),
 } as const;
