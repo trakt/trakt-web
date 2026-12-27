@@ -3,6 +3,8 @@
   import PopupMenu from "$lib/components/buttons/popup/PopupMenu.svelte";
   import { useIsMe } from "$lib/features/auth/stores/useIsMe.ts";
   import { useUser } from "$lib/features/auth/stores/useUser.ts";
+  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag.ts";
+  import { useFeatureFlag } from "$lib/features/feature-flag/useFeatureFlag.ts";
   import { useDiscover } from "$lib/features/filters/useDiscover";
   import { useFilter } from "$lib/features/filters/useFilter.ts";
   import * as m from "$lib/features/i18n/messages.ts";
@@ -20,10 +22,12 @@
   import { toReleasedOnlyUrl } from "$lib/sections/lists/watchlist/_internal/toReleasedOnlyUrl.ts";
   import WatchlistPaginatedList from "$lib/sections/lists/watchlist/WatchlistPaginatedList.svelte";
   import ResponsiveNavbarStateSetter from "$lib/sections/navbar/ResponsiveNavbarStateSetter.svelte";
+  import WatchWithButton from "$lib/sections/watch-with/WatchWithButton.svelte";
   import { ListTarget } from "$lib/sections/smart-lists/models/ListTarget";
   import { DEFAULT_SHARE_MOVIE_COVER } from "$lib/utils/assets";
   import { DEFAULT_DRILL_SIZE } from "$lib/utils/constants.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
+  import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
 
   const { mode, current: currentDiscoverMode } = useDiscover();
   const { filterMap } = useFilter();
@@ -90,6 +94,16 @@
     hasVipSorts ? urlBuilder({ sortBy: "for_you", sortHow: "desc" }) : undefined,
   );
 
+  const isWatchWithEnabled = useFeatureFlag().isEnabled(FeatureFlag.WatchWith);
+
+  const watchWithUrl = $derived(
+    hasVipSorts && $isWatchWithEnabled ? UrlBuilder.watchWith() : undefined,
+  );
+
+  const hasWatchWithInHeader = $derived(
+    $isMe && (!showsHoardBanner || $runtime === 0),
+  );
+
   let showReorderList = $state(false);
 </script>
 
@@ -135,6 +149,9 @@
     }}
   >
     {#snippet headerActions()}
+      {#if hasWatchWithInHeader}
+        <WatchWithButton />
+      {/if}
       <ListSortActions
         {options}
         {urlBuilder}
@@ -154,6 +171,7 @@
       {shortestFirstUrl}
       {cleanUpUrl}
       {forYouUrl}
+      {watchWithUrl}
     />
   {/if}
 
