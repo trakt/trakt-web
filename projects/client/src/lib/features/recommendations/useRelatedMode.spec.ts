@@ -43,11 +43,22 @@ describe('store: useRelatedMode', () => {
     expect(await waitForValue(isPersonalized, true)).toBe(true);
   });
 
-  it('should not personalize for free users', async () => {
+  it('should personalize by default for free users', async () => {
     mockUser({ vip: false, director: false });
 
     const { isPersonalized } = await renderStore(() => useRelatedMode());
 
+    expect(await waitForValue(isPersonalized, true)).toBe(true);
+  });
+
+  it('should not personalize for signed-out visitors', async () => {
+    setAuthorization(false);
+
+    const { isAvailable, isPersonalized } = await renderStore(() =>
+      useRelatedMode(),
+    );
+
+    expect(await waitForValue(isAvailable, false)).toBe(false);
     expect(await waitForValue(isPersonalized, false)).toBe(false);
   });
 
