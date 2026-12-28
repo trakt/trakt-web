@@ -22,11 +22,11 @@ export type DropStoreProps = DropProps & {
   context?: 'drop' | 'complete';
 };
 
-function requestDrop(props: DropProps) {
+async function requestDrop(props: DropProps): Promise<boolean> {
   const { id, type } = props;
 
   if (type === 'show') {
-    return Promise.all([
+    const results = await Promise.all([
       dropShowRequest({ body: toBulkPayload('show', [id]) }),
       /**
        * FIXME: This is a temporary solution to hide the show from the calendar
@@ -34,6 +34,8 @@ function requestDrop(props: DropProps) {
        */
       hideShowCalendarRequest({ body: toBulkPayload('show', [id]) }),
     ]);
+
+    return results.every(Boolean);
   }
 
   return dropMovieRequest({ id: props.playbackId });
@@ -49,9 +51,7 @@ export function useDrop(props: DropStoreProps) {
   const dropping = useMutation(
     defineMutation({
       key: 'media:drop',
-      request: async () => {
-        await requestDrop(target);
-      },
+      request: () => requestDrop(target),
       invalidations: [InvalidateAction.Drop(target.type)],
     }),
   );
@@ -65,10 +65,7 @@ export function useDrop(props: DropStoreProps) {
 
     track({ type: target.type });
 
-    const isDropped = await dropping
-      .mutate()
-      .then(() => true)
-      .catch(() => false);
+    const isDropped = await dropping.mutate().catch(() => false);
 
     if (!isDropped) return;
 

@@ -17,6 +17,6 @@ export function dropShowRequest({
       body,
     })
     .then(({ status }) => {
-      return status === 200;
+      return status >= 200 && status < 300;
     });
 }

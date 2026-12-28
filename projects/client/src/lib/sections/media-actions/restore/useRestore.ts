@@ -32,6 +32,7 @@ export function useRestore(props: RestoreStoreProps) {
         ]);
       },
       invalidations: [InvalidateAction.Restore],
+      hasFailed: (results) => !results.every(Boolean),
     }),
   );
 

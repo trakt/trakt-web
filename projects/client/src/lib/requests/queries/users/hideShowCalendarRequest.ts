@@ -16,5 +16,5 @@ export async function hideShowCalendarRequest({
     body,
   });
 
-  return status === 200;
+  return status >= 200 && status < 300;
 }
