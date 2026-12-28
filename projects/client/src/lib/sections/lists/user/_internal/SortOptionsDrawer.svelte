@@ -10,6 +10,7 @@
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent";
   import { useTrack } from "$lib/features/analytics/useTrack";
   import { m } from "$lib/features/i18n/messages";
+  import RenderFor from "$lib/guards/RenderFor.svelte";
   import type { UserListsSortBy } from "$lib/requests/models/UserListsSortBy.ts";
   import type { UpNextSortBy } from "$lib/sections/lists/progress/UpNextSortBy";
   import type { ListUrlBuilder } from "../models/ListUrlBuilder";
@@ -17,16 +18,19 @@
   import type { SortDirection } from "../models/SortDirection";
   import type { Sorting } from "../models/Sorting";
   import SortIcon from "../SortIcon.svelte";
+  import LockedSortItem from "./LockedSortItem.svelte";
   import { isVipPickSort } from "./isVipPickSort.ts";
 
   const {
     options,
+    lockedOptions = [],
     onClose,
     current,
     urlBuilder,
     directionFor,
   }: {
     options: Sorting<T>[];
+    lockedOptions?: Sorting<T>[];
     onClose: () => void;
     current: { sortHow: SortDirection; sorting: Sorting<T> };
     urlBuilder: ListUrlBuilder<T>;
@@ -104,5 +108,11 @@
         {option.text()}
       </DropdownItem>
     {/each}
+
+    <RenderFor audience="free">
+      {#each lockedOptions as option (option.value)}
+        <LockedSortItem {option} />
+      {/each}
+    </RenderFor>
   </DropdownGroup>
 </Drawer>

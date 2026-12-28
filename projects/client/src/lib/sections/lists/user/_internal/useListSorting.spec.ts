@@ -120,10 +120,48 @@ describe('store: useListSorting', () => {
       expect(values).not.toContain('for_you');
     });
 
-    it('should not offer for you on custom lists or favorites', async () => {
+    it('should offer only for you on the other lists with vip sorts', async () => {
+      const lists = [
+        { type: 'user-list', list: undefined },
+        { type: 'favorites', slug: 'sefer' },
+        { type: 'watchlist', intent: 'start' },
+      ] as const;
+
+      for (const list of lists) {
+        const values = await optionValues({ ...list, hasVipSorts: true });
+
+        expect(values).toContain('for_you');
+        expect(values).not.toContain('cleanup');
+      }
+    });
+
+    it('should lock for you without vip sorts, except on progress', async () => {
+      const lockedValues = async (
+        props: Parameters<typeof useListSorting>[0],
+      ) => {
+        const locked = await runQuery({
+          factory: () => of(useListSorting(props).lockedOptions),
+        });
+
+        return locked.map((option) => option.value);
+      };
+      const list = { type: 'user-list', list: undefined } as const;
+
+      expect(await lockedValues(list)).toEqual(['for_you']);
+      expect(await lockedValues({ ...list, hasVipSorts: true })).toEqual([]);
+      expect(
+        await lockedValues({ type: 'watchlist', intent: 'default' }),
+      ).toEqual(['for_you', 'cleanup']);
+      expect(await lockedValues({ type: 'progress', slug: 'sefer' })).toEqual(
+        [],
+      );
+    });
+
+    it('should not offer for you on the other lists without vip sorts', async () => {
       const values = [
         ...(await optionValues({ type: 'user-list', list: undefined })),
         ...(await optionValues({ type: 'favorites', slug: 'sefer' })),
+        ...(await optionValues({ type: 'progress', slug: 'sefer' })),
       ];
 
       expect(values).not.toContain('for_you');

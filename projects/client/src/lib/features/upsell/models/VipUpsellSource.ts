@@ -6,11 +6,13 @@ export const VipUpsellSourceSchema = z.union([
   z.enum([
     'account-settings',
     'all-time-stats',
+    'clean-up-sort',
     'connected-apps',
     'delete-account',
     'direct',
     'footer',
     'footer-link',
+    'for-you-sort',
     'home-nudge',
     'import',
     'jellyfin-settings-add-server',

@@ -34,7 +34,7 @@
 
   const hasVipSorts = $derived($isMe && $user.isVip);
 
-  const { current, options, urlBuilder } = $derived(
+  const { current, options, lockedOptions, urlBuilder } = $derived(
     useListSorting({
       type: "watchlist",
       intent: "default",
@@ -137,6 +137,7 @@
     {#snippet headerActions()}
       <ListSortActions
         {options}
+        lockedOptions={$isMe ? lockedOptions : []}
         {urlBuilder}
         current={$current}
       />

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { useUser } from "$lib/features/auth/stores/useUser.ts";
   import { useDiscover } from "$lib/features/filters/useDiscover";
   import * as m from "$lib/features/i18n/messages";
   import TraktPage from "$lib/sections/layout/TraktPage.svelte";
@@ -13,9 +14,14 @@
   const { params }: PageProps = $props();
 
   const { mode, current: currentDiscoverMode } = useDiscover();
+  const { user } = useUser();
 
-  const { current, options, urlBuilder } = $derived(
-    useListSorting({ type: "favorites", slug: params.slug }),
+  const { current, options, lockedOptions, urlBuilder } = $derived(
+    useListSorting({
+      type: "favorites",
+      slug: params.slug,
+      hasVipSorts: $user?.isVip,
+    }),
   );
 </script>
 
@@ -35,6 +41,7 @@
     {#snippet headerActions()}
       <ListSortActions
         {options}
+        {lockedOptions}
         {urlBuilder}
         current={$current}
       />
