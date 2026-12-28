@@ -1,4 +1,5 @@
 <script lang="ts">
+  import FollowPersonTag from "$lib/sections/follow-people/FollowPersonTag.svelte";
   import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag";
   import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
   import PersonAwardsStat from "$lib/sections/summary/components/awards/PersonAwardsStat.svelte";
@@ -39,6 +40,15 @@
     <PersonTitle name={person.name} knownFor={person.knownFor}>
       {#snippet actions()}
         <ShareButton title={person.name} source={{ id: "person" }} />
+      {/snippet}
+      {#snippet roleAction()}
+        {#if person.isFollowable}
+          <RenderForFeature flag={FeatureFlag.FollowCastCrew}>
+            {#snippet enabled()}
+              <FollowPersonTag {person} source="person" />
+            {/snippet}
+          </RenderForFeature>
+        {/if}
       {/snippet}
     </PersonTitle>
 

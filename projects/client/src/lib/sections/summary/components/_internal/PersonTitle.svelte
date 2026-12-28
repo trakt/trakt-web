@@ -7,7 +7,13 @@
     name,
     knownFor,
     actions,
-  }: { name: string; knownFor: string | Nil; actions?: Snippet } = $props();
+    roleAction,
+  }: {
+    name: string;
+    knownFor: string | Nil;
+    actions?: Snippet;
+    roleAction?: Snippet;
+  } = $props();
 </script>
 
 <div class="trakt-person-title">
@@ -20,10 +26,15 @@
     <ResponsiveTitle title={name} />
   {/if}
 
-  {#if knownFor}
-    <p class="secondary">
-      {toTranslatedPosition(knownFor)}
-    </p>
+  {#if knownFor || roleAction}
+    <div class="person-role-row">
+      {#if knownFor}
+        <p class="secondary">
+          {toTranslatedPosition(knownFor)}
+        </p>
+      {/if}
+      {@render roleAction?.()}
+    </div>
   {/if}
 </div>
 
@@ -43,6 +54,12 @@
         width: var(--ni-24);
         height: var(--ni-24);
       }
+    }
+
+    .person-role-row {
+      display: flex;
+      align-items: center;
+      gap: var(--gap-s);
     }
 
     @include for-tablet-sm-and-below {

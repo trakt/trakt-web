@@ -22,7 +22,7 @@ const peopleSummaryRequest = ({ fetch, slug, locale }: PersonSummaryParams) =>
   });
 
 export const peopleSummaryQuery = defineQuery({
-  key: 'peopleSummary:v3',
+  key: 'peopleSummary:v4',
   invalidations: [],
   dependencies: (params) => [params.slug, params.locale],
   request: peopleSummaryRequest,

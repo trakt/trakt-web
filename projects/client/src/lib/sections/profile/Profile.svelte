@@ -1,10 +1,13 @@
 <script lang="ts">
   import { useIsMe } from "$lib/features/auth/stores/useIsMe.ts";
+  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag.ts";
   import { useDiscover } from "$lib/features/filters/useDiscover.ts";
   import { m } from "$lib/features/i18n/messages.ts";
   import { useVipVeteran } from "$lib/features/vip-veteran/stores/useVipVeteran.ts";
   import { useVipVeteranMoments } from "$lib/features/vip-veteran/stores/useVipVeteranMoments.ts";
+  import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
+  import CastAndCrewList from "../follow-people/CastAndCrewList.svelte";
   import FavoritesList from "../lists/favorites/FavoritesList.svelte";
   import PersonalHistoryList from "../lists/history/PersonalHistoryList.svelte";
   import RecentlyWatchedList from "../lists/history/RecentlyWatchedList.svelte";
@@ -65,6 +68,14 @@
 <!-- FIXME: add library support to view other users libraries -->
 {#if slug === "me"}
   <LibraryList mode={$mode} />
+{/if}
+
+{#if $isMe}
+  <RenderForFeature flag={FeatureFlag.FollowCastCrew}>
+    {#snippet enabled()}
+      <CastAndCrewList />
+    {/snippet}
+  </RenderForFeature>
 {/if}
 
 <ProfilesList {slug} />

@@ -222,4 +222,7 @@ export const AnalyticsEvent = {
   WatchWithOpen: buildEventKey(WATCH_WITH_PREFIX, 'open'),
   WatchWithFind: buildEventKey(WATCH_WITH_PREFIX, 'find'),
   WatchWithResult: buildEventKey(WATCH_WITH_PREFIX, 'result'),
+
+  FollowPerson: buildEventKey(FOLLOW_ACTION_PREFIX, 'person'),
+  HidePerson: buildEventKey(FOLLOW_ACTION_PREFIX, 'hide-person'),
 } as const;

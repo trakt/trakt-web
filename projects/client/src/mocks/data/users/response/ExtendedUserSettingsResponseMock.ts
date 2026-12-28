@@ -58,7 +58,6 @@ export const ExtendedUsersResponseMock: SettingsResponse & {
     release_date_ignore_runtime: false,
     display_early_ratings: false,
     hide_episode_type_tags: false,
-    hide_unsaved_filters_prompt: false,
     spoilers: {
       episodes: 'show',
       shows: null,

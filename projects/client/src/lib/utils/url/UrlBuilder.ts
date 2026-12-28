@@ -313,6 +313,7 @@ export const UrlBuilder = {
         sanitizeParams(params),
       )}`;
     },
+    castAndCrew: () => '/users/me/cast-and-crew',
     all: (
       user: string,
       type: PersonalListType,

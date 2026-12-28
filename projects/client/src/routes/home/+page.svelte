@@ -1,8 +1,11 @@
 <script lang="ts">
+  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag";
   import { useDiscover } from "$lib/features/filters/useDiscover";
   import * as m from "$lib/features/i18n/messages.ts";
+  import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
   import Banner from "$lib/sections/banner/Banner.svelte";
   import DashboardDrawer from "$lib/sections/dashboard/DashboardDrawer.svelte";
+  import RecommendedPeopleList from "$lib/sections/follow-people/RecommendedPeopleList.svelte";
   import TraktPage from "$lib/sections/layout/TraktPage.svelte";
   import TraktPageCoverSetter from "$lib/sections/layout/TraktPageCoverSetter.svelte";
   import PersonalHistoryList from "$lib/sections/lists/history/PersonalHistoryList.svelte";
@@ -63,6 +66,15 @@
     drilldownLabel={recommendedDrilldownLabel}
     type={$mode}
   />
+  <RenderForFeature flag={FeatureFlag.FollowCastCrew}>
+    {#snippet enabled()}
+      <RecommendedPeopleList
+        scope="home-suggested-people"
+        title={m.list_title_cast_crew_to_follow()}
+        isPersonalOnly
+      />
+    {/snippet}
+  </RenderForFeature>
   <PersonalHistoryList mode={$mode} />
 
   <DashboardDrawer />

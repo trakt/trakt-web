@@ -10,6 +10,8 @@ type UserType =
   | 'settings'
   | 'email_settings'
   | 'follow'
+  | 'follow_person'
+  | 'hide_person'
   | 'cover'
   | 'block';
 type ListType = 'edited' | 'deleted' | 'created' | 'like' | 'collaborator';
@@ -139,6 +141,8 @@ export const InvalidateAction = {
     Settings: buildInvalidationKey('user', 'settings'),
     EmailSettings: buildInvalidationKey('user', 'email_settings'),
     Follow: buildInvalidationKey('user', 'follow'),
+    FollowPerson: buildInvalidationKey('user', 'follow_person'),
+    HidePerson: buildInvalidationKey('user', 'hide_person'),
     Block: buildInvalidationKey('user', 'block'),
   },
 
