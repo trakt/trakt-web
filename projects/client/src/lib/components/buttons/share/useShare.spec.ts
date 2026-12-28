@@ -2,7 +2,8 @@ import { BehaviorSubject } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useShare } from './useShare.ts';
 
-const { user, track } = vi.hoisted(() => ({
+const { user, track, notify } = vi.hoisted(() => ({
+  notify: vi.fn(),
   user: { current: null as unknown },
   track: vi.fn(),
 }));
@@ -11,9 +12,16 @@ vi.mock('$app/environment', () => ({ browser: true }));
 vi.mock('$lib/features/auth/stores/useUser.ts', () => ({
   useUser: () => ({ user: user.current }),
 }));
+vi.mock('$lib/features/action-toast/useActionToast.ts', () => ({
+  useActionToast: () => ({ notify }),
+}));
 vi.mock('$lib/features/analytics/useTrack.ts', () => ({
   useTrack: () => ({ track }),
 }));
+
+const refused = Object.assign(new Error('Permission denied'), {
+  name: 'NotAllowedError',
+});
 
 const shareData = {
   title: 'The Matrix',
@@ -121,6 +129,42 @@ describe('useShare', () => {
       source: 'search-menu',
       type: 'movie',
       method: 'copy-link',
+    });
+  });
+
+  it('will copy the link when the browser refuses to share', async () => {
+    user.current = new BehaviorSubject(undefined);
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    share.mockRejectedValueOnce(refused);
+    vi.stubGlobal('navigator', {
+      canShare: () => true,
+      share,
+      clipboard: { writeText },
+    });
+
+    await useShare({ id: 'profile', type: 'own' }).share(shareData);
+
+    expect(writeText).toHaveBeenCalledWith(
+      'https://app.trakt.tv/movies/the-matrix-1999?share=true',
+    );
+    expect(track).toHaveBeenCalledExactlyOnceWith({
+      source: 'profile',
+      type: 'own',
+      method: 'copy-link',
+    });
+    expect(notify).toHaveBeenCalledExactlyOnceWith({ message: 'Link copied' });
+  });
+
+  it('will say so when a refused share cannot be copied either', async () => {
+    user.current = new BehaviorSubject(undefined);
+    share.mockRejectedValueOnce(refused);
+
+    await useShare({ id: 'profile', type: 'own' }).share(shareData);
+
+    expect(track).not.toHaveBeenCalled();
+    expect(notify).toHaveBeenCalledExactlyOnceWith({
+      message: "Couldn't copy the link",
+      variant: 'error',
     });
   });
 
