@@ -1,16 +1,19 @@
 <script lang="ts">
   import Link from "$lib/components/link/Link.svelte";
-  import type { AwardEntry } from "$lib/requests/models/AwardEntry";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
+  import type { AwardRowProps } from "./AwardRowProps.ts";
   import AwardTag from "./AwardTag.svelte";
   import { toAwardCategoryName } from "./toAwardCategoryName.ts";
 
-  const { entry, variant }: { entry: AwardEntry; variant: "title" | "person" } =
-    $props();
+  const { entry, variant, people = [] }: AwardRowProps = $props();
 
   const category = $derived(toAwardCategoryName(entry.category));
 
+  const isShared = $derived(people.length > 1);
+
   const subject = $derived.by(() => {
+    if (isShared) return null;
+
     if (variant === "title" && entry.person) {
       return {
         href: UrlBuilder.people(entry.person.slug),
@@ -37,10 +40,21 @@
       <span class="row-year small secondary">{entry.year}</span>
     {/if}
     <AwardTag won={entry.won} variant="inline" />
-    <span class="row-text" class:is-full={!subject}>
+    <span class="row-text" class:is-full={!subject && !isShared}>
       <span class="row-category ellipsis">{category}</span>
       {#if subject}
         <span class="row-subject small ellipsis">{subject.text}</span>
+      {/if}
+      {#if isShared}
+        <span class="row-subject small">
+          {#each people as person, index (person.id)}
+            <Link
+              href={UrlBuilder.people(person.slug)}
+              color="inherit"
+              underline="none">{person.name}</Link
+            >{index < people.length - 1 ? ", " : ""}
+          {/each}
+        </span>
       {/if}
     </span>
   </span>
@@ -51,6 +65,7 @@
   data-variant={variant}
   class:is-won={entry.won}
   class:is-link={subject != null}
+  class:is-shared={isShared}
 >
   {#if subject}
     <Link href={subject.href} color="inherit" underline="none">
@@ -106,7 +121,8 @@
       min-width: 0;
     }
 
-    &[data-variant="person"] .row-text {
+    &[data-variant="person"] .row-text,
+    &.is-shared .row-text {
       flex-direction: column;
       align-items: stretch;
       gap: 0;
@@ -131,6 +147,11 @@
     &[data-variant="title"] .row-subject {
       flex: 1 0 var(--ni-80);
       text-align: end;
+    }
+
+    &.is-shared .row-subject {
+      flex: none;
+      text-align: start;
     }
 
     .row-year {

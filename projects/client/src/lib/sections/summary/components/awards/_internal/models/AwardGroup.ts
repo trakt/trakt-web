@@ -1,5 +1,5 @@
 import type { AwardCeremonyKey } from '$lib/requests/models/AwardCeremonyKey.ts';
-import type { AwardEntry } from '$lib/requests/models/AwardEntry.ts';
+import type { AwardNomination } from './AwardNomination.ts';
 import type { AwardSeasonPhase } from './AwardSeasonPhase.ts';
 
 export type AwardGroup = {
@@ -7,7 +7,7 @@ export type AwardGroup = {
   key: AwardCeremonyKey;
   name: string;
   isFestival: boolean;
-  entries: ReadonlyArray<AwardEntry>;
+  entries: ReadonlyArray<AwardNomination>;
   wins: number;
   nominations: number;
   years: ReadonlyArray<number>;

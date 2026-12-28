@@ -36,6 +36,9 @@
   const hasSummary = $derived(summaryTallies.length > 0 && entries.length > 1);
   const liveText = $derived(toAwardLiveText({ groups: $groups, today }));
   const railEntries = $derived(entries.slice(0, RAIL_LIMIT));
+  const nominationCount = $derived(
+    $groups.reduce((total, group) => total + group.nominations, 0),
+  );
   const hiddenCount = $derived(entries.length - railEntries.length);
   const isSpotlight = $derived(
     entries.length > 0 && entries.length <= SPOTLIGHT_LIMIT,
@@ -116,7 +119,7 @@
           <span class="awards-see-all">
             <span class="see-all-count bold">+{hiddenCount}</span>
             <span class="see-all-label small secondary">
-              {m.text_award_see_all({ count: entries.length })}
+              {m.text_award_see_all({ count: nominationCount })}
             </span>
           </span>
         </Link>

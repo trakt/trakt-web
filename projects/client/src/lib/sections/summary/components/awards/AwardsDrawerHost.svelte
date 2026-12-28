@@ -108,7 +108,7 @@
           isWin={group.wins > 0}
         />
         {#each group.entries as entry (entry.key)}
-          <AwardRow {entry} variant="title" />
+          <AwardRow {entry} people={entry.people} variant="title" />
         {/each}
       {/each}
     {/if}
