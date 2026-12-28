@@ -1,8 +1,9 @@
+import { captureToasts } from '$test/beds/action-toast/captureToasts.ts';
 import { MovieHereticMappedMock } from '$mocks/data/summary/movies/heretic/mapped/MovieHereticMappedMock.ts';
 import { server } from '$mocks/server.ts';
 import { renderComponent } from '$test/beds/component/renderComponent.ts';
 import { setAuthorization } from '$test/beds/store/renderStore.ts';
-import { screen } from '@testing-library/svelte';
+import { screen, waitFor } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -29,9 +30,15 @@ describe('CheckInAction', () => {
         onCheckIn,
       },
     });
-    await user.click(await screen.findByRole('button'));
+    const button = await screen.findByRole('button');
+    const toasts = await captureToasts(async () => {
+      await user.click(button);
+      await waitFor(() => expect(button).toBeEnabled());
+    });
 
-    expect(await screen.findByText("Couldn't check in")).toBeInTheDocument();
+    expect(toasts).toEqual([
+      { message: "Couldn't check in", variant: 'error' },
+    ]);
     expect(onCheckIn).not.toHaveBeenCalled();
   });
 });

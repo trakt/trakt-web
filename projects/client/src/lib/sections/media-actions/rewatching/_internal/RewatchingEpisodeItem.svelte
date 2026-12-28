@@ -76,7 +76,9 @@
       const didStart = await startRewatching();
       if (!didStart) return;
 
-      await handler();
+      const isDone = await handler();
+      if (isDone === false) return;
+
       onAction();
     } finally {
       activeAction = null;

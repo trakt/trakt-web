@@ -1,3 +1,4 @@
+import * as m from '$lib/features/i18n/messages.ts';
 import { AnalyticsEvent } from '$lib/features/analytics/events/AnalyticsEvent.ts';
 import { useTrack } from '$lib/features/analytics/useTrack.ts';
 import { defineMutation } from '$lib/features/query/defineMutation.ts';
@@ -63,37 +64,38 @@ export function useCheckIn(props: UseCheckInProps) {
     defineMutation({
       key: 'media:check-in',
       request: async () => {
-        if (Array.isArray(props.media)) return;
+        if (Array.isArray(props.media)) return false;
 
         switch (type) {
           case 'episode': {
-            await checkinEpisodeRequest({
+            return checkinEpisodeRequest({
               body: mapToEpisodePayload({
                 episode: props.media,
                 show: props.show,
               }),
             });
-            return;
           }
           case 'movie': {
-            await checkinMovieRequest({ body: mapToMoviePayload(props.media) });
-            return;
+            return checkinMovieRequest({
+              body: mapToMoviePayload(props.media),
+            });
           }
         }
       },
       invalidations: [InvalidateAction.CheckIn],
+      failureMessage: () => m.text_checkin_failed_title(),
     }),
   );
 
   const checkin = async () => {
-    if (Array.isArray(props.media)) return;
+    if (Array.isArray(props.media)) return false;
     if (type === 'show') {
       throw new Error('Cannot check in a show directly.');
     }
 
     track({ type, action: 'start' });
 
-    await checkingIn.mutate();
+    return await checkingIn.mutate();
   };
 
   const isWatchable = hasAired({
