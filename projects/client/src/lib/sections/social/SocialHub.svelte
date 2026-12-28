@@ -10,6 +10,11 @@
   import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia";
   import { toUserSlug } from "$lib/utils/profile/toUserSlug";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
+  import { parseWatchWithParams } from "../watch-with/parseWatchWithParams.ts";
+  import { useWatchWith } from "../watch-with/useWatchWith.ts";
+  import WatchWithDetail from "../watch-with/WatchWithDetail.svelte";
+  import WatchWithNavbar from "../watch-with/WatchWithNavbar.svelte";
+  import WatchWithPicker from "../watch-with/WatchWithPicker.svelte";
   import ResponsiveNavbarStateSetter from "../navbar/ResponsiveNavbarStateSetter.svelte";
   import FriendList from "./_internal/FriendList.svelte";
   import FriendThread from "./_internal/FriendThread.svelte";
@@ -17,13 +22,14 @@
   import SocialEmpty from "./_internal/SocialEmpty.svelte";
   import TitlesPanel from "./_internal/TitlesPanel.svelte";
 
-  type SocialView = "friends" | "titles";
+  type SocialView = "friends" | "titles" | "watch-with";
 
   const VIEW_PARAM = "view";
 
   const { slug }: { slug?: string } = $props();
 
   const { friends, isLoading } = useShareFriends();
+  const { isActive: hasWatchWith } = useWatchWith();
   const isSplit = useMedia(WellKnownMediaQuery.desktop);
 
   const hasShares = $derived($friends.some(({ lastSharedAt }) => lastSharedAt));
@@ -41,8 +47,21 @@
     slug != null && !$isLoading && selected == null,
   );
 
-  const showList = $derived($isSplit || slug == null);
-  const showDetail = $derived($isSplit || slug != null);
+  const view = $derived.by((): SocialView => {
+    const param = page.url.searchParams.get(VIEW_PARAM);
+
+    if (param === "watch-with" && $hasWatchWith) return param;
+    return param === "titles" ? param : "friends";
+  });
+  const watching = $derived(
+    view === "watch-with"
+      ? parseWatchWithParams(page.url.searchParams).watching
+      : [],
+  );
+
+  const hasDetail = $derived(slug != null || watching.length > 0);
+  const showList = $derived($isSplit || !hasDetail);
+  const showDetail = $derived($isSplit || hasDetail);
 
   const header = $derived({
     title: m.page_title_social_hub(),
@@ -55,22 +74,38 @@
         : undefined,
   });
 
-  const view = $derived<SocialView>(
-    page.url.searchParams.get(VIEW_PARAM) === "titles" ? "titles" : "friends",
-  );
-
   const viewOptions = $derived([
     { value: "friends" as const, text: m.tab_text_social_friends() },
     { value: "titles" as const, text: m.tab_text_social_titles() },
+    ...($hasWatchWith
+      ? [{ value: "watch-with" as const, text: m.tab_text_social_watch_with() }]
+      : []),
   ]);
 
   const { track } = useTrack(AnalyticsEvent.SocialView);
 
-  const changeView = (value: SocialView) => {
-    if (value === view) return;
+  const { track: trackWatchWith } = useTrack(AnalyticsEvent.WatchWithOpen);
 
-    track({ view: value });
+  const toViewUrl = (value: SocialView) => {
+    if (value === "watch-with") {
+      return UrlBuilder.social.watchWith({
+        with: detailFriend ? [toUserSlug(detailFriend.user)] : undefined,
+      });
+    }
+
+    const watched = $friends.find(
+      ({ user }) => toUserSlug(user) === watching.at(0),
+    );
+
+    if (value === "friends" && $isSplit && watched) {
+      return UrlBuilder.social.friend(toUserSlug(watched.user));
+    }
+
     const url = new URL(page.url);
+
+    for (const param of ["with", "picked", "type"]) {
+      url.searchParams.delete(param);
+    }
 
     if (value === "titles") {
       url.searchParams.set(VIEW_PARAM, value);
@@ -78,31 +113,61 @@
       url.searchParams.delete(VIEW_PARAM);
     }
 
-    goto(url, { replaceState: true, keepFocus: true, noScroll: true });
+    return url;
+  };
+
+  const changeView = (value: SocialView) => {
+    if (value === view) return;
+
+    track({ view: value });
+    if (value === "watch-with") trackWatchWith({ source: "social" });
+
+    goto(toViewUrl(value), {
+      replaceState: true,
+      keepFocus: true,
+      noScroll: true,
+    });
   };
 </script>
 
-<ResponsiveNavbarStateSetter {header} />
+{#if view === "watch-with"}
+  <WatchWithNavbar />
+{:else}
+  <ResponsiveNavbarStateSetter {header} />
+{/if}
 
 {#if isUnknownFriend}
   <Redirect to={UrlBuilder.social.home()} />
 {/if}
 
+{#snippet viewSwitch()}
+  <SegmentedSelect
+    options={viewOptions}
+    value={view}
+    ariaLabel={m.label_social_hub_views()}
+    fill
+    onChange={changeView}
+  />
+{/snippet}
+
 <div class="trakt-social-hub" data-layout={$isSplit ? "split" : "single"}>
-  {#if isEmpty}
+  {#if isEmpty && view !== "watch-with"}
+    {#if $hasWatchWith}
+      {@render viewSwitch()}
+    {/if}
     <SocialEmpty />
   {:else}
     <div class="social-hub-body">
       {#if showList}
         <div class="social-hub-list">
-          <SegmentedSelect
-            options={viewOptions}
-            value={view}
-            ariaLabel={m.label_social_hub_views()}
-            onChange={changeView}
-          />
+          {@render viewSwitch()}
 
-          {#if view === "titles"}
+          {#if view === "watch-with"}
+            <WatchWithPicker
+              recentIds={$friends.map(({ user }) => user.id)}
+              isLoadingRecent={$isLoading}
+            />
+          {:else if view === "titles"}
             <TitlesPanel />
           {:else}
             <FriendList
@@ -116,7 +181,9 @@
 
       {#if showDetail}
         <div class="social-hub-detail">
-          {#if detailFriend}
+          {#if view === "watch-with"}
+            <WatchWithDetail />
+          {:else if detailFriend}
             {#key detailFriend.user.id}
               <FriendThread friend={detailFriend} />
             {/key}

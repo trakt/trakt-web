@@ -61,21 +61,6 @@ describe('component: WatchlistHoardBanner', () => {
     expect(screen.queryByText('Shortest')).toBeNull();
   });
 
-  it('should offer watch with when it is switched on', async () => {
-    renderComponent(WatchlistHoardBanner, {
-      props: { ...base, ...vip, watchWithUrl: '/watch-with' },
-    });
-
-    expect(await screen.findByText('Watch with')).toBeInTheDocument();
-  });
-
-  it('should leave watch with out when it is switched off', async () => {
-    renderComponent(WatchlistHoardBanner, { props: { ...base, ...vip } });
-
-    expect(await screen.findByText('Clean up')).toBeInTheDocument();
-    expect(screen.queryByText('Watch with')).toBeNull();
-  });
-
   it('should select the segment that matches the current sort', async () => {
     renderComponent(WatchlistHoardBanner, {
       props: { ...base, ...vip, sortBy: 'cleanup', sortHow: 'desc' },

@@ -3083,7 +3083,6 @@
   "text_watch_with_best_for_two": "A legjobb választás kettőtöknek",
   "text_watch_with_empty": "Nem találtunk semmit ennek a csoportnak. Próbálj ki más barátokat.",
   "text_watch_with_error": "Valami hiba történt. Kérjük, próbálja újra.",
-  "text_watch_with_max": "Legfeljebb {limit} barátot választhatsz ki",
   "text_watch_with_no_friends": "A barátok olyan felhasználók, akiket követsz, és ők is visszakövetnek téged.",
   "text_watch_with_no_matches": "Egyetlen barát sem felel meg a keresésnek",
   "text_watch_with_not_friends": "Csak olyanokkal nézhetsz közösen valamit, akiket követsz, és ők is visszakövetnek téged.",

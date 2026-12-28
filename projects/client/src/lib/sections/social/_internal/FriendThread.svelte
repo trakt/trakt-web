@@ -4,6 +4,7 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import type { ShareFriend } from "$lib/requests/models/ShareFriend";
   import UserAvatar from "$lib/sections/lists/components/UserAvatar.svelte";
+  import WatchWithThreadButton from "$lib/sections/watch-with/WatchWithThreadButton.svelte";
   import { scrollEndIntoView } from "$lib/utils/actions/scrollEndIntoView";
   import { fromRune } from "$lib/utils/store/fromRune.svelte";
   import { toDisplayableName } from "$lib/utils/profile/toDisplayableName";
@@ -44,6 +45,8 @@
         {/if}
       </p>
     </div>
+
+    <WatchWithThreadButton friend={friend.user} />
 
     <Button
       href={UrlBuilder.profile.user(toUserSlug(friend.user))}

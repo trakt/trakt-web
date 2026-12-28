@@ -5,4 +5,5 @@ export type WatchWithResultsProps = {
   friends: ReadonlyArray<UserProfile>;
   type?: MediaType;
   pickerHref: string;
+  onSettled: () => void;
 };

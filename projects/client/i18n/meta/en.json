@@ -18635,6 +18635,10 @@
       "default": "Titles",
       "description": "Label of the option in the Social hub that lists every title shared between friends, one row per title. This should be as short as possible."
     },
+    "tab_text_social_watch_with": {
+      "default": "Watch with",
+      "description": "Label of the option in the Social hub that picks what to watch together with friends, and of the button that opens it for one friend. It sits next to Friends and Titles in a narrow row, so keep it to one short word when possible, 10 characters at most, such as the word for together."
+    },
     "text_share_title_received_from": {
       "default": "From {names}",
       "description": "Secondary line on a shared title in the Social hub that lists the friends who sent it to you. {names} is a list of friend names, for example \"Alex and Sam\".",
@@ -18913,7 +18917,7 @@
       "description": "Product feature name for the preview feature that picks what to watch together with friends."
     },
     "preview_feature_description_watch_with": {
-      "default": "Pick up to three friends and get one list of what to watch together, best pick first.",
+      "default": "Pick up to three friends in the Social hub and get one list of what to watch together, best pick first.",
       "description": "Description of the Watch with preview feature."
     },
     "link_label_open_watch_with": {
@@ -18927,6 +18931,15 @@
     "header_watch_with": {
       "default": "Watch with...",
       "description": "Heading of the screen where the member picks friends to watch something with."
+    },
+    "text_watch_with_intro": {
+      "default": "Pick up to {limit} friends and get one list of what to watch together, best pick first.",
+      "description": "Line under the heading of the Watch with screen while nobody is picked. {limit} is the most friends that can be picked.",
+      "variables": {
+        "limit": {
+          "type": "number"
+        }
+      }
     },
     "button_label_watch_with": {
       "default": "Watch with",
@@ -18969,15 +18982,6 @@
         "count": {
           "type": "number"
         },
-        "limit": {
-          "type": "number"
-        }
-      }
-    },
-    "text_watch_with_max": {
-      "default": "You can pick up to {limit} friends",
-      "description": "Line shown once the maximum number of friends is picked. {limit} is that maximum.",
-      "variables": {
         "limit": {
           "type": "number"
         }

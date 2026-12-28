@@ -1,5 +1,5 @@
 import type { MediaType } from '$lib/requests/models/MediaType.ts';
-import { MAX_WATCH_WITH_FRIENDS } from './MAX_WATCH_WITH_FRIENDS.ts';
+import { MAX_WATCH_WITH_FRIENDS } from './_internal/MAX_WATCH_WITH_FRIENDS.ts';
 
 function toSlugs(value: string | null): string[] {
   const slugs = (value ?? '')

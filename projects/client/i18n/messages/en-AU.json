@@ -3083,7 +3083,6 @@
   "text_watch_with_best_for_two": "Best for you two",
   "text_watch_with_empty": "We could not find a title for this group. Try different friends.",
   "text_watch_with_error": "Something went wrong. Please try again.",
-  "text_watch_with_max": "You can pick up to {limit} friends",
   "text_watch_with_no_friends": "Friends are people you follow who follow you back.",
   "text_watch_with_no_matches": "No friends match your search",
   "text_watch_with_not_friends": "You can only watch with people you follow who follow you back.",

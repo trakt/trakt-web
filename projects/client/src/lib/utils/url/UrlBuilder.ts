@@ -176,18 +176,6 @@ export const UrlBuilder = {
       view: params.view,
       source: params.source,
     })}`,
-  watchWith: (
-    params: {
-      with?: ReadonlyArray<string>;
-      picked?: ReadonlyArray<string>;
-      type?: MediaType;
-    } = {},
-  ) =>
-    `/watch-with${buildParamString({
-      with: params.with?.join(',') || undefined,
-      picked: params.picked?.join(',') || undefined,
-      type: params.type,
-    })}`,
   comment: (id: number) => `/comments/${id}`,
   welcome: () => '/welcome',
   game: () => '/play/rated-higher',
@@ -254,6 +242,19 @@ export const UrlBuilder = {
   social: {
     home: () => '/social',
     friend: (slug: string) => `/social/${slug}`,
+    watchWith: (
+      params: {
+        with?: ReadonlyArray<string>;
+        picked?: ReadonlyArray<string>;
+        type?: MediaType;
+      } = {},
+    ) =>
+      `/social${buildParamString({
+        view: 'watch-with',
+        with: params.with?.join(',') || undefined,
+        picked: params.picked?.join(',') || undefined,
+        type: params.type,
+      })}`,
   },
   profile: {
     user: (username: string) => `/profile/${username}`,

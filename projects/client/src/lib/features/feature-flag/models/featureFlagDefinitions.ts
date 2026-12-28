@@ -109,7 +109,7 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
     addedAt: new Date('2026-12-27'),
     description: () => m.preview_feature_description_watch_with(),
     featureLink: () => ({
-      href: UrlBuilder.watchWith(),
+      href: UrlBuilder.social.watchWith(),
       label: () => m.link_label_open_watch_with(),
     }),
     audience: 'vip',

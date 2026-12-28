@@ -3083,7 +3083,6 @@
   "text_watch_with_best_for_two": "2人に一番おすすめ",
   "text_watch_with_empty": "このグループに合う作品が見つかりませんでした。別の友達を選んでみてください。",
   "text_watch_with_error": "何らかの問題が発生しました。もう一度お試しください。",
-  "text_watch_with_max": "選択できる友達は最大{limit}人までです",
   "text_watch_with_no_friends": "友達とは、相互フォローしているユーザーのことです。",
   "text_watch_with_no_matches": "検索に一致する友達は見つかりませんでした",
   "text_watch_with_not_friends": "一緒に観ることができるのは、相互フォローしているユーザーのみです。",
