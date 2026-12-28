@@ -36,6 +36,7 @@ export function useJellyfinConnect({
       key: 'media-sync:create-connection',
       request: createMediaSyncConnectionRequest,
       invalidations: [InvalidateAction.MediaSync.Connections],
+      onFailure: 'inline',
     }),
   );
 

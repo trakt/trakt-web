@@ -26,6 +26,7 @@ export function usePostNote() {
       invalidations: ({ variables }) => [
         InvalidateAction.Note.Add(variables.media.type),
       ],
+      onFailure: 'inline',
     }),
   );
 

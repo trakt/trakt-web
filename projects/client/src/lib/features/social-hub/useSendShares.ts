@@ -28,6 +28,7 @@ export function useSendShares() {
           body: { url, userIds: friends.map(({ id }) => id) },
         }),
       invalidations: [InvalidateAction.Share.Send],
+      onFailure: 'inline',
     }),
   );
 

@@ -28,6 +28,7 @@ export function useManageServer(connectionId: number) {
       request: (changes: MediaSyncConnectionChanges) =>
         updateMediaSyncConnectionRequest({ connectionId, changes }),
       invalidations,
+      onFailure: 'inline',
     }),
   );
 
@@ -36,6 +37,7 @@ export function useManageServer(connectionId: number) {
       key: 'media-sync:delete-connection',
       request: () => deleteMediaSyncConnectionRequest({ connectionId }),
       invalidations,
+      onFailure: 'inline',
     }),
   );
 

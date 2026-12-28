@@ -1,3 +1,4 @@
+import { RefusedWriteError } from '$lib/features/query/RefusedWriteError.ts';
 import { server } from '$mocks/server.ts';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
@@ -28,7 +29,7 @@ describe('util: executeOrEnqueue', () => {
     expect(offlineActionsStore.current()).toEqual([]);
   });
 
-  it('should treat an http error as executed (server rejected)', async () => {
+  it('should reject without queueing when the server refuses', async () => {
     server.use(
       http.post(
         'http://localhost/sync/watchlist',
@@ -36,9 +37,7 @@ describe('util: executeOrEnqueue', () => {
       ),
     );
 
-    const result = await addToWatchlist();
-
-    expect(result).toBe('executed');
+    await expect(addToWatchlist()).rejects.toBeInstanceOf(RefusedWriteError);
     expect(offlineActionsStore.current()).toEqual([]);
   });
 

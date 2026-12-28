@@ -76,6 +76,7 @@ export function usePlexConnect({ onConnected }: { onConnected: () => void }) {
       key: 'media-sync:create-connection',
       request: createMediaSyncConnectionRequest,
       invalidations: [InvalidateAction.MediaSync.Connections],
+      onFailure: 'inline',
     }),
   );
 

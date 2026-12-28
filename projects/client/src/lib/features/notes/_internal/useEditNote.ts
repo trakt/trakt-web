@@ -28,6 +28,7 @@ export function useEditNote() {
       invalidations: ({ variables }) => [
         InvalidateAction.Note.Edit(variables.media.type),
       ],
+      onFailure: 'inline',
     }),
   );
 

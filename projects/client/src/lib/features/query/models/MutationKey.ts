@@ -18,6 +18,8 @@ export type MutationKey =
   | 'list:like'
   | 'list:remove'
   | 'list:remove-collaborator'
+  | 'list:reorder'
+  | 'list:reorder-lists'
   | 'list:unlike'
   | 'list:update'
   | 'media-sync:create-connection'

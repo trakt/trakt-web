@@ -29,6 +29,7 @@ export function useServerActions(connectionId: number) {
       key: 'media-sync:resync-connection',
       request: () => resyncMediaSyncConnectionRequest({ connectionId }),
       invalidations,
+      onFailure: 'inline',
     }),
   );
 

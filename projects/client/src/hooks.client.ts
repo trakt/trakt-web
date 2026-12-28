@@ -18,6 +18,7 @@ import { toHandledErrorContext } from '$lib/features/errors/toHandledErrorContex
 import { toRejectionBreadcrumb } from '$lib/features/errors/toRejectionBreadcrumb.ts';
 import { trackPageLifecycle } from '$lib/features/errors/trackPageLifecycle.ts';
 import { captureWebviewSession } from '$lib/features/webview/captureWebviewSession.ts';
+import { handledFailures } from '$lib/features/query/handledFailures.ts';
 import { SentryEndpoint } from '$lib/features/sentry/SentryEndpoint.ts';
 import { SENTRY_DSN } from '$lib/utils/constants.ts';
 import { safeSessionStorage } from '$lib/utils/storage/safeStorage.ts';
@@ -152,7 +153,11 @@ Sentry.init({
     'Unable to load image data:image/svg+xml',
   ],
   denyUrls: [/\/plyr(\.[a-z]+)*\.js/, /www-widgetapi\.js/, /^userscript:/],
-  beforeSend(event) {
+  beforeSend(event, hint) {
+    if (handledFailures.has(hint.originalException)) {
+      return null;
+    }
+
     if (isServiceWorkerRejection(event)) {
       return null;
     }

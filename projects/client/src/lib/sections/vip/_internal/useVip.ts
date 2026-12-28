@@ -89,6 +89,7 @@ export function useVip() {
           }),
         }),
       invalidations: [],
+      onFailure: 'inline',
     }),
   );
 
@@ -97,6 +98,7 @@ export function useVip() {
       key: 'vip:manage-subscription',
       request: () => manageSubscriptionQuery({ returnUrl: getReturnUrl() }),
       invalidations: [],
+      onFailure: 'inline',
     }),
   );
 
@@ -105,6 +107,7 @@ export function useVip() {
       key: 'vip:cancel-subscription',
       request: () => cancelSubscriptionQuery(),
       invalidations: [InvalidateAction.Vip.Canceled],
+      onFailure: 'inline',
     }),
   );
 
@@ -113,6 +116,7 @@ export function useVip() {
       key: 'vip:claim-retention-offer',
       request: () => claimRetentionOfferQuery(),
       invalidations: [InvalidateAction.Vip.Updated],
+      onFailure: 'inline',
     }),
   );
 
@@ -124,6 +128,7 @@ export function useVip() {
         InvalidateAction.Vip.Updated,
         InvalidateAction.User.Settings,
       ],
+      onFailure: 'silent',
     }),
   );
 

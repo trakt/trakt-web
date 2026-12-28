@@ -195,7 +195,8 @@ state, e.g. `useUser` in `features/auth/stores/useUser.ts`.
   `findPendingOverride` so actions work offline - see "Pattern 6" in
   `requests.md`
 - Every other write hook uses `defineMutation` + `useMutation` for its pending
-  state and invalidation - see "Pattern 5" in `requests.md`
+  state, invalidation and failure message (`onFailure`) - see "Pattern 5" in
+  `requests.md`
 - A hook that calls `useQuery` takes its reactive input as `Observable<T>`
   (lifted with `fromRune`, or `valueObservable` in specs) and is never wrapped in
   `$derived`; hooks that do not call `useQuery` (`useIsMe`, `useDangerButton`,

@@ -37,6 +37,7 @@ export function useBulkAddToList(list: MediaListSummary) {
         InvalidateAction.Listed('movie'),
         InvalidateAction.Listed('show'),
       ],
+      onFailure: 'inline',
     }),
   );
 

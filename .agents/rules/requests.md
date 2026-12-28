@@ -179,8 +179,14 @@ and `reset: () => void`.
   in the shared `MutationCache` (`createMutationCache.ts`), and query-core
   awaits them before the mutation settles, so `isPending` still covers the
   invalidation window.
-- `mutate` rejects when the request throws - callers keep whatever error
-  handling they had around `await someRequest(...)`.
+- A failed write (the request throws or returns `false`) shows an error toast by
+  default, so never `notify` a failure yourself. Set `onFailure: 'inline'` when
+  the form shows its own error, `'silent'` for background writes.
+- `failureMessage` replaces the default text; `hasFailed` is for results that
+  are not a plain boolean.
+- `mutate` still rejects when the request throws. To reset UI after a failure,
+  catch it and rethrow unless `handledFailures.has(error)` (see
+  `SettingSwitch.svelte`).
 - Expose the pending state under whatever name the components already use
   (`isUpdating`, `isSaving`); combine several with
   `anyTrue([a.isPending, b.isPending])`.
@@ -224,6 +230,9 @@ const addition = useMutation(defineMutation({
   invalidations: whenExecuted(invalidations),
 }));
 ```
+
+A server refusal is not queued: `executeOrEnqueue` rejects, so `'executed'`
+always means the write was accepted.
 
 State the hook reads before the write - an orphaned rating, a history snapshot
 an undo needs - belongs inside `request` and comes back as the mutation data, so

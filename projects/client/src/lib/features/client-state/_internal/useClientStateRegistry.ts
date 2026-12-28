@@ -17,6 +17,7 @@ function createClientStateRegistry() {
       key: 'client-state:save',
       request: saveClientStateRequest,
       invalidations: [],
+      onFailure: 'silent',
     }),
   );
   const userId = user.pipe(map(($user) => $user?.id ?? 0));

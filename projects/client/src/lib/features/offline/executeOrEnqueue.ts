@@ -1,4 +1,5 @@
 import type { InvalidateActionOptions } from '$lib/requests/models/InvalidateAction.ts';
+import { RefusedWriteError } from '$lib/features/query/RefusedWriteError.ts';
 import { executeOfflineAction } from './_internal/executeOfflineAction.ts';
 import { isNetworkError } from '$lib/utils/requests/isNetworkError.ts';
 import { offlineActionsStore } from './_internal/offlineActionsStore.ts';
@@ -43,7 +44,9 @@ export async function executeOrEnqueue<
   }
 
   try {
-    await executeOfflineAction(action);
+    const isAccepted = await executeOfflineAction(action);
+    if (!isAccepted) throw new RefusedWriteError(endpoint);
+
     return 'executed';
   } catch (candidate) {
     if (!isNetworkError(candidate)) {
