@@ -162,6 +162,14 @@ describe('store: usePostComment', () => {
       expect(await firstValueFrom(error)).to.equal(CommentError.Unknown);
     });
 
+    it('should expose an unknown error when the connection drops', async () => {
+      server.use(http.post(COMMENT_URL, () => HttpResponse.error()));
+      const { postComment, error } = await renderStore(() => usePostComment());
+
+      expect(await postComment(postProps)).toBe(null);
+      expect(await firstValueFrom(error)).toBe(CommentError.Unknown);
+    });
+
     it('should clear the previous error on the next attempt', async () => {
       server.use(
         http.post(COMMENT_URL, () => new HttpResponse(null, { status: 422 })),

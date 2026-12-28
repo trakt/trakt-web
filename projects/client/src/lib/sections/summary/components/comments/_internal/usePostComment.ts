@@ -10,6 +10,7 @@ import { postCommentRequest } from '$lib/requests/queries/comments/postCommentRe
 import { replyCommentRequest } from '$lib/requests/queries/comments/replyCommentRequest.ts';
 import { CommentError } from '$lib/sections/summary/components/comments/_internal/models/CommentError.ts';
 import { resolve } from '$lib/utils/store/resolve.ts';
+import { isNetworkError } from '$lib/utils/requests/isNetworkError.ts';
 import { isHttpError } from '@sveltejs/kit';
 import { BehaviorSubject } from 'rxjs';
 import type { CommentsProps } from '../CommentsProps.ts';
@@ -119,6 +120,7 @@ export function usePostComment() {
       key: 'comment:post',
       request: (props: PostCommentProps) => addCommentRequest(props),
       invalidations: ({ variables }) => toInvalidations(variables),
+      onFailure: 'inline',
     }),
   );
 
@@ -146,6 +148,11 @@ export function usePostComment() {
 
       return await comment.mutate(props);
     } catch (commentError) {
+      if (isNetworkError(commentError)) {
+        error.next(CommentError.Unknown);
+        return null;
+      }
+
       if (!isHttpError(commentError)) {
         throw commentError;
       }
