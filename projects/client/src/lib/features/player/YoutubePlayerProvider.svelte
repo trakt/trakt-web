@@ -88,6 +88,7 @@
          */
         while (isLoading.value) {
           await new Promise((resolve) => setTimeout(resolve, time.fps(24)));
+          if (destroyed) return;
         }
 
         await enterFullscreenSafely();
