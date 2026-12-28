@@ -87,6 +87,11 @@ export function useManageCollaborators(
         });
       },
       invalidations: collaboratorInvalidations,
+      hasFailed: (result) => result !== 'added',
+      failureMessage: ({ data }) =>
+        data === 'limit-reached'
+          ? m.action_toast_collaborator_limit_reached()
+          : m.action_toast_action_failed(),
     }),
   );
 
@@ -153,10 +158,6 @@ export function useManageCollaborators(
 
     if (result === 'limit-reached') {
       track({ action: 'limit-reached' });
-      notify({
-        message: m.action_toast_collaborator_limit_reached(),
-        variant: 'error',
-      });
     }
   };
 

@@ -133,6 +133,8 @@
       sortHow: $sortHow,
     });
 
+    if (saved && !saved.isSaved) return;
+
     const slug = saved?.slug;
     if (owner && slug) {
       const target = UrlBuilder.users(owner).lists(slug);

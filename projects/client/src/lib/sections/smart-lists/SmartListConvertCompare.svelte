@@ -5,7 +5,6 @@
   import Button from "$lib/components/buttons/Button.svelte";
   import SegmentedSelect from "$lib/components/select/SegmentedSelect.svelte";
   import RenderFor from "$lib/guards/RenderFor.svelte";
-  import { useActionToast } from "$lib/features/action-toast/useActionToast.ts";
   import * as m from "$lib/features/i18n/messages.ts";
   import GlobalParameterEscaper from "$lib/features/parameters/GlobalParameterEscaper.svelte";
   import type { MediaListSummary } from "$lib/requests/models/MediaListSummary.ts";
@@ -34,7 +33,6 @@
     listId,
   });
   const { convertList, isConverting } = useConvertSmartList();
-  const { notify } = useActionToast();
 
   let view = $state<CompareView>("proposed");
 
@@ -69,10 +67,7 @@
       privacy: current.privacy === "link" ? "private" : current.privacy,
     });
 
-    if (!smartSlug) {
-      notify({ message: m.action_toast_action_failed(), variant: "error" });
-      return;
-    }
+    if (!smartSlug) return;
 
     goto(UrlBuilder.lists.smart.view(smartSlug), { replaceState: true });
   };

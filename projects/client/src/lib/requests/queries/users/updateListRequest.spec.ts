@@ -25,21 +25,27 @@ describe('updateListRequest', () => {
   it('should return the regenerated slug from an object response', async () => {
     server.use(http.put(UPDATE_URL, () => HttpResponse.json(RENAMED_LIST)));
 
-    expect(await updateList()).to.equal('new-name');
+    expect(await updateList()).to.deep.equal({
+      isUpdated: true,
+      slug: 'new-name',
+    });
   });
 
   it('should return the regenerated slug from an array response', async () => {
     server.use(http.put(UPDATE_URL, () => HttpResponse.json([RENAMED_LIST])));
 
-    expect(await updateList()).to.equal('new-name');
+    expect(await updateList()).to.deep.equal({
+      isUpdated: true,
+      slug: 'new-name',
+    });
   });
 
-  it('should return undefined when the update fails', async () => {
+  it('should report when the update is refused', async () => {
     server.use(
       http.put(UPDATE_URL, () => new HttpResponse(null, { status: 409 })),
     );
 
-    expect(await updateList()).to.equal(undefined);
+    expect(await updateList()).to.deep.equal({ isUpdated: false });
   });
 
   it('should send the default sort fields when provided', async () => {

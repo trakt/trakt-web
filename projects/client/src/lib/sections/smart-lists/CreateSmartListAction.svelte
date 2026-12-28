@@ -50,10 +50,7 @@
       filterMap: $filterMap,
     });
 
-    if (!slug) {
-      notify({ message: m.action_toast_action_failed(), variant: "error" });
-      return;
-    }
+    if (!slug) return;
 
     reset();
 

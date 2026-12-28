@@ -38,6 +38,7 @@ export function useConvertSmartList() {
         InvalidateAction.SmartList.Created,
         InvalidateAction.List.Edited,
       ],
+      hasFailed: (slug) => !slug,
     }),
   );
 

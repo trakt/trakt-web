@@ -1,8 +1,9 @@
 <script lang="ts">
+  import { defineMutation } from "$lib/features/query/defineMutation.ts";
+  import { useMutation } from "$lib/features/query/useMutation.ts";
   import { InvalidateAction } from "$lib/requests/models/InvalidateAction.ts";
   import { reorderListRequest } from "$lib/requests/queries/users/reorderListRequest.ts";
   import { reorderWatchlistRequest } from "$lib/requests/queries/users/reorderWatchlistRequest.ts";
-  import { useInvalidator } from "$lib/stores/useInvalidator.ts";
   import { assertDefined } from "$lib/utils/assert/assertDefined.ts";
   import type { ReorderListSource } from "./models/ReorderListSource.ts";
   import type { ReorderableListItem } from "./_internal/models/ReorderableListItem.ts";
@@ -21,7 +22,6 @@
   } = $props();
 
   const { list, isLoading } = $derived(useReorderList(source));
-  const { invalidateAll } = useInvalidator();
 
   async function requestReorder(items: ReorderableListItem[]) {
     if (source.type === "watchlist") {
@@ -40,26 +40,28 @@
     });
   }
 
-  async function refreshReorderedItems() {
-    const invalidations = source.type === "watchlist"
-      ? [
-        InvalidateAction.Watchlisted("movie"),
-        InvalidateAction.Watchlisted("show"),
-      ]
-      : [
-        InvalidateAction.Listed("movie"),
-        InvalidateAction.Listed("show"),
-      ];
-
-    await invalidateAll(invalidations);
-  }
+  const reorder = useMutation(
+    defineMutation({
+      key: "list:reorder",
+      request: requestReorder,
+      invalidations: () =>
+        source.type === "watchlist"
+          ? [
+            InvalidateAction.Watchlisted("movie"),
+            InvalidateAction.Watchlisted("show"),
+          ]
+          : [
+            InvalidateAction.Listed("movie"),
+            InvalidateAction.Listed("show"),
+          ],
+    }),
+  );
 </script>
 
 <ReorderDrawer
   {title}
   items={$list ?? []}
   isLoading={$isLoading}
-  onApply={requestReorder}
-  onApplied={refreshReorderedItems}
+  onApply={reorder.mutate}
   {onClose}
 />

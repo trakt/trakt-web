@@ -59,4 +59,21 @@ describe('SaveListDrawer', () => {
     await waitFor(() => expect(onClose).toHaveBeenCalledOnce());
     expect(screen.queryByText('Add collaborators')).toBeNull();
   });
+
+  it('should stay open when the server refuses the list', async () => {
+    const onPost = vi.fn();
+    server.use(
+      http.post('http://localhost/users/me/lists', () => {
+        onPost();
+        return new HttpResponse(null, { status: 500 });
+      }),
+    );
+    const { onClose } = await createList([]);
+
+    await waitFor(() => expect(onPost).toHaveBeenCalled());
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: /create/i })).toBeEnabled(),
+    );
+    expect(onClose).not.toHaveBeenCalled();
+  });
 });

@@ -28,7 +28,6 @@
     title,
     onClose,
     onApply,
-    onApplied,
     posterAlt = (item) => m.image_alt_media_poster({ title: item.title }),
   }: {
     items: ReorderableListItem[];
@@ -36,7 +35,6 @@
     title: string;
     onClose: () => void;
     onApply: (items: ReorderableListItem[]) => Promise<boolean>;
-    onApplied?: () => Promise<void> | void;
     posterAlt?: (item: ReorderableListItem) => string;
   } = $props();
 
@@ -196,7 +194,6 @@
 
       if (result) {
         onClose();
-        await onApplied?.();
       }
     } catch {
       // drawer stays open for retry

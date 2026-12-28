@@ -19,6 +19,11 @@ type UpdateListRequest = {
   sortHow?: 'asc' | 'desc';
 } & ApiParams;
 
+type UpdateListResult = {
+  isUpdated: boolean;
+  slug?: string;
+};
+
 export function updateListRequest({
   userId,
   listId,
@@ -28,7 +33,7 @@ export function updateListRequest({
   privacy,
   sortBy,
   sortHow,
-}: UpdateListRequest): Promise<string | Nil> {
+}: UpdateListRequest): Promise<UpdateListResult> {
   return api({ fetch })
     .users.lists.list.update({
       params: {
@@ -45,10 +50,13 @@ export function updateListRequest({
     })
     .then(({ status, body }) => {
       if (status !== 200) {
-        return undefined;
+        return { isUpdated: false };
       }
 
       const parsed = UpdatedListSchema.safeParse(body);
-      return parsed.success ? parsed.data.ids.slug : undefined;
+      return {
+        isUpdated: true,
+        slug: parsed.success ? parsed.data.ids.slug : undefined,
+      };
     });
 }

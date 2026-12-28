@@ -1,5 +1,5 @@
+import * as m from '$lib/features/i18n/messages.ts';
 import { toListLimitMessage } from '$lib/features/action-toast/toListLimitMessage.ts';
-import { useActionToast } from '$lib/features/action-toast/useActionToast.ts';
 import { AnalyticsEvent } from '$lib/features/analytics/events/AnalyticsEvent.ts';
 import { useTrack } from '$lib/features/analytics/useTrack.ts';
 import { defineMutation } from '$lib/features/query/defineMutation.ts';
@@ -16,7 +16,6 @@ type UseListProps = { list: UserList } & ListTarget;
 
 export function useList({ list, type, media }: UseListProps) {
   const { track } = useTrack(AnalyticsEvent.List);
-  const { notify } = useActionToast();
   const body = toBulkPayload(type, [media.id]);
 
   const target = {
@@ -31,6 +30,9 @@ export function useList({ list, type, media }: UseListProps) {
       key: 'list:add',
       request: () => addToListRequest(target),
       invalidations,
+      hasFailed: ({ status }) => status !== 'added',
+      failureMessage: ({ data }) =>
+        (data && toListLimitMessage(data)) ?? m.action_toast_action_failed(),
     }),
   );
 
@@ -46,11 +48,6 @@ export function useList({ list, type, media }: UseListProps) {
     track({ action: 'add' });
 
     const result = await addition.mutate();
-    const limitMessage = toListLimitMessage(result);
-    if (limitMessage != null) {
-      notify({ message: limitMessage, variant: 'error' });
-    }
-
     return result.status === 'added';
   };
 

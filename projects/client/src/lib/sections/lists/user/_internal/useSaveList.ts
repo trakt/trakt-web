@@ -26,6 +26,7 @@ type UpdateListProps = {
 };
 
 type SavedList = {
+  isSaved: boolean;
   listId?: number | Nil;
   slug?: string | Nil;
 };
@@ -45,17 +46,19 @@ async function saveRequest(
   };
 
   switch (type) {
-    case 'create':
-      return { listId: await createListRequest(payload) };
-    case 'update':
-      return {
-        slug: await updateListRequest({
-          ...payload,
-          listId: props.listId,
-          sortBy: props.sortBy,
-          sortHow: props.sortHow,
-        }),
-      };
+    case 'create': {
+      const listId = await createListRequest(payload);
+      return { isSaved: listId != null, listId };
+    }
+    case 'update': {
+      const { isUpdated, slug } = await updateListRequest({
+        ...payload,
+        listId: props.listId,
+        sortBy: props.sortBy,
+        sortHow: props.sortHow,
+      });
+      return { isSaved: isUpdated, slug };
+    }
   }
 }
 
@@ -78,6 +81,7 @@ export function useSaveList(props: UseSaveListProps) {
             InvalidateAction.Listed('movie'),
             InvalidateAction.Listed('show'),
           ],
+      hasFailed: ({ isSaved }) => !isSaved,
     }),
   );
 

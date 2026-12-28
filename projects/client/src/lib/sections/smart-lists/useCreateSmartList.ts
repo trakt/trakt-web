@@ -28,6 +28,7 @@ export function useCreateSmartList() {
       request: (props: CreateListProps) =>
         createSmartListRequest({ body: toSmartListWrite(props) }),
       invalidations: [InvalidateAction.SmartList.Created],
+      hasFailed: (slug) => !slug,
     }),
   );
 

@@ -133,7 +133,7 @@ describe('store: useSaveList', () => {
 
       expect(
         await saveList({ name: 'My List', privacy: 'private' }),
-      ).to.deep.equal({ listId: 42 });
+      ).to.deep.equal({ isSaved: true, listId: 42 });
     });
 
     it('should invalidate the list-created cache after saving', async () => {
