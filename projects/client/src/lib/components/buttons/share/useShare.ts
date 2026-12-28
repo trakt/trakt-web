@@ -1,11 +1,13 @@
 import { browser } from '$app/environment';
 import { take } from 'rxjs';
 import { AnalyticsEvent } from '$lib/features/analytics/events/AnalyticsEvent.ts';
+import { useActionToast } from '$lib/features/action-toast/useActionToast.ts';
 import { useTrack } from '$lib/features/analytics/useTrack.ts';
 import { useUser } from '$lib/features/auth/stores/useUser.ts';
 import { Experiment } from '$lib/features/experiment/models/Experiment.ts';
 import type { ExperimentAnalyticsData } from '$lib/features/experiment/models/ExperimentAnalyticsData.ts';
 import { useExperiment } from '$lib/features/experiment/useExperiment.ts';
+import * as m from '$lib/features/i18n/messages.ts';
 import type { ShareApp } from './models/ShareApp.ts';
 import type { ShareMethod } from './models/ShareMethod.ts';
 import type { DrilldownSource } from '$lib/sections/lists/components/models/DrilldownSource.ts';
@@ -47,6 +49,7 @@ export function useShare(source: DrilldownSource) {
   const { track } = useTrack(AnalyticsEvent.Share);
   const { user } = useUser();
   const { analytics } = useExperiment(Experiment.ShareIcon);
+  const { notify } = useActionToast();
 
   // navigator.share needs the tap's transient activation, so the code is read
   // synchronously from the already-loaded settings instead of awaited.
@@ -77,6 +80,24 @@ export function useShare(source: DrilldownSource) {
   const toLink = (url: string) =>
     toShareUrl({ url, shareCode: currentShareCode() });
 
+  const copyLink = async (url: string) => {
+    await copyToClipboard(toLink(url));
+    trackShare('copy-link');
+  };
+
+  const copyRefusedShare = async (url: string) => {
+    const isCopied = await copyLink(url).then(
+      () => true,
+      () => false,
+    );
+
+    notify(
+      isCopied
+        ? { message: m.text_share_link_copied() }
+        : { message: m.text_share_link_copy_failed(), variant: 'error' },
+    );
+  };
+
   const share = async ({ image, ...data }: ShareData) => {
     const shareData = {
       ...data,
@@ -98,6 +119,10 @@ export function useShare(source: DrilldownSource) {
         return;
       }
 
+      if (error instanceof Error && error.name === 'NotAllowedError') {
+        return copyRefusedShare(data.url);
+      }
+
       throw error;
     }
   };
@@ -113,11 +138,6 @@ export function useShare(source: DrilldownSource) {
       'noopener',
     );
     trackShare(app);
-  };
-
-  const copyLink = async (url: string) => {
-    await copyToClipboard(toLink(url));
-    trackShare('copy-link');
   };
 
   return {
