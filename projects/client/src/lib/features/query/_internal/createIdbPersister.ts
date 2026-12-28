@@ -8,7 +8,7 @@ import {
   experimental_createQueryPersister,
   type PersistedQuery,
 } from '@tanstack/query-persist-client-core';
-import { del, entries, get, set } from 'idb-keyval';
+import { clear, del, entries, get, set } from 'idb-keyval';
 import { createIdbStore } from '$lib/utils/storage/createIdbStore.ts';
 import * as Sentry from '@sentry/sveltekit';
 import { toPersistedQueryName } from './toPersistedQueryName.ts';
@@ -66,11 +66,16 @@ function createIdbStorage(): AsyncStorage<StoredQuery> {
       return orUndefined(() => set(key, value, store));
     }, 'IDB Persister'),
     removeItem: (key: string) => orUndefined(() => del(key, store)),
-    entries: async () =>
-      (await orUndefined(async () => {
-        const rows = await entries<string, StoredQuery>(store);
-        return rows.map(([k, v]) => [String(k), v] as [string, StoredQuery]);
-      })) ?? [],
+    entries: async () => {
+      const rows = await orUndefined(() => entries<string, StoredQuery>(store));
+
+      if (!rows) {
+        await orUndefined(() => clear(store));
+        return [];
+      }
+
+      return rows.map(([k, v]) => [String(k), v]);
+    },
   };
 }
 
