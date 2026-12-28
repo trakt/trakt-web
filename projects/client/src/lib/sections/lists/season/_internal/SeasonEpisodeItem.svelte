@@ -20,7 +20,9 @@
   import WatchedUntilHereDrawer from "$lib/sections/media-actions/mark-as-watched/_internal/watch-until-here/WatchedUntilHereDrawer.svelte";
   import { countSkippedEpisodes } from "$lib/sections/media-actions/mark-as-watched/_internal/watch-until-here/countSkippedEpisodes.ts";
   import { useWatchUntilHereEpisodes } from "$lib/sections/media-actions/mark-as-watched/_internal/watch-until-here/useWatchUntilHereEpisodes.ts";
+  import { useIsWatched } from "$lib/sections/media-actions/mark-as-watched/useIsWatched.ts";
   import { useMarkAsWatched } from "$lib/sections/media-actions/mark-as-watched/useMarkAsWatched";
+  import RateAction from "$lib/sections/media-actions/rating/RateAction.svelte";
   import { scrollActiveItemIntoView } from "$lib/utils/actions/scrollActiveItemIntoView";
   import { episodeMetaInfo } from "$lib/utils/intl/episodeMetaInfo";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
@@ -39,6 +41,7 @@
     isCurrentEpisode?: boolean;
     isScrollTarget?: boolean;
     isConcealed?: boolean;
+    hasRateAction?: boolean;
     style?: BaseItemProps["style"];
     source: string;
     urlOverride?: CardUrlOverride;
@@ -61,6 +64,7 @@
     isCurrentEpisode = false,
     isScrollTarget = false,
     isConcealed = false,
+    hasRateAction = false,
     style,
     source,
     urlOverride,
@@ -75,6 +79,12 @@
   const { isWatchable } = $derived(
     useMarkAsWatched({ type: "episode", media: episode, show }),
   );
+
+  const { isWatched } = $derived(
+    useIsWatched({ type: "episode", media: episode, show }),
+  );
+
+  const isRateable = $derived(hasRateAction && $isWatched);
 
   const isActionable = $derived(
     !isFuture && (isWatchable || hasBulkMarkAsWatched),
@@ -190,12 +200,23 @@
   />
 {/snippet}
 
+{#snippet rateAction()}
+  <RenderFor audience="authenticated">
+    <RateAction
+      target={{ type: "episode", media: episode, show, source }}
+      title={episode.title}
+      style="summary"
+    />
+  </RenderFor>
+{/snippet}
+
 {#snippet episodeItem()}
   <EpisodeItem
     {episode}
     media={show}
     {style}
     {popupActions}
+    action={isRateable ? rateAction : undefined}
     variant={isFuture ? "upcoming" : "default"}
     context="show"
     {source}
