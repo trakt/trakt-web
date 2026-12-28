@@ -44,6 +44,17 @@ function openDatabase(dbName: string, storeName: string): Promise<IDBDatabase> {
   }
 }
 
+function rejectOnAbort(transaction: IDBTransaction): Promise<never> {
+  return new Promise((_, reject) => {
+    transaction.addEventListener(
+      'abort',
+      () =>
+        reject(transaction.error ?? new Error('IndexedDB transaction aborted')),
+      { once: true },
+    );
+  });
+}
+
 export function createIdbStore(dbName: string, storeName: string): UseStore {
   let pending: Promise<IDBDatabase> | undefined;
 
@@ -63,7 +74,12 @@ export function createIdbStore(dbName: string, storeName: string): UseStore {
   };
 
   return (txMode, callback) =>
-    getDatabase().then((db) =>
-      callback(db.transaction(storeName, txMode).objectStore(storeName)),
-    );
+    getDatabase().then((db) => {
+      const transaction = db.transaction(storeName, txMode);
+
+      return Promise.race([
+        callback(transaction.objectStore(storeName)),
+        rejectOnAbort(transaction),
+      ]);
+    });
 }

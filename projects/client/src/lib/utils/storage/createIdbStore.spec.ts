@@ -14,17 +14,22 @@ type FakeRequest = {
 function createFakeDatabase(existingStores: string[] = []) {
   const stores = new Set(existingStores);
   const objectStore = { name: 'store' };
+  const transaction = Object.assign(new EventTarget(), {
+    error: null as Error | null,
+    objectStore: () => objectStore,
+  });
 
   return {
     stores,
     objectStore,
+    transaction,
     db: {
       objectStoreNames: { contains: (name: string) => stores.has(name) },
       createObjectStore: vi.fn((name: string) => {
         if (stores.has(name)) throw new Error('ConstraintError');
         stores.add(name);
       }),
-      transaction: vi.fn(() => ({ objectStore: () => objectStore })),
+      transaction: vi.fn(() => transaction),
       onclose: null as (() => void) | null,
     },
   };
@@ -128,6 +133,26 @@ describe('util: createIdbStore', () => {
     const store = createIdbStore('db', 'items');
 
     await expect(store('readonly', () => 'ok')).rejects.toThrow('AbortError');
+  });
+
+  it('should reject a pending read when its transaction aborts', async () => {
+    const fake = createFakeDatabase(['items']);
+    const aborted = new DOMException('aborted', 'AbortError');
+    stubOpen((request) => {
+      request.result = fake.db;
+      request.onsuccess?.();
+    });
+
+    const store = createIdbStore('db', 'items');
+    const read = store('readonly', () => {
+      queueMicrotask(() => {
+        fake.transaction.error = aborted;
+        fake.transaction.dispatchEvent(new Event('abort'));
+      });
+      return new Promise<never>(() => {});
+    });
+
+    await expect(read).rejects.toBe(aborted);
   });
 
   it('should retry opening after a failed open', async () => {
