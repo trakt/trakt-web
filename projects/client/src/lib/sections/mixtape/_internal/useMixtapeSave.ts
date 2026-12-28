@@ -107,6 +107,10 @@ export function useMixtapeSave() {
         InvalidateAction.Listed('movie'),
         InvalidateAction.Listed('show'),
       ],
+      hasFailed: ({ status }) => status !== 'added',
+      failureMessage: ({ data, variables }) =>
+        (data && toListLimitMessage(data)) ??
+        m.text_mixtape_keep_failed({ title: variables.media.title }),
     }),
   );
   const transferring = useMutation(
@@ -114,6 +118,9 @@ export function useMixtapeSave() {
       key: 'mixtape:move',
       request: transferRequest,
       invalidations: [...invalidations, InvalidateAction.List.Edited],
+      hasFailed: ({ status }) => status !== 'added',
+      failureMessage: ({ data }) =>
+        (data && toListLimitMessage(data)) ?? m.text_mixtape_move_failed(),
     }),
   );
   const creating = useMutation(
@@ -122,6 +129,7 @@ export function useMixtapeSave() {
       request: (name: string) =>
         createListRequest({ userId: 'me', name, privacy: 'private' }),
       invalidations: [InvalidateAction.List.Created],
+      hasFailed: (listId) => listId == null,
     }),
   );
 
@@ -131,16 +139,7 @@ export function useMixtapeSave() {
       return true;
     }
     const result = await listing.mutate({ target, media });
-    const isKept = result.status === 'added';
-    if (!isKept) {
-      notify({
-        message:
-          toListLimitMessage(result) ??
-          m.text_mixtape_keep_failed({ title: media.title }),
-        variant: 'error',
-      });
-    }
-    return isKept;
+    return result.status === 'added';
   };
 
   const move = async ({
@@ -165,13 +164,7 @@ export function useMixtapeSave() {
       from,
       remove: media,
     });
-    if (moved.status !== 'added') {
-      notify({
-        message: toListLimitMessage(moved) ?? m.text_mixtape_move_failed(),
-        variant: 'error',
-      });
-      return false;
-    }
+    if (moved.status !== 'added') return false;
 
     onMoved(to);
     notify({
