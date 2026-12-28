@@ -50,11 +50,12 @@ async function drainQueue() {
 }
 
 function captureBodies(url: string) {
+  const status = url === REMOVE_URL ? 200 : 201;
   const bodies: unknown[] = [];
   server.use(
     http.post(url, async ({ request }) => {
       bodies.push(await request.json());
-      return new HttpResponse(null, { status: 201 });
+      return new HttpResponse(null, { status });
     }),
   );
 
@@ -370,6 +371,18 @@ describe('useRatings', () => {
 
       await removeRating();
 
+      expect(await firstValueFrom(pendingRating)).to.equal(null);
+    });
+
+    it('should release the pending state when the server refuses', async () => {
+      server.use(
+        http.post(REMOVE_URL, () => new HttpResponse(null, { status: 500 })),
+      );
+      const { removeRating, pendingRating } = await renderStore(() =>
+        useRatings({ type: 'movie', id: RATED_MOVIE_ID }),
+      );
+
+      await expect(removeRating()).rejects.toThrow('refused');
       expect(await firstValueFrom(pendingRating)).to.equal(null);
     });
   });
