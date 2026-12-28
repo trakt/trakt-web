@@ -73,7 +73,7 @@ type SoundtrackType = SourceType & {
 type CommentType = {
   action: 'post' | 'reply' | 'edit';
   type: 'text' | 'gif' | 'text-and-gif';
-  mentions: 'friend' | 'none';
+  mentions: 'user' | 'none';
 };
 type ReactionType = {
   action: 'add' | 'remove';

@@ -108,6 +108,7 @@
         type={typeProps.type}
         gifSuggestedQuery={toGifSuggestedQuery(media)}
         mentionSource={{ ...typeProps, slug: media.slug }}
+        thread={comment}
       />
     {/if}
   </div>
