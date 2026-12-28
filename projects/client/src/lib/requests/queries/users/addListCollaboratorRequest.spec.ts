@@ -36,7 +36,7 @@ describe('addListCollaboratorRequest', () => {
     expect(result).toBe('limit-reached');
   });
 
-  it('should reject on an unexpected error response', async () => {
+  it('should report an unexpected error response as failed', async () => {
     server.use(
       http.post('http://localhost/lists/1/collaborators/harry', () =>
         HttpResponse.json(
@@ -48,6 +48,6 @@ describe('addListCollaboratorRequest', () => {
       ),
     );
 
-    await expect(addListCollaboratorRequest(params)).rejects.toThrow();
+    expect(await addListCollaboratorRequest(params)).toBe('failed');
   });
 });

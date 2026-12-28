@@ -1,4 +1,3 @@
-import { isValidResponse } from '$lib/features/query/_internal/isValidResponse.ts';
 import { type ApiParams, rawApiFetch } from '$lib/requests/api.ts';
 
 type AddListCollaboratorParams = {
@@ -25,6 +24,5 @@ export async function addListCollaboratorRequest({
     return 'limit-reached';
   }
 
-  isValidResponse(response, 'addListCollaboratorRequest');
   return response.ok ? 'added' : 'failed';
 }

@@ -1,4 +1,3 @@
-import { isValidResponse } from '$lib/features/query/_internal/isValidResponse.ts';
 import { type ApiParams, rawApiFetch } from '$lib/requests/api.ts';
 
 type RemoveListCollaboratorParams = {
@@ -19,6 +18,5 @@ export async function removeListCollaboratorRequest({
     },
   });
 
-  isValidResponse(response, 'removeListCollaboratorRequest');
   return response.ok;
 }

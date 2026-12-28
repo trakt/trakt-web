@@ -1,5 +1,4 @@
 import { type ApiParams, rawApiFetch } from '$lib/requests/api.ts';
-import { isValidResponse } from '$lib/features/query/_internal/isValidResponse.ts';
 import { time } from '$lib/utils/timing/time.ts';
 
 type StartShowRewatchingParams = {
@@ -24,6 +23,5 @@ export async function startShowRewatchingRequest({
     },
   });
 
-  isValidResponse(response, 'startShowRewatchingRequest');
   return response.ok;
 }
