@@ -36,7 +36,7 @@
   --height-override-card="var(--height-portrait-card-sm)"
   --height-override-list="var(--height-poster-list-sm)"
 >
-  {#snippet actions()}
+  {#snippet filters()}
     <RelatedModeToggles />
   {/snippet}
 
