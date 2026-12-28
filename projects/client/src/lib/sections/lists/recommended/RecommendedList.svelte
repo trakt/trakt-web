@@ -6,6 +6,7 @@
   import { useRecommendedMode } from "$lib/features/recommendations/useRecommendedMode";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import CtaItem from "../components/cta/CtaItem.svelte";
+  import RecommendedModeMetaInfo from "../components/RecommendedModeMetaInfo.svelte";
   import DrillableMediaList from "../drilldown/DrillableMediaList.svelte";
   import AnticipatedRecommendedListItem from "./AnticipatedRecommendedListItem.svelte";
   import { extractWatchWindowParam } from "./extractWatchWindowParam";
@@ -37,6 +38,10 @@
   <RecommendedModeToggles />
 {/snippet}
 
+{#snippet metaInfo()}
+  <RecommendedModeMetaInfo />
+{/snippet}
+
 {#if $isAnticipated}
   <DrillableMediaList
     --height-override-card="var(--height-portrait-card-sm)"
@@ -54,6 +59,7 @@
       ...extractWatchWindowParam(page.url.searchParams),
     }}
     {actions}
+    {metaInfo}
     useList={(params) => useAnticipatedRecommendedList(params)}
     urlBuilder={() => UrlBuilder.recommended()}
   >
@@ -82,6 +88,7 @@
       ...extractWatchWindowParam(page.url.searchParams),
     }}
     {actions}
+    {metaInfo}
     useList={(params) => useRecommendedList(params)}
     urlBuilder={() => UrlBuilder.recommended()}
   >
