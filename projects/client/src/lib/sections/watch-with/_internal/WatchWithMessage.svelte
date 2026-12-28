@@ -2,11 +2,15 @@
   import FriendsIcon from "$lib/components/icons/FriendsIcon.svelte";
   import type { WatchWithMessageProps } from "./WatchWithMessageProps.ts";
 
-  const { title, description, action }: WatchWithMessageProps = $props();
+  const { title, description, mark, action }: WatchWithMessageProps = $props();
 </script>
 
 <div class="trakt-watch-with-message" role="status">
-  <span class="message-mark"><FriendsIcon /></span>
+  {#if mark}
+    {@render mark()}
+  {:else}
+    <span class="message-mark"><FriendsIcon /></span>
+  {/if}
   <h2>{title}</h2>
   <p class="secondary">{description}</p>
   {@render action?.()}
@@ -19,6 +23,7 @@
     align-items: center;
     gap: var(--gap-s);
 
+    margin-block: auto;
     padding-block: var(--ni-48);
     text-align: center;
 

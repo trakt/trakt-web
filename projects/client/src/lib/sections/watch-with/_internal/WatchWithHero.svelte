@@ -34,9 +34,7 @@
   </div>
 </Link>
 
-<style lang="scss">
-  @use "$style/scss/mixins/index" as *;
-
+<style>
   .trakt-watch-with-hero {
     display: grid;
     grid-template-columns: var(--ni-132) minmax(0, 1fr);
@@ -84,18 +82,18 @@
       color: var(--color-text-emphasis);
     }
 
-    @include for-desktop {
+    @container watch-with (min-width: 36rem) {
       position: relative;
       isolation: isolate;
       overflow: hidden;
 
-      grid-template-columns: var(--ni-180) minmax(0, 1fr);
+      grid-template-columns: auto minmax(0, 1fr);
       align-items: end;
-      gap: var(--gap-l);
+      gap: var(--gap-m);
 
-      height: 100%;
+      height: var(--watch-with-hero-height);
       box-sizing: border-box;
-      padding: var(--ni-32);
+      padding: var(--ni-24);
 
       border-radius: var(--border-radius-xl);
       background-color: var(--shade-900);
@@ -112,6 +110,7 @@
           width: 100%;
           height: 100%;
           object-fit: cover;
+          object-position: center 25%;
         }
 
         &::after {
@@ -121,26 +120,40 @@
           background: linear-gradient(
             to top,
             color-mix(in srgb, var(--shade-940) 92%, transparent),
-            color-mix(in srgb, var(--shade-940) 60%, transparent) 35%,
-            transparent 75%
+            color-mix(in srgb, var(--shade-940) 65%, transparent) 45%,
+            transparent 90%
           );
         }
       }
 
+      .hero-poster {
+        height: min(
+          calc(var(--ni-132) * 1.5),
+          calc(var(--watch-with-hero-height) - 2 * var(--ni-24))
+        );
+      }
+
       .hero-text {
-        gap: var(--gap-s);
+        gap: var(--gap-xs);
+      }
+
+      .hero-reason {
+        font-size: var(--font-size-text);
       }
 
       .hero-title {
-        font-size: var(--ni-40);
+        font-size: var(--ni-32);
         line-height: 1.1;
       }
 
       .hero-text,
       .hero-title,
-      .hero-text .secondary,
-      .hero-text .hero-reason {
+      .hero-text .secondary {
         color: var(--shade-10);
+      }
+
+      .hero-text .hero-reason {
+        color: var(--purple-200);
       }
     }
   }

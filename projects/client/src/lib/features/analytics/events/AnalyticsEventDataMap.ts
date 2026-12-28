@@ -467,8 +467,12 @@ export type AnalyticsEventDataMap = {
     totalItems: number;
     successCount: number;
   };
-  [AnalyticsEvent.SocialView]: { view: 'friends' | 'titles' };
-  [AnalyticsEvent.WatchWithOpen]: { source: 'watchlist' | 'profile' };
+  [AnalyticsEvent.SocialView]: {
+    view: 'friends' | 'titles' | 'watch-with';
+  };
+  [AnalyticsEvent.WatchWithOpen]: {
+    source: 'social' | 'thread' | 'profile';
+  };
   [AnalyticsEvent.WatchWithFind]: { friends: string };
   [AnalyticsEvent.WatchWithResult]: { position: string };
 

@@ -5,6 +5,7 @@
   import { useUser } from "$lib/features/auth/stores/useUser.ts";
   import * as m from "$lib/features/i18n/messages.ts";
   import type { WatchTogetherTitle } from "$lib/requests/models/WatchTogetherTitle.ts";
+  import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia.ts";
   import { iffy } from "$lib/utils/function/iffy.ts";
   import { useFriends } from "../useFriends.ts";
   import { toReasonLine } from "./toReasonLine.ts";
@@ -17,14 +18,19 @@
   import WatchWithResultsSkeleton from "./WatchWithResultsSkeleton.svelte";
   import WatchWithRow from "./WatchWithRow.svelte";
 
-  const { friends, type, pickerHref }: WatchWithResultsProps = $props();
+  const { friends, type, pickerHref, onSettled }: WatchWithResultsProps = $props();
 
   const { user } = useUser();
+  const isSplit = useMedia(WellKnownMediaQuery.desktop);
   const results = iffy(() =>
     useWatchTogether({ friendIds: friends.map(({ id }) => id), type }),
   );
   const { state: friendsState } = useFriends();
   const { track } = useTrack(AnalyticsEvent.WatchWithResult);
+
+  $effect(() => {
+    if ($results && $results.status !== "loading") onSettled();
+  });
 
   const retry = () => {
     $friendsState?.retry();
@@ -77,15 +83,17 @@
     description={m.text_watch_with_empty()}
   >
     {#snippet action()}
-      <Button
-        href={pickerHref}
-        style="outline"
-        color="purple"
-        size="small"
-        label={m.button_text_watch_with_pick_friends()}
-      >
-        {m.button_text_watch_with_pick_friends()}
-      </Button>
+      {#if !$isSplit}
+        <Button
+          href={pickerHref}
+          style="outline"
+          color="purple"
+          size="small"
+          label={m.button_text_watch_with_pick_friends()}
+        >
+          {m.button_text_watch_with_pick_friends()}
+        </Button>
+      {/if}
     {/snippet}
   </WatchWithMessage>
 {:else if $results?.status === "ready" && top}
@@ -121,29 +129,24 @@
   <WatchWithResultsSkeleton />
 {/if}
 
-<style lang="scss">
-  @use "$style/scss/mixins/index" as *;
-
+<style>
   .trakt-watch-with-ranking {
     margin: 0;
     padding: 0;
     list-style: none;
 
     li {
+      min-width: 0;
       border-block-start: var(--border-thickness-xxs) solid var(--color-border);
     }
 
-    @include for-desktop {
+    @container watch-with (min-width: 44rem) {
       display: grid;
-      grid-auto-rows: 1fr;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--gap-m);
 
       li {
-        display: grid;
-        align-items: center;
-
-        &:first-child {
-          border-block-start: none;
-        }
+        border-block-start: none;
       }
     }
   }

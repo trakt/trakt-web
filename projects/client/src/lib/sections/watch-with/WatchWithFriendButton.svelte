@@ -1,13 +1,12 @@
 <script lang="ts">
-  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag.ts";
-  import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
   import WatchWithFriendLink from "./_internal/WatchWithFriendLink.svelte";
+  import { useWatchWith } from "./useWatchWith.ts";
 
   const { slug }: { slug: string } = $props();
+
+  const { isActive } = useWatchWith();
 </script>
 
-<RenderForFeature flag={FeatureFlag.WatchWith}>
-  {#snippet enabled()}
-    <WatchWithFriendLink {slug} />
-  {/snippet}
-</RenderForFeature>
+{#if $isActive}
+  <WatchWithFriendLink {slug} />
+{/if}

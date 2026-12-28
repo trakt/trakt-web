@@ -28,11 +28,7 @@
         <div class="skeleton-row">
           <span></span>
           <div class="skeleton-poster">
-            <Skeleton
-              width="100%"
-              height="100%"
-              radius="var(--border-radius-s)"
-            />
+            <Skeleton width="100%" height="100%" radius="0" />
           </div>
           <div class="skeleton-text">
             <Skeleton width="60%" height="var(--ni-16)" />
@@ -45,9 +41,7 @@
   </WatchWithBoard>
 </div>
 
-<style lang="scss">
-  @use "$style/scss/mixins/index" as *;
-
+<style>
   .trakt-watch-with-results-skeleton {
     .skeleton-hero {
       display: grid;
@@ -68,13 +62,16 @@
 
     .skeleton-poster {
       aspect-ratio: 2 / 3;
+      overflow: hidden;
+
+      border-radius: var(--border-radius-s);
     }
 
     .skeleton-cover {
       display: none;
     }
 
-    @include for-desktop {
+    @container watch-with (min-width: 36rem) {
       .skeleton-hero {
         display: block;
 
@@ -85,20 +82,39 @@
 
       .skeleton-cover {
         display: block;
-        height: 100%;
-      }
-
-      .skeleton-rows {
-        display: grid;
-        grid-auto-rows: 1fr;
+        height: var(--watch-with-hero-height);
       }
 
       .skeleton-row {
         grid-template-columns: var(--ni-24) var(--ni-72) minmax(0, 1fr);
         gap: var(--gap-m);
+      }
+    }
 
-        &:first-child {
-          border-block-start: none;
+    @container watch-with (min-width: 44rem) {
+      .skeleton-rows {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: var(--gap-m);
+      }
+
+      .skeleton-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--gap-xs);
+
+        padding-block: 0;
+        border-block-start: none;
+
+        > span {
+          display: none;
+        }
+
+        .skeleton-poster {
+          border-radius: var(--border-radius-m);
+        }
+
+        .skeleton-text {
+          min-height: calc(6 * var(--ni-16));
         }
       }
     }

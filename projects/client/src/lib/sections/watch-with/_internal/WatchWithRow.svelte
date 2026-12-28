@@ -34,6 +34,14 @@
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;
 
+  @mixin clamp-lines($count) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: $count;
+    line-clamp: $count;
+    overflow: hidden;
+  }
+
   .trakt-watch-with-row {
     display: grid;
     grid-template-columns: var(--ni-20) var(--ni-52) minmax(0, 1fr);
@@ -81,12 +89,46 @@
       color: var(--color-text-emphasis);
     }
 
-    @include for-desktop {
+    @container watch-with (min-width: 36rem) {
       grid-template-columns: var(--ni-24) var(--ni-72) minmax(0, 1fr);
       gap: var(--gap-m);
 
       .row-title {
         font-size: var(--ni-18);
+      }
+    }
+
+    @container watch-with (min-width: 44rem) {
+      grid-template-areas:
+        "poster poster"
+        "rank text";
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: start;
+      gap: var(--gap-xs);
+
+      padding-block: 0;
+
+      .row-rank {
+        grid-area: rank;
+      }
+
+      .row-poster {
+        grid-area: poster;
+        border-radius: var(--border-radius-m);
+      }
+
+      .row-text {
+        grid-area: text;
+        min-height: calc(6 * var(--ni-16));
+      }
+
+      .row-title {
+        @include clamp-lines(2);
+        font-size: var(--font-size-text);
+      }
+
+      .row-reason {
+        @include clamp-lines(3);
       }
     }
 

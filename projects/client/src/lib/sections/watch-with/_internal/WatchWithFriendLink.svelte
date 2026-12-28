@@ -22,7 +22,7 @@
 {#if friend}
   <ActionButton
     style="ghost"
-    href={UrlBuilder.watchWith({ with: [slug] })}
+    href={UrlBuilder.social.watchWith({ with: [slug] })}
     label={m.button_label_watch_with_friend({
       name: toDisplayableName(friend),
     })}
