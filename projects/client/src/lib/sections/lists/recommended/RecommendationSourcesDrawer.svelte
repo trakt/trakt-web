@@ -6,9 +6,12 @@
   import SparkleIcon from "$lib/components/icons/SparkleIcon.svelte";
   import TrackIcon from "$lib/components/icons/TrackIcon.svelte";
   import StemTag from "$lib/components/tags/StemTag.svelte";
+  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag";
   import * as m from "$lib/features/i18n/messages.ts";
   import UpsellCta from "$lib/features/upsell/UpsellCta.svelte";
   import RenderFor from "$lib/guards/RenderFor.svelte";
+  import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
+  import FollowPersonTag from "$lib/sections/follow-people/FollowPersonTag.svelte";
   import { createBulkIntlOverlay } from "$lib/features/intl-overlay/createBulkIntlOverlay.ts";
   import type { RecommendationPeopleReason } from "$lib/requests/models/RecommendationPeopleReason.ts";
   import type { RecommendationSource } from "$lib/requests/models/RecommendationSource.ts";
@@ -159,6 +162,14 @@
             <span class="bold">{reason.person.name}</span>
             <span class="secondary small">{toRoleLine(reason)}</span>
           </div>
+          <RenderForFeature flag={FeatureFlag.FollowCastCrew}>
+            {#snippet enabled()}
+              <FollowPersonTag
+                person={reason.person}
+                source="recommendation-reasons"
+              />
+            {/snippet}
+          </RenderForFeature>
         </div>
         {#if reason.titles.length > 0}
           <div class="recommendation-sources-items">
@@ -338,6 +349,7 @@
   .recommendation-sources-person-copy {
     display: flex;
     flex-direction: column;
+    flex: 1;
     gap: var(--gap-xxs);
     min-width: 0;
   }

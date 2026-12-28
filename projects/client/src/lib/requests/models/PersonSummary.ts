@@ -18,6 +18,7 @@ export const PersonSummarySchema = z.object({
   deathDate: z.date().nullish(),
   imdb: z.string().nullish(),
   socialMedia: personSocialMediaSchema.optional(),
+  isFollowable: z.boolean().nullish(),
 });
 
 export type PersonSummary = z.infer<typeof PersonSummarySchema>;

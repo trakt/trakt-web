@@ -19319,6 +19319,151 @@
     "text_watch_with_reason_new_all": {
       "default": "New to all of you",
       "description": "Why a title is suggested when nothing else applies, for a group."
+    },
+    "list_title_cast_crew": {
+      "default": "Cast & crew",
+      "description": "Title of the row and page that show the actors, directors, writers and creators the user follows. This should be as short as possible."
+    },
+    "list_title_cast_crew_to_follow": {
+      "default": "Cast & crew to follow",
+      "description": "Title of the Home row that suggests actors, directors, writers and creators to follow."
+    },
+    "list_title_cast_crew_suggested": {
+      "default": "Suggested for you",
+      "description": "Title of the row that suggests actors, directors, writers and creators to follow, based on what the user watched."
+    },
+    "list_title_cast_crew_popular": {
+      "default": "Popular cast & crew",
+      "description": "Title of the row with popular actors, directors, writers and creators, shown when the user watched too little for personal suggestions."
+    },
+    "text_cast_crew_popular_hint": {
+      "default": "Mark a few titles as watched and this list becomes yours.",
+      "description": "Subtitle of the Popular cast & crew row, explaining how the user gets personal suggestions."
+    },
+    "list_placeholder_cast_crew_following": {
+      "default": "Follow someone to see when their next titles come out.",
+      "description": "Shown in place of the list of followed people when the user follows nobody yet."
+    },
+    "list_placeholder_cast_crew_failed": {
+      "default": "We could not load your cast & crew.",
+      "description": "Shown when loading the followed people failed."
+    },
+    "list_placeholder_cast_crew_suggestions_failed": {
+      "default": "We could not load suggestions.",
+      "description": "Shown when loading people to follow failed."
+    },
+    "button_text_cast_crew_retry": {
+      "default": "Try again",
+      "description": "Text of the button that loads the list of people again after it failed."
+    },
+    "button_label_view_all_cast_crew": {
+      "default": "View your cast & crew",
+      "description": "Accessible label for the link that opens the page with the people the user follows."
+    },
+    "button_label_follow_person": {
+      "default": "Follow {name}",
+      "description": "Accessible label for the button that follows an actor, director, writer or creator.",
+      "variables": {
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "button_label_unfollow_person": {
+      "default": "Unfollow {name}",
+      "description": "Accessible label for the button that stops following an actor, director, writer or creator.",
+      "variables": {
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "button_label_hide_person": {
+      "default": "Not interested in {name}",
+      "description": "Accessible label for the button that removes a person from the suggestions.",
+      "variables": {
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "button_label_unhide_person": {
+      "default": "Undo hiding {name}",
+      "description": "Accessible label for the button that brings a hidden person back to the suggestions.",
+      "variables": {
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "text_person_hidden": {
+      "default": "Hidden",
+      "description": "Shown in place of the photo of a person the user hid from the suggestions. This should be as short as possible."
+    },
+    "text_person_not_interested": {
+      "default": "Not interested",
+      "description": "Line under the name of a person the user hid from the suggestions. This should be as short as possible."
+    },
+    "text_person_watched_titles_one": {
+      "default": "{count} title watched",
+      "description": "Line under a suggested person: the number of titles with this person that the user watched, for exactly one.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
+    "text_person_watched_titles_other": {
+      "default": "{count} titles watched",
+      "description": "Line under a suggested person: the number of titles with this person that the user watched, for more than one.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
+    "text_person_no_date_yet": {
+      "default": "No date yet",
+      "description": "Line under a followed person whose next title has no release date. This should be as short as possible."
+    },
+    "error_text_follow_person_limit": {
+      "default": "You follow 500 people, which is the most you can. Unfollow someone to add {name}.",
+      "description": "Message when the user tries to follow a person but already follows the most people allowed.",
+      "variables": {
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "button_text_follow_person_limit": {
+      "default": "See who you follow",
+      "description": "Text of the action in the message about the follow limit. It opens the page with the people the user follows."
+    },
+    "error_text_follow_person_failed": {
+      "default": "Couldn't update {name}. Try again.",
+      "description": "Message when following or unfollowing a person failed.",
+      "variables": {
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "error_text_hide_person_failed": {
+      "default": "Couldn't hide {name}. Try again.",
+      "description": "Message when removing a person from the suggestions failed.",
+      "variables": {
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "preview_feature_title_follow_cast_crew": {
+      "default": "Follow cast & crew",
+      "description": "Product feature name for the preview feature that lets VIPs follow actors, directors, writers and creators."
+    },
+    "preview_feature_description_follow_cast_crew": {
+      "default": "Follow actors, directors, writers and creators, and see when their next titles come out.",
+      "description": "Description of the Follow cast & crew preview feature."
     }
   }
 }

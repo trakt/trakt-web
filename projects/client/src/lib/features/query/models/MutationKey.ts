@@ -57,6 +57,8 @@ export type MutationKey =
   | 'user:block'
   | 'user:deny-follow-request'
   | 'user:follow'
+  | 'person:follow'
+  | 'person:hide'
   | 'user:reset-cover-image'
   | 'user:save-email-settings'
   | 'user:save-settings'

@@ -9,6 +9,7 @@
   import type { PersonSummary } from "$lib/requests/models/PersonSummary";
   import ExternalLinkAction from "$lib/sections/summary/components/_internal/ExternalLinkAction.svelte";
   import FilterButton from "$lib/sections/navbar/components/filter/FilterButton.svelte";
+  import FollowPersonTag from "$lib/sections/follow-people/FollowPersonTag.svelte";
   import PersonTitle from "../../_internal/PersonTitle.svelte";
   import Summary from "./../../_internal/Summary.svelte";
   import SummaryMarkdownOverview from "./../../summary/SummaryMarkdownOverview.svelte";
@@ -77,7 +78,17 @@
   {/snippet}
 
   {#snippet meta()}
-    <PersonTitle name={person.name} knownFor={person.knownFor} />
+    <PersonTitle name={person.name} knownFor={person.knownFor}>
+      {#snippet roleAction()}
+        {#if person.isFollowable}
+          <RenderForFeature flag={FeatureFlag.FollowCastCrew}>
+            {#snippet enabled()}
+              <FollowPersonTag {person} source="person" />
+            {/snippet}
+          </RenderForFeature>
+        {/if}
+      {/snippet}
+    </PersonTitle>
 
     <PersonDetails
       birthday={person.birthday}

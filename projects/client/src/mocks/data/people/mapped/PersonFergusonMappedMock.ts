@@ -28,4 +28,5 @@ export const PersonFergusonMappedMock: PersonSummary = {
     wikidata: null,
     wikipediaLanguage: null,
   },
+  isFollowable: undefined,
 };

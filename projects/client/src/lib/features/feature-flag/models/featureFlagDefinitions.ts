@@ -114,4 +114,15 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
     }),
     audience: 'vip',
   },
+  [FeatureFlag.FollowCastCrew]: {
+    icon: PeopleIcon,
+    title: () => m.preview_feature_title_follow_cast_crew(),
+    addedAt: new Date('2026-12-28'),
+    description: () => m.preview_feature_description_follow_cast_crew(),
+    featureLink: () => ({
+      href: UrlBuilder.lists.castAndCrew(),
+      label: () => m.button_label_view_all_cast_crew(),
+    }),
+    audience: 'vip',
+  },
 };

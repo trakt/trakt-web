@@ -471,4 +471,10 @@ export type AnalyticsEventDataMap = {
   [AnalyticsEvent.WatchWithOpen]: { source: 'watchlist' | 'profile' };
   [AnalyticsEvent.WatchWithFind]: { friends: string };
   [AnalyticsEvent.WatchWithResult]: { position: string };
+
+  [AnalyticsEvent.FollowPerson]: {
+    action: 'follow' | 'unfollow';
+    source: string;
+  };
+  [AnalyticsEvent.HidePerson]: { action: 'hide' | 'undo'; source: string };
 };

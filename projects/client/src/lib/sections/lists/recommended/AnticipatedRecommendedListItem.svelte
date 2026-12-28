@@ -3,26 +3,37 @@
   import DefaultMediaItem from "../components/DefaultMediaItem.svelte";
   import DefaultMediaPopupActions from "../components/DefaultMediaPopupActions.svelte";
   import type { MediaCardProps } from "../components/models/MediaCardProps";
-  import type { AnticipatedRecommendedEntry } from "./useAnticipatedRecommendedList";
+  import FollowedPeopleTitleItem from "./_internal/FollowedPeopleTitleItem.svelte";
+  import type { ComingSoonEntry } from "./_internal/putFollowedFirst";
 
   const {
     type,
     media,
     style,
     mode,
-  }: MediaCardProps<AnticipatedRecommendedEntry> = $props();
+  }: MediaCardProps<ComingSoonEntry> = $props();
 </script>
 
-<DefaultMediaItem
-  {type}
-  {media}
-  {style}
-  {mode}
-  source="recommended"
-  canDeemphasize
->
-  {#snippet popupActions()}
-    <DefaultMediaPopupActions {media} source="recommended" />
-    <HideRecommendationAction {media} />
-  {/snippet}
-</DefaultMediaItem>
+{#if media.followedPeople}
+  <FollowedPeopleTitleItem
+    {type}
+    {media}
+    {style}
+    {mode}
+    people={media.followedPeople}
+  />
+{:else}
+  <DefaultMediaItem
+    {type}
+    {media}
+    {style}
+    {mode}
+    source="recommended"
+    canDeemphasize
+  >
+    {#snippet popupActions()}
+      <DefaultMediaPopupActions {media} source="recommended" />
+      <HideRecommendationAction {media} />
+    {/snippet}
+  </DefaultMediaItem>
+{/if}
