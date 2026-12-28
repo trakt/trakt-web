@@ -14,6 +14,7 @@ function toPathname(filename: string): string {
   }
 }
 
+const NATIVE_FILENAME = '[native code]';
 const ANONYMOUS_FILENAMES = ['undefined', '<anonymous>'];
 
 function isAnonymousFrame({ filename }: StackFrame): boolean {
@@ -26,6 +27,10 @@ function isPageFirstLineFrame({ filename, lineno }: StackFrame): boolean {
   return !SCRIPT_FILE_PATTERN.test(toPathname(filename));
 }
 
+function isNativeFrame({ filename }: StackFrame): boolean {
+  return filename === NATIVE_FILENAME;
+}
+
 function isInjectedFrame(frame: StackFrame): boolean {
   return isAnonymousFrame(frame) || isPageFirstLineFrame(frame);
 }
@@ -36,7 +41,9 @@ export function isInjectedScriptEvent(event: SentryErrorEvent): boolean {
       ({ stacktrace }) => stacktrace?.frames ?? [],
     ) ?? [];
 
-  if (frames.length === 0) return false;
+  const scriptFrames = frames.filter((frame) => !isNativeFrame(frame));
 
-  return frames.every(isInjectedFrame);
+  if (scriptFrames.length === 0) return false;
+
+  return scriptFrames.every(isInjectedFrame);
 }

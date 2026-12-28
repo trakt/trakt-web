@@ -36,6 +36,38 @@ describe('util: isInjectedScriptEvent', () => {
     ).toBe(true);
   });
 
+  it('should flag an injected script that calls into browser code', () => {
+    expect(
+      isInjectedScriptEvent(
+        toEvent(
+          { filename: '[native code]' },
+          { filename: 'https://app.trakt.tv/home', lineno: 1 },
+          { filename: '[native code]' },
+        ),
+      ),
+    ).toBe(true);
+  });
+
+  it('should keep an error that only has browser code frames', () => {
+    expect(isInjectedScriptEvent(toEvent({ filename: '[native code]' }))).toBe(
+      false,
+    );
+  });
+
+  it('should keep an error from our bundle that calls into browser code', () => {
+    expect(
+      isInjectedScriptEvent(
+        toEvent(
+          { filename: '[native code]' },
+          {
+            filename: 'https://app.trakt.tv/_app/immutable/chunks/abc.js',
+            lineno: 1,
+          },
+        ),
+      ),
+    ).toBe(false);
+  });
+
   it('should keep an error that passes through our bundle', () => {
     expect(
       isInjectedScriptEvent(
