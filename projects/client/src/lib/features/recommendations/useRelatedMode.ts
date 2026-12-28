@@ -15,7 +15,7 @@ export function useRelatedMode() {
   const { track } = useTrack(AnalyticsEvent.RelatedMode);
 
   const isAvailable = user.pipe(
-    map(($user) => $user.isVip || $user.isDirector),
+    map(($user) => Boolean($user?.isVip || $user?.isDirector)),
     distinctUntilChanged(),
   );
 
