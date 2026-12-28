@@ -1,3 +1,4 @@
+import { useAuth } from '$lib/features/auth/stores/useAuth.ts';
 import { resetGlobalStore } from '$lib/components/toggles/useToggler.ts';
 import { clone } from '$lib/utils/object/clone.ts';
 import { deepAssign } from '$lib/utils/object/deepAssign.ts';
@@ -59,5 +60,19 @@ describe('store: useRelatedMode', () => {
     onModeChange('standard');
 
     expect(await waitForValue(isPersonalized, false)).toBe(false);
+  });
+
+  it('should personalize after a VIP signs in from an open page', async () => {
+    setAuthorization(false);
+    mockUser({ vip: true, director: false });
+
+    const { isPersonalized, isAuthorized } = await renderStore(() => ({
+      ...useRelatedMode(),
+      ...useAuth(),
+    }));
+    const personalized = waitForValue(isPersonalized, true, 1000);
+    isAuthorized.next(true);
+
+    expect(await personalized).toBe(true);
   });
 });
