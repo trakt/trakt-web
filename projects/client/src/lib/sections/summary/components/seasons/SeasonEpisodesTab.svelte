@@ -140,6 +140,7 @@
               episode: episode.number,
             })}
             style="minimal"
+            hasRateAction
             scrollAxis="block"
             source="seasons-drawer"
           />
