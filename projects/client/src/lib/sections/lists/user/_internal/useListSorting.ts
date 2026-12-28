@@ -33,6 +33,7 @@ type ListSorting = {
     sortHow: SortDirection;
   }>;
   options: Sorting[];
+  lockedOptions: Sorting[];
   urlBuilder: ListUrlBuilder;
 };
 
@@ -40,6 +41,7 @@ type UseListSortingProps =
   | {
       type: 'user-list';
       list: MediaListSummary | undefined;
+      hasVipSorts?: boolean;
     }
   | {
       type: 'watchlist';
@@ -49,6 +51,7 @@ type UseListSortingProps =
   | {
       type: 'favorites';
       slug: string;
+      hasVipSorts?: boolean;
     }
   | {
       type: 'progress';
@@ -74,15 +77,9 @@ function getDefaultDirection(props: UseListSortingProps): SortDirection {
   return props.list.sortHow;
 }
 
-function getSortOptions(props: UseListSortingProps) {
+function getBaseSortOptions(props: UseListSortingProps) {
   if (props.type === 'watchlist') {
-    if (!props.hasVipSorts) return WATCHLIST_SORT_OPTIONS;
-
-    return [
-      ...WATCHLIST_SORT_OPTIONS,
-      FOR_YOU_SORT_OPTION,
-      CLEANUP_SORT_OPTION,
-    ];
+    return WATCHLIST_SORT_OPTIONS;
   }
 
   if (props.type === 'favorites') {
@@ -92,11 +89,38 @@ function getSortOptions(props: UseListSortingProps) {
   return LIST_SORT_OPTIONS;
 }
 
+function getVipSortOptions(props: UseListSortingProps) {
+  if (props.type === 'progress') {
+    return [];
+  }
+
+  if (props.type === 'watchlist' && props.intent === 'default') {
+    return [FOR_YOU_SORT_OPTION, CLEANUP_SORT_OPTION];
+  }
+
+  return [FOR_YOU_SORT_OPTION];
+}
+
+function hasVipSorts(props: UseListSortingProps) {
+  return props.type !== 'progress' && Boolean(props.hasVipSorts);
+}
+
+function getLockedSortOptions(props: UseListSortingProps) {
+  return hasVipSorts(props) ? [] : getVipSortOptions(props);
+}
+
+function getSortOptions(props: UseListSortingProps) {
+  const vipOptions = hasVipSorts(props) ? getVipSortOptions(props) : [];
+
+  return [...getBaseSortOptions(props), ...vipOptions];
+}
+
 export function useListSorting(props: UseListSortingProps): ListSorting {
   const options = getSortOptions(props);
 
   return {
     options,
+    lockedOptions: getLockedSortOptions(props),
     current: useSortParams().pipe(
       map(($params) => {
         const defaultDirection = getDefaultDirection(props);

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { useUser } from "$lib/features/auth/stores/useUser.ts";
   import { useDiscover } from "$lib/features/filters/useDiscover";
   import Redirect from "$lib/components/router/Redirect.svelte";
   import RenderFor from "$lib/guards/RenderFor.svelte";
@@ -26,12 +27,17 @@
   );
 
   const { mode, current: currentDiscoverMode } = useDiscover();
+  const { user } = useUser();
 
   const listName = $derived($list?.name ?? "");
   const isMissing = $derived(!$isLoading && $list == null);
 
-  const { current, options, urlBuilder } = $derived(
-    useListSorting({ list: $list, type: "user-list" }),
+  const { current, options, lockedOptions, urlBuilder } = $derived(
+    useListSorting({
+      list: $list,
+      type: "user-list",
+      hasVipSorts: $user?.isVip,
+    }),
   );
 </script>
 
@@ -69,6 +75,7 @@
     {#snippet headerActions()}
       <ListSortActions
         {options}
+        {lockedOptions}
         {urlBuilder}
         current={$current}
         disabled={$isLoading}

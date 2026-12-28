@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { useUser } from "$lib/features/auth/stores/useUser.ts";
   import { useDiscover } from "$lib/features/filters/useDiscover";
   import TraktPage from "$lib/sections/layout/TraktPage.svelte";
   import TraktPageCoverSetter from "$lib/sections/layout/TraktPageCoverSetter.svelte";
@@ -15,6 +16,7 @@
   const { params }: PageProps = $props();
 
   const { mode, current: currentDiscoverMode } = useDiscover();
+  const { user } = useUser();
 
   const { list, isLoading } = $derived(
     useListSummary({
@@ -24,8 +26,12 @@
 
   const listName = $derived($list?.name ?? "");
 
-  const { current, options, urlBuilder } = $derived(
-    useListSorting({ list: $list, type: "user-list" }),
+  const { current, options, lockedOptions, urlBuilder } = $derived(
+    useListSorting({
+      list: $list,
+      type: "user-list",
+      hasVipSorts: $user?.isVip,
+    }),
   );
 </script>
 
@@ -64,6 +70,7 @@
     {#snippet headerActions()}
       <ListSortActions
         {options}
+        {lockedOptions}
         {urlBuilder}
         current={$current}
         disabled={$isLoading}

@@ -16,12 +16,14 @@
 
   const {
     options,
+    lockedOptions,
     current,
     urlBuilder,
     disabled,
     directionFor,
   }: {
     options: Sorting<T>[];
+    lockedOptions?: Sorting<T>[];
     current: { sortHow: SortDirection; sorting: Sorting<T> };
     urlBuilder: ListUrlBuilder<T>;
     disabled?: boolean;
@@ -43,6 +45,7 @@
 {#if $isOpen}
   <SortOptionsDrawer
     {options}
+    {lockedOptions}
     {current}
     {urlBuilder}
     {directionFor}

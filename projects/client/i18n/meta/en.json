@@ -5729,11 +5729,11 @@
     },
     "button_text_sort_for_you": {
       "default": "For you",
-      "description": "Text for the button that allows VIP users to sort their watchlist by how well each title matches their taste."
+      "description": "Text for the button that allows VIP users to sort a list by how well each title matches their taste."
     },
     "button_label_sort_for_you": {
       "default": "Sort by for you",
-      "description": "Aria-label for the button that allows VIP users to sort their watchlist by how well each title matches their taste."
+      "description": "Aria-label for the button that allows VIP users to sort a list by how well each title matches their taste."
     },
     "button_description_sort_for_you": {
       "default": "Best match for your taste first",
