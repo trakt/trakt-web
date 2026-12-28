@@ -1,3 +1,4 @@
+import { captureToasts } from '$test/beds/action-toast/captureToasts.ts';
 import { InvalidateAction } from '$lib/requests/models/InvalidateAction.ts';
 import { MovieActivityHistoryResponseMock } from '$mocks/data/users/response/MovieActivityHistoryResponseMock.ts';
 import { server } from '$mocks/server.ts';
@@ -44,8 +45,32 @@ describe('useRemoveFromHistory', () => {
         useRemoveFromHistory(props),
       );
 
-      removeFromHistory();
+      const removing = removeFromHistory();
       expect(await firstValueFrom(isRemoving)).toBe(true);
+      await removing;
+    });
+
+    it('should show an error when the connection drops', async () => {
+      removeWatchedSpy.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+      const { removeFromHistory } = await renderStore(() =>
+        useRemoveFromHistory(props),
+      );
+
+      const toasts = await captureToasts(() => removeFromHistory());
+
+      expect(toasts).toMatchObject([{ variant: 'error' }]);
+    });
+
+    it('should show an error and keep the rating when removing is refused', async () => {
+      removeWatchedSpy.mockResolvedValueOnce(false);
+      const { removeFromHistory } = await renderStore(() =>
+        useRemoveFromHistory(props),
+      );
+
+      const toasts = await captureToasts(() => removeFromHistory());
+
+      expect(toasts).toMatchObject([{ variant: 'error' }]);
+      expect(removeRatingSpy).not.toHaveBeenCalled();
     });
 
     it('should call invalidate after removing', async () => {

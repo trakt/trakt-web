@@ -22,6 +22,11 @@ export type UseRemoveFromHistoryProps =
       show: { id: number };
     };
 
+type RemovalResult = {
+  isRemoved: boolean;
+  orphanedRating: OrphanedRating;
+};
+
 export function useRemoveFromHistory(props: UseRemoveFromHistoryProps) {
   const { id, type } = props;
   // Trakt id of the media itself; `id` above is the history entry (play) id.
@@ -64,10 +69,11 @@ export function useRemoveFromHistory(props: UseRemoveFromHistoryProps) {
   const removal = useMutation(
     defineMutation({
       key: 'history:remove',
-      request: async (): Promise<OrphanedRating> => {
+      request: async (): Promise<RemovalResult> => {
         const orphanedRating = await getOrphanedRating();
 
-        await removeWatchedRequest({ body: { ids: [id] } });
+        const isRemoved = await removeWatchedRequest({ body: { ids: [id] } });
+        if (!isRemoved) return { isRemoved, orphanedRating: undefined };
 
         if (orphanedRating != null) {
           await removeRatingRequest({
@@ -75,9 +81,10 @@ export function useRemoveFromHistory(props: UseRemoveFromHistoryProps) {
           });
         }
 
-        return orphanedRating;
+        return { isRemoved, orphanedRating };
       },
-      invalidations: ({ data }) => historyInvalidations(data),
+      invalidations: ({ data }) => historyInvalidations(data.orphanedRating),
+      hasFailed: ({ isRemoved }) => !isRemoved,
     }),
   );
 

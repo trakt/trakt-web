@@ -12,6 +12,7 @@
   import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag";
   import { useFeatureFlag } from "$lib/features/feature-flag/useFeatureFlag";
   import * as m from "$lib/features/i18n/messages.ts";
+  import { handledFailures } from "$lib/features/query/handledFailures.ts";
   import type { MarkAsWatchedAt } from "$lib/models/MarkAsWatchedAt";
   import { writable } from "$lib/utils/store/WritableSubject.ts";
   import { combineLatest, firstValueFrom, map } from "rxjs";
@@ -112,7 +113,14 @@
       target,
       onConfirm: async () => {
         confirmedAction.set(watchedAt);
-        await markAsWatched(watchedAt);
+
+        try {
+          await markAsWatched(watchedAt);
+        } catch (error) {
+          confirmedAction.set(null);
+          if (handledFailures.has(error)) return;
+          throw error;
+        }
 
         if (!wasWatched) {
           onWatched?.();

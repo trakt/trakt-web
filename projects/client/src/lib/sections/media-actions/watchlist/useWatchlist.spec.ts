@@ -268,4 +268,19 @@ describe('useWatchlist', () => {
       expect(notify).not.toHaveBeenCalled();
     });
   });
+
+  it('should NOT claim a title was added when the server refuses', async () => {
+    server.use(
+      http.post(
+        'http://localhost/sync/watchlist',
+        () => new HttpResponse(null, { status: 500 }),
+      ),
+    );
+    const { addToWatchlist } = await renderStore(() =>
+      useWatchlist({ type: 'movie', media: { id: 1 } }),
+    );
+
+    await expect(addToWatchlist()).rejects.toThrow('refused');
+    expect(notify).not.toHaveBeenCalled();
+  });
 });
