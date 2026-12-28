@@ -1,4 +1,6 @@
 import { resetGlobalStore } from '$lib/components/toggles/useToggler.ts';
+import { FEATURE_FLAG_LOCAL_STORAGE_KEY } from '$lib/features/feature-flag/FeatureFlagLocalStorageKey.ts';
+import { FeatureFlag } from '$lib/features/feature-flag/models/FeatureFlag.ts';
 import { clone } from '$lib/utils/object/clone.ts';
 import { deepAssign } from '$lib/utils/object/deepAssign.ts';
 import { ExtendedUsersResponseMock } from '$mocks/data/users/response/ExtendedUserSettingsResponseMock.ts';
@@ -19,6 +21,13 @@ function mockUser({ vip, director }: { vip: boolean; director: boolean }) {
   );
 }
 
+function turnOnFollowPreview() {
+  localStorage.setItem(
+    FEATURE_FLAG_LOCAL_STORAGE_KEY,
+    JSON.stringify({ [FeatureFlag.FollowCastCrew]: true }),
+  );
+}
+
 describe('store: useRecommendedMode', () => {
   beforeEach(() => {
     localStorage.clear();
@@ -26,12 +35,33 @@ describe('store: useRecommendedMode', () => {
     setAuthorization(true);
   });
 
-  it('should not anticipate for VIPs while the flag is director only', async () => {
+  it('should not be available to VIPs without the cast & crew preview', async () => {
     mockUser({ vip: true, director: false });
 
-    const { isAnticipated } = await renderStore(() => useRecommendedMode());
+    const { isAvailable } = await renderStore(() => useRecommendedMode());
 
-    expect(await waitForValue(isAnticipated, false)).toBe(false);
+    expect(await waitForValue(isAvailable, false)).toBe(false);
+  });
+
+  it('should anticipate for VIPs with the cast & crew preview', async () => {
+    turnOnFollowPreview();
+    mockUser({ vip: true, director: false });
+
+    const { isAnticipated, onModeChange } = await renderStore(() =>
+      useRecommendedMode(),
+    );
+    onModeChange('coming-soon');
+
+    expect(await waitForValue(isAnticipated, true)).toBe(true);
+  });
+
+  it('should not be available to free users with the cast & crew preview', async () => {
+    turnOnFollowPreview();
+    mockUser({ vip: false, director: false });
+
+    const { isAvailable } = await renderStore(() => useRecommendedMode());
+
+    expect(await waitForValue(isAvailable, false)).toBe(false);
   });
 
   it('should not anticipate for free users', async () => {

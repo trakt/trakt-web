@@ -1,11 +1,10 @@
 <script lang="ts">
   import HourglassIcon from "$lib/components/icons/HourglassIcon.svelte";
   import PlayIcon from "$lib/components/icons/PlayIcon.svelte";
-  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag";
-  import ModeToggles from "./_internal/ModeToggles.svelte";
+  import Toggler from "$lib/components/toggles/Toggler.svelte";
   import { useRecommendedMode } from "./useRecommendedMode";
 
-  const { current, options, onModeChange } = useRecommendedMode();
+  const { current, options, isAvailable, onModeChange } = useRecommendedMode();
 
   const togglerOptions = options.map((option) => ({
     ...option,
@@ -21,9 +20,10 @@
   <HourglassIcon />
 {/snippet}
 
-<ModeToggles
-  flag={FeatureFlag.AnticipatedRecommendations}
-  value={$current.value}
-  options={togglerOptions}
-  onChange={onModeChange}
-/>
+{#if $isAvailable}
+  <Toggler
+    value={$current.value}
+    options={togglerOptions}
+    onChange={onModeChange}
+  />
+{/if}
