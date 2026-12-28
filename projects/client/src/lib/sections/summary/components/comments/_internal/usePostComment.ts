@@ -13,7 +13,7 @@ import { resolve } from '$lib/utils/store/resolve.ts';
 import { isHttpError } from '@sveltejs/kit';
 import { BehaviorSubject } from 'rxjs';
 import type { CommentsProps } from '../CommentsProps.ts';
-import { hasFriendTag } from './hasFriendTag.ts';
+import { hasUserTag } from './hasUserTag.ts';
 import { mapToCommentError } from './mapToCommentError.ts';
 
 type ReplyProps = {
@@ -141,7 +141,7 @@ export function usePostComment() {
       track({
         action: props.commentType,
         type: toContentType(props),
-        mentions: hasFriendTag(props.comment) ? 'friend' : 'none',
+        mentions: hasUserTag(props.comment) ? 'user' : 'none',
       });
 
       return await comment.mutate(props);

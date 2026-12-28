@@ -1,13 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { hasFriendTag } from './hasFriendTag.ts';
-import { toFriendMentions } from './toFriendMentions.ts';
+import { hasUserTag } from './hasUserTag.ts';
+import { toUserMentions } from './toUserMentions.ts';
 import { UserFollowingMappedMock } from '$mocks/data/users/mapped/UserFollowingMappedMock.ts';
 
-describe('util: hasFriendTag', () => {
+describe('util: hasUserTag', () => {
   it('should find a friend picked from the suggestions', () => {
-    const [friend] = toFriendMentions(UserFollowingMappedMock);
+    const [friend] = toUserMentions({
+      users: UserFollowingMappedMock,
+      group: 'friends',
+    });
 
-    expect(hasFriendTag(`hi [${friend?.name}](${friend?.href}) there`)).toBe(
+    expect(hasUserTag(`hi [${friend?.name}](${friend?.href}) there`)).toBe(
       true,
     );
   });
@@ -20,6 +23,6 @@ describe('util: hasFriendTag', () => {
       '[Steve Carell](https://app.trakt.tv/people/steve-carell)',
     ],
   ])('should ignore %s', (_name, comment) => {
-    expect(hasFriendTag(comment)).toBe(false);
+    expect(hasUserTag(comment)).toBe(false);
   });
 });

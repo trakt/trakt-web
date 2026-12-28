@@ -5,11 +5,12 @@
   import type { RichTextMention } from "$lib/components/rich-text/RichTextMention.ts";
   import GifButton from "$lib/features/gif-picker/GifButton.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
+  import type { MediaComment } from "$lib/requests/models/MediaComment.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
   import { klipyCustomerId } from "$lib/features/gif-picker/klipyCustomerId.ts";
   import { useMotionDuration } from "$lib/stores/css/useMotionDuration.ts";
   import { toTranslatedErrorComment } from "$lib/utils/formatting/string/toTranslatedErrorComment";
-  import { onMount } from "svelte";
+  import { onMount, untrack } from "svelte";
   import { slide } from "svelte/transition";
   import type { ActiveComment } from "../models/ActiveComment";
   import type { CommentDraftGif } from "../models/CommentDraftGif.ts";
@@ -19,6 +20,7 @@
     useMediaMentions,
     type MediaMentionSource,
   } from "../useMediaMentions.ts";
+  import { useThreadMembers } from "../useThreadMembers.ts";
   import MentionImage from "../MentionImage.svelte";
   import ComposerGif from "./ComposerGif.svelte";
   import SpoilerSwitch from "./SpoilerSwitch.svelte";
@@ -32,6 +34,7 @@
     registerDraft: (hasDraft: () => boolean) => () => void;
     gifSuggestedQuery?: string;
     mentionSource: MediaMentionSource;
+    thread: MediaComment;
   } & UseAddCommentProps;
 
   const {
@@ -42,6 +45,7 @@
     registerDraft,
     gifSuggestedQuery,
     mentionSource,
+    thread,
     ...props
   }: CommentInputProps = $props();
 
@@ -54,7 +58,10 @@
   const duration = useMotionDuration();
 
   const { postComment, isCommenting, error } = usePostComment();
-  const { mentions } = useMediaMentions(fromRune(() => mentionSource));
+  const { mentions } = useMediaMentions(
+    fromRune(() => mentionSource),
+    useThreadMembers(untrack(() => thread)),
+  );
 
   const hasSomethingToSay = $derived(comment.trim().length > 0 || gif != null);
 

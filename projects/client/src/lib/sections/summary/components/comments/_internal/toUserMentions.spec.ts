@@ -1,10 +1,12 @@
 import { UserProfileHarryMappedMock } from '$mocks/data/users/mapped/UserProfileHarryMappedMock.ts';
 import { describe, expect, it } from 'vitest';
-import { toFriendMentions } from './toFriendMentions.ts';
+import { toUserMentions } from './toUserMentions.ts';
 
-describe('util: toFriendMentions', () => {
-  it('should tag a friend by username and link to their profile', () => {
-    expect(toFriendMentions([UserProfileHarryMappedMock])).toEqual([
+describe('util: toUserMentions', () => {
+  it('should tag a user by username and link to their profile', () => {
+    expect(
+      toUserMentions({ users: [UserProfileHarryMappedMock], group: 'friends' }),
+    ).toEqual([
       {
         name: '@harrier_dubois',
         href: 'https://app.trakt.tv/profile/harry_du_bois',
@@ -19,9 +21,10 @@ describe('util: toFriendMentions', () => {
   it.each(['harry du bois', 'härry', 'harry.'])(
     'should tag by slug when the username is "%s"',
     (username) => {
-      const [first] = toFriendMentions([
-        { ...UserProfileHarryMappedMock, username },
-      ]);
+      const [first] = toUserMentions({
+        users: [{ ...UserProfileHarryMappedMock, username }],
+        group: 'friends',
+      });
 
       expect(first?.name).toBe('@harry_du_bois');
     },
@@ -29,10 +32,13 @@ describe('util: toFriendMentions', () => {
 
   it('should leave out deleted accounts and accounts without a slug', () => {
     expect(
-      toFriendMentions([
-        { ...UserProfileHarryMappedMock, isDeleted: true },
-        { ...UserProfileHarryMappedMock, slug: null },
-      ]),
+      toUserMentions({
+        users: [
+          { ...UserProfileHarryMappedMock, isDeleted: true },
+          { ...UserProfileHarryMappedMock, slug: null },
+        ],
+        group: 'friends',
+      }),
     ).toEqual([]);
   });
 });

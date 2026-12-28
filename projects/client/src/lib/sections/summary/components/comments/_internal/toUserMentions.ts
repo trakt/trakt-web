@@ -5,10 +5,16 @@ import { UrlBuilder } from '$lib/utils/url/UrlBuilder.ts';
 
 const TAGGABLE_NAME = /^\w(?:[\w.-]*\w)?$/;
 
-export function toFriendMentions(
-  friends: ReadonlyArray<UserProfile>,
-): ReadonlyArray<RichTextMention> {
-  return friends.flatMap(({ username, slug, name, avatar, isDeleted }) => {
+type ToUserMentionsProps = {
+  users: ReadonlyArray<UserProfile>;
+  group: string;
+};
+
+export function toUserMentions({
+  users,
+  group,
+}: ToUserMentionsProps): ReadonlyArray<RichTextMention> {
+  return users.flatMap(({ username, slug, name, avatar, isDeleted }) => {
     if (!slug || isDeleted) return [];
 
     const tag = `@${TAGGABLE_NAME.test(username) ? username : slug}`;
@@ -20,7 +26,7 @@ export function toFriendMentions(
         detail: name.full || undefined,
         imageUrl: avatar.url,
         searchText: `${tag} ${username} ${name.full}`,
-        group: 'friends',
+        group,
       },
     ];
   });
