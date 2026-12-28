@@ -48,7 +48,7 @@ vi.mock('$lib/features/auth/stores/useAuth', () => ({
   useAuth: () => ({ isAuthorized: authStore }),
 }));
 vi.mock('$lib/sections/settings/_internal/useSettings', () => ({
-  useSettings: () => ({ locale: { set: setLocaleSetting } }),
+  useSettings: () => ({ locale: { backfill: setLocaleSetting } }),
 }));
 vi.mock('./useLocale', () => ({ useLocale: () => localeStore }));
 

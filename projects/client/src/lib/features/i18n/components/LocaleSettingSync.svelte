@@ -50,7 +50,7 @@
         });
         return;
       case "backfill":
-        void localeSetting.set(action.value);
+        void localeSetting.backfill(action.value);
         return;
     }
   });

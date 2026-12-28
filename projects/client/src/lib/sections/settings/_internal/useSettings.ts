@@ -2,12 +2,15 @@ import { AnalyticsEvent } from '$lib/features/analytics/events/AnalyticsEvent.ts
 import { useTrack } from '$lib/features/analytics/useTrack.ts';
 import { useUser } from '$lib/features/auth/stores/useUser.ts';
 import { GENRES } from '$lib/features/filters/_internal/genres.ts';
+import * as m from '$lib/features/i18n/messages.ts';
 import { Theme } from '$lib/features/theme/models/Theme.ts';
+import type { MutationFailureMode } from '$lib/features/query/models/MutationFailureMode.ts';
 import { defineMutation } from '$lib/features/query/defineMutation.ts';
 import { useMutation } from '$lib/features/query/useMutation.ts';
 import { InvalidateAction } from '$lib/requests/models/InvalidateAction.ts';
 import { changeEmailRequest } from '$lib/requests/queries/users/changeEmailRequest.ts';
 import { saveSettingsRequest } from '$lib/requests/queries/users/saveSettingsRequest.ts';
+import { anyTrue } from '$lib/utils/store/anyTrue.ts';
 import type { Genre, SettingsRequest } from '@trakt/api';
 import { map } from 'rxjs';
 
@@ -48,30 +51,37 @@ export function useSettings() {
   const { user } = useUser();
   const { track } = useTrack(AnalyticsEvent.Settings);
 
-  const settingsChange = useMutation(
-    defineMutation({
-      key: 'user:save-settings',
-      request: ({ request }: HandleSettingsProps) => request(),
-      invalidations: ({ data }) =>
-        data ? [InvalidateAction.User.Settings] : [],
-    }),
-  );
+  const useSettingsMutation = (onFailure: MutationFailureMode) =>
+    useMutation(
+      defineMutation({
+        key: 'user:save-settings',
+        request: ({ request }: HandleSettingsProps) => request(),
+        invalidations: ({ data }) =>
+          data ? [InvalidateAction.User.Settings] : [],
+        onFailure,
+        failureMessage: () => m.error_text_failed_update(),
+      }),
+    );
 
-  const handleSettingsChange = async (
-    props: HandleSettingsProps,
-  ): Promise<boolean> => {
-    const success = await settingsChange.mutate(props);
+  const formChange = useSettingsMutation('inline');
+  const toggleChange = useSettingsMutation('toast');
+  const backgroundChange = useSettingsMutation('silent');
 
-    if (!success) {
-      return false;
-    }
+  const toSave =
+    ({ mutate }: Pick<typeof formChange, 'mutate'>) =>
+    async (props: HandleSettingsProps): Promise<boolean> => {
+      const hasSaved = await mutate(props);
+      if (hasSaved) track({ settings: props.action });
 
-    track({ settings: props.action });
-    return true;
-  };
+      return hasSaved;
+    };
+
+  const saveForm = toSave(formChange);
+  const saveToggle = toSave(toggleChange);
+  const saveInBackground = toSave(backgroundChange);
 
   const setGenres = ({ loved, disliked, action }: SetGenresProps) =>
-    handleSettingsChange({
+    saveForm({
       request: () =>
         saveSettingsRequest({
           body: {
@@ -90,31 +100,27 @@ export function useSettings() {
       },
     };
 
-    await handleSettingsChange({
+    await saveToggle({
       request: () => saveSettingsRequest({ body: payload }),
       action: 'theme',
     });
   };
 
-  const setLocale = async (locale: string) => {
-    const payload = {
-      browsing: {
-        locale,
-      },
-    };
-
-    await handleSettingsChange({
-      request: () => saveSettingsRequest({ body: payload }),
-      action: 'locale',
-    });
-  };
+  const toLocaleChange = (locale: string) => ({
+    request: () => saveSettingsRequest({ body: { browsing: { locale } } }),
+    action: 'locale',
+  });
 
   return {
-    isSavingSettings: settingsChange.isPending,
+    isSavingSettings: anyTrue([
+      formChange.isPending,
+      toggleChange.isPending,
+      backgroundChange.isPending,
+    ]),
     spoilers: user.pipe(
       map(($user) => ({
         isHidden: Boolean($user.preferences.isSpoilerHidden),
-        set: async (isEnabled: boolean) => {
+        set: (isEnabled: boolean) => {
           const spoilerStatus = isEnabled
             ? ('hide' as const)
             : ('show' as const);
@@ -129,7 +135,7 @@ export function useSettings() {
             },
           };
 
-          await handleSettingsChange({
+          return saveToggle({
             request: () => saveSettingsRequest({ body: payload }),
             action: 'spoilers',
           });
@@ -142,7 +148,7 @@ export function useSettings() {
         set: (email: string) => {
           if (!$user.email) return Promise.resolve(false);
 
-          return handleSettingsChange({
+          return saveForm({
             request: () => changeEmailRequest({ email }),
             action: 'email',
           });
@@ -157,12 +163,18 @@ export function useSettings() {
         about: $user.about ?? '',
         birthday: $user.birthday,
         username: $user.username,
+        setPrivate: (isPrivate: boolean) =>
+          saveToggle({
+            request: () =>
+              saveSettingsRequest({ body: { user: { private: isPrivate } } }),
+            action: 'profile',
+          }),
         set: (settings: UserSettingsRequest) => {
           const payload: SettingsRequest = {
             user: { ...settings },
           };
 
-          return handleSettingsChange({
+          return saveForm({
             request: () => saveSettingsRequest({ body: payload }),
             action: 'profile',
           });
@@ -181,14 +193,14 @@ export function useSettings() {
       map(($user) => ({
         hasWatchAgain: $user.preferences.hasWatchAgain,
 
-        set: async (hasWatchAgain: boolean) => {
+        set: (hasWatchAgain: boolean) => {
           const payload = {
             browsing: {
               watch_only_once: !hasWatchAgain,
             },
           };
 
-          await handleSettingsChange({
+          return saveToggle({
             request: () => saveSettingsRequest({ body: payload }),
             action: 'watch_only_once',
           });
@@ -199,20 +211,23 @@ export function useSettings() {
       map(($user) => ({
         showRatingPrompt: $user.preferences.showRatingPrompt,
 
-        set: async (showRatingPrompt: boolean) => {
+        set: (showRatingPrompt: boolean) => {
           const payload = {
             browsing: {
               show_rating_prompt: showRatingPrompt,
             },
           };
 
-          await handleSettingsChange({
+          return saveToggle({
             request: () => saveSettingsRequest({ body: payload }),
             action: 'show_rating_prompt',
           });
         },
       })),
     ),
-    locale: { set: setLocale },
+    locale: {
+      set: (locale: string) => saveToggle(toLocaleChange(locale)),
+      backfill: (locale: string) => saveInBackground(toLocaleChange(locale)),
+    },
   };
 }

@@ -3,8 +3,8 @@
   import EmailIcon from "$lib/components/icons/EmailIcon.svelte";
   import LockIcon from "$lib/components/icons/LockIcon.svelte";
   import SparkleIcon from "$lib/components/icons/SparkleIcon.svelte";
-  import Switch from "$lib/components/toggles/Switch.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
+  import SettingSwitch from "./SettingSwitch.svelte";
   import SettingsGroupCard from "./SettingsGroupCard.svelte";
   import SettingsGroupRow from "./SettingsGroupRow.svelte";
   import SettingsGroupRowSkeleton from "./SettingsGroupRowSkeleton.svelte";
@@ -66,10 +66,10 @@
         variant="custom"
       >
         {#snippet icon()}<row.icon />{/snippet}
-        <Switch
+        <SettingSwitch
           label={row.label}
           checked={row.isEnabled}
-          onclick={() => set(row.category, !row.isEnabled)}
+          onToggle={(isEnabled) => set(row.category, isEnabled)}
           disabled={$isSaving}
         />
       </SettingsGroupRow>

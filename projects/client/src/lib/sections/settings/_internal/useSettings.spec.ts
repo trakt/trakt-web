@@ -1,3 +1,4 @@
+import { captureToasts } from '$test/beds/action-toast/captureToasts.ts';
 import { Theme } from '$lib/features/theme/models/Theme.ts';
 import { InvalidateAction } from '$lib/requests/models/InvalidateAction.ts';
 import { ExtendedUsersResponseMock } from '$mocks/data/users/response/ExtendedUserSettingsResponseMock.ts';
@@ -141,5 +142,30 @@ describe('store: useSettings', () => {
     ).catch(() => []);
 
     expect(invalidations).not.toContain(InvalidateAction.User.Settings);
+  });
+
+  describe('when the connection drops', () => {
+    beforeEach(() => {
+      server.use(http.put(SETTINGS_URL, () => HttpResponse.error()));
+    });
+
+    it('should show an error when a switch fails to save', async () => {
+      const { spoilers } = await renderStore(() => useSettings());
+      const { set } = await runQuery({ factory: () => spoilers });
+
+      const toasts = await captureToasts(() =>
+        expect(set(true)).resolves.toBe(false),
+      );
+
+      expect(toasts).toMatchObject([{ variant: 'error' }]);
+    });
+
+    it('should stay silent when the locale backfill fails', async () => {
+      const { locale } = await renderStore(() => useSettings());
+
+      const toasts = await captureToasts(() => locale.backfill('nl-NL'));
+
+      expect(toasts).toEqual([]);
+    });
   });
 });

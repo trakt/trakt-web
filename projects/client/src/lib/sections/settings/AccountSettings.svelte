@@ -7,7 +7,6 @@
   import LockIcon from "$lib/components/icons/LockIcon.svelte";
   import ProfileIcon from "$lib/components/icons/ProfileIcon.svelte";
   import StarIcon from "$lib/components/icons/StarIcon.svelte";
-  import Switch from "$lib/components/toggles/Switch.svelte";
   import { getLocale } from "$lib/features/i18n";
   import * as m from "$lib/features/i18n/messages.ts";
   import { formatLocalDate } from "$lib/utils/date/formatLocalDate.ts";
@@ -15,6 +14,8 @@
   import EmailSettings from "./_internal/EmailSettings.svelte";
   import PasskeyRow from "./_internal/PasskeyRow.svelte";
   import SettingInputDrawer from "./_internal/SettingInputDrawer.svelte";
+  import { toSaveResult } from "./_internal/toSaveResult.ts";
+  import SettingSwitch from "./_internal/SettingSwitch.svelte";
   import SettingsGroupCard from "./_internal/SettingsGroupCard.svelte";
   import SettingsGroupRow from "./_internal/SettingsGroupRow.svelte";
   import { useSettings } from "./_internal/useSettings.ts";
@@ -24,9 +25,6 @@
 
   const { profile, email, isSavingSettings } = useSettings();
 
-  const toSaveResult = (didSave: boolean, error: string) =>
-    didSave ? undefined : { error };
-
   const promptMap = $derived({
     name: {
       type: "input" as const,
@@ -35,10 +33,10 @@
       name: m.text_display_name(),
       isRequired: true,
       onSave: async (value: string) =>
-        toSaveResult(
-          await $profile.set({ name: value }),
-          m.error_text_failed_update(),
-        ),
+        toSaveResult({
+          save: () => $profile.set({ name: value }),
+          refusedMessage: m.error_text_failed_update(),
+        }),
     },
     username: {
       type: "input" as const,
@@ -47,10 +45,10 @@
       name: m.text_username(),
       isRequired: true,
       onSave: async (value: string) =>
-        toSaveResult(
-          await $profile.set({ username: value }),
-          m.error_text_username(),
-        ),
+        toSaveResult({
+          save: () => $profile.set({ username: value }),
+          refusedMessage: m.error_text_username(),
+        }),
     },
     email: {
       type: "input" as const,
@@ -59,7 +57,10 @@
       name: m.text_display_email(),
       isRequired: true,
       onSave: async (value: string) =>
-        toSaveResult(await $email.set(value), m.error_text_email()),
+        toSaveResult({
+          save: () => $email.set(value),
+          refusedMessage: m.error_text_email(),
+        }),
     },
     location: {
       type: "input" as const,
@@ -68,10 +69,10 @@
       name: m.text_location(),
       isRequired: true,
       onSave: async (value: string) =>
-        toSaveResult(
-          await $profile.set({ location: value }),
-          m.error_text_failed_update(),
-        ),
+        toSaveResult({
+          save: () => $profile.set({ location: value }),
+          refusedMessage: m.error_text_failed_update(),
+        }),
     },
     about: {
       type: "textarea" as const,
@@ -80,10 +81,10 @@
       name: m.text_about(),
       isRequired: false,
       onSave: async (value: string) =>
-        toSaveResult(
-          await $profile.set({ about: value }),
-          m.error_text_failed_update(),
-        ),
+        toSaveResult({
+          save: () => $profile.set({ about: value }),
+          refusedMessage: m.error_text_failed_update(),
+        }),
     },
     birthday: {
       type: "datepicker" as const,
@@ -93,10 +94,11 @@
       name: m.text_birthday(),
       isRequired: true,
       onSave: async (date: Date) =>
-        toSaveResult(
-          await $profile.set({ dob: date ? formatLocalDate(date) : null }),
-          m.error_text_failed_update(),
-        ),
+        toSaveResult({
+          save: () =>
+            $profile.set({ dob: date ? formatLocalDate(date) : null }),
+          refusedMessage: m.error_text_failed_update(),
+        }),
     },
   });
 
@@ -182,10 +184,10 @@
 
     <SettingsGroupRow title={m.text_private_account()} variant="custom">
       {#snippet icon()}<LockIcon />{/snippet}
-      <Switch
+      <SettingSwitch
         label={m.switch_label_private()}
         checked={$profile.isPrivate}
-        onclick={() => $profile.set({ private: !$profile.isPrivate })}
+        onToggle={$profile.setPrivate}
         disabled={$isSavingSettings}
       />
     </SettingsGroupRow>

@@ -3,8 +3,8 @@
   import RatingIcon from "$lib/components/icons/RatingIcon.svelte";
   import ShowIcon from "$lib/components/icons/ShowIcon.svelte";
   import TrackIcon from "$lib/components/icons/TrackIcon.svelte";
-  import Switch from "$lib/components/toggles/Switch.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
+  import SettingSwitch from "./SettingSwitch.svelte";
   import SettingsGroupCard from "./SettingsGroupCard.svelte";
   import SettingsGroupRow from "./SettingsGroupRow.svelte";
   import { useSettings } from "./useSettings.ts";
@@ -26,10 +26,10 @@
         <ShowIcon />
       {/if}
     {/snippet}
-    <Switch
+    <SettingSwitch
       label={m.switch_label_spoilers()}
       checked={!$spoilers.isHidden}
-      onclick={() => $spoilers.set(!$spoilers.isHidden)}
+      onToggle={(isShown) => $spoilers.set(!isShown)}
       disabled={$isSavingSettings}
     />
   </SettingsGroupRow>
@@ -40,10 +40,10 @@
     variant="custom"
   >
     {#snippet icon()}<TrackIcon />{/snippet}
-    <Switch
+    <SettingSwitch
       label={m.switch_label_multiple_watches()}
       checked={$watchAgain.hasWatchAgain}
-      onclick={() => $watchAgain.set(!$watchAgain.hasWatchAgain)}
+      onToggle={$watchAgain.set}
       disabled={$isSavingSettings}
     />
   </SettingsGroupRow>
@@ -54,10 +54,10 @@
     variant="custom"
   >
     {#snippet icon()}<RatingIcon />{/snippet}
-    <Switch
+    <SettingSwitch
       label={m.switch_label_rating_prompt()}
       checked={$ratingPrompt.showRatingPrompt}
-      onclick={() => $ratingPrompt.set(!$ratingPrompt.showRatingPrompt)}
+      onToggle={$ratingPrompt.set}
       disabled={$isSavingSettings}
     />
   </SettingsGroupRow>
