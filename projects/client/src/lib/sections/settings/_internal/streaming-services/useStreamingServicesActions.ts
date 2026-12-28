@@ -11,6 +11,7 @@ import { connectStreamingRequest } from '$lib/requests/queries/streaming-sync/co
 import { disconnectStreamingRequest } from '$lib/requests/queries/streaming-sync/disconnectStreamingRequest.ts';
 import { refreshStreamingRequest } from '$lib/requests/queries/streaming-sync/refreshStreamingRequest.ts';
 import { undoSyncRequest } from '$lib/requests/queries/streaming-sync/undoSyncRequest.ts';
+import { isNetworkError } from '$lib/utils/requests/isNetworkError.ts';
 import { UrlBuilder } from '$lib/utils/url/UrlBuilder.ts';
 import { streamingConnectionStatus } from './streamingConnectionStatus.ts';
 
@@ -62,6 +63,9 @@ export function useStreamingServicesActions() {
     const url = await connectStreamingRequest({
       serviceId,
       returnUrl: buildReturnUrl(),
+    }).catch((error) => {
+      if (!isNetworkError(error)) throw error;
+      return null;
     });
 
     if (url) {

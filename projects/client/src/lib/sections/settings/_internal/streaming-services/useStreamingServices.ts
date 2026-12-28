@@ -1,3 +1,4 @@
+import * as m from '$lib/features/i18n/messages.ts';
 import { defineMutation } from '$lib/features/query/defineMutation.ts';
 import { useMutation } from '$lib/features/query/useMutation.ts';
 import { useQuery } from '$lib/features/query/useQuery.ts';
@@ -18,6 +19,7 @@ export function useStreamingServices() {
         preferences: Parameters<typeof saveStreamingPreferencesRequest>[0],
       ) => saveStreamingPreferencesRequest(preferences),
       invalidations: [InvalidateAction.User.Settings],
+      failureMessage: () => m.error_text_failed_update(),
     }),
   );
 
