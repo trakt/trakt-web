@@ -19328,9 +19328,13 @@
       "default": "Cast & crew",
       "description": "Title of the row and page that show the actors, directors, writers and creators the user follows. This should be as short as possible."
     },
-    "list_title_cast_crew_to_follow": {
-      "default": "Cast & crew to follow",
-      "description": "Title of the Home row that suggests actors, directors, writers and creators to follow."
+    "text_follow_people_card_title": {
+      "default": "Follow cast & crew",
+      "description": "Title of a small poster-sized card on Home that opens suggested actors, directors, writers and creators to follow. This should be as short as possible."
+    },
+    "text_follow_people_card_hint": {
+      "default": "See what they make next",
+      "description": "Short line under the title of the Follow cast & crew card, saying that the upcoming titles of the people the user follows show up there. This should be as short as possible."
     },
     "list_title_cast_crew_suggested": {
       "default": "Suggested for you",

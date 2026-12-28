@@ -4,6 +4,7 @@
   import { useFilter } from "$lib/features/filters/useFilter";
   import RecommendedModeToggles from "$lib/features/recommendations/RecommendedModeToggles.svelte";
   import { useRecommendedMode } from "$lib/features/recommendations/useRecommendedMode";
+  import FollowPeopleCard from "$lib/sections/follow-people/FollowPeopleCard.svelte";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import CtaItem from "../components/cta/CtaItem.svelte";
   import RecommendedModeMetaInfo from "../components/RecommendedModeMetaInfo.svelte";
@@ -11,7 +12,7 @@
   import AnticipatedRecommendedListItem from "./AnticipatedRecommendedListItem.svelte";
   import { extractWatchWindowParam } from "./extractWatchWindowParam";
   import RecommendedListItem from "./RecommendedListItem.svelte";
-  import { useComingSoonList } from "./useComingSoonList";
+  import { useComingSoonRow } from "./useComingSoonRow";
   import { useRecommendedList } from "./useRecommendedList";
 
   type RecommendationListProps = {
@@ -60,15 +61,19 @@
     }}
     {actions}
     {metaInfo}
-    useList={(params) => useComingSoonList(params)}
+    useList={(params) => useComingSoonRow(params)}
     urlBuilder={() => UrlBuilder.recommended()}
   >
-    {#snippet item(media)}
-      <AnticipatedRecommendedListItem
-        type={media.type}
-        {media}
-        mode={type === "media" ? "mixed" : "standalone"}
-      />
+    {#snippet item(entry)}
+      {#if entry.type === "follow-card"}
+        <FollowPeopleCard />
+      {:else}
+        <AnticipatedRecommendedListItem
+          type={entry.type}
+          media={entry}
+          mode={type === "media" ? "mixed" : "standalone"}
+        />
+      {/if}
     {/snippet}
   </DrillableMediaList>
 {:else}
