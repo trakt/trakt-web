@@ -4,7 +4,6 @@
   import { useConfirm } from "$lib/features/confirmation/useConfirm";
   import { DpadNavigationType } from "$lib/features/navigation/models/DpadNavigationType";
   import type { MediaType } from "$lib/requests/models/MediaType";
-  import { onMount } from "svelte";
   import NotePrompt from "../_internal/NotePrompt.svelte";
   import HeartBurst from "./_internal/HeartBurst.svelte";
   import { useFavorites } from "./useFavorites";
@@ -15,7 +14,6 @@
     title: string;
     type: MediaType;
     id: number;
-    onAction?: (state: boolean) => void;
     navigationType?: DpadNavigationType;
     onclick?: () => void;
   };
@@ -26,7 +24,6 @@
     title,
     type,
     id,
-    onAction,
     navigationType,
     onclick,
   }: FavoriteActionProps = $props();
@@ -71,10 +68,6 @@
 
     confirmRemove();
   };
-
-  onMount(() => {
-    return isUpdatingFavorite.subscribe((value) => onAction?.(value));
-  });
 </script>
 
 <NotePrompt
