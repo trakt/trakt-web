@@ -13,6 +13,7 @@
     url,
     image,
     source,
+    friendIds,
     onClose,
   }: ShareSheetProps & { onClose: () => void } = $props();
 
@@ -37,7 +38,12 @@
 >
   <div class="trakt-share-sheet">
     {#if sendablePath}
-      <SendToFriends path={sendablePath} source={source.id} {onClose} />
+      <SendToFriends
+        path={sendablePath}
+        source={source.id}
+        {friendIds}
+        {onClose}
+      />
     {/if}
 
     <ShareOutsideOptions

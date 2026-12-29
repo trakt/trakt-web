@@ -12,7 +12,7 @@
 </script>
 
 {#snippet noteText(text: string)}
-  <p class="trakt-thread-item-note small secondary" use:lineClamp={{ lines: 2 }}>
+  <p class="trakt-thread-item-note" dir="auto" use:lineClamp={{ lines: 3 }}>
     {text}
   </p>
 {/snippet}
@@ -30,7 +30,6 @@
 <style>
   .trakt-thread-item-note {
     min-width: 0;
-    font-style: italic;
     overflow-wrap: anywhere;
   }
 </style>

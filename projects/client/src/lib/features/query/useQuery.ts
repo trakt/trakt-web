@@ -226,6 +226,7 @@ export function useAllPagesInfiniteQuery<
         queryKey &&
         query.hasNextPage &&
         !query.isPlaceholderData &&
+        !query.isFetchNextPageError &&
         client.getQueryState(queryKey)?.fetchStatus === 'idle'
       ) {
         query.fetchNextPage().catch(rethrowUnlessCancelled);

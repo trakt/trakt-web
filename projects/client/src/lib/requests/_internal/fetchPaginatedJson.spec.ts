@@ -49,15 +49,12 @@ describe('fetchPaginatedJson', () => {
     expect(response.body).to.equal(undefined);
   });
 
-  it('should pass any other failure through so the query retries', async () => {
+  it('should reject any other failure so the query can retry it', async () => {
     server.use(
       http.get(ENDPOINT, () => new HttpResponse(null, { status: 503 })),
     );
 
-    const response = await request();
-
-    expect(response.status).to.equal(503);
-    expect(response.body).to.equal(undefined);
+    await expect(request()).rejects.toThrow('503');
   });
 
   it('should reject a body that does not match the schema', async () => {

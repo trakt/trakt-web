@@ -6,11 +6,7 @@
 <div class="trakt-friend-thread-skeleton" aria-hidden="true">
   <div class="thread-header">
     <Skeleton width="var(--ni-44)" height="var(--ni-44)" radius="50%" />
-
-    <div class="thread-title">
-      <Skeleton width="40%" height="var(--ni-20)" />
-      <Skeleton width="25%" height="var(--ni-12)" />
-    </div>
+    <Skeleton width="40%" height="var(--ni-20)" />
   </div>
 
   <ThreadGroupSkeleton />
@@ -22,19 +18,15 @@
     flex-direction: column;
     gap: var(--gap-m);
 
+    width: min(100%, 47rem);
+    margin-inline: auto;
+
     .thread-header {
       display: flex;
       align-items: center;
       gap: var(--gap-s);
 
-      min-height: var(--ni-52);
-
-      .thread-title {
-        display: flex;
-        flex-direction: column;
-        gap: var(--gap-xs);
-        flex: 1;
-      }
+      padding-block: var(--gap-xs) var(--gap-s);
     }
   }
 </style>

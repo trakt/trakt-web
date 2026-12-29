@@ -4,40 +4,36 @@
   import { getLocale } from "$lib/features/i18n/index.ts";
   import * as m from "$lib/features/i18n/messages.ts";
   import type { ShareThreadItem } from "$lib/requests/models/ShareThreadItem";
-  import type { UserProfile } from "$lib/requests/models/UserProfile";
-  import UserAvatar from "$lib/sections/lists/components/UserAvatar.svelte";
   import { toHumanTimeSince } from "$lib/utils/formatting/date/toHumanTimeSince";
+  import TargetActions from "./TargetActions.svelte";
 
-  type ThreadItemFooterProps = {
-    item: ShareThreadItem;
-    friend: UserProfile;
-  };
+  const { item, title }: { item: ShareThreadItem; title: string } = $props();
 
-  const { item, friend }: ThreadItemFooterProps = $props();
+  const toTime = (date: Date | null) =>
+    date && toHumanTimeSince(new Date(), date, getLocale());
 
-  const openedAgo = $derived(
-    item.openedAt == null
-      ? null
-      : toHumanTimeSince(new Date(), item.openedAt, getLocale()),
-  );
+  const sharedAgo = $derived(toTime(item.sentAt ?? item.openedAt));
+  const openedAgo = $derived(toTime(item.openedAt));
 </script>
 
 <footer class="trakt-thread-item-footer">
-  <UserAvatar user={friend} size="tiny" linked={false} />
+  <span class="small secondary no-wrap">{sharedAgo ?? ""}</span>
 
-  {#if openedAgo != null}
-    <span
-      class="footer-status small secondary"
-      role="img"
-      aria-label={m.text_share_opened_time_ago({ time: openedAgo })}
-    >
+  {#if item.direction === "received"}
+    <TargetActions target={item.target} {title} />
+  {:else if openedAgo}
+    <span class="footer-status secondary">
       <EyeIcon />
-      <span>{openedAgo}</span>
+      <span class="small">
+        {openedAgo === sharedAgo
+          ? m.text_share_opened()
+          : m.text_share_opened_time_ago({ time: openedAgo })}
+      </span>
     </span>
   {:else}
-    <span class="footer-status small secondary">
+    <span class="footer-status secondary">
       <ClockIcon />
-      <span>{m.text_share_not_opened()}</span>
+      <span class="small">{m.text_share_not_opened()}</span>
     </span>
   {/if}
 </footer>
@@ -46,20 +42,21 @@
   .trakt-thread-item-footer {
     display: flex;
     align-items: center;
-    gap: var(--gap-xs);
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--gap-xxs) var(--gap-s);
 
-    padding: var(--gap-xs) var(--gap-m);
-
-    border-block-start: var(--ni-1) solid
-      color-mix(in srgb, var(--purple-500) 22%, transparent);
-    background-color: color-mix(in srgb, var(--color-shadow) 8%, transparent);
+    min-height: var(--ni-40);
+    margin-block-start: auto;
 
     .footer-status {
       display: inline-flex;
       align-items: center;
-      gap: var(--gap-xxs);
+      gap: var(--ni-6);
+      min-width: 0;
 
       :global(svg) {
+        flex-shrink: 0;
         width: var(--ni-14);
         height: var(--ni-14);
       }

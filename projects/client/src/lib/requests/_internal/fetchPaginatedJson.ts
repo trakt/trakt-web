@@ -32,7 +32,7 @@ export async function fetchPaginatedJson<TSchema extends z.ZodType>({
   }
 
   if (!response.ok) {
-    return { status: response.status, headers, body: undefined };
+    throw new Error(`Request failed: ${path} (${response.status})`);
   }
 
   return {

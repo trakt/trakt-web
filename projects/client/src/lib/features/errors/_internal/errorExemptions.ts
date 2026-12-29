@@ -12,6 +12,8 @@ type Exemption = {
 const streamingServicesRoute = UrlBuilder.settings.streamingServices();
 const streamingServicesDetailRoute =
   UrlBuilder.settings.streamingServicesDetail('[id]');
+const socialRoute = UrlBuilder.social.home();
+const socialFriendRoute = UrlBuilder.social.friend('[slug]');
 
 // FIXME: remove this exemption when we can do clean up natively
 const exemptions: Exemption[] = [
@@ -25,6 +27,8 @@ const exemptions: Exemption[] = [
       UrlBuilder.settings.advanced(),
       streamingServicesRoute,
       streamingServicesDetailRoute,
+      socialRoute,
+      socialFriendRoute,
     ]),
   },
 ];

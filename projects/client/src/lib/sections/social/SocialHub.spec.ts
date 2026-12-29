@@ -1,7 +1,9 @@
 import { goto } from '$app/navigation';
 import { AnalyticsEvent } from '$lib/features/analytics/events/AnalyticsEvent.ts';
+import { time } from '$lib/utils/timing/time.ts';
 import { toUserSlug } from '$lib/utils/profile/toUserSlug.ts';
 import { ShareFriendsMappedMock } from '$mocks/data/shares/mapped/ShareFriendsMappedMock.ts';
+import { ShareFriendsResponseMock } from '$mocks/data/shares/response/ShareFriendsResponseMock.ts';
 import { server } from '$mocks/server.ts';
 import { ShareTitlesMappedMock } from '$mocks/data/shares/mapped/ShareTitlesMappedMock.ts';
 import { renderComponent } from '$test/beds/component/renderComponent.ts';
@@ -10,6 +12,7 @@ import { screen, waitFor } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { toShareTargetView } from './_internal/toShareTargetView.ts';
 import SocialHub from './SocialHub.svelte';
 
 const { track, useTrack } = vi.hoisted(() => {
@@ -18,6 +21,8 @@ const { track, useTrack } = vi.hoisted(() => {
 });
 
 vi.mock('$lib/features/analytics/useTrack.ts', () => ({ useTrack }));
+
+const RETRIES_TIMEOUT = time.seconds(15);
 
 const [withShares] = ShareFriendsMappedMock;
 
@@ -56,7 +61,7 @@ describe('SocialHub', () => {
     expect(screen.getByText('Not opened yet')).toBeInTheDocument();
   });
 
-  it('should show the empty state when nobody shared anything', async () => {
+  it('should show the empty state without friends', async () => {
     server.use(
       http.get('http://localhost/v3/shares/friends', () =>
         HttpResponse.json([]),
@@ -66,7 +71,7 @@ describe('SocialHub', () => {
     renderComponent(SocialHub, { props: {} });
 
     await waitFor(() => {
-      expect(screen.getByText('No shares yet')).toBeInTheDocument();
+      expect(screen.getByText('No friends here yet')).toBeInTheDocument();
     });
   });
 
@@ -116,7 +121,7 @@ describe('SocialHub', () => {
     expect(track).not.toHaveBeenCalled();
   });
 
-  it('should list one row per shared title in the titles view', async () => {
+  it('should list every shared title in the titles view', async () => {
     window.history.pushState({}, '', '/social?view=titles');
 
     renderComponent(SocialHub, { props: {} });
@@ -125,9 +130,11 @@ describe('SocialHub', () => {
       expect(screen.getByRole('link', { name: 'Dune' })).toBeInTheDocument();
     });
     expect(screen.getByRole('radio', { name: 'Titles' })).toBeChecked();
-    expect(screen.getAllByRole('link')).toHaveLength(
-      ShareTitlesMappedMock.length,
-    );
+    for (const { target } of ShareTitlesMappedMock) {
+      expect(
+        screen.getByRole('link', { name: toShareTargetView(target).title }),
+      ).toBeInTheDocument();
+    }
   });
 
   it('should open a received title with the share code of the sender', async () => {
@@ -161,9 +168,53 @@ describe('SocialHub', () => {
     renderComponent(SocialHub, { props: {} });
 
     await waitFor(() => {
-      expect(
-        screen.getByText('Nothing shared with you yet'),
-      ).toBeInTheDocument();
+      expect(screen.getByText('Nothing sent to you yet')).toBeInTheDocument();
     });
+  });
+
+  it(
+    'should keep a failed thread inside its own pane',
+    async () => {
+      server.use(
+        http.get(
+          'http://localhost/v3/shares/friends/:id',
+          () => new HttpResponse(null, { status: 500 }),
+        ),
+      );
+
+      renderComponent(SocialHub, {
+        props: { slug: toUserSlug(withShares!.user) },
+      });
+
+      expect(
+        await screen.findByText(
+          'This thread did not load',
+          {},
+          { timeout: RETRIES_TIMEOUT },
+        ),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole('button', { name: /retry/i }),
+      ).toBeInTheDocument();
+    },
+    RETRIES_TIMEOUT,
+  );
+
+  it('should suggest sending a first title when nothing was shared', async () => {
+    server.use(
+      http.get('http://localhost/v3/shares/friends', () =>
+        HttpResponse.json(
+          ShareFriendsResponseMock.map((friend) => ({
+            ...friend,
+            last_shared_at: null,
+            unread_count: 0,
+          })),
+        ),
+      ),
+    );
+
+    renderComponent(SocialHub, { props: {} });
+
+    expect(await screen.findByText('Send your first one')).toBeInTheDocument();
   });
 });

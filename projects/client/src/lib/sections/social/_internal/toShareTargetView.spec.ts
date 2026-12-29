@@ -17,7 +17,7 @@ describe('toShareTargetView', () => {
       title: 'Dune',
       subtitle: '2021',
       href: '/movies/dune-2021',
-      image: 'https://media.trakt.tv/movies/285613/thumb/poster.webp',
+      image: 'https://media.trakt.tv/movies/285613/medium/poster.webp',
     });
   });
 
@@ -28,7 +28,7 @@ describe('toShareTargetView', () => {
       title: 'Severance',
       subtitle: 'Season 2',
       href: '/shows/severance/seasons/2',
-      image: 'https://media.trakt.tv/shows/154997/thumb/poster.webp',
+      image: 'https://media.trakt.tv/shows/154997/medium/poster.webp',
     });
   });
 

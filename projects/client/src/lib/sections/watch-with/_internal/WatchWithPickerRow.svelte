@@ -4,15 +4,13 @@
   import { toDisplayableName } from "$lib/utils/profile/toDisplayableName.ts";
   import type { WatchWithPickerRowProps } from "./WatchWithPickerRowProps.ts";
 
-  const { friend, isSelected, isDisabled, onToggle }: WatchWithPickerRowProps =
-    $props();
+  const { friend, isSelected, onToggle }: WatchWithPickerRowProps = $props();
 </script>
 
 <button
   type="button"
   class="trakt-watch-with-picker-row"
   aria-pressed={isSelected}
-  disabled={isDisabled}
   onclick={onToggle}
 >
   <span aria-hidden="true"><UserAvatar user={friend} linked={false} /></span>
@@ -43,9 +41,7 @@
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
 
-    transition:
-      background-color var(--transition-increment) ease-in-out,
-      opacity var(--transition-increment) ease-in-out;
+    transition: background-color var(--transition-increment) ease-in-out;
 
     .row-name {
       flex: 1;
@@ -100,18 +96,13 @@
       }
     }
 
-    &:disabled {
-      cursor: default;
-      opacity: 0.4;
-    }
-
     &:focus-visible {
       outline: var(--border-thickness-xs) solid var(--purple-300);
       outline-offset: calc(-1 * var(--border-thickness-xs));
     }
 
     @include for-mouse {
-      &:not(:disabled, [aria-pressed="true"]):hover {
+      &:not([aria-pressed="true"]):hover {
         background-color: var(--color-card-background);
       }
     }

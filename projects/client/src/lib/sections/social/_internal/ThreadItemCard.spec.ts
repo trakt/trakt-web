@@ -41,7 +41,6 @@ describe('ThreadItemCard', () => {
       const link = screen.getByRole('link');
       expect(link.getAttribute('href')).toContain(`share=${item.shareCode}`);
     });
-    expect(screen.getByText('New')).toBeInTheDocument();
   });
 
   it('should show a sent title as not opened yet', async () => {
@@ -67,7 +66,7 @@ describe('ThreadItemCard', () => {
     renderComponent(ThreadItemCard, { props: { item, friend } });
 
     await waitFor(() => {
-      expect(screen.getByLabelText(/^Opened /)).toBeInTheDocument();
+      expect(screen.getByText(/^Opened/)).toBeInTheDocument();
     });
   });
 
@@ -81,7 +80,7 @@ describe('ThreadItemCard', () => {
     renderComponent(ThreadItemCard, { props: { item, friend } });
 
     await waitFor(() => {
-      expect(screen.getByText('Nov 20')).toBeInTheDocument();
+      expect(screen.getByText('2024')).toBeInTheDocument();
     });
   });
 
@@ -100,15 +99,15 @@ describe('ThreadItemCard', () => {
     expect(screen.queryByText(/ · /)).toBeNull();
   });
 
-  it('should show the full take of the sharer on a sent title', async () => {
+  it('should show the rating and reaction of the sharer on a sent title', async () => {
     const item = itemWithKey('sent-episode-183593-3-1');
 
     renderComponent(ThreadItemCard, { props: { item, friend } });
 
     await waitFor(() => {
-      expect(screen.getByLabelText('Watched')).toBeInTheDocument();
+      expect(screen.getByLabelText('Rated 4.5')).toBeInTheDocument();
     });
-    expect(screen.getByLabelText('Rated 4.5')).toBeInTheDocument();
+    expect(screen.queryByLabelText('Watched')).toBeNull();
     expect(screen.getAllByAltText('Heart eyes').length).toBeGreaterThan(0);
   });
 
@@ -118,9 +117,9 @@ describe('ThreadItemCard', () => {
     renderComponent(ThreadItemCard, { props: { item, friend } });
 
     await waitFor(() => {
-      expect(screen.getByLabelText('Watched')).toBeInTheDocument();
+      expect(screen.getByLabelText('Rated 4')).toBeInTheDocument();
     });
-    expect(screen.getByLabelText('Rated 4')).toBeInTheDocument();
+    expect(screen.queryByLabelText('Watched')).toBeNull();
   });
 
   it('should show nothing when the sharer did nothing with the title', async () => {
@@ -162,7 +161,11 @@ describe('ThreadItemCard', () => {
     const base = itemWithKey('received-movie-285613');
     const item = {
       ...base,
-      opinion: base.opinion && { ...base.opinion, watchlisted: true },
+      opinion: base.opinion && {
+        ...base.opinion,
+        rating: null,
+        watchlisted: true,
+      },
     };
 
     renderComponent(ThreadItemCard, { props: { item, friend } });

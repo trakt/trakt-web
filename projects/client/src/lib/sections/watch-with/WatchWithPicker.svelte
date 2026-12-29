@@ -52,6 +52,8 @@
 
     if (count === 0) return m.text_watch_with_pick_prompt({ limit });
 
+    if (isFull) return m.text_watch_with_picked_full({ count, limit });
+
     return m.text_watch_with_picked({ count, limit });
   });
 
@@ -60,9 +62,9 @@
     const slugs = members.map(toUserSlug);
     const next = slugs.includes(slug)
       ? slugs.filter((other) => other !== slug)
-      : [...slugs, slug];
+      : [...slugs.slice(0, MAX_WATCH_WITH_FRIENDS - 1), slug];
 
-    if ($isSplit && next.length > slugs.length) {
+    if ($isSplit && next.includes(slug)) {
       trackFind({ friends: String(next.length) });
     }
 
@@ -113,7 +115,6 @@
             <WatchWithPickerRow
               {friend}
               {isSelected}
-              isDisabled={isFull && !isSelected}
               onToggle={() => toggle(friend)}
             />
           </li>
