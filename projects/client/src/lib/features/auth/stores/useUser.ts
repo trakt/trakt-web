@@ -5,7 +5,13 @@ import { type UserLimits } from '$lib/requests/models/UserLimits.ts';
 import { blockedUsersQuery } from '$lib/requests/queries/users/blockedUsersQuery.ts';
 import { userLimitsQuery } from '$lib/requests/queries/vip/userLimitsQuery.ts';
 import { multicast } from '$lib/utils/store/multicast.ts';
-import { distinctUntilChanged, map, of, switchMap } from 'rxjs';
+import {
+  distinctUntilChanged,
+  map,
+  type Observable,
+  of,
+  switchMap,
+} from 'rxjs';
 import { defineContext } from '$lib/utils/context/defineContext.ts';
 import { currentUserClientStateQuery } from '../queries/currentUserClientStateQuery.ts';
 import { toSettledClientState } from '../queries/toSettledClientState.ts';
@@ -119,6 +125,15 @@ function definedData<T>(data: T | undefined): T {
   return data as T;
 }
 
+function toData<T>(
+  query$: Observable<{ data: T | undefined }>,
+): Observable<T | undefined> {
+  return query$.pipe(
+    map((query) => query.data),
+    distinctUntilChanged(),
+  );
+}
+
 const userContext = defineContext<UseUserInstance>();
 
 type UseUserInstance = ReturnType<typeof createUseUserInstance>;
@@ -207,54 +222,19 @@ function createUseUserInstance() {
           distinctUntilChanged(),
         ),
         history: historySignal,
-        watchlist: watchlistQuerySignal.pipe(
-          map((watchlist) => watchlist.data),
-          distinctUntilChanged(),
-        ),
+        watchlist: toData(watchlistQuerySignal),
         collection: collectionSignal,
-        ratings: ratingsQuerySignal.pipe(
-          map((ratings) => ratings.data),
-          distinctUntilChanged(),
-        ),
-        reactions: commentReactionsQuerySignal.pipe(
-          map((reactions) => reactions.data),
-          distinctUntilChanged(),
-        ),
-        favorites: favoritesQuerySignal.pipe(
-          map((favorites) => favorites.data),
-          distinctUntilChanged(),
-        ),
-        network: followingQuerySignal.pipe(
-          map((network) => network.data),
-          distinctUntilChanged(),
-        ),
-        digitalLibrary: digitalLibraryQuerySignal.pipe(
-          map((collection) => collection.data),
-          distinctUntilChanged(),
-        ),
-        likes: likesQuerySignal.pipe(
-          map((likes) => likes.data),
-          distinctUntilChanged(),
-        ),
-        limits: limitsQuerySignal.pipe(
-          map((limits) => limits.data),
-          distinctUntilChanged(),
-        ),
-        notes: notesQuerySignal.pipe(
-          map((notes) => notes.data),
-          distinctUntilChanged(),
-        ),
-        dropped: droppedQuerySignal.pipe(
-          map((dropped) => dropped.data),
-          distinctUntilChanged(),
-        ),
-        rewatching: rewatchingQuerySignal.pipe(
-          map((rewatching) => rewatching.data),
-          distinctUntilChanged(),
-        ),
-        blocked: blockedQuerySignal.pipe(
-          map((blocked) => blocked.data),
-          distinctUntilChanged(),
+        ratings: toData(ratingsQuerySignal),
+        reactions: toData(commentReactionsQuerySignal),
+        favorites: toData(favoritesQuerySignal),
+        network: toData(followingQuerySignal),
+        digitalLibrary: toData(digitalLibraryQuerySignal),
+        likes: toData(likesQuerySignal),
+        limits: toData(limitsQuerySignal),
+        notes: toData(notesQuerySignal),
+        dropped: toData(droppedQuerySignal),
+        rewatching: toData(rewatchingQuerySignal),
+        blocked: toData(blockedQuerySignal).pipe(
           map(
             (blocked) =>
               new Set(
