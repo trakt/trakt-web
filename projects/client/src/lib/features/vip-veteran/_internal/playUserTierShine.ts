@@ -1,3 +1,4 @@
+import { prefersReducedMotion } from '$lib/utils/devices/prefersReducedMotion.ts';
 import type { UserTier } from '../UserTier.ts';
 
 type Shine = (ring: HTMLElement) => void;
@@ -125,10 +126,7 @@ function isShining(ring: HTMLElement) {
 }
 
 export function playUserTierShine(ring: HTMLElement, tier: UserTier) {
-  if (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-    return;
-  }
-
+  if (prefersReducedMotion()) return;
   if (typeof ring.getAnimations !== 'function') return;
   if (isShining(ring)) return;
 

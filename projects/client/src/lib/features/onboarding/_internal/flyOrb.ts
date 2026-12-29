@@ -1,3 +1,4 @@
+import { prefersReducedMotion } from '$lib/utils/devices/prefersReducedMotion.ts';
 import { time } from '$lib/utils/timing/time.ts';
 
 type Point = { readonly x: number; readonly y: number };
@@ -59,10 +60,10 @@ function spawnOrb({
 
 export function flyOrb({ from, to }: FlyOrbParams): Promise<void> {
   if (typeof document === 'undefined') return Promise.resolve();
-  const prefersReduced = window.matchMedia(
-    '(prefers-reduced-motion: reduce)',
-  ).matches;
-  if (prefersReduced || typeof Element.prototype.animate !== 'function') {
+  if (
+    prefersReducedMotion() ||
+    typeof Element.prototype.animate !== 'function'
+  ) {
     return Promise.resolve();
   }
 
