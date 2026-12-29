@@ -15,16 +15,13 @@ export function splitRecapSummary(
   summary: string,
   segmenter: Intl.Segmenter | null = sentenceSegmenter,
 ) {
-  const paragraphs = summary.trim().split(/\n{2,}/);
+  const [first = '', ...others] = summary.trim().split(/\n{2,}/);
 
-  if (paragraphs.length > 1) {
-    return {
-      lead: paragraphs[0]!,
-      rest: paragraphs.slice(1).join(' ').replaceAll('\n', ' '),
-    };
+  if (others.length > 0) {
+    return { lead: first, rest: others.join(' ').replaceAll('\n', ' ') };
   }
 
-  const [lead = '', ...rest] = toSentences(paragraphs[0]!, segmenter);
+  const [lead = '', ...rest] = toSentences(first, segmenter);
 
   return { lead, rest: rest.join(' ') };
 }
