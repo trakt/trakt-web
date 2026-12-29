@@ -10,6 +10,7 @@ import { isHttpUrl } from '$lib/utils/url/isHttpUrl.ts';
 import type { RequestHandler } from '@sveltejs/kit';
 import { render } from 'svelte/server';
 import { isSettledShareImageFresh } from '../../_internal/isSettledShareImageFresh.ts';
+import { settledShareCacheControl } from '../../_internal/settledShareCacheControl.ts';
 import { loadImageSources } from '../../_internal/loadImageSources.ts';
 import { respondWithShareImage } from '../../_internal/respondWithShareImage.ts';
 import { fetchWithUserAgent } from '../../_internal/fetchWithUserAgent.ts';
@@ -65,9 +66,6 @@ const isPublicProfile = (profile: UserProfile | null): profile is UserProfile =>
 
 const isSameSlug = (a: string | Nil, b: string) =>
   a?.toLowerCase() === b.toLowerCase();
-
-const SETTLED_YEAR_CACHE = 'public, max-age=86400, s-maxage=86400';
-const OPEN_YEAR_CACHE = 'public, max-age=3600';
 
 export const GET: RequestHandler = (event) => {
   const now = new Date();
@@ -136,8 +134,10 @@ export const GET: RequestHandler = (event) => {
       }),
     isFresh: (cachedAt) =>
       isSettledShareImageFresh({ cachedAt, now, settlesAt }),
-    cacheControl:
-      isSettled && hasExplicitYear ? SETTLED_YEAR_CACHE : OPEN_YEAR_CACHE,
+    cacheControl: settledShareCacheControl({
+      isSettled,
+      hasExplicitPeriod: hasExplicitYear,
+    }),
     toRedirect: ({ profile }) => (profile.isVip ? null : DEFAULT_SHARE_COVER),
     isPrivate: ({ isOwnerView }) => isOwnerView,
     loadData: async ({ fetch }) => {

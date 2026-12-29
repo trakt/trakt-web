@@ -12,6 +12,7 @@ import { loadImageSources } from '../../_internal/loadImageSources.ts';
 import { respondWithShareImage } from '../../_internal/respondWithShareImage.ts';
 import { toShareUser } from '../../_internal/toShareUser.ts';
 import { isSettledShareImageFresh } from '../../_internal/isSettledShareImageFresh.ts';
+import { settledShareCacheControl } from '../../_internal/settledShareCacheControl.ts';
 import { parseMirShareParams } from '../_internal/parseMirShareParams.ts';
 import { toMirImagePath } from '../_internal/toMirImagePath.ts';
 import { toMirShareData } from '../_internal/toMirShareData.ts';
@@ -21,9 +22,6 @@ type MirImageSource = {
   profile: UserProfile;
   loadDetail: () => Promise<YirDetail | null>;
 };
-
-const SETTLED_MONTH_CACHE = 'public, max-age=86400, s-maxage=86400';
-const OPEN_MONTH_CACHE = 'public, max-age=3600';
 
 function toImageUrls(data: MirShareData): ReadonlyArray<string> {
   return [
@@ -70,8 +68,10 @@ export const GET: RequestHandler = (event) => {
       }),
     isFresh: (cachedAt) =>
       isSettledShareImageFresh({ cachedAt, now, settlesAt }),
-    cacheControl:
-      isSettled && hasExplicitMonth ? SETTLED_MONTH_CACHE : OPEN_MONTH_CACHE,
+    cacheControl: settledShareCacheControl({
+      isSettled,
+      hasExplicitPeriod: hasExplicitMonth,
+    }),
     toRedirect: ({ profile }) =>
       profile.isVip || profile.isDirector ? null : DEFAULT_SHARE_COVER,
     loadData: async ({ fetch }) => {
