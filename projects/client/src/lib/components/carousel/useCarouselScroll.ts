@@ -1,3 +1,4 @@
+import { coalescePerFrame } from '$lib/utils/timing/coalescePerFrame.ts';
 import { BehaviorSubject } from 'rxjs';
 import { distinctUntilChanged, map } from 'rxjs/operators';
 import { scrollSign } from './_internal/scrollSign.ts';
@@ -62,25 +63,18 @@ export function useCarouselScroll() {
       });
     };
 
-    let frame = 0;
-    const scheduleEmit = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        emitState();
-      });
-    };
+    const { schedule, cancel } = coalescePerFrame(emitState);
 
     emitState();
-    node.addEventListener('scroll', scheduleEmit, { passive: true });
+    node.addEventListener('scroll', schedule, { passive: true });
 
-    const resizeObserver = new ResizeObserver(scheduleEmit);
+    const resizeObserver = new ResizeObserver(schedule);
     resizeObserver.observe(node);
 
     return {
       destroy() {
-        if (frame) cancelAnimationFrame(frame);
-        node.removeEventListener('scroll', scheduleEmit);
+        cancel();
+        node.removeEventListener('scroll', schedule);
         resizeObserver.disconnect();
         scrollState$.complete();
         listElement = null;

@@ -1,4 +1,5 @@
 import { GlobalEventBus } from '$lib/utils/events/GlobalEventBus.ts';
+import { coalescePerFrame } from '$lib/utils/timing/coalescePerFrame.ts';
 
 type StuckWeekHeadParams = {
   onChange: (weekStart: string | null) => void;
@@ -36,7 +37,6 @@ export function trackStuckWeekHead(
   params: StuckWeekHeadParams,
 ) {
   let current = params;
-  let frame = 0;
   let stuck: string | null | undefined;
   const written = new Map<string, string>();
 
@@ -49,7 +49,6 @@ export function trackStuckWeekHead(
   }
 
   function update() {
-    frame = 0;
     const { weekStart, height, push } = measureStuckHead(node);
     writeVariable('--calendar-week-push', push);
     writeVariable('--calendar-week-head-height', height);
@@ -60,9 +59,7 @@ export function trackStuckWeekHead(
     current.onChange(weekStart);
   }
 
-  function schedule() {
-    if (!frame) frame = requestAnimationFrame(update);
-  }
+  const { schedule, cancel } = coalescePerFrame(update);
 
   schedule();
 
@@ -76,7 +73,7 @@ export function trackStuckWeekHead(
       schedule();
     },
     destroy() {
-      cancelAnimationFrame(frame);
+      cancel();
       unregister();
       resizeObserver.disconnect();
     },

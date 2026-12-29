@@ -1,23 +1,19 @@
 import { GlobalEventBus } from '$lib/utils/events/GlobalEventBus.ts';
+import { coalescePerFrame } from '$lib/utils/timing/coalescePerFrame.ts';
 import { BehaviorSubject, distinctUntilChanged } from 'rxjs';
 import { onMount } from 'svelte';
 
 export function useScrollDistance() {
   const distanceFromBottom = new BehaviorSubject(0);
 
-  let frame = 0;
-
   const measure = () => {
-    frame = 0;
     const { scrollTop, scrollHeight, clientHeight } =
       globalThis.document.documentElement;
 
     distanceFromBottom.next(scrollHeight - clientHeight - scrollTop);
   };
 
-  const schedule = () => {
-    if (!frame) frame = requestAnimationFrame(measure);
-  };
+  const { schedule, cancel } = coalescePerFrame(measure);
 
   onMount(() => {
     schedule();
@@ -32,7 +28,7 @@ export function useScrollDistance() {
     );
 
     return () => {
-      cancelAnimationFrame(frame);
+      cancel();
       unregisterScroll();
       unregisterResize();
     };

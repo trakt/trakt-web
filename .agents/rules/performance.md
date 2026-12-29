@@ -58,7 +58,8 @@ bundle/critical render path, images, or tests of any of these.
   `requestAnimationFrame`.** At most one rAF per frame, only paint-affecting
   work in the callback. This also beats a trailing debounce for infinite-scroll
   checks: a debounce fires after the fling ends, so the next page is requested
-  late (`useLazyLoader`).
+  late. `coalescePerFrame` (`$lib/utils/timing/coalescePerFrame.ts`) gives you
+  `schedule` and `cancel` (`useLazyLoader`).
   [MDN: `requestAnimationFrame`](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame).
 - **Don't rAF-throttle `pointermove`;** user agents already coalesce it. Use
   `PointerEvent.getCoalescedEvents()` only when sub-frame fidelity matters.

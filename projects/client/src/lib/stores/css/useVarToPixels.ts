@@ -1,6 +1,7 @@
 import { browser } from '$app/environment';
 import { assertDefined } from '$lib/utils/assert/assertDefined.ts';
 import { GlobalEventBus } from '$lib/utils/events/GlobalEventBus.ts';
+import { coalescePerFrame } from '$lib/utils/timing/coalescePerFrame.ts';
 import { BehaviorSubject } from 'rxjs';
 import { onDestroy } from 'svelte';
 
@@ -45,22 +46,17 @@ export function useVarToPixels(variable: string, isStable = true) {
 
   if (isStable) return value.asObservable();
 
-  let frame = 0;
-  const scheduleCalculate = () => {
-    if (frame) return;
-    frame = requestAnimationFrame(() => {
-      frame = 0;
-      value.next(calculate(variable));
-    });
-  };
+  const { schedule, cancel } = coalescePerFrame(() =>
+    value.next(calculate(variable)),
+  );
 
   const unregisterResize = GlobalEventBus.getInstance().register(
     'resize',
-    scheduleCalculate,
+    schedule,
   );
 
   onDestroy(() => {
-    if (frame) cancelAnimationFrame(frame);
+    cancel();
     unregisterResize();
   });
 

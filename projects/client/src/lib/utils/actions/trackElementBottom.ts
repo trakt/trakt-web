@@ -1,11 +1,10 @@
 import { GlobalEventBus } from '../events/GlobalEventBus.ts';
+import { coalescePerFrame } from '../timing/coalescePerFrame.ts';
 
 export function trackElementBottom(node: HTMLElement, cssVarName: string) {
-  let frame = 0;
   let written: number | null = null;
 
   function update() {
-    frame = 0;
     const bottom = Math.round(node.getBoundingClientRect().bottom);
     if (bottom === written) return;
 
@@ -13,9 +12,7 @@ export function trackElementBottom(node: HTMLElement, cssVarName: string) {
     document.documentElement.style.setProperty(cssVarName, `${bottom}px`);
   }
 
-  function schedule() {
-    if (!frame) frame = requestAnimationFrame(update);
-  }
+  const { schedule, cancel } = coalescePerFrame(update);
 
   update();
 
@@ -24,14 +21,14 @@ export function trackElementBottom(node: HTMLElement, cssVarName: string) {
     schedule,
   );
   const resizeObserver = new ResizeObserver(() => {
-    cancelAnimationFrame(frame);
+    cancel();
     update();
   });
   resizeObserver.observe(node);
 
   return {
     destroy() {
-      cancelAnimationFrame(frame);
+      cancel();
       unregisterScroll();
       resizeObserver.disconnect();
       document.documentElement.style.removeProperty(cssVarName);
