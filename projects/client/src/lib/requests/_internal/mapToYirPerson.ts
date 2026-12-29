@@ -1,3 +1,4 @@
+import { dedupe } from '$lib/utils/array/dedupe.ts';
 import type { PersonResponse } from '@trakt/api';
 import type { YirPerson, YirPersonTitle } from '../models/YirPerson.ts';
 import { mapToHeadshot } from './mapToHeadshot.ts';
@@ -32,19 +33,6 @@ function mapTitle(raw: RawYirPersonTitle): YirPersonTitle {
   };
 }
 
-// Titles are keyed by `key` everywhere they render, so drop any duplicate that
-// would collide on that composite key and crash the keyed `{#each}`.
-function dedupeTitles(titles: RawYirPersonTitle[]): YirPersonTitle[] {
-  const seen = new Set<string>();
-
-  return titles.map(mapTitle).filter((title) => {
-    if (seen.has(title.key)) return false;
-
-    seen.add(title.key);
-    return true;
-  });
-}
-
 function mapPerson(raw: RawYirPerson): YirPerson {
   return {
     id: raw.person.ids.trakt,
@@ -55,7 +43,7 @@ function mapPerson(raw: RawYirPerson): YirPerson {
       images: raw.person.images,
     }),
     count: raw.count,
-    titles: dedupeTitles(raw.titles),
+    titles: dedupe((title) => title.key, raw.titles.map(mapTitle)),
   };
 }
 
