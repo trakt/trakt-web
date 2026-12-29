@@ -8,16 +8,14 @@
     header,
     footer,
     coverSrc,
-    variant = "default",
   }: {
     coverSrc?: HttpsUrl;
     header: Snippet;
     footer: Snippet;
-    variant?: "default" | "gradient";
   } & ChildrenProps = $props();
 </script>
 
-<div class="trakt-review-content" data-variant={variant}>
+<div class="trakt-review-content">
   {#if coverSrc}
     {#key coverSrc}
       <div
@@ -73,14 +71,6 @@
     transition-property: background, height, padding, gap;
 
     z-index: var(--layer-base);
-  }
-
-  .trakt-review-content[data-variant="gradient"] {
-    background: radial-gradient(
-      60.59% 305.37% at 100% 100%,
-      var(--color-review-accent) 0%,
-      var(--color-review-base) 100%
-    );
   }
 
   .trakt-review-content-cover-image {

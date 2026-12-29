@@ -3,7 +3,6 @@
   import type { DiscoverMode } from "$lib/features/filters/models/DiscoverMode";
   import { useFilter } from "$lib/features/filters/useFilter";
   import { useRecommendedMode } from "$lib/features/recommendations/useRecommendedMode";
-  import type { Snippet } from "svelte";
   import DrilledMediaList from "../drilldown/DrilledMediaList.svelte";
   import AnticipatedRecommendedListItem from "./AnticipatedRecommendedListItem.svelte";
   import { extractWatchWindowParam } from "./extractWatchWindowParam";
@@ -12,12 +11,10 @@
   import { useRecommendedList } from "./useRecommendedList";
 
   type RecommendedListProps = {
-    title?: string;
     type: DiscoverMode;
-    actions?: Snippet;
   };
 
-  const { title, type, actions }: RecommendedListProps = $props();
+  const { type }: RecommendedListProps = $props();
   const { filterMap } = useFilter();
   const { isAnticipated } = useRecommendedMode();
 </script>
@@ -25,14 +22,12 @@
 {#if $isAnticipated}
   <DrilledMediaList
     id="view-all-anticipated-recommended-{type}"
-    {title}
     {type}
     filter={{
       ...$filterMap,
       ...extractWatchWindowParam(page.url.searchParams),
     }}
     useList={(params) => useAnticipatedRecommendedList(params)}
-    {actions}
   >
     {#snippet item(media)}
       <AnticipatedRecommendedListItem
@@ -46,14 +41,12 @@
 {:else}
   <DrilledMediaList
     id="view-all-recommended-{type}"
-    {title}
     {type}
     filter={{
       ...$filterMap,
       ...extractWatchWindowParam(page.url.searchParams),
     }}
     useList={(params) => useRecommendedList(params)}
-    {actions}
   >
     {#snippet item(media)}
       <RecommendedListItem

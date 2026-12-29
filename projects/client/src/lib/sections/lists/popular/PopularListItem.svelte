@@ -7,16 +7,14 @@
     type,
     media,
     style,
-    popupActions,
     mode,
-  }: MediaCardProps<PopularEntry> = $props();
+  }: Omit<MediaCardProps<PopularEntry>, "popupActions"> = $props();
 </script>
 
 <DefaultMediaItem
   {type}
   {media}
   {style}
-  {popupActions}
   {mode}
   source="popular"
   canDeemphasize
