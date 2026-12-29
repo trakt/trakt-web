@@ -4,7 +4,7 @@
   import TrackIcon from "$lib/components/icons/TrackIcon.svelte";
   import ActionButton from "../ActionButton.svelte";
   import Button from "../Button.svelte";
-  import { useDangerButton } from "../_internal/useDangerButton";
+  import { useDangerButton } from "../useDangerButton";
   import { RemoveFromHistoryButtonIntlProvider } from "./RemoveFromHistoryButtonIntlProvider";
   import type { RemoveFromHistoryButtonProps } from "./RemoveFromHistoryButtonProps";
 

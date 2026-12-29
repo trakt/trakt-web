@@ -1,4 +1,4 @@
-import { EMPTY_RATINGS } from '$lib/components/summary/_internal/getDisplayableRatings.ts';
+import { EMPTY_RATINGS } from '$lib/components/summary/getDisplayableRatings.ts';
 import { useQuery } from '$lib/features/query/useQuery.ts';
 import type { EpisodeEntry } from '$lib/requests/models/EpisodeEntry.ts';
 import type { MediaEntry } from '$lib/requests/models/MediaEntry.ts';

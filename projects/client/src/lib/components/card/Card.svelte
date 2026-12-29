@@ -5,7 +5,7 @@
   import { whenInViewport } from "$lib/utils/actions/whenInViewport";
   import { writable } from "$lib/utils/store/WritableSubject";
   import type { Attachment } from "svelte/attachments";
-  import { dPadTrigger } from "./_internal/dPadTrigger";
+  import { dPadTrigger } from "./dPadTrigger";
 
   const {
     children,

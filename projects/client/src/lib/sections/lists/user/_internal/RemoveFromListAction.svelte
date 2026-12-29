@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { useDangerButton } from "$lib/components/buttons/_internal/useDangerButton";
+  import { useDangerButton } from "$lib/components/buttons/useDangerButton";
   import DropdownItem from "$lib/components/dropdown/DropdownItem.svelte";
   import BookmarkIcon from "$lib/components/icons/BookmarkIcon.svelte";
   import { ConfirmationType } from "$lib/features/confirmation/models/ConfirmationType";
