@@ -11,11 +11,9 @@ export type LineChartProps = {
   tooltip?: Snippet<[TooltipArgs]>;
   /**
    * Zero-based series slot driving color + high-contrast hatch pattern via the
-   * `--viz-*` tokens. Wraps past eight series. Ignored when `color` is set.
+   * `--viz-*` tokens. Wraps past eight series.
    */
   seriesIndex?: number;
-  /** Explicit CSS color override; defaults to the `seriesIndex` viz token. */
-  color?: string;
   /** Fill the area beneath the line (turns the primitive into an area chart). */
   showArea?: boolean;
   /**
@@ -28,12 +26,6 @@ export type LineChartProps = {
   showDots?: boolean;
   /** Sparse labels rendered under the axis; index-aligned, empty strings skipped. */
   tickLabels?: string[];
-  /** CSS color for the area fill; defaults to a `color` vertical fade gradient. */
-  fillColor?: string;
-  /** CSS color for the hover/pin marker dot. Defaults to `color`. */
-  dotColor?: string;
-  /** CSS color for the marker dot's outer halo. */
-  dotHaloColor?: string;
   /** Accessible chart summary; also rendered as the screen-reader figcaption. */
   label?: string;
   /** CSS height for the plot. Defaults to `var(--height-area-chart)`. */

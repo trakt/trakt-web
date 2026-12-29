@@ -1,9 +1,7 @@
 export type SparklineProps = {
   values: number[];
-  /** Zero-based series slot driving color via `--viz-*`. Ignored if `color` set. */
+  /** Zero-based series slot driving color via `--viz-*`. */
   seriesIndex?: number;
-  /** Explicit CSS color override; defaults to the `seriesIndex` viz token. */
-  color?: string;
   /** Fill the area beneath the line with a vertical fade. */
   showArea?: boolean;
   /** Accessible summary; rendered as a screen-reader figcaption. */
