@@ -192,6 +192,34 @@ describe('ImdbParser', () => {
       expect(result).toHaveLength(0);
     });
 
+    it('should skip rows without a rating', async () => {
+      mockParseCsvFile.mockResolvedValue([
+        {
+          Const: 'tt0468569',
+          'Your Rating': '9',
+          'Date Rated': '2022-01-01',
+          Title: 'The Dark Knight',
+          Year: '2008',
+          'Title Type': 'Movie',
+        },
+        {
+          Const: 'tt0903747',
+          'Your Rating': '',
+          'Date Rated': '',
+          Title: 'Breaking Bad',
+          Year: '2008',
+          'Title Type': 'TV Series',
+        },
+      ]);
+
+      const result = await ImdbParser.parse([dummyFile]);
+
+      expect(result.map(({ action, ids }) => [action, ids.imdb])).toEqual([
+        ['ratings', 'tt0468569'],
+        ['history', 'tt0468569'],
+      ]);
+    });
+
     it('skips rows with missing Const', async () => {
       mockParseCsvFile.mockResolvedValue([
         {
@@ -269,6 +297,70 @@ describe('ImdbParser', () => {
   });
 
   describe('parse – watchlist file', () => {
+    it('should keep every title on the watchlist when the first one is rated', async () => {
+      mockParseCsvFile.mockResolvedValue([
+        {
+          Position: '1',
+          Const: 'tt0903747',
+          Created: '2021-07-04',
+          Title: 'Breaking Bad',
+          Year: '2008',
+          'Title Type': 'TV Series',
+          'Your Rating': '9',
+          'Date Rated': '2022-01-01',
+        },
+        {
+          Position: '2',
+          Const: 'tt0468569',
+          Created: '2021-07-04',
+          Title: 'The Dark Knight',
+          Year: '2008',
+          'Title Type': 'Movie',
+          'Your Rating': '',
+          'Date Rated': '',
+        },
+      ]);
+
+      const result = await ImdbParser.parse([dummyFile]);
+
+      expect(result.map(({ action, ids }) => [action, ids.imdb])).toEqual([
+        ['watchlist', 'tt0903747'],
+        ['watchlist', 'tt0468569'],
+      ]);
+    });
+
+    it('should keep every title on the watchlist when a later one is rated', async () => {
+      mockParseCsvFile.mockResolvedValue([
+        {
+          Position: '2',
+          Const: 'tt0468569',
+          Created: '2021-07-04',
+          Title: 'The Dark Knight',
+          Year: '2008',
+          'Title Type': 'Movie',
+          'Your Rating': '',
+          'Date Rated': '',
+        },
+        {
+          Position: '1',
+          Const: 'tt0903747',
+          Created: '2021-07-04',
+          Title: 'Breaking Bad',
+          Year: '2008',
+          'Title Type': 'TV Series',
+          'Your Rating': '9',
+          'Date Rated': '2022-01-01',
+        },
+      ]);
+
+      const result = await ImdbParser.parse([dummyFile]);
+
+      expect(result.map(({ action, ids }) => [action, ids.imdb])).toEqual([
+        ['watchlist', 'tt0468569'],
+        ['watchlist', 'tt0903747'],
+      ]);
+    });
+
     it('emits a watchlist item for a movie', async () => {
       mockParseCsvFile.mockResolvedValue([
         {

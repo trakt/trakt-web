@@ -36,9 +36,10 @@ function toImportType(titleType?: string): UniversalImportItem['type'] {
 
 function parseRatingsRow(row: ImdbRatingsRow): UniversalImportItem[] {
   if (!row.Const?.startsWith('tt')) return [];
+  if (!row['Your Rating']) return [];
 
   const type = toImportType(row['Title Type']);
-  const rating = row['Your Rating'] ? Number(row['Your Rating']) : undefined;
+  const rating = Number(row['Your Rating']);
   const ratedAt = toImportISOString(row['Date Rated']);
 
   const ratingItem: UniversalImportItem = {
@@ -75,9 +76,18 @@ function parseWatchlistRow(row: ImdbWatchlistRow): UniversalImportItem | null {
   };
 }
 
+const WATCHLIST_ONLY_COLUMNS = ['Position', 'Created'];
+
+function isWatchlistFile(rows: unknown[]): boolean {
+  const first = rows.at(0) as Record<string, unknown>;
+  return WATCHLIST_ONLY_COLUMNS.some((column) => column in first);
+}
+
 function isRatingsFile(rows: unknown[]): boolean {
-  const first = rows[0] as Record<string, unknown>;
-  return Boolean(first?.['Your Rating']);
+  if (isWatchlistFile(rows)) return false;
+
+  const first = rows.at(0) as Record<string, unknown>;
+  return Boolean(first['Your Rating']);
 }
 
 async function parseImdbFile(file: File): Promise<UniversalImportItem[]> {
