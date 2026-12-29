@@ -1,4 +1,4 @@
-import type { ComingSoonEntry } from './putFollowedFirst.ts';
+import type { ComingSoonEntry } from '$lib/requests/models/ComingSoonEntry.ts';
 
 export type ComingSoonRowEntry =
   | ComingSoonEntry

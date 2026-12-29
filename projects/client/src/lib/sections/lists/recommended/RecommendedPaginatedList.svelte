@@ -8,7 +8,7 @@
   import AnticipatedRecommendedListItem from "./AnticipatedRecommendedListItem.svelte";
   import { extractWatchWindowParam } from "./extractWatchWindowParam";
   import RecommendedListItem from "./RecommendedListItem.svelte";
-  import { useComingSoonList } from "./useComingSoonList";
+  import { useAnticipatedRecommendedList } from "./useAnticipatedRecommendedList";
   import { useRecommendedList } from "./useRecommendedList";
 
   type RecommendedListProps = {
@@ -31,7 +31,7 @@
       ...$filterMap,
       ...extractWatchWindowParam(page.url.searchParams),
     }}
-    useList={(params) => useComingSoonList(params)}
+    useList={(params) => useAnticipatedRecommendedList(params)}
     {actions}
   >
     {#snippet item(media)}

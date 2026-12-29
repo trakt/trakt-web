@@ -27,9 +27,6 @@ function mockAccount({ vip }: { vip: boolean }) {
 
   server.use(
     http.get('http://localhost/users/settings', () => HttpResponse.json(user)),
-    http.get('http://localhost/users/me/following/people/titles', () =>
-      HttpResponse.json([]),
-    ),
   );
 }
 
@@ -79,7 +76,7 @@ describe('store: useComingSoonRow', () => {
     },
   );
 
-  it('should add the follow card for VIPs', async () => {
+  it('should start with the follow card for VIPs', async () => {
     mockAccount({ vip: true });
 
     const shown = await renderShownKeys();
