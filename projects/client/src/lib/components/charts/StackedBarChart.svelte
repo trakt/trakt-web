@@ -1,6 +1,5 @@
 <script lang="ts">
   import * as m from "$lib/features/i18n/messages.ts";
-  import { useDimensionObserver } from "$lib/stores/css/useDimensionObserver";
   import { sum } from "$lib/utils/number/sum.ts";
   import { time } from "$lib/utils/timing/time";
   import { scaleBand, scaleLinear } from "d3";
@@ -9,6 +8,7 @@
   import { nextVizId } from "./_internal/nextVizId.ts";
   import { vizSeriesSlot } from "./vizSeriesSlot.ts";
   import VizDefs from "./_internal/VizDefs.svelte";
+  import { useChartSize } from "./_internal/useChartSize.ts";
   import type {
     StackedBarChartProps,
     StackedTooltipArgs,
@@ -31,10 +31,9 @@
 
   const prefix = nextVizId("viz-stack");
 
-  const { observedDimension: observedWidth, observeDimension: observeWidth } =
-    useDimensionObserver("width", time.fps(30));
-  const { observedDimension: observedHeight, observeDimension: observeHeight } =
-    useDimensionObserver("height", time.fps(30));
+  const { observedWidth, observedHeight, observeSize } = useChartSize(
+    time.fps(30),
+  );
 
   const width = $derived($observedWidth);
   const height$ = $derived($observedHeight);
@@ -135,8 +134,7 @@
 
 <figure
   class="trakt-stacked-bar-chart"
-  use:observeWidth
-  use:observeHeight
+  use:observeSize
   style="--stacked-bar-chart-height: {height};"
 >
   <figcaption class="viz-caption">{label}</figcaption>
