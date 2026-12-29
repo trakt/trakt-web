@@ -1,3 +1,5 @@
+import { GlobalEventBus } from '$lib/utils/events/GlobalEventBus.ts';
+
 const STACKED_DEAL_START = 0.6;
 
 const isStacked = (node: HTMLElement) =>
@@ -68,7 +70,7 @@ export function heroScroll(node: HTMLElement, isStatic: boolean) {
 
   observer.observe(node);
   if (node.firstElementChild) observer.observe(node.firstElementChild);
-  window.addEventListener('scroll', schedule, { passive: true });
+  const unregister = GlobalEventBus.getInstance().register('scroll', schedule);
   measure();
   update();
 
@@ -79,7 +81,7 @@ export function heroScroll(node: HTMLElement, isStatic: boolean) {
       update();
     },
     destroy() {
-      window.removeEventListener('scroll', schedule);
+      unregister();
       observer.disconnect();
       cancelAnimationFrame(state.frame);
     },
