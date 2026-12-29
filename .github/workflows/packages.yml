@@ -108,6 +108,7 @@ jobs:
       - name: Bisect Major Candidates
         if: steps.cadence.outputs.major == 'true' && steps.enum_major.outputs.count != '0'
         env:
+          REVERT_ON_BUILD_FAILURE: 'true'
           TRAKT_CLIENT_ID: ${{ secrets.TRAKT_CLIENT_ID }}
         run: |
           ./.github/scripts/ncu-bisect.sh /tmp/majors.json
@@ -234,7 +235,7 @@ jobs:
         run: |
           set -euo pipefail
           {
-            echo "Automated major-bump run could not promote the following packages. Each was attempted in isolation against a clean baseline and reverted on failure."
+            echo "Automated major-bump run could not promote the following packages. Each was reverted because it failed on its own, or because the final build failed with the adopted majors combined."
             echo ""
             echo "## Reverted majors"
             echo ""

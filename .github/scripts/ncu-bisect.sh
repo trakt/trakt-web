@@ -248,12 +248,27 @@ else
   FINAL_BUILD_OK=1
 fi
 
+BUILD_LABEL=$([ "$FINAL_BUILD_OK" -eq 0 ] && echo OK || echo FAIL)
+
+if [ "$FINAL_BUILD_OK" -ne 0 ] && [ "${REVERT_ON_BUILD_FAILURE:-false}" = "true" ]; then
+  log "  ↩ reverting every bump from this pass"
+  tail -n 80 "$LOG_DIR/final-build.log" >&2
+  while IFS='=' read -r name _; do
+    echo "Final build failed with the adopted majors combined, see the run log." \
+      > "$LOG_DIR/rejected-${name//\//__}.log"
+  done < /tmp/passing.txt
+  cat /tmp/passing.txt >> /tmp/failing.txt
+  : > /tmp/passing.txt
+  reset_baseline_to_original
+  FINAL_BUILD_OK=0
+fi
+
 ADOPTED_FINAL=$(count_lines /tmp/passing.txt)
 REJECTED_FINAL=$(count_lines /tmp/failing.txt)
 log ""
 log "═══════════════════════════════════════════════════════════════════"
 log " Summary: probes=${PROBE_COUNT} | adopted=${ADOPTED_FINAL} | rejected=${REJECTED_FINAL} | elapsed=$(human_elapsed)"
-log " final build:doctor: $([ "$FINAL_BUILD_OK" -eq 0 ] && echo OK || echo FAIL)"
+log " final build:doctor: $BUILD_LABEL"
 log "═══════════════════════════════════════════════════════════════════"
 
 echo ""
