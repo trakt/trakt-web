@@ -18,7 +18,6 @@
   const {
     values,
     seriesIndex = 0,
-    color,
     showArea = false,
     label = m.chart_label_sparkline(),
     height = "var(--ni-32)",
@@ -31,7 +30,7 @@
   );
 
   const slot = $derived(vizSeriesSlot(seriesIndex));
-  const lineColor = $derived(color ?? `var(--viz-${slot})`);
+  const lineColor = $derived(`var(--viz-${slot})`);
 
   const margin = 2;
   const width = $derived($observedWidth);

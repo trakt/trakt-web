@@ -27,14 +27,10 @@
     data,
     tooltip,
     seriesIndex = 0,
-    color,
     showArea = false,
     baseline,
     showDots = false,
     tickLabels,
-    fillColor,
-    dotColor,
-    dotHaloColor,
     label = m.chart_label_line_chart(),
     height = "var(--height-area-chart)",
   }: LineChartProps = $props();
@@ -47,10 +43,10 @@
   );
 
   const slot = $derived(vizSeriesSlot(seriesIndex));
-  const lineColor = $derived(color ?? `var(--viz-${slot})`);
-  const areaFill = $derived(fillColor ?? `url(#${prefix}-area)`);
-  const resolvedDot = $derived(dotColor ?? lineColor);
-  const resolvedHalo = $derived(dotHaloColor ?? "var(--color-card-background)");
+  const lineColor = $derived(`var(--viz-${slot})`);
+  const dotStyle = $derived(
+    `fill: ${lineColor}; stroke: var(--color-card-background);`,
+  );
 
   const margin = $derived(Math.max($dotRadius + 3, 5));
   const labelBand = $derived(tickLabels ? LABEL_BAND : 0);
@@ -175,7 +171,7 @@
         <path
           class="area-path"
           d={areaPath}
-          style="d: path('{areaPath}'); fill: {areaFill};"
+          style="d: path('{areaPath}'); fill: url(#{prefix}-area);"
         />
         <!-- High-contrast hatch overlay; invisible until --viz-pattern-opacity > 0. -->
         <path
@@ -201,7 +197,7 @@
             cx={point.x}
             cy={point.y}
             r={$dotRadius * 0.8}
-            style="fill: {resolvedDot}; stroke: {resolvedHalo};"
+            style={dotStyle}
           />
         {/each}
       {/if}
@@ -230,7 +226,7 @@
           cx={activePoint.x}
           cy={activePoint.y}
           r={$dotRadius}
-          style="fill: {resolvedDot}; stroke: {resolvedHalo};"
+          style={dotStyle}
         />
       {/if}
     {/if}
