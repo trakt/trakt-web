@@ -3,14 +3,13 @@
   import { lineClamp } from "../text/lineClamp";
   import type { TabViewProps } from "./models/TabViewProps";
 
-  const { value, tabs, onChange, tabPosition = "top" }: TabViewProps = $props();
+  const { value, tabs, onChange }: TabViewProps = $props();
 
   const activeIndex = $derived(tabs.findIndex((t) => t.value === value));
 </script>
 
 <div
   class="trakt-tab-view"
-  data-tab-position={tabPosition}
   style="--tab-count: {tabs.length}; --active-index: {activeIndex}"
 >
   <Tabs.Root {value} onValueChange={onChange} class="trakt-tabs-root">
@@ -150,12 +149,6 @@
 
     .trakt-tab-content {
       padding: 0 var(--ni-8);
-    }
-
-    &[data-tab-position="bottom"] {
-      :global(.trakt-tabs-root) {
-        flex-direction: column-reverse;
-      }
     }
   }
 </style>

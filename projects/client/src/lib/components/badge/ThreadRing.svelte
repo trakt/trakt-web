@@ -1,13 +1,9 @@
 <script lang="ts">
   const {
-    weight,
-    intensity,
     opacity,
     color = "vip",
   }: {
     color?: "vip" | "gold";
-    weight?: string;
-    intensity?: number;
     opacity?: number;
   } = $props();
 </script>
@@ -16,8 +12,6 @@
   class="trakt-thread-ring"
   aria-hidden="true"
   data-color={color}
-  style:--thread-ring-weight={weight}
-  style:--thread-ring-intensity={intensity}
   style:--thread-ring-opacity={opacity}
 >
   <span class="ring-spin"><span class="ring-sweep"></span></span>

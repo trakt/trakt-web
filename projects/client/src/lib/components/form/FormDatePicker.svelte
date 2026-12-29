@@ -13,7 +13,6 @@
     disabled = false,
     value,
     label,
-    maxDate,
     required,
     validation,
   }: FormDatePickerProps = $props();
@@ -42,12 +41,5 @@
   {hasError}
   {errorLabelId}
 >
-  <DatePicker
-    {value}
-    {maxDate}
-    {label}
-    {disabled}
-    {required}
-    onChange={handleChange}
-  />
+  <DatePicker {value} {label} {disabled} {required} onChange={handleChange} />
 </FormElementWrapper>

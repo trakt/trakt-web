@@ -1,11 +1,10 @@
 <script lang="ts">
   import StemTag from "$lib/components/tags/StemTag.svelte";
-  import type { Snippet } from "svelte";
 
-  const { children, icon }: { icon?: Snippet } & ChildrenProps = $props();
+  const { children }: ChildrenProps = $props();
 </script>
 
-<StemTag {icon}>
+<StemTag>
   <p class="bold capitalize no-wrap">
     {@render children()}
   </p>
