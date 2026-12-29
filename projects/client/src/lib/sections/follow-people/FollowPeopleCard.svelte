@@ -1,5 +1,5 @@
 <script lang="ts">
-  import PeopleIcon from "$lib/components/icons/PeopleIcon.svelte";
+  import PlusIcon from "$lib/components/icons/PlusIcon.svelte";
   import Link from "$lib/components/link/Link.svelte";
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent";
   import { useTrack } from "$lib/features/analytics/useTrack";
@@ -28,7 +28,7 @@
   const faces = $derived((people ?? []).slice(0, FACE_COUNT));
 </script>
 
-<div class="trakt-follow-people-card" class:is-following={isFollowing}>
+<div class="trakt-follow-people-card">
   <Link
     href={UrlBuilder.lists.castAndCrew()}
     underline="none"
@@ -37,18 +37,11 @@
       : m.text_follow_people_card_title()}
     onclick={() => track({ source: "follow-people-card" })}
   >
-    <span class="follow-people-content" class:is-ready={isReady}>
-      <span class="follow-people-faces">
-        {#each faces as { person } (person.id)}
-          <img src={person.headshot.url.thumb} alt="" />
-        {:else}
-          <PeopleIcon />
-        {/each}
-      </span>
-      <span class="follow-people-labels">
-        <span class="follow-label bold">{m.button_text_follow()}</span>
-        <span class="following-label bold">{m.button_text_following()}</span>
-      </span>
+    <span class="follow-people-faces" class:is-ready={isReady}>
+      {#each faces as { person } (person.id)}
+        <img src={person.headshot.url.thumb} alt="" />
+      {/each}
+      <span class="follow-people-add"><PlusIcon /></span>
     </span>
   </Link>
 </div>
@@ -58,9 +51,7 @@
 
   .trakt-follow-people-card {
     flex-shrink: 0;
-    width: max-content;
-    min-width: var(--ni-64);
-    max-width: var(--ni-96);
+    width: var(--ni-72);
     height: var(--height-override-card-cover, var(--height-portrait-card-cover));
     box-sizing: border-box;
 
@@ -89,16 +80,15 @@
     }
   }
 
-  .follow-people-content {
+  .follow-people-faces {
+    --size-face: var(--ni-40);
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: var(--gap-xs);
 
     height: 100%;
-    padding-inline: var(--ni-4);
-    box-sizing: border-box;
 
     opacity: 0;
     transition: opacity var(--transition-increment) ease-in-out;
@@ -106,45 +96,39 @@
     &.is-ready {
       opacity: 1;
     }
-  }
 
-  .follow-people-faces {
-    --size-face: var(--ni-40);
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    img {
+    img,
+    .follow-people-add {
+      flex-shrink: 0;
       width: var(--size-face);
       height: var(--size-face);
       box-sizing: border-box;
       border-radius: 50%;
       border: var(--border-thickness-xs) solid var(--color-background);
-      object-fit: cover;
-      object-position: top;
 
       &:not(:first-child) {
         margin-block-start: calc(-1 * var(--ni-8));
       }
     }
-  }
 
-  .follow-people-labels {
-    display: grid;
-    justify-items: center;
-
-    font-size: var(--font-size-text-small);
-    line-height: 1.2;
-    text-align: center;
-
-    span {
-      grid-area: 1 / 1;
+    img {
+      object-fit: cover;
+      object-position: top;
     }
   }
 
-  .is-following .follow-label,
-  .trakt-follow-people-card:not(.is-following) .following-label {
-    visibility: hidden;
+  .follow-people-add {
+    display: grid;
+    place-items: center;
+
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
+    box-shadow: inset 0 0 0 var(--border-thickness-xs)
+      var(--color-text-secondary);
+
+    :global(svg) {
+      width: var(--ni-14);
+      height: var(--ni-14);
+    }
   }
 </style>
