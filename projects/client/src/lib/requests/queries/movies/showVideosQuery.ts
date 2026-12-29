@@ -1,3 +1,4 @@
+import { dedupe } from '$lib/utils/array/dedupe.ts';
 import { defineQuery } from '$lib/features/query/defineQuery.ts';
 import { api, type ApiParams } from '$lib/requests/api.ts';
 import { MediaVideoSchema } from '$lib/requests/models/MediaVideo.ts';
@@ -50,23 +51,15 @@ export const showVideosQuery = defineQuery({
   dependencies: (params) => [params.slug],
   request: showVideoRequest,
   mapper: (response) => {
-    const seen = new Set<string>();
-
-    return response.body
+    const videos = response.body
       .filter((video) => video.site === 'youtube')
-      .map(mapToMediaVideo)
-      .filter((video) => {
-        if (seen.has(video.key)) {
-          return false;
-        }
-        seen.add(video.key);
-        return true;
-      })
-      .toSorted((a, b) => {
-        return (
-          new Date(a.publishedAt).getTime() - new Date(b.publishedAt).getTime()
-        );
-      });
+      .map(mapToMediaVideo);
+
+    return dedupe((video) => video.key, videos).toSorted((a, b) => {
+      return (
+        new Date(a.publishedAt).getTime() - new Date(b.publishedAt).getTime()
+      );
+    });
   },
   schema: MediaVideoSchema.array(),
   ttl: time.hours(12),

@@ -1,16 +1,8 @@
+import { dedupe } from '$lib/utils/array/dedupe.ts';
 import type { RecommendationSource } from '../models/RecommendationSource.ts';
-import type { Source, Subgenre } from '../models/RecommendationsResponse.ts';
+import type { Source } from '../models/RecommendationsResponse.ts';
 import { mapToMovieEntry } from './mapToMovieEntry.ts';
 import { mapToShowEntry } from './mapToShowEntry.ts';
-
-function dedupeSubgenres(subgenres: Subgenre[]): Subgenre[] {
-  const seen = new Set<string>();
-  return subgenres.filter(({ slug }) => {
-    if (seen.has(slug)) return false;
-    seen.add(slug);
-    return true;
-  });
-}
 
 export function mapToRecommendationSource(
   source: Source,
@@ -26,7 +18,7 @@ export function mapToRecommendationSource(
       type: 'subgenre',
       stars: source.stars,
       ...base,
-      subgenres: dedupeSubgenres(source.subgenres),
+      subgenres: dedupe(({ slug }) => slug, source.subgenres),
     };
   }
 
