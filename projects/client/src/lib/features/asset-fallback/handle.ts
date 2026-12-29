@@ -1,32 +1,10 @@
 import type { Handle } from '@sveltejs/kit';
+import { contentTypeFor } from './contentTypeFor.ts';
 
 const IMMUTABLE_PREFIX = '/_app/immutable/';
 
 // Cloudflare's recommended cache directive for immutable assets.
 const IMMUTABLE_CACHE_CONTROL = 'public, immutable, max-age=31536000';
-
-const CONTENT_TYPE_BY_EXT: Record<string, string> = {
-  js: 'text/javascript; charset=utf-8',
-  mjs: 'text/javascript; charset=utf-8',
-  css: 'text/css; charset=utf-8',
-  map: 'application/json; charset=utf-8',
-  json: 'application/json; charset=utf-8',
-  svg: 'image/svg+xml',
-  woff: 'font/woff',
-  woff2: 'font/woff2',
-  ttf: 'font/ttf',
-  png: 'image/png',
-  jpg: 'image/jpeg',
-  jpeg: 'image/jpeg',
-  webp: 'image/webp',
-  gif: 'image/gif',
-  ico: 'image/x-icon',
-};
-
-function contentTypeForKey(key: string): string {
-  const ext = key.split('.').pop()?.toLowerCase() ?? '';
-  return CONTENT_TYPE_BY_EXT[ext] ?? 'application/octet-stream';
-}
 
 // Retains chunks/CSS/assets emitted by previous deploys so clients still
 // serving cached HTML (referencing older hashed chunk names) can resolve
@@ -56,7 +34,7 @@ export const handle: Handle = async ({ event, resolve }) => {
   const headers = new Headers({
     etag: object.httpEtag,
     'cache-control': meta.cacheControl ?? IMMUTABLE_CACHE_CONTROL,
-    'content-type': meta.contentType ?? contentTypeForKey(key),
+    'content-type': meta.contentType ?? contentTypeFor(key),
   });
 
   if (meta.contentEncoding) {

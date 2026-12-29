@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { contentTypeFor } from './content-type.ts';
+import { contentTypeFor } from './contentTypeFor.ts';
 
 describe('contentTypeFor', () => {
   it.each([
