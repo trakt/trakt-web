@@ -44,7 +44,9 @@
   import SettingsSection from "./SettingsSection.svelte";
 
   function toImportSource(value: string | null): ImportSource {
-    if (value && value in IMPORT_SOURCE_CONFIGS) return value as ImportSource;
+    if (value && Object.hasOwn(IMPORT_SOURCE_CONFIGS, value)) {
+      return value as ImportSource;
+    }
     return DEFAULT_IMPORT_SOURCE;
   }
 

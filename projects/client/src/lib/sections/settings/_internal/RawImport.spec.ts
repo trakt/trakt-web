@@ -91,6 +91,15 @@ describe('RawImport', () => {
     await waitFor(() => expect(reviewButton()).not.toBeNull());
   });
 
+  it('should fall back to the default source for an unknown one', async () => {
+    await selectSource('constructor');
+    renderComponent(RawImport, { props: {} });
+
+    await waitFor(() =>
+      expect(document.querySelector('.trakt-import-dropzone')).not.toBeNull(),
+    );
+  });
+
   it('should not review a file of the previous source', async () => {
     const { promise, resolve } = Promise.withResolvers<UniversalImportItem[]>();
     mocks.parse.mockReturnValue(promise);
