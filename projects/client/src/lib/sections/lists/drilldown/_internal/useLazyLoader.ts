@@ -2,6 +2,7 @@ import { browser } from '$app/environment';
 import { useDimensionObserver } from '$lib/stores/css/useDimensionObserver.ts';
 import { NOOP_FN } from '$lib/utils/constants.ts';
 import { GlobalEventBus } from '$lib/utils/events/GlobalEventBus.ts';
+import { coalescePerFrame } from '$lib/utils/timing/coalescePerFrame.ts';
 import { onMount } from 'svelte';
 import { isPageFilling } from './isPageFilling.ts';
 import { isScrolledFarEnough } from './isScrolledFarEnough.ts';
@@ -10,24 +11,6 @@ type UseLazyLoaderProps = {
   loadMore: () => void;
   parent: HTMLElement | Nil;
 };
-
-function coalescePerFrame(callback: () => void) {
-  let frame = 0;
-
-  return {
-    schedule() {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        callback();
-      });
-    },
-    cancel() {
-      if (frame) cancelAnimationFrame(frame);
-      frame = 0;
-    },
-  };
-}
 
 export function useLazyLoader({ loadMore, parent }: UseLazyLoaderProps) {
   if (!browser) {

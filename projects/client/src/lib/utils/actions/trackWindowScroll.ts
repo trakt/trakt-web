@@ -1,11 +1,10 @@
 import { GlobalEventBus } from '../events/GlobalEventBus.ts';
+import { coalescePerFrame } from '../timing/coalescePerFrame.ts';
 
 export function trackWindowScroll(node: HTMLElement, className: string) {
-  let frame = 0;
   let isScrolled: boolean | null = null;
 
   function update() {
-    frame = 0;
     const next = globalThis.window.scrollY > 0;
     if (next === isScrolled) return;
 
@@ -13,9 +12,7 @@ export function trackWindowScroll(node: HTMLElement, className: string) {
     node.classList.toggle(className, next);
   }
 
-  function schedule() {
-    if (!frame) frame = requestAnimationFrame(update);
-  }
+  const { schedule, cancel } = coalescePerFrame(update);
 
   update();
 
@@ -23,7 +20,7 @@ export function trackWindowScroll(node: HTMLElement, className: string) {
 
   return {
     destroy() {
-      cancelAnimationFrame(frame);
+      cancel();
       unregister();
     },
   };

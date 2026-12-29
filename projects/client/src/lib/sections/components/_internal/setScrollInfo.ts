@@ -1,4 +1,5 @@
 import { GlobalEventBus } from '$lib/utils/events/GlobalEventBus.ts';
+import { coalescePerFrame } from '$lib/utils/timing/coalescePerFrame.ts';
 import { onMount } from 'svelte';
 
 const SUB_PIXEL_OFFSET = 0.6666666666666666;
@@ -19,28 +20,21 @@ export function setScrollInfo(node: HTMLElement) {
     node.classList.toggle('scrolled-up', !isAtBottom);
   };
 
-  let frame = 0;
-  const scheduleScroll = () => {
-    if (frame) return;
-    frame = requestAnimationFrame(() => {
-      frame = 0;
-      scrollHandler();
-    });
-  };
+  const { schedule, cancel } = coalescePerFrame(scrollHandler);
 
-  node.addEventListener('scroll', scheduleScroll, { passive: true });
+  node.addEventListener('scroll', schedule, { passive: true });
   const unregisterResize = GlobalEventBus.getInstance().register(
     'resize',
-    scheduleScroll,
+    schedule,
   );
 
   onMount(scrollHandler);
 
   return {
     destroy() {
-      if (frame) cancelAnimationFrame(frame);
+      cancel();
       unregisterResize();
-      node.removeEventListener('scroll', scheduleScroll);
+      node.removeEventListener('scroll', schedule);
     },
   };
 }

@@ -1,4 +1,5 @@
 import { GlobalEventBus } from '$lib/utils/events/GlobalEventBus.ts';
+import { coalescePerFrame } from '$lib/utils/timing/coalescePerFrame.ts';
 
 const STACKED_DEAL_START = 0.6;
 
@@ -9,7 +10,7 @@ const isStacked = (node: HTMLElement) =>
 export function heroScroll(node: HTMLElement, isStatic: boolean) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const hasScrollTimeline = CSS.supports('animation-timeline: view()');
-  const state = { frame: 0, isStatic, isStacked: false, travel: 1 };
+  const state = { isStatic, isStacked: false, travel: 1 };
 
   const isScrollDriven = () =>
     hasScrollTimeline &&
@@ -31,8 +32,6 @@ export function heroScroll(node: HTMLElement, isStatic: boolean) {
   };
 
   const update = () => {
-    state.frame = 0;
-
     node.style.removeProperty('--p');
     node.style.removeProperty('--deal');
     node.classList.toggle('is-scroll-driven', isScrollDriven());
@@ -57,20 +56,22 @@ export function heroScroll(node: HTMLElement, isStatic: boolean) {
     );
   };
 
-  const schedule = () => {
-    if (state.frame || isScrollDriven()) return;
-    state.frame = requestAnimationFrame(update);
+  const { schedule, cancel } = coalescePerFrame(update);
+
+  const onScroll = () => {
+    if (isScrollDriven()) return;
+    schedule();
   };
 
   const observer = new ResizeObserver(() => {
-    cancelAnimationFrame(state.frame);
+    cancel();
     measure();
     update();
   });
 
   observer.observe(node);
   if (node.firstElementChild) observer.observe(node.firstElementChild);
-  const unregister = GlobalEventBus.getInstance().register('scroll', schedule);
+  const unregister = GlobalEventBus.getInstance().register('scroll', onScroll);
   measure();
   update();
 
@@ -83,7 +84,7 @@ export function heroScroll(node: HTMLElement, isStatic: boolean) {
     destroy() {
       unregister();
       observer.disconnect();
-      cancelAnimationFrame(state.frame);
+      cancel();
     },
   };
 }
