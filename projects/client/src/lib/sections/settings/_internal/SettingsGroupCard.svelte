@@ -5,20 +5,18 @@
   const {
     title,
     description,
-    crumb,
     action,
     variant,
     children,
   }: ChildrenProps & {
     title?: string;
     description?: string;
-    crumb?: { href: string; label: string };
     action?: Snippet;
     variant?: "vip" | "muted" | "bare";
   } = $props();
 </script>
 
-<SettingsSection {title} {description} {crumb} {action}>
+<SettingsSection {title} {description} {action}>
   <div class="trakt-settings-group-card" data-variant={variant}>
     {@render children()}
   </div>
