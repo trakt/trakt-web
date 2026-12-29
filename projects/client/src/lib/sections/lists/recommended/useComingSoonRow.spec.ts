@@ -8,8 +8,15 @@ import { server } from '$mocks/server.ts';
 import { renderStore, setAuthorization } from '$test/beds/store/renderStore.ts';
 import { waitFor } from '@testing-library/svelte';
 import { http, HttpResponse } from 'msw';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useComingSoonRow } from './useComingSoonRow.ts';
+
+const locale = vi.hoisted(() => ({ current: 'en' }));
+
+vi.mock('$lib/features/i18n/index.ts', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('$lib/features/i18n/index.ts')>()),
+  languageTag: () => locale.current,
+}));
 
 const recommendedKeys = RecommendedMoviesMappedMock.map(({ key }) => key);
 
@@ -51,7 +58,26 @@ describe('store: useComingSoonRow', () => {
     );
   });
 
-  afterEach(() => localStorage.removeItem(FEATURE_FLAG_LOCAL_STORAGE_KEY));
+  afterEach(() => {
+    locale.current = 'en';
+    localStorage.removeItem(FEATURE_FLAG_LOCAL_STORAGE_KEY);
+  });
+
+  it.each(['en', 'fr'])(
+    'should have a list as soon as it is read in %s',
+    async (language) => {
+      locale.current = language;
+      mockAccount({ vip: true });
+      const { list } = await renderStore(() =>
+        useComingSoonRow({ type: 'movie', limit: 10 }),
+      );
+
+      const lists: unknown[] = [];
+      list.subscribe((entries) => lists.push(entries)).unsubscribe();
+
+      expect(lists).toHaveLength(1);
+    },
+  );
 
   it('should add the follow card for VIPs', async () => {
     mockAccount({ vip: true });

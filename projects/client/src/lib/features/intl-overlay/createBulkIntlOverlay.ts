@@ -6,6 +6,8 @@ import {
   asapScheduler,
   BehaviorSubject,
   catchError,
+  defer,
+  distinctUntilChanged,
   from,
   map,
   type Observable,
@@ -101,6 +103,12 @@ export function createBulkIntlOverlay<T>(
   // synchronous.
   return {
     operator,
-    intlLoading$: intlLoading$.pipe(observeOn(asapScheduler)),
+    intlLoading$: defer(() =>
+      intlLoading$.pipe(
+        observeOn(asapScheduler),
+        startWith(intlLoading$.value),
+        distinctUntilChanged(),
+      ),
+    ),
   };
 }
