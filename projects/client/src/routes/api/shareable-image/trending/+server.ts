@@ -1,7 +1,4 @@
-import {
-  SHARE_TYPE_DIMENSIONS,
-  type ShareType,
-} from '$lib/features/share/models/ShareType.ts';
+import { isShareType } from '$lib/features/share/isShareType.ts';
 import { error } from '$lib/utils/console/print.ts';
 import { IS_DEV } from '$lib/utils/env/index.ts';
 import type { RequestHandler } from '@sveltejs/kit';
@@ -24,7 +21,7 @@ export const GET: RequestHandler = async (event) => {
     return new Response('Invalid type parameter', { status: 400 });
   }
 
-  if (!(variant in SHARE_TYPE_DIMENSIONS)) {
+  if (!isShareType(variant)) {
     return new Response('Invalid variant parameter', { status: 400 });
   }
 
@@ -51,7 +48,7 @@ export const GET: RequestHandler = async (event) => {
     event,
     type,
     slug,
-    shareType: variant as ShareType,
+    shareType: variant,
     cacheControl: 'public, max-age=3600',
   });
 };
