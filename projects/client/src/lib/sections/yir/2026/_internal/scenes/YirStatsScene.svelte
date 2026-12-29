@@ -7,12 +7,11 @@
   import { formatDecimal } from "$lib/utils/format/formatDecimal";
   import { formatNumber } from "$lib/utils/format/formatNumber";
   import { toHumanClockTime } from "$lib/utils/formatting/date/toHumanClockTime";
-  import { toHumanMonth } from "$lib/utils/formatting/date/toHumanMonth";
   import { toHumanShortDate } from "$lib/utils/formatting/date/toHumanShortDate";
-  import { setMonth } from "date-fns/setMonth";
   import { yirMediaUnit } from "$lib/sections/yir/_internal/yirMediaUnit";
   import { yirWeekRange } from "$lib/sections/yir/_internal/yirWeekRange";
-  import { peakHour } from "./peakHour";
+  import { peakHour } from "$lib/sections/yir/_internal/peakHour";
+  import { toYirMonthName } from "$lib/sections/yir/_internal/toYirMonthName";
   import { peakWeek } from "./peakWeek";
   import YirBars from "./YirBars.svelte";
   import YirCountUp from "./YirCountUp.svelte";
@@ -51,16 +50,16 @@
 
   const monthly = $derived(
     (stats.distributions?.monthly ?? []).map((value, month) => {
-      const label = toHumanMonth(
-        setMonth(new Date(0), month),
-        languageTag(),
-        "short",
-      );
+      const label = toYirMonthName({
+        month,
+        locale: languageTag(),
+        format: "short",
+      });
       return {
         value,
         label,
         main: m.yir_2024_stats_tooltip_plays({ count: formatNumber(value) }),
-        sub: toHumanMonth(setMonth(new Date(0), month), languageTag()),
+        sub: toYirMonthName({ month, locale: languageTag() }),
       };
     }),
   );

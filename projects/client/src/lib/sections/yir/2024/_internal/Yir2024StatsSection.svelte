@@ -8,10 +8,8 @@
   import { formatDecimal } from "$lib/utils/format/formatDecimal";
   import { formatNumber } from "$lib/utils/format/formatNumber";
   import { toHumanClockTime } from "$lib/utils/formatting/date/toHumanClockTime";
-  import { toHumanMonth } from "$lib/utils/formatting/date/toHumanMonth";
   import { toHumanShortDate } from "$lib/utils/formatting/date/toHumanShortDate";
   import { addDays } from "date-fns/addDays";
-  import { setMonth } from "date-fns/setMonth";
   import { startOfYear } from "date-fns/startOfYear";
 
   import MessageWithBold from "$lib/components/text/MessageWithBold.svelte";
@@ -19,6 +17,8 @@
   import Yir2024LineChart from "./Yir2024LineChart.svelte";
   import Yir2024SectionHeader from "./Yir2024SectionHeader.svelte";
   import Yir2024WeeklyPlaysChart from "./Yir2024WeeklyPlaysChart.svelte";
+  import { peakHour } from "../../_internal/peakHour";
+  import { toYirMonthName } from "../../_internal/toYirMonthName";
 
   const {
     type,
@@ -53,11 +53,10 @@
     };
   });
 
-  const peakHour = $derived.by(() => {
-    const hourly = stats.distributions?.hourly;
-    if (!hourly || hourly.length === 0) return null;
-    const maxValue = Math.max(...hourly);
-    const hour = hourly.indexOf(maxValue);
+  const topHour = $derived.by(() => {
+    const hour = peakHour(stats.distributions?.hourly ?? []);
+    if (hour === null) return null;
+
     return toHumanClockTime(new Date(2000, 0, 1, hour), languageTag());
   });
 
@@ -93,7 +92,7 @@
       // The distribution stores minutes per bucket; the card frames hours so
       // we convert before rendering.
       value: Math.round(value / 60),
-      label: toHumanMonth(setMonth(new Date(0), index), locale, "short"),
+      label: toYirMonthName({ month: index, locale, format: "short" }),
     }));
   });
 
@@ -128,10 +127,10 @@
               />
             </p>
           {/if}
-          {#if peakHour}
+          {#if topHour}
             <p>
               <MessageWithBold
-                message={m.yir_2024_stats_most_popular_time({ time: peakHour })}
+                message={m.yir_2024_stats_most_popular_time({ time: topHour })}
               />
             </p>
           {/if}
