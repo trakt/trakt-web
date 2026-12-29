@@ -12,6 +12,7 @@ import { defineMutation } from '$lib/features/query/defineMutation.ts';
 import { useMutation } from '$lib/features/query/useMutation.ts';
 import { InvalidateAction } from '$lib/requests/models/InvalidateAction.ts';
 import type { MediaType } from '$lib/requests/models/MediaType.ts';
+import { toBulkPayload } from '$lib/sections/media-actions/_internal/toBulkPayload.ts';
 import { withPendingIntent } from '$lib/sections/media-actions/_internal/withPendingIntent.ts';
 import { combineLatest, distinctUntilChanged, map } from 'rxjs';
 
@@ -20,18 +21,6 @@ export type FavoritesStoreProps = {
   id: number;
   title: string;
 };
-
-function getFavoritesPayload({
-  type,
-  id,
-}: Pick<FavoritesStoreProps, 'type' | 'id'>) {
-  switch (type) {
-    case 'movie':
-      return { movies: [{ ids: { trakt: id } }] };
-    case 'show':
-      return { shows: [{ ids: { trakt: id } }] };
-  }
-}
 
 export function useFavorites({ type, id }: FavoritesStoreProps) {
   const { favorites } = useUser();
@@ -75,7 +64,7 @@ export function useFavorites({ type, id }: FavoritesStoreProps) {
         executeOrEnqueue({
           endpoint: action === 'add' ? 'favorites:add' : 'favorites:remove',
           keys: [toMediaKey(type, id)],
-          body: getFavoritesPayload({ type, id }),
+          body: toBulkPayload(type, [id]),
           invalidations: [InvalidateAction.Favorited(type)],
         }),
       invalidations: whenExecuted([InvalidateAction.Favorited(type)]),
