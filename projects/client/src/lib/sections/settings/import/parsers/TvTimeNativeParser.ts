@@ -1,6 +1,7 @@
 import type { UniversalImportItem } from '../ImportTypes.ts';
 import type { FileParser } from './ParserInterface.ts';
 import { parseCsvFile } from './utils/parseCsvFile.ts';
+import { toInt } from './utils/toInt.ts';
 import { toImportISOString } from './utils/toImportISOString.ts';
 
 type TvTimeNativeRow = {
@@ -22,10 +23,8 @@ function parseWatchedAt(row: TvTimeNativeRow): string | undefined {
 }
 
 function parseNativeRow(row: TvTimeNativeRow): UniversalImportItem | null {
-  if (!row.episode_id) return null;
-
-  const tvdbId = parseInt(row.episode_id, 10);
-  if (isNaN(tvdbId)) return null;
+  const tvdbId = toInt(row.episode_id);
+  if (tvdbId === undefined) return null;
 
   const watchedAt = parseWatchedAt(row);
 
@@ -56,8 +55,8 @@ export const TvTimeNativeParser: FileParser = {
 
     const rows = await parseCsvFile(file);
 
-    return (rows as TvTimeNativeRow[])
-      .map(parseNativeRow)
-      .filter((item): item is UniversalImportItem => item !== null);
+    return (rows as TvTimeNativeRow[]).flatMap(
+      (row) => parseNativeRow(row) ?? [],
+    );
   },
 };

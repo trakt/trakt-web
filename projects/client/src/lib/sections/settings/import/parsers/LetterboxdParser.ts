@@ -39,10 +39,7 @@ function toValidItems<T>(
   rows: ReadonlyArray<T>,
   parse: (row: T) => UniversalImportItem | null,
 ): UniversalImportItem[] {
-  return rows
-    .map(parse)
-    .filter((r): r is UniversalImportItem => r !== null)
-    .filter(isValidItem);
+  return rows.flatMap((row) => parse(row) ?? []).filter(isValidItem);
 }
 
 function parseDiaryRow(row: LetterboxdDiaryRow): UniversalImportItem | null {

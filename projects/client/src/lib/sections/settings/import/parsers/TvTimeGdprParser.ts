@@ -462,20 +462,16 @@ function parseGdprRows({
 }): UniversalImportItem[] {
   const episodes = dedupeSameMinutePlays(
     v2Rows.length > 0
-      ? v2Rows
-          .map(parseV2Episode)
-          .filter((item): item is UniversalImportItem => item !== null)
+      ? v2Rows.flatMap((row) => parseV2Episode(row) ?? [])
       : v1Rows
           .filter((row) => row.entity_type === 'episode')
-          .map(parseV1Episode)
-          .filter((item): item is UniversalImportItem => item !== null),
+          .flatMap((row) => parseV1Episode(row) ?? []),
   );
 
   const movies = dedupeSameMinutePlays(
     v1Rows
       .filter((row) => row.entity_type === 'movie')
-      .map(parseV1Movie)
-      .filter((item): item is UniversalImportItem => item !== null),
+      .flatMap((row) => parseV1Movie(row) ?? []),
   );
 
   const watchedShowIds = new Set(

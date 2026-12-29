@@ -165,28 +165,20 @@ function parseCsvRows(
   rows: Record<string, unknown>[],
 ): UniversalImportItem[] {
   if (basename.includes('lists')) {
-    return rows
-      .map((row) => parseListRow(row as ListRow))
-      .filter((item): item is UniversalImportItem => item !== null);
+    return rows.flatMap((row) => parseListRow(row as ListRow) ?? []);
   }
   // series-episodes must be checked before series (both start "tvtime-series").
   if (
     basename.includes('series-episodes') ||
     'series_tvdb_id' in (rows[0] ?? {})
   ) {
-    return rows
-      .map((row) => parseEpisodeRow(row as EpisodeRow))
-      .filter((item): item is UniversalImportItem => item !== null);
+    return rows.flatMap((row) => parseEpisodeRow(row as EpisodeRow) ?? []);
   }
   if (basename.includes('movies')) {
-    return rows
-      .map((row) => parseMovieRow(row as MovieRow))
-      .filter((item): item is UniversalImportItem => item !== null);
+    return rows.flatMap((row) => parseMovieRow(row as MovieRow) ?? []);
   }
   if (basename.includes('series')) {
-    return rows
-      .map((row) => parseSeriesRow(row as SeriesRow))
-      .filter((item): item is UniversalImportItem => item !== null);
+    return rows.flatMap((row) => parseSeriesRow(row as SeriesRow) ?? []);
   }
   return [];
 }
