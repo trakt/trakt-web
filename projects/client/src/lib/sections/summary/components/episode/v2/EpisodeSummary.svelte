@@ -26,7 +26,7 @@
     episodeIntl,
     crew,
     posterSrc,
-  }: Omit<EpisodeSummaryProps, "seasons" | "streamon"> & { posterSrc: string } =
+  }: Omit<EpisodeSummaryProps, "seasons" | "streamOn"> & { posterSrc: string } =
     $props();
   const type = "episode" as const;
 
