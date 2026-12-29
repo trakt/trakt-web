@@ -1,5 +1,6 @@
 import type { MediaType } from '$lib/requests/models/MediaType.ts';
 import { error } from '$lib/utils/console/print.ts';
+import { toUtcDayKey } from '$lib/utils/date/toUtcDayKey.ts';
 import { time } from '$lib/utils/timing/time.ts';
 import { pickDailyEntry } from './pickDailyEntry.ts';
 
@@ -24,8 +25,6 @@ type FindRecentPickProps = {
 
 const LOOKBACK_DAYS = 7;
 
-const toDay = (date: Date) => date.toISOString().slice(0, 10);
-
 const toKey = (type: MediaType, day: string) =>
   `images/share/trending/${type}/${day}.txt`;
 
@@ -36,7 +35,7 @@ const readPick = async (bucket: SlugStore | Nil, key: string) => {
 
 async function findRecentPick({ type, now, bucket }: FindRecentPickProps) {
   const days = Array.from({ length: LOOKBACK_DAYS }, (_, index) =>
-    toDay(new Date(now.getTime() - time.days(index + 1))),
+    toUtcDayKey(new Date(now.getTime() - time.days(index + 1))),
   );
   const picks = await Promise.all(
     days.map((day) => readPick(bucket, toKey(type, day))),
@@ -49,13 +48,13 @@ export async function resolveTrendingSlug(
   props: ResolveTrendingSlugProps,
 ): Promise<string | undefined> {
   const { type, date, now, bucket, fetchSlugs } = props;
-  const day = toDay(date);
+  const day = toUtcDayKey(date);
   const key = toKey(type, day);
 
   const stored = await readPick(bucket, key);
   if (stored) return stored;
 
-  if (day !== toDay(now)) {
+  if (day !== toUtcDayKey(now)) {
     return resolveTrendingSlug({ ...props, date: now });
   }
 

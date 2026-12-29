@@ -7,7 +7,7 @@ import {
 } from '$lib/requests/queries/calendars/upcomingEpisodesQuery.ts';
 import { upcomingMediaQuery } from '$lib/requests/queries/calendars/upcomingMediaQuery.ts';
 import { upcomingMoviesQuery } from '$lib/requests/queries/calendars/upcomingMoviesQuery.ts';
-import { assertDefined } from '$lib/utils/assert/assertDefined.ts';
+import { toUtcDayKey } from '$lib/utils/date/toUtcDayKey.ts';
 import { toLoadingState } from '$lib/utils/requests/toLoadingState.ts';
 import { map } from 'rxjs';
 import type { CalendarChunkResult } from '../models/CalendarChunkResult.ts';
@@ -18,10 +18,8 @@ export type CalendarItem = UpcomingEpisodeEntry | MediaEntry;
 type CalendarItems = CalendarItem[];
 
 function typeToQuery({ start, days, type, filter }: CalendarSourceParams) {
-  const [YYYY_MM_DD] = start.toISOString().split('T');
-
   const params = {
-    startDate: assertDefined(YYYY_MM_DD, 'Could not extract start date.'),
+    startDate: toUtcDayKey(start),
     days,
     filter,
   };
