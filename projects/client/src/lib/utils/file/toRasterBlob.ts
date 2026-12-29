@@ -58,32 +58,26 @@ export async function toRasterBlob({
     size,
   });
 
-  const url = URL.createObjectURL(
-    new Blob([withExplicitSize(root, width, height)], {
-      type: 'image/svg+xml',
-    }),
-  );
+  const url = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
+    withExplicitSize(root, width, height),
+  )}`;
 
-  try {
-    const image = await loadImage(url);
-    const canvas = globalThis.document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
+  const image = await loadImage(url);
+  const canvas = globalThis.document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
 
-    const context = canvas.getContext('2d');
-    if (!context) throw new Error('Canvas is not available');
+  const context = canvas.getContext('2d');
+  if (!context) throw new Error('Canvas is not available');
 
-    const fill =
-      background ?? (format === 'jpg' ? JPG_FALLBACK_BACKGROUND : undefined);
-    if (fill) {
-      context.fillStyle = fill;
-      context.fillRect(0, 0, width, height);
-    }
-
-    context.drawImage(image, 0, 0, width, height);
-
-    return await canvasToBlob(canvas, toRasterMime(format));
-  } finally {
-    URL.revokeObjectURL(url);
+  const fill =
+    background ?? (format === 'jpg' ? JPG_FALLBACK_BACKGROUND : undefined);
+  if (fill) {
+    context.fillStyle = fill;
+    context.fillRect(0, 0, width, height);
   }
+
+  context.drawImage(image, 0, 0, width, height);
+
+  return await canvasToBlob(canvas, toRasterMime(format));
 }
