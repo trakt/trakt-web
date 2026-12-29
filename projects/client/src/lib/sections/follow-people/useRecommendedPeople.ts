@@ -54,6 +54,7 @@ export function useRecommendedPeople({ source }: { source: string }) {
       key: 'person:hide',
       request: hideRecommendedPersonRequest,
       invalidations: [InvalidateAction.User.HidePerson],
+      onFailure: 'inline',
     }),
   );
 

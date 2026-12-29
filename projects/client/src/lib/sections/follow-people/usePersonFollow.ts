@@ -41,6 +41,7 @@ export function usePersonFollow({ person, source }: UsePersonFollowProps) {
           : 'failed';
       },
       invalidations: [InvalidateAction.User.FollowPerson],
+      onFailure: 'inline',
     }),
   );
 
