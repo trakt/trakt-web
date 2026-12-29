@@ -1,4 +1,5 @@
 import { libraryQuery } from '$lib/requests/queries/sync/libraryQuery.ts';
+import { InvalidateAction } from '$lib/requests/models/InvalidateAction.ts';
 import { useInvalidator } from '$lib/stores/useInvalidator.ts';
 import { MediaLibraryResponseMock } from '$mocks/data/sync/response/MediaLibraryResponseMock.ts';
 import { server } from '$mocks/server.ts';
@@ -79,6 +80,21 @@ describe('util: getClearProperties', () => {
     });
 
     expect(totalCount).toBe(3);
+  });
+
+  it('should count and refetch season ratings', () => {
+    const { totalCount, invalidations } = getClearProperties({
+      type: 'ratings',
+      input: {
+        movies: new Map<number, ReturnType<typeof rated>>(),
+        shows: new Map<number, ReturnType<typeof rated>>(),
+        seasons: new Map([[4, rated(4)]]),
+        episodes: new Map<number, ReturnType<typeof rated>>(),
+      },
+    });
+
+    expect(totalCount).toBe(1);
+    expect(invalidations).toContain(InvalidateAction.Rated('season'));
   });
 
   it('should count movies and episodes for the library', () => {

@@ -13,6 +13,7 @@ function getTotalCount(source: ClearSource) {
       return (
         source.input.movies.size +
         source.input.shows.size +
+        source.input.seasons.size +
         source.input.episodes.size
       );
     case 'history':
@@ -33,6 +34,7 @@ function getInvalidations(source: ClearSource) {
       return [
         InvalidateAction.Rated('movie'),
         InvalidateAction.Rated('show'),
+        InvalidateAction.Rated('season'),
         InvalidateAction.Rated('episode'),
       ];
     case 'history':
