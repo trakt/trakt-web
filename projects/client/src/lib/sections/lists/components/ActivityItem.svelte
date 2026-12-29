@@ -7,7 +7,6 @@
   const {
     activity,
     activityAt,
-    badge,
     popupActions,
     source,
     action,
@@ -24,7 +23,6 @@
     media={activity.show}
     variant="activity"
     date={activityAt}
-    {badge}
     {popupActions}
     {source}
     {action}
@@ -39,7 +37,6 @@
     type="movie"
     variant="activity"
     date={activityAt}
-    {badge}
     {popupActions}
     {source}
     {action}

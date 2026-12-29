@@ -6,7 +6,6 @@ import type { BaseItemProps } from '../models/BaseItemProps.ts';
 export type ActivityItemProps = {
   activity: HistoryEntry;
   activityAt: Date;
-  badge?: Snippet;
   popupActions?: Snippet;
   source?: string;
   activityType: ActivityType;

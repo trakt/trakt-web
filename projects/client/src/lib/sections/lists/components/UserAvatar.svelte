@@ -5,13 +5,11 @@
   import UserTierRing from "$lib/features/vip-veteran/UserTierRing.svelte";
   import type { UserProfile } from "$lib/requests/models/UserProfile";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
-  import type { Snippet } from "svelte";
 
   type UserAvatarProps = {
     user: Pick<UserProfile, "avatar" | "slug" | "username" | "isVip"> &
       Partial<Pick<UserProfile, "veteran" | "isDirector">>;
     size?: "tiny" | "small" | "large";
-    icon?: Snippet;
     onClick?: () => void;
     linked?: boolean;
     animate?: boolean;
@@ -20,7 +18,6 @@
   const {
     user,
     size = "large",
-    icon,
     onClick,
     linked = true,
     animate = true,
@@ -40,10 +37,6 @@
         {animate}
       />
     </UserTierRing>
-
-    {#if icon}
-      {@render icon()}
-    {/if}
   </div>
 {/snippet}
 

@@ -1,5 +1,6 @@
 <script lang="ts">
   import MediaSummaryCard from "./MediaSummaryCard.svelte";
+  import type { Snippet } from "svelte";
   import type { ActivityItemProps } from "./_internal/ActivityItemProps";
 
   const {
@@ -9,7 +10,7 @@
     popupActions,
     source,
     activityType,
-  }: ActivityItemProps = $props();
+  }: ActivityItemProps & { badge?: Snippet } = $props();
 </script>
 
 {#if activity.type === "episode"}
