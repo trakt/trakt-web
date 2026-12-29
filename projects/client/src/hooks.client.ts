@@ -7,6 +7,7 @@ import '$lib/polyfills/randomUUID.ts';
 import '$lib/polyfills/toReversed.ts';
 import '$lib/polyfills/toSorted.ts';
 import '$lib/polyfills/urlCanParse.ts';
+import { groupPlayerError } from '$lib/features/errors/groupPlayerError.ts';
 import { isBlockedEmbedEvent } from '$lib/features/errors/isBlockedEmbedEvent.ts';
 import { isChunkParseError } from '$lib/features/errors/isChunkParseError.ts';
 import { isInjectedScriptEvent } from '$lib/features/errors/isInjectedScriptEvent.ts';
@@ -175,7 +176,7 @@ Sentry.init({
       };
     }
 
-    return event;
+    return groupPlayerError(event);
   },
 });
 
