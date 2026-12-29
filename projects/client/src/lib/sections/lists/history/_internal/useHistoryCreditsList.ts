@@ -6,10 +6,7 @@ import { makeTargets } from '$lib/features/intl-overlay/makeTargets.ts';
 import { withOverlayLoading } from '$lib/features/intl-overlay/withOverlayLoading.ts';
 import { useQuery } from '$lib/features/query/useQuery.ts';
 import type { CrewPosition } from '$lib/requests/models/CrewPosition.ts';
-import type {
-  MediaCredit,
-  MediaCredits,
-} from '$lib/requests/models/MediaCredits.ts';
+import type { MediaCredit } from '$lib/requests/models/MediaCredits.ts';
 import type { MediaEntry } from '$lib/requests/models/MediaEntry.ts';
 import type { MediaType } from '$lib/requests/models/MediaType.ts';
 import { personMovieCreditsQuery } from '$lib/requests/queries/people/personMovieCreditsQuery.ts';
@@ -18,16 +15,13 @@ import { assertDefined } from '$lib/utils/assert/assertDefined.ts';
 import { dedupe } from '$lib/utils/array/dedupe.ts';
 import { combineLatest, map, type Observable } from 'rxjs';
 import { toLoadingState } from '$lib/utils/requests/toLoadingState.ts';
+import type { PositionedCredit } from '../../stores/models/PositionedCredit.ts';
+import { toPositionedCredits } from '../../stores/toPositionedCredits.ts';
 
 type UseHistoryCreditsListProps = {
   slug$: Observable<string>;
   filter$: Observable<Record<string, string>>;
   mode$: Observable<DiscoverMode>;
-};
-
-type PositionedCredit = {
-  position: CrewPosition;
-  credit: MediaCredit;
 };
 
 const mediaCreditTargets = makeTargets<MediaCredit>({
@@ -43,11 +37,6 @@ const getHistoryMap = (history: UserHistory, type: MediaType) => {
 const isInHistory = (media: MediaEntry, history: UserHistory) => {
   return getHistoryMap(history, media.type).has(media.id);
 };
-
-const toPositionedCredits = (credits: MediaCredits | Nil) =>
-  Array.from(credits?.entries() ?? []).flatMap(([position, entries]) =>
-    entries.map((credit) => ({ position, credit })),
-  );
 
 const LEAD_POSITIONS: ReadonlyArray<CrewPosition> = [
   'created by',
