@@ -6,7 +6,7 @@ import { TvTimeExtractorParser } from './TvTimeExtractorParser.ts';
 import { TvTimeGdprParser } from './TvTimeGdprParser.ts';
 import { TvTimeLiberatorParser } from './TvTimeLiberatorParser.ts';
 import { TvTimeNativeParser } from './TvTimeNativeParser.ts';
-import { parseCsvFile } from './utils/parseCsvFile.ts';
+import { readFirstCsvRow } from './utils/readFirstCsvRow.ts';
 import { zipEntryBasenames } from './utils/zipEntryBasenames.ts';
 
 type TvTimeFormat =
@@ -104,7 +104,7 @@ async function detectZipFormat(file: File): Promise<TvTimeFormat> {
 async function detectFormat(file: File): Promise<TvTimeFormat> {
   if (file.name.endsWith('.zip')) return detectZipFormat(file);
 
-  const [first] = (await parseCsvFile(file)) as Record<string, unknown>[];
+  const first = await readFirstCsvRow(file);
   if (!first) return 'unknown';
   if (isExportCsv(file, first)) return 'export';
   if (EXTRACTOR_MARKER in first) return 'extractor';
