@@ -16,13 +16,11 @@
 
   const {
     filter,
-    disabled = false,
     searchPlaceholder,
     emptyLabel,
     settings,
   }: {
     filter: AdvancedMultiSelectFilter;
-    disabled?: boolean;
     searchPlaceholder?: string;
     emptyLabel?: string;
     settings?: FilterSettingsSlot;
@@ -78,7 +76,6 @@
     excluded={selection.excluded}
     placeholder={$isMobile ? title : m.option_text_all()}
     variant="chip"
-    {disabled}
     {searchPlaceholder}
     {emptyLabel}
     {onChange}

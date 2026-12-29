@@ -5,7 +5,6 @@
 
   const {
     message = m.error_text_sync_load_failed(),
-    hint,
     variant = "card",
     onRetry,
   }: SyncLoadErrorProps = $props();
@@ -14,9 +13,6 @@
 <div class="trakt-sync-load-error" data-variant={variant} role="alert">
   <div class="error-copy">
     <p class="bold error-message">{message}</p>
-    {#if hint}
-      <p class="secondary">{hint}</p>
-    {/if}
   </div>
   {#if onRetry}
     <Button

@@ -2,9 +2,8 @@
   import StreamingServiceLogo from "$lib/components/media/streaming-service/StreamingServiceLogo.svelte";
   import { StreamingServiceLogoIntlProvider } from "$lib/components/media/streaming-service/StreamingServiceLogoIntlProvider";
 
-  const { source, country, dimmed = false, selected = false, ring = true }: {
+  const { source, dimmed = false, selected = false, ring = true }: {
     source: string;
-    country?: string;
     dimmed?: boolean;
     selected?: boolean;
     ring?: boolean;
@@ -19,7 +18,6 @@
 >
   <StreamingServiceLogo
     {source}
-    {country}
     i18n={StreamingServiceLogoIntlProvider}
   />
 </div>

@@ -1,18 +1,12 @@
 <script lang="ts">
-  import type { Snippet } from "svelte";
-
-  const {
-    title,
-    children,
-    action,
-  }: Partial<ChildrenProps> & { title: string; action?: Snippet } = $props();
+  const { title, children }: Partial<ChildrenProps> & { title: string } =
+    $props();
 </script>
 
 <div class="trakt-settings-row" class:has-children={Boolean(children)}>
   <span class="trakt-settings-row-title secondary capitalize">{title}</span>
   <div class="trakt-settings-row-content">
     {@render children?.()}
-    {@render action?.()}
   </div>
 </div>
 
