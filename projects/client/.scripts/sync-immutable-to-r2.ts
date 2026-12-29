@@ -22,7 +22,7 @@
 
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { join, relative } from 'node:path';
-import { contentTypeFor } from './_internal/content-type.ts';
+import { contentTypeFor } from '../src/lib/features/asset-fallback/contentTypeFor.ts';
 import {
   IMMUTABLE_PREFIX,
   manifestKeyFor,

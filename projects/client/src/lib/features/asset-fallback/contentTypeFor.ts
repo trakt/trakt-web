@@ -1,9 +1,3 @@
-/**
- * File-extension → MIME mapping for immutable-asset uploads. The R2 sync
- * script does not negotiate; it sets `content-type` once at PUT time so
- * Cloudflare CDN can serve the bytes back with the right header.
- */
-
 const CONTENT_TYPE_BY_EXT: Record<string, string> = {
   js: 'text/javascript; charset=utf-8',
   mjs: 'text/javascript; charset=utf-8',
