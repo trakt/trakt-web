@@ -1,5 +1,6 @@
 import { getIntlLocale, languageTag } from '$lib/features/i18n/index.ts';
 import * as m from '$lib/features/i18n/messages.ts';
+import { toConjunctionList } from '$lib/utils/formatting/string/toConjunctionList.ts';
 
 type ToSendLabelParams = {
   names: ReadonlyArray<string>;
@@ -12,8 +13,6 @@ export function toSendLabel({ names, groupSize }: ToSendLabelParams): string {
   }
 
   return m.button_text_send_to_names({
-    names: new Intl.ListFormat(getIntlLocale(languageTag()), {
-      type: 'conjunction',
-    }).format(names),
+    names: toConjunctionList(names, getIntlLocale(languageTag())),
   });
 }

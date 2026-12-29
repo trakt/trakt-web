@@ -6,6 +6,7 @@
   import type { MediaEntry } from "$lib/requests/models/MediaEntry.ts";
   import { recommendationReasonsQuery } from "$lib/requests/queries/recommendations/recommendationReasonsQuery.ts";
   import { toPercentage } from "$lib/utils/formatting/number/toPercentage.ts";
+  import { toConjunctionList } from "$lib/utils/formatting/string/toConjunctionList.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
   import InsightsStory from "./InsightsStory.svelte";
   import InsightsStorySkeleton from "./InsightsStorySkeleton.svelte";
@@ -41,8 +42,9 @@
     hasSources ? ($reasons?.data?.sources ?? []).slice(0, MAX_POSTERS) : [],
   );
   const likedTitles = $derived(
-    new Intl.ListFormat(getLocale(), { type: "conjunction" }).format(
+    toConjunctionList(
       sources.map(({ media }) => media.title),
+      getLocale(),
     ),
   );
 

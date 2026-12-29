@@ -2,13 +2,12 @@
   import { getIntlLocale, languageTag } from "$lib/features/i18n/index.ts";
   import * as m from "$lib/features/i18n/messages.ts";
   import type { DocumentaryCheck } from "$lib/requests/models/DocumentaryCheck.ts";
+  import { toConjunctionList } from "$lib/utils/formatting/string/toConjunctionList.ts";
 
   const { makers }: { makers: DocumentaryCheck["makers"] } = $props();
 
   const toList = (names: ReadonlyArray<string>) =>
-    new Intl.ListFormat(getIntlLocale(languageTag()), {
-      type: "conjunction",
-    }).format(names);
+    toConjunctionList(names, getIntlLocale(languageTag()));
 
   const line = $derived(
     [
