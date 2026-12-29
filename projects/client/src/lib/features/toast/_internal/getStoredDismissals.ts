@@ -1,9 +1,7 @@
+import { safeJsonParse } from '$lib/utils/json/safeJsonParse.ts';
 import { safeLocalStorage } from '$lib/utils/storage/safeStorage.ts';
 import { DISMISSAL_STORAGE_KEY } from '../constants/index.ts';
-import type {
-  StoredDismissalsV1,
-  StoredDismissalsV2,
-} from '../models/StoredDismissal.ts';
+import type { StoredDismissalsV2 } from '../models/StoredDismissal.ts';
 import { normalizeDismissalItems } from './normalizeDismissalItems.ts';
 
 const EMPTY_DATA: StoredDismissalsV2 = {
@@ -11,57 +9,14 @@ const EMPTY_DATA: StoredDismissalsV2 = {
   items: [],
 };
 
-// FIXME: remove backwards compatibility end of jan 2026
-function getStoreVersion(value: unknown): number | Nil {
-  if (!value || typeof value !== 'object') return null;
-
-  if ('version' in value && typeof value.version === 'number') {
-    return value.version;
-  }
-
-  return 1;
-}
-
 function parseStoredDismissals(raw: string | Nil): StoredDismissalsV2 | null {
-  if (!raw) return null;
+  const parsed = safeJsonParse<Partial<StoredDismissalsV2>>(raw, {});
 
-  try {
-    const parsed = JSON.parse(raw);
-    const version = getStoreVersion(parsed);
-    if (!version) {
-      return null;
-    }
-
-    switch (version) {
-      case 2: {
-        const data = parsed as StoredDismissalsV2;
-
-        return {
-          version: 2,
-          items: normalizeDismissalItems(data.items),
-        };
-      }
-      case 1: {
-        const data = parsed as StoredDismissalsV1;
-        const normalized = normalizeDismissalItems([
-          {
-            id: data.id.toString(),
-            type: data.type,
-            dismissedAt: data.dismissedAt,
-          },
-        ]);
-
-        return {
-          ...EMPTY_DATA,
-          items: normalized,
-        };
-      }
-      default:
-        return null;
-    }
-  } catch {
+  if (parsed.version !== 2 || !Array.isArray(parsed.items)) {
     return null;
   }
+
+  return { version: 2, items: normalizeDismissalItems(parsed.items) };
 }
 
 export function getStoredDismissals(): StoredDismissalsV2 {

@@ -4,10 +4,7 @@ import {
   DISMISSAL_STORAGE_KEY,
   SHOW_BINGE_WINDOW,
 } from '../constants/index.ts';
-import type {
-  StoredDismissalsV1,
-  StoredDismissalsV2,
-} from '../models/StoredDismissal.ts';
+import type { StoredDismissalsV2 } from '../models/StoredDismissal.ts';
 import { getStoredDismissals } from './getStoredDismissals.ts';
 
 describe('getStoredDismissals', () => {
@@ -66,33 +63,20 @@ describe('getStoredDismissals', () => {
     });
   });
 
-  it('should migrate v1 stored dismissal into v2 structure', () => {
-    const v1: StoredDismissalsV1 = {
-      id: 1,
-      type: 'movie',
-      dismissedAt: now - 10_000,
-    };
-    localStorage.setItem(DISMISSAL_STORAGE_KEY, JSON.stringify(v1));
+  it('should skip an empty entry', () => {
+    localStorage.setItem(
+      DISMISSAL_STORAGE_KEY,
+      JSON.stringify({ version: 2, items: [null] }),
+    );
 
-    expect(getStoredDismissals()).toEqual({
-      version: 2,
-      items: [
-        {
-          ...v1,
-          id: v1.id.toString(),
-        },
-      ],
-    });
+    expect(getStoredDismissals()).toEqual({ version: 2, items: [] });
   });
 
-  it('should handle v1 stored dismissal that is too old by returning an empty list', () => {
-    const v1TooOld: StoredDismissalsV1 = {
-      id: 1,
-      type: 'movie',
-      dismissedAt: now - SHOW_BINGE_WINDOW - 1,
-    };
-
-    localStorage.setItem(DISMISSAL_STORAGE_KEY, JSON.stringify(v1TooOld));
+  it('should ignore a v1 dismissal', () => {
+    localStorage.setItem(
+      DISMISSAL_STORAGE_KEY,
+      JSON.stringify({ id: 1, type: 'movie', dismissedAt: now - 1 }),
+    );
 
     expect(getStoredDismissals()).toEqual({
       version: 2,
