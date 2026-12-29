@@ -2,6 +2,13 @@ import {
   type AvailableLocale,
   getIntlLocale,
 } from '$lib/features/i18n/index.ts';
+import { createRelativeTimeFormatCache } from './_internal/createRelativeTimeFormatCache.ts';
+
+const getFormatter = createRelativeTimeFormatCache({ numeric: 'auto' });
+const getNarrowFormatter = createRelativeTimeFormatCache({
+  numeric: 'auto',
+  style: 'narrow',
+});
 
 export function toHumanETA(
   today: Date,
@@ -18,13 +25,7 @@ export function toHumanETA(
 
   const isPastDate = timeDiff < 0;
 
-  const rtf = new Intl.RelativeTimeFormat(getIntlLocale(locale), {
-    numeric: 'auto',
-  });
-  const narrowRtf = new Intl.RelativeTimeFormat(getIntlLocale(locale), {
-    numeric: 'auto',
-    style: 'narrow',
-  });
+  const rtf = getFormatter(getIntlLocale(locale));
 
   const year = targetDate.getFullYear().toString();
 
@@ -39,7 +40,10 @@ export function toHumanETA(
 
   if (isSameDay) {
     if (hours === 0) {
-      return narrowRtf.format(minutes, 'minute');
+      return getNarrowFormatter(getIntlLocale(locale)).format(
+        minutes,
+        'minute',
+      );
     }
 
     return rtf.format(hours, 'hour');

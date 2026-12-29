@@ -5,6 +5,9 @@ import { differenceInCalendarDays } from 'date-fns/differenceInCalendarDays';
 import { format } from 'date-fns/format';
 import { toDateFnsLocale } from './toDateFnsLocale.ts';
 import { isInRelativeRange } from './_internal/isInRelativeRange.ts';
+import { createRelativeTimeFormatCache } from './_internal/createRelativeTimeFormatCache.ts';
+
+const getRelativeFormatter = createRelativeTimeFormatCache({ numeric: 'auto' });
 
 function formatRelativeDay(
   today: Date,
@@ -13,15 +16,11 @@ function formatRelativeDay(
 ) {
   const dayDiff = differenceInCalendarDays(date, today);
 
-  const relativeFormatter = new Intl.RelativeTimeFormat(
-    getIntlLocale(localeKey),
-    {
-      numeric: 'auto',
-    },
-  );
-
   if (dayDiff >= -1 && dayDiff <= 1) {
-    return relativeFormatter.format(dayDiff, 'day');
+    return getRelativeFormatter(getIntlLocale(localeKey)).format(
+      dayDiff,
+      'day',
+    );
   }
 
   const weekdayFormatter = new Intl.DateTimeFormat(getIntlLocale(localeKey), {
