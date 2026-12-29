@@ -44,7 +44,8 @@
     isCover && style === "summary" &&
       (props.variant == null || props.variant === "start" ||
         props.variant === "credit" || props.variant === "progress" ||
-        props.variant === "next" || props.variant === "activity"),
+        props.variant === "next" || props.variant === "activity" ||
+        props.variant === "coming-soon"),
   );
   const hasFooterTitle = $derived(
     props.variant === "start" || props.variant === "progress" ||

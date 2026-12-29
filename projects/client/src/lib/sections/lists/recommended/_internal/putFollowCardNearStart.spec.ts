@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { putFollowCardAfterFollowed } from './putFollowCardAfterFollowed.ts';
+import { putFollowCardNearStart } from './putFollowCardNearStart.ts';
 import type { ComingSoonEntry } from './putFollowedFirst.ts';
 
 const recommended = { key: 'recommended' } as ComingSoonEntry;
@@ -9,13 +9,26 @@ const followed = {
 } as ComingSoonEntry;
 
 const toKeys = (entries: ComingSoonEntry[]) =>
-  putFollowCardAfterFollowed(entries).map(({ key }) => key);
+  putFollowCardNearStart(entries).map(({ key }) => key);
 
-describe('util: putFollowCardAfterFollowed', () => {
+describe('util: putFollowCardNearStart', () => {
   it('should put the card between followed and recommended titles', () => {
     expect(toKeys([followed, recommended])).toEqual([
       followed.key,
       'follow-cast-crew',
+      recommended.key,
+    ]);
+  });
+
+  it('should keep the card in third place with many followed titles', () => {
+    const many = ['a', 'b', 'c', 'd'].map((key) => ({ ...followed, key }));
+
+    expect(toKeys([...many, recommended])).toEqual([
+      'a',
+      'b',
+      'follow-cast-crew',
+      'c',
+      'd',
       recommended.key,
     ]);
   });

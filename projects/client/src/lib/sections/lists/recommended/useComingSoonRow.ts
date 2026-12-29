@@ -2,7 +2,7 @@ import { useCanFollowPeople } from '$lib/sections/follow-people/useCanFollowPeop
 import { combineLatest, map } from 'rxjs';
 import type { ComingSoonRowEntry } from './_internal/ComingSoonRowEntry.ts';
 import { hasListFilter } from './_internal/hasListFilter.ts';
-import { putFollowCardAfterFollowed } from './_internal/putFollowCardAfterFollowed.ts';
+import { putFollowCardNearStart } from './_internal/putFollowCardNearStart.ts';
 import { useComingSoonList } from './useComingSoonList.ts';
 
 export function useComingSoonRow(
@@ -17,7 +17,7 @@ export function useComingSoonRow(
         const isWaiting = $isLoading && $list.length === 0;
 
         return $canFollow && !isFiltered && !isWaiting
-          ? putFollowCardAfterFollowed($list)
+          ? putFollowCardNearStart($list)
           : $list;
       }),
     ),

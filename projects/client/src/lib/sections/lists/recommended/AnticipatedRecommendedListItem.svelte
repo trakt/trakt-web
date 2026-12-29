@@ -3,7 +3,6 @@
   import DefaultMediaItem from "../components/DefaultMediaItem.svelte";
   import DefaultMediaPopupActions from "../components/DefaultMediaPopupActions.svelte";
   import type { MediaCardProps } from "../components/models/MediaCardProps";
-  import FollowedPeopleTitleItem from "./_internal/FollowedPeopleTitleItem.svelte";
   import type { ComingSoonEntry } from "./_internal/putFollowedFirst";
 
   const {
@@ -14,13 +13,18 @@
   }: MediaCardProps<ComingSoonEntry> = $props();
 </script>
 
+{#snippet lengthTag()}{/snippet}
+
 {#if media.followedPeople}
-  <FollowedPeopleTitleItem
+  <DefaultMediaItem
     {type}
     {media}
     {style}
     {mode}
+    {lengthTag}
+    variant="coming-soon"
     people={media.followedPeople}
+    source="followed-people-titles"
   />
 {:else}
   <DefaultMediaItem
@@ -28,6 +32,8 @@
     {media}
     {style}
     {mode}
+    {lengthTag}
+    variant="coming-soon"
     source="recommended"
     canDeemphasize
   >

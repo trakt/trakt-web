@@ -4,6 +4,7 @@
   import { useFilter } from "$lib/features/filters/useFilter";
   import RecommendedModeToggles from "$lib/features/recommendations/RecommendedModeToggles.svelte";
   import { useRecommendedMode } from "$lib/features/recommendations/useRecommendedMode";
+  import { useCanFollowPeople } from "$lib/sections/follow-people/useCanFollowPeople";
   import FollowPeopleCard from "$lib/sections/follow-people/FollowPeopleCard.svelte";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import CtaItem from "../components/cta/CtaItem.svelte";
@@ -28,6 +29,19 @@
   }: RecommendationListProps = $props();
   const { filterMap } = useFilter();
   const { isAnticipated } = useRecommendedMode();
+  const canFollowPeople = useCanFollowPeople();
+
+  const heights = $derived(
+    $canFollowPeople
+      ? {
+          card: "var(--height-portrait-card)",
+          list: "var(--height-poster-list)",
+        }
+      : {
+          card: "var(--height-portrait-card-sm)",
+          list: "var(--height-poster-list-sm)",
+        },
+  );
 
   const cta = $derived({
     type: "recommended" as const,
@@ -45,8 +59,8 @@
 
 {#if $isAnticipated}
   <DrillableMediaList
-    --height-override-card="var(--height-portrait-card-sm)"
-    --height-override-list="var(--height-poster-list-sm)"
+    --height-override-card={heights.card}
+    --height-override-list={heights.list}
     id={{
       scope: "anticipated-recommended-list",
       key: type,
@@ -78,8 +92,8 @@
   </DrillableMediaList>
 {:else}
   <DrillableMediaList
-    --height-override-card="var(--height-portrait-card-sm)"
-    --height-override-list="var(--height-poster-list-sm)"
+    --height-override-card={heights.card}
+    --height-override-list={heights.list}
     id={{
       scope: "recommended-list",
       key: type,
