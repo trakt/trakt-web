@@ -20,7 +20,7 @@ export function useRecommendedMode() {
   ]).pipe(
     map(
       ([$user, $isAnticipatedEnabled, $isFollowEnabled]) =>
-        ($isAnticipatedEnabled && Boolean($user?.isDirector)) ||
+        ($isAnticipatedEnabled && Boolean($user?.isVip || $user?.isDirector)) ||
         ($isFollowEnabled && Boolean($user?.isVip)),
     ),
     distinctUntilChanged(),
