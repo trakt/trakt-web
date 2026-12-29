@@ -1,4 +1,5 @@
 import { browser } from '$app/environment';
+import { safeJsonParse } from '$lib/utils/json/safeJsonParse.ts';
 import { safeLocalStorage } from '$lib/utils/storage/safeStorage.ts';
 import { type MonoTypeOperatorFunction } from 'rxjs';
 import { tap } from 'rxjs/operators';
@@ -16,8 +17,7 @@ function getTodayKey() {
 }
 
 function getCachedOrder(key: string): Record<string, Identity[]> {
-  const stored = safeLocalStorage.getItem(key);
-  return stored ? JSON.parse(stored) : {};
+  return safeJsonParse(safeLocalStorage.getItem(key), {});
 }
 
 function saveCachedOrder({
