@@ -91,6 +91,8 @@ export async function respondWithMediaShareImage({
         headers: responseHeaders(timeToLiveMs),
       });
     }
+
+    await cachedImage?.body.cancel();
   }
 
   const fontsRequest = timing.measure('fonts', () =>
