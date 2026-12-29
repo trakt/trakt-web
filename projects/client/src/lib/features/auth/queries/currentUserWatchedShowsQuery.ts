@@ -18,7 +18,6 @@ export const WatchedEpisodeSchema = MediaPlayHistorySchema.extend({
   season: z.number(),
   episodeId: z.number(),
 });
-export type WatchedEpisode = z.infer<typeof WatchedEpisodeSchema>;
 
 export const WatchedShowSchema = WatchedMediaSchema.omit({
   plays: true,

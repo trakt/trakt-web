@@ -188,7 +188,6 @@ const currentUserRequest = ({ fetch }: ApiParams) =>
     },
   });
 
-export const currentUserQueryKey = ['userSettings'] as const;
 export const currentUserSettingsQuery = defineQuery({
   key: 'currentUserSettings',
   invalidations: [
