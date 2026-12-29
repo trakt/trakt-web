@@ -1,6 +1,3 @@
-import { createBulkIntlOverlay } from '$lib/features/intl-overlay/createBulkIntlOverlay.ts';
-import { episodeWithShowOrMovieTargets } from '$lib/features/intl-overlay/episodeWithShowOrMovieTargets.ts';
-import { withOverlayLoading } from '$lib/features/intl-overlay/withOverlayLoading.ts';
 import type { CreateQueryOptions } from '$lib/features/query/types.ts';
 import { useQuery } from '$lib/features/query/useQuery.ts';
 import type { MediaEntry } from '$lib/requests/models/MediaEntry.ts';
@@ -12,31 +9,15 @@ import { upcomingMediaQuery } from '$lib/requests/queries/calendars/upcomingMedi
 import { upcomingMoviesQuery } from '$lib/requests/queries/calendars/upcomingMoviesQuery.ts';
 import { assertDefined } from '$lib/utils/assert/assertDefined.ts';
 import { toLoadingState } from '$lib/utils/requests/toLoadingState.ts';
-import { combineLatest, map, type Observable } from 'rxjs';
-import type { FilterParams } from '$lib/requests/models/FilterParams.ts';
-import type { DiscoverMode } from '../../filters/models/DiscoverMode.ts';
-import { filterByEpisodeType } from '../filterByEpisodeType.ts';
-import type { Calendar } from '../models/Calendar.ts';
-import type { EpisodeTypeFilter } from '../models/EpisodeTypeFilter.ts';
-import { toCalendar } from './toCalendar.ts';
+import { map } from 'rxjs';
+import type { CalendarChunkResult } from '../models/CalendarChunkResult.ts';
+import type { CalendarSourceParams } from '../models/CalendarSource.ts';
+import { toCalendarChunkResult } from './toCalendarChunkResult.ts';
 
 export type CalendarItem = UpcomingEpisodeEntry | MediaEntry;
 type CalendarItems = CalendarItem[];
 
-type UseCalendarParams = {
-  start: Date;
-  days: number;
-  type: DiscoverMode;
-  episodeType: Observable<EpisodeTypeFilter>;
-} & FilterParams;
-
-type CalendarResult = {
-  isLoading: Observable<boolean>;
-  calendar: Observable<Calendar<CalendarItem>>;
-  hasUpstreamItems: Observable<boolean>;
-};
-
-function typeToQueries({ start, days, type, filter }: UseCalendarParams) {
+function typeToQuery({ start, days, type, filter }: CalendarSourceParams) {
   const [YYYY_MM_DD] = start.toISOString().split('T');
 
   const params = {
@@ -47,55 +28,31 @@ function typeToQueries({ start, days, type, filter }: UseCalendarParams) {
 
   switch (type) {
     case 'movie':
-      return [upcomingMoviesQuery(params) as CreateQueryOptions<CalendarItems>];
+      return upcomingMoviesQuery(params) as CreateQueryOptions<CalendarItems>;
     case 'show':
-      return [
-        upcomingEpisodesQuery(params) as CreateQueryOptions<CalendarItems>,
-      ];
+      return upcomingEpisodesQuery(params) as CreateQueryOptions<CalendarItems>;
     case 'media':
-      return [upcomingMediaQuery(params) as CreateQueryOptions<CalendarItems>];
+      return upcomingMediaQuery(params) as CreateQueryOptions<CalendarItems>;
   }
 }
 
-export function useCalendar(props: UseCalendarParams): CalendarResult {
-  const queries = typeToQueries(props).map((query) => useQuery(query));
+export function useCalendar(
+  props: CalendarSourceParams,
+): CalendarChunkResult<CalendarItem> {
+  const query = useQuery(typeToQuery(props));
 
-  const baseLoading = combineLatest(queries).pipe(
-    map(($queries) => $queries.some(toLoadingState)),
-  );
-
-  const overlay = createBulkIntlOverlay<CalendarItem>({
-    getTargets: episodeWithShowOrMovieTargets,
-  });
-
-  const sorted = combineLatest(queries).pipe(
-    map(($queries) => {
-      return $queries
-        .flatMap((query) => query.data ?? [])
-        .toSorted((a, b) => {
-          return (
-            a.effectiveReleaseDate.getTime() - b.effectiveReleaseDate.getTime()
-          );
-        });
-    }),
-  );
-
-  const allItems = sorted.pipe(
-    filterByEpisodeType(props.episodeType),
-    overlay.operator,
-  );
-
-  return {
-    isLoading: withOverlayLoading(baseLoading, overlay.intlLoading$),
-    hasUpstreamItems: sorted.pipe(map(($sorted) => $sorted.length > 0)),
-    calendar: allItems.pipe(
-      map(($allItems) =>
-        toCalendar({
-          items: $allItems,
-          start: props.start,
-          days: props.days,
-        }),
+  const sorted = query.pipe(
+    map(($query) =>
+      ($query.data ?? []).toSorted(
+        (a, b) =>
+          a.effectiveReleaseDate.getTime() - b.effectiveReleaseDate.getTime(),
       ),
     ),
-  };
+  );
+
+  return toCalendarChunkResult({
+    ...props,
+    items: sorted,
+    isLoading: query.pipe(map(toLoadingState)),
+  });
 }
