@@ -11,7 +11,7 @@
   import ListSummaryItem from "$lib/sections/lists/components/list-summary/ListSummaryItem.svelte";
   import type { SearchItem } from "../models/SearchItem";
   import type { SearchResultPosition } from "../models/SearchResultPosition";
-  import { useSearch } from "../useSearch";
+  import { useSearchMode } from "../useSearchMode";
 
   const {
     item,
@@ -25,7 +25,7 @@
     position?: SearchResultPosition;
   } = $props();
 
-  const { mode } = useSearch();
+  const { mode } = useSearchMode();
 
   const isMedia = (item: SearchItem): item is MediaEntry => {
     return "type" in item && (item.type === "movie" || item.type === "show");

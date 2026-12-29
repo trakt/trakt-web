@@ -27,17 +27,17 @@ describe('toSearchTarget', () => {
     expect(result.mode).toBeUndefined();
   });
 
-  it('should return "movie" mediaType when mode is "movie"', () => {
+  it('should return "movie" mode when mode is "movie"', () => {
     const result = toSearchTarget('movie');
     expect(result.mode).toBe('movie');
   });
 
-  it('should return "show" mediaType when mode is "show"', () => {
+  it('should return "show" mode when mode is "show"', () => {
     const result = toSearchTarget('show');
     expect(result.mode).toBe('show');
   });
 
-  it('should return "media" mode when mode is "lists"', () => {
+  it('should return "lists" mode when mode is "lists"', () => {
     const result = toSearchTarget('lists');
     expect(result.mode).toBe('lists');
   });
