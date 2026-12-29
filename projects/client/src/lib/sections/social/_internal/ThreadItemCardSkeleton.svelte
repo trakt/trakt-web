@@ -43,7 +43,7 @@
       align-self: flex-end;
       background-color: color-mix(
         in srgb,
-        var(--purple-500) 22%,
+        var(--purple-500) 14%,
         var(--color-card-background)
       );
     }

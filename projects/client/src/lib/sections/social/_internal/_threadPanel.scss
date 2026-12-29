@@ -1,0 +1,33 @@
+@mixin thread-panel {
+  width: min(100%, 44rem);
+  height: calc(100% - var(--gap-m));
+  padding: var(--gap-m);
+  box-sizing: border-box;
+
+  border-radius: var(--border-radius-xl);
+  background-color: color-mix(
+    in srgb,
+    var(--color-foreground) 5%,
+    transparent
+  );
+}
+
+@mixin thread-scroll {
+  --thread-fade: var(--ni-24);
+
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  margin-inline: calc(-1 * var(--gap-m));
+  padding: var(--thread-fade) var(--gap-m);
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black var(--thread-fade),
+    black calc(100% - var(--thread-fade)),
+    transparent
+  );
+}

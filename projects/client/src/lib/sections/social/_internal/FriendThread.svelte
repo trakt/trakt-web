@@ -73,63 +73,65 @@
     </header>
   {/if}
 
-  {#if $isError}
-    <SocialLoadError
-      title={m.header_share_thread_error()}
-      description={m.text_share_thread_error()}
-      onRetry={retry}
-    />
-  {:else if $isLoading}
-    <ThreadGroupSkeleton />
-  {:else if groups.length === 0}
-    <SendStarter
-      title={m.header_share_first_friend({ name: shortName })}
-      description={m.text_share_first_friend()}
-      descriptionWithoutRatings={m.text_share_first_friend_no_ratings()}
-      friend={friend.user}
-      source="social-thread"
-    />
-  {:else}
-    {#if $hasNextPage}
-      <Button
-        label={m.button_text_load_more()}
-        variant="secondary"
-        disabled={$isFetchingNextPage}
-        onclick={fetchNextPage}
-      >
-        {m.button_text_load_more()}
-      </Button>
-    {/if}
+  <div class="thread-content">
+    {#if $isError}
+      <SocialLoadError
+        title={m.header_share_thread_error()}
+        description={m.text_share_thread_error()}
+        onRetry={retry}
+      />
+    {:else if $isLoading}
+      <ThreadGroupSkeleton />
+    {:else if groups.length === 0}
+      <SendStarter
+        title={m.header_share_first_friend({ name: shortName })}
+        description={m.text_share_first_friend()}
+        descriptionWithoutRatings={m.text_share_first_friend_no_ratings()}
+        friend={friend.user}
+        source="social-thread"
+      />
+    {:else}
+      {#if $hasNextPage}
+        <Button
+          label={m.button_text_load_more()}
+          variant="secondary"
+          disabled={$isFetchingNextPage}
+          onclick={fetchNextPage}
+        >
+          {m.button_text_load_more()}
+        </Button>
+      {/if}
 
-    <div class="thread-messages" use:scrollEndIntoView={$items.at(0)?.key}>
-      {#each groups as group (group.id)}
-        {@const groupTitle = groupTitles[group.id]()}
-        {#if group.items.at(0)?.key === firstNewKey}
-          <ThreadDivider
-            text={m.text_share_thread_group_new({
-              group: groupTitle,
-              count: friend.unreadCount,
-            })}
-            isNew
-          />
-        {:else}
-          <ThreadDivider text={groupTitle} />
-        {/if}
-
-        {#each group.items as item, index (item.key)}
-          {#if index > 0 && item.key === firstNewKey}
+      <div class="thread-messages" use:scrollEndIntoView={$items.at(0)?.key}>
+        {#each groups as group (group.id)}
+          {@const groupTitle = groupTitles[group.id]()}
+          {#if group.items.at(0)?.key === firstNewKey}
             <ThreadDivider
-              text={m.text_share_thread_new_count({
+              text={m.text_share_thread_group_new({
+                group: groupTitle,
                 count: friend.unreadCount,
               })}
               isNew
             />
+          {:else}
+            <ThreadDivider text={groupTitle} />
           {/if}
-          <ThreadItemCard {item} friend={friend.user} />
+
+          {#each group.items as item, index (item.key)}
+            {#if index > 0 && item.key === firstNewKey}
+              <ThreadDivider
+                text={m.text_share_thread_new_count({
+                  count: friend.unreadCount,
+                })}
+                isNew
+              />
+            {/if}
+            <ThreadItemCard {item} friend={friend.user} />
+          {/each}
         {/each}
-      {/each}
-    </div>
-  {/if}
+      </div>
+    {/if}
+  </div>
 
   <div class="thread-dock">
     <SendTitleBar friend={friend.user} {sharedKeys} source="social-thread" />
@@ -138,42 +140,17 @@
 
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;
+  @use "./threadPanel" as *;
 
   .trakt-friend-thread {
     display: flex;
     flex-direction: column;
-    gap: var(--gap-m);
-
-    width: min(100%, 47rem);
-    min-height: 100%;
-    margin-inline: auto;
 
     .thread-header {
-      position: sticky;
-      inset-block-start: 0;
-      z-index: var(--layer-raised);
-
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: var(--gap-m);
-
-      padding-block: var(--gap-xs) var(--gap-s);
-      background-color: var(--color-background);
-
-      &::after {
-        content: "";
-        position: absolute;
-        inset-inline: 0;
-        inset-block-start: 100%;
-        height: var(--ni-32);
-        pointer-events: none;
-        background: linear-gradient(
-          to bottom,
-          var(--color-background),
-          transparent
-        );
-      }
 
       .thread-friend {
         display: flex;
@@ -187,33 +164,25 @@
       }
     }
 
-    .thread-header + :global(.trakt-send-starter) {
-      padding-block-start: var(--gap-m);
-    }
-
+    .thread-content,
     .thread-messages {
       display: flex;
       flex-direction: column;
       gap: var(--gap-m);
     }
 
-    .thread-dock {
-      position: sticky;
-      inset-block-end: 0;
-      z-index: var(--layer-raised);
+    &[data-layout="split"] {
+      @include thread-panel;
 
-      margin-block-start: auto;
-      padding-block: var(--gap-s) var(--gap-m);
-      background: linear-gradient(
-        to top,
-        var(--color-background) 70%,
-        transparent
-      );
+      .thread-content {
+        @include thread-scroll;
+      }
     }
 
     &[data-layout="single"] {
       --thread-bottom-offset: 0px;
 
+      gap: var(--gap-m);
       min-height: calc(
         100dvh - var(--navbar-height) - var(--thread-bottom-offset)
       );
@@ -229,8 +198,17 @@
       }
 
       .thread-dock {
+        position: sticky;
         inset-block-end: calc(var(--thread-bottom-offset) - var(--ni-1));
-        padding-block-end: var(--gap-s);
+        z-index: var(--layer-raised);
+
+        margin-block-start: auto;
+        padding-block: var(--gap-s);
+        background: linear-gradient(
+          to top,
+          var(--color-background) 70%,
+          transparent
+        );
       }
     }
   }
