@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { useDangerButton } from "$lib/components/buttons/_internal/useDangerButton";
+  import { useDangerButton } from "$lib/components/buttons/useDangerButton";
   import DropdownItem from "$lib/components/dropdown/DropdownItem.svelte";
   import LogoutIcon from "$lib/components/icons/LogoutIcon.svelte";
   import { useIsMe } from "$lib/features/auth/stores/useIsMe";

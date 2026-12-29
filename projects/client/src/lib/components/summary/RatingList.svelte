@@ -26,7 +26,7 @@
   import type { RatingIntl } from "./RatingIntl";
   import { RatingIntlProvider } from "./RatingIntlProvider";
   import RatingItem from "./RatingItem.svelte";
-  import { getDisplayableRatings } from "./_internal/getDisplayableRatings";
+  import { getDisplayableRatings } from "./getDisplayableRatings";
 
   type TraktRatingDrilldown = {
     href: string;

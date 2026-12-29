@@ -1,6 +1,6 @@
 <script lang="ts">
   import Drawer from "$lib/components/drawer/Drawer.svelte";
-  import { getDisplayableRatings } from "$lib/components/summary/_internal/getDisplayableRatings";
+  import { getDisplayableRatings } from "$lib/components/summary/getDisplayableRatings";
   import RatingList from "$lib/components/summary/RatingList.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
   import { fade } from "svelte/transition";

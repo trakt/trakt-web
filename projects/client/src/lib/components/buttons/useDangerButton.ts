@@ -1,7 +1,7 @@
 import { BehaviorSubject, distinctUntilChanged } from 'rxjs';
 import { debounceTime, map, startWith } from 'rxjs/operators';
 import { time } from '$lib/utils/timing/time.ts';
-import type { TraktButtonProps } from '../TraktButtonProps.ts';
+import type { TraktButtonProps } from './TraktButtonProps.ts';
 
 type ButtonColor = Exclude<TraktButtonProps['color'], Nil>;
 type ButtonVariant = Exclude<TraktButtonProps['variant'], Nil>;

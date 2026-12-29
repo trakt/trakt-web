@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { dPadTrigger } from "$lib/components/card/_internal/dPadTrigger";
+  import { dPadTrigger } from "$lib/components/card/dPadTrigger";
   import Link from "$lib/components/link/Link.svelte";
   import { DpadNavigationType } from "$lib/features/navigation/models/DpadNavigationType";
   import { useNavigation } from "$lib/features/navigation/useNavigation";

@@ -1,7 +1,7 @@
 <script lang="ts">
   import * as m from "$lib/features/i18n/messages";
 
-  import { useDangerButton } from "$lib/components/buttons/_internal/useDangerButton";
+  import { useDangerButton } from "$lib/components/buttons/useDangerButton";
   import ActionButton from "$lib/components/buttons/ActionButton.svelte";
   import Button from "$lib/components/buttons/Button.svelte";
   import DropdownItem from "$lib/components/dropdown/DropdownItem.svelte";
