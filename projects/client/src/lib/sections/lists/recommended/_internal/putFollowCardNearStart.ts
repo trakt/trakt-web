@@ -1,19 +1,23 @@
 import type { ComingSoonRowEntry } from './ComingSoonRowEntry.ts';
 import type { ComingSoonEntry } from './putFollowedFirst.ts';
 
+const MAX_TITLES_BEFORE_CARD = 2;
+
 const FOLLOW_CARD: ComingSoonRowEntry = {
   key: 'follow-cast-crew',
   type: 'follow-card',
 };
 
-export function putFollowCardAfterFollowed(
+export function putFollowCardNearStart(
   entries: ReadonlyArray<ComingSoonEntry>,
 ): ComingSoonRowEntry[] {
-  const isFollowed = (entry: ComingSoonEntry) => entry.followedPeople != null;
+  const position = entries
+    .slice(0, MAX_TITLES_BEFORE_CARD)
+    .filter((entry) => entry.followedPeople != null).length;
 
   return [
-    ...entries.filter(isFollowed),
+    ...entries.slice(0, position),
     FOLLOW_CARD,
-    ...entries.filter((entry) => !isFollowed(entry)),
+    ...entries.slice(position),
   ];
 }

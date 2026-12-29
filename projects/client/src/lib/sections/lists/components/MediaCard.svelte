@@ -18,6 +18,7 @@
   import { MEDIA_POSTER_PLACEHOLDER } from "$lib/utils/assets";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import CardActionBar from "$lib/components/card/CardActionBar.svelte";
+  import PeopleSubtitle from "./_internal/PeopleSubtitle.svelte";
   import type { MediaCardProps } from "./models/MediaCardProps";
 
   const {
@@ -188,6 +189,20 @@
   </PortraitCard>
 {/if}
 
+{#if rest.variant === "coming-soon"}
+  <PortraitCard>
+    {@render content(media.poster.url.thumb, undefined, MEDIA_POSTER_PLACEHOLDER)}
+    <CardFooter {action} align="start">
+      <div class="trakt-card-title trakt-card-release">
+        {@render tag?.()}
+      </div>
+      {#if rest.people}
+        <PeopleSubtitle people={rest.people} />
+      {/if}
+    </CardFooter>
+  </PortraitCard>
+{/if}
+
 {#if rest.variant === "credit"}
   <PortraitCard>
     {@render content(media.poster.url.thumb, undefined, MEDIA_POSTER_PLACEHOLDER)}
@@ -214,6 +229,11 @@
     :global(.trakt-text-tag) {
       color: var(--color-text-secondary);
     }
+  }
+
+  .trakt-card-release :global(p) {
+    font-size: var(--font-size-text);
+    line-height: var(--ni-16);
   }
 
   .trakt-card-credit-footer .trakt-card-subtitle {
