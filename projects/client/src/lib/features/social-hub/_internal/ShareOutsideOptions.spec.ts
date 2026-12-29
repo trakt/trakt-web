@@ -35,7 +35,9 @@ describe('ShareOutsideOptions', () => {
   it('should open the native share before closing the sheet', async () => {
     renderComponent(ShareOutsideOptions, { props: { ...props, onClose } });
 
-    await userEvent.click(await screen.findByText('Share via...'));
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Share via...' }),
+    );
 
     await waitFor(() => {
       expect(onClose).toHaveBeenCalledOnce();
@@ -79,7 +81,9 @@ describe('ShareOutsideOptions', () => {
     );
     renderComponent(ShareOutsideOptions, { props: { ...props, onClose } });
 
-    await userEvent.click(await screen.findByText('Share via...'));
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Share via...' }),
+    );
 
     await waitFor(() => {
       expect(onClose).toHaveBeenCalledOnce();

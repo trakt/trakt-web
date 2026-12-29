@@ -6,19 +6,25 @@ function findScrollContainer(node: HTMLElement) {
   return null;
 }
 
-export function scrollEndIntoView(node: HTMLElement) {
-  const frameId = requestAnimationFrame(() => {
-    const container = findScrollContainer(node);
+function scrollToEnd(node: HTMLElement) {
+  const container = findScrollContainer(node);
 
-    if (container) {
-      container.scrollTo({ top: container.scrollHeight, behavior: 'instant' });
-      return;
-    }
+  if (container) {
+    container.scrollTo({ top: container.scrollHeight, behavior: 'instant' });
+    return;
+  }
 
-    node.scrollIntoView({ block: 'end', behavior: 'instant' });
-  });
+  node.scrollIntoView({ block: 'end', behavior: 'instant' });
+}
+
+export function scrollEndIntoView(node: HTMLElement, _newestKey?: string) {
+  const frame = { id: requestAnimationFrame(() => scrollToEnd(node)) };
 
   return {
-    destroy: () => cancelAnimationFrame(frameId),
+    update: () => {
+      cancelAnimationFrame(frame.id);
+      frame.id = requestAnimationFrame(() => scrollToEnd(node));
+    },
+    destroy: () => cancelAnimationFrame(frame.id),
   };
 }

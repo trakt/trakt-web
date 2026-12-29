@@ -3,43 +3,60 @@
   import CrossOriginImage from "$lib/features/image/components/CrossOriginImage.svelte";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
   import { toTypeLine } from "./toTypeLine.ts";
-  import type { WatchWithTitleProps } from "./WatchWithTitleProps.ts";
+  import WatchWithHeroActions from "./WatchWithHeroActions.svelte";
+  import type { WatchWithHeroProps } from "./WatchWithHeroProps.ts";
 
-  const {
-    media,
-    reason,
-    onSelect,
-    label,
-  }: WatchWithTitleProps & { label: string } = $props();
+  const { media, reason, onSelect, label, people }: WatchWithHeroProps =
+    $props();
 </script>
 
-<Link
-  href={UrlBuilder.media(media.type, media.slug)}
-  underline="none"
-  onclick={onSelect}
->
-  <div class="trakt-watch-with-hero">
-    <div class="hero-cover">
-      <CrossOriginImage src={media.cover.url.medium} alt="" />
+<div class="trakt-watch-with-hero">
+  <Link
+    href={UrlBuilder.media(media.type, media.slug)}
+    underline="none"
+    onclick={onSelect}
+  >
+    <div class="hero-content">
+      <div class="hero-cover">
+        <CrossOriginImage src={media.cover.url.medium} alt="" />
+      </div>
+      <div class="hero-poster">
+        <CrossOriginImage
+          src={media.poster.url.medium}
+          alt=""
+          loading="eager"
+        />
+      </div>
+      <div class="hero-text">
+        <p class="small secondary">{label}</p>
+        <h2 class="hero-title">{media.title}</h2>
+        <p class="small hero-reason">{reason}</p>
+        <p class="small secondary">{toTypeLine(media)}</p>
+      </div>
     </div>
-    <div class="hero-poster">
-      <CrossOriginImage src={media.poster.url.medium} alt="" loading="eager" />
-    </div>
-    <div class="hero-text">
-      <p class="small secondary">{label}</p>
-      <h2 class="hero-title">{media.title}</h2>
-      <p class="small hero-reason">{reason}</p>
-      <p class="small secondary">{toTypeLine(media)}</p>
-    </div>
+  </Link>
+
+  <div class="hero-actions">
+    <WatchWithHeroActions {media} {people} />
   </div>
-</Link>
+</div>
 
 <style>
   .trakt-watch-with-hero {
-    display: grid;
-    grid-template-columns: var(--ni-132) minmax(0, 1fr);
-    align-items: start;
-    gap: var(--gap-m);
+    position: relative;
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: var(--watch-with-poster-width) minmax(0, 1fr);
+      align-items: start;
+      gap: var(--gap-m);
+    }
+
+    .hero-actions {
+      position: absolute;
+      inset-block-end: 0;
+      inset-inline: calc(var(--watch-with-poster-width) + var(--gap-m)) 0;
+    }
 
     .hero-cover {
       display: none;
@@ -66,6 +83,7 @@
       flex-direction: column;
       gap: var(--gap-xs);
       min-width: 0;
+      padding-block-end: var(--ni-52);
       overflow-wrap: anywhere;
     }
 
@@ -83,21 +101,23 @@
     }
 
     @container watch-with (min-width: 36rem) {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
+      .hero-content {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
 
-      grid-template-columns: auto minmax(0, 1fr);
-      align-items: end;
-      gap: var(--gap-m);
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: end;
+        gap: var(--gap-m);
 
-      height: var(--watch-with-hero-height);
-      box-sizing: border-box;
-      padding: var(--ni-24);
+        height: var(--watch-with-hero-height);
+        box-sizing: border-box;
+        padding: var(--ni-24);
 
-      border-radius: var(--border-radius-xl);
-      background-color: var(--shade-900);
-      box-shadow: var(--shadow-base);
+        border-radius: var(--border-radius-xl);
+        background-color: var(--shade-900);
+        box-shadow: var(--shadow-base);
+      }
 
       .hero-cover {
         display: block;
@@ -128,13 +148,18 @@
 
       .hero-poster {
         height: min(
-          calc(var(--ni-132) * 1.5),
+          calc(var(--watch-with-poster-width) * 1.5),
           calc(var(--watch-with-hero-height) - 2 * var(--ni-24))
         );
       }
 
-      .hero-text {
-        gap: var(--gap-xs);
+      .hero-actions {
+        --color-foreground: var(--shade-10);
+        --color-outline-text: var(--shade-10);
+
+        inset-inline: auto var(--ni-24);
+        inset-block-end: var(--ni-24);
+        color: var(--shade-10);
       }
 
       .hero-reason {
@@ -156,9 +181,16 @@
         color: var(--purple-200);
       }
     }
+
+    @container watch-with (min-width: 44rem) {
+      .hero-text {
+        padding-block-end: 0;
+        padding-inline-end: 14rem;
+      }
+    }
   }
 
-  :global(a:focus-visible) > .trakt-watch-with-hero {
+  .hero-content:is(:global(a:focus-visible > *)) {
     border-radius: var(--border-radius-m);
     outline: var(--border-thickness-xs) solid var(--purple-300);
     outline-offset: var(--ni-4);

@@ -9,7 +9,7 @@
   import { iffy } from "$lib/utils/function/iffy.ts";
   import { useFriends } from "../useFriends.ts";
   import { toReasonLine } from "./toReasonLine.ts";
-  import { toShortName } from "./toShortName.ts";
+  import { toShortName } from "$lib/utils/profile/toShortName.ts";
   import { useWatchTogether } from "./useWatchTogether.ts";
   import WatchWithBoard from "./WatchWithBoard.svelte";
   import WatchWithHero from "./WatchWithHero.svelte";
@@ -100,6 +100,7 @@
   <WatchWithBoard>
     <WatchWithHero
       media={top.media}
+      {people}
       reason={reasonOf(top)}
       label={friends.length === 1
         ? m.text_watch_with_best_for_two()

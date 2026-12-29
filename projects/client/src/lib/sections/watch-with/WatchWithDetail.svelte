@@ -11,7 +11,7 @@
   import { MAX_WATCH_WITH_FRIENDS } from "./_internal/MAX_WATCH_WITH_FRIENDS.ts";
   import { settleGroup } from "./_internal/settleGroup.ts";
   import { toHeaderName } from "./_internal/toHeaderName.ts";
-  import { toShortName } from "./_internal/toShortName.ts";
+  import { toShortName } from "$lib/utils/profile/toShortName.ts";
   import { toWatchWithRequest } from "./_internal/toWatchWithRequest.ts";
   import WatchWithAvatars from "./_internal/WatchWithAvatars.svelte";
   import WatchWithFriendsMessage from "./_internal/WatchWithFriendsMessage.svelte";
@@ -126,6 +126,11 @@
 <style>
   .trakt-watch-with-detail {
     container: watch-with / inline-size;
+    --watch-with-poster-width: clamp(
+      var(--ni-96),
+      calc(100vw - 16rem),
+      var(--ni-132)
+    );
     --watch-with-hero-height: clamp(14rem, 32dvh, 20rem);
 
     display: flex;

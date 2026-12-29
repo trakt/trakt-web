@@ -214,11 +214,7 @@ const mediaSocialRequest = async ({ fetch, ...params }: MediaSocialParams) => {
   }
 
   if (!response.ok) {
-    return {
-      body: [],
-      headers: response.headers,
-      status: response.status,
-    };
+    throw new Error(`Media social request failed (${response.status})`);
   }
 
   return {

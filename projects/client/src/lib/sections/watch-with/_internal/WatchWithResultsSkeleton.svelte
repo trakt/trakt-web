@@ -12,8 +12,8 @@
         <Skeleton width="100%" height="100%" radius="var(--border-radius-xl)" />
       </div>
       <Skeleton
-        width="var(--ni-132)"
-        height="calc(var(--ni-132) * 1.5)"
+        width="var(--watch-with-poster-width)"
+        height="calc(var(--watch-with-poster-width) * 1.5)"
         radius="var(--border-radius-m)"
       />
       <div class="skeleton-text">
@@ -45,7 +45,7 @@
   .trakt-watch-with-results-skeleton {
     .skeleton-hero {
       display: grid;
-      grid-template-columns: var(--ni-132) minmax(0, 1fr);
+      grid-template-columns: var(--watch-with-poster-width) minmax(0, 1fr);
       align-items: start;
       gap: var(--gap-m);
     }

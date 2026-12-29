@@ -1,20 +1,24 @@
 <script lang="ts">
+  import Button from "$lib/components/buttons/Button.svelte";
   import FriendsIcon from "$lib/components/icons/FriendsIcon.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
-
-  const { variant = "hub" }: { variant?: "hub" | "titles" } = $props();
+  import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
 </script>
 
 <div class="trakt-social-empty">
   <span class="empty-mark"><FriendsIcon /></span>
-  {#if variant === "titles"}
-    <h2>{m.text_share_titles_empty_received_title()}</h2>
-    <p class="secondary">{m.text_share_titles_empty_received_description()}</p>
-  {:else}
-    <h2>{m.text_share_empty_title()}</h2>
-    <p class="secondary">{m.text_share_empty_description()}</p>
-    <p class="small secondary">{m.text_share_empty_vip_hint()}</p>
-  {/if}
+  <h2>{m.header_share_no_friends()}</h2>
+  <p class="secondary">{m.text_watch_with_no_friends()}</p>
+  <p class="small secondary">{m.text_share_empty_vip_hint()}</p>
+  <Button
+    href={`${UrlBuilder.about()}#meet-the-team`}
+    label={m.link_text_watch_with_find_people()}
+    color="purple"
+    style="outline"
+    size="small"
+  >
+    {m.link_text_watch_with_find_people()}
+  </Button>
 </div>
 
 <style>

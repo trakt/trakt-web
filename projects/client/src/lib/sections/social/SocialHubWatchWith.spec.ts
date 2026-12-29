@@ -199,7 +199,7 @@ describe('SocialHub: Watch with', () => {
     );
     openAt('/social');
 
-    expect(await screen.findByText('No shares yet')).toBeInTheDocument();
+    expect(await screen.findByText('No friends here yet')).toBeInTheDocument();
     expect(
       screen.getByRole('radio', { name: 'Watch with' }),
     ).toBeInTheDocument();

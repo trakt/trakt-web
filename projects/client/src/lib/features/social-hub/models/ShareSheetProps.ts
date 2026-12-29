@@ -5,4 +5,5 @@ export type ShareSheetProps = {
   url: string;
   image?: string;
   source: DrilldownSource;
+  friendIds?: ReadonlyArray<number>;
 };

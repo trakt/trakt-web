@@ -8,10 +8,17 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import type { AnyReaction } from "$lib/requests/models/AnyReaction";
   import type { ShareOpinion } from "$lib/requests/models/ShareOpinion";
+  import type { UserProfile } from "$lib/requests/models/UserProfile";
+  import UserAvatar from "$lib/sections/lists/components/UserAvatar.svelte";
   import { toUserRating } from "$lib/utils/formatting/number/toUserRating";
   import { toTranslatedReaction } from "$lib/utils/formatting/string/toTranslatedReaction";
 
-  const { opinion }: { opinion: ShareOpinion | null } = $props();
+  type ThreadItemOpinionProps = {
+    opinion: ShareOpinion | null;
+    sharer: Pick<UserProfile, "avatar" | "slug" | "username" | "isVip">;
+  };
+
+  const { opinion, sharer }: ThreadItemOpinionProps = $props();
 
   const isKnownReaction = (type: string): type is AnyReaction =>
     Object.hasOwn(REACTIONS_CODE_MAP, type);
@@ -32,6 +39,7 @@
 
 {#if opinion && hasTake}
   <div class="trakt-thread-item-opinion">
+    <UserAvatar user={sharer} size="tiny" linked={false} />
     {#if rating != null}
       <span
         class="opinion-rating bold"
@@ -57,12 +65,8 @@
       </span>
     {/if}
 
-    {#if opinion.watched}
-      <span
-        class="opinion-status"
-        role="img"
-        aria-label={m.tag_text_watched()}
-      >
+    {#if opinion.watched && rating == null}
+      <span class="opinion-status" role="img" aria-label={m.tag_text_watched()}>
         <TrackIcon />
       </span>
     {:else if isWatchlisted}
@@ -80,35 +84,26 @@
 <style>
   .trakt-thread-item-opinion {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: var(--gap-xs);
+    gap: var(--gap-s);
 
-    align-self: stretch;
-    flex-shrink: 0;
-    min-width: var(--ni-64);
-    padding-inline-start: var(--gap-s);
-
-    border-inline-start: var(--ni-1) solid
-      color-mix(in srgb, var(--purple-500) 22%, transparent);
+    min-height: var(--ni-24);
 
     .opinion-rating {
       display: inline-flex;
       align-items: center;
       gap: var(--gap-xxs);
-      font-size: var(--font-size-title);
 
       :global(svg) {
-        width: var(--ni-18);
-        height: var(--ni-18);
+        width: var(--ni-16);
+        height: var(--ni-16);
       }
     }
 
     .opinion-reaction {
       display: inline-flex;
-      --reaction-emoji-box: var(--ni-24);
-      --reaction-emoji-size: var(--ni-22);
+      --reaction-emoji-box: var(--ni-20);
+      --reaction-emoji-size: var(--ni-18);
     }
 
     .opinion-status {
@@ -116,8 +111,8 @@
       color: var(--color-accent-purple);
 
       :global(svg) {
-        width: var(--ni-20);
-        height: var(--ni-20);
+        width: var(--ni-18);
+        height: var(--ni-18);
       }
     }
   }

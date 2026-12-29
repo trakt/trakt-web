@@ -7,7 +7,7 @@
   import { toUserSlug } from "$lib/utils/profile/toUserSlug.ts";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
   import { toHeaderName } from "./_internal/toHeaderName.ts";
-  import { toShortName } from "./_internal/toShortName.ts";
+  import { toShortName } from "$lib/utils/profile/toShortName.ts";
   import WatchWithDock from "./_internal/WatchWithDock.svelte";
   import { useWatchWithGroup } from "./useWatchWithGroup.ts";
 
@@ -53,6 +53,7 @@
 {#key canFind}
   <NavbarStateSetter
     {header}
+    showFilters={false}
     contextualActions={canFind ? dock : undefined}
   />
 {/key}

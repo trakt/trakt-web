@@ -22,6 +22,11 @@ export function useShareThread(friendId$: Observable<number>) {
       .catch(rethrowUnlessCancelled);
   };
 
+  const retry = async () => {
+    const state = await firstValueFrom(query);
+    await state.refetch();
+  };
+
   return {
     items: query.pipe(
       map(({ data }) =>
@@ -32,6 +37,8 @@ export function useShareThread(friendId$: Observable<number>) {
       ),
     ),
     isLoading: query.pipe(map(({ isPending }) => isPending)),
+    isError: query.pipe(map(({ isLoadingError }) => isLoadingError)),
+    retry,
     hasNextPage: query.pipe(map(({ hasNextPage }) => hasNextPage)),
     isFetchingNextPage: query.pipe(
       map(({ isFetchingNextPage }) => isFetchingNextPage),

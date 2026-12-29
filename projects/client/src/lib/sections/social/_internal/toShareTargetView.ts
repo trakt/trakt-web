@@ -19,7 +19,7 @@ export function toShareTargetView(target: ShareTarget): ShareTargetView {
           type: 'movies',
           id: target.id,
           slot: 'poster',
-          size: 'thumb',
+          size: 'medium',
         }),
       };
     case 'show':
@@ -33,7 +33,7 @@ export function toShareTargetView(target: ShareTarget): ShareTargetView {
           type: 'shows',
           id: target.id,
           slot: 'poster',
-          size: 'thumb',
+          size: 'medium',
         }),
       };
     case 'season':
@@ -53,7 +53,7 @@ export function toShareTargetView(target: ShareTarget): ShareTargetView {
           type: 'shows',
           id: target.show.id,
           slot: 'poster',
-          size: 'thumb',
+          size: 'medium',
         }),
       };
     case 'episode':
@@ -74,7 +74,7 @@ export function toShareTargetView(target: ShareTarget): ShareTargetView {
           type: 'shows',
           id: target.show.id,
           slot: 'poster',
-          size: 'thumb',
+          size: 'medium',
         }),
       };
     case 'person':
@@ -88,7 +88,7 @@ export function toShareTargetView(target: ShareTarget): ShareTargetView {
           type: 'people',
           id: target.id,
           slot: 'headshot',
-          size: 'thumb',
+          size: 'medium',
         }),
       };
     case 'list':

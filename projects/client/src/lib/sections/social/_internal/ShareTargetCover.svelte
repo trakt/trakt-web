@@ -29,9 +29,9 @@
     width: var(--share-cover-width, var(--ni-48));
     aspect-ratio: 2 / 3;
     overflow: hidden;
-    border-radius: var(--border-radius-s);
+    border-radius: var(--share-cover-radius, var(--border-radius-s));
 
-    background-color: var(--color-background);
+    background-color: var(--share-cover-background, var(--color-background));
 
     :global(img) {
       width: 100%;

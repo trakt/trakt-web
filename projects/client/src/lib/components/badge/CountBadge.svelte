@@ -12,7 +12,7 @@
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;
 
-  .trakt-count-badge {
+  .trakt-count-badge.tag.bold {
     display: flex;
     align-items: center;
     justify-content: center;

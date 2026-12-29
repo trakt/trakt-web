@@ -2,29 +2,22 @@
   import Skeleton from "$lib/components/skeleton/Skeleton.svelte";
   import CheckIcon from "$lib/components/icons/CheckIcon.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
-  import type { UserProfile } from "$lib/requests/models/UserProfile";
   import UserAvatar from "$lib/sections/lists/components/UserAvatar.svelte";
   import { toDisplayableName } from "$lib/utils/profile/toDisplayableName";
-
-  type FriendPickerProps = {
-    friends: ReadonlyArray<UserProfile>;
-    selectedIds: ReadonlyArray<number>;
-    isLoading: boolean;
-    isDisabled: boolean;
-    isAtMax: boolean;
-    onToggle: (friend: UserProfile) => void;
-  };
+  import { toShortName } from "$lib/utils/profile/toShortName";
+  import type { FriendPickerProps } from "./FriendPickerProps";
 
   const {
     friends,
     selectedIds,
+    seenIds,
     isLoading,
     isDisabled,
     isAtMax,
     onToggle,
   }: FriendPickerProps = $props();
 
-  const SKELETON_COUNT = 6;
+  const SKELETON_COUNT = 4;
 </script>
 
 {#if isLoading}
@@ -47,6 +40,7 @@
           class="friend-option"
           class:is-selected={isSelected}
           aria-pressed={isSelected}
+          title={toDisplayableName(friend)}
           disabled={isDisabled || (isAtMax && !isSelected)}
           onclick={() => onToggle(friend)}
         >
@@ -57,7 +51,10 @@
             {/if}
           </span>
           <span class="friend-name small ellipsis">
-            {toDisplayableName(friend)}
+            {toShortName(friend, friends)}
+          </span>
+          <span class="friend-seen tag">
+            {seenIds.has(friend.id) ? m.tag_text_friend_seen() : ""}
           </span>
         </button>
       </li>
@@ -69,33 +66,14 @@
   .trakt-friend-picker {
     all: unset;
 
-    display: flex;
-    gap: var(--gap-s);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gap-xs);
 
-    overflow-x: auto;
-    scrollbar-width: none;
-
-    margin-inline: calc(-1 * var(--drawer-padding, 0rem));
+    max-height: var(--ni-320);
+    overflow-y: auto;
     padding-block: var(--ni-4);
-    padding-inline: var(--drawer-padding, 0rem);
-    min-height: var(--ni-80);
     box-sizing: border-box;
-
-    @media (hover: hover) {
-      mask-image: linear-gradient(
-        to right,
-        black calc(100% - var(--ni-48)),
-        transparent
-      );
-
-      &:dir(rtl) {
-        mask-image: linear-gradient(
-          to left,
-          black calc(100% - var(--ni-48)),
-          transparent
-        );
-      }
-    }
 
     li {
       list-style: none;
@@ -110,8 +88,7 @@
     align-items: center;
     gap: var(--gap-micro);
 
-    width: var(--ni-64);
-    flex-shrink: 0;
+    width: 100%;
 
     cursor: pointer;
 
@@ -160,6 +137,11 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      color: var(--color-text-secondary);
+    }
+
+    .friend-seen {
+      min-height: var(--ni-14);
       color: var(--color-text-secondary);
     }
 
