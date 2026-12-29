@@ -2373,7 +2373,6 @@
   "text_exporting": "در حال خروجی گرفتن... {progress}",
   "text_failed_to_add_titles": "امکان افزودن عنوان‌ها به {name} وجود نداشت",
   "text_featured_people_empty_hint": "افراد زمانی در اینجا نمایش داده می‌شوند که در بیش از یک عنوان از این لیست حضور داشته باشند.",
-  "text_follow_people_card_hint": "کارهای بعدی آن‌ها را ببینید",
   "text_follow_people_card_title": "دنبال کردن بازیگران و عوامل",
   "text_footer_category_community": "جامعه",
   "text_footer_category_legal": "حقوقی",

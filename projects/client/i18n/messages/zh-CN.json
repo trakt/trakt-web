@@ -2373,7 +2373,6 @@
   "text_exporting": "正在导出… {progress}",
   "text_failed_to_add_titles": "无法向 {name} 添加条目",
   "text_featured_people_empty_hint": "只有当人物在此列表中的多个作品中出现时，他们才会在此显示。",
-  "text_follow_people_card_hint": "查看他们接下来的作品",
   "text_follow_people_card_title": "关注演职人员",
   "text_footer_category_community": "社区",
   "text_footer_category_legal": "法律",
