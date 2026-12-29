@@ -206,20 +206,15 @@ if (typeof document !== 'undefined') {
 
 const DYNAMIC_IMPORT_RELOAD_KEY = 'dynamic-import-reload';
 
-function isDynamicImportError(error: unknown): boolean {
+function matchesAny(patterns: ReadonlyArray<RegExp>, error: unknown): boolean {
   const message = error instanceof Error ? error.message : String(error);
-  return DYNAMIC_IMPORT_ERROR_PATTERNS.some((pattern) => pattern.test(message));
-}
-
-function isModuleLinkError(error: unknown): boolean {
-  const message = error instanceof Error ? error.message : String(error);
-  return MODULE_LINK_ERROR_PATTERNS.some((pattern) => pattern.test(message));
+  return patterns.some((pattern) => pattern.test(message));
 }
 
 function isStaleChunkError(error: unknown): boolean {
   return (
-    isDynamicImportError(error) ||
-    isModuleLinkError(error) ||
+    matchesAny(DYNAMIC_IMPORT_ERROR_PATTERNS, error) ||
+    matchesAny(MODULE_LINK_ERROR_PATTERNS, error) ||
     isChunkParseError(error)
   );
 }
@@ -229,10 +224,9 @@ function hasChunkPath(path?: string): boolean {
     return false;
   }
 
-  // SvelteKit emits immutable chunk URLs under `/_app/immutable/`.
-  // Match both the absolute prefix and the relative form so the recovery
-  // also catches errors triggered from cross-origin or relative resolutions.
-  return path.includes('/_app/immutable/') || path.includes('_app/immutable/');
+  // SvelteKit emits immutable chunk URLs under `/_app/immutable/`. The leading
+  // slash is left out so relative URLs match too.
+  return path.includes('_app/immutable/');
 }
 
 function getRejectionUrl(reason: unknown): string | undefined {
@@ -254,11 +248,11 @@ function getRecoveryForRejection(
 function isChunkLinkError(event: ErrorEvent): boolean {
   if (!hasChunkPath(event.filename)) return false;
 
-  return isModuleLinkError(event.message);
+  return matchesAny(MODULE_LINK_ERROR_PATTERNS, event.message);
 }
 
 function getRecoveryForError(event: ErrorEvent): RecoveryAction | undefined {
-  if (isDynamicImportError(event.error ?? event.message)) {
+  if (matchesAny(DYNAMIC_IMPORT_ERROR_PATTERNS, event.error ?? event.message)) {
     return 'purge-and-reload';
   }
 
