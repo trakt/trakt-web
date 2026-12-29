@@ -9,24 +9,34 @@
     <Skeleton width="40%" height="var(--ni-20)" />
   </div>
 
-  <ThreadGroupSkeleton />
+  <div class="thread-content">
+    <ThreadGroupSkeleton />
+  </div>
 </div>
 
-<style>
+<style lang="scss">
+  @use "$style/scss/mixins/index" as *;
+  @use "./threadPanel" as *;
+
   .trakt-friend-thread-skeleton {
     display: flex;
     flex-direction: column;
     gap: var(--gap-m);
 
-    width: min(100%, 47rem);
-    margin-inline: auto;
-
     .thread-header {
       display: flex;
       align-items: center;
       gap: var(--gap-s);
+    }
 
-      padding-block: var(--gap-xs) var(--gap-s);
+    @include for-desktop {
+      @include thread-panel;
+
+      gap: 0;
+
+      .thread-content {
+        @include thread-scroll;
+      }
     }
   }
 </style>

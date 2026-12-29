@@ -279,8 +279,7 @@
     }
 
     .social-hub-first-visit {
-      width: min(100%, 47rem);
-      margin-inline: auto;
+      width: min(100%, 44rem);
       padding-block: var(--gap-xs) var(--gap-m);
     }
 
