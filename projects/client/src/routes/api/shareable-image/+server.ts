@@ -1,7 +1,4 @@
-import {
-  SHARE_TYPE_DIMENSIONS,
-  type ShareType,
-} from '$lib/features/share/models/ShareType.ts';
+import { isShareType } from '$lib/features/share/isShareType.ts';
 import type { RequestHandler } from '@sveltejs/kit';
 import { respondWithMediaShareImage } from './_internal/respondWithMediaShareImage.ts';
 
@@ -24,7 +21,7 @@ export const GET: RequestHandler = (event) => {
     return new Response('Invalid slug parameter', { status: 400 });
   }
 
-  if (!(variant in SHARE_TYPE_DIMENSIONS)) {
+  if (!isShareType(variant)) {
     return new Response('Invalid variant parameter', { status: 400 });
   }
 
@@ -32,6 +29,6 @@ export const GET: RequestHandler = (event) => {
     event,
     type,
     slug,
-    shareType: variant as ShareType,
+    shareType: variant,
   });
 };
