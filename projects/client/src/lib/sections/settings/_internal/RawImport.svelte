@@ -65,6 +65,7 @@
   const { record } = useAnalytics();
 
   let abortController: AbortController | null = null;
+  let readId = 0;
   let droppedFiles: ReadonlyArray<File> = [];
 
   type ImportUIState = SyncState<ImportStatus> & {
@@ -138,6 +139,7 @@
   async function handleFiles(files: ReadonlyArray<File>) {
     const source = state.selectedSource;
     const parser = getParser(source);
+    const currentReadId = ++readId;
 
     droppedFiles = files;
     state.parseError = null;
@@ -157,6 +159,7 @@
         });
       }
 
+      if (readId !== currentReadId) return;
       state.parsedItems = parsedItems;
       state.totalCount = state.parsedItems.length;
       state.status = "review";
@@ -173,7 +176,7 @@
           : toImportErrorCode({ error: err, stage: "read" }),
       });
 
-      if (state.selectedSource !== source) return;
+      if (readId !== currentReadId) return;
       state.parseError = err instanceof Error ? err.message : String(err);
       state.matchingSource = matchingSource;
       state.status = "error";
@@ -299,6 +302,7 @@
 
   function reset() {
     abortController?.abort();
+    readId += 1;
     state.status = "idle";
     state.selectedActions = defaultSelectedActions();
     state.episodeMatch = DEFAULT_EPISODE_MATCH_MODE;
