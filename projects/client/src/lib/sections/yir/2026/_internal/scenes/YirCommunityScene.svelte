@@ -270,6 +270,7 @@
 
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;
+  @use "./yirSnapRail" as *;
 
   .yir-community-rank-line {
     margin: 0;
@@ -388,40 +389,7 @@
   }
 
   .yir-community-rail {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: clamp(var(--ni-128), 38%, var(--ni-200));
-    gap: var(--ni-24);
-    margin: 0;
-    padding: var(--ni-8) 0;
-    list-style: none;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-
-    @include for-tablet-sm-and-below {
-      margin-inline: calc(-1 * var(--yir-scene-gutter));
-      padding-inline: var(--yir-scene-gutter);
-      scroll-padding-inline: var(--yir-scene-gutter);
-    }
-
-    li {
-      scroll-snap-align: start;
-      min-width: 0;
-    }
-
-    :global(a) {
-      display: flex;
-      flex-direction: column;
-      gap: var(--ni-8);
-    }
-
-    @include for-desktop {
-      grid-auto-flow: row;
-      grid-template-columns: repeat(auto-fill, minmax(var(--ni-160), 1fr));
-      overflow: visible;
-    }
+    @include yir-snap-rail($padding: var(--ni-8) 0);
   }
 
   .yir-community-title {

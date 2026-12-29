@@ -1,0 +1,42 @@
+@use "$style/scss/mixins/index" as *;
+
+@mixin yir-snap-rail(
+  $padding,
+  $gap: var(--ni-24),
+  $columns: repeat(auto-fill, minmax(var(--ni-160), 1fr))
+) {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(var(--ni-128), 38%, var(--ni-200));
+  gap: $gap;
+  margin: 0;
+  padding: $padding;
+  list-style: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  @include for-tablet-sm-and-below {
+    margin-inline: calc(-1 * var(--yir-scene-gutter));
+    padding-inline: var(--yir-scene-gutter);
+    scroll-padding-inline: var(--yir-scene-gutter);
+  }
+
+  li {
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+
+  :global(a) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ni-8);
+  }
+
+  @include for-desktop {
+    grid-auto-flow: row;
+    grid-template-columns: $columns;
+    overflow: visible;
+  }
+}

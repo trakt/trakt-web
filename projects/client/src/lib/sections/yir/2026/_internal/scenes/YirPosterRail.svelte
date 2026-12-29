@@ -19,7 +19,8 @@
     data-scroll-rail
     use:trackRailProgress={(value) => {
       progress = value;
-    }}>
+    }}
+  >
     {#each items as item, position (item.key)}
       <li data-reveal style:--d="calc(var(--yir-beat) * {position} * 0.6)">
         <Link href={item.href} color="inherit">
@@ -38,6 +39,7 @@
 
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;
+  @use "./yirSnapRail" as *;
 
   .trakt-yir-poster-rail {
     display: flex;
@@ -46,42 +48,12 @@
   }
 
   .rail-list {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: clamp(var(--ni-128), 38%, var(--ni-200));
-    gap: var(--ni-24);
-    margin: 0;
-    padding: var(--ni-24) 0 var(--ni-8);
-    list-style: none;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-
-    @include for-tablet-sm-and-below {
-      margin-inline: calc(-1 * var(--yir-scene-gutter));
-      padding-inline: var(--yir-scene-gutter);
-      scroll-padding-inline: var(--yir-scene-gutter);
-    }
+    @include yir-snap-rail($padding: var(--ni-24) 0 var(--ni-8));
 
     li {
       display: flex;
       flex-direction: column;
       gap: var(--ni-8);
-      scroll-snap-align: start;
-      min-width: 0;
-    }
-
-    :global(a) {
-      display: flex;
-      flex-direction: column;
-      gap: var(--ni-8);
-    }
-
-    @include for-desktop {
-      grid-auto-flow: row;
-      grid-template-columns: repeat(auto-fill, minmax(var(--ni-160), 1fr));
-      overflow: visible;
     }
   }
 
