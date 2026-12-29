@@ -1,6 +1,5 @@
 import { activityEntryTargets } from '$lib/features/intl-overlay/activityEntryTargets.ts';
 import { createBulkIntlOverlay } from '$lib/features/intl-overlay/createBulkIntlOverlay.ts';
-import { withOverlayLoading } from '$lib/features/intl-overlay/withOverlayLoading.ts';
 import type { InfiniteQuery } from '$lib/features/query/models/InfiniteQuery.ts';
 import type { ExtendedMediaType } from '$lib/requests/models/ExtendedMediaType.ts';
 import type { FilterParams } from '$lib/requests/models/FilterParams.ts';
@@ -11,6 +10,7 @@ import { showActivityHistoryQuery } from '$lib/requests/queries/users/showActivi
 import { usePaginatedListQuery } from '$lib/sections/lists/stores/usePaginatedListQuery.ts';
 import { DEFAULT_PAGE_SIZE } from '$lib/utils/constants.ts';
 import type { HistoryEntry } from './models/HistoryEntry.ts';
+import { withListOverlay } from './withListOverlay.ts';
 
 export type RecentlyWatchedType = ExtendedMediaType | 'media';
 
@@ -67,23 +67,8 @@ function typeToQuery(props: RecentlyWatchedListStoreProps) {
 }
 
 export function useRecentlyWatchedList(params: RecentlyWatchedListStoreProps) {
-  const {
-    list,
-    isLoading: baseLoading,
-    ...rest
-  } = usePaginatedListQuery(typeToQuery(params), {
-    allPages: params.allPages,
-  });
-
-  const overlay = createBulkIntlOverlay<HistoryEntry>({
-    getTargets: activityEntryTargets,
-  });
-
-  const localized = list.pipe(overlay.operator);
-
-  return {
-    list: localized,
-    isLoading: withOverlayLoading(baseLoading, overlay.intlLoading$),
-    ...rest,
-  };
+  return withListOverlay(
+    usePaginatedListQuery(typeToQuery(params), { allPages: params.allPages }),
+    createBulkIntlOverlay<HistoryEntry>({ getTargets: activityEntryTargets }),
+  );
 }
