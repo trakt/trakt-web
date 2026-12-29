@@ -1,5 +1,4 @@
-import { runQuery } from '$test/beds/query/runQuery.ts';
-import { BehaviorSubject, of } from 'rxjs';
+import { BehaviorSubject, firstValueFrom, of } from 'rxjs';
 import { describe, expect, it, vi } from 'vitest';
 import { useMatch } from './useMatch.ts';
 
@@ -21,10 +20,7 @@ describe('useMatch', () => {
   it('should not be available while the user has not loaded yet', async () => {
     user.current = undefined;
 
-    const isAvailable = await runQuery({
-      factory: () => useMatch(target).isAvailable,
-      waitFor: () => true,
-    });
+    const isAvailable = await firstValueFrom(useMatch(target).isAvailable);
 
     expect(isAvailable).toBe(false);
   });
@@ -32,10 +28,7 @@ describe('useMatch', () => {
   it('should be available for a vip user', async () => {
     user.current = { isVip: true, isDirector: false };
 
-    const isAvailable = await runQuery({
-      factory: () => useMatch(target).isAvailable,
-      waitFor: () => true,
-    });
+    const isAvailable = await firstValueFrom(useMatch(target).isAvailable);
 
     expect(isAvailable).toBe(true);
   });
