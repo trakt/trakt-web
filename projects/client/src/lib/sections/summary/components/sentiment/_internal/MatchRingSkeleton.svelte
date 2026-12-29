@@ -1,8 +1,4 @@
-<script lang="ts">
-  const { size = "card" }: { size?: "card" | "drawer" } = $props();
-</script>
-
-<span class="trakt-match-ring-skeleton" data-size={size} aria-hidden="true">
+<span class="trakt-match-ring-skeleton" aria-hidden="true">
   <svg viewBox="0 0 40 40">
     <circle cx="20" cy="20" r="16" />
   </svg>
@@ -15,11 +11,6 @@
 
     width: var(--ni-44);
     height: var(--ni-44);
-
-    &[data-size="drawer"] {
-      width: var(--ni-56);
-      height: var(--ni-56);
-    }
 
     animation: pulse calc(5 * var(--transition-increment)) ease-in-out infinite
       alternate;
