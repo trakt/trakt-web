@@ -92,7 +92,9 @@ export const TvTimeExtractorParser: FileParser = {
     if (!file) return [];
 
     const texts = await readCsvTexts(file);
-    const rows = (await Promise.all(texts.map(parseCsvText))).flat();
+    const rows = (
+      await Promise.all(texts.map((text) => parseCsvText(text)))
+    ).flat();
 
     return (rows as TvTimeExtractorRow[])
       .flatMap(parseExtractorRow)
