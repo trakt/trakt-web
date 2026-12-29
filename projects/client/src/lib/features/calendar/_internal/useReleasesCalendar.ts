@@ -1,6 +1,3 @@
-import { createBulkIntlOverlay } from '$lib/features/intl-overlay/createBulkIntlOverlay.ts';
-import { episodeWithShowOrMovieTargets } from '$lib/features/intl-overlay/episodeWithShowOrMovieTargets.ts';
-import { withOverlayLoading } from '$lib/features/intl-overlay/withOverlayLoading.ts';
 import { useQuery } from '$lib/features/query/useQuery.ts';
 import {
   type ReleasesCalendarEntry,
@@ -8,30 +5,14 @@ import {
 } from '$lib/requests/queries/calendars/releasesCalendarQuery.ts';
 import { assertDefined } from '$lib/utils/assert/assertDefined.ts';
 import { toLoadingState } from '$lib/utils/requests/toLoadingState.ts';
-import { map, type Observable } from 'rxjs';
-import type { FilterParams } from '$lib/requests/models/FilterParams.ts';
-import type { DiscoverMode } from '../../filters/models/DiscoverMode.ts';
-import { filterByEpisodeType } from '../filterByEpisodeType.ts';
-import type { Calendar } from '../models/Calendar.ts';
-import type { EpisodeTypeFilter } from '../models/EpisodeTypeFilter.ts';
-import { toCalendar } from './toCalendar.ts';
-
-type UseReleasesCalendarParams = {
-  start: Date;
-  days: number;
-  type: DiscoverMode;
-  episodeType: Observable<EpisodeTypeFilter>;
-} & FilterParams;
-
-type ReleasesCalendarResult = {
-  isLoading: Observable<boolean>;
-  calendar: Observable<Calendar<ReleasesCalendarEntry>>;
-  hasUpstreamItems: Observable<boolean>;
-};
+import { map } from 'rxjs';
+import type { CalendarChunkResult } from '../models/CalendarChunkResult.ts';
+import type { CalendarSourceParams } from '../models/CalendarSource.ts';
+import { toCalendarChunkResult } from './toCalendarChunkResult.ts';
 
 export function useReleasesCalendar(
-  props: UseReleasesCalendarParams,
-): ReleasesCalendarResult {
+  props: CalendarSourceParams,
+): CalendarChunkResult<ReleasesCalendarEntry> {
   const [yyyyMmDd] = props.start.toISOString().split('T');
   const startDate = assertDefined(yyyyMmDd, 'Could not extract start date.');
 
@@ -44,30 +25,9 @@ export function useReleasesCalendar(
     }),
   );
 
-  const baseLoading = query.pipe(map(toLoadingState));
-
-  const overlay = createBulkIntlOverlay<ReleasesCalendarEntry>({
-    getTargets: episodeWithShowOrMovieTargets,
+  return toCalendarChunkResult({
+    ...props,
+    items: query.pipe(map(($query) => $query.data ?? [])),
+    isLoading: query.pipe(map(toLoadingState)),
   });
-
-  const items = query.pipe(map(($query) => $query.data ?? []));
-
-  const filteredItems = items.pipe(
-    filterByEpisodeType(props.episodeType),
-    overlay.operator,
-  );
-
-  return {
-    isLoading: withOverlayLoading(baseLoading, overlay.intlLoading$),
-    hasUpstreamItems: items.pipe(map(($items) => $items.length > 0)),
-    calendar: filteredItems.pipe(
-      map(($items) =>
-        toCalendar({
-          items: $items,
-          start: props.start,
-          days: props.days,
-        }),
-      ),
-    ),
-  };
 }
