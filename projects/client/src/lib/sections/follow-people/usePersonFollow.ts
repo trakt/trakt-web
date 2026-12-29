@@ -8,6 +8,7 @@ import { InvalidateAction } from '$lib/requests/models/InvalidateAction.ts';
 import type { PersonSummary } from '$lib/requests/models/PersonSummary.ts';
 import { followPersonRequest } from '$lib/requests/queries/people/followPersonRequest.ts';
 import { unfollowPersonRequest } from '$lib/requests/queries/people/unfollowPersonRequest.ts';
+import { recommendedOrderEdition } from '$lib/sections/lists/stores/recommendedOrderEdition.ts';
 import { UrlBuilder } from '$lib/utils/url/UrlBuilder.ts';
 import { goto } from '$app/navigation';
 import {
@@ -76,6 +77,7 @@ export function usePersonFollow({ person, source }: UsePersonFollowProps) {
     const outcome = await change.mutate(wanted);
     if (outcome === 'limit') return notifyLimit();
     if (outcome === 'failed') return notifyFailure();
+    recommendedOrderEdition.renew();
 
     await sendLatestIntent(wanted);
   };

@@ -49,6 +49,21 @@ describe('dailyOrderArray', () => {
     });
   });
 
+  it('should ignore an order saved under another edition', () => {
+    localStorage.setItem('test-key', JSON.stringify({ [TODAY]: [2, 1] }));
+
+    scheduler.run(({ cold, expectObservable }) => {
+      const result$ = cold('a|', { a: [item1, item2] }).pipe(
+        dailyOrderArray('test-key', (item) => item.id, 'follow-1'),
+      );
+
+      expectObservable(result$).toBe('a|', { a: [item1, item2] });
+    });
+    expect(JSON.parse(localStorage.getItem('test-key') ?? '')).toEqual({
+      [`${TODAY}-follow-1`]: [1, 2],
+    });
+  });
+
   it('should save order to localStorage after processing', () => {
     scheduler.run(({ cold, flush }) => {
       const source$ = cold('a|', { a: [item1, item2] });

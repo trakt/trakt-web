@@ -52,6 +52,7 @@ export const recommendedMoviesQuery = defineQuery({
     InvalidateAction.Watchlisted('movie'),
     InvalidateAction.MarkAsWatched('movie'),
     InvalidateAction.HideRecommended('movie'),
+    InvalidateAction.User.FollowPerson,
   ],
   dependencies: (params) => [
     params.limit,

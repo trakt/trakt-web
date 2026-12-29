@@ -20,33 +20,41 @@ function getCachedOrder(key: string): Record<string, Identity[]> {
   return stored ? JSON.parse(stored) : {};
 }
 
-function saveCachedOrder(key: string, ids: Identity[]) {
+function saveCachedOrder({
+  key,
+  orderKey,
+  ids,
+}: {
+  key: string;
+  orderKey: string;
+  ids: Identity[];
+}) {
   if (!browser) {
     return;
   }
 
-  const today = getTodayKey();
-
-  safeLocalStorage.setItem(key, JSON.stringify({ [today]: ids }));
+  safeLocalStorage.setItem(key, JSON.stringify({ [orderKey]: ids }));
 }
 
 /**
  * RxJS operator that orders an array based on cached daily order from localStorage.
  * Automatically saves the final order back to localStorage.
+ * An order saved under another edition is ignored.
  */
 export function dailyOrderArray<T>(
   key: string,
   getId: (item: T) => Identity,
+  edition?: string,
 ): MonoTypeOperatorFunction<Array<T>> {
-  const today = getTodayKey();
+  const orderKey = [getTodayKey(), edition].filter(Boolean).join('-');
   const cached = getCachedOrder(key);
-  const cachedOrder = cached[today];
+  const cachedOrder = cached[orderKey];
   return (source) =>
     source.pipe(
       orderArray(getId, cachedOrder),
       tap((orderedItems) => {
         if (orderedItems.length > 0) {
-          saveCachedOrder(key, orderedItems.map(getId));
+          saveCachedOrder({ key, orderKey, ids: orderedItems.map(getId) });
         }
       }),
     );

@@ -56,6 +56,7 @@ export const recommendedMediaQuery = defineQuery({
     InvalidateAction.MarkAsWatched('movie'),
     InvalidateAction.HideRecommended('show'),
     InvalidateAction.HideRecommended('movie'),
+    InvalidateAction.User.FollowPerson,
   ],
   dependencies: (params: RecommendedMediaParams) => [
     params.limit,

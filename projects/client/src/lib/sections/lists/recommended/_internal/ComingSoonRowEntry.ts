@@ -1,5 +1,4 @@
 import type { ComingSoonEntry } from '$lib/requests/models/ComingSoonEntry.ts';
+import type { FollowCardEntry } from './FollowCardEntry.ts';
 
-export type ComingSoonRowEntry =
-  | ComingSoonEntry
-  | { key: 'follow-cast-crew'; type: 'follow-card' };
+export type ComingSoonRowEntry = ComingSoonEntry | FollowCardEntry;
