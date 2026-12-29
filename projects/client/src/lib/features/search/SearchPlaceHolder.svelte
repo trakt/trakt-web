@@ -3,9 +3,9 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import { useTrendingSearchesList } from "./_internal/useTrendingSearchesList.ts";
   import SearchResultsGrid from "./SearchResultsGrid.svelte";
-  import { useSearch } from "./useSearch.ts";
+  import { useSearchMode } from "./useSearchMode.ts";
 
-  const { mode } = useSearch();
+  const { mode } = useSearchMode();
   const { list, isLoading } = $derived(useTrendingSearchesList($mode));
 
   const title = $derived.by(() => {
