@@ -30,20 +30,8 @@ jobs:
     timeout-minutes: 240
 
     steps:
-      - name: Summoning the GitHub App Token
-        uses: actions/create-github-app-token@v2
-        id: generate-token
-        with:
-          app-id: ${{ secrets.GH_APP_ID }}
-          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
-          permission-contents: write
-          permission-pull-requests: write
-          permission-issues: write
-
       - name: Secure the Evidence aka Checkout Code
         uses: actions/checkout@v5
-        with:
-          token: ${{ steps.generate-token.outputs.token }}
 
       - name: Setup Bun Environment
         uses: ./.github/actions/setup-bun
@@ -209,6 +197,17 @@ jobs:
             cat /tmp/pr-body.md
             echo 'PRBODY_EOF'
           } >> "$GITHUB_OUTPUT"
+
+      - name: Summoning the GitHub App Token
+        if: steps.detect.outputs.has_passing == 'true' || steps.detect.outputs.has_failing_major == 'true'
+        uses: actions/create-github-app-token@v2
+        id: generate-token
+        with:
+          app-id: ${{ secrets.GH_APP_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-issues: write
 
       - name: Forge the Pull Request
         if: steps.detect.outputs.has_passing == 'true'
