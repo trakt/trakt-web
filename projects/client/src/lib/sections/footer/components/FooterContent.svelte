@@ -102,6 +102,7 @@
         "logo socials"
         "links links"
         "bottom bottom";
+      column-gap: var(--gap-m);
 
       .footer-bottom {
         column-gap: var(--gap-m);

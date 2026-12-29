@@ -77,9 +77,11 @@
     color: var(--color-text-secondary);
 
     @include for-mobile {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
       gap: var(--gap-xs) var(--gap-m);
+
+      :global(.trakt-link) {
+        min-width: calc((100% - 2 * var(--gap-m)) / 3 - 1px);
+      }
     }
 
     @include for-mouse {

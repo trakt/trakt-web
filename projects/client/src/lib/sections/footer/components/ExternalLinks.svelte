@@ -83,6 +83,9 @@
 
     @include for-mobile {
       --external-link-size: var(--ni-32);
+
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     :global(.trakt-link) {
