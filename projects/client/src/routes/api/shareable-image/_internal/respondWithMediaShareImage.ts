@@ -12,12 +12,11 @@ import { buildImageMetadata } from './buildImageMetadata.ts';
 import { buildImagePath } from './buildImagePath.ts';
 import { createServerTiming } from './createServerTiming.ts';
 import { fetchMediaData } from './fetchMediaData.ts';
-import { fetchWithoutAuthorization } from './fetchWithoutAuthorization.ts';
-import { fetchWithUserAgent } from './fetchWithUserAgent.ts';
-import { loadFallbackShareFonts } from './loadFallbackShareFonts.ts';
 import { loadPosterImages } from './loadPosterImages.ts';
-import { loadShareFonts } from './loadShareFonts.ts';
+import { loadShareCardFonts } from './loadShareCardFonts.ts';
 import { renderShareCard } from './renderShareCard.ts';
+import { storeShareImage } from './storeShareImage.ts';
+import { toShareImageFetch } from './toShareImageFetch.ts';
 import { resolvePosterSource } from './resolvePosterSource.ts';
 import { shareImageCacheControl } from './shareImageCacheControl.ts';
 import { shareImageTimeToLive } from './shareImageTimeToLive.ts';
@@ -94,28 +93,15 @@ export async function respondWithMediaShareImage({
     }
   }
 
-  const fontsRequest = timing.measure(
-    'fonts',
-    async () =>
-      (await loadShareFonts({ bucket: platform?.env?.R2_WALTER })) ??
-      (await loadFallbackShareFonts(globalThis.fetch).catch((e: unknown) => {
-        error('Failed to load fallback share fonts:', e);
-        return [];
-      })),
-  );
-
-  const fetchFn = fetchWithoutAuthorization(
-    fetchWithUserAgent({
-      userAgent: request.headers.get('user-agent'),
-      fetch,
-    }),
+  const fontsRequest = timing.measure('fonts', () =>
+    loadShareCardFonts({ bucket: platform?.env?.R2_WALTER }),
   );
 
   const mediaDataRequest = timing.measure('data', () =>
     fetchMediaData({
       type,
       slug,
-      fetch: fetchFn,
+      fetch: toShareImageFetch({ request, fetch }),
       onSummary: (media) =>
         timing.measure('poster', () =>
           warmPoster({
@@ -201,16 +187,12 @@ export async function respondWithMediaShareImage({
     }
 
     if (!IS_DEV && platform) {
-      const cached = platform.env.R2_WALTER.put(imagePath, buffer, {
-        httpMetadata: { contentType: 'image/jpeg' },
+      await storeShareImage({
+        platform,
+        path: imagePath,
+        buffer,
         customMetadata: metadata,
-      }).catch((e: unknown) => error('Failed to cache image in R2:', e));
-
-      if (platform.context) {
-        platform.context.waitUntil(cached);
-      } else {
-        await cached;
-      }
+      });
     }
 
     return new Response(buffer, {

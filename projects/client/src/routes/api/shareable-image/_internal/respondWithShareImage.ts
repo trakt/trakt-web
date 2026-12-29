@@ -5,11 +5,10 @@ import { IS_DEV } from '$lib/utils/env/index.ts';
 import type { RequestEvent } from '@sveltejs/kit';
 import type { FontDetails, ImageSource } from '@takumi-rs/wasm';
 import { createServerTiming } from './createServerTiming.ts';
-import { fetchWithoutAuthorization } from './fetchWithoutAuthorization.ts';
-import { fetchWithUserAgent } from './fetchWithUserAgent.ts';
-import { loadFallbackShareFonts } from './loadFallbackShareFonts.ts';
-import { loadShareFonts } from './loadShareFonts.ts';
+import { loadShareCardFonts } from './loadShareCardFonts.ts';
 import { renderShareCard } from './renderShareCard.ts';
+import { storeShareImage } from './storeShareImage.ts';
+import { toShareImageFetch } from './toShareImageFetch.ts';
 
 type ServerTiming = ReturnType<typeof createServerTiming>;
 
@@ -99,14 +98,8 @@ export async function respondWithShareImage<T>({
   if (cachedByPath) return cachedByPath;
 
   const loadFonts = () =>
-    timing.measure(
-      'fonts',
-      async () =>
-        (await loadShareFonts({ bucket: platform?.env?.R2_WALTER })) ??
-        (await loadFallbackShareFonts(globalThis.fetch).catch((e: unknown) => {
-          error('Failed to load fallback share fonts:', e);
-          return [];
-        })),
+    timing.measure('fonts', () =>
+      loadShareCardFonts({ bucket: platform?.env?.R2_WALTER }),
     );
 
   const earlyFontsRequest =
@@ -115,12 +108,7 @@ export async function respondWithShareImage<T>({
 
   const data = await timing.measure('data', () =>
     loadData({
-      fetch: fetchWithoutAuthorization(
-        fetchWithUserAgent({
-          userAgent: request.headers.get('user-agent'),
-          fetch,
-        }),
-      ),
+      fetch: toShareImageFetch({ request, fetch }),
       timing,
     }).catch(() => null),
   );
@@ -178,19 +166,13 @@ export async function respondWithShareImage<T>({
 
     const { buffer, isComplete } = rendered;
 
-    if (bucket && resolvedPath && isComplete) {
-      const cached = bucket
-        .put(resolvedPath, buffer, {
-          httpMetadata: { contentType: 'image/jpeg' },
-          customMetadata: { cachedAt: new Date().toISOString() },
-        })
-        .catch((e: unknown) => error('Failed to cache image in R2:', e));
-
-      if (platform?.context) {
-        platform.context.waitUntil(cached);
-      } else {
-        await cached;
-      }
+    if (bucket && platform && resolvedPath && isComplete) {
+      await storeShareImage({
+        platform,
+        path: resolvedPath,
+        buffer,
+        customMetadata: { cachedAt: new Date().toISOString() },
+      });
     }
 
     return new Response(buffer, {
