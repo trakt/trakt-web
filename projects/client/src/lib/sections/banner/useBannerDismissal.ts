@@ -1,5 +1,6 @@
 import { AnalyticsEvent } from '$lib/features/analytics/events/AnalyticsEvent.ts';
 import { useTrack } from '$lib/features/analytics/useTrack.ts';
+import { safeJsonParse } from '$lib/utils/json/safeJsonParse.ts';
 import { safeLocalStorage } from '$lib/utils/storage/safeStorage.ts';
 import { BehaviorSubject, map } from 'rxjs';
 
@@ -8,16 +9,10 @@ const LOCAL_STORAGE_KEY = 'trakt-dismissed-banners';
 type DismissalMap = Record<string, string>;
 
 function getDismissedBanners(): DismissalMap {
-  const stored = safeLocalStorage.getItem(LOCAL_STORAGE_KEY);
-  if (!stored) {
-    return {};
-  }
-
-  try {
-    return JSON.parse(stored) as DismissalMap;
-  } catch {
-    return {};
-  }
+  return safeJsonParse<DismissalMap>(
+    safeLocalStorage.getItem(LOCAL_STORAGE_KEY),
+    {},
+  );
 }
 
 function saveDismissedBanners(dismissals: DismissalMap) {
@@ -29,8 +24,7 @@ export function useBannerDismissal(id: string, value: string) {
   const { track } = useTrack(AnalyticsEvent.BannerDismiss);
 
   const dismiss = () => {
-    const current = dismissed.value;
-    current[id] = value;
+    const current = { ...getDismissedBanners(), [id]: value };
     saveDismissedBanners(current);
     track({ id, value });
     dismissed.next(current);
