@@ -1,6 +1,5 @@
 import type { DiscoverMode } from '$lib/features/filters/models/DiscoverMode.ts';
 import { createBulkMediaIntl } from '$lib/features/intl-overlay/createBulkMediaIntl.ts';
-import { withOverlayLoading } from '$lib/features/intl-overlay/withOverlayLoading.ts';
 import type { FilterParams } from '$lib/requests/models/FilterParams.ts';
 import type { PaginationParams } from '$lib/requests/models/PaginationParams.ts';
 import type { SearchParams } from '$lib/requests/models/SearchParams.ts';
@@ -16,6 +15,7 @@ import { map } from 'rxjs';
 import type { InfiniteQuery } from '$lib/features/query/models/InfiniteQuery.ts';
 import { mediaTrendingQuery } from '$lib/requests/queries/media/mediaTrendingQuery.ts';
 import { usePaginatedListQuery } from '../stores/usePaginatedListQuery.ts';
+import { withListOverlay } from '../stores/withListOverlay.ts';
 
 export type TrendingEntry = TrendingMovie | TrendingShow;
 
@@ -36,24 +36,19 @@ function typeToQuery(params: TrendingListStoreProps) {
   }
 }
 
+const isPlaceholderEntry = ({ id, slug }: TrendingEntry) =>
+  id === 0 || slug === null;
+
 export function useTrendingList(props: TrendingListStoreProps) {
-  const {
-    list: baseList,
-    isLoading: baseLoading,
-    ...rest
-  } = usePaginatedListQuery(typeToQuery(props));
+  const { list, ...rest } = usePaginatedListQuery(typeToQuery(props));
 
-  const overlay = createBulkMediaIntl<TrendingEntry>();
-
-  return {
-    list: baseList.pipe(
-      map(($list) => {
-        // TODO: remove this filter when the server is fixed
-        return $list.filter((entry) => entry.id !== 0 && entry.slug !== null);
-      }),
-      overlay.operator,
-    ),
-    isLoading: withOverlayLoading(baseLoading, overlay.intlLoading$),
-    ...rest,
-  };
+  return withListOverlay(
+    {
+      ...rest,
+      list: list.pipe(
+        map(($list) => $list.filter((entry) => !isPlaceholderEntry(entry))),
+      ),
+    },
+    createBulkMediaIntl<TrendingEntry>(),
+  );
 }
