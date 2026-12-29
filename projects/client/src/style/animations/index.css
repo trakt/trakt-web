@@ -1,6 +1,5 @@
 :root {
   --animation-duration-jiggle-wiggle: calc(var(--transition-increment) * 3);
-  --animation-duration-loopy-loop: calc(var(--transition-increment) * 3);
   --animation-duration-background-flash: calc(var(--transition-increment) * 10);
 }
 
@@ -54,39 +53,12 @@
   }
 }
 
-@keyframes loopy-loop {
-  0% {
-    transform: rotate(0deg) scale(0.75);
-  }
-  25% {
-    transform: rotate(90deg) scale(0.9);
-  }
-  50% {
-    transform: rotate(180deg) scale(1);
-  }
-  75% {
-    transform: rotate(270deg) scale(0.9);
-  }
-  100% {
-    transform: rotate(360deg) scale(0.75);
-  }
-}
-
 @keyframes rotate-90 {
   0% {
     transform: rotate(0deg);
   }
   100% {
     transform: rotate(90deg);
-  }
-}
-
-@keyframes rotate-180 {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(180deg);
   }
 }
 
@@ -119,15 +91,6 @@
   }
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 @keyframes pulse {
   from {
     opacity: 0.4;
@@ -148,18 +111,6 @@
 
 [data-device="tv"] * {
   transition: none !important;
-}
-
-@keyframes shift-background {
-  0% {
-    background-position: 0 0;
-  }
-  50% {
-    background-position: 400% 0;
-  }
-  100% {
-    background-position: 0 0;
-  }
 }
 
 [data-reveal] {
