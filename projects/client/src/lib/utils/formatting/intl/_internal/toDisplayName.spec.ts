@@ -77,7 +77,9 @@ describe('toDisplayName', () => {
       vi.restoreAllMocks();
     });
 
-    it('will fall back to the code', () => {
+    it('will fall back to the code', async () => {
+      vi.resetModules();
+      const { toDisplayName } = await import('./toDisplayName.ts');
       vi.spyOn(Intl, 'DisplayNames').mockImplementation(() => {
         throw new Error('Missing locale data for ');
       });
