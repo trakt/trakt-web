@@ -35,6 +35,18 @@ describe('dailyOrderArray', () => {
     vi.clearAllMocks();
   });
 
+  it('should fall back to the source order when the stored value is corrupt', () => {
+    localStorage.setItem('test-key', '{');
+
+    scheduler.run(({ cold, expectObservable }) => {
+      const source$ = cold('a|', { a: [item1, item2] });
+
+      expectObservable(
+        source$.pipe(dailyOrderArray('test-key', (item) => item.id)),
+      ).toBe('a|', { a: [item1, item2] });
+    });
+  });
+
   it('should order array using cached order from today', () => {
     localStorage.setItem('test-key', JSON.stringify({ [TODAY]: [2, 1] }));
 

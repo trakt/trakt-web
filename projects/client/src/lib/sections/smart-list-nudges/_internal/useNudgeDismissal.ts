@@ -1,6 +1,7 @@
 import { AnalyticsEvent } from '$lib/features/analytics/events/AnalyticsEvent.ts';
 import { useTrack } from '$lib/features/analytics/useTrack.ts';
 import { useUser } from '$lib/features/auth/stores/useUser.ts';
+import { safeJsonParse } from '$lib/utils/json/safeJsonParse.ts';
 import { safeLocalStorage } from '$lib/utils/storage/safeStorage.ts';
 import { BehaviorSubject, combineLatest, firstValueFrom, map } from 'rxjs';
 import { isNudgeDismissed } from './isNudgeDismissed.ts';
@@ -16,13 +17,7 @@ type UseNudgeDismissalProps = {
 };
 
 function readDismissals(): DismissalMap {
-  try {
-    const stored = safeLocalStorage.getItem(STORAGE_KEY);
-
-    return stored ? (JSON.parse(stored) ?? {}) : {};
-  } catch {
-    return {};
-  }
+  return safeJsonParse(safeLocalStorage.getItem(STORAGE_KEY), {});
 }
 
 export function useNudgeDismissal({
