@@ -71,6 +71,13 @@
     background: var(--color-card-background);
     box-shadow: var(--shadow-raised);
 
+    @include for-tablet-sm-and-below {
+      padding: 0;
+
+      background: none;
+      box-shadow: none;
+    }
+
     .action-bar-footer {
       position: relative;
 

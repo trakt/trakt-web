@@ -24,8 +24,8 @@
 
     .social-nav-badge {
       position: absolute;
-      inset-block-start: calc(-1 * var(--ni-4));
-      inset-inline-end: calc(-1 * var(--ni-6));
+      inset-block-start: calc(-1 * var(--ni-8));
+      inset-inline-start: calc(100% - var(--ni-6));
 
       pointer-events: none;
     }

@@ -135,6 +135,23 @@
     var(--color-background-navbar-base) 95%,
     transparent
   );
+  --color-mobile-navbar-glass: color-mix(
+    in srgb,
+    var(--color-background-navbar-base) 72%,
+    transparent
+  );
+  --color-mobile-navbar-foreground: var(--color-text-primary);
+  --color-mobile-navbar-active: var(--color-link-active);
+  --color-mobile-navbar-indicator: color-mix(
+    in srgb,
+    var(--purple-500) 16%,
+    transparent
+  );
+  --shadow-mobile-navbar: inset 0 var(--ni-1) 0
+      color-mix(in srgb, var(--shade-10) 80%, transparent),
+    inset 0 0 0 var(--ni-1) color-mix(in srgb, var(--shade-900) 8%, transparent),
+    0 var(--ni-4) var(--ni-20) color-mix(in srgb, var(--shade-1000) 16%, transparent);
+  --color-mobile-navbar-fade: color-mix(in srgb, var(--color-background) 82%, transparent);
 
   /*
    * Overrides
@@ -863,6 +880,23 @@
     var(--color-background-navbar-base) 90%,
     transparent
   );
+  --color-mobile-navbar-glass: color-mix(
+    in srgb,
+    var(--color-background-navbar-base) 84%,
+    transparent
+  );
+  --color-mobile-navbar-foreground: var(--color-text-primary);
+  --color-mobile-navbar-active: var(--purple-300);
+  --color-mobile-navbar-indicator: color-mix(
+    in srgb,
+    var(--purple-500) 22%,
+    transparent
+  );
+  --shadow-mobile-navbar: inset 0 var(--ni-1) 0
+      color-mix(in srgb, var(--shade-10) 14%, transparent),
+    inset 0 0 0 var(--ni-1) color-mix(in srgb, var(--shade-10) 8%, transparent),
+    0 var(--ni-4) var(--ni-20) color-mix(in srgb, var(--shade-1000) 40%, transparent);
+  --color-mobile-navbar-fade: color-mix(in srgb, var(--color-background) 82%, transparent);
 
   /**
    * Tags

@@ -292,7 +292,14 @@
   --side-navbar-width-expanded: var(--ni-180);
   --side-navbar-width: var(--ni-48);
   --side-navbar-actions-height: var(--ni-40);
-  --mobile-navbar-height: calc(var(--ni-56) + env(safe-area-inset-bottom, 0));
+  --mobile-navbar-pill-height: min(var(--ni-56), 64px);
+  --mobile-navbar-inset: max(
+    var(--ni-12),
+    calc(env(safe-area-inset-bottom, 0px) - var(--ni-10))
+  );
+  --mobile-navbar-height: calc(
+    var(--mobile-navbar-pill-height) + var(--mobile-navbar-inset)
+  );
   --footer-bar-padding: var(--ni-40);
 
   --layout-scrollbar-width: var(--ni-8);

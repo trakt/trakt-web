@@ -28,6 +28,7 @@
       navigationType?: DpadNavigationType;
       activeMatch?: "exact" | "nested";
       isGuarded?: boolean;
+      "aria-current"?: "page";
     } = $props();
 
   const { guardedHref, originalHref } = $derived(useGuardedHref(props.href));
