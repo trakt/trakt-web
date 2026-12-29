@@ -220,8 +220,10 @@
         var(--color-segmented-selector-border),
       var(--ni-0) var(--ni-6) var(--ni-16) var(--ni-0)
         color-mix(in srgb, var(--color-shadow) 35%, transparent);
-    --track-shadow: inset 0 0 0 var(--border-thickness-xxs)
-      var(--color-segmented-track-border);
+    --track-shadow: var(
+      --segmented-select-shadow,
+      inset 0 0 0 var(--border-thickness-xxs) var(--color-segmented-track-border)
+    );
 
     position: relative;
     box-sizing: border-box;

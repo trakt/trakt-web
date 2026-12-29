@@ -3,16 +3,12 @@
   import { useUser } from "$lib/features/auth/stores/useUser";
   import * as m from "$lib/features/i18n/messages.ts";
   import { DpadNavigationType } from "$lib/features/navigation/models/DpadNavigationType";
-  import { useCurrentUserTier } from "$lib/features/vip-veteran/stores/useCurrentUserTier.ts";
-  import { useActiveLink } from "$lib/stores/useActiveLink.ts";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
-  import ProfileImage from "../../profile-banner/ProfileImage.svelte";
+  import ProfileAvatar from "../_internal/ProfileAvatar.svelte";
 
   const { isExpanded = false }: { isExpanded?: boolean } = $props();
 
   const { user } = useUser();
-  const { member } = useCurrentUserTier();
-  const { isActive } = useActiveLink(UrlBuilder.profile.me());
 </script>
 
 <trakt-profile-button data-hj-suppress data-sentry-mask>
@@ -21,14 +17,7 @@
     label={m.button_label_user_profile()}
     navigationType={DpadNavigationType.Item}
   >
-    <ProfileImage
-      --image-size="var(--ni-32)"
-      --border-width="var(--border-thickness-xs)"
-      name={$user?.name?.first ?? ""}
-      src={$user?.avatar?.url ?? ""}
-      member={$member}
-      isHighlighted={$isActive}
-    />
+    <ProfileAvatar />
     {#if isExpanded}
       <span class="trakt-profile-link-username">{$user?.username}</span>
     {/if}
@@ -36,15 +25,7 @@
 </trakt-profile-button>
 
 <style lang="scss">
-  @use "$style/scss/mixins/index" as *;
-
   trakt-profile-button {
-    :global(.profile-image) {
-      @include for-tablet-sm-and-below() {
-        --image-size: var(--ni-24);
-      }
-    }
-
     :global(.trakt-link) {
       height: var(--ni-40);
 

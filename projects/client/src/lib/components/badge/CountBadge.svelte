@@ -28,6 +28,10 @@
 
     line-height: 1;
 
+    :global(.trakt-link) & {
+      color: var(--shade-10);
+    }
+
     .count-badge-label {
       @include visually-hidden;
     }

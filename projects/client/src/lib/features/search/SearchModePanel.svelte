@@ -53,7 +53,20 @@
     }
 
     &.has-search-input {
+      --segmented-select-background: transparent;
+      --segmented-select-shadow: none;
+      --segmented-select-extension-inset: var(--ni-12);
+      --segmented-select-extension-height: calc(
+        var(--segmented-select-segment-height) +
+          2 * var(--segmented-select-extension-inset) +
+          var(--border-thickness-xxs)
+      );
+      --segmented-select-extension-indicator-inset: 0px;
+      --segmented-select-extension-indicator-offset: 0px;
+      --segmented-select-extension-indicator-radius: var(--ni-2);
+
       width: 100%;
+      margin-block: var(--ni-neg-12);
 
       :global(.trakt-segmented-select) {
         width: 100%;
