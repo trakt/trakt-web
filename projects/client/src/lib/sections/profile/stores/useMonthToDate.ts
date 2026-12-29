@@ -3,6 +3,7 @@ import { useUser } from '$lib/features/auth/stores/useUser.ts';
 import type { UserRatings } from '$lib/features/auth/queries/currentUserRatingsQuery.ts';
 import { movieActivityHistoryQuery } from '$lib/requests/queries/users/movieActivityHistoryQuery.ts';
 import { showActivityHistoryQuery } from '$lib/requests/queries/users/showActivityHistoryQuery.ts';
+import { anyTrue } from '$lib/utils/store/anyTrue.ts';
 import { combineLatest, map } from 'rxjs';
 import { usePaginatedListQuery } from '../../lists/stores/usePaginatedListQuery.ts';
 import { mapToMonthToDateDetails } from './_internal/mapToMonthToDateDetails.ts';
@@ -62,11 +63,6 @@ export function useMonthToDate({ slug }: UseMonthToDateProps) {
         }),
       ),
     ),
-    isLoading: combineLatest([isLoadingMovies, isLoadingShows]).pipe(
-      map(
-        ([$isLoadingMovies, $isLoadingShows]) =>
-          $isLoadingMovies || $isLoadingShows,
-      ),
-    ),
+    isLoading: anyTrue([isLoadingMovies, isLoadingShows]),
   };
 }
