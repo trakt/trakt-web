@@ -11,6 +11,8 @@ import type { MediaType } from '$lib/requests/models/MediaType.ts';
 import { personMovieCreditsQuery } from '$lib/requests/queries/people/personMovieCreditsQuery.ts';
 import { personShowCreditsQuery } from '$lib/requests/queries/people/personShowCreditsQuery.ts';
 import { combineLatest, map, type Observable, of, switchMap } from 'rxjs';
+import type { PositionedCredit } from './models/PositionedCredit.ts';
+import { toPositionedCredits } from './toPositionedCredits.ts';
 
 type UseCreditsListProps = {
   type$: Observable<MediaType>;
@@ -38,20 +40,7 @@ function typeToQuery({
   }
 }
 
-function flattenCredits(credits: MediaCredits | undefined): FlatCredit[] {
-  if (!credits) return [];
-  const flat: FlatCredit[] = [];
-  for (const [position, list] of credits.entries()) {
-    for (const credit of list) {
-      flat.push({ position, credit });
-    }
-  }
-  return flat;
-}
-
-type FlatCredit = { position: CrewPosition; credit: MediaCredit };
-
-const flatCreditTargets = makeTargets<FlatCredit>({
+const flatCreditTargets = makeTargets<PositionedCredit>({
   get: (entry) => ({
     id: entry.credit.media.id,
     type: entry.credit.media.type,
@@ -67,7 +56,7 @@ const flatCreditTargets = makeTargets<FlatCredit>({
 
 function rebuildCredits(
   source: MediaCredits | undefined,
-  localized: FlatCredit[],
+  localized: PositionedCredit[],
 ): MediaCredits {
   const grouped = new Map<CrewPosition, MediaCredit[]>();
   for (const position of source?.keys() ?? []) {
@@ -93,7 +82,7 @@ export function useCreditsList({
     ),
   );
 
-  const overlay = createBulkIntlOverlay<FlatCredit>({
+  const overlay = createBulkIntlOverlay<PositionedCredit>({
     getTargets: flatCreditTargets,
   });
 
@@ -103,7 +92,7 @@ export function useCreditsList({
   const credits = combineLatest([query, mode$]).pipe(
     switchMap(([$query, mode]) =>
       of(
-        flattenCredits($query.data).filter(
+        toPositionedCredits($query.data).filter(
           ({ credit }) => mode === 'media' || credit.media.type === mode,
         ),
       ).pipe(
