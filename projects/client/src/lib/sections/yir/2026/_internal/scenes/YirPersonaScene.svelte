@@ -12,6 +12,7 @@
   import { personaCopy } from "../persona/personaCopy";
   import { personaStandings } from "../persona/personaStandings";
   import { streakRange } from "../persona/streakRange";
+  import { toConjunctionList } from "$lib/utils/formatting/string/toConjunctionList";
   import { toPluralMessage } from "$lib/utils/formatting/string/toPluralMessage";
   import CaretRightIcon from "$lib/components/icons/CaretRightIcon.svelte";
   import YirScene from "./YirScene.svelte";
@@ -109,10 +110,7 @@
 
   const contendersSummary = $derived(
     m.yir_2026_persona_contenders_summary({
-      personas: new Intl.ListFormat(language, {
-        style: "long",
-        type: "conjunction",
-      }).format(contenderNames),
+      personas: toConjunctionList(contenderNames, language),
     }),
   );
 

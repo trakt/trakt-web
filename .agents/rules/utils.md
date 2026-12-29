@@ -67,11 +67,19 @@ toPercentage(value, locale); // 0.75 -> "75%"
 toTraktRating(rating, locale); // alias for toPercentage
 toHumanCurrency({ price, currency, locale });
 
+// string
+toConjunctionList(items, intlLocale); // ['a', 'b', 'c'] -> "a, b, and c"
+
 // intl (Intl.DisplayNames)
 toLanguageName(code, languageTag);
 toCountryName(code, languageTag);
 ```
 
+- Formatters in this folder build each `Intl.*` object once per locale:
+  `createNumberFormatCache`, `createDateFormatCache`,
+  `createRelativeTimeFormatCache`, or `createFormatCache` for the rest. Other
+  code calls a formatter instead of `new Intl.*`. Do not cache a date formatter
+  that follows the device time zone: an open tab would keep the old zone.
 - Import `LOCALE_MAP` and resolve the `date-fns` locale object when using
   `date-fns` functions.
 - Use `Intl.*` APIs for runtime locale resolution - never hard-code locale

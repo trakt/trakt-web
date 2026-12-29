@@ -2,24 +2,24 @@
   import { getIntlLocale, languageTag } from "$lib/features/i18n/index.ts";
   import type { RecapLine } from "$lib/requests/models/RecapLine.ts";
   import InlineMarkdown from "$lib/sections/components/markdown/InlineMarkdown.svelte";
+  import { toConjunctionList } from "$lib/utils/formatting/string/toConjunctionList.ts";
   import InfoCard from "../../_internal/InfoCard.svelte";
   import RecapFace from "./RecapFace.svelte";
 
   const { line, isWide = false }: { line: RecapLine; isWide?: boolean } =
     $props();
 
-  const listFormat = new Intl.ListFormat(getIntlLocale(languageTag()), {
-    type: "conjunction",
-  });
+  const toList = (names: ReadonlyArray<string>) =>
+    toConjunctionList(names, getIntlLocale(languageTag()));
 
   const people = $derived(line.people);
   const isGroup = $derived(people.length > 1);
   const heading = $derived(
-    listFormat.format(people.map(({ character, name }) => character ?? name)),
+    toList(people.map(({ character, name }) => character ?? name)),
   );
   const hasCharacter = $derived(people.some(({ character }) => character));
   const subheading = $derived(
-    hasCharacter ? listFormat.format(people.map(({ name }) => name)) : "",
+    hasCharacter ? toList(people.map(({ name }) => name)) : "",
   );
 </script>
 

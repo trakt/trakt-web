@@ -2,6 +2,7 @@
   import { getIntlLocale, languageTag } from "$lib/features/i18n/index.ts";
   import * as m from "$lib/features/i18n/messages.ts";
   import { toHumanShortDate } from "$lib/utils/formatting/date/toHumanShortDate.ts";
+  import { toConjunctionList } from "$lib/utils/formatting/string/toConjunctionList.ts";
   import type { VipCancelLoss } from "../models/VipCancelLoss.ts";
   import type { LossRowsProps } from "./LossRowsProps.ts";
 
@@ -12,9 +13,7 @@
   const { losses, endsAt, isActive }: LossRowsProps = $props();
 
   const toList = (items: ReadonlyArray<string>) =>
-    new Intl.ListFormat(getIntlLocale(languageTag()), {
-      type: "conjunction",
-    }).format(items);
+    toConjunctionList(items, getIntlLocale(languageTag()));
 
   const toRow = (loss: VipCancelLoss): LossRow => ({
     key: loss.kind,

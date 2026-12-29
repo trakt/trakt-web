@@ -3,6 +3,7 @@ import type { HypeReasons } from '$lib/requests/models/HypeReasons.ts';
 import type { MatchKind } from '$lib/requests/models/MatchKind.ts';
 import type { MatchTaste } from '$lib/requests/models/MatchTaste.ts';
 import { toPercentage } from '$lib/utils/formatting/number/toPercentage.ts';
+import { toConjunctionList } from '$lib/utils/formatting/string/toConjunctionList.ts';
 import { LIKED_ON_TRAKT } from './constants/likedOnTrakt.ts';
 import { matchLevel } from './matchLevel.ts';
 
@@ -43,9 +44,7 @@ function tasteLine({
   const level = matchLevel(score, kind);
   if (labels.length === 0 || level === 1) return null;
 
-  const genres = new Intl.ListFormat(locale, { type: 'conjunction' }).format(
-    labels,
-  );
+  const genres = toConjunctionList(labels, locale);
   if (level === 2) return m.text_headline_genres_stretch({ genres });
   if (labels.length === 1) return m.text_headline_genre({ genre: genres });
 
