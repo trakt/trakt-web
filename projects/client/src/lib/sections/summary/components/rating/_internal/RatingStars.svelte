@@ -1,6 +1,7 @@
 <script lang="ts">
   import StarIcon from "$lib/components/icons/StarIcon.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
+  import { prefersReducedMotion } from "$lib/utils/devices/prefersReducedMotion.ts";
   import { RatingGroup } from "bits-ui";
   import { fromEvent, merge, Subject } from "rxjs";
   import { takeUntil, tap } from "rxjs/operators";
@@ -129,7 +130,7 @@
   }
 
   function pulseStar(stars: number, scale: number) {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion()) return;
 
     starItem(stars)?.firstElementChild?.animate?.(
       [

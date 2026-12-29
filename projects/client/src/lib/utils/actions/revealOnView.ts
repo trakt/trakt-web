@@ -1,4 +1,5 @@
 import { NOOP_FN } from '$lib/utils/constants.ts';
+import { prefersReducedMotion } from '$lib/utils/devices/prefersReducedMotion.ts';
 import type { ActionReturn } from 'svelte/action';
 import { whenInViewport } from './whenInViewport.ts';
 
@@ -8,10 +9,6 @@ type RevealOnViewParams = {
 
 function isBelowFold(element: HTMLElement): boolean {
   return element.getBoundingClientRect().top >= globalThis.innerHeight;
-}
-
-function prefersReducedMotion(): boolean {
-  return globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 }
 
 export function revealOnView(
