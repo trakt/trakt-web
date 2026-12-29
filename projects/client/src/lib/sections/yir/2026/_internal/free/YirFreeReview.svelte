@@ -8,14 +8,13 @@
   import { toLocaleWeekdays } from "$lib/sections/yir/_internal/toLocaleWeekdays.ts";
   import { formatDecimal } from "$lib/utils/format/formatDecimal";
   import { formatNumber } from "$lib/utils/format/formatNumber";
-  import { toHumanMonth } from "$lib/utils/formatting/date/toHumanMonth";
   import { toHumanShortDate } from "$lib/utils/formatting/date/toHumanShortDate";
   import { toDisplayableName } from "$lib/utils/profile/toDisplayableName";
-  import { setMonth } from "date-fns/setMonth";
   import YirBars from "../scenes/YirBars.svelte";
   import YirScene from "../scenes/YirScene.svelte";
   import YirFreeHero from "./YirFreeHero.svelte";
   import type { YirFreeReviewProps } from "./YirFreeReviewProps";
+  import { toYirMonthName } from "$lib/sections/yir/_internal/toYirMonthName";
 
   const { review, year, profile }: YirFreeReviewProps = $props();
 
@@ -32,7 +31,7 @@
   const moviePlays = $derived((watched?.plays ?? 0) - (watched?.episodes ?? 0));
 
   const monthName = (month: number, format?: "short") =>
-    toHumanMonth(setMonth(new Date(0), month), languageTag(), format);
+    toYirMonthName({ month, locale: languageTag(), format });
 
   const monthly = $derived(
     (stats?.monthPlays ?? []).map((value, month) => ({
