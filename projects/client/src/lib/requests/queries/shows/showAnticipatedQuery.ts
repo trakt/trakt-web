@@ -28,16 +28,9 @@ export function mapToAnticipatedShow({
   list_count,
   show,
 }: ShowAnticipatedResponse): AnticipatedShow {
-  const { aired_episodes } = show;
-  const episodeCount =
-    aired_episodes && aired_episodes > 0
-      ? { episode: { count: aired_episodes } }
-      : {};
-
   return {
     score: list_count,
     ...mapToShowEntry(show),
-    ...episodeCount,
   };
 }
 
