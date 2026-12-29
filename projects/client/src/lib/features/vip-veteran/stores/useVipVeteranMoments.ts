@@ -1,5 +1,6 @@
 import { useUser } from '$lib/features/auth/stores/useUser.ts';
 import type { VipVeteran } from '$lib/requests/models/VipVeteran.ts';
+import { toUtcDayKey } from '$lib/utils/date/toUtcDayKey.ts';
 import { safeLocalStorage } from '$lib/utils/storage/safeStorage.ts';
 import {
   combineLatest,
@@ -40,10 +41,6 @@ function readMemory(key: string): VipVeteranMemory | null {
   }
 }
 
-function toDayKey(date: Date) {
-  return date.toISOString().slice(0, 10);
-}
-
 function resolveMoments({
   veteran,
   key,
@@ -60,7 +57,7 @@ function resolveMoments({
   });
 
   const daysLeft = toVipGraceDaysLeft(veteran.graceEndsAt, now);
-  const today = toDayKey(now);
+  const today = toUtcDayKey(now);
   const graceDaysLeft =
     selected.memory.graceShownOn === today ? null : daysLeft;
 

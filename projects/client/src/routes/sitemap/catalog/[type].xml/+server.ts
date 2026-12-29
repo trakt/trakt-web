@@ -2,7 +2,7 @@ import { buildUrlSet } from '$lib/features/seo/buildUrlSet.ts';
 import { CATALOG_SITEMAP_CONFIG } from '$lib/features/seo/catalogSitemapConfig.ts';
 import { fetchCatalogSlugs } from '$lib/features/seo/fetchCatalogSlugs.ts';
 import { SEO_ORIGIN } from '$lib/features/seo/seoOrigin.ts';
-import { toSitemapDate } from '$lib/features/seo/toSitemapDate.ts';
+import { toUtcDayKey } from '$lib/utils/date/toUtcDayKey.ts';
 import { toCatalogMediaType } from '$lib/features/seo/toCatalogMediaType.ts';
 import { error, type RequestHandler } from '@sveltejs/kit';
 
@@ -19,7 +19,7 @@ export const GET: RequestHandler = async ({ fetch, params }) => {
     error(503);
   }
 
-  const lastmod = toSitemapDate(new Date());
+  const lastmod = toUtcDayKey(new Date());
 
   const body = buildUrlSet({
     origin: SEO_ORIGIN,

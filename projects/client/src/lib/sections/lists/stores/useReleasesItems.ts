@@ -10,7 +10,7 @@ import {
   type ReleasesCalendarEntry,
   releasesCalendarQuery,
 } from '$lib/requests/queries/calendars/releasesCalendarQuery.ts';
-import { assertDefined } from '$lib/utils/assert/assertDefined.ts';
+import { toUtcDayKey } from '$lib/utils/date/toUtcDayKey.ts';
 import { map, type Observable } from 'rxjs';
 import { filterReleasesItems } from './_internal/filterReleasesItems.ts';
 
@@ -23,12 +23,9 @@ type UseReleasesItemsProps = {
 const daysToFetch = 30;
 
 export function useReleasesItems(props: UseReleasesItemsProps) {
-  const [yyyyMmDd] = new Date().toISOString().split('T');
-  const startDate = assertDefined(yyyyMmDd, 'Could not extract current date.');
-
   const query = useQuery(
     releasesCalendarQuery({
-      startDate,
+      startDate: toUtcDayKey(new Date()),
       days: daysToFetch,
       type: props.type,
       filter: props.filter,

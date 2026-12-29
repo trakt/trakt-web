@@ -14,9 +14,8 @@ import {
 } from '$lib/requests/queries/calendars/upcomingEpisodesQuery.ts';
 import { upcomingMediaQuery } from '$lib/requests/queries/calendars/upcomingMediaQuery.ts';
 import { upcomingMoviesQuery } from '$lib/requests/queries/calendars/upcomingMoviesQuery.ts';
-import { assertDefined } from '$lib/utils/assert/assertDefined.ts';
 import { getStartOfDay } from '$lib/utils/date/getStartOfDay.ts';
-import { time } from '$lib/utils/timing/time.ts';
+import { toUtcDayKey } from '$lib/utils/date/toUtcDayKey.ts';
 import { map, type Observable } from 'rxjs';
 
 type UseUpcomingItemsProps = {
@@ -28,10 +27,6 @@ type UseUpcomingItemsProps = {
 type UpcomingList = Array<MediaEntry | UpcomingEpisodeEntry>;
 
 const daysToFetch = 14;
-
-function daysAgo(days: number) {
-  return new Date(Date.now() - time.days(days));
-}
 
 function getUpcomingCalendarQuery(
   startDate: string,
@@ -54,13 +49,9 @@ function getUpcomingCalendarQuery(
 }
 
 export function useUpcomingItems(props: UseUpcomingItemsProps) {
-  const [YYYY_MM_DD] = daysAgo(0).toISOString().split('T');
-  const startDate = assertDefined(
-    YYYY_MM_DD,
-    'Could not extract current date.',
+  const query = useQuery(
+    getUpcomingCalendarQuery(toUtcDayKey(new Date()), props),
   );
-
-  const query = useQuery(getUpcomingCalendarQuery(startDate, props));
   const overlay = createBulkIntlOverlay<MediaEntry | UpcomingEpisodeEntry>({
     getTargets: episodeWithShowOrMovieTargets,
   });

@@ -1,6 +1,6 @@
 import { buildUrlSet } from '$lib/features/seo/buildUrlSet.ts';
 import { SEO_ORIGIN } from '$lib/features/seo/seoOrigin.ts';
-import { toSitemapDate } from '$lib/features/seo/toSitemapDate.ts';
+import { toUtcDayKey } from '$lib/utils/date/toUtcDayKey.ts';
 import type { SitemapEntry } from '$lib/features/seo/SitemapEntry.ts';
 import type { RequestHandler } from '@sveltejs/kit';
 
@@ -30,7 +30,7 @@ const STATIC_ROUTES: ReadonlyArray<SitemapEntry> = [
 ];
 
 export const GET: RequestHandler = () => {
-  const lastmod = toSitemapDate(new Date());
+  const lastmod = toUtcDayKey(new Date());
 
   const body = buildUrlSet({
     origin: SEO_ORIGIN,
