@@ -6,14 +6,17 @@
   import type { MixtapePickSlotProps } from "./MixtapePickSlotProps.ts";
 
   const { media, removeHref }: MixtapePickSlotProps = $props();
+
+  const poster = $derived(media?.poster.url.thumb ?? "");
+  const title = $derived(media?.title ?? "");
 </script>
 
 <div class="trakt-mixtape-pick-slot">
   {#if media}
     <CrossOriginImage
       classList="pick-poster"
-      src={media.poster.url.thumb}
-      alt={m.image_alt_media_poster({ title: media.title })}
+      src={poster}
+      alt={m.image_alt_media_poster({ title })}
     />
     <div class="pick-remove">
       <Link
@@ -21,7 +24,7 @@
         noscroll
         replacestate
         color="inherit"
-        label={m.button_label_mixtape_remove_pick({ title: media.title })}
+        label={m.button_label_mixtape_remove_pick({ title })}
       >
         <CloseIcon />
       </Link>
