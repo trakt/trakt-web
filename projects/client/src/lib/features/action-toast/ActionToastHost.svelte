@@ -4,13 +4,13 @@
   import WatchlistPrompt from "$lib/sections/toast/WatchlistPrompt.svelte";
   import { actionToastStore } from "./_internal/actionToastStore.ts";
   import { ACTION_TOAST_DURATION } from "./constants/index.ts";
+  import type { ActionToast } from "./models/ActionToast.ts";
 
-  const toast = $derived($actionToastStore);
+  const toasts = $derived($actionToastStore ? [$actionToastStore] : []);
 
   const dismiss = () => actionToastStore.dismiss();
 
-  const snackbarAction = $derived.by(() => {
-    const action = toast?.action;
+  const toSnackbarAction = ({ action }: ActionToast) => {
     if (!action) {
       return undefined;
     }
@@ -28,41 +28,39 @@
         } catch {
           actionToastStore.notify({
             message: m.action_toast_action_failed(),
-            variant: 'error',
+            variant: "error",
           });
         }
       },
     };
-  });
+  };
 </script>
 
-{#if toast}
-  {#key toast.id}
-    {#if toast.watchlisted}
-      <Snackbar
-        open
-        onDismiss={dismiss}
-        dismissible={false}
-        --width-snackbar="var(--ni-380)"
-        --layer-top="var(--layer-dialog)"
-      >
-        <WatchlistPrompt
-          media={toast.watchlisted}
-          message={toast.message}
-          action={snackbarAction}
-          durationMs={toast.durationMs}
-          onClose={dismiss}
-        />
-      </Snackbar>
-    {:else}
-      <Snackbar
-        open
-        onDismiss={dismiss}
+{#each toasts as toast (toast.id)}
+  {#if toast.watchlisted}
+    <Snackbar
+      open
+      onDismiss={dismiss}
+      dismissible={false}
+      --width-snackbar="var(--ni-380)"
+      --layer-top="var(--layer-dialog)"
+    >
+      <WatchlistPrompt
+        media={toast.watchlisted}
         message={toast.message}
-        action={snackbarAction}
-        variant={toast.variant}
-        dismissDurationMs={toast.durationMs ?? ACTION_TOAST_DURATION}
+        action={toSnackbarAction(toast)}
+        durationMs={toast.durationMs}
+        onClose={dismiss}
       />
-    {/if}
-  {/key}
-{/if}
+    </Snackbar>
+  {:else}
+    <Snackbar
+      open
+      onDismiss={dismiss}
+      message={toast.message}
+      action={toSnackbarAction(toast)}
+      variant={toast.variant}
+      dismissDurationMs={toast.durationMs ?? ACTION_TOAST_DURATION}
+    />
+  {/if}
+{/each}
