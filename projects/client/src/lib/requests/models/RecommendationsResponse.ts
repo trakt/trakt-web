@@ -58,11 +58,20 @@ const PeopleReasonsSchema = z
   .optional()
   .catch(undefined);
 
+const FollowedPeopleResponseSchema = z
+  .array(z.object({ person: personResponseSchema }))
+  .optional()
+  .catch(undefined);
+export type FollowedPeopleResponse = z.infer<
+  typeof FollowedPeopleResponseSchema
+>;
+
 export const RecommendationMovieItemSchema = z.object({
   movie: movieResponseSchema,
   score: z.coerce.number(),
   sources: z.array(SourceSchema),
   people: PeopleReasonsSchema,
+  followed_people: FollowedPeopleResponseSchema,
 });
 
 export const RecommendationShowItemSchema = z.object({
@@ -70,6 +79,7 @@ export const RecommendationShowItemSchema = z.object({
   score: z.coerce.number(),
   sources: z.array(SourceSchema),
   people: PeopleReasonsSchema,
+  followed_people: FollowedPeopleResponseSchema,
 });
 
 export const RecommendationsMovieResponseSchema = z.array(

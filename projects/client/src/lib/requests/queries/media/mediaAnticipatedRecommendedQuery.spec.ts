@@ -11,4 +11,10 @@ describe('mediaAnticipatedRecommendedQuery', () => {
       );
     },
   );
+
+  it('should refetch after following a person', () => {
+    expect(mediaAnticipatedRecommendedQuery().queryKey).toContain(
+      InvalidateAction.User.FollowPerson,
+    );
+  });
 });

@@ -8,7 +8,7 @@ type AnticipatedRecommendationsParams<T> = PaginationParams &
   ApiParams &
   FilterParams & {
     path: string;
-    schema: z.ZodType<T>;
+    schema: z.ZodType<T, z.ZodTypeDef, unknown>;
   };
 
 export async function anticipatedRecommendationsRequest<T>({
