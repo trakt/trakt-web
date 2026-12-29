@@ -53,6 +53,7 @@ export const recommendedShowsQuery = defineQuery({
     InvalidateAction.Watchlisted('show'),
     InvalidateAction.MarkAsWatched('episode'),
     InvalidateAction.HideRecommended('show'),
+    InvalidateAction.User.FollowPerson,
   ],
   dependencies: (params) => [
     params.limit,

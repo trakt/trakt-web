@@ -14,7 +14,7 @@
   import { extractWatchWindowParam } from "./extractWatchWindowParam";
   import RecommendedListItem from "./RecommendedListItem.svelte";
   import { useComingSoonRow } from "./useComingSoonRow";
-  import { useRecommendedList } from "./useRecommendedList";
+  import { useRecommendedRow } from "./useRecommendedRow";
 
   type RecommendationListProps = {
     title: string;
@@ -108,15 +108,19 @@
     }}
     {actions}
     {metaInfo}
-    useList={(params) => useRecommendedList(params)}
+    useList={(params) => useRecommendedRow(params)}
     urlBuilder={() => UrlBuilder.recommended()}
   >
-    {#snippet item(media)}
-      <RecommendedListItem
-        type={media.type}
-        {media}
-        mode={type === "media" ? "mixed" : "standalone"}
-      />
+    {#snippet item(entry)}
+      {#if entry.type === "follow-card"}
+        <FollowPeopleCard />
+      {:else}
+        <RecommendedListItem
+          type={entry.type}
+          media={entry}
+          mode={type === "media" ? "mixed" : "standalone"}
+        />
+      {/if}
     {/snippet}
 
     {#snippet ctaItem()}

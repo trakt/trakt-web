@@ -14,6 +14,7 @@ import {
   recommendedShowsQuery,
 } from '$lib/requests/queries/recommendations/recommendedShowsQuery.ts';
 import { dailyOrderArray } from '$lib/sections/lists/stores/dailyOrderArray.ts';
+import { recommendedOrderEdition } from '$lib/sections/lists/stores/recommendedOrderEdition.ts';
 import { RECOMMENDED_UPPER_LIMIT } from '$lib/utils/constants.ts';
 import { toLoadingState } from '$lib/utils/requests/toLoadingState.ts';
 import { map } from 'rxjs';
@@ -79,6 +80,7 @@ export const useRecommendedList = (props: RecommendationListStoreProps) => {
     dailyOrderArray<RecommendedEntry>(
       `recommended-${listKey}-order`,
       (item) => item.key,
+      recommendedOrderEdition.current(),
     ),
     overlay.operator,
   );

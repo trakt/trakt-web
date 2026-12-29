@@ -1,3 +1,4 @@
+import { recommendedOrderEdition } from '$lib/sections/lists/stores/recommendedOrderEdition.ts';
 import { InvalidateAction } from '$lib/requests/models/InvalidateAction.ts';
 import { PersonGrantResponseMock } from '$mocks/data/people/response/PersonGrantResponseMock.ts';
 import { server } from '$mocks/server.ts';
@@ -86,6 +87,16 @@ describe('store: usePersonFollow', () => {
     const invalidations = await captureInvalidations(() => setFollowed(true));
 
     expect(invalidations).toContain(InvalidateAction.User.FollowPerson);
+  });
+
+  it('should drop the saved recommendation order after a follow', async () => {
+    stubServer();
+    const before = recommendedOrderEdition.current();
+    const { setFollowed } = await renderFollow();
+
+    await setFollowed(true);
+
+    expect(recommendedOrderEdition.current()).not.toBe(before);
   });
 
   it('should go back when the follow limit is reached', async () => {
