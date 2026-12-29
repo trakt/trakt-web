@@ -21,10 +21,10 @@ function mockUser({ vip, director }: { vip: boolean; director: boolean }) {
   );
 }
 
-function turnOnFollowPreview() {
+function turnOnPreview(flag: FeatureFlag) {
   localStorage.setItem(
     FEATURE_FLAG_LOCAL_STORAGE_KEY,
-    JSON.stringify({ [FeatureFlag.FollowCastCrew]: true }),
+    JSON.stringify({ [flag]: true }),
   );
 }
 
@@ -35,7 +35,7 @@ describe('store: useRecommendedMode', () => {
     setAuthorization(true);
   });
 
-  it('should not be available to VIPs without the cast & crew preview', async () => {
+  it('should not be available to VIPs without a preview', async () => {
     mockUser({ vip: true, director: false });
 
     const { isAvailable } = await renderStore(() => useRecommendedMode());
@@ -44,7 +44,7 @@ describe('store: useRecommendedMode', () => {
   });
 
   it('should anticipate for VIPs with the cast & crew preview', async () => {
-    turnOnFollowPreview();
+    turnOnPreview(FeatureFlag.FollowCastCrew);
     mockUser({ vip: true, director: false });
 
     const { isAnticipated, onModeChange } = await renderStore(() =>
@@ -55,8 +55,29 @@ describe('store: useRecommendedMode', () => {
     expect(await waitForValue(isAnticipated, true)).toBe(true);
   });
 
+  it('should anticipate for VIPs with the coming soon preview', async () => {
+    turnOnPreview(FeatureFlag.AnticipatedRecommendations);
+    mockUser({ vip: true, director: false });
+
+    const { isAnticipated, onModeChange } = await renderStore(() =>
+      useRecommendedMode(),
+    );
+    onModeChange('coming-soon');
+
+    expect(await waitForValue(isAnticipated, true)).toBe(true);
+  });
+
+  it('should not be available to free users with the coming soon preview', async () => {
+    turnOnPreview(FeatureFlag.AnticipatedRecommendations);
+    mockUser({ vip: false, director: false });
+
+    const { isAvailable } = await renderStore(() => useRecommendedMode());
+
+    expect(await waitForValue(isAvailable, false)).toBe(false);
+  });
+
   it('should not be available to free users with the cast & crew preview', async () => {
-    turnOnFollowPreview();
+    turnOnPreview(FeatureFlag.FollowCastCrew);
     mockUser({ vip: false, director: false });
 
     const { isAvailable } = await renderStore(() => useRecommendedMode());

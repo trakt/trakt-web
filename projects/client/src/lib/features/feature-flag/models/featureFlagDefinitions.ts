@@ -62,7 +62,7 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
     addedAt: new Date('2026-11-08'),
     description: () =>
       m.preview_feature_description_anticipated_recommendations(),
-    audience: 'director',
+    audience: 'vip',
   },
   [FeatureFlag.Awards]: {
     icon: LaurelIcon,
