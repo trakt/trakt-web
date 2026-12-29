@@ -1,5 +1,3 @@
-import type { UserRatings } from '$lib/features/auth/queries/currentUserRatingsQuery.ts';
-import { useUser } from '$lib/features/auth/stores/useUser.ts';
 import type { DiscoverMode } from '$lib/features/filters/models/DiscoverMode.ts';
 import type { EpisodeActivityHistory } from '$lib/requests/queries/users/episodeActivityHistoryQuery.ts';
 import type { MovieActivityHistory } from '$lib/requests/queries/users/movieActivityHistoryQuery.ts';
@@ -26,45 +24,24 @@ import {
 
 const historyLimit = 500;
 
-function filterByRange(
-  entries: ReadonlyArray<MovieActivityHistory | EpisodeActivityHistory>,
+function filterByRange<T extends { watchedAt: Date }>(
+  entries: ReadonlyArray<T>,
   range: DateRange,
-): Array<MovieActivityHistory | EpisodeActivityHistory> {
+): ReadonlyArray<T> {
   return entries.filter(
     (e) => e.watchedAt >= range.start && e.watchedAt < range.end,
   );
 }
 
-function countUniqueShows(
-  shows: ReadonlyArray<EpisodeActivityHistory>,
-): number {
-  return new Set(shows.map((e) => e.show.id)).size;
-}
-
-function getRatingsInRange(
-  data: UserRatings,
-  range: DateRange,
-): ReadonlyArray<{ readonly rating: number }> {
-  return [
-    ...data.movies.values(),
-    ...data.shows.values(),
-    ...data.seasons.values(),
-    ...data.episodes.values(),
-  ].filter((e) => e.ratedAt >= range.start && e.ratedAt < range.end);
-}
-
 function buildWeekData(
   movies: ReadonlyArray<MovieActivityHistory>,
   shows: ReadonlyArray<EpisodeActivityHistory>,
-  ratings: ReadonlyArray<{ readonly rating: number }>,
   now: Date,
 ): WeekData {
   const all = [...movies, ...shows];
   return {
     movieDates: movies.map((e) => e.watchedAt),
     showDates: shows.map((e) => e.watchedAt),
-    uniqueShows: countUniqueShows(shows),
-    ratings,
     totalMinutes: computeTotalMinutes(all),
     movieMinutes: computeTotalMinutes(movies),
     showMinutes: computeTotalMinutes(shows),
@@ -77,8 +54,6 @@ export function useWeeklyPulse({ mode }: { mode: DiscoverMode }): {
   isLoading: Observable<boolean>;
   dateRange: DateRange;
 } {
-  const { ratings } = useUser();
-
   const now = new Date();
   const today = getStartOfDay(now);
   const tomorrow = addDays(today, 1);
@@ -115,40 +90,19 @@ export function useWeeklyPulse({ mode }: { mode: DiscoverMode }): {
     showActivityHistoryQuery(queryParams),
   );
 
-  const items = combineLatest([movieList, showList, ratings]).pipe(
-    map(([$movies, $shows, $ratings]) => {
+  const items = combineLatest([movieList, showList]).pipe(
+    map(([$movies, $shows]) => {
       const movies = mode !== 'show' ? $movies : [];
       const shows = mode !== 'movie' ? $shows : [];
 
-      const twMovies = filterByRange(
-        movies,
-        thisWeekRange,
-      ) as MovieActivityHistory[];
-      const lwMovies = filterByRange(
-        movies,
-        lastWeekRange,
-      ) as MovieActivityHistory[];
-      const twShows = filterByRange(
-        shows,
-        thisWeekRange,
-      ) as EpisodeActivityHistory[];
-      const lwShows = filterByRange(
-        shows,
-        lastWeekRange,
-      ) as EpisodeActivityHistory[];
-
-      const twRatings = $ratings
-        ? getRatingsInRange($ratings, thisWeekRange)
-        : [];
-      const lwRatings = $ratings
-        ? getRatingsInRange($ratings, lastWeekRange)
-        : [];
-
-      const thisWeek = buildWeekData(twMovies, twShows, twRatings, now);
+      const thisWeek = buildWeekData(
+        filterByRange(movies, thisWeekRange),
+        filterByRange(shows, thisWeekRange),
+        now,
+      );
       const lastWeek = buildWeekData(
-        lwMovies,
-        lwShows,
-        lwRatings,
+        filterByRange(movies, lastWeekRange),
+        filterByRange(shows, lastWeekRange),
         subtractDays(now, 7),
       );
 
