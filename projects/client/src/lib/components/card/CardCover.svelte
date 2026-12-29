@@ -1,14 +1,12 @@
 <script lang="ts">
   import CrossOriginImage from "$lib/features/image/components/CrossOriginImage.svelte";
   import { PLACEHOLDERS } from "$lib/utils/assets";
-  import { checksum } from "$lib/utils/string/checksum";
   import { lineClamp } from "../text/lineClamp";
   import type { CardCoverProps } from "./CardCoverProps";
 
   const { src, overlaySrc, alt, badge, tag, title, fallback }: CardCoverProps = $props();
 
   let isImagePending = $state(true);
-  const id = $derived(checksum(`${src}-${title}`));
 
   let missingSrc = $state<string>();
   let missingOverlaySrc = $state<string>();
@@ -59,7 +57,6 @@
       {alt}
       onload={() => (isImagePending = false)}
       onmissing={() => (missingSrc = src)}
-      aria-labelledby={id}
     />
     {#if overlaySrc && hasOverlayImage}
       <CrossOriginImage
@@ -69,7 +66,6 @@
         {alt}
         onload={() => (isImagePending = false)}
         onmissing={() => (missingOverlaySrc = overlaySrc)}
-        aria-labelledby={id}
       />
     {/if}
 
