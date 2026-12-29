@@ -1,10 +1,10 @@
 <script lang="ts">
   import * as m from "$lib/features/i18n/messages.ts";
-  import { useDimensionObserver } from "$lib/stores/css/useDimensionObserver";
   import { useVarToPixels } from "$lib/stores/css/useVarToPixels";
   import { hierarchy, pack } from "d3";
   import { SvelteSet } from "svelte/reactivity";
   import { nextVizId } from "./_internal/nextVizId.ts";
+  import { useChartSize } from "./_internal/useChartSize.ts";
   import type {
     BubbleChartItem,
     BubbleChartProps,
@@ -39,10 +39,7 @@
   // `useVarToPixels` for height previously meant any local override of
   // `--height-bubble-chart` was ignored, since that helper resolves vars
   // against `document.body`, not the chart container.
-  const { observedDimension: observedWidth, observeDimension: observeWidth } =
-    useDimensionObserver("width");
-  const { observedDimension: observedHeight, observeDimension: observeHeight } =
-    useDimensionObserver("height");
+  const { observedWidth, observedHeight, observeSize } = useChartSize();
 
   let hovered = $state<PackedNode | null>(null);
   let pointer = $state({ x: 0, y: 0 });
@@ -68,10 +65,9 @@
 
     return layout(root)
       .leaves()
-      .map((leaf) => {
-        const item = leaf.data.item!;
-        return { item, x: leaf.x, y: leaf.y, r: leaf.r, fill: item.color };
-      });
+      .flatMap(({ data: { item }, x, y, r }) =>
+        item ? [{ item, x, y, r, fill: item.color }] : [],
+      );
   });
 
   // SVG paints in document order with no z-index, so a hovered (scaled) bubble
@@ -150,8 +146,7 @@
 
 <figure
   class="trakt-bubble-chart"
-  use:observeWidth
-  use:observeHeight
+  use:observeSize
   onpointermove={handlePointerMove}
   onpointerleave={handlePointerLeave}
   role="presentation"

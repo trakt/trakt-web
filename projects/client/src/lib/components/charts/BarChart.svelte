@@ -1,6 +1,5 @@
 <script lang="ts">
   import * as m from "$lib/features/i18n/messages.ts";
-  import { useDimensionObserver } from "$lib/stores/css/useDimensionObserver";
   import { time } from "$lib/utils/timing/time";
   import { scaleBand, scaleLinear } from "d3";
   import { createPlotInteraction } from "./_internal/createPlotInteraction.svelte.ts";
@@ -8,6 +7,7 @@
   import { nextVizId } from "./_internal/nextVizId.ts";
   import { vizSeriesSlot } from "./vizSeriesSlot.ts";
   import VizDefs from "./_internal/VizDefs.svelte";
+  import { useChartSize } from "./_internal/useChartSize.ts";
   import type { BarChartProps, TooltipArgs } from "./models/BarChartProps.ts";
 
   const LABEL_BAND = 18;
@@ -32,10 +32,9 @@
 
   const prefix = nextVizId("viz-bar");
 
-  const { observedDimension: observedWidth, observeDimension: observeWidth } =
-    useDimensionObserver("width", time.fps(30));
-  const { observedDimension: observedHeight, observeDimension: observeHeight } =
-    useDimensionObserver("height", time.fps(30));
+  const { observedWidth, observedHeight, observeSize } = useChartSize(
+    time.fps(30),
+  );
 
   const slot = $derived(vizSeriesSlot(seriesIndex));
   const barFill = $derived(`url(#${prefix}-fill-${slot})`);
@@ -118,8 +117,7 @@
 <figure
   class="trakt-bar-chart"
   class:has-peak={highlightPeak}
-  use:observeWidth
-  use:observeHeight
+  use:observeSize
   style="--bar-chart-height: {height}; --viz-series: {seriesColor};"
 >
   <figcaption class="viz-caption">{label}</figcaption>

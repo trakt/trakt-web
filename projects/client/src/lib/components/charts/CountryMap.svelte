@@ -1,6 +1,5 @@
 <script lang="ts">
   import * as m from "$lib/features/i18n/messages.ts";
-  import { useDimensionObserver } from "$lib/stores/css/useDimensionObserver";
   import { onMount } from "svelte";
   import { createMapInteraction } from "./_internal/createMapInteraction.svelte.ts";
   import {
@@ -8,6 +7,7 @@
     loadCountryFeatures,
   } from "./_internal/loadCountryFeatures.ts";
   import { projectCountries } from "./_internal/projectCountries.ts";
+  import { useChartSize } from "./_internal/useChartSize.ts";
   import type {
     CountryMapProps,
     CountryMapTooltipArgs,
@@ -34,10 +34,7 @@
   const maxValue = $derived(values.length > 0 ? Math.max(...values) : 0);
   const minValue = $derived(values.length > 0 ? Math.min(...values) : 0);
 
-  const { observedDimension: observedWidth, observeDimension: observeWidth } =
-    useDimensionObserver("width");
-  const { observedDimension: observedHeight, observeDimension: observeHeight } =
-    useDimensionObserver("height");
+  const { observedWidth, observedHeight, observeSize } = useChartSize();
 
   // World geometry is static and loaded once; onMount (not $effect) since there
   // are no reactive deps, just a mount-time fetch. The guard drops a late
@@ -152,8 +149,7 @@
 
 <figure
   class="trakt-country-map"
-  use:observeWidth
-  use:observeHeight
+  use:observeSize
   onpointerover={interaction.handlers.pointerover}
   onpointerdown={interaction.handlers.pointerdown}
   onpointermove={interaction.handlers.pointermove}
