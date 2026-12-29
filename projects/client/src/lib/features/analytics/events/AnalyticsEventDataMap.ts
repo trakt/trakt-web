@@ -474,7 +474,7 @@ export type AnalyticsEventDataMap = {
     source: 'social' | 'thread' | 'profile';
   };
   [AnalyticsEvent.WatchWithFind]: { friends: string };
-  [AnalyticsEvent.WatchWithResult]: { position: string };
+  [AnalyticsEvent.WatchWithResult]: { position: string; type: MediaType };
 
   [AnalyticsEvent.FollowPerson]: {
     action: 'follow' | 'unfollow';

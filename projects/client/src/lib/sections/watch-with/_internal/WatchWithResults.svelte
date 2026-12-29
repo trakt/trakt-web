@@ -104,7 +104,7 @@
       label={friends.length === 1
         ? m.text_watch_with_best_for_two()
         : m.text_watch_with_best_for_all()}
-      onSelect={() => track({ position: "1" })}
+      onSelect={() => track({ position: "1", type: top.media.type })}
     />
     {#if rest.length > 0}
       <ol
@@ -118,7 +118,11 @@
               media={title.media}
               reason={reasonOf(title)}
               rank={index + 2}
-              onSelect={() => track({ position: String(index + 2) })}
+              onSelect={() =>
+                track({
+                  position: String(index + 2),
+                  type: title.media.type,
+                })}
             />
           </li>
         {/each}
