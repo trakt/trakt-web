@@ -123,6 +123,7 @@ invariants only; never use it to validate external data (use Zod).
 | `resolve(stream, timeout)` | Await first defined value from RxJS `Observable`                                 |
 | `fromRune(accessor)`       | Bridge a Svelte 5 rune-driven accessor into an `Observable<T>` via `$effect.pre` |
 | `multicast(graceMs?)`      | `share + ReplaySubject(1) + timer` operator for multi-subscriber Observables     |
+| `createDrawerStore<T>()`   | Props of an open drawer or dialog, `null` while closed (`open(props)`, `close()`) |
 | `anyTrue(sources)`         | `true` while any boolean Observable is `true` (combined pending / loading flags) |
 
 ---
