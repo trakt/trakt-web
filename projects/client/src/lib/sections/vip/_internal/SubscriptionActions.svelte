@@ -12,6 +12,7 @@
   import CrownIcon from "./icons/CrownIcon.svelte";
   import ManageFailureSnackbar from "./ManageFailureSnackbar.svelte";
   import { useManageSubscription } from "./useManageSubscription";
+  import { isStripeGateway } from "./utils/isStripeGateway";
 
   const { subscription }: { subscription: VipSubscription | Nil } = $props();
 
@@ -19,7 +20,7 @@
     useManageSubscription();
   const { track } = useTrack(AnalyticsEvent.VipManage);
 
-  const isStripe = $derived(subscription?.gateway === "stripe");
+  const isStripe = $derived(isStripeGateway(subscription?.gateway));
 </script>
 
 <PopupMenu
