@@ -102,8 +102,7 @@ async function parseImdbFile(file: File): Promise<UniversalImportItem[]> {
   }
 
   return (rows as ImdbWatchlistRow[])
-    .map(parseWatchlistRow)
-    .filter((item): item is UniversalImportItem => item !== null)
+    .flatMap((row) => parseWatchlistRow(row) ?? [])
     .filter(isValidItem);
 }
 

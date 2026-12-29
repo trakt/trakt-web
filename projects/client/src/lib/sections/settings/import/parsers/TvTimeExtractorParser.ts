@@ -21,18 +21,13 @@ type TvTimeExtractorRow = {
   watched_at?: string;
 };
 
-function toYear(value?: string): number | undefined {
-  const year = parseInt(value ?? '', 10);
-  return isNaN(year) ? undefined : year;
-}
-
 function parseMovieRow(row: TvTimeExtractorRow): UniversalImportItem {
   return {
     action: 'history',
     type: 'movie',
     ids: toImportIds({ imdb: row.imdb_id, tmdb: row.tmdb_id }),
     title: row.title || undefined,
-    year: toYear(row.year),
+    year: toInt(row.year),
     watched_at: toImportISOString(row.watched_at),
   };
 }
@@ -43,7 +38,7 @@ function parseEpisodeRow(row: TvTimeExtractorRow): UniversalImportItem {
     type: 'episode',
     ids: {},
     title: row.title || undefined,
-    year: toYear(row.year),
+    year: toInt(row.year),
     season: toInt(row.season),
     episode: toInt(row.episode),
     watched_at: toImportISOString(row.watched_at),
