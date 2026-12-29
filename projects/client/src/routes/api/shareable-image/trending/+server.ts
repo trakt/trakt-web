@@ -5,8 +5,8 @@ import {
 import { error } from '$lib/utils/console/print.ts';
 import { IS_DEV } from '$lib/utils/env/index.ts';
 import type { RequestHandler } from '@sveltejs/kit';
-import { fetchWithUserAgent } from '../_internal/fetchWithUserAgent.ts';
 import { respondWithMediaShareImage } from '../_internal/respondWithMediaShareImage.ts';
+import { toShareImageFetch } from '../_internal/toShareImageFetch.ts';
 import { fetchTrendingSlugs } from './_internal/fetchTrendingSlugs.ts';
 import { parseShareDate } from './_internal/parseShareDate.ts';
 import { resolveTrendingSlug } from './_internal/resolveTrendingSlug.ts';
@@ -36,10 +36,7 @@ export const GET: RequestHandler = async (event) => {
     fetchSlugs: () =>
       fetchTrendingSlugs({
         type,
-        fetch: fetchWithUserAgent({
-          userAgent: request.headers.get('user-agent'),
-          fetch,
-        }),
+        fetch: toShareImageFetch({ request, fetch }),
       }),
   }).catch((e: unknown) => {
     error('Failed to resolve trending media:', e);
