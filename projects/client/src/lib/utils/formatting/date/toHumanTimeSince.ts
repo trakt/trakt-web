@@ -2,6 +2,7 @@ import {
   type AvailableLocale,
   getIntlLocale,
 } from '$lib/features/i18n/index.ts';
+import { createRelativeTimeFormatCache } from './_internal/createRelativeTimeFormatCache.ts';
 
 const MS_PER_MINUTE = 1000 * 60;
 const MS_PER_HOUR = MS_PER_MINUTE * 60;
@@ -11,6 +12,11 @@ const MAX_WEEKS = 3;
 const MAX_MONTHS = 6;
 const DAYS_PER_WEEK = 7;
 const DAYS_PER_MONTH = 30;
+
+const getFormatter = createRelativeTimeFormatCache({
+  numeric: 'auto',
+  style: 'narrow',
+});
 
 function startOfDay(date: Date) {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
@@ -25,10 +31,7 @@ export function toHumanTimeSince(
   date: Date,
   locale: AvailableLocale = 'en',
 ): string {
-  const rtf = new Intl.RelativeTimeFormat(getIntlLocale(locale), {
-    numeric: 'auto',
-    style: 'narrow',
-  });
+  const rtf = getFormatter(getIntlLocale(locale));
 
   const past = date > now ? now : date;
   const elapsed = now.getTime() - past.getTime();
