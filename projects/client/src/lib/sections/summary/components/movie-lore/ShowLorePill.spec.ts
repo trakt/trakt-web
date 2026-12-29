@@ -12,9 +12,19 @@ const user = vi.hoisted(() => ({
   history: null as { shows: Map<number, unknown> } | null,
 }));
 
-vi.mock('$lib/features/auth/stores/useUser.ts', () => ({
-  useUser: () => ({ history: of(user.history), user: of(null) }),
-}));
+vi.mock(
+  import('$lib/features/auth/stores/useUser.ts'),
+  async (importOriginal) => {
+    const { useUser } = await importOriginal();
+
+    return {
+      useUser: () =>
+        ({ ...useUser(), history: of(user.history) }) as ReturnType<
+          typeof useUser
+        >,
+    };
+  },
+);
 
 const URL = 'http://localhost/v3/shows/blade-runner-2099/lore';
 const SHOW = {

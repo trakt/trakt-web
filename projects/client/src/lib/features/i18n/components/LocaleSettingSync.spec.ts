@@ -1,5 +1,4 @@
-import { renderComponent } from '$test/beds/component/renderComponent.ts';
-import { waitFor } from '@testing-library/svelte';
+import { render, waitFor } from '@testing-library/svelte';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 // Minimal Svelte-store contract so `$user` / `$locale` / `$isAuthorized`
@@ -69,7 +68,7 @@ describe('LocaleSettingSync', () => {
   it('should apply the saved locale when it differs from the active one', async () => {
     userStore.set({ id: 7, locale: 'fr-FR' });
 
-    renderComponent(LocaleSettingSync, { props: {} });
+    render(LocaleSettingSync);
 
     await waitFor(() =>
       expect(applyLocalePreference).toHaveBeenCalledWith({
@@ -82,7 +81,7 @@ describe('LocaleSettingSync', () => {
   it('should do nothing when no locale is saved', async () => {
     userStore.set({ id: 7, locale: undefined });
 
-    renderComponent(LocaleSettingSync, { props: {} });
+    render(LocaleSettingSync);
 
     await new Promise((resolve) => setTimeout(resolve, 0));
 
@@ -93,7 +92,7 @@ describe('LocaleSettingSync', () => {
     localeStore.set('fr-FR');
     userStore.set({ id: 7, locale: 'fr-FR' });
 
-    renderComponent(LocaleSettingSync, { props: {} });
+    render(LocaleSettingSync);
 
     await new Promise((resolve) => setTimeout(resolve, 0));
 
@@ -105,7 +104,7 @@ describe('LocaleSettingSync', () => {
       authStore.set(true);
       localeStore.set('fr-FR');
 
-      renderComponent(LocaleSettingSync, { props: {} });
+      render(LocaleSettingSync);
 
       await waitFor(() =>
         expect(setLocaleSetting).toHaveBeenCalledWith('fr-FR'),
@@ -115,7 +114,7 @@ describe('LocaleSettingSync', () => {
     it('should not backfill for anonymous users', async () => {
       authStore.set(false);
 
-      renderComponent(LocaleSettingSync, { props: {} });
+      render(LocaleSettingSync);
 
       await new Promise((resolve) => setTimeout(resolve, 0));
 
@@ -127,7 +126,7 @@ describe('LocaleSettingSync', () => {
       localeStore.set('fr-FR');
       userStore.set({ id: 7, locale: 'fr-FR' });
 
-      renderComponent(LocaleSettingSync, { props: {} });
+      render(LocaleSettingSync);
 
       await new Promise((resolve) => setTimeout(resolve, 0));
 
@@ -139,7 +138,7 @@ describe('LocaleSettingSync', () => {
       localeStore.set('fr-FR');
       userStore.set({ id: 7, locale: undefined });
 
-      renderComponent(LocaleSettingSync, { props: {} });
+      render(LocaleSettingSync);
 
       await waitFor(() => expect(setLocaleSetting).toHaveBeenCalledTimes(1));
 
@@ -158,7 +157,7 @@ describe('LocaleSettingSync', () => {
       localeStore.set('fr-FR');
       userStore.set({ id: 7, locale: undefined });
 
-      renderComponent(LocaleSettingSync, { props: {} });
+      render(LocaleSettingSync);
 
       await waitFor(() => expect(setLocaleSetting).toHaveBeenCalledTimes(1));
 
