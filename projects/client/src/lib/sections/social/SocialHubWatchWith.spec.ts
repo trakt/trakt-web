@@ -2,6 +2,8 @@ import { goto } from '$app/navigation';
 import { AnalyticsEvent } from '$lib/features/analytics/events/AnalyticsEvent.ts';
 import { toUserSlug } from '$lib/utils/profile/toUserSlug.ts';
 import { ShareFriendsMappedMock } from '$mocks/data/shares/mapped/ShareFriendsMappedMock.ts';
+import { MovieHereticResponseMock } from '$mocks/data/summary/movies/heretic/response/MovieHereticResponseMock.ts';
+import { ShowSiloResponseMock } from '$mocks/data/summary/shows/silo/response/ShowSiloResponseMock.ts';
 import { server } from '$mocks/server.ts';
 import { renderComponent } from '$test/beds/component/renderComponent.ts';
 import { setAuthorization } from '$test/beds/store/renderStore.ts';
@@ -152,6 +154,41 @@ describe('SocialHub: Watch with', () => {
       expect(screen.getByText('Nothing to suggest yet')).toBeInTheDocument();
     });
     expect(screen.queryByRole('radio', { name: 'Friends' })).toBeNull();
+  });
+
+  it('should track the place and type of an opened pick', async () => {
+    const reasons = { on_watchlist: [], loved_by: [], because: [] };
+    server.use(
+      http.get('http://localhost/v3/recommendations/together', () =>
+        HttpResponse.json({
+          items: [
+            { type: 'movie', movie: MovieHereticResponseMock, ...reasons },
+            { type: 'show', show: ShowSiloResponseMock, ...reasons },
+          ],
+        }),
+      ),
+    );
+    openAt(`/social?view=watch-with&with=${viewed!.slug}`);
+
+    await userEvent.click(
+      await screen.findByRole('link', {
+        name: new RegExp(MovieHereticResponseMock.title),
+      }),
+    );
+    expect(track).toHaveBeenLastCalledWith(AnalyticsEvent.WatchWithResult, {
+      position: '1',
+      type: 'movie',
+    });
+
+    await userEvent.click(
+      screen.getByRole('link', {
+        name: new RegExp(ShowSiloResponseMock.title),
+      }),
+    );
+    expect(track).toHaveBeenLastCalledWith(AnalyticsEvent.WatchWithResult, {
+      position: '2',
+      type: 'show',
+    });
   });
 
   it('should offer Watch with even when nobody shared anything', async () => {
