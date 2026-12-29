@@ -27,7 +27,6 @@
   import CalendarWeekHead from "./CalendarWeekHead.svelte";
   import { trackStuckWeekHead } from "./trackStuckWeekHead.ts";
   import { toWeekTimelineName } from "./toWeekTimelineName.ts";
-  import { dateKey } from "./dateKey";
   import { toVisiblePeriodCalendar } from "./toVisiblePeriodCalendar.ts";
   import { useEpisodeType } from "../useEpisodeType";
   import type { CalendarItem as CalendarItemEntry } from "./useCalendar";
@@ -168,10 +167,7 @@
   let stuckWeekStart = $state<string | null>(null);
 
   const toWeekIndex = (start: string | null) =>
-    periods.findIndex((period) => {
-      const firstDay = period.calendar.at(0);
-      return firstDay && dateKey(firstDay.date) === start;
-    });
+    periods.findIndex((period) => period.key === start);
 
   const stuckWeekIndex = $derived(toWeekIndex(stuckWeekStart));
   const hasStuckWeek = $derived(stuckWeekIndex !== -1);
@@ -192,21 +188,13 @@
     visibleDate.next(firstDay?.date ?? null);
   };
 
-  const toWeekStart = (period: CalendarPeriod<T> | undefined) => {
-    const firstDay = period?.calendar.at(0);
-    return firstDay ? dateKey(firstDay.date) : undefined;
-  };
-
   const weekTimelines = $derived(
-    periods
-      .map(toWeekStart)
-      .filter((start) => start !== undefined)
-      .map(toWeekTimelineName)
-      .join(", ") || "none",
+    periods.map((period) => toWeekTimelineName(period.key)).join(", ") ||
+      "none",
   );
   const incomingTimeline = $derived.by(() => {
     const start = hasStuckWeek
-      ? toWeekStart(periods.at(stuckWeekIndex + 1))
+      ? periods.at(stuckWeekIndex + 1)?.key
       : undefined;
     return start ? toWeekTimelineName(start) : undefined;
   });
