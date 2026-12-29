@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount, type Snippet } from "svelte";
+  import { onMount } from "svelte";
   import { createValidationState } from "./_internal/createValidationState.ts";
   import FormElementWrapper from "./_internal/FormElementWrapper.svelte";
   import type { FormInputProps } from "./models/FormInputProps";
@@ -16,10 +16,8 @@
     validation,
     rows = 5,
     required,
-    actions,
   }: FormInputProps & {
     rows?: number;
-    actions?: Snippet;
   } = $props();
 
   let textAreaElement: HTMLTextAreaElement;
@@ -48,7 +46,7 @@
   });
 </script>
 
-<FormElementWrapper {validation} hasError={$hasError} {errorLabelId} {actions}>
+<FormElementWrapper {validation} hasError={$hasError} {errorLabelId}>
   <textarea
     bind:this={textAreaElement}
     {disabled}

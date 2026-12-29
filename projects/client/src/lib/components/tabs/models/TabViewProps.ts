@@ -12,5 +12,4 @@ export type TabViewProps = {
   value: string;
   tabs: TabView[];
   onChange?: (value: string) => void;
-  tabPosition?: 'top' | 'bottom';
 };

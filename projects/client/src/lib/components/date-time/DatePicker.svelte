@@ -4,20 +4,11 @@
 
   const {
     value,
-    maxDate,
     label,
     onChange,
     disabled,
     required,
-  }: DatePickerProps = $props();
+  }: Omit<DatePickerProps, "maxDate"> = $props();
 </script>
 
-<DateInput
-  type="date"
-  {onChange}
-  {value}
-  {maxDate}
-  {label}
-  {disabled}
-  {required}
-/>
+<DateInput type="date" {onChange} {value} {label} {disabled} {required} />

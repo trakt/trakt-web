@@ -111,7 +111,7 @@
             <WatchWithFriendButton {slug} />
             <ProfileOverflowMenu {profile} {slug} />
           {:else}
-            <SettingsButton style="action" />
+            <SettingsButton />
           {/if}
         </RenderFor>
       </div>

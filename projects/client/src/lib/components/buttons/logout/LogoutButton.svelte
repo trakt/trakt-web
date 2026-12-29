@@ -1,7 +1,5 @@
 <script lang="ts">
-  import type { ActionStyle } from "$lib/components/buttons/ActionStyle.ts";
   import Button from "$lib/components/buttons/Button.svelte";
-  import DropdownItem from "$lib/components/dropdown/DropdownItem.svelte";
   import LogoutIcon from "$lib/components/icons/LogoutIcon.svelte";
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
   import { useTrack } from "$lib/features/analytics/useTrack.ts";
@@ -11,7 +9,7 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import { DpadNavigationType } from "$lib/features/navigation/models/DpadNavigationType";
 
-  const { style = "normal" }: { style?: ActionStyle } = $props();
+  const { style = "normal" }: { style?: "normal" | "action" } = $props();
 
   const { logout } = useAuth();
   const { track } = useTrack(AnalyticsEvent.Logout);
@@ -26,11 +24,6 @@
       },
     }),
   );
-
-  const commonProps: Omit<ButtonProps, "children"> = $derived({
-    label: m.button_label_logout(),
-    onclick: confirmLogout,
-  });
 </script>
 
 {#if style === "normal"}
@@ -53,7 +46,8 @@
       variant="secondary"
       color="red"
       navigationType={DpadNavigationType.Item}
-      {...commonProps}
+      label={m.button_label_logout()}
+      onclick={confirmLogout}
     >
       {m.button_text_logout()}
       {#snippet icon()}
@@ -61,15 +55,6 @@
       {/snippet}
     </Button>
   </div>
-{/if}
-
-{#if style === "dropdown-item"}
-  <DropdownItem {...commonProps}>
-    {m.button_text_logout()}
-    {#snippet icon()}
-      <LogoutIcon />
-    {/snippet}
-  </DropdownItem>
 {/if}
 
 <style lang="scss">

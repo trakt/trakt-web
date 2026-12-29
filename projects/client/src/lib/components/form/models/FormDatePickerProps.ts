@@ -3,4 +3,4 @@ import type { ValidationProps } from './ValidationProps.ts';
 
 export type FormDatePickerProps = {
   validation?: ValidationProps<Date | undefined>;
-} & DatePickerProps;
+} & Omit<DatePickerProps, 'maxDate'>;

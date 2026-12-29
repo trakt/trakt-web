@@ -1,5 +1,4 @@
 <script lang="ts">
-  import type { Snippet } from "svelte";
   import type { ValidationProps } from "../models/ValidationProps";
 
   const {
@@ -7,31 +6,25 @@
     validation,
     hasError,
     errorLabelId,
-    actions,
   }: {
     validation?: ValidationProps;
     hasError: boolean;
     errorLabelId: string;
-    actions?: Snippet;
   } & ChildrenProps = $props();
 </script>
 
 <div class="trakt-form-element-container">
   {@render children()}
 
-  {#if actions || validation}
+  {#if validation}
     <div class="form-element-footer">
-      {@render actions?.()}
-
-      {#if validation}
-        <p
-          id={errorLabelId}
-          class="trakt-input-error secondary tag"
-          class:has-error={hasError}
-        >
-          {validation.errorText}
-        </p>
-      {/if}
+      <p
+        id={errorLabelId}
+        class="trakt-input-error secondary tag"
+        class:has-error={hasError}
+      >
+        {validation.errorText}
+      </p>
     </div>
   {/if}
 </div>
