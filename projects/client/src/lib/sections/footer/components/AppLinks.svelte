@@ -71,6 +71,11 @@
     color: var(--color-text-primary);
     white-space: nowrap;
 
+    @include for-mobile {
+      flex-wrap: wrap;
+      white-space: normal;
+    }
+
     .app-links-title,
     .app-links-separator {
       color: var(--color-text-secondary);
