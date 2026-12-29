@@ -13,7 +13,7 @@
   } = $props();
 </script>
 
-<RenderForFeature flag={FeatureFlag.LivingPoster} audience="director">
+<RenderForFeature flag={FeatureFlag.LivingPoster}>
   {#snippet enabled()}
     <LivingPoster {target} {onsettledchange} />
   {/snippet}

@@ -76,7 +76,7 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
     title: () => m.preview_feature_title_living_poster(),
     addedAt: new Date('2026-11-16'),
     description: () => m.preview_feature_description_living_poster(),
-    audience: 'director',
+    audience: 'vip',
   },
   [FeatureFlag.CharacterPortraits]: {
     icon: PeopleIcon,

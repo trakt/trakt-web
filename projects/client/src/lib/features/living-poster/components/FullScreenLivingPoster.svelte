@@ -38,7 +38,7 @@
     {/if}
   </div>
 
-  <RenderForFeature flag={FeatureFlag.LivingPoster} audience="director">
+  <RenderForFeature flag={FeatureFlag.LivingPoster}>
     {#snippet enabled()}
       {#if target && view}
         {#await view then resolved}
