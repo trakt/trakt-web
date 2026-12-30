@@ -77,10 +77,6 @@
       height: var(--ni-10);
     }
 
-    &[aria-pressed="true"] :global(svg) {
-      color: var(--color-text-emphasis);
-    }
-
     @include for-mouse {
       &:hover {
         background: color-mix(in srgb, var(--purple-500) 18%, transparent);

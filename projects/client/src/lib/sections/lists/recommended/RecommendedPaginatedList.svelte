@@ -16,7 +16,7 @@
 
   const { type }: RecommendedListProps = $props();
   const { filterMap } = useFilter();
-  const { isAnticipated } = useRecommendedMode();
+  const { isAnticipated } = useRecommendedMode({ scope: "page" });
 </script>
 
 {#if $isAnticipated}

@@ -1,3 +1,4 @@
+import { goto } from '$app/navigation';
 import { resetGlobalStore } from '$lib/components/toggles/useToggler.ts';
 import { FEATURE_FLAG_LOCAL_STORAGE_KEY } from '$lib/features/feature-flag/FeatureFlagLocalStorageKey.ts';
 import { FeatureFlag } from '$lib/features/feature-flag/models/FeatureFlag.ts';
@@ -8,7 +9,8 @@ import { server } from '$mocks/server.ts';
 import { renderStore, setAuthorization } from '$test/beds/store/renderStore.ts';
 import { waitForValue } from '$test/readable/waitForValue.ts';
 import { http, HttpResponse } from 'msw';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { firstValueFrom } from 'rxjs';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useRecommendedMode } from './useRecommendedMode.ts';
 
 function mockUser({ vip, director }: { vip: boolean; director: boolean }) {
@@ -126,5 +128,48 @@ describe('store: useRecommendedMode', () => {
     onModeChange('coming-soon');
 
     expect(await waitForValue(isAnticipated, false)).toBe(false);
+  });
+
+  describe('scope: page', () => {
+    afterEach(() => {
+      window.history.replaceState({}, '', '/');
+      vi.mocked(goto).mockClear();
+    });
+
+    it('should start from the saved choice', async () => {
+      mockUser({ vip: false, director: true });
+
+      const { page } = await renderStore(() => {
+        useRecommendedMode().onModeChange('coming-soon');
+        return { page: useRecommendedMode({ scope: 'page' }) };
+      });
+
+      expect(await waitForValue(page.isAnticipated, true)).toBe(true);
+    });
+
+    it('should prefer the choice in the url', async () => {
+      window.history.replaceState({}, '', '/?recommended_mode=coming-soon');
+      mockUser({ vip: false, director: true });
+
+      const { isAnticipated } = await renderStore(() =>
+        useRecommendedMode({ scope: 'page' }),
+      );
+
+      expect(await waitForValue(isAnticipated, true)).toBe(true);
+    });
+
+    it('should not change the saved choice', async () => {
+      mockUser({ vip: false, director: true });
+
+      const { saved, page } = await renderStore(() => ({
+        saved: useRecommendedMode(),
+        page: useRecommendedMode({ scope: 'page' }),
+      }));
+      page.onModeChange('coming-soon');
+
+      const target = vi.mocked(goto).mock.calls.at(0)?.at(0);
+      expect(String(target)).toContain('recommended_mode=coming-soon');
+      expect((await firstValueFrom(saved.current)).value).toBe('out-now');
+    });
   });
 });

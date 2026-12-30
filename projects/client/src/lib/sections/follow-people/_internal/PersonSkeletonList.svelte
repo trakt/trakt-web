@@ -1,5 +1,5 @@
 <script lang="ts">
-  const { variant = "card" }: { variant?: "card" | "face" } = $props();
+  const { variant = "card" }: { variant?: "card" | "face" | "grid" } = $props();
 
   const PLACEHOLDERS = [...Array(12).keys()];
 </script>
@@ -24,9 +24,21 @@
     --skeleton-photo-radius: var(--border-radius-m);
 
     &[data-variant="face"] {
+      gap: var(--ni-0);
+
       --skeleton-width: var(--width-followed-person);
-      --skeleton-photo-height: var(--ni-64);
+      --skeleton-photo-height: var(--size-followed-person-photo);
       --skeleton-photo-radius: 50%;
+    }
+
+    &[data-variant="grid"] {
+      display: contents;
+
+      --skeleton-width: var(--width-override-card, var(--width-person-card));
+      --skeleton-photo-height: var(
+        --height-override-card-cover,
+        var(--height-person-card-cover)
+      );
     }
   }
 
@@ -58,8 +70,8 @@
     }
 
     .person-skeleton-photo {
-      width: var(--ni-64);
-      margin-top: var(--ni-6);
+      width: var(--size-followed-person-photo);
+      margin-top: var(--ni-10);
     }
   }
 

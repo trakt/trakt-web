@@ -4,12 +4,18 @@
   import Toggler from "$lib/components/toggles/Toggler.svelte";
   import { useRecommendedMode } from "./useRecommendedMode";
 
-  const { current, options, isAvailable, onModeChange } = useRecommendedMode();
+  const { scope }: { scope?: "saved" | "page" } = $props();
 
-  const togglerOptions = options.map((option) => ({
-    ...option,
-    icon: option.value === "out-now" ? outNowIcon : comingSoonIcon,
-  }));
+  const { current, options, isAvailable, onModeChange } = $derived(
+    useRecommendedMode({ scope }),
+  );
+
+  const togglerOptions = $derived(
+    options.map((option) => ({
+      ...option,
+      icon: option.value === "out-now" ? outNowIcon : comingSoonIcon,
+    })),
+  );
 </script>
 
 {#snippet outNowIcon()}

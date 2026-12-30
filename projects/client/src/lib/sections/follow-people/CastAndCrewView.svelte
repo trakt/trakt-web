@@ -1,7 +1,7 @@
 <script lang="ts">
   import SectionList from "$lib/components/lists/section-list/SectionList.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
-  import { combineLatest, filter, map, scan } from "rxjs";
+  import { combineLatest, filter, map, scan, take } from "rxjs";
   import { keepShownPeople } from "./_internal/keepShownPeople";
   import PeopleLoadFailure from "./_internal/PeopleLoadFailure.svelte";
   import PersonSkeletonList from "./_internal/PersonSkeletonList.svelte";
@@ -9,7 +9,12 @@
   import RecommendedPeopleList from "./RecommendedPeopleList.svelte";
   import { useFollowedPeople } from "./useFollowedPeople";
 
-  const { people, isLoading, isFailed, retry } = useFollowedPeople();
+  const { people, isFollowingNobody, isLoading, isFailed, retry } =
+    useFollowedPeople();
+
+  // Only the first answer counts: a follow from the grid must not turn it into
+  // a row under the pointer.
+  const isSuggestedGrid = isFollowingNobody.pipe(take(1));
 
   const keptPeople = combineLatest([people, isLoading]).pipe(
     filter(([, $isLoading]) => !$isLoading),
@@ -52,6 +57,7 @@
     scope="cast-crew-suggested-people"
     title={m.list_title_cast_crew_suggested()}
     hasDrilldown={false}
+    layout={$isSuggestedGrid ? "grid" : "row"}
   />
 {/if}
 

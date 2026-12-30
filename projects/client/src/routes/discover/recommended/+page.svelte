@@ -15,7 +15,7 @@
 </script>
 
 {#snippet titleActions()}
-  <RecommendedModeToggles />
+  <RecommendedModeToggles scope="page" />
 {/snippet}
 
 <TraktPage
