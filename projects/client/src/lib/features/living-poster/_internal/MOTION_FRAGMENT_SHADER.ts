@@ -6,6 +6,7 @@ precision mediump float;
 #endif
 uniform sampler2D tex;
 uniform sampler2D map;
+uniform sampler2D halo;
 uniform float t;
 uniform float amt;
 uniform float mode;
@@ -62,6 +63,7 @@ void main() {
   float alpha = premultiplied.a;
   vec3 c = alpha > 0.0 ? premultiplied.rgb / alpha : vec3(0.0);
   float l = dot(c, vec3(0.3, 0.59, 0.11));
+  vec3 spill = vec3(0.0);
 
   if (mode > 1.5 && mode < 2.5) {
     c *= 1.0 + w * amt * slope * 0.035;
@@ -80,6 +82,8 @@ void main() {
     vec3 dead = mix(c * 0.42, vec3(l * 0.42), 0.35);
     c *= 1.0 - off * 0.45 * m.b * amt;
     c = mix(c, mix(lit, dead, off), clamp(m.r * amt, 0.0, 1.0));
+    float swell = 0.78 + 0.22 * sin(t * 1.3 + signId * 6.0);
+    spill = texture2D(halo, uv).rgb * smoothstep(0.0, 0.3, m.b) * swell * hum * (1.0 - off) * amt;
   }
 
   if (mode > 5.5 && mode < 6.5) {
@@ -99,5 +103,6 @@ void main() {
     c += amt * ((b1 + b2) * bright * 0.7 + g * 0.75) * tint * (0.4 + l);
   }
 
-  gl_FragColor = vec4(clamp(c, 0.0, 1.0) * alpha, alpha);
+  vec3 surface = clamp(c, 0.0, 1.0) * alpha;
+  gl_FragColor = vec4(surface + spill * (1.0 - surface), alpha);
 }`;
