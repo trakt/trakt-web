@@ -25,6 +25,7 @@
     isLoading = false,
     style,
     mode = "hybrid",
+    celebration,
     ...props
   }: MarkAsWatchedButtonProps = $props();
 
@@ -86,6 +87,8 @@
 {#snippet watchIcon(size?: "small")}
   {#if isLoading}
     <LoadingIndicator />
+  {:else if celebration}
+    {@render celebration()}
   {:else}
     <TrackIcon {state} {size} />
   {/if}

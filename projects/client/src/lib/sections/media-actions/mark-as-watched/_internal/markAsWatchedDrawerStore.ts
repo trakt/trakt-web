@@ -1,10 +1,12 @@
 import { BehaviorSubject } from 'rxjs';
+import type { OnWatchSaved } from '$lib/features/delight/models/OnWatchSaved.ts';
 import type { MarkAsWatchedStoreProps } from '../useMarkAsWatched.ts';
 
 type MarkAsWatchedProps = {
   title: string;
   mediaStore: MarkAsWatchedStoreProps;
   onWatched?: () => void;
+  onSaved?: OnWatchSaved;
   elevated?: boolean;
 };
 
@@ -25,7 +27,12 @@ function createMarkAsWatchedDrawerStore() {
     close: () => {
       const current = subject.getValue();
       if (current) {
-        subject.next({ ...current, isOpen: false, onWatched: undefined });
+        subject.next({
+          ...current,
+          isOpen: false,
+          onWatched: undefined,
+          onSaved: undefined,
+        });
       }
     },
   };

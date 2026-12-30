@@ -1,3 +1,5 @@
+import { http, HttpResponse } from 'msw';
+import { delightStage } from '$lib/features/delight/delightStage.ts';
 import { InvalidateAction } from '$lib/requests/models/InvalidateAction.ts';
 import { MovieHereticMappedMock } from '$mocks/data/summary/movies/heretic/mapped/MovieHereticMappedMock.ts';
 import { ShowDevsMappedMock } from '$mocks/data/summary/shows/devs/ShowDevsMappedMock.ts';
@@ -451,6 +453,63 @@ describe('useMarkAsWatched', () => {
       );
 
       expect(await waitForEmission(isWatched, 2)).toBe(true);
+    });
+  });
+
+  describe('celebrating', () => {
+    const onWatched = vi.fn();
+    beforeEach(() => {
+      onWatched.mockReset().mockResolvedValue(undefined);
+      delightStage.next({ onWatchlisted: vi.fn(), onWatched });
+      onTestFinished(() => delightStage.next(null));
+    });
+
+    it('should celebrate when the save succeeds', async () => {
+      const { markAsWatched } = await renderStore(() =>
+        useMarkAsWatched({ type: 'movie', media: MovieHereticMappedMock }),
+      );
+
+      await markAsWatched();
+
+      expect(onWatched).toHaveBeenCalledTimes(1);
+    });
+
+    it('should not celebrate when the save is refused by the server', async () => {
+      server.use(
+        http.post(
+          'http://localhost/sync/history',
+          () => new HttpResponse(null, { status: 422 }),
+        ),
+      );
+      const { markAsWatched } = await renderStore(() =>
+        useMarkAsWatched({ type: 'movie', media: MovieHereticMappedMock }),
+      );
+
+      await markAsWatched();
+
+      expect(onWatched).toHaveBeenCalledTimes(0);
+    });
+
+    it('should not celebrate when the save is queued offline', async () => {
+      server.use(
+        http.post('http://localhost/sync/history', () => HttpResponse.error()),
+      );
+      const { markAsWatched } = await renderStore(() =>
+        useMarkAsWatched({ type: 'movie', media: MovieHereticMappedMock }),
+      );
+
+      await markAsWatched();
+
+      expect(onWatched).toHaveBeenCalledTimes(0);
+    });
+
+    it('should keep the save when the celebration fails', async () => {
+      onWatched.mockRejectedValue(new Error('effect failed'));
+      const { markAsWatched } = await renderStore(() =>
+        useMarkAsWatched({ type: 'movie', media: MovieHereticMappedMock }),
+      );
+
+      expect(await markAsWatched()).toBe('executed');
     });
   });
 });

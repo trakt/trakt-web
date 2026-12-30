@@ -11,9 +11,12 @@
   import { useConfirm } from "$lib/features/confirmation/useConfirm";
   import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag";
   import { useFeatureFlag } from "$lib/features/feature-flag/useFeatureFlag";
+  import { delightStage } from "$lib/features/delight/delightStage.ts";
+  import type { OnWatchSaved } from "$lib/features/delight/models/OnWatchSaved.ts";
   import * as m from "$lib/features/i18n/messages.ts";
   import type { MarkAsWatchedAt } from "$lib/models/MarkAsWatchedAt";
   import { writable } from "$lib/utils/store/WritableSubject.ts";
+  import { delay } from "$lib/utils/timing/delay.ts";
   import { combineLatest, firstValueFrom, map } from "rxjs";
   import { onDestroy } from "svelte";
   import CheckInAction from "../../check-in/CheckInAction.svelte";
@@ -29,14 +32,18 @@
     onClose,
     title,
     onWatched,
+    onSaved,
     elevated = false,
     ...target
   }: {
     onClose: () => void;
     title: string;
     onWatched?: () => void;
+    onSaved?: OnWatchSaved;
     elevated?: boolean;
   } & MarkAsWatchedStoreProps = $props();
+
+  const DRAWER_EXIT_DURATION = 220;
 
   const { confirm } = useConfirm();
   const { isEnabled } = useFeatureFlag();
@@ -77,9 +84,12 @@
       combineLatest([
         isEnabled(FeatureFlag.Rewatching),
         session.isRewatching,
-      ]).pipe(map(([isFeatureEnabled, isAlreadyRewatching]) =>
-        isFeatureEnabled && !isAlreadyRewatching
-      )),
+      ]).pipe(
+        map(
+          ([isFeatureEnabled, isAlreadyRewatching]) =>
+            isFeatureEnabled && !isAlreadyRewatching,
+        ),
+      ),
     );
 
     if (!canPrompt) {
@@ -93,15 +103,32 @@
     })();
   };
 
-  const promptRewatchingAfterClose = (shouldPrompt: boolean) => {
+  const onCheckIn = () => {
+    const shouldPrompt = isRewatchingPromptCandidate();
+    const [session, show] = [rewatching, rewatchingShow];
     autoClose();
 
-    if (shouldPrompt && rewatching && rewatchingShow) {
-      promptForRewatching(rewatching, rewatchingShow);
+    if (shouldPrompt && session && show) {
+      promptForRewatching(session, show);
     }
   };
 
+  const closeThenCelebrate =
+    (celebrate: OnWatchSaved | undefined): OnWatchSaved =>
+    async (effect) => {
+      autoClose();
+      await delay(DRAWER_EXIT_DURATION);
+      await celebrate?.(effect);
+    };
+
   const handler = async (watchedAt: MarkAsWatchedAt) => {
+    const toFollowUps = () => ({
+      onWatched,
+      session: rewatching,
+      show: rewatchingShow,
+    });
+    const captured = delightStage.value && toFollowUps();
+    const celebrate = closeThenCelebrate(onSaved);
     const wasWatched = $isWatched;
     const shouldPromptRewatching =
       watchedAt === "now" && isRewatchingPromptCandidate();
@@ -112,13 +139,20 @@
       target,
       onConfirm: async () => {
         confirmedAction.set(watchedAt);
-        await markAsWatched(watchedAt);
+        await markAsWatched(watchedAt, celebrate);
+
+        const followUps = captured ?? toFollowUps();
 
         if (!wasWatched) {
-          onWatched?.();
+          followUps.onWatched?.();
         }
 
-        promptRewatchingAfterClose(shouldPromptRewatching);
+        autoClose();
+
+        const { session, show } = followUps;
+        if (shouldPromptRewatching && session && show) {
+          promptForRewatching(session, show);
+        }
       },
     });
 
@@ -151,8 +185,7 @@
         style="dropdown-item"
         variant="primary"
         disabled={commonProps.disabled}
-        onCheckIn={() =>
-          promptRewatchingAfterClose(isRewatchingPromptCandidate())}
+        {onCheckIn}
       />
     {/if}
 

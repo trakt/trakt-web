@@ -83,7 +83,8 @@
         max-width: calc(100% - var(--progress-bar-spacing));
         background-color: var(--color-background-progress-tag);
 
-        transition: width var(--transition-increment) ease-in;
+        transition: width var(--progress-duration, var(--transition-increment))
+          var(--progress-easing, ease-in);
       }
 
       position: relative;
