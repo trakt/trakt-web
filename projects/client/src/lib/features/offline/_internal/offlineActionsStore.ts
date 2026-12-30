@@ -1,4 +1,5 @@
 import { browser } from '$app/environment';
+import { readAccountId } from '$lib/features/auth/readAccountId.ts';
 import { createOfflineActionsStorage } from './createOfflineActionsStorage.ts';
 import {
   createOfflineActionsStore,
@@ -21,4 +22,4 @@ function resolveStorage(): OfflineActionsStorage {
 }
 
 export const offlineActionsStore: OfflineActionsStore =
-  createOfflineActionsStore(resolveStorage());
+  createOfflineActionsStore(resolveStorage(), readAccountId);

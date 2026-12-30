@@ -1,4 +1,5 @@
 import { buildOfflineAction } from '$test/beds/offline/buildOfflineAction.ts';
+import { firstValueFrom } from 'rxjs';
 import { describe, expect, it, vi } from 'vitest';
 import type { OfflineAction } from '../models/OfflineAction.ts';
 import { createOfflineActionsStore } from './createOfflineActionsStore.ts';
@@ -96,6 +97,45 @@ describe('store: createOfflineActionsStore', () => {
     await store.enqueue(bulk);
 
     expect(store.current()).toEqual([single, bulk]);
+  });
+
+  describe('with several accounts on one device', () => {
+    const setup = async () => {
+      const mine = buildOfflineAction({ accountId: 'harry' });
+      const theirs = buildOfflineAction({
+        accountId: 'kim',
+        endpoint: 'history:remove',
+      });
+      const storage = createMemoryStorage([mine, theirs]);
+      const store = createOfflineActionsStore(storage, () => 'harry');
+      await store.refresh();
+
+      return { mine, theirs, storage, store };
+    };
+
+    it('should only expose actions of the signed-in account', async () => {
+      const { mine, store } = await setup();
+
+      expect(store.current()).toEqual([mine]);
+      expect(await firstValueFrom(store.actions$)).toEqual([mine]);
+    });
+
+    it('should keep actions of another account in storage', async () => {
+      const { mine, theirs, storage, store } = await setup();
+
+      await store.remove([mine.id]);
+
+      expect(storage.stored()).toEqual([theirs]);
+    });
+
+    it('should not supersede an action of another account', async () => {
+      const { theirs, storage, store } = await setup();
+      const incoming = buildOfflineAction({ accountId: 'harry' });
+
+      await store.enqueue(incoming);
+
+      expect(storage.stored()).toEqual([theirs, incoming]);
+    });
   });
 
   it('should remove actions by id', async () => {

@@ -1,3 +1,4 @@
+import { readAccountId } from '$lib/features/auth/readAccountId.ts';
 import type { InvalidateActionOptions } from '$lib/requests/models/InvalidateAction.ts';
 import { executeOfflineAction } from './_internal/executeOfflineAction.ts';
 import { isNetworkError } from '$lib/utils/requests/isNetworkError.ts';
@@ -30,6 +31,7 @@ export async function executeOrEnqueue<
 }: ExecuteOrEnqueueParams<TEndpoint>): Promise<ExecuteOrEnqueueOutcome> {
   const action: OfflineAction = {
     id: crypto.randomUUID(),
+    accountId: readAccountId(),
     endpoint,
     keys,
     body,
