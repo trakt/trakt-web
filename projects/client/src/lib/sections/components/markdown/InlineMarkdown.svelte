@@ -1,5 +1,6 @@
 <script lang="ts">
   import { createSafeMarked } from "$lib/utils/markdown/createSafeMarked.ts";
+  import { renderMarkdown } from "$lib/utils/markdown/renderMarkdown.ts";
 
   const { text }: { text: string } = $props();
 
@@ -7,7 +8,7 @@
 </script>
 
 <span class="trakt-inline-markdown">
-  {@html marked.parseInline(text)}
+  {@html renderMarkdown(() => marked.parseInline(text, { async: false }), text)}
 </span>
 
 <style lang="scss">
