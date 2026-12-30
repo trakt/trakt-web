@@ -48,6 +48,12 @@ describe('util: buildImportIssue', () => {
     expect(issue.body).toContain('import-reports/tvtime/abc-123/');
   });
 
+  it('should show the message as plain text', () => {
+    const { body } = buildImportIssue({ ...baseInput, message: '@harry' });
+
+    expect(body).toContain('```text\n@harry\n```');
+  });
+
   it('should include the report message', () => {
     const issue = buildImportIssue(baseInput);
 

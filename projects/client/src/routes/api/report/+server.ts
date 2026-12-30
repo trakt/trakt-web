@@ -27,6 +27,13 @@ export const POST: RequestHandler = async ({
     return new Response(null, { status: 401 });
   }
 
+  const limit = await platform?.env?.REPORT_RATE_LIMIT?.limit({
+    key: reporter.userId,
+  });
+  if (limit?.success === false) {
+    return json({ ok: false, reason: 'rate-limited' }, { status: 429 });
+  }
+
   const report = parseReportForm(form, reporter);
   if (!report) {
     return new Response(null, { status: 400 });

@@ -9,6 +9,11 @@ const toSlug = (value: string): string =>
     .toLowerCase()
     .slice(0, 32) || 'unknown';
 
+const MAX_SOURCE_NAME_LENGTH = 80;
+
+const toSourceName = (value: string): string =>
+  value.replace(/\s+/g, ' ').trim().slice(0, MAX_SOURCE_NAME_LENGTH);
+
 export function parseReportForm(
   form: FormData,
   reporter: Reporter,
@@ -20,7 +25,7 @@ export function parseReportForm(
         ...reporter,
         kind: 'import',
         source,
-        sourceName: textOf(form, 'sourceName') || source,
+        sourceName: toSourceName(textOf(form, 'sourceName')) || source,
         message: textOf(form, 'message'),
         files: form
           .getAll('files')

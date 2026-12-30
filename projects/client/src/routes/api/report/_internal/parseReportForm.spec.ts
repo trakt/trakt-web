@@ -60,6 +60,22 @@ describe('util: parseReportForm', () => {
     });
   });
 
+  it('should keep the source name short and on one line', () => {
+    const report = parseReportForm(
+      formOf([
+        ['kind', 'import'],
+        ['source', 'letterboxd'],
+        ['sourceName', `Letter\nboxd ${'x'.repeat(200)}`],
+        ['message', 'Nothing imported'],
+      ]),
+      reporter,
+    );
+
+    expect(report).toMatchObject({
+      sourceName: `Letter boxd ${'x'.repeat(68)}`,
+    });
+  });
+
   it('should reject an unknown kind', () => {
     expect(parseReportForm(formOf([['kind', 'comment']]), reporter)).toBeNull();
   });

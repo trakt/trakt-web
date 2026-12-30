@@ -1,4 +1,6 @@
 import type { GitHubIssue } from './GitHubIssue.ts';
+import { toCodeBlock } from './toCodeBlock.ts';
+import { toInlineCode } from './toInlineCode.ts';
 
 type ReportedFile = {
   name: string;
@@ -19,7 +21,7 @@ type BuildReportIssueInput = {
 const BASE_LABEL = 'import-report';
 
 const toFileLine = (file: ReportedFile): string =>
-  `- \`${file.name}\` (${file.size} bytes)`;
+  `- ${toInlineCode(file.name)} (${file.size} bytes)`;
 
 /**
  * Assembles the GitHub issue payload for an importer issue report.
@@ -44,8 +46,8 @@ export function buildImportIssue({
     files.length > 0 ? files.map(toFileLine).join('\n') : '- (none)';
 
   const body = [
-    `**Source:** ${sourceName} (${source})`,
-    `**User:** @${username} (id: ${userId})`,
+    `**Source:** ${toInlineCode(`${sourceName} (${source})`)}`,
+    `**User:** ${toInlineCode(`@${username}`)} (id: ${userId})`,
     `**Report ID:** ${reportId}`,
     `**Storage:** \`${storagePrefix}/\``,
     '',
@@ -54,7 +56,7 @@ export function buildImportIssue({
     '',
     '---',
     '',
-    message,
+    toCodeBlock(message),
   ].join('\n');
 
   return {

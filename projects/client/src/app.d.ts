@@ -211,6 +211,7 @@ declare global {
         R2_WALTER: import('@cloudflare/workers-types').R2Bucket;
         R2_IMMUTABLE: import('@cloudflare/workers-types').R2Bucket;
         R2_IMPORT_REPORTS: import('@cloudflare/workers-types').R2Bucket;
+        REPORT_RATE_LIMIT?: import('@cloudflare/workers-types').RateLimit;
         IMPORT_REPORTS_TOKEN: string;
         IMPORT_REPORTS_REPO: string;
       };
