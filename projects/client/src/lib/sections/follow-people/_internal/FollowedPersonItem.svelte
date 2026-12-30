@@ -53,7 +53,7 @@
   .trakt-followed-person {
     flex-shrink: 0;
     width: var(--width-followed-person);
-    padding-top: var(--ni-4);
+    padding-top: var(--ni-10);
 
     :global(.trakt-link) {
       display: flex;
@@ -65,12 +65,12 @@
   }
 
   .followed-person-photo {
-    width: var(--ni-64);
-    height: var(--ni-64);
+    width: var(--size-followed-person-photo);
+    height: var(--size-followed-person-photo);
+    padding: var(--ni-2);
+    border: var(--ni-2) solid var(--purple-500);
     border-radius: 50%;
-    box-shadow:
-      0 0 0 var(--ni-2) var(--color-background),
-      0 0 0 var(--ni-4) var(--purple-500);
+    box-sizing: border-box;
 
     :global(img) {
       width: 100%;
@@ -83,7 +83,7 @@
 
   .followed-person-name {
     max-width: 100%;
-    margin-top: var(--ni-12);
+    margin-top: var(--gap-xs);
     font-weight: 600;
   }
 

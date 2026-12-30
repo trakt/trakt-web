@@ -18,7 +18,7 @@
   import { MEDIA_POSTER_PLACEHOLDER } from "$lib/utils/assets";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
   import CardActionBar from "$lib/components/card/CardActionBar.svelte";
-  import PeopleSubtitle from "./_internal/PeopleSubtitle.svelte";
+  import PeopleLink from "./_internal/PeopleLink.svelte";
   import type { MediaCardProps } from "./models/MediaCardProps";
 
   const {
@@ -118,7 +118,11 @@
 
 {#if variant === "portrait"}
   <PortraitCard>
-    {@render content(media.poster.url.thumb, undefined, MEDIA_POSTER_PLACEHOLDER)}
+    {@render content(
+      media.poster.url.thumb,
+      undefined,
+      MEDIA_POSTER_PLACEHOLDER,
+    )}
     <CardFooter {action} {tag} />
   </PortraitCard>
 {/if}
@@ -132,7 +136,11 @@
 
 {#if variant === "progress"}
   <PortraitCard>
-    {@render content(media.poster.url.thumb, undefined, MEDIA_POSTER_PLACEHOLDER)}
+    {@render content(
+      media.poster.url.thumb,
+      undefined,
+      MEDIA_POSTER_PLACEHOLDER,
+    )}
     <CardFooter {action} {tag}>
       <Link {...linkProps}>
         <p class="trakt-card-title ellipsis">
@@ -168,7 +176,11 @@
 
 {#if rest.variant === "start"}
   <PortraitCard>
-    {@render content(media.poster.url.thumb, undefined, MEDIA_POSTER_PLACEHOLDER)}
+    {@render content(
+      media.poster.url.thumb,
+      undefined,
+      MEDIA_POSTER_PLACEHOLDER,
+    )}
     <CardFooter {action}>
       <div class="trakt-card-start-footer">
         <p class="trakt-card-title ellipsis">
@@ -176,10 +188,12 @@
         </p>
         <p class="trakt-card-subtitle ellipsis">
           {#if "episode" in rest}
-            <bdi dir="ltr">{episodeNumberLabel({
-              seasonNumber: rest.episode.season,
-              episodeNumber: rest.episode.number,
-            })}</bdi>
+            <bdi dir="ltr">
+              {episodeNumberLabel({
+                seasonNumber: rest.episode.season,
+                episodeNumber: rest.episode.number,
+              })}
+            </bdi>
           {:else}
             {toHumanDuration({ minutes: media.runtime }, languageTag())}
           {/if}
@@ -191,13 +205,17 @@
 
 {#if rest.variant === "coming-soon"}
   <PortraitCard>
-    {@render content(media.poster.url.thumb, undefined, MEDIA_POSTER_PLACEHOLDER)}
+    {@render content(
+      media.poster.url.thumb,
+      undefined,
+      MEDIA_POSTER_PLACEHOLDER,
+    )}
     <CardFooter {action} align="start">
       <div class="trakt-card-title trakt-card-release">
         {@render tag?.()}
       </div>
       {#if rest.people}
-        <PeopleSubtitle people={rest.people} />
+        <PeopleLink people={rest.people} {source} />
       {/if}
     </CardFooter>
   </PortraitCard>
@@ -205,7 +223,11 @@
 
 {#if rest.variant === "credit"}
   <PortraitCard>
-    {@render content(media.poster.url.thumb, undefined, MEDIA_POSTER_PLACEHOLDER)}
+    {@render content(
+      media.poster.url.thumb,
+      undefined,
+      MEDIA_POSTER_PLACEHOLDER,
+    )}
     <CardFooter {action}>
       <div class="trakt-card-credit-footer">
         <p class="trakt-card-title ellipsis">

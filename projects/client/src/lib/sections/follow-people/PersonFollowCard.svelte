@@ -1,6 +1,13 @@
 <script lang="ts">
+  import ActionButton from "$lib/components/buttons/ActionButton.svelte";
+  import PopupMenu from "$lib/components/buttons/popup/PopupMenu.svelte";
+  import CardActionBar from "$lib/components/card/CardActionBar.svelte";
   import CardCover from "$lib/components/card/CardCover.svelte";
   import CardFooter from "$lib/components/card/CardFooter.svelte";
+  import DropdownItem from "$lib/components/dropdown/DropdownItem.svelte";
+  import FollowIcon from "$lib/components/icons/FollowIcon.svelte";
+  import HideIcon from "$lib/components/icons/HideIcon.svelte";
+  import PlusIcon from "$lib/components/icons/PlusIcon.svelte";
   import Link from "$lib/components/link/Link.svelte";
   import PersonCard from "$lib/components/people/card/PersonCard.svelte";
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent";
@@ -9,8 +16,7 @@
   import type { PersonSummary } from "$lib/requests/models/PersonSummary";
   import { MEDIA_POSTER_PLACEHOLDER } from "$lib/utils/assets";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
-  import FollowPersonCoverButton from "./FollowPersonCoverButton.svelte";
-  import HidePersonButton from "./_internal/HidePersonButton.svelte";
+  import { usePersonFollow } from "./usePersonFollow";
 
   const {
     person,
@@ -31,7 +37,64 @@
   } = $props();
 
   const { track } = useTrack(AnalyticsEvent.SummaryDrilldown);
+  const { isFollowed, setFollowed } = $derived(
+    usePersonFollow({ person, source }),
+  );
+
+  const followLabel = $derived(
+    $isFollowed
+      ? m.button_label_unfollow_person({ name: person.name })
+      : m.button_label_follow_person({ name: person.name }),
+  );
+
+  const toggleFollow = () => {
+    onfollow?.();
+    setFollowed(!$isFollowed);
+  };
 </script>
+
+{#snippet menuItems()}
+  {#if $isFollowed}
+    <DropdownItem onclick={toggleFollow} label={followLabel}>
+      {m.button_text_unfollow()}
+      {#snippet icon()}
+        <FollowIcon state="followed" />
+      {/snippet}
+    </DropdownItem>
+  {:else}
+    <DropdownItem
+      onclick={onhide}
+      label={m.button_label_hide_person({ name: person.name })}
+    >
+      {m.button_text_hide_recommendation()}
+      {#snippet icon()}
+        <HideIcon />
+      {/snippet}
+    </DropdownItem>
+  {/if}
+{/snippet}
+
+{#snippet menu()}
+  <PopupMenu
+    label={m.button_label_popup_menu({ title: person.name })}
+    title={person.name}
+    items={menuItems}
+  />
+{/snippet}
+
+{#snippet followButton()}
+  <div class="trakt-person-follow-button">
+    <ActionButton
+      size="small"
+      style="ghost"
+      variant="primary"
+      label={followLabel}
+      onclick={toggleFollow}
+    >
+      <PlusIcon />
+    </ActionButton>
+  </div>
+{/snippet}
 
 <PersonCard>
   <div class="trakt-person-follow-cover">
@@ -59,13 +122,12 @@
           alt={m.image_alt_person_headshot({ person: person.name })}
         />
       </Link>
-      {#if onhide}
-        <HidePersonButton name={person.name} onclick={onhide} />
+      {#if $isFollowed || onhide}
+        <CardActionBar actions={menu} />
       {/if}
-      <FollowPersonCoverButton {person} {source} onchange={onfollow} />
     {/if}
   </div>
-  <CardFooter>
+  <CardFooter action={isHidden || $isFollowed ? undefined : followButton}>
     <p class="trakt-card-title ellipsis" title={person.name}>{person.name}</p>
     <p class="trakt-card-subtitle ellipsis">
       {isHidden ? m.text_person_not_interested() : subtitle}
@@ -78,9 +140,24 @@
 
   .trakt-person-follow-cover {
     position: relative;
+  }
 
-    &:has(:global([aria-pressed="true"])) :global([data-placement="top"]) {
-      display: none;
+  .trakt-card-subtitle {
+    padding-inline-end: 0;
+  }
+
+  .trakt-person-follow-button {
+    /* Lets the text run up to the icon instead of the button's empty edge. */
+    margin-inline-start: var(--ni-neg-8);
+
+    :global(svg) {
+      width: var(--ni-20);
+      height: var(--ni-20);
+    }
+
+    :global(path) {
+      stroke-width: 2;
+      vector-effect: non-scaling-stroke;
     }
   }
 
