@@ -99,6 +99,12 @@ export const EpisodeSiloPeopleMappedMock: MediaCrew = {
       key: 'morten-tyldum',
       jobs: ['Director'],
       name: 'Morten Tyldum',
+      headshot: {
+        url: {
+          medium: 'https://media.trakt.tv/people/66685/medium/headshot.webp',
+          thumb: 'https://media.trakt.tv/people/66685/thumb/headshot.webp',
+        },
+      },
     },
   ],
   writers: [
@@ -106,6 +112,12 @@ export const EpisodeSiloPeopleMappedMock: MediaCrew = {
       key: 'graham-yost',
       jobs: ['Writer'],
       name: 'Graham Yost',
+      headshot: {
+        url: {
+          medium: 'https://media.trakt.tv/people/14068/medium/headshot.webp',
+          thumb: 'https://media.trakt.tv/people/14068/thumb/headshot.webp',
+        },
+      },
     },
   ],
 };

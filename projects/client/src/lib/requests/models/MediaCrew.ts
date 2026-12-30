@@ -3,6 +3,10 @@ import { ImageUrlsSchema } from './ImageUrlsSchema.ts';
 
 export type Job = string;
 
+const HeadshotSchema = z.object({
+  url: ImageUrlsSchema,
+});
+
 const baseSchema = z.object({
   name: z.string(),
   key: z.string(),
@@ -11,15 +15,14 @@ const baseSchema = z.object({
 
 export const CrewMemberSchema = baseSchema.extend({
   jobs: z.array(z.string()),
+  headshot: HeadshotSchema,
 });
 export type CrewMember = z.infer<typeof CrewMemberSchema>;
 
 export const CastMemberSchema = baseSchema.extend({
   characterName: z.string(),
   characters: z.array(z.string()).optional(),
-  headshot: z.object({
-    url: ImageUrlsSchema,
-  }),
+  headshot: HeadshotSchema,
 });
 export type CastMember = z.infer<typeof CastMemberSchema>;
 

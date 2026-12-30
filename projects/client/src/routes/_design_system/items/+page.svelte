@@ -2,10 +2,11 @@
   import GridList from "$lib/components/lists/grid-list/GridList.svelte";
   import SectionList from "$lib/components/lists/section-list/SectionList.svelte";
   import type { CastMember } from "$lib/requests/models/MediaCrew.ts";
-  import CastMemberItem from "$lib/sections/lists/components/CastMemberItem.svelte";
   import CreditMemberItem from "$lib/sections/lists/components/CreditMemberItem.svelte";
   import DefaultMediaItem from "$lib/sections/lists/components/DefaultMediaItem.svelte";
   import DefaultPersonItem from "$lib/sections/lists/components/DefaultPersonItem.svelte";
+  import PersonCreditItem from "$lib/sections/lists/components/PersonCreditItem.svelte";
+  import { toCastCredits } from "$lib/sections/lists/toCastCredits.ts";
   import type { CreditMember } from "$lib/sections/lists/models/CreditMember.ts";
   import ProfileCard from "$lib/sections/profile/components/ProfileCard.svelte";
   import ProfileItem from "$lib/sections/profile/components/ProfileItem.svelte";
@@ -26,7 +27,7 @@
     ...TraktTeamMappedMock.slice(0, 3),
   ];
   const people = [PersonFergusonMappedMock];
-  const castMembers = ShowSiloPeopleMappedMock.cast.slice(0, 4);
+  const castCredits = toCastCredits(ShowSiloPeopleMappedMock.cast.slice(0, 4));
 
   const toCastDescriptionItems = (castMember: CastMember) =>
     (castMember.characters ?? [castMember.characterName])
@@ -89,12 +90,12 @@
 
     <SectionList
       id={{ scope: "design-system-items-horizontal-people" }}
-      items={castMembers}
+      items={castCredits}
       title="People"
       --height-list="var(--height-person-list)"
     >
-      {#snippet item(castMember)}
-        <CastMemberItem {castMember} type="show" />
+      {#snippet item(credit)}
+        <PersonCreditItem {credit} type="show" />
       {/snippet}
     </SectionList>
   </section>

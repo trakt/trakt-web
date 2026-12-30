@@ -126,8 +126,8 @@
 </RenderFor>
 
 <CastList
-  title={m.list_title_actors()}
   cast={crew.cast}
+  {crew}
   slug={media.slug}
   type={media.type}
 />

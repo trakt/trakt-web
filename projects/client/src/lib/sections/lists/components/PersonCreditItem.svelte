@@ -9,30 +9,31 @@
   import SpoilerBlur from "$lib/features/spoilers/components/SpoilerBlur.svelte";
   import { useCreditSpoiler } from "$lib/features/spoilers/useCreditSpoiler.ts";
   import type { ExtendedMediaStoreProps } from "$lib/models/MediaStoreProps.ts";
+  import type { CrewPositions } from "$lib/requests/models/CrewPosition.ts";
   import type { ExtendedMediaType } from "$lib/requests/models/ExtendedMediaType";
-  import type { CastMember } from "$lib/requests/models/MediaCrew";
+  import type { PersonCredit } from "$lib/sections/lists/models/PersonCredit.ts";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder";
 
-  type CastMemberCardProps = {
-    castMember: CastMember;
+  type PersonCreditItemProps = {
+    credit: PersonCredit;
     type: ExtendedMediaType;
     spoiler?: ExtendedMediaStoreProps;
   };
 
-  const { castMember, type, spoiler }: CastMemberCardProps = $props();
+  const { credit, type, spoiler }: PersonCreditItemProps = $props();
 
   const { isSpoilerHidden } = $derived(useCreditSpoiler(spoiler));
 
-  const params = $derived({
-    [`${type}s`]: "acting" as const,
-  });
+  const positions = $derived<CrewPositions>(
+    type === "movie" ? { movies: credit.position } : { shows: credit.position },
+  );
 </script>
 
 {#snippet tag()}
-  {#if type === "show" && castMember.episodeCount}
+  {#if type === "show" && credit.episodeCount}
     <SpoilerBlur {isSpoilerHidden} focusable={false}>
       <EpisodeCountTag
-        count={castMember.episodeCount}
+        count={credit.episodeCount}
         i18n={TagIntlProvider}
         type="tag"
       />
@@ -40,39 +41,39 @@
   {/if}
 {/snippet}
 
-<div class="trakt-cast-member-item">
+<div class="trakt-person-credit-item">
   <PersonCard>
-    <Link focusable={false} href={UrlBuilder.people(castMember.key, params)}>
+    <Link focusable={false} href={UrlBuilder.people(credit.key, positions)}>
       <CardCover
-        title={castMember.name}
-        src={castMember.headshot.url.thumb}
-        alt={`${m.image_alt_person_headshot({ person: castMember.name })}`}
+        title={credit.name}
+        src={credit.headshotUrl}
+        alt={`${m.image_alt_person_headshot({ person: credit.name })}`}
         {tag}
       />
     </Link>
     <CardFooter>
-      <p class="trakt-card-title trakt-cast-name" title={castMember.name}>
-        {castMember.name}
+      <p class="trakt-card-title trakt-person-credit-text" title={credit.name}>
+        {credit.name}
       </p>
       <p
-        class="trakt-card-subtitle trakt-cast-name"
-        title={castMember.characterName}
+        class="trakt-card-subtitle trakt-person-credit-text"
+        title={credit.subtitle}
       >
-        {castMember.characterName}
+        {credit.subtitle}
       </p>
     </CardFooter>
   </PersonCard>
 </div>
 
 <style lang="scss">
-  .trakt-cast-member-item {
+  .trakt-person-credit-item {
     display: contents;
 
     --color-background-stem-tag: var(--color-background-cover-tag);
     --shadow-stem-tag: var(--shadow-cover-tag);
   }
 
-  .trakt-cast-name {
+  .trakt-person-credit-text {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

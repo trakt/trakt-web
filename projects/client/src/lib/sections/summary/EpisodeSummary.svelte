@@ -109,8 +109,8 @@
 </RenderFor>
 
 <CastList
-  title={m.list_title_actors()}
   cast={actors}
+  {crew}
   slug={show.slug}
   type="episode"
   spoiler={{ type: "episode", media: episode, show }}

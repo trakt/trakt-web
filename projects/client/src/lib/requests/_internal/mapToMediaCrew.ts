@@ -34,6 +34,10 @@ function toCrewMember(crewResponse: CrewResponse): CrewMember {
   return {
     ...toMember(crewResponse),
     jobs: crewResponse.jobs,
+    headshot: mapToHeadshot({
+      id: crewResponse.person.ids.trakt,
+      images: crewResponse.person.images,
+    }),
   };
 }
 
