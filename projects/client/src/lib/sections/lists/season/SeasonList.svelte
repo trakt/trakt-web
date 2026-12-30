@@ -1,4 +1,5 @@
 <script lang="ts">
+  import SeasonFinishStage from "$lib/features/delight/SeasonFinishStage.svelte";
   import * as m from "$lib/features/i18n/messages";
   import RenderFor from "$lib/guards/RenderFor.svelte";
 
@@ -43,31 +44,29 @@
   });
 </script>
 
-<RenderFor audience="all" device={["mobile", "tablet-sm"]}>
-  {#if seasons.length > 1}
-    <SeasonPosterList
-      {show}
-      {seasons}
-      {title}
-      {subtitle}
-      {currentSeason}
-    />
-  {/if}
-</RenderFor>
-
 {#snippet headerActions()}
-  <SeasonDropdown
-    showSlug={show.slug}
-    {seasons}
-    {currentSeason}
-  />
+  <SeasonDropdown showSlug={show.slug} {seasons} {currentSeason} />
 {/snippet}
 
-<SeasonEpisodeList
-  {show}
-  {previousSeasons}
-  episodes={$episodes}
-  {currentEpisode}
-  headerActions={isLargeScreen && !hasSingleSeason ? headerActions : undefined}
-  {...episodeProps}
-/>
+<SeasonFinishStage
+  showId={show.id}
+  {currentSeason}
+  loadedSeason={$episodes.at(0)?.season}
+>
+  <RenderFor audience="all" device={["mobile", "tablet-sm"]}>
+    {#if seasons.length > 1}
+      <SeasonPosterList {show} {seasons} {title} {subtitle} {currentSeason} />
+    {/if}
+  </RenderFor>
+
+  <SeasonEpisodeList
+    {show}
+    {previousSeasons}
+    episodes={$episodes}
+    {currentEpisode}
+    headerActions={isLargeScreen && !hasSingleSeason
+      ? headerActions
+      : undefined}
+    {...episodeProps}
+  />
+</SeasonFinishStage>
