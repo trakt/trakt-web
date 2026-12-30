@@ -1,7 +1,9 @@
+import plyrScriptUrl from '$plyr/plyr.min.js?url';
+import plyrStylesheetUrl from '$plyr/plyr.css?url';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const SCRIPT_SELECTOR = 'script[src="https://cdn.plyr.io/3.8.3/plyr.js"]';
-const STYLESHEET_SELECTOR = 'link[href="https://cdn.plyr.io/3.8.3/plyr.css"]';
+const SCRIPT_SELECTOR = `script[src="${plyrScriptUrl}"]`;
+const STYLESHEET_SELECTOR = `link[href="${plyrStylesheetUrl}"]`;
 
 async function importCreatePlyr() {
   vi.resetModules();
