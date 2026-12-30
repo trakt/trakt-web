@@ -2,6 +2,7 @@
   import CheckIcon from "$lib/components/icons/CheckIcon.svelte";
   import CloseIcon from "$lib/components/icons/CloseIcon.svelte";
   import { m } from "$lib/features/i18n/messages.ts";
+  import { useMobileNavbarHeight } from "$lib/sections/navbar/useMobileNavbarHeight.ts";
   import { onDestroy } from "svelte";
   import type { OnboardingSetProgress } from "./models/OnboardingSetProgress.ts";
 
@@ -22,6 +23,8 @@
   } = $props();
 
   const COMPLETE_MS = 420;
+
+  const { height: navbarHeight } = useMobileNavbarHeight();
 
   function escapeRail(element: HTMLElement) {
     document.body.appendChild(element);
@@ -73,6 +76,7 @@
 {#if tracked}
   <div
     class="trakt-onboarding-tracker"
+    style="--tracker-navbar-height: {$navbarHeight}px;"
     use:escapeRail
     class:is-visible={isVisible}
     class:is-completing={isCompleting}
@@ -173,7 +177,10 @@
     }
 
     @include for-tablet-sm-and-below {
-      bottom: calc(var(--mobile-navbar-height) + var(--gap-s));
+      bottom: calc(
+        max(var(--mobile-navbar-height), var(--tracker-navbar-height)) +
+          var(--gap-s)
+      );
       padding-inline: var(--layout-distance-side);
     }
   }
