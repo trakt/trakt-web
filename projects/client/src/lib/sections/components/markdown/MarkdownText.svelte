@@ -1,6 +1,7 @@
 <script lang="ts">
   import { spoilMeAnyway } from "$lib/features/spoilers/components/spoilMeAnyway";
   import { createSafeMarked } from "$lib/utils/markdown/createSafeMarked.ts";
+  import { renderMarkdown } from "$lib/utils/markdown/renderMarkdown.ts";
   import { createHeadingRenderer } from "./_internal/createHeadingRenderer.ts";
   import { spoilerExtension } from "./_internal/spoilerExtension.ts";
 
@@ -38,7 +39,10 @@
     -gfm: to enable GitHub Flavored Markdown
     -breaks: to enable gfm line breaks
   -->
-  {@html marked.parse(text, { gfm: true, breaks: true })}
+  {@html renderMarkdown(
+    () => marked.parse(text, { gfm: true, breaks: true, async: false }),
+    text,
+  )}
 </div>
 
 <style lang="scss">
