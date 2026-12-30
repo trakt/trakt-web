@@ -168,7 +168,7 @@ describe('mapToMediaCrew', () => {
         token: '1794787200-mac',
       });
 
-      expect(crew.directors.at(0)).not.toHaveProperty('headshot');
+      expect(crew.directors.at(0)?.headshot?.url.thumb).toContain('/people/7/');
       expect(JSON.stringify(crew.directors)).not.toContain('/portraits/');
     });
   });

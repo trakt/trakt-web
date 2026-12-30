@@ -174,16 +174,34 @@ export const MovieHereticPeopleMappedMock: MediaCrew = {
       key: 'scott-beck',
       jobs: ['Director'],
       name: 'Scott Beck',
+      headshot: {
+        url: {
+          medium: 'https://media.trakt.tv/people/369220/medium/headshot.webp',
+          thumb: 'https://media.trakt.tv/people/369220/thumb/headshot.webp',
+        },
+      },
     },
     {
       key: 'richard-cowan',
       jobs: ['First Assistant Director'],
       name: 'Richard Cowan',
+      headshot: {
+        url: {
+          medium: 'https://media.trakt.tv/people/384740/medium/headshot.webp',
+          thumb: 'https://media.trakt.tv/people/384740/thumb/headshot.webp',
+        },
+      },
     },
     {
       key: 'bryan-woods',
       jobs: ['Director'],
       name: 'Bryan Woods',
+      headshot: {
+        url: {
+          medium: 'https://media.trakt.tv/people/369221/medium/headshot.webp',
+          thumb: 'https://media.trakt.tv/people/369221/thumb/headshot.webp',
+        },
+      },
     },
   ],
   writers: [
@@ -191,11 +209,23 @@ export const MovieHereticPeopleMappedMock: MediaCrew = {
       key: 'scott-beck',
       jobs: ['Writer'],
       name: 'Scott Beck',
+      headshot: {
+        url: {
+          medium: 'https://media.trakt.tv/people/369220/medium/headshot.webp',
+          thumb: 'https://media.trakt.tv/people/369220/thumb/headshot.webp',
+        },
+      },
     },
     {
       key: 'bryan-woods',
       jobs: ['Writer'],
       name: 'Bryan Woods',
+      headshot: {
+        url: {
+          medium: 'https://media.trakt.tv/people/369221/medium/headshot.webp',
+          thumb: 'https://media.trakt.tv/people/369221/thumb/headshot.webp',
+        },
+      },
     },
   ],
   creators: [],

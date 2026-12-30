@@ -6,6 +6,12 @@ const person = (name: string, jobs: string[] = []): CrewMember => ({
   name,
   key: `person-${name.toLowerCase()}`,
   jobs,
+  headshot: {
+    url: {
+      medium: 'https://trakt.tv/medium.webp',
+      thumb: 'https://trakt.tv/thumb.webp',
+    },
+  },
 });
 
 const crew = (overrides: Partial<MediaCrew>): MediaCrew => ({
