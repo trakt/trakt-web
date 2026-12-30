@@ -18,6 +18,14 @@ function makeZipFile(name = 'export.zip'): File {
   return new File([''], name, { type: 'application/zip' });
 }
 
+function makeCsvFile(name: string, rows: unknown[]): File {
+  const text = `Date,Name,Year,Letterboxd URI\n${name}`;
+  mockParseCsvText.mockImplementation((value: string) =>
+    Promise.resolve(value === text ? rows : []),
+  );
+  return new File([text], name, { type: 'text/csv' });
+}
+
 function setupZip(files: Record<string, unknown[]>) {
   const encoder = new TextEncoder();
   const zipEntries: Record<string, Uint8Array> = {};
@@ -41,16 +49,70 @@ describe('LetterboxdParser', () => {
       expect(LetterboxdParser.canParse([makeZipFile()])).toBe(true);
     });
 
-    it('rejects non-zip files', () => {
-      expect(LetterboxdParser.canParse([new File([''], 'data.csv')])).toBe(
+    it('should accept the csv files of an unzipped export', () => {
+      const files = ['watched.csv', 'watchlist.csv'].map(
+        (name) => new File([''], name),
+      );
+
+      expect(LetterboxdParser.canParse(files)).toBe(true);
+    });
+
+    it('should reject files that are neither zip nor csv', () => {
+      expect(LetterboxdParser.canParse([new File([''], 'data.json')])).toBe(
         false,
       );
     });
 
-    it('rejects multiple files', () => {
+    it('should reject an empty selection', () => {
+      expect(LetterboxdParser.canParse([])).toBe(false);
+    });
+
+    it('rejects multiple zip files', () => {
       expect(LetterboxdParser.canParse([makeZipFile(), makeZipFile()])).toBe(
         false,
       );
+    });
+  });
+
+  describe('parse unzipped files', () => {
+    it.each(['watchlist.csv', 'watchlist (1).csv'])(
+      'should keep the films of a loose %s on the watchlist',
+      async (name) => {
+        const file = makeCsvFile(name, [
+          { Date: '2026-11-02', Name: 'Dune', Year: '2021' },
+        ]);
+
+        const result = await LetterboxdParser.parse([file]);
+
+        expect(result.map((i) => [i.action, i.title])).toEqual([
+          ['watchlist', 'Dune'],
+        ]);
+      },
+    );
+
+    it('should convert the ratings of a loose ratings.csv', async () => {
+      const file = makeCsvFile('ratings.csv', [
+        { Date: '2024-01-15', Name: 'Inception', Year: '2010', Rating: '4.5' },
+      ]);
+
+      const result = await LetterboxdParser.parse([file]);
+
+      expect(result.map((i) => [i.action, i.rating])).toEqual([['ratings', 9]]);
+    });
+
+    it('should skip a letterboxd file it does not know', async () => {
+      const file = makeCsvFile('films.csv', [
+        { Date: '2026-11-02', Name: 'Dune', Year: '2021' },
+      ]);
+
+      expect(await LetterboxdParser.parse([file])).toEqual([]);
+    });
+
+    it('should skip a watchlist from another service', async () => {
+      mockParseCsvText.mockResolvedValue([{ Name: 'Dune', Year: '2021' }]);
+      const file = new File(['Name,Year\nDune,2021'], 'watchlist.csv');
+
+      expect(await LetterboxdParser.parse([file])).toEqual([]);
     });
   });
 

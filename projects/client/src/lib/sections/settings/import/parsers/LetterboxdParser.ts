@@ -138,7 +138,7 @@ function toExportRoot(paths: ReadonlyArray<string>): string {
   );
 }
 
-async function parseLetterboxdZip(file: File): Promise<UniversalImportItem[]> {
+async function readZipTexts(file: File): Promise<Record<string, string>> {
   const buffer = await file.arrayBuffer();
   const unzipped = unzipSync(new Uint8Array(buffer));
   const decoder = new TextDecoder('utf-8');
@@ -151,6 +151,48 @@ async function parseLetterboxdZip(file: File): Promise<UniversalImportItem[]> {
     csvTexts[filename.slice(root.length)] = decoder.decode(data);
   }
 
+  return csvTexts;
+}
+
+function isZip(file: File): boolean {
+  return file.name.toLowerCase().endsWith('.zip');
+}
+
+function isCsv(file: File): boolean {
+  return file.name.toLowerCase().endsWith('.csv');
+}
+
+// The columns of watched.csv and watchlist.csv are identical, so only the name
+// tells them apart. Browsers add suffixes, as in "watchlist (1).csv".
+function toExportFile(fileName: string): string | undefined {
+  return EXPORT_FILES.find((exportFile) =>
+    fileName.toLowerCase().startsWith(exportFile.replace('.csv', '')),
+  );
+}
+
+function hasLetterboxdHeader(text: string): boolean {
+  return text.split('\n', 1).at(0)?.includes('Letterboxd URI') === true;
+}
+
+async function readCsvTexts(
+  files: ReadonlyArray<File>,
+): Promise<Record<string, string>> {
+  const entries = await Promise.all(
+    files.map(async (file) => {
+      const exportFile = toExportFile(file.name);
+      if (!exportFile) return [];
+
+      const text = await file.text();
+      return hasLetterboxdHeader(text) ? [[exportFile, text]] : [];
+    }),
+  );
+
+  return Object.fromEntries(entries.flat());
+}
+
+async function parseExportTexts(
+  csvTexts: Record<string, string>,
+): Promise<UniversalImportItem[]> {
   const items: UniversalImportItem[] = [];
   const diaryNames = new Set<string>();
 
@@ -199,13 +241,13 @@ export const LetterboxdParser: FileParser = {
   name: 'Letterboxd',
 
   canParse(files) {
-    const [file] = files;
-    return files.length === 1 && file?.name.endsWith('.zip') === true;
+    if (files.length === 0) return false;
+    return files.every(isCsv) || (files.length === 1 && files.every(isZip));
   },
 
   async parse(files) {
-    const [file] = files;
-    if (!file) return [];
-    return await parseLetterboxdZip(file);
+    const zip = files.find(isZip);
+    const csvTexts = zip ? await readZipTexts(zip) : await readCsvTexts(files);
+    return await parseExportTexts(csvTexts);
   },
 };

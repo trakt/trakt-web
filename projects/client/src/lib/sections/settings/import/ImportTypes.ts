@@ -244,8 +244,10 @@ export const IMPORT_SOURCE_CONFIGS: Record<ImportSource, ImportSourceConfig> = {
   letterboxd: {
     id: 'letterboxd',
     name: 'Letterboxd',
-    accept: '.zip',
-    maxFiles: 1,
+    accept: '.zip,.csv',
+    // Room for every .csv in the export's top folder; the parser skips the
+    // ones it doesn't import.
+    maxFiles: 10,
     guide: {
       title: m.import_guide_letterboxd_title,
       description: m.import_guide_letterboxd_description,
