@@ -13,13 +13,12 @@ import { handle as handleLegacyRedirect } from '$lib/features/legacy-redirects/h
 import { handle as handleMobileOperatingSystem } from '$lib/features/mobile-os/handle.ts';
 import { handle as handleSearchConfig } from '$lib/features/search/handle.ts';
 import { handle as handleSentryTunnel } from '$lib/features/sentry/handle.ts';
+import { scrubSensitiveParams } from '$lib/features/sentry/scrubSensitiveParams.ts';
 import { handle as handleTheme } from '$lib/features/theme/handle.ts';
 import { hasAuthSession } from '$lib/features/auth/hasAuthSession.ts';
 import { isBotAgent } from '$lib/utils/devices/isBotAgent.ts';
 
 import { SENTRY_DSN } from '$lib/utils/constants.ts';
-import { stripOAuthParams } from '$lib/utils/url/stripOAuthParams.ts';
-import { stripWebviewParams } from '$lib/utils/url/stripWebviewParams.ts';
 import { WEBVIEW_PARAMS } from '$lib/utils/url/webviewParams.ts';
 import {
   handleErrorWithSentry,
@@ -91,25 +90,6 @@ export const handleCacheControl: Handle = async ({ event, resolve }) => {
   });
 };
 
-function scrubSensitiveParams<T extends { request?: { url?: string } }>(
-  event: T,
-): T {
-  const request = event.request;
-  if (!request?.url) {
-    return event;
-  }
-
-  try {
-    request.url = stripOAuthParams(
-      stripWebviewParams(new URL(request.url)),
-    ).href;
-  } catch {
-    // Leave a non-absolute / unparseable URL untouched.
-  }
-
-  return event;
-}
-
 export const handle: Handle = sequence(
   initCloudflareSentryHandle({
     dsn: SENTRY_DSN,
@@ -123,6 +103,7 @@ export const handle: Handle = sequence(
     ],
     beforeSend: scrubSensitiveParams,
     beforeSendTransaction: scrubSensitiveParams,
+    beforeSendLog: scrubSensitiveParams,
   }),
   handleSentryTunnel,
   sentryHandle(),
