@@ -3,4 +3,5 @@ export type LoginSource =
   | 'landing-get-started'
   | 'navbar'
   | 'redirect'
-  | 'get-vip';
+  | 'get-vip'
+  | 'reviews';

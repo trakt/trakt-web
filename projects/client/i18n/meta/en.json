@@ -2290,6 +2290,10 @@
       "default": "No reviews yet.",
       "description": "Placeholder text shown when there are no reviews in a list."
     },
+    "header_first_review": {
+      "default": "Be the first to share your take",
+      "description": "Heading on the banner shown when a movie, show, season or episode has no reviews yet. It invites the user to write the first one. Keep it short, two lines at most on a phone."
+    },
     "list_placeholder_comments_language": {
       "default": "No {language} reviews yet.",
       "description": "Placeholder text shown when there are no reviews in a specific language. {language} is the localized language name, e.g. 'Dutch'."

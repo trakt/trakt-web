@@ -12,7 +12,8 @@ export type CtaType =
   | 'personal-list'
   | 'smart-list'
   | 'progress'
-  | 'recommended';
+  | 'recommended'
+  | 'review';
 
 type CtaAction = {
   disabled: boolean;
@@ -37,18 +38,29 @@ type CtaMap = {
     ? { type: K; mediaType?: MediaType }
     : K extends 'personal-list'
       ? { type: K; action: CtaAction; mediaType?: MediaType }
-      : { type: K };
+      : K extends 'review'
+        ? {
+            type: K;
+            action: Pick<CtaAction, 'onClick'>;
+            cover: string;
+            status: string;
+          }
+        : { type: K };
 };
 
 export type Cta = CtaMap[CtaType];
 
 export type MediaCta = Exclude<
   Cta,
-  { type: 'social' } | { type: 'personal-list' } | { type: 'smart-list' }
+  | { type: 'social' }
+  | { type: 'personal-list' }
+  | { type: 'smart-list' }
+  | { type: 'review' }
 >;
 
 export type ListCta = Extract<
   Cta,
   { type: 'personal-list' } | { type: 'smart-list' }
 >;
+export type ReviewCta = Extract<Cta, { type: 'review' }>;
 export type SocialCta = Extract<Cta, { type: 'social' }>;

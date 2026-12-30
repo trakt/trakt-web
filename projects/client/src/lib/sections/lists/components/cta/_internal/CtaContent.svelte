@@ -52,7 +52,7 @@
     transition: padding var(--transition-increment) ease-in-out;
 
     :global(.trakt-button) {
-      width: fit-content;
+      width: var(--width-cta-button, fit-content);
     }
 
     &:after {
