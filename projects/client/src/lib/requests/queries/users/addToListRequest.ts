@@ -1,3 +1,4 @@
+import { toPathValue } from '$lib/requests/_internal/toPathValue.ts';
 import { type ApiParams, rawApiFetch } from '$lib/requests/api.ts';
 import type { WatchlistRequest } from '@trakt/api';
 
@@ -48,7 +49,7 @@ export async function addToListRequest({
 }: AddToListParams): Promise<AddToListResult> {
   const response = await rawApiFetch({
     fetch,
-    path: `/users/${userId ?? 'me'}/lists/${listId}/items`,
+    path: `/users/${toPathValue(userId ?? 'me')}/lists/${toPathValue(listId)}/items`,
     init: {
       method: 'POST',
       body: JSON.stringify(body),
