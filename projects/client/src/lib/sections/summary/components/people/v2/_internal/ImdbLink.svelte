@@ -22,7 +22,7 @@
 <style>
   .trakt-person-imdb-link {
     :global(svg) {
-      height: var(--ni-32);
+      height: var(--ni-24);
       width: auto;
     }
   }
