@@ -16,6 +16,8 @@ export function isTraktUrl(url: string): boolean {
   if (!resolved) return false;
   if (!WEB_PROTOCOLS.has(resolved.protocol)) return false;
 
+  if (resolved.username || resolved.password) return false;
+
   return (
     resolved.hostname === TRAKT_HOST ||
     resolved.hostname.endsWith(`.${TRAKT_HOST}`)
