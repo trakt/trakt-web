@@ -56,6 +56,8 @@ export const CtaItemIntlProvider: CtaItemIntl = {
       }
       case 'smart-list':
         return m.text_cta_smart_lists();
+      case 'review':
+        return m.header_first_review();
       case 'recommended':
         return m.text_cta_recommended();
       case 'personal-list': {

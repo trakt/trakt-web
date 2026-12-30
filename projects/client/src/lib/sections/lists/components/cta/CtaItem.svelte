@@ -5,17 +5,17 @@
   import ListCtaCard from "./_internal/ListCtaCard.svelte";
   import MediaCtaCard from "./_internal/MediaCtaCard.svelte";
   import PlaceholderItem from "./_internal/PlaceholderItem.svelte";
+  import ReviewCtaPlaceholder from "./_internal/ReviewCtaPlaceholder.svelte";
   import { CtaItemIntlProvider } from "./CtaItemIntlProvider";
   import { CtaPlaceholderIntlProvider } from "./CtaPlaceholderIntlProvider";
-  import type { Cta } from "./models/Cta";
+  import type { Cta, ReviewCta } from "./models/Cta";
 
   const {
     cta,
     variant,
-  }: {
-    cta: Cta;
-    variant: "card" | "placeholder";
-  } = $props();
+  }:
+    | { cta: Exclude<Cta, ReviewCta>; variant: "card" }
+    | { cta: Cta; variant: "placeholder" } = $props();
 </script>
 
 <div class="trakt-cta-item">
@@ -36,6 +36,8 @@
     >
       {#if cta.type === "social"}
         <ActivityCtaPlaceholder intl={CtaPlaceholderIntlProvider} {cta} />
+      {:else if cta.type === "review"}
+        <ReviewCtaPlaceholder intl={CtaPlaceholderIntlProvider} {cta} />
       {:else}
         <PlaceholderItem {cta} intl={CtaPlaceholderIntlProvider} />
       {/if}

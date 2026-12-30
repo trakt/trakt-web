@@ -9,5 +9,6 @@ export type TraktButtonProps = ButtonProps & {
   subtitle?: Snippet;
   size?: 'normal' | 'small' | 'tag';
   text?: 'capitalize' | 'uppercase' | 'none';
+  alignment?: 'default' | 'centered';
   navigationType?: DpadNavigationType;
 };

@@ -46,6 +46,7 @@
       {...target}
       sort={$sort.value}
       language={commentLanguage.filter}
+      onAddReview={() => (isPostReviewOpen = true)}
     />
   {/key}
 </div>

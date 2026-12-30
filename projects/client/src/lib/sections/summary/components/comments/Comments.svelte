@@ -6,6 +6,7 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import ListMetaInfo from "$lib/sections/components/ListMetaInfo.svelte";
+  import CtaItem from "$lib/sections/lists/components/cta/CtaItem.svelte";
   import { summaryDrawerNavigation } from "$lib/sections/summary/summaryDrawerNavigation.ts";
   import CommentCard from "$lib/sections/summary/components/comments/CommentCard.svelte";
   import { writable } from "$lib/utils/store/WritableSubject.ts";
@@ -73,7 +74,15 @@
 
     {#snippet empty()}
       {#if !$isLoading}
-        <p>{commentsPlaceholder(commentLanguage.value)}</p>
+        <CtaItem
+          cta={{
+            type: "review",
+            cover: media.cover.url.medium,
+            status: commentsPlaceholder(commentLanguage.value),
+            action: { onClick: () => isPostReviewOpen.set(true) },
+          }}
+          variant="placeholder"
+        />
       {/if}
     {/snippet}
 

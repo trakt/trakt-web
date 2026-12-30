@@ -21,6 +21,7 @@
     subtitle,
     size,
     text = "capitalize",
+    alignment: requestedAlignment,
     navigationType,
     disabled,
     "data-testid": dataTestId,
@@ -44,7 +45,9 @@
   const { isActive } = $derived(useActiveLink($originalHref));
 
   const hasIcon = $derived(icon != null);
-  const alignment = $derived(hasIcon ? "default" : "centered");
+  const alignment = $derived(
+    requestedAlignment ?? (hasIcon ? "default" : "centered"),
+  );
 
   const classList = $derived(
     [
