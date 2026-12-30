@@ -23,15 +23,18 @@ jobs:
     concurrency:
       group: packages
       cancel-in-progress: true
-    permissions:
-      contents: read
-      pull-requests: write
-      issues: write
     timeout-minutes: 240
+    outputs:
+      has_passing: ${{ steps.detect.outputs.has_passing }}
+      has_failing_major: ${{ steps.detect.outputs.has_failing_major }}
+      title: ${{ steps.detect.outputs.title }}
+      labels: ${{ steps.detect.outputs.labels }}
 
     steps:
       - name: Secure the Evidence aka Checkout Code
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
 
       - name: Setup Bun Environment
         uses: ./.github/actions/setup-bun
@@ -60,7 +63,8 @@ jobs:
         working-directory: projects/client
         run: |
           set -euo pipefail
-          bun x npm-check-updates@latest \
+          bun x npm-check-updates@23.1.1 \
+            --cooldown 3 \
             -p npm \
             --target minor \
             --jsonUpgraded > /tmp/minors.json
@@ -85,9 +89,11 @@ jobs:
         working-directory: projects/client
         run: |
           set -euo pipefail
-          bun x npm-check-updates@latest \
+          bun x npm-check-updates@23.1.1 \
+            --cooldown 3 \
             -p npm --target latest  --jsonUpgraded > /tmp/all.json
-          bun x npm-check-updates@latest \
+          bun x npm-check-updates@23.1.1 \
+            --cooldown 3 \
             -p npm --target minor   --jsonUpgraded > /tmp/minor.json
           # Majors = all-upgrades minus minor-upgrades (by key), computed
           # against the already-minor-bumped tree so we never re-offer a pin
@@ -144,8 +150,8 @@ jobs:
 
       - name: Build PR Body
         if: steps.detect.outputs.has_passing == 'true'
-        id: pr_body
         run: |
+          mkdir -p /tmp/bump
           {
             echo "Automated dependency bump. Each candidate was tried independently with reinstall + typecheck + tests + minimal build (\`build:doctor\`). Failures were reverted automatically; only green bumps reach this PR."
             echo ""
@@ -192,48 +198,13 @@ jobs:
                 done < /tmp/failing-major.txt
               fi
             fi
-          } > /tmp/pr-body.md
-          {
-            echo 'body<<PRBODY_EOF'
-            cat /tmp/pr-body.md
-            echo 'PRBODY_EOF'
-          } >> "$GITHUB_OUTPUT"
+          } > /tmp/bump/pr-body.md
 
-      - name: Summoning the GitHub App Token
-        if: steps.detect.outputs.has_passing == 'true' || steps.detect.outputs.has_failing_major == 'true'
-        uses: actions/create-github-app-token@v2
-        id: generate-token
-        with:
-          app-id: ${{ secrets.GH_APP_ID }}
-          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
-          permission-contents: write
-          permission-pull-requests: write
-          permission-issues: write
-
-      - name: Forge the Pull Request
-        if: steps.detect.outputs.has_passing == 'true'
-        uses: peter-evans/create-pull-request@v7
-        with:
-          token: ${{ steps.generate-token.outputs.token }}
-          branch: chore/deps
-          delete-branch: true
-          base: main
-          commit-message: ${{ steps.detect.outputs.title }}
-          title: ${{ steps.detect.outputs.title }}
-          body: ${{ steps.pr_body.outputs.body }}
-          labels: ${{ steps.detect.outputs.labels }}
-          reviewers: |
-            seferturan
-            vladjerca
-          assignees: |
-            seferturan
-
-      - name: Open Issue for Reverted Majors
+      - name: Build Issue Body
         if: steps.detect.outputs.has_failing_major == 'true'
-        env:
-          GH_TOKEN: ${{ steps.generate-token.outputs.token }}
         run: |
           set -euo pipefail
+          mkdir -p /tmp/bump
           {
             echo "Automated major-bump run could not promote the following packages. Each was reverted because it failed on its own, or because the final build failed with the adopted majors combined."
             echo ""
@@ -255,13 +226,84 @@ jobs:
             echo "_Triage path:_ bump locally, investigate the failure, either land a fix or pin the package with a reason."
             echo ""
             echo "Opened by \`packages.yml\` run \`${{ github.run_id }}\`."
-          } > /tmp/issue-body.md
+          } > /tmp/bump/issue-body.md
 
+      - name: Pack the Bump
+        if: steps.detect.outputs.has_passing == 'true' || steps.detect.outputs.has_failing_major == 'true'
+        run: |
+          mkdir -p /tmp/bump
+          cp bun.lock projects/client/package.json /tmp/bump/
+
+      - name: Hand Over the Bump
+        if: steps.detect.outputs.has_passing == 'true' || steps.detect.outputs.has_failing_major == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: bump
+          path: /tmp/bump
+          retention-days: 1
+
+  publish:
+    name: Publish the Bump
+    needs: bump
+    if: needs.bump.outputs.has_passing == 'true' || needs.bump.outputs.has_failing_major == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Secure the Evidence aka Checkout Code
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - name: Receive the Bump
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: bump
+          path: ${{ runner.temp }}/bump
+
+      - name: Apply the Bump
+        if: needs.bump.outputs.has_passing == 'true'
+        run: |
+          cp "$RUNNER_TEMP/bump/bun.lock" bun.lock
+          cp "$RUNNER_TEMP/bump/package.json" projects/client/package.json
+
+      - name: Summoning the GitHub App Token
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2.2.2
+        id: generate-token
+        with:
+          app-id: ${{ secrets.GH_APP_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-issues: write
+
+      - name: Forge the Pull Request
+        if: needs.bump.outputs.has_passing == 'true'
+        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7.0.11
+        with:
+          token: ${{ steps.generate-token.outputs.token }}
+          branch: chore/deps
+          delete-branch: true
+          base: main
+          commit-message: ${{ needs.bump.outputs.title }}
+          title: ${{ needs.bump.outputs.title }}
+          body-path: ${{ runner.temp }}/bump/pr-body.md
+          labels: ${{ needs.bump.outputs.labels }}
+          reviewers: |
+            seferturan
+            vladjerca
+          assignees: |
+            seferturan
+
+      - name: Open Issue for Reverted Majors
+        if: needs.bump.outputs.has_failing_major == 'true'
+        env:
+          GH_TOKEN: ${{ steps.generate-token.outputs.token }}
+        run: |
+          set -euo pipefail
           DATE=$(date -u +%Y-%m-%d)
           gh issue create \
             --repo "${{ github.repository }}" \
             --title "chore(deps): major bumps that need manual triage ($DATE)" \
-            --body-file /tmp/issue-body.md \
+            --body-file "$RUNNER_TEMP/bump/issue-body.md" \
             --assignee seferturan \
             --label dependencies \
             --label automated \
