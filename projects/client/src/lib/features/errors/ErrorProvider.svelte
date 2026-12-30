@@ -18,6 +18,8 @@
     type WellKnownError,
   } from "./models/WellKnownErrors";
 
+  const PLYR_SCRIPT_PATTERN = /\/plyr[\w.-]*\.js/;
+
   const { children }: ChildrenProps = $props();
 
   let fetchError = $state<WellKnownError | undefined>(undefined);
@@ -93,10 +95,8 @@
       // failures (e.g. Error: 0). Sentry wraps XMLHttpRequest and injects an
       // app-origin frame, so the hostname check above lets these through even
       // though the originating frame is third-party. A cosmetic player hiccup
-      // must not escalate to the full-page error screen. Match both the CDN
-      // host and the bare filename so self-hosted/bundled Plyr is covered too.
-      error.stack?.includes("cdn.plyr.io") ||
-      error.stack?.includes("plyr.js");
+      // must not escalate to the full-page error screen.
+      PLYR_SCRIPT_PATTERN.test(error.stack ?? "");
 
     if (isExternalNoise) return;
 

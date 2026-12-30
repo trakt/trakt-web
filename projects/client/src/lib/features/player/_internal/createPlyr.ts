@@ -1,8 +1,6 @@
 import { time } from '$lib/utils/timing/time';
-
-const PLYR_VERSION = '3.8.3';
-const PLYR_SCRIPT_URL = `https://cdn.plyr.io/${PLYR_VERSION}/plyr.js`;
-const PLYR_STYLESHEET_URL = `https://cdn.plyr.io/${PLYR_VERSION}/plyr.css`;
+import plyrScriptUrl from '$plyr/plyr.min.js?url';
+import plyrStylesheetUrl from '$plyr/plyr.css?url';
 
 type PlyrConstructor = new (
   node: string | HTMLElement,
@@ -14,13 +12,13 @@ function readGlobalPlyr(): PlyrConstructor | undefined {
 }
 
 function injectStylesheet() {
-  if (document.querySelector(`link[href="${PLYR_STYLESHEET_URL}"]`)) {
+  if (document.querySelector(`link[href="${plyrStylesheetUrl}"]`)) {
     return;
   }
 
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = PLYR_STYLESHEET_URL;
+  link.href = plyrStylesheetUrl;
   link.addEventListener('error', () => link.remove());
   document.head.appendChild(link);
 }
@@ -34,7 +32,7 @@ function injectScript(): Promise<PlyrConstructor> {
 
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
-    script.src = PLYR_SCRIPT_URL;
+    script.src = plyrScriptUrl;
     script.async = true;
 
     const fail = () => {

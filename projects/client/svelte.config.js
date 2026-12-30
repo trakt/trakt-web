@@ -47,6 +47,7 @@ const config = {
       $test: './test',
       $style: 'src/style',
       $static: './static',
+      $plyr: '../../node_modules/plyr/dist',
       $e2e: './e2e',
       $types: './.svelte-kit/types/src/routes',
     },
