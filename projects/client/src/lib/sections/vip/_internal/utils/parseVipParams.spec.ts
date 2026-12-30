@@ -45,6 +45,22 @@ describe('util: parseVipParams', () => {
     ).toBe('/users/sean');
   });
 
+  it('should read the way back to an app connection from the app limit page', () => {
+    expect(
+      parse(
+        '/vip?source=app-limit&from=https%3A%2F%2Fauth.trakt.tv%2Fconnect%2Fcontinue',
+      ).from,
+    ).toBe('https://auth.trakt.tv/connect/continue');
+  });
+
+  it('should keep the way back to an app connection when a promotion replaces the source', () => {
+    expect(
+      parse(
+        '/vip?source=promotion-new-year&from=https%3A%2F%2Fauth.trakt.tv%2Fconnect%2Fcontinue',
+      ).from,
+    ).toBe('https://auth.trakt.tv/connect/continue');
+  });
+
   it('should ignore a return path on another origin', () => {
     expect(parse('/vip?from=https%3A%2F%2Fevil.example').from).toBeNull();
   });

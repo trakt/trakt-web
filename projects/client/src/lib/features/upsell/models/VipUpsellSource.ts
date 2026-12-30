@@ -6,6 +6,7 @@ export const VipUpsellSourceSchema = z.union([
   z.enum([
     'account-settings',
     'all-time-stats',
+    'app-limit',
     'clean-up-sort',
     'connected-apps',
     'delete-account',
