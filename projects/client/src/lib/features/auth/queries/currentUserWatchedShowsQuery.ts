@@ -12,11 +12,13 @@ import {
   MediaPlayHistorySchema,
   WatchedMediaSchema,
 } from './_internal/WatchedHistorySchema.ts';
+import { getFirstWatchedAt } from './_internal/getFirstWatchedAt.ts';
 import { getLastWatchedAt } from './_internal/getLastWatchedAt.ts';
 
 export const WatchedEpisodeSchema = MediaPlayHistorySchema.extend({
   season: z.number(),
   episodeId: z.number(),
+  firstWatchedAt: z.date().optional(),
 });
 
 export const WatchedShowSchema = WatchedMediaSchema.omit({
@@ -47,6 +49,7 @@ export function mapWatchedShowResponse([showId, seasons]: [
         season: seasonNumber,
         episodeId: Number(episodeId),
         watchedAt: getLastWatchedAt(timestamps),
+        firstWatchedAt: getFirstWatchedAt(timestamps),
         plays: timestamps.length,
       };
     }),

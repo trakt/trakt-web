@@ -11,4 +11,5 @@ export enum FeatureFlag {
   SocialHub = 'social-hub',
   WatchWith = 'watch-with',
   FollowCastCrew = 'follow-cast-crew',
+  Delighters = 'delighters',
 }

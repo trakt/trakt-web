@@ -19642,6 +19642,145 @@
     "preview_feature_description_follow_cast_crew": {
       "default": "Follow actors, directors, writers and creators, and see when their next titles come out.",
       "description": "Description of the Follow cast & crew preview feature."
+    },
+    "preview_feature_title_delighters": {
+      "default": "Little celebrations",
+      "description": "Product feature name for the preview feature that adds small animations to everyday actions."
+    },
+    "preview_feature_description_delighters": {
+      "default": "Small animations when you check off an episode, finish a season or reach a big number.",
+      "description": "Description of the Little celebrations preview feature."
+    },
+    "text_delight_announce_watched": {
+      "default": "Watched",
+      "description": "Read out by screen readers after an episode is marked as watched."
+    },
+    "text_delight_announce_next_up": {
+      "default": "Next up: {title}",
+      "description": "Read out by screen readers when the next episode of a show takes the place of the one just watched.",
+      "variables": {
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "text_delight_announce_watchlisted": {
+      "default": "Added to your watchlist",
+      "description": "Read out by screen readers after a title is added to the watchlist."
+    },
+    "text_delight_announce_rewatch": {
+      "default": "Watched again. That makes {count}",
+      "description": "Read out by screen readers after a title is watched again. The count is how many times the user has watched it.",
+      "variables": {
+        "count": {
+          "type": "number"
+        }
+      }
+    },
+    "text_delight_announce_season": {
+      "default": "Season {number} complete",
+      "description": "Read out by screen readers when the user finishes a season.",
+      "variables": {
+        "number": {
+          "type": "number"
+        }
+      }
+    },
+    "text_delight_announce_caught_up": {
+      "default": "All caught up. Nothing left to continue",
+      "description": "Read out by screen readers when the user clears the Continue Watching list."
+    },
+    "text_delight_announce_movies": {
+      "default": "That makes {count} movies watched",
+      "description": "Read out by screen readers when the user reaches a big number of movies, such as 1,000. The count is always 100 or more.",
+      "variables": {
+        "count": {
+          "type": "string"
+        }
+      }
+    },
+    "text_delight_announce_episodes": {
+      "default": "That makes {count} episodes watched",
+      "description": "Read out by screen readers when the user reaches a big number of episodes, such as 1,000. The count is always 100 or more.",
+      "variables": {
+        "count": {
+          "type": "string"
+        }
+      }
+    },
+    "text_delight_rewatch_rated": {
+      "default": "You gave it a {rating} last time",
+      "description": "Shown after the user watches a title again. The rating is out of 5 stars, such as 4 or 4.5.",
+      "variables": {
+        "rating": {
+          "type": "string"
+        }
+      }
+    },
+    "text_delight_rewatch_unrated": {
+      "default": "Watched again. How was it?",
+      "description": "Shown above empty rating stars after the user watches a title again that they never rated."
+    },
+    "text_delight_first_watched": {
+      "default": "First watched {date}",
+      "description": "Shown after the user watches a title again. The date is when they first watched it.",
+      "variables": {
+        "date": {
+          "type": "string"
+        }
+      }
+    },
+    "button_text_delight_still_rated": {
+      "default": "Still a {rating}",
+      "description": "Button that confirms the user still agrees with the rating they gave before. The rating is out of 5 stars. Keep it short.",
+      "variables": {
+        "rating": {
+          "type": "string"
+        }
+      }
+    },
+    "text_delight_movies_watched": {
+      "default": "movies watched",
+      "description": "Shown next to a large number, such as 1,000. The number is always 100 or more."
+    },
+    "text_delight_episodes_watched": {
+      "default": "episodes watched",
+      "description": "Shown next to a large number, such as 1,000. The number is always 100 or more."
+    },
+    "text_delight_latest_watch": {
+      "default": "That one was {title}",
+      "description": "Shown under a large number of watched titles. The title is the one that reached the number.",
+      "variables": {
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "text_delight_season_question": {
+      "default": "How was season {number}?",
+      "description": "Asks the user to rate the season they just finished. Shown above rating stars.",
+      "variables": {
+        "number": {
+          "type": "number"
+        }
+      }
+    },
+    "button_text_delight_start_season": {
+      "default": "Start season {number}",
+      "description": "Button that opens the first episode of the next season. Keep it short.",
+      "variables": {
+        "number": {
+          "type": "number"
+        }
+      }
+    },
+    "text_delight_caught_up": {
+      "default": "All caught up",
+      "description": "Title shown when the user clears the Continue Watching list."
+    },
+    "text_delight_tonight_picks": {
+      "default": "Longest on your watchlist",
+      "description": "Shown under the title when the user clears the Continue Watching list, next to up to three posters: the titles that have been on their watchlist the longest."
     }
   }
 }
