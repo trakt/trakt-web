@@ -18,7 +18,7 @@ jobs:
 
     steps:
       - name: Sealing the Outbound Gates aka Harden Runner
-        uses: step-security/harden-runner@v2
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: block
           allowed-endpoints: >
@@ -32,7 +32,7 @@ jobs:
             *.r2.cloudflarestorage.com:443
 
       - name: Secure the Evidence aka Checkout Code
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
       - name: Setup Bun Environment
         uses: ./.github/actions/setup-bun

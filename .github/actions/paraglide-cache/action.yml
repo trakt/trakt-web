@@ -23,7 +23,7 @@ runs:
     - name: Recalling the Runes aka Restore & Save Paraglide Cache
       id: save
       if: inputs.save == 'true' && inputs.variant != 'test'
-      uses: actions/cache@v4
+      uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
       with:
         path: |
           projects/client/i18n/project.inlang
@@ -33,7 +33,7 @@ runs:
     - name: Recalling the Runes aka Restore Paraglide Cache
       id: restore
       if: inputs.save != 'true' && inputs.variant != 'test'
-      uses: actions/cache/restore@v4
+      uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
       with:
         path: |
           projects/client/i18n/project.inlang
@@ -43,7 +43,7 @@ runs:
     - name: Recalling the Runes aka Restore & Save Test Paraglide Cache
       id: save-test
       if: inputs.save == 'true' && inputs.variant == 'test'
-      uses: actions/cache@v4
+      uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
       with:
         path: projects/client/node_modules/vitest-i18n
         key: paraglide-v4-test-${{ hashFiles('bun.lock', 'projects/client/i18n/project.inlang/settings.json', 'projects/client/i18n/meta/**', 'projects/client/i18n/generator/**') }}
@@ -51,7 +51,7 @@ runs:
     - name: Recalling the Runes aka Restore Test Paraglide Cache
       id: restore-test
       if: inputs.save != 'true' && inputs.variant == 'test'
-      uses: actions/cache/restore@v4
+      uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
       with:
         path: projects/client/node_modules/vitest-i18n
         key: paraglide-v4-test-${{ hashFiles('bun.lock', 'projects/client/i18n/project.inlang/settings.json', 'projects/client/i18n/meta/**', 'projects/client/i18n/generator/**') }}

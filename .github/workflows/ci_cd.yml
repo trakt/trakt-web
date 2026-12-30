@@ -11,7 +11,6 @@ on:
 
 permissions:
   contents: read
-  actions: write
 
 jobs:
   files-changed:
@@ -27,10 +26,10 @@ jobs:
       workflows: ${{ steps.changes.outputs.workflows }}
     steps:
       - name: Unveiling the Repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
       - name: The Chronicle of Alterations
-        uses: dorny/paths-filter@v3
+        uses: dorny/paths-filter@0e4a8c6effa4802afeda77dc8d303f8176d7dfad # v3.0.4
         id: changes
         with:
           filters: |
@@ -66,7 +65,7 @@ jobs:
     continue-on-error: true
     steps:
       - name: Secure the Evidence aka Checkout Code
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
       - name: Setup Bun Environment
         uses: ./.github/actions/setup-bun
@@ -84,6 +83,8 @@ jobs:
       }}
     name: Release the Translation Fiends (Localize)
     runs-on: ubuntu-latest
+    permissions:
+      actions: write
     steps:
       - name: Trigger Localize Workflow
         run: gh workflow run i18n_translate.yml --ref main --repo ${{ github.repository }}
@@ -100,7 +101,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Secure the Evidence aka Checkout Code
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
       - name: Setup Bun Environment
         uses: ./.github/actions/setup-bun
@@ -122,7 +123,7 @@ jobs:
       cancel-in-progress: true
     steps:
       - name: Secure the Evidence aka Checkout Code
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
       - name: Setup Bun Environment
         uses: ./.github/actions/setup-bun
@@ -149,7 +150,7 @@ jobs:
 
     steps:
       - name: Secure the Evidence aka Checkout Code
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
       - name: Setup Bun Environment
         uses: ./.github/actions/setup-bun
@@ -182,7 +183,7 @@ jobs:
         run: "bun x vitest ${{ github.event_name == 'push' && '--coverage' || '' }} --shard=${{ matrix.shard }}/4 --reporter=blob --reporter=dot --reporter=github-actions"
 
       - name: Sealing the Evidence aka Upload Blob Report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: blob-report-${{ matrix.shard }}
@@ -219,7 +220,7 @@ jobs:
 
     steps:
       - name: Secure the Evidence aka Checkout Code
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
       - name: Setup Bun Environment
         uses: ./.github/actions/setup-bun
@@ -254,7 +255,7 @@ jobs:
 
     steps:
       - name: Secure the Evidence aka Checkout Code
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
       - name: Setup Bun Environment
         uses: ./.github/actions/setup-bun
@@ -269,7 +270,7 @@ jobs:
         run: 'bun run prebuild'
 
       - name: Assembling the Shards of Evidence aka Download Blob Reports
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           pattern: blob-report-*
           path: projects/client/.vitest-reports
@@ -311,7 +312,7 @@ jobs:
 
     steps:
       - name: Secure the Evidence aka Checkout Code
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
       - name: Setup Bun Environment
         uses: ./.github/actions/setup-bun
@@ -340,10 +341,9 @@ jobs:
           timeout 30 bash -c 'until curl -sf http://localhost:4173/ > /dev/null; do sleep 1; done'
         env:
           TRAKT_CLIENT_ID: ${{ secrets.TRAKT_CLIENT_ID }}
-          TRAKT_CLIENT_SECRET: ${{ secrets.TRAKT_CLIENT_SECRET }}
 
       - name: The Verdict on the Interface aka E2E Tests
-        uses: nick-fields/retry@v3
+        uses: nick-fields/retry@ce71cc2ab81d554ebbe88c79ab5975992d79ba08 # v3.0.2
         with:
           timeout_seconds: 60
           max_attempts: 2
@@ -379,7 +379,7 @@ jobs:
 
     steps:
       - name: Secure the Evidence aka Checkout Code
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
       - name: Setup Bun Environment
         uses: ./.github/actions/setup-bun
@@ -398,7 +398,7 @@ jobs:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
 
       - name: Sealing the Tapestry aka Upload Build
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: cloudflare-build
           path: |
@@ -427,13 +427,13 @@ jobs:
 
     steps:
       - name: Secure the Evidence aka Checkout Code
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
       - name: Setup Bun Environment
         uses: ./.github/actions/setup-bun
 
       - name: Unsealing the Tapestry aka Download Build
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: cloudflare-build
           path: projects/client/.svelte-kit
@@ -446,7 +446,7 @@ jobs:
           cat projects/client/.npmrc
 
       - name: Awaken the Node Ancient (Setup Node 22 for Wrangler)
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: '22'
 
@@ -466,7 +466,7 @@ jobs:
 
       - name: Invoking the Cloudflare Spirits
         if: github.ref == 'refs/heads/main'
-        uses: cloudflare/wrangler-action@v3
+        uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3.15.0
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

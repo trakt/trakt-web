@@ -38,7 +38,6 @@ Navigate to the `projects/client/` directory and run:
 ```sh
 # This is required if the secrets are not already set or have changed
 echo "$TRAKT_CLIENT_ID" | npx wrangler secret put TRAKT_CLIENT_ID
-echo "$TRAKT_CLIENT_SECRET" | npx wrangler secret put TRAKT_CLIENT_SECRET
 
 # This will build the client and deploy it to Cloudflare Workers
 bun run build && npx wrangler deploy
