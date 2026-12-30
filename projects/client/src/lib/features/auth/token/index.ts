@@ -1,3 +1,5 @@
+import { browser } from '$app/environment';
+
 export type Token = {
   value: string | Nil;
   expiresAt: number | Nil;
@@ -13,6 +15,10 @@ export function getToken() {
 }
 
 export function setToken(newToken: Token | Nil) {
+  if (!browser) {
+    return;
+  }
+
   if (!newToken) {
     token.value = null;
     token.expiresAt = null;
