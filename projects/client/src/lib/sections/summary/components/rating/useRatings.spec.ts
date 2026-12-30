@@ -294,6 +294,56 @@ describe('useRatings', () => {
       );
     });
 
+    it('should report a rating once it is saved', async () => {
+      captureBodies(ADD_URL);
+      const onRated = vi.fn();
+      const { addRating } = await renderStore(() =>
+        useRatings({ type: 'movie', id: UNRATED_MOVIE_ID, onRated }),
+      );
+
+      addRating(10);
+      expect(onRated).not.toHaveBeenCalled();
+
+      await vi.waitFor(() => expect(onRated).toHaveBeenCalledWith(10), {
+        timeout: 3000,
+      });
+      expect(onRated).toHaveBeenCalledTimes(1);
+    });
+
+    it('should not report a rating that was queued offline', async () => {
+      server.use(http.post(ADD_URL, () => HttpResponse.error()));
+      const onRated = vi.fn();
+      const { addRating, pendingRating } = await renderStore(() =>
+        useRatings({ type: 'movie', id: UNRATED_MOVIE_ID, onRated }),
+      );
+
+      addRating(10);
+
+      await vi.waitFor(
+        async () => expect(await firstValueFrom(pendingRating)).to.equal(null),
+        { timeout: 3000 },
+      );
+      expect(onRated).not.toHaveBeenCalled();
+    });
+
+    it('should not report a rating the server refused', async () => {
+      server.use(
+        http.post(ADD_URL, () => new HttpResponse(null, { status: 422 })),
+      );
+      const onRated = vi.fn();
+      const { addRating, pendingRating } = await renderStore(() =>
+        useRatings({ type: 'movie', id: UNRATED_MOVIE_ID, onRated }),
+      );
+
+      addRating(10);
+
+      await vi.waitFor(
+        async () => expect(await firstValueFrom(pendingRating)).to.equal(null),
+        { timeout: 3000 },
+      );
+      expect(onRated).not.toHaveBeenCalled();
+    });
+
     it('should queue the rating and release the pending state when offline', async () => {
       server.use(http.post(ADD_URL, () => HttpResponse.error()));
       const { addRating, pendingRating } = await renderStore(() =>
