@@ -11,6 +11,7 @@
   import { onMount } from "svelte";
   import { toFavoritesWithConnection } from "./toFavoritesWithConnection.ts";
   import type { StreamingConnectionStatusKind } from "$lib/models/StreamingConnectionStatusKind.ts";
+  import { pendingStreamingConnection } from "./pendingStreamingConnection.ts";
   import { streamingConnectionStatus } from "./streamingConnectionStatus.ts";
 
   // Clean result params the connect callback route redirects here with.
@@ -60,7 +61,9 @@
       return;
     }
 
-    const serviceId = page.url.searchParams.get(SERVICE_PARAM);
+    const startedServiceId = pendingStreamingConnection.take();
+    const serviceId =
+      startedServiceId ?? page.url.searchParams.get(SERVICE_PARAM);
 
     // Strip the result params so a refresh doesn't re-trigger the banner.
     await goto(UrlBuilder.settings.streamingServices(), {
@@ -69,15 +72,21 @@
       keepFocus: true,
     });
 
+    if (kind === "connected" && !startedServiceId) {
+      await invalidate(InvalidateAction.StreamingSync.Connection);
+      return;
+    }
+
     streamingConnectionStatus.set({ kind, serviceId });
 
-    if (kind === "connected" && serviceId) {
-      await addConnectedFavorite(serviceId).catch(() => {});
+    if (kind === "connected" && startedServiceId) {
+      await addConnectedFavorite(startedServiceId).catch(() => {});
 
       // Mirror v2: a fresh connection kicks off a full re-sync of all data.
-      await refreshStreamingRequest({ serviceId, allData: true }).catch(() =>
-        false
-      );
+      await refreshStreamingRequest({
+        serviceId: startedServiceId,
+        allData: true,
+      }).catch(() => false);
       await invalidate(InvalidateAction.StreamingSync.Connection);
     }
   });

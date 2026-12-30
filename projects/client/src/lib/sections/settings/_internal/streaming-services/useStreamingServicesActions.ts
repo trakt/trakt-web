@@ -12,6 +12,7 @@ import { disconnectStreamingRequest } from '$lib/requests/queries/streaming-sync
 import { refreshStreamingRequest } from '$lib/requests/queries/streaming-sync/refreshStreamingRequest.ts';
 import { undoSyncRequest } from '$lib/requests/queries/streaming-sync/undoSyncRequest.ts';
 import { UrlBuilder } from '$lib/utils/url/UrlBuilder.ts';
+import { pendingStreamingConnection } from './pendingStreamingConnection.ts';
 import { streamingConnectionStatus } from './streamingConnectionStatus.ts';
 
 export function useStreamingServicesActions() {
@@ -65,6 +66,7 @@ export function useStreamingServicesActions() {
     });
 
     if (url) {
+      pendingStreamingConnection.start(serviceId);
       globalThis.location.href = url;
       return;
     }
