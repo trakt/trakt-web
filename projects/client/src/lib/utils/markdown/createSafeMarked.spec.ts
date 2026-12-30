@@ -124,6 +124,7 @@ describe('createSafeMarked', () => {
       '<https://evil.example/login>',
       '[ok](mailto:support@trakt.tv)',
       '[ok](//evil.example)',
+      '[ok](https://user@trakt.tv/login)',
     ];
 
     for (const payload of payloads) {
@@ -137,6 +138,14 @@ describe('createSafeMarked', () => {
         toDom(renderComment('[verify](https://evil.example)')).textContent,
       ).toContain('verify');
     });
+  });
+
+  it('should keep a link with a backslash on trakt', () => {
+    const anchor = toDom(
+      renderComment('[ok](https://trakt.tv\\\\@example.com)'),
+    ).querySelector('a');
+
+    expect(anchor?.hostname).toBe('trakt.tv');
   });
 
   describe('attribute encoding', () => {

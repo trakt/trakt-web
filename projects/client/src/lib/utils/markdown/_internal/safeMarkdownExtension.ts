@@ -1,6 +1,6 @@
 import { escapeHtml } from '$lib/utils/string/escapeHtml.ts';
 import { hasSafeUrlProtocol } from '$lib/utils/url/hasSafeUrlProtocol.ts';
-import { isTraktUrl } from '$lib/utils/url/isTraktUrl.ts';
+import { toTraktHref } from '$lib/utils/url/toTraktHref.ts';
 import type { MarkedExtension, RendererThis, Tokens } from 'marked';
 
 const DOUBLE_ENCODED_PERCENT = /%25/gu;
@@ -26,11 +26,13 @@ export function safeMarkdownExtension(): MarkedExtension {
       },
       link(this: RendererThis, token: Tokens.Link) {
         const content = this.parser.parseInline(token.tokens);
-        const href = isTraktUrl(token.href) ? toAttributeUrl(token.href) : null;
+        const href = hasSafeUrlProtocol(token.href)
+          ? toTraktHref(token.href)
+          : null;
 
         if (!href) return content;
 
-        return `<a href="${href}"${toTitleAttribute(
+        return `<a href="${escapeHtml(href)}"${toTitleAttribute(
           token.title,
         )}>${content}</a>`;
       },
