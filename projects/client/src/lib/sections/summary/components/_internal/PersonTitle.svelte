@@ -44,6 +44,7 @@
   .trakt-person-title {
     display: flex;
     flex-direction: column;
+    gap: var(--gap-xs);
 
     .person-title-row {
       display: flex;
