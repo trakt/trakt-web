@@ -13,8 +13,13 @@ const REPUTABLE_HOSTS = [
 const isHostOrSubdomain = (hostname: string, host: string): boolean =>
   hostname === host || hostname.endsWith(`.${host}`);
 
+const SEPARATORS = /[\s<>]/;
+
 export function isReputableLink(value: string): boolean {
-  const url = toUrl(value.trim());
+  const link = value.trim();
+  if (SEPARATORS.test(link)) return false;
+
+  const url = toUrl(link);
   if (!url) return false;
   if (url.protocol !== 'https:' && url.protocol !== 'http:') return false;
 

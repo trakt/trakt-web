@@ -37,5 +37,12 @@
       "binding": "R2_IMPORT_REPORTS",
       "bucket_name": "import-reports"
     }
+  ],
+  "ratelimits": [
+    {
+      "name": "REPORT_RATE_LIMIT",
+      "namespace_id": "20261230",
+      "simple": { "limit": 5, "period": 60 }
+    }
   ]
 }

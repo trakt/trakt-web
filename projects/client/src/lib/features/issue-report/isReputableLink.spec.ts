@@ -24,6 +24,7 @@ describe('util: isReputableLink', () => {
     'https://imdb.com.evil.example/title',
     'javascript:alert(1)', // skipcq: JS-0087
     'ftp://imdb.com/title',
+    'https://imdb.com/title/tt0087182\n@harry',
   ])('should reject %s', (link) => {
     expect(isReputableLink(link)).toBe(false);
   });
