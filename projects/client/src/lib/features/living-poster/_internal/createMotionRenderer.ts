@@ -5,6 +5,7 @@ import type { Rgb } from '../models/Rgb.ts';
 import { MOTION_FRAGMENT_SHADER } from './MOTION_FRAGMENT_SHADER.ts';
 import { MOTION_MODE } from './MOTION_MODE.ts';
 import { MOTION_VERTEX_SHADER } from './MOTION_VERTEX_SHADER.ts';
+import { createNeonHalo } from './createNeonHalo.ts';
 import { toCoverFit } from './toCoverFit.ts';
 
 type CreateMotionRendererParams = {
@@ -42,7 +43,7 @@ function link(gl: WebGLRenderingContext) {
 
 type UploadParams = {
   gl: WebGLRenderingContext;
-  image: HTMLImageElement;
+  image: HTMLImageElement | ImageData;
   isData: boolean;
 };
 
@@ -91,6 +92,9 @@ export function createMotionRenderer({
 
     const color = layer ? upload({ gl, image: layer, isData: false }) : null;
     const data = map ? upload({ gl, image: map, isData: true }) : null;
+    const glow =
+      kind === 'neon' && layer && map ? createNeonHalo({ layer, map }) : null;
+    const halo = glow ? upload({ gl, image: glow, isData: true }) : null;
     const uniform = (name: string) => gl.getUniformLocation(program, name);
     const fitUniform = uniform('fit');
     const timeUniform = uniform('t');
@@ -98,6 +102,7 @@ export function createMotionRenderer({
 
     gl.uniform1i(uniform('tex'), 0);
     gl.uniform1i(uniform('map'), 1);
+    gl.uniform1i(uniform('halo'), 2);
     gl.uniform1f(uniform('mode'), MOTION_MODE[kind]);
     gl.uniform3f(uniform('tint'), ...tint);
     gl.uniform2f(
@@ -109,6 +114,8 @@ export function createMotionRenderer({
     gl.bindTexture(gl.TEXTURE_2D, color ?? data);
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D, data ?? color);
+    gl.activeTexture(gl.TEXTURE2);
+    gl.bindTexture(gl.TEXTURE_2D, halo);
     gl.clearColor(0, 0, 0, 0);
 
     const resize = ({ width, height }: { width: number; height: number }) => {
