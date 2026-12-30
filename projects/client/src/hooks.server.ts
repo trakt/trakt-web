@@ -11,6 +11,7 @@ import { handle as handleLocale } from '$lib/features/i18n/handle.ts';
 import { handle as handleImage } from '$lib/features/image/handle.ts';
 import { handle as handleLegacyRedirect } from '$lib/features/legacy-redirects/handle.ts';
 import { handle as handleMobileOperatingSystem } from '$lib/features/mobile-os/handle.ts';
+import { handle as handlePageHeaders } from '$lib/features/page-headers/handle.ts';
 import { handle as handleSearchConfig } from '$lib/features/search/handle.ts';
 import { handle as handleSentryTunnel } from '$lib/features/sentry/handle.ts';
 import { scrubSensitiveParams } from '$lib/features/sentry/scrubSensitiveParams.ts';
@@ -107,6 +108,7 @@ export const handle: Handle = sequence(
   }),
   handleSentryTunnel,
   sentryHandle(),
+  handlePageHeaders,
   // Retire legacy trakt.tv paths with a 301 before any routing/auth/i18n work.
   handleLegacyRedirect,
   // Must run before any feature that touches `event.locals` or session
