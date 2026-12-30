@@ -9,6 +9,7 @@ import { WorkerMessage } from '$worker/WorkerMessage.ts';
 import { workerRequest } from '$worker/workerRequest.ts';
 import { loginErrorStore } from '../_internal/loginErrorStore.ts';
 import { writeAuthMarker } from '../authMarker.ts';
+import { clearAccountData } from '../clearAccountData.ts';
 import { mapToLoginError } from '../mapToLoginError.ts';
 import { LoginErrorType } from '../models/LoginErrorType.ts';
 import type { LoginSource } from '../models/LoginSource.ts';
@@ -67,6 +68,7 @@ export function useAuth() {
 
     await invalidate(InvalidateAction.Auth);
     await workerRequest(WorkerMessage.CacheBust);
+    await clearAccountData();
 
     // End the session at the provider (RP-initiated logout) so it's a real
     // logout, not just a local token revoke. signoutRedirect clears the local

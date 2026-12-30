@@ -1,6 +1,7 @@
 import { LoginErrorType } from '$lib/features/auth/models/LoginErrorType.ts';
 import { loginErrorStore } from '$lib/features/auth/_internal/loginErrorStore.ts';
 import { renderStore, setAuthorization } from '$test/beds/store/renderStore.ts';
+import { CacheKey } from '$worker/CacheKey.ts';
 import type { UserManager } from 'oidc-client-ts';
 import { firstValueFrom } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -163,6 +164,22 @@ describe('store: useAuth', () => {
 
       expect(manager.revokeTokens).toHaveBeenCalledOnce();
       expect(manager.signoutRedirect).toHaveBeenCalledOnce();
+    });
+
+    it('should delete cached pages before leaving for the provider', async () => {
+      const deleteCache = vi.fn().mockResolvedValue(true);
+      vi.stubGlobal('caches', {
+        keys: () => Promise.resolve([CacheKey.navigation]),
+        delete: deleteCache,
+      });
+      const { logout } = await renderStore(() => useAuth());
+      const manager = createManager({});
+
+      await logout();
+      vi.unstubAllGlobals();
+
+      expect(deleteCache).toHaveBeenCalledWith(CacheKey.navigation);
+      expect(manager.signoutRedirect).toHaveBeenCalledAfter(deleteCache);
     });
 
     it('should mark the user as unauthorized', async () => {
