@@ -1,5 +1,6 @@
 <script lang="ts">
   import { useUser } from "$lib/features/auth/stores/useUser";
+  import TonightDeal from "$lib/features/delight/TonightDeal.svelte";
   import { useDiscover } from "$lib/features/filters/useDiscover";
   import { useFilter } from "$lib/features/filters/useFilter";
   import * as m from "$lib/features/i18n/messages.ts";
@@ -58,7 +59,11 @@
     {/snippet}
 
     {#snippet empty()}
-      <CtaItem {cta} variant="placeholder" />
+      <TonightDeal type={$mode}>
+        {#snippet fallback()}
+          <CtaItem {cta} variant="placeholder" />
+        {/snippet}
+      </TonightDeal>
     {/snippet}
   </DrillableMediaList>
 </DropNotePromptProvider>
