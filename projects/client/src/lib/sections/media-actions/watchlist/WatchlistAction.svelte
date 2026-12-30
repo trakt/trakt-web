@@ -1,6 +1,9 @@
 <script lang="ts">
   import { isToastEnabledForStyle } from "../_internal/isToastEnabledForStyle";
   import WatchlistButton from "$lib/components/buttons/watchlist/WatchlistButton.svelte";
+  import BookmarkIcon from "$lib/components/icons/BookmarkIcon.svelte";
+  import { delightStage } from "$lib/features/delight/delightStage.ts";
+  import RibbonDrop from "$lib/features/delight/RibbonDrop.svelte";
   import { ConfirmationType } from "$lib/features/confirmation/models/ConfirmationType";
   import { useConfirm } from "$lib/features/confirmation/useConfirm";
   import { useWatchlist } from "./useWatchlist";
@@ -28,6 +31,20 @@
     }),
   );
 
+  let ribbon = $state<"idle" | "waiting" | "dropping">("idle");
+
+  const add = async () => {
+    if ($delightStage) ribbon = "waiting";
+
+    try {
+      await addToWatchlist(() => {
+        if ($delightStage) ribbon = "dropping";
+      });
+    } finally {
+      if (ribbon === "waiting") ribbon = "idle";
+    }
+  };
+
   const { confirm } = useConfirm();
   const confirmRemove = $derived(
     confirm({
@@ -38,6 +55,15 @@
   );
 </script>
 
+{#snippet celebration()}
+  {@const iconSize = style === "action" ? "small" : "normal"}
+  {#if ribbon === "dropping"}
+    <RibbonDrop size={iconSize} onsettled={() => (ribbon = "idle")} />
+  {:else}
+    <BookmarkIcon state="missing" size={iconSize} />
+  {/if}
+{/snippet}
+
 <WatchlistButton
   {i18n}
   type={style}
@@ -47,8 +73,9 @@
   isWatchlistUpdating={$isWatchlistUpdating}
   isQueued={$isQueued}
   onAdd={() => {
-    addToWatchlist();
+    add();
     onAdd?.();
   }}
+  celebration={ribbon === "idle" ? undefined : celebration}
   onRemove={confirmRemove}
 />

@@ -4,6 +4,7 @@
   import ListIcon from "$lib/components/icons/mobile/ListIcon.svelte";
   import SearchIcon from "$lib/components/icons/SearchIcon.svelte";
   import Link from "$lib/components/link/Link.svelte";
+  import ListsArrival from "$lib/features/delight/ListsArrival.svelte";
   import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag";
   import * as m from "$lib/features/i18n/messages";
   import SocialNavIcon from "$lib/features/social-hub/SocialNavIcon.svelte";
@@ -22,7 +23,7 @@
 {#snippet iconSearch()}<SearchIcon />{/snippet}
 {#snippet iconHome()}<HomeIcon />{/snippet}
 {#snippet iconDiscover()}<DiscoverIcon />{/snippet}
-{#snippet iconList()}<ListIcon />{/snippet}
+{#snippet iconList()}<ListsArrival><ListIcon /></ListsArrival>{/snippet}
 {#snippet iconSocial()}<SocialNavIcon />{/snippet}
 {#snippet searchHint()}<SearchShortcutHint />{/snippet}
 
@@ -86,7 +87,10 @@
         UrlBuilder.lists.watchlist("me"),
         m.page_title_watchlist(),
       )}
-      {@render navSubLink(UrlBuilder.lists.smart.all(), m.list_title_smart_lists())}
+      {@render navSubLink(
+        UrlBuilder.lists.smart.all(),
+        m.list_title_smart_lists(),
+      )}
       {@render navSubLink(
         UrlBuilder.lists.all("me", "personal"),
         m.list_title_personal_lists(),

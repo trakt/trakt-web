@@ -22,6 +22,7 @@
     onAdd,
     onRemove,
     size,
+    celebration,
     ...props
   }: WatchlistButtonProps = $props();
 
@@ -69,7 +70,11 @@
       {i18n.text({ isWatchlisted, title })}
       {#if isQueued}<QueuedTag />{/if}
       {#snippet icon()}
-        <BookmarkIcon {state} size="normal" />
+        {#if celebration}
+          {@render celebration()}
+        {:else}
+          <BookmarkIcon {state} size="normal" />
+        {/if}
       {/snippet}
     </Button>
   </div>
@@ -78,7 +83,11 @@
 {#if type === "action"}
   <QueuedIndicator {isQueued}>
     <ActionButton style="ghost" {...actionProps} {...props} {size}>
-      <BookmarkIcon {state} />
+      {#if celebration}
+        {@render celebration()}
+      {:else}
+        <BookmarkIcon {state} />
+      {/if}
     </ActionButton>
   </QueuedIndicator>
 {/if}
