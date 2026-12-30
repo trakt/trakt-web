@@ -6,6 +6,7 @@ import { type User, UserManager } from 'oidc-client-ts';
 import { BehaviorSubject, of } from 'rxjs';
 import { onMount } from 'svelte';
 import { writeAuthMarker } from '../authMarker.ts';
+import { clearAccountData } from '../clearAccountData.ts';
 import { createDiscoveryCache } from '../createDiscoveryCache.ts';
 import { createSilentRenewGuard } from '../createSilentRenewGuard.ts';
 import { deriveStandardAuthority } from '../deriveStandardAuthority.ts';
@@ -127,6 +128,7 @@ export function initializeUserManager({
 
       postToken(token);
       setAuthState({ token, isExpired });
+      if (!user) void clearAccountData();
     };
 
     const dispatchRateLimitError = () => {

@@ -11,16 +11,16 @@ import {
 import { clear, del, entries, get, set } from 'idb-keyval';
 import { createIdbStore } from '$lib/utils/storage/createIdbStore.ts';
 import * as Sentry from '@sentry/sveltekit';
+import { readAccountId } from '$lib/features/auth/readAccountId.ts';
+import { PERSISTED_QUERY_STORE } from './PERSISTED_QUERY_STORE.ts';
 import { toPersistedQueryName } from './toPersistedQueryName.ts';
 import { hasIndexedDb } from '$lib/utils/storage/hasIndexedDb.ts';
 
-const DB_NAME = 'trakt-query';
-const STORE_NAME = 'query-cache';
 const MAX_AGE_MS = time.days(1);
 
 // Bump on any change to the persisted format. Stale entries are evicted on
 // read via the persister's buster check.
-const BUSTER = 'v3';
+const BUSTER = 'v4';
 
 function trackStorage(action: 'restore' | 'persist', key: string) {
   Sentry.addBreadcrumb({
@@ -51,10 +51,16 @@ async function orUndefined<T>(
 // Maps, Sets, and other built-ins survive rehydration. The default JSON
 // serializer would coerce them to plain strings/objects and break consumers
 // that depend on their prototypes.
-type StoredQuery = PersistedQuery & { clonedAt: Date };
+type StoredQuery = PersistedQuery & {
+  clonedAt: Date;
+  accountId: string | null;
+};
 
 function createIdbStorage(): AsyncStorage<StoredQuery> {
-  const store = createIdbStore(DB_NAME, STORE_NAME);
+  const store = createIdbStore(
+    PERSISTED_QUERY_STORE.dbName,
+    PERSISTED_QUERY_STORE.storeName,
+  );
 
   return {
     getItem: monitor((key: string) => {
@@ -96,10 +102,14 @@ function isStoredQuery(value: unknown): value is StoredQuery {
 const serialize = (value: PersistedQuery): StoredQuery => ({
   ...value,
   clonedAt: new Date(),
+  accountId: readAccountId(),
 });
 const deserialize = (value: StoredQuery): PersistedQuery => {
   if (!isStoredQuery(value)) {
     throw new TypeError('Invalid persisted query shape');
+  }
+  if (value.accountId !== readAccountId()) {
+    throw new TypeError('Persisted query of another account');
   }
   return value;
 };
