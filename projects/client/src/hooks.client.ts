@@ -21,6 +21,7 @@ import { toRejectionBreadcrumb } from '$lib/features/errors/toRejectionBreadcrum
 import { trackPageLifecycle } from '$lib/features/errors/trackPageLifecycle.ts';
 import { captureWebviewSession } from '$lib/features/webview/captureWebviewSession.ts';
 import { SentryEndpoint } from '$lib/features/sentry/SentryEndpoint.ts';
+import { scrubSensitiveParams } from '$lib/features/sentry/scrubSensitiveParams.ts';
 import { SENTRY_DSN } from '$lib/utils/constants.ts';
 import { safeSessionStorage } from '$lib/utils/storage/safeStorage.ts';
 import { delay } from '$lib/utils/timing/delay.ts';
@@ -179,8 +180,10 @@ Sentry.init({
       };
     }
 
-    return groupPlayerError(event);
+    return scrubSensitiveParams(groupPlayerError(event));
   },
+  beforeSendTransaction: scrubSensitiveParams,
+  beforeSendLog: scrubSensitiveParams,
 });
 
 if (typeof window !== 'undefined') {
