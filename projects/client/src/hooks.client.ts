@@ -7,6 +7,7 @@ import '$lib/polyfills/randomUUID.ts';
 import '$lib/polyfills/toReversed.ts';
 import '$lib/polyfills/toSorted.ts';
 import '$lib/polyfills/urlCanParse.ts';
+import { canReloadForStaleDeploy } from '$lib/features/errors/canReloadForStaleDeploy.ts';
 import { groupPlayerError } from '$lib/features/errors/groupPlayerError.ts';
 import { isBlockedEmbedEvent } from '$lib/features/errors/isBlockedEmbedEvent.ts';
 import { isChunkParseError } from '$lib/features/errors/isChunkParseError.ts';
@@ -296,11 +297,14 @@ async function unregisterServiceWorkers(): Promise<void> {
 
 const RECOVERY_CLEANUP_TIMEOUT_MS = time.seconds(3);
 
-function triggerReloadOnce(action: RecoveryAction): void {
+function triggerReload(action: RecoveryAction): void {
   if (!navigator.onLine) return;
-  if (safeSessionStorage.getItem(DYNAMIC_IMPORT_RELOAD_KEY)) return;
 
-  safeSessionStorage.setItem(DYNAMIC_IMPORT_RELOAD_KEY, '1');
+  const now = Date.now();
+  const lastReloadAt = safeSessionStorage.getItem(DYNAMIC_IMPORT_RELOAD_KEY);
+  if (!canReloadForStaleDeploy({ lastReloadAt, now })) return;
+
+  safeSessionStorage.setItem(DYNAMIC_IMPORT_RELOAD_KEY, String(now));
 
   // `_cb` asks the worker to drop the navigation cache. The purge path
   // unregisters it first, so that reload is uncontrolled: nothing would honour
@@ -316,31 +320,32 @@ function triggerReloadOnce(action: RecoveryAction): void {
   ]).then(() => window.location.reload());
 }
 
-function reloadOnceForStaleDeploy(error: unknown): void {
+function reloadForStaleDeploy(error: unknown): void {
   if (!isStaleChunkError(error)) return;
-  triggerReloadOnce('purge-and-reload');
+  triggerReload('purge-and-reload');
 }
 
-function reloadOnceFromClientEvent(
+function reloadFromClientEvent(
   event: ErrorEvent | PromiseRejectionEvent,
 ): void {
   const action = getRecoveryForClientEvent(event);
   if (action === undefined) return;
-  triggerReloadOnce(action);
+  triggerReload(action);
 }
 
 if (typeof window !== 'undefined') {
   // Resource load errors do not bubble.
-  window.addEventListener('error', reloadOnceFromClientEvent, {
+  window.addEventListener('error', reloadFromClientEvent, {
     capture: true,
   });
-  window.addEventListener('unhandledrejection', reloadOnceFromClientEvent);
+  window.addEventListener('unhandledrejection', reloadFromClientEvent);
 }
 
 // If you have a custom error handler, pass it to `handleErrorWithSentry`
 const sentryHandleError = handleErrorWithSentry(
   ({ error }: { error: unknown }) => {
-    reloadOnceForStaleDeploy(error);
+    console.error(error);
+    reloadForStaleDeploy(error);
   },
 );
 
