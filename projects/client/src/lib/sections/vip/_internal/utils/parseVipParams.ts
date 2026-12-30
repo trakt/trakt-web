@@ -13,6 +13,7 @@ import {
   type CheckoutState,
   CheckoutStateSchema,
 } from '../models/CheckoutState.ts';
+import { toConnectReturnUrl } from './toConnectReturnUrl.ts';
 import { toYirEmailReturnPath } from './toYirEmailReturnPath.ts';
 
 const FLOW_BY_PATH: Readonly<Record<string, VipFlow>> = {
@@ -54,6 +55,8 @@ export function parseVipParams(
     flow: toFlow(url),
     checkout: toCheckoutState(searchParams.get('checkout')),
     from:
-      toVipReturnPath(searchParams.get('from')) ?? toYirEmailReturnPath(url),
+      toVipReturnPath(searchParams.get('from')) ??
+      toYirEmailReturnPath(url) ??
+      toConnectReturnUrl(searchParams.get('from')),
   };
 }

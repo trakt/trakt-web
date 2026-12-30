@@ -6,6 +6,8 @@
   import { onMount } from "svelte";
   import type { CheckoutState } from "./_internal/models/CheckoutState";
   import { parseVipParams } from "./_internal/utils/parseVipParams";
+  import { returnFromCheckout } from "./_internal/utils/returnFromCheckout";
+  import { toConnectReturnUrl } from "./_internal/utils/toConnectReturnUrl";
   import { toVipFailureCode } from "./_internal/utils/toVipFailureCode";
   import { useVip } from "./_internal/useVip";
 
@@ -49,8 +51,10 @@
     confirmCheckout(sessionId).then(
       () => {
         if (tracking) trackConfirmed(tracking);
-        if (tracking && source === "yir-email" && from) {
-          goto(from, { replaceState: true });
+        const isReturning =
+          source === "yir-email" || toConnectReturnUrl(from) !== null;
+        if (tracking && from && isReturning) {
+          returnFromCheckout(from);
           return;
         }
         cleanUrl(tracking ? "confirmed" : "card-updated");

@@ -5,7 +5,10 @@ import { setAuthorization } from '$test/beds/store/renderStore.ts';
 import { delay } from '$lib/utils/timing/delay.ts';
 import { http, HttpResponse } from 'msw';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { returnFromCheckout } from './_internal/utils/returnFromCheckout.ts';
 import StripeReturnHandler from './StripeReturnHandler.svelte';
+
+vi.mock('./_internal/utils/returnFromCheckout.ts', { spy: true });
 
 const CONFIRM_URL = 'http://localhost/vip/stripe/confirm';
 
@@ -81,6 +84,30 @@ describe('StripeReturnHandler', () => {
     await vi.waitFor(() => expect(goto).toHaveBeenCalled());
     expect(vi.mocked(goto).mock.lastCall?.at(0)).toBe('/users/me/year/2026');
   });
+
+  it.each(['app-limit', 'promotion-new-year'])(
+    'should send a %s checkout back to the app connection once confirmed',
+    async (source) => {
+      vi.mocked(returnFromCheckout).mockImplementationOnce(() => undefined);
+      window.history.replaceState(
+        null,
+        '',
+        `/vip?session_id=cs_test&plan=yearly&source=${source}&from=https%3A%2F%2Fauth.trakt.tv%2Fconnect%2Fcontinue`,
+      );
+      server.use(
+        http.post(CONFIRM_URL, () => HttpResponse.json({}, { status: 200 })),
+      );
+
+      renderComponent(StripeReturnHandler, { props: {} });
+
+      await vi.waitFor(() =>
+        expect(returnFromCheckout).toHaveBeenCalledWith(
+          'https://auth.trakt.tv/connect/continue',
+        ),
+      );
+      expect(goto).not.toHaveBeenCalled();
+    },
+  );
 
   it('should keep other checkouts on the vip page once confirmed', async () => {
     window.history.replaceState(
