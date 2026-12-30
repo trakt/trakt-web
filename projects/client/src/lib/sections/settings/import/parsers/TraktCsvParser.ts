@@ -280,6 +280,12 @@ function findShowIdKeys(rows: ReadonlyArray<TraktCsvRow>): ShowIdKeys {
   );
 }
 
+// Without this, a Letterboxd watchlist has no date or action to go by and would
+// be imported as watched, and 0.5-5 ratings would be read as 1-10.
+function isLetterboxdExport(rows: ReadonlyArray<TraktCsvRow>): boolean {
+  return 'letterboxd uri' in (rows.at(0) ?? {});
+}
+
 function parseTraktCsvRow(
   row: TraktCsvRow,
   showIdKeys: ShowIdKeys,
@@ -316,6 +322,8 @@ export const TraktCsvParser: FileParser = {
     if (!file) return [];
     const rows = (await parseCsvFile(file)) as Record<string, unknown>[];
     const normalizedRows = rows.map(normalizeRowKeys);
+    if (isLetterboxdExport(normalizedRows)) return [];
+
     const showIdKeys = findShowIdKeys(normalizedRows);
     return normalizedRows
       .flatMap((row) => parseTraktCsvRow(row, showIdKeys))

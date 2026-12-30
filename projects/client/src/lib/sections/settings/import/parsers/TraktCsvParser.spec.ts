@@ -35,6 +35,19 @@ describe('TraktCsvParser', () => {
       expect(result).toHaveLength(0);
     });
 
+    it('should leave a letterboxd watchlist to the letterboxd import', async () => {
+      mockParseCsvFile.mockResolvedValue([
+        {
+          Date: '2026-11-02',
+          Name: 'Dune',
+          Year: '2021',
+          'Letterboxd URI': 'https://boxd.it/a1',
+        },
+      ]);
+
+      expect(await TraktCsvParser.parse([dummyFile])).toEqual([]);
+    });
+
     it('returns empty array when no files provided', async () => {
       const result = await TraktCsvParser.parse([]);
       expect(result).toHaveLength(0);

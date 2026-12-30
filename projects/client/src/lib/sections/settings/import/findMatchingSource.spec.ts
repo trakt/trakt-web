@@ -64,6 +64,25 @@ describe('findMatchingSource', () => {
     ).toBe('letterboxd');
   });
 
+  it.each(['tvtime', 'trakt-csv'] as const)(
+    'should send a loose letterboxd watchlist dropped on %s to letterboxd',
+    async (failedSource) => {
+      const files = [toFile(LETTERBOXD_WATCHED, 'watchlist.csv')];
+
+      expect(await findMatchingSource({ files, failedSource })).toBe(
+        'letterboxd',
+      );
+    },
+  );
+
+  it('should not offer the csv import for an unknown letterboxd file', async () => {
+    const files = [toFile(LETTERBOXD_WATCHED, 'films.csv')];
+
+    expect(
+      await findMatchingSource({ files, failedSource: 'letterboxd' }),
+    ).toBeNull();
+  });
+
   it('should recognise an imdb export', async () => {
     const files = [toFile(IMDB_RATINGS, 'ratings.csv')];
 
