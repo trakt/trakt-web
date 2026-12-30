@@ -6,6 +6,7 @@
   import ListIcon from "$lib/components/icons/mobile/ListIcon.svelte";
   import SearchIcon from "$lib/components/icons/SearchIcon.svelte";
   import Link from "$lib/components/link/Link.svelte";
+  import ListsArrival from "$lib/features/delight/ListsArrival.svelte";
   import { devtoolsStore } from "$lib/features/devtools/devtoolsStore.ts";
   import { DEVTOOLS_TITLE } from "$lib/features/devtools/devtoolsTitle.ts";
   import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag.ts";
@@ -54,7 +55,9 @@
   });
 
   const hasContextualActions = $derived(
-    !!$navbarState.contextualActions || !!$navbarState.toastActions,
+    !!$navbarState.delightActions ||
+      !!$navbarState.contextualActions ||
+      !!$navbarState.toastActions,
   );
 </script>
 
@@ -65,13 +68,15 @@
     class:is-browser-transition={isBrowserTransition}
     style="--contextual-height: {$observedDimension}px;"
   >
-    {#if $navbarState.toastActions || $navbarState.contextualActions}
+    {#if hasContextualActions}
       <div
         class="trakt-mobile-navbar-actions"
         use:observeDimension
         in:fade={{ duration: 150, delay: 150 }}
       >
-        {#if $navbarState.contextualActions}
+        {#if $navbarState.delightActions}
+          {@render $navbarState.delightActions()}
+        {:else if $navbarState.contextualActions}
           {@render $navbarState.contextualActions()}
         {:else}
           {@render $navbarState.toastActions?.()}
@@ -93,7 +98,9 @@
           href={UrlBuilder.lists.user("me")}
           label={m.button_label_browse_lists()}
         >
-          <ListIcon />
+          <ListsArrival>
+            <ListIcon />
+          </ListsArrival>
         </Link>
 
         <Link href={UrlBuilder.search()} label={m.button_label_search()}>

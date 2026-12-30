@@ -75,9 +75,11 @@
   class:is-hidden={$navbarState.mode === "minimal"}
 ></div>
 
-{#if $navbarState.toastActions || $navbarState.contextualActions}
+{#if $navbarState.delightActions || $navbarState.toastActions || $navbarState.contextualActions}
   <Toast>
-    {#if $navbarState.contextualActions}
+    {#if $navbarState.delightActions}
+      {@render $navbarState.delightActions()}
+    {:else if $navbarState.contextualActions}
       {@render $navbarState.contextualActions()}
     {:else}
       {@render $navbarState.toastActions?.()}

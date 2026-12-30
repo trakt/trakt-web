@@ -32,12 +32,14 @@ type NavbarState = {
 
 type GlobalNavbarState = {
   toastActions: Snippet | Nil;
+  delightActions: Snippet | Nil;
   mode: NavbarMode;
   entry: NavbarEntry | null;
 };
 
 const globalNavbarStateStore = new BehaviorSubject<GlobalNavbarState>({
   toastActions: null,
+  delightActions: null,
   mode: 'hidden',
   entry: null,
 });
