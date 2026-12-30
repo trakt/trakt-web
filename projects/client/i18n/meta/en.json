@@ -19499,7 +19499,7 @@
       "description": "Why a title is suggested when nothing else applies, for a group."
     },
     "list_title_cast_crew": {
-      "default": "Cast & crew",
+      "default": "Cast & Crew",
       "description": "Title of the row and page that show the actors, directors, writers and creators the user follows. This should be as short as possible."
     },
     "text_follow_people_card_title": {
@@ -19511,7 +19511,7 @@
       "description": "Title of the row that suggests actors, directors, writers and creators to follow, based on what the user watched."
     },
     "list_title_cast_crew_popular": {
-      "default": "Popular cast & crew",
+      "default": "Popular Cast & Crew",
       "description": "Title of the row with popular actors, directors, writers and creators, shown when the user watched too little for personal suggestions."
     },
     "text_cast_crew_popular_hint": {
