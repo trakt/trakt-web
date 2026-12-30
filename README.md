@@ -29,7 +29,6 @@ properly:
 ### Development
 
 - **`TRAKT_CLIENT_ID`:** The client ID for the Trakt API.
-- **`TRAKT_CLIENT_SECRET`:** The client secret for the Trakt API.
 
 ### External Contribution - Get Involved!
 
@@ -49,7 +48,7 @@ Want to contribute to Trakt Web? Great! Here's how to get set up:
    - `http://localhost:5173/callback`
    - `http://localhost:4173`
    - `http://localhost:4173/callback`
-1. Use the Client ID and Client Secret in your development environment.
+1. Use the Client ID in your development environment.
 
 > **Note:** Port 5173 is for development mode, while port 4173 is for production
 > preview.
