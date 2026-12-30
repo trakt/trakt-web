@@ -135,7 +135,7 @@
   :global(:root:has(.trakt-onboarding-tracker.is-visible)) {
     --layout-bottom-dock-height: calc(var(--ni-72) + var(--gap-l));
 
-    @include for-mobile {
+    @include for-tablet-sm-and-below {
       --layout-bottom-dock-height: calc(var(--ni-64) + var(--gap-s));
     }
   }
@@ -172,9 +172,9 @@
       pointer-events: auto;
     }
 
-    @include for-mobile {
-      bottom: calc(var(--mobile-navbar-height, var(--ni-56)) + var(--gap-xs));
-      padding-inline: var(--gap-xs);
+    @include for-tablet-sm-and-below {
+      bottom: calc(var(--mobile-navbar-height) + var(--gap-s));
+      padding-inline: var(--layout-distance-side);
     }
   }
 
@@ -211,13 +211,17 @@
       }
     }
 
-    @include for-mobile {
+    @include for-tablet-sm-and-below {
+      @include mobile-navbar-surface;
+
       --tracker-bar-height: var(--ni-64);
       --tracker-glyph-size: var(--ni-40);
       --tracker-bar-padding-start: var(--ni-10);
-      --tracker-bar-radius: var(--ni-20);
+      --tracker-bar-radius: var(--border-radius-xxl);
 
       gap: var(--ni-12);
+      width: min(var(--ni-480), 100%);
+      box-sizing: border-box;
       padding: 0 var(--ni-4) 0 var(--ni-10);
     }
   }
