@@ -9,6 +9,7 @@ const InvalidateActionSchema = z.custom<InvalidateActionOptions>(
 
 export const OfflineActionSchema = z.object({
   id: z.string(),
+  accountId: z.string().nullish(),
   endpoint: OfflineActionEndpointSchema,
   keys: z.array(z.string()),
   body: z.unknown(),

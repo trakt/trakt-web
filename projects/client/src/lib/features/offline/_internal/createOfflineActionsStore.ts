@@ -1,4 +1,4 @@
-import { BehaviorSubject, type Observable, Subject } from 'rxjs';
+import { BehaviorSubject, map, type Observable, Subject } from 'rxjs';
 import type { OfflineAction } from '../models/OfflineAction.ts';
 import type { OfflineActionsStorage } from './OfflineActionsStorage.ts';
 
@@ -19,6 +19,7 @@ function toDomain(endpoint: OfflineAction['endpoint']) {
 // (e.g. mark watched then unmark while offline leaves only the unmark).
 function isSuperseded(queued: OfflineAction, incoming: OfflineAction): boolean {
   return (
+    queued.accountId === incoming.accountId &&
     toDomain(queued.endpoint) === toDomain(incoming.endpoint) &&
     queued.keys.length === incoming.keys.length &&
     queued.keys.every((key) => incoming.keys.includes(key))
@@ -27,7 +28,10 @@ function isSuperseded(queued: OfflineAction, incoming: OfflineAction): boolean {
 
 export function createOfflineActionsStore(
   storage: OfflineActionsStorage,
+  readAccountId: () => string | null = () => null,
 ): OfflineActionsStore {
+  const isOwned = ({ accountId }: OfflineAction) =>
+    accountId == null || accountId === readAccountId();
   const actions = new BehaviorSubject<OfflineAction[]>([]);
   const enqueued = new Subject<OfflineAction>();
 
@@ -55,9 +59,9 @@ export function createOfflineActionsStore(
   };
 
   return {
-    actions$: actions.asObservable(),
+    actions$: actions.pipe(map((queued) => queued.filter(isOwned))),
     enqueued$: enqueued.asObservable(),
-    current: () => actions.getValue(),
+    current: () => actions.getValue().filter(isOwned),
     enqueue: (action) => {
       enqueued.next(action);
 
