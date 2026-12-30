@@ -165,7 +165,12 @@
     }
 
     @include for-tablet-sm-and-below {
-      margin-bottom: calc(var(--ni-8) + var(--layout-bottom-dock-height, 0px));
+      @include mobile-navbar-surface;
+
+      width: min(var(--ni-480), calc(100dvw - 2 * var(--layout-distance-side)));
+      margin-bottom: calc(var(--gap-s) + var(--layout-bottom-dock-height, 0px));
+      border: none;
+      border-radius: var(--border-radius-xxl);
     }
   }
 

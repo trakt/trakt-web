@@ -156,18 +156,6 @@
 <style lang="scss">
   @use "$style/scss/mixins/index.scss" as *;
 
-  @mixin glass {
-    pointer-events: auto;
-    background-color: var(--color-mobile-navbar-glass);
-    box-shadow: var(--shadow-mobile-navbar);
-    backdrop-filter: blur(var(--ni-20)) saturate(1.8);
-
-    @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-      background-color: var(--color-background-navbar-base);
-      backdrop-filter: none;
-    }
-  }
-
   .trakt-mobile-navbar-spacer,
   .trakt-mobile-navbar {
     contain: layout;
@@ -241,7 +229,9 @@
 
   .trakt-mobile-navbar-tabs,
   .trakt-mobile-navbar-search {
-    @include glass;
+    @include mobile-navbar-surface;
+
+    pointer-events: auto;
 
     display: flex;
     box-sizing: border-box;
@@ -298,7 +288,9 @@
   }
 
   .trakt-mobile-navbar-actions {
-    @include glass;
+    @include mobile-navbar-surface;
+
+    pointer-events: auto;
 
     flex-shrink: 0;
 

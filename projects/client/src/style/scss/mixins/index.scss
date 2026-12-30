@@ -33,6 +33,17 @@
   box-shadow: var(--shadow-menu);
 }
 
+@mixin mobile-navbar-surface {
+  background-color: var(--color-mobile-navbar-glass);
+  box-shadow: var(--shadow-mobile-navbar);
+  backdrop-filter: blur(var(--ni-20)) saturate(1.8);
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    background-color: var(--color-background-navbar-base);
+    backdrop-filter: none;
+  }
+}
+
 @mixin yir-surface {
   color: var(--shade-10);
   background:
