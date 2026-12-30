@@ -1,4 +1,5 @@
 import { isValidResponse } from '$lib/features/query/_internal/isValidResponse.ts';
+import { toPathValue } from '$lib/requests/_internal/toPathValue.ts';
 import { type ApiParams, rawApiFetch } from '$lib/requests/api.ts';
 
 type AddListCollaboratorParams = {
@@ -15,7 +16,7 @@ export async function addListCollaboratorRequest({
 }: AddListCollaboratorParams): Promise<AddListCollaboratorResult> {
   const response = await rawApiFetch({
     fetch,
-    path: `/lists/${listId}/collaborators/${userSlug}`,
+    path: `/lists/${listId}/collaborators/${toPathValue(userSlug)}`,
     init: {
       method: 'POST',
     },

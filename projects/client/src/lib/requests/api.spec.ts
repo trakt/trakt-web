@@ -43,4 +43,19 @@ describe('rawApiFetch', () => {
 
     expect(requestHeaders(fetch).has('Authorization')).to.equal(false);
   });
+
+  it.each(['/users/../x', '/users/.\t./x', '/users/.\n./x', '/users/.. '])(
+    'should reject path %j',
+    async (path) => {
+      const fetch = spyFetch();
+
+      await expect(
+        rawApiFetch({
+          fetch: fetch as unknown as typeof globalThis.fetch,
+          path,
+        }),
+      ).rejects.toThrow('Invalid path');
+      expect(fetch).not.toHaveBeenCalled();
+    },
+  );
 });

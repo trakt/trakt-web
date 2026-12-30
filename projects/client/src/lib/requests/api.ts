@@ -1,4 +1,6 @@
 import { createAuthenticatedFetch } from '$lib/requests/_internal/createAuthenticatedFetch.ts';
+import { hasDotSegment } from '$lib/requests/_internal/hasDotSegment.ts';
+import { withPathValues } from '$lib/requests/_internal/withPathValues.ts';
 import { ClientEnvironment } from '$lib/requests/ClientEnvironment.ts';
 import { IS_DEV, IS_PREVIEW, IS_TEST } from '$lib/utils/env/index.ts';
 import { traktApi, type TraktApiOptions } from '@trakt/api';
@@ -37,31 +39,39 @@ export const api = ({
   cancellable = false,
   cancellationId,
 }: ApiParams = {}) =>
-  traktApi({
-    apiKey: TRAKT_CLIENT_ID,
-    environment,
-    fetch: createAuthenticatedFetch(fetch),
-    cancellable,
-    cancellationId,
-  });
+  withPathValues(
+    traktApi({
+      apiKey: TRAKT_CLIENT_ID,
+      environment,
+      fetch: createAuthenticatedFetch(fetch),
+      cancellable,
+      cancellationId,
+    }),
+  );
 
 export const unauthorizedApi = ({
   environment = ENV,
   fetch = globalThis.fetch,
 }: ApiParams = {}) =>
-  traktApi({
-    apiKey: TRAKT_CLIENT_ID,
-    environment,
-    fetch,
-  });
+  withPathValues(
+    traktApi({
+      apiKey: TRAKT_CLIENT_ID,
+      environment,
+      fetch,
+    }),
+  );
 
-export const rawApiFetch = ({
+export const rawApiFetch = async ({
   environment = ENV,
   fetch = globalThis.fetch,
   path,
   init,
   authenticated = true,
-}: RawApiFetchParams) => {
+}: RawApiFetchParams): Promise<Response> => {
+  if (hasDotSegment(path.split('?').at(0) ?? '')) {
+    throw new TypeError('Invalid path');
+  }
+
   const { headers: additionalHeaders, ...restInit } = init ?? {};
   // Unauthenticated requests use the bare fetch: no Bearer token, and none of
   // the 401 re-authentication side effects that would sign out a web session.
