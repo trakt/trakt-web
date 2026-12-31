@@ -13,6 +13,7 @@ import { isBlockedEmbedEvent } from '$lib/features/errors/isBlockedEmbedEvent.ts
 import { isChunkParseError } from '$lib/features/errors/isChunkParseError.ts';
 import { isInjectedScriptEvent } from '$lib/features/errors/isInjectedScriptEvent.ts';
 import { ignoreScriptedRejectionCalls } from '$lib/features/errors/ignoreScriptedRejectionCalls.ts';
+import { isRequestedPage } from '$lib/features/errors/isRequestedPage.ts';
 import { isScriptedRejectionEvent } from '$lib/features/errors/isScriptedRejectionEvent.ts';
 import { isUnloadAbortError } from '$lib/features/errors/isUnloadAbortError.ts';
 import { toHandledErrorContext } from '$lib/features/errors/toHandledErrorContext.ts';
@@ -24,6 +25,7 @@ import { SENTRY_DSN } from '$lib/utils/constants.ts';
 import { safeSessionStorage } from '$lib/utils/storage/safeStorage.ts';
 import { delay } from '$lib/utils/timing/delay.ts';
 import { time } from '$lib/utils/timing/time.ts';
+import { navigating } from '$app/state';
 import * as Sentry from '@sentry/sveltekit';
 import { handleErrorWithSentry } from '@sentry/sveltekit';
 import type { ErrorEvent as SentryErrorEvent } from '@sentry/sveltekit';
@@ -206,6 +208,7 @@ if (typeof document !== 'undefined') {
 }
 
 const DYNAMIC_IMPORT_RELOAD_KEY = 'dynamic-import-reload';
+const PAGE_RECOVERY_KEY = 'page-recovery';
 
 function matchesAny(patterns: ReadonlyArray<RegExp>, error: unknown): boolean {
   const message = error instanceof Error ? error.message : String(error);
@@ -297,32 +300,82 @@ async function unregisterServiceWorkers(): Promise<void> {
 
 const RECOVERY_CLEANUP_TIMEOUT_MS = time.seconds(3);
 
-function triggerReload(action: RecoveryAction): void {
-  if (!navigator.onLine) return;
+const recovery = { isActive: false };
 
+function openRequestedPage(): void {
+  const destination = navigating.to?.url.href ?? window.location.href;
+
+  if (destination === window.location.href) {
+    window.location.reload();
+    return;
+  }
+
+  window.location.assign(destination);
+}
+
+type RecoveryTrigger = 'page' | 'background';
+
+function claimReload(trigger: RecoveryTrigger): boolean {
   const now = Date.now();
-  const lastReloadAt = safeSessionStorage.getItem(DYNAMIC_IMPORT_RELOAD_KEY);
-  if (!canReloadForStaleDeploy({ lastReloadAt, now })) return;
+  const key =
+    trigger === 'page' ? PAGE_RECOVERY_KEY : DYNAMIC_IMPORT_RELOAD_KEY;
+  const lastReloadAt = safeSessionStorage.getItem(key);
+  const canReload =
+    trigger === 'page'
+      ? canReloadForStaleDeploy({ lastReloadAt, now })
+      : !lastReloadAt;
 
-  safeSessionStorage.setItem(DYNAMIC_IMPORT_RELOAD_KEY, String(now));
+  if (canReload) safeSessionStorage.setItem(key, String(now));
+
+  return canReload;
+}
+
+function triggerReload({
+  action,
+  trigger,
+}: {
+  action: RecoveryAction;
+  trigger: RecoveryTrigger;
+}): boolean {
+  if (recovery.isActive) return true;
+  if (!navigator.onLine) return false;
+  if (!claimReload(trigger)) return false;
+
+  recovery.isActive = true;
 
   // `_cb` asks the worker to drop the navigation cache. The purge path
   // unregisters it first, so that reload is uncontrolled: nothing would honour
   // the param, and nothing would strip it back out of the URL.
   if (action === 'reload') {
     window.location.replace(buildReloadUrl());
-    return;
+    return true;
   }
 
   Promise.race([
     Promise.allSettled([purgeCaches(), unregisterServiceWorkers()]),
     delay(RECOVERY_CLEANUP_TIMEOUT_MS),
-  ]).then(() => window.location.reload());
+  ]).then(openRequestedPage);
+
+  return true;
 }
 
-function reloadForStaleDeploy(error: unknown): void {
-  if (!isStaleChunkError(error)) return;
-  triggerReload('purge-and-reload');
+function recoverFromStaleDeploy({
+  error,
+  target,
+}: {
+  error: unknown;
+  target: URL;
+}): boolean {
+  if (!isStaleChunkError(error)) return false;
+
+  const isRequested = isRequestedPage({
+    target,
+    current: window.location.href,
+    navigatingTo: navigating.to?.url,
+  });
+  if (!isRequested) return false;
+
+  return triggerReload({ action: 'purge-and-reload', trigger: 'page' });
 }
 
 function reloadFromClientEvent(
@@ -330,7 +383,7 @@ function reloadFromClientEvent(
 ): void {
   const action = getRecoveryForClientEvent(event);
   if (action === undefined) return;
-  triggerReload(action);
+  triggerReload({ action, trigger: 'background' });
 }
 
 if (typeof window !== 'undefined') {
@@ -339,15 +392,19 @@ if (typeof window !== 'undefined') {
     capture: true,
   });
   window.addEventListener('unhandledrejection', reloadFromClientEvent);
+  window.addEventListener('pageshow', ({ persisted }) => {
+    if (persisted) recovery.isActive = false;
+  });
 }
 
 // If you have a custom error handler, pass it to `handleErrorWithSentry`
 const sentryHandleError = handleErrorWithSentry(
   ({ error }: { error: unknown }) => {
     console.error(error);
-    reloadForStaleDeploy(error);
   },
 );
+
+const holdErrorPage = () => new Promise<never>(() => {});
 
 export const handleError: HandleClientError = (input) => {
   const isUnloading = readPageLifecycle?.().isUnloading ?? false;
@@ -355,6 +412,12 @@ export const handleError: HandleClientError = (input) => {
 
   return Sentry.withScope((scope) => {
     scope.setContext('sveltekit_error', toHandledErrorContext(input));
-    return sentryHandleError(input);
+    const handled = sentryHandleError(input);
+    const isRecovering = recoverFromStaleDeploy({
+      error: input.error,
+      target: input.event.url,
+    });
+
+    return isRecovering ? holdErrorPage() : handled;
   });
 };
