@@ -27,6 +27,7 @@ const ISSUE_REPORT_PREFIX = 'issue-report';
 const MONTH_REVIEW_PREFIX = 'month-review';
 const YEAR_REVIEW_PREFIX = 'year-review';
 const LIVING_POSTER_PREFIX = 'living-poster';
+const DELIGHT_PREFIX = 'delight';
 
 function buildEventKey<T extends string, K extends string>(
   prefix: T,
@@ -225,4 +226,7 @@ export const AnalyticsEvent = {
 
   FollowPerson: buildEventKey(FOLLOW_ACTION_PREFIX, 'person'),
   HidePerson: buildEventKey(FOLLOW_ACTION_PREFIX, 'hide-person'),
+
+  DelightPlay: buildEventKey(DELIGHT_PREFIX, 'play'),
+  DelightFollowUp: buildEventKey(DELIGHT_PREFIX, 'follow-up'),
 } as const;

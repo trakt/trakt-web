@@ -56,6 +56,7 @@ describe('mapWatchedShowResponse', () => {
         season: 1,
         episodeId: 1,
         watchedAt: new Date('2024-03-15T20:00:00.000Z'),
+        firstWatchedAt: new Date('2024-01-05T20:00:00.000Z'),
         plays: 2,
       },
     ]);

@@ -481,4 +481,18 @@ export type AnalyticsEventDataMap = {
     source: string;
   };
   [AnalyticsEvent.HidePerson]: { action: 'hide' | 'undo'; source: string };
+
+  [AnalyticsEvent.DelightPlay]: {
+    moment:
+      | 'episode'
+      | 'watchlist'
+      | 'rewatch'
+      | 'season'
+      | 'tonight'
+      | 'milestone';
+  };
+  [AnalyticsEvent.DelightFollowUp]: {
+    moment: 'rewatch' | 'season' | 'tonight';
+    action: 'rate' | 'still-agree' | 'start-next' | 'open-title';
+  };
 };

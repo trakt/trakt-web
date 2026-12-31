@@ -14,6 +14,7 @@
     tags?: Snippet;
     variant?: "portrait" | "landscape";
     isPriority?: boolean;
+    effect?: Snippet;
     stage?: Snippet<[{ onsettledchange: (isSettled: boolean) => void }]>;
   };
 
@@ -27,6 +28,7 @@
     tags,
     variant = "portrait",
     isPriority = false,
+    effect,
     stage,
   }: SummaryPosterProps = $props();
 
@@ -51,6 +53,8 @@
       <CrossOriginImage {src} {alt} {...priorityProps} />
     </Link>
   </div>
+
+  {@render effect?.()}
 
   {#if activeOverlay}
     <div class="trakt-summary-poster-overlay">

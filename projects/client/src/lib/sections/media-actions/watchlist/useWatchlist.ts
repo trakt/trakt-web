@@ -3,6 +3,7 @@ import { useActionToast } from '$lib/features/action-toast/useActionToast.ts';
 import { AnalyticsEvent } from '$lib/features/analytics/events/AnalyticsEvent.ts';
 import { useTrack } from '$lib/features/analytics/useTrack.ts';
 import { m } from '$lib/features/i18n/messages.ts';
+import { delightStage } from '$lib/features/delight/delightStage.ts';
 import { executeOrEnqueue } from '$lib/features/offline/executeOrEnqueue.ts';
 import { toMediaKey } from '$lib/features/offline/toMediaKey.ts';
 import { useIsQueued } from '$lib/features/offline/useIsQueued.ts';
@@ -60,13 +61,21 @@ export function useWatchlist(props: UseWatchlistProps) {
   const addition = useMutation(
     defineMutation({
       key: 'watchlist:add',
-      request: () =>
-        executeOrEnqueue({
+      request: async (onSaved?: () => void) => {
+        const outcome = await executeOrEnqueue({
           endpoint: 'watchlist:add',
           keys: ids.map((id) => toMediaKey(type, id)),
           body,
           invalidations: watchlistInvalidations,
-        }),
+        });
+
+        if (outcome === 'executed') {
+          onSaved?.();
+          delightStage.value?.onWatchlisted(props);
+        }
+
+        return outcome;
+      },
       invalidations: whenExecuted(watchlistInvalidations),
     }),
   );
@@ -92,14 +101,14 @@ export function useWatchlist(props: UseWatchlistProps) {
     isRemoving: removal.isPending,
   });
 
-  const addToWatchlist = async () => {
+  const addToWatchlist = async (onSaved?: () => void) => {
     if (type === 'episode') {
       return;
     }
 
     track({ action: 'add' });
 
-    const outcome = await addition.mutate();
+    const outcome = await addition.mutate(onSaved);
 
     if (outcome === 'queued') {
       return outcome;

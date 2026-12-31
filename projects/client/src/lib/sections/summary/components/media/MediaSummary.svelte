@@ -3,6 +3,7 @@
   import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
   import AwardsBadge from "$lib/sections/summary/components/awards/AwardsBadge.svelte";
   import RatingList from "$lib/components/summary/RatingList.svelte";
+  import PosterRewind from "$lib/features/delight/PosterRewind.svelte";
   import SummaryPoster from "$lib/components/summary/SummaryPoster.svelte";
   import Spoiler from "$lib/features/spoilers/components/Spoiler.svelte";
   import RenderFor from "$lib/guards/RenderFor.svelte";
@@ -86,6 +87,15 @@
       {tags}
       isPriority
     >
+      {#snippet effect()}
+        <PosterRewind
+          {type}
+          id={media.id}
+          src={media.poster.url.medium}
+          runtime={media.runtime}
+        />
+      {/snippet}
+
       {#snippet stage({ onsettledchange })}
         <SummaryLivingPoster
           target={{ type, id: media.id }}

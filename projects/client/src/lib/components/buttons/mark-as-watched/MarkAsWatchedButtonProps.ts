@@ -1,6 +1,8 @@
 import type { ActionStyle } from '$lib/components/buttons/ActionStyle.ts';
 import type { MarkAsWatchedButtonIntl } from '$lib/components/buttons/mark-as-watched/MarkAsWatchedButtonIntl.ts';
 
+import type { Snippet } from 'svelte';
+
 export type MarkAsWatchedButtonProps = {
   i18n?: MarkAsWatchedButtonIntl;
   title: string;
@@ -14,4 +16,5 @@ export type MarkAsWatchedButtonProps = {
   onRemove: (event: MouseEvent) => void;
   onAsk: (event: MouseEvent) => void;
   mode?: 'act' | 'hybrid' | 'ask';
+  celebration?: Snippet;
 } & Omit<ButtonProps, 'children' | 'onclick' | 'label'>;

@@ -3,6 +3,7 @@
   import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
   import AwardsBadge from "$lib/sections/summary/components/awards/AwardsBadge.svelte";
   import RatingList from "$lib/components/summary/RatingList.svelte";
+  import PosterRewind from "$lib/features/delight/PosterRewind.svelte";
   import SummaryPoster from "$lib/components/summary/SummaryPoster.svelte";
   import type { MediaCrew } from "$lib/requests/models/MediaCrew";
   import type { MediaIntl } from "$lib/requests/models/MediaIntl";
@@ -73,12 +74,16 @@
 
 <Summary {color} {sideActions}>
   {#snippet poster()}
-    <SummaryPoster
-      src={media.poster.url.medium}
-      alt={title}
-      {tags}
-      isPriority
-    >
+    <SummaryPoster src={media.poster.url.medium} alt={title} {tags} isPriority>
+      {#snippet effect()}
+        <PosterRewind
+          type={target.type}
+          id={media.id}
+          src={media.poster.url.medium}
+          runtime={media.runtime}
+        />
+      {/snippet}
+
       {#snippet stage({ onsettledchange })}
         <SummaryLivingPoster
           target={{ type: target.type, id: media.id }}
@@ -87,7 +92,6 @@
       {/snippet}
     </SummaryPoster>
   {/snippet}
-
 
   {#snippet meta()}
     <SummaryTitle {title} {crew} {...target} />

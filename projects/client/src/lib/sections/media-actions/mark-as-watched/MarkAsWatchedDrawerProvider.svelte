@@ -10,6 +10,7 @@
     onClose={markAsWatchedDrawerStore.close}
     title={$markAsWatchedDrawerStore.title}
     onWatched={$markAsWatchedDrawerStore.onWatched}
+    onSaved={$markAsWatchedDrawerStore.onSaved}
     elevated={$markAsWatchedDrawerStore.elevated}
     {...$markAsWatchedDrawerStore.mediaStore}
   />

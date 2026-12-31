@@ -41,7 +41,10 @@
   import ThemeProvider from "$lib/features/theme/components/ThemeProvider.svelte";
   import { initializeSeasonalThemes } from "$lib/features/theme/initializeSeasonalThemes.js";
   import ToastProvider from "$lib/features/toast/ToastProvider.svelte";
+  import DelightHost from "$lib/features/delight/DelightHost.svelte";
+  import { FeatureFlag } from "$lib/features/feature-flag/models/FeatureFlag.ts";
   import RenderFor from "$lib/guards/RenderFor.svelte";
+  import RenderForFeature from "$lib/guards/RenderForFeature.svelte";
   import ManageListsDrawerProvider from "$lib/sections/components/lists-drawer/ManageListsDrawerProvider.svelte";
   import MarkAsWatchedDrawerProvider from "$lib/sections/media-actions/mark-as-watched/MarkAsWatchedDrawerProvider.svelte";
   import MobileNavbar from "$lib/sections/navbar/MobileNavbar.svelte";
@@ -142,6 +145,17 @@
 
                                             <RenderFor audience="authenticated">
                                               <NavbarToastContent />
+                                            </RenderFor>
+
+                                            <RenderFor audience="authenticated">
+                                              <RenderForFeature
+                                                flag={FeatureFlag.Delighters}
+                                                audience="director"
+                                              >
+                                                {#snippet enabled()}
+                                                  <DelightHost />
+                                                {/snippet}
+                                              </RenderForFeature>
                                             </RenderFor>
 
                                             <RenderFor audience="authenticated">

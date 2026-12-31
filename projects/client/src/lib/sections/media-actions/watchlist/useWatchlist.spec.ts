@@ -1,3 +1,4 @@
+import { delightStage } from '$lib/features/delight/delightStage.ts';
 import { m } from '$lib/features/i18n/messages.ts';
 import type { MediaStoreProps } from '$lib/models/MediaStoreProps.ts';
 import { InvalidateAction } from '$lib/requests/models/InvalidateAction.ts';
@@ -13,7 +14,7 @@ import { renderStore, setAuthorization } from '$test/beds/store/renderStore.ts';
 import { waitForEmission } from '$test/readable/waitForEmission.ts';
 import { http, HttpResponse } from 'msw';
 import { firstValueFrom } from 'rxjs';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { useWatchlist } from './useWatchlist.ts';
 
 const { notify } = vi.hoisted(() => ({ notify: vi.fn() }));
@@ -266,6 +267,56 @@ describe('useWatchlist', () => {
       await addToWatchlist();
 
       expect(notify).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('celebrating', () => {
+    const onWatchlisted = vi.fn();
+    beforeEach(() => {
+      onWatchlisted.mockReset();
+      delightStage.next({ onWatched: vi.fn(), onWatchlisted });
+      onTestFinished(() => delightStage.next(null));
+    });
+
+    it('should celebrate when the save succeeds', async () => {
+      const { addToWatchlist } = await renderStore(() =>
+        useWatchlist({ type: 'movie', media: MovieMatrixMappedMock }),
+      );
+
+      await addToWatchlist();
+
+      expect(onWatchlisted).toHaveBeenCalledTimes(1);
+    });
+
+    it('should not celebrate when the save is refused by the server', async () => {
+      server.use(
+        http.post(
+          'http://localhost/sync/watchlist',
+          () => new HttpResponse(null, { status: 422 }),
+        ),
+      );
+      const { addToWatchlist } = await renderStore(() =>
+        useWatchlist({ type: 'movie', media: MovieMatrixMappedMock }),
+      );
+
+      await addToWatchlist();
+
+      expect(onWatchlisted).toHaveBeenCalledTimes(0);
+    });
+
+    it('should not celebrate when the save is queued offline', async () => {
+      server.use(
+        http.post('http://localhost/sync/watchlist', () =>
+          HttpResponse.error(),
+        ),
+      );
+      const { addToWatchlist } = await renderStore(() =>
+        useWatchlist({ type: 'movie', media: MovieMatrixMappedMock }),
+      );
+
+      await addToWatchlist();
+
+      expect(onWatchlisted).toHaveBeenCalledTimes(0);
     });
   });
 });

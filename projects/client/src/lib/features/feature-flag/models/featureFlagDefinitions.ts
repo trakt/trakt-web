@@ -125,4 +125,11 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
     }),
     audience: 'vip',
   },
+  [FeatureFlag.Delighters]: {
+    icon: SparkleIcon,
+    title: () => m.preview_feature_title_delighters(),
+    addedAt: new Date('2026-12-31'),
+    description: () => m.preview_feature_description_delighters(),
+    audience: 'director',
+  },
 };

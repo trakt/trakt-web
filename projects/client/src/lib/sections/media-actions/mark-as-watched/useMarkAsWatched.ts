@@ -5,6 +5,8 @@ import type {
   UserRatings,
 } from '$lib/features/auth/queries/currentUserRatingsQuery.ts';
 import { useUser } from '$lib/features/auth/stores/useUser.ts';
+import { delightStage } from '$lib/features/delight/delightStage.ts';
+import type { OnWatchSaved } from '$lib/features/delight/models/OnWatchSaved.ts';
 import { executeOrEnqueue } from '$lib/features/offline/executeOrEnqueue.ts';
 import { toMediaKey } from '$lib/features/offline/toMediaKey.ts';
 import { useIsQueued } from '$lib/features/offline/useIsQueued.ts';
@@ -30,6 +32,11 @@ export type MarkAsWatchedStoreProps = MediaStoreProps<{
   effectiveReleaseDate: Date;
   status?: MediaStatus;
 }>;
+
+type WatchedAddition = {
+  watchedAt: MarkAsWatchedAt;
+  onSaved?: OnWatchSaved;
+};
 
 function ratedBucket(
   ratings: UserRatings,
@@ -61,13 +68,22 @@ export function useMarkAsWatched(props: MarkAsWatchedStoreProps) {
   const watchedAdd = useMutation(
     defineMutation({
       key: 'history:add',
-      request: (watchedAt: MarkAsWatchedAt) =>
-        executeOrEnqueue({
+      request: async ({ watchedAt, onSaved }: WatchedAddition) => {
+        const outcome = await executeOrEnqueue({
           endpoint: 'history:add',
           keys: mediaKeys,
           body: toMarkAsWatchedPayload(props, watchedAt),
           invalidations: watchedInvalidations,
-        }),
+        });
+
+        if (outcome === 'executed') {
+          await delightStage.value
+            ?.onWatched({ target: props, onSaved })
+            .catch(() => undefined);
+        }
+
+        return outcome;
+      },
       invalidations: whenExecuted(watchedInvalidations),
     }),
   );
@@ -159,7 +175,10 @@ export function useMarkAsWatched(props: MarkAsWatchedStoreProps) {
     isRemoving: watchedRemove.isPending,
   });
 
-  const markAsWatched = async (watchedAt?: MarkAsWatchedAt) => {
+  const markAsWatched = async (
+    watchedAt?: MarkAsWatchedAt,
+    onSaved?: OnWatchSaved,
+  ) => {
     const current = await resolve(user);
 
     if (!current) {
@@ -168,7 +187,7 @@ export function useMarkAsWatched(props: MarkAsWatchedStoreProps) {
 
     track({ action: 'add' });
 
-    await watchedAdd.mutate(watchedAt ?? 'now');
+    return await watchedAdd.mutate({ watchedAt: watchedAt ?? 'now', onSaved });
   };
 
   const removeWatched = async () => {
