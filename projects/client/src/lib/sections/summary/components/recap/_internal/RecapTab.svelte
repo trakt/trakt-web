@@ -1,7 +1,7 @@
 <script lang="ts">
   import * as m from "$lib/features/i18n/messages.ts";
   import type { SeasonRecap } from "$lib/requests/models/SeasonRecap.ts";
-  import RecapInDepth from "./RecapInDepth.svelte";
+  import RecapInDepth from "../../_internal/RecapInDepth.svelte";
   import RecapKeyMoments from "../../_internal/RecapKeyMoments.svelte";
   import RecapLines from "./RecapLines.svelte";
   import RecapSource from "../../_internal/RecapSource.svelte";

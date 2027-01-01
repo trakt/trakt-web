@@ -16382,6 +16382,121 @@
       "default": "Adds a Catch up pill to a show page once you finish a season. It recaps everything up to the last season you finished: the key moments and where the characters stand.",
       "description": "Description of the season recap preview feature."
     },
+    "preview_feature_title_season_recap_player": {
+      "default": "Season recap player",
+      "description": "Product feature name for the preview feature that plays the season recap as full screen pictures."
+    },
+    "preview_feature_description_season_recap_player": {
+      "default": "Plays the season recap as full screen pictures with text, on shows that have them.",
+      "description": "Description of the season recap player preview feature."
+    },
+    "header_recap_what_happened": {
+      "default": "What happened",
+      "description": "Heading over the list of the season's most important events in the season recap drawer."
+    },
+    "header_recap_earlier_seasons": {
+      "default": "Earlier seasons",
+      "description": "Heading over a list of short texts that retell the seasons before the last one the viewer finished."
+    },
+    "text_recap_previously_on": {
+      "default": "Previously on",
+      "description": "First line of the title card of a season recap. The logo of the show follows on the next line, as in a TV recap."
+    },
+    "text_recap_episode": {
+      "default": "Episode {number}",
+      "description": "Episode an event of the recap happens in. {number} is the episode number.",
+      "variables": {
+        "number": {
+          "type": "number",
+          "description": "Episode number.",
+          "required": true
+        }
+      }
+    },
+    "button_text_recap_play": {
+      "default": "Play recap",
+      "description": "Button that plays the season recap as full screen pictures with text."
+    },
+    "button_text_recap_from_start": {
+      "default": "From the start",
+      "description": "Button that plays the recap of every season the viewer finished, from season 1. Followed by its length."
+    },
+    "button_text_recap": {
+      "default": "Recap",
+      "description": "Bold first part of a small button on a show page that opens the recap of the last season the viewer finished. Followed by the season, for example Season 3."
+    },
+    "button_label_recap_play_from": {
+      "default": "Play from here: {text}",
+      "description": "Accessible label of an event in the season recap drawer. It starts the recap at that event. {text} is the event.",
+      "variables": {
+        "text": {
+          "type": "string",
+          "description": "The event.",
+          "required": true
+        }
+      }
+    },
+    "header_recap_ready_for": {
+      "default": "You're ready for {season}",
+      "description": "Heading at the end of a season recap when the next season is out. {season} is the next season, for example Season 4.",
+      "variables": {
+        "season": {
+          "type": "string",
+          "description": "Season name.",
+          "required": true
+        }
+      }
+    },
+    "header_recap_season_starts": {
+      "default": "{season} starts {date}",
+      "description": "Heading at the end of a season recap when the next season has a premiere date. {season} is for example Season 4, {date} is a full date.",
+      "variables": {
+        "season": {
+          "type": "string",
+          "description": "Season name.",
+          "required": true
+        },
+        "date": {
+          "type": "string",
+          "description": "Premiere date.",
+          "required": true
+        }
+      }
+    },
+    "header_recap_caught_up": {
+      "default": "You're all caught up",
+      "description": "Heading at the end of a season recap when no next season has a date."
+    },
+    "header_recap_whole_story": {
+      "default": "That's the whole story",
+      "description": "Heading at the end of the recap of the last season of a finished show."
+    },
+    "text_recap_no_date": {
+      "default": "The next season has no date yet.",
+      "description": "Text at the end of a season recap when the show goes on but the next season has no premiere date."
+    },
+    "text_recap_show_over": {
+      "default": "{title} ended with this season.",
+      "description": "Text at the end of the recap of the last season of a finished show. {title} is the show title.",
+      "variables": {
+        "title": {
+          "type": "string",
+          "description": "Show title.",
+          "required": true
+        }
+      }
+    },
+    "button_text_recap_go_to_season": {
+      "default": "Go to {season}",
+      "description": "Button at the end of a season recap that opens the first episode of the next season. {season} is for example Season 4.",
+      "variables": {
+        "season": {
+          "type": "string",
+          "description": "Season name.",
+          "required": true
+        }
+      }
+    },
     "button_text_catch_up": {
       "default": "Catch up",
       "description": "Bold first part of a small pill near the top of a show page that opens a recap of the seasons the user has finished. Followed by the seasons it covers, for example Season 1. Keep it to one or two short words."

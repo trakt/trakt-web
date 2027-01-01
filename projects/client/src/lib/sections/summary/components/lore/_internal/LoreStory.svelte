@@ -5,7 +5,7 @@
   import CaretRightIcon from "$lib/components/icons/CaretRightIcon.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
   import CrossOriginImage from "$lib/features/image/components/CrossOriginImage.svelte";
-  import LoreStoryDialog from "./LoreStoryDialog.svelte";
+  import LoreStoryDialog from "../../_internal/LoreStoryDialog.svelte";
   import LoreStoryProgress from "./LoreStoryProgress.svelte";
   import type { LoreStoryProps } from "./LoreStoryProps.ts";
   import { toCoverPosition } from "./toCoverPosition.ts";

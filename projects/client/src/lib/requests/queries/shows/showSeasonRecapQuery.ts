@@ -14,7 +14,7 @@ type ShowSeasonRecapParams = {
 } & ApiParams;
 
 export const showSeasonRecapQuery = defineQuery({
-  key: 'showSeasonRecap:v1',
+  key: 'showSeasonRecap:v2',
   invalidations: [InvalidateAction.Vip.Updated],
   dependencies: (params) => [params.slug, params.season, params.isVip],
   request: ({ fetch, slug, season }: ShowSeasonRecapParams) =>

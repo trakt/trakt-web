@@ -4,7 +4,7 @@
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
   import { useTrack } from "$lib/features/analytics/useTrack.ts";
   import { Accordion } from "bits-ui";
-  import RecapAccordionItem from "../../_internal/RecapAccordionItem.svelte";
+  import RecapAccordionItem from "./RecapAccordionItem.svelte";
 
   const { chapters }: { chapters: SeasonRecap["chapters"] } = $props();
 

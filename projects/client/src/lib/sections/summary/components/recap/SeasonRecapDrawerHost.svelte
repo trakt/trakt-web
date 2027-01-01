@@ -10,7 +10,7 @@
   import { onMount } from "svelte";
   import RecapDrawerShell from "../_internal/RecapDrawerShell.svelte";
   import RecapSkeleton from "./_internal/RecapSkeleton.svelte";
-  import RecapSpoilerGuard from "./_internal/RecapSpoilerGuard.svelte";
+  import RecapSpoilerGuard from "../_internal/RecapSpoilerGuard.svelte";
   import RecapStory from "./_internal/RecapStory.svelte";
   import RecapStoryLocked from "./_internal/RecapStoryLocked.svelte";
   import RecapStoryProgress from "./_internal/RecapStoryProgress.svelte";

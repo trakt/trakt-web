@@ -1,5 +1,7 @@
 <script lang="ts">
   import ActionButton from "$lib/components/buttons/ActionButton.svelte";
+  import CaretLeftIcon from "$lib/components/icons/CaretLeftIcon.svelte";
+  import CaretRightIcon from "$lib/components/icons/CaretRightIcon.svelte";
   import CloseIcon from "$lib/components/icons/CloseIcon.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
   import StorySlides from "$lib/components/story/StorySlides.svelte";
@@ -14,6 +16,7 @@
     label,
     title,
     subtitle,
+    isWide = false,
     cardKey,
     art,
     progress,
@@ -103,6 +106,7 @@
 
 <dialog
   class="trakt-lore-story-dialog"
+  class:is-wide={isWide}
   aria-label={label}
   tabindex="-1"
   oncancel={(event) => {
@@ -111,7 +115,7 @@
   }}
   {@attach modal}
 >
-  <div class="story-frame">
+  <div class="story-frame" class:is-wide={isWide}>
     <div class="story-art">
       {@render art()}
     </div>
@@ -157,6 +161,29 @@
     </div>
 
     {@render footer?.()}
+
+    {#if isWide}
+      <div class="story-arrows">
+        {#if canStep(-1)}
+          <ActionButton
+            label={m.button_label_carousel_previous()}
+            style="ghost"
+            onclick={() => move(-1)}
+          >
+            <CaretLeftIcon />
+          </ActionButton>
+        {/if}
+        {#if canStep(1)}
+          <ActionButton
+            label={m.button_label_carousel_next()}
+            style="ghost"
+            onclick={() => move(1)}
+          >
+            <CaretRightIcon />
+          </ActionButton>
+        {/if}
+      </div>
+    {/if}
   </div>
 </dialog>
 
@@ -193,6 +220,18 @@
 
     user-select: none;
 
+    &.is-wide {
+      max-width: 100vw;
+
+      @media (prefers-reduced-motion: no-preference) {
+        &,
+        &::backdrop {
+          animation: story-frame-in calc(var(--transition-increment) * 2)
+            ease-out;
+        }
+      }
+    }
+
     &::backdrop {
       background: color-mix(in srgb, var(--shade-940) 90%, transparent);
     }
@@ -225,6 +264,57 @@
         margin-block: var(--ni-24);
         height: calc(100% - var(--ni-48));
         border-radius: var(--border-radius-xl);
+      }
+    }
+
+    .story-frame.is-wide {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      border-radius: 0;
+      container-type: inline-size;
+
+      .story-heading p {
+        font-size: var(--font-size-text);
+      }
+
+      @include for-desktop {
+        --story-side: var(--ni-40);
+        padding-block: var(--ni-24) var(--ni-40);
+      }
+
+      .story-card {
+        --story-tap-gutter: calc(100cqw - 100%);
+        --text-height: min(var(--ni-208), 60%);
+
+        box-sizing: border-box;
+        max-width: calc(var(--ni-640) + 2 * var(--story-side));
+        width: 100%;
+        justify-content: flex-start;
+
+        /* The first line keeps its place from card to card. */
+        &::before {
+          content: "";
+          flex: 0 1 calc(100% - var(--text-height));
+        }
+      }
+
+      .story-arrows {
+        display: none;
+        position: absolute;
+        z-index: calc(var(--layer-floating) + 1);
+        inset-inline-end: var(--ni-32);
+        inset-block-end: var(--ni-48);
+
+        :global(.trakt-action-button) {
+          --button-size: var(--ni-48);
+        }
+
+        @include for-mouse {
+          @container (min-width: 720px) {
+            display: flex;
+          }
+        }
       }
     }
 
@@ -321,6 +411,12 @@
         align-self: flex-start;
         min-height: var(--ni-44);
       }
+    }
+  }
+
+  @keyframes story-frame-in {
+    from {
+      opacity: 0;
     }
   }
 </style>

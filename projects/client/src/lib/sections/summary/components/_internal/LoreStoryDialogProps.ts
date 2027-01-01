@@ -4,6 +4,8 @@ export type LoreStoryDialogProps = {
   label: string;
   title: string;
   subtitle?: string;
+  /** Fills the window instead of a phone-sized column. */
+  isWide?: boolean;
   cardKey: string | undefined;
   art: Snippet;
   progress: Snippet;

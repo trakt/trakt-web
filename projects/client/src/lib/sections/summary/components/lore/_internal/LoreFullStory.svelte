@@ -11,9 +11,9 @@
   import LoreFullStoryEnding from "./LoreFullStoryEnding.svelte";
   import LoreFullStoryPicture from "./LoreFullStoryPicture.svelte";
   import type { LoreFullStoryProps } from "./LoreFullStoryProps.ts";
-  import LoreStoryDialog from "./LoreStoryDialog.svelte";
+  import LoreStoryDialog from "../../_internal/LoreStoryDialog.svelte";
   import LoreStoryProgress from "./LoreStoryProgress.svelte";
-  import { toReadingSeconds } from "./toReadingSeconds.ts";
+  import { toReadingSeconds } from "../../_internal/toReadingSeconds.ts";
   import { toStoryScenes } from "./toStoryScenes.ts";
 
   const {

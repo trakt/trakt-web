@@ -30,6 +30,7 @@
   import RatingsDrawer from "./components/rating/RatingsDrawer.svelte";
   import LoreDrawerHost from "./components/lore/LoreDrawerHost.svelte";
   import MovieLoreDrawerHost from "./components/movie-lore/MovieLoreDrawerHost.svelte";
+  import RecapPlayerDrawerHost from "./components/recap-player/RecapPlayerDrawerHost.svelte";
   import SeasonRecapDrawerHost from "./components/recap/SeasonRecapDrawerHost.svelte";
   import SeasonsDrawerHost from "./components/seasons/SeasonsDrawerHost.svelte";
   import { useMatch } from "./components/sentiment/useMatch.ts";
@@ -339,7 +340,23 @@
 {#if drawer === SummaryDrawers.SeasonRecap && details.type === "show" && seasons && showEntry}
   <RenderForFeature flag={FeatureFlag.SeasonRecap}>
     {#snippet enabled()}
-      <SeasonRecapDrawerHost show={showEntry} {seasons} onClose={close} />
+      {#snippet seasonRecap()}
+        <SeasonRecapDrawerHost show={showEntry} {seasons} onClose={close} />
+      {/snippet}
+      <RenderForFeature
+        flag={FeatureFlag.SeasonRecapPlayer}
+        audience="director"
+      >
+        {#snippet enabled()}
+          <RecapPlayerDrawerHost
+            show={showEntry}
+            {seasons}
+            onClose={close}
+            fallback={seasonRecap}
+          />
+        {/snippet}
+        {@render seasonRecap()}
+      </RenderForFeature>
     {/snippet}
   </RenderForFeature>
 {/if}

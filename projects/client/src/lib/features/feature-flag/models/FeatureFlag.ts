@@ -3,6 +3,7 @@ export enum FeatureFlag {
   Rewatching = 'rewatching',
   VipVeteran = 'vip-veteran',
   SeasonRecap = 'season-recap',
+  SeasonRecapPlayer = 'season-recap-player',
   AnticipatedRecommendations = 'anticipated-recommendations',
   Awards = 'awards',
   LivingPoster = 'living-poster',
