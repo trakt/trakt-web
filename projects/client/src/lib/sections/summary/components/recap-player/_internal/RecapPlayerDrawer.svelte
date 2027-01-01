@@ -11,13 +11,13 @@
   import { onMount } from "svelte";
   import RecapDrawerShell from "../../_internal/RecapDrawerShell.svelte";
   import RecapSource from "../../_internal/RecapSource.svelte";
-  import RecapChapters from "../../_internal/RecapChapters.svelte";
   import RecapInDepth from "../../_internal/RecapInDepth.svelte";
   import RecapSpoilerGuard from "../../_internal/RecapSpoilerGuard.svelte";
   import { splitRecapSummary } from "../../_internal/splitRecapSummary.ts";
   import { useRecapSpoilerGuard } from "../../recap/useRecapSpoilerGuard.ts";
   import { useShowRecapStory } from "../../recap/useShowRecapStory.ts";
-  import { useStoryScenes } from "../useStoryScenes.ts";
+  import { useStoryRecaps } from "../useStoryRecaps.ts";
+  import RecapEarlierSeasons from "./RecapEarlierSeasons.svelte";
   import RecapMoments from "./RecapMoments.svelte";
   import RecapPlayer from "./RecapPlayer.svelte";
   import type { RecapPlayerDrawerProps } from "./RecapPlayerDrawerProps.ts";
@@ -53,7 +53,7 @@
     enabled: hasStory && isVip,
   }));
   const { story } = useShowRecapStory(storyTarget);
-  const storyScenes = useStoryScenes(storyTarget);
+  const storyRecaps = useStoryRecaps(storyTarget);
 
   const seasonEntry = $derived(seasons.find(({ number }) => number === season));
   const guard = $derived(
@@ -77,26 +77,23 @@
   );
 
   const duration = $derived(toRecapLengthLabel([scenes]));
+  const storyScenes = $derived(
+    $storyRecaps?.flatMap((seasonRecap) => seasonRecap.scenes ?? []),
+  );
+  const canPlayStory = $derived(storyScenes?.length === season);
   const storyLabel = $derived.by(() => {
-    if (!hasStory || $storyScenes === null) return undefined;
+    if (!hasStory || (storyScenes && !canPlayStory)) return undefined;
 
     return [
       m.button_text_recap_from_start(),
-      $storyScenes ? toRecapLengthLabel($storyScenes) : duration,
+      storyScenes ? toRecapLengthLabel(storyScenes) : duration,
     ].join(" · ");
   });
-  const canPlayStory = $derived($storyScenes != null);
   const earlierSeasons = $derived(
-    ($story?.segments ?? [])
-      .filter((segment) => segment.season < season)
-      .map((segment) => ({
-        key: `story-${segment.season}`,
-        title: seasonLabel(segment.season),
-        body: segment.text,
-      })),
+    ($story?.segments ?? []).filter((segment) => segment.season < season),
   );
   const played = $derived(
-    playing?.from === "start" && $storyScenes ? $storyScenes : [scenes],
+    playing?.from === "start" && storyScenes ? storyScenes : [scenes],
   );
   const storyOffer = $derived(
     storyLabel && playing?.from === "season" && (canPlayStory || !isVip)
@@ -166,10 +163,13 @@
       <RecapInDepth chapters={recap.chapters} />
 
       {#if earlierSeasons.length > 0}
-        <section class="recap-earlier">
-          <h3>{m.header_recap_earlier_seasons()}</h3>
-          <RecapChapters chapters={earlierSeasons} />
-        </section>
+        <RecapEarlierSeasons
+          {show}
+          {seasons}
+          segments={earlierSeasons}
+          recaps={$storyRecaps}
+          onPlay={(key) => play({ from: "start", key })}
+        />
       {/if}
 
       {#if recap.attribution}
@@ -244,12 +244,6 @@
     .recap-lead {
       line-height: 1.5;
       text-wrap: pretty;
-    }
-
-    .recap-earlier {
-      display: flex;
-      flex-direction: column;
-      gap: var(--gap-xs);
     }
   }
 

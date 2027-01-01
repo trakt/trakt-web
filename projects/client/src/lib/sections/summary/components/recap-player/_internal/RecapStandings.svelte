@@ -4,12 +4,19 @@
   import type { RecapStanding } from "$lib/requests/models/RecapStanding.ts";
   import RecapStillThumb from "./RecapStillThumb.svelte";
 
-  const { standings }: { standings: ReadonlyArray<RecapStanding> } = $props();
+  const { standings, isEarlier = false }: {
+    standings: ReadonlyArray<RecapStanding>;
+    isEarlier?: boolean;
+  } = $props();
 </script>
 
 {#if standings.length > 0}
   <section class="trakt-recap-standings">
-    <h3>{m.header_recap_where_things_stand()}</h3>
+    {#if isEarlier}
+      <h4>{m.text_recap_at_the_finale()}</h4>
+    {:else}
+      <h3>{m.header_recap_where_things_stand()}</h3>
+    {/if}
     <ul>
       {#each standings as { key, about, text, still, portraits } (key)}
         <li>

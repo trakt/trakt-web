@@ -1,16 +1,16 @@
 <script lang="ts">
   import * as m from "$lib/features/i18n/messages.ts";
-  import type { RecapMoment } from "$lib/requests/models/RecapMoment.ts";
+  import type { RecapMomentsProps } from "./RecapMomentsProps.ts";
   import RecapStillThumb from "./RecapStillThumb.svelte";
 
-  const { moments, onPlay }: {
-    moments: ReadonlyArray<RecapMoment>;
-    onPlay: (key: string) => void;
-  } = $props();
+  const { moments, isEarlier = false, onPlay }: RecapMomentsProps =
+    $props();
 </script>
 
 <section class="trakt-recap-moments">
-  <h3>{m.header_recap_what_happened()}</h3>
+  <svelte:element this={isEarlier ? "h4" : "h3"}>
+    {m.header_recap_what_happened()}
+  </svelte:element>
   <ul>
     {#each moments as { key, text, episode, still } (key)}
       <li>

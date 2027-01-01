@@ -1,19 +1,19 @@
 import { useQuery } from '$lib/features/query/useQuery.ts';
-import type { RecapScenes } from '$lib/requests/models/RecapScenes.ts';
+import type { SeasonRecap } from '$lib/requests/models/SeasonRecap.ts';
 import { showSeasonRecapQuery } from '$lib/requests/queries/shows/showSeasonRecapQuery.ts';
 import { combineLatest, map, type Observable, of, switchMap } from 'rxjs';
 import { toLoadedResult } from '../_internal/toLoadedResult.ts';
 
-type StoryScenesTarget = {
+type StoryRecapsTarget = {
   slug: string;
   through: number;
   enabled: boolean;
 };
 
-/** The scenes of season 1 up to `through`: undefined until all loaded, null when a season has none. */
-export function useStoryScenes(
-  target$: Observable<StoryScenesTarget>,
-): Observable<RecapScenes[] | null | undefined> {
+/** The recaps of season 1 up to `through`, without the seasons that have none. Undefined until all loaded. */
+export function useStoryRecaps(
+  target$: Observable<StoryRecapsTarget>,
+): Observable<SeasonRecap[] | undefined> {
   return target$.pipe(
     switchMap(({ slug, through, enabled }) => {
       if (!enabled) return of(undefined);
@@ -30,12 +30,11 @@ export function useStoryScenes(
       );
 
       return combineLatest(recaps).pipe(
-        map((loaded) => {
-          if (loaded.includes(undefined)) return undefined;
-
-          const scenes = loaded.flatMap((recap) => recap?.scenes ?? []);
-          return scenes.length === through ? scenes : null;
-        }),
+        map((loaded) =>
+          loaded.includes(undefined)
+            ? undefined
+            : loaded.flatMap((recap) => recap ?? []),
+        ),
       );
     }),
   );
