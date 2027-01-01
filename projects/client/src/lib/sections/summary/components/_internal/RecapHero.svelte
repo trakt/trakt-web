@@ -2,6 +2,7 @@
   import ClockIcon from "$lib/components/icons/ClockIcon.svelte";
   import CrossOriginImage from "$lib/features/image/components/CrossOriginImage.svelte";
   import Skeleton from "$lib/components/skeleton/Skeleton.svelte";
+  import type { Snippet } from "svelte";
 
   const {
     image,
@@ -9,12 +10,14 @@
     label,
     note,
     duration,
+    action,
   }: {
     image: HttpsUrl;
     heading: string;
     label: string | undefined;
     note?: string;
     duration: string | undefined;
+    action?: Snippet;
   } = $props();
 </script>
 
@@ -53,7 +56,10 @@
       {/if}
     </div>
 
-    <h2 class="hero-title">{heading}</h2>
+    <div class="hero-heading">
+      <h2 class="hero-title">{heading}</h2>
+      {@render action?.()}
+    </div>
   </div>
 </header>
 
@@ -161,7 +167,18 @@
       }
     }
 
+    .hero-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--gap-xs) var(--gap-m);
+    }
+
     .hero-title {
+      flex: 1 1 min(100%, 6em);
+      min-width: 0;
+      overflow-wrap: anywhere;
       color: var(--shade-10);
       font-size: var(--ni-24);
       line-height: 1.15;

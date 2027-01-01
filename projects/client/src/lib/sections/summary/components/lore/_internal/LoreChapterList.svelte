@@ -1,8 +1,6 @@
 <script lang="ts">
-  import Button from "$lib/components/buttons/Button.svelte";
   import CaretRightIcon from "$lib/components/icons/CaretRightIcon.svelte";
   import LockIcon from "$lib/components/icons/LockIcon.svelte";
-  import PlayArrowIcon from "$lib/components/icons/PlayArrowIcon.svelte";
   import Link from "$lib/components/link/Link.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
   import CrossOriginImage from "$lib/features/image/components/CrossOriginImage.svelte";
@@ -25,7 +23,6 @@
     revealed,
     focusKey,
     realityLink,
-    onPlay,
     onSelect,
     onReveal,
     onRevealWatchFor,
@@ -79,21 +76,6 @@
 <div class="trakt-lore-chapter-list">
   {#if lore.openingLine}
     <p class="lore-opening" dir="auto">{lore.openingLine}</p>
-  {/if}
-
-  {#if lore.story}
-    <span class="lore-play">
-      <Button
-        label={m.button_text_lore_play_story()}
-        style="outline"
-        color="default"
-        text="none"
-        onclick={onPlay}
-      >
-        {m.button_text_lore_play_story()}
-        {#snippet icon()}<PlayArrowIcon />{/snippet}
-      </Button>
-    </span>
   {/if}
 
   {#if lore.watchFor.length > 0}
@@ -211,10 +193,6 @@
       font-weight: 500;
       text-wrap: pretty;
       overflow-wrap: anywhere;
-    }
-
-    .lore-play :global(.trakt-button) {
-      min-height: var(--ni-44);
     }
 
     ul {

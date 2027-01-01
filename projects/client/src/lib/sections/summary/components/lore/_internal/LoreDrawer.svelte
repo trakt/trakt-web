@@ -18,6 +18,7 @@
   import { onMount, tick } from "svelte";
   import { SvelteSet } from "svelte/reactivity";
   import RecapHero from "../../_internal/RecapHero.svelte";
+  import RecapHeroPlay from "../../_internal/RecapHeroPlay.svelte";
   import { toReadingTimeLabel } from "../../_internal/toReadingTimeLabel.ts";
   import { useDrawerTab } from "../../_internal/useDrawerTab.svelte.ts";
   import MovieLoreBeforeYouWatch from "../../movie-lore/MovieLoreBeforeYouWatch.svelte";
@@ -251,7 +252,7 @@
   async function closeFullStory() {
     isFullStoryOpen = false;
     await tick();
-    body?.querySelector<HTMLElement>(".lore-play button")?.focus();
+    body?.querySelector<HTMLElement>(".trakt-recap-hero-play button")?.focus();
   }
 
   function continueStory(key: string) {
@@ -304,6 +305,13 @@
   {/if}
 {/snippet}
 
+{#snippet playStory()}
+  <RecapHeroPlay
+    label={m.button_text_lore_play_story()}
+    onclick={playFullStory}
+  />
+{/snippet}
+
 {#snippet listView()}
   {#if sections && $watch}
     <LoreChapterList
@@ -315,7 +323,6 @@
       {revealed}
       {focusKey}
       {realityLink}
-      onPlay={playFullStory}
       onSelect={select}
       onReveal={reveal}
       onRevealWatchFor={revealWatchFor}
@@ -345,6 +352,7 @@
       label={heroLabel}
       note={selected?.reveals === "beyond" ? m.header_lore_beyond() : undefined}
       {duration}
+      action={lore.story && isReady && !selected ? playStory : undefined}
     />
 
     <div class="lore-drawer-body">
