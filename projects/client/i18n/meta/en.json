@@ -15573,7 +15573,7 @@
       "default": "Finished watching",
       "description": "Heading on the check-in Live Activity once the movie or episode being watched has ended."
     },
-    "text_checkin_toggle_end_time_hint": {
+    "label_checkin_toggle_end_time_hint": {
       "default": "Switches between the time left and the time it ends",
       "description": "Spoken hint for the time row of the check-in Live Activity, which switches the remaining time for the end time when tapped."
     },
