@@ -54,6 +54,7 @@
   label={m.label_lore_story({ title: chapter.title })}
   title={chapter.title}
   cardKey={card?.key}
+  canStep={(delta) => index + delta >= 0}
   onStep={step}
   {onClose}
 >

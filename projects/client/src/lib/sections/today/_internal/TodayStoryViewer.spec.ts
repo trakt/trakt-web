@@ -456,7 +456,7 @@ describe('TodayStoryViewer', () => {
     await fireEvent.click(zone, { detail: 0 });
 
     await waitFor(() =>
-      expect(document.querySelectorAll('.viewer-slide')).toHaveLength(1),
+      expect(document.querySelectorAll('.story-slide')).toHaveLength(1),
     );
     expect(document.activeElement).toHaveAttribute('aria-label', 'Next story');
   });

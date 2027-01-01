@@ -154,6 +154,7 @@
     .filter(Boolean)
     .join(" · ")}
   cardKey={isEnding ? `end-${shown.length}` : card?.key}
+  canStep={(delta) => position + delta >= 0 && position + delta <= shown.length}
   onStep={step}
   onHold={(isHeld) => (isHolding = isHeld)}
   onTogglePause={togglePause}

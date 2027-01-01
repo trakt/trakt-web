@@ -168,10 +168,12 @@ describe('LoreFullStory', () => {
   it('should stay on a card that is held down', async () => {
     const { dialog } = await render();
 
-    await fireEvent.pointerDown(dialog, { clientX: 300 });
+    const next = dialog.querySelector('[data-zone="next"]') as Element;
+
+    await fireEvent.pointerDown(next);
     await new Promise((done) => setTimeout(done, 350));
-    await fireEvent.pointerUp(dialog, { clientX: 300 });
-    await fireEvent.click(dialog, { clientX: 300 });
+    await fireEvent.pointerUp(next);
+    await fireEvent.click(next);
 
     expect(screen.getByText('Setup one')).toBeTruthy();
   });

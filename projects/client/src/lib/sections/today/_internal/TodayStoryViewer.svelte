@@ -4,11 +4,14 @@
   import { replaceDrawerUrl } from "$lib/components/drawer/replaceDrawerUrl.ts";
   import CaretLeftIcon from "$lib/components/icons/CaretLeftIcon.svelte";
   import CaretRightIcon from "$lib/components/icons/CaretRightIcon.svelte";
-  import type { SwipeDirection } from "$lib/components/gestures/models/SwipeDirection";
-  import SwipeX from "$lib/components/gestures/SwipeX.svelte";
   import CloseIcon from "$lib/components/icons/CloseIcon.svelte";
   import GridIcon from "$lib/components/icons/GridIcon.svelte";
   import InfoIcon from "$lib/components/icons/InfoIcon.svelte";
+  import { STORY_TRANSITION } from "$lib/components/story/STORY_TRANSITION.ts";
+  import StorySlides from "$lib/components/story/StorySlides.svelte";
+  import type { StoryTapZone } from "$lib/components/story/StoryTapZone.ts";
+  import { toStoryStep } from "$lib/components/story/toStoryStep.ts";
+  import { useStoryPress } from "$lib/components/story/useStoryPress.svelte.ts";
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
   import { useTrack } from "$lib/features/analytics/useTrack.ts";
   import * as m from "$lib/features/i18n/messages.ts";
@@ -18,9 +21,8 @@
   import { safeLocalStorage } from "$lib/utils/storage/safeStorage.ts";
   import { time } from "$lib/utils/timing/time.ts";
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
-  import { onMount, tick, untrack } from "svelte";
-  import { cubicOut } from "svelte/easing";
-  import { fade, fly } from "svelte/transition";
+  import { onMount, untrack } from "svelte";
+  import { fade } from "svelte/transition";
   import type { TodayCloseReason } from "../models/TodayCloseReason.ts";
   import type { TodayStoryFrame } from "../models/TodayStoryFrame.ts";
   import type { TodayStoryGroup } from "../models/TodayStoryGroup.ts";
@@ -29,7 +31,6 @@
   import { NOTHING_SHOWN } from "./NOTHING_SHOWN.ts";
   import { recordShown } from "./recordShown.ts";
   import TodayStoryFrameContent from "./TodayStoryFrameContent.svelte";
-  import type { TodayStoryTapZone } from "./TodayStoryTapZonesProps.ts";
   import type { TodayStoryViewerProps } from "./TodayStoryViewerProps.ts";
   import { toFrameMedia } from "./toFrameMedia.ts";
   import { toOpenState } from "./toOpenState.ts";
@@ -37,10 +38,6 @@
 
   const FRAME_DURATION = time.seconds(10);
   const FLIP_HINT_SEEN_KEY = "trakt-today-flip-hint-seen";
-  const HOLD_THRESHOLD = time.seconds(0.3);
-  const STORY_TRANSITION = 150;
-  const SWIPE_DRAG_CAP = 0.25;
-  const SWIPE_DIRECTIONS: SwipeDirection[] = ["left", "right"];
 
   const { groups: initialGroups, startKey, source, onClose }:
     TodayStoryViewerProps = $props();
@@ -79,44 +76,20 @@
   const cover = $derived(frame ? toFrameMedia(frame).cover.url.medium : null);
 
   const isReducedMotion = useMedia(WellKnownMediaQuery.reducedMotion);
-  const isTouch = useMedia(WellKnownMediaQuery.touch);
-  let slideSign = $state(1);
-  let swipeOffset = $state(0);
-
-  const slideAway = (
-    _node: Element,
-    { from, to, duration }: { from: number; to: string; duration: number },
-  ) => ({
-    duration,
-    easing: cubicOut,
-    css: (t: number, u: number) =>
-      `transform: translateX(calc(${from}px + ${to} * ${u})); opacity: ${t}`,
-  });
+  let slideDirection = $state<1 | -1>(1);
 
   const transitionDuration = $derived($isReducedMotion ? 0 : STORY_TRANSITION);
-  const slideIn = $derived({
-    x: `${slideSign * 33}%`,
-    duration: transitionDuration,
-  });
-  const slideOut = $derived({
-    from: swipeOffset,
-    to: `${-slideSign * 33}%`,
-    duration: transitionDuration,
-  });
 
   let isFlipped = $state(false);
   let isFlipHintSeen = $state(
     safeLocalStorage.getItem(FLIP_HINT_SEEN_KEY) === "true",
   );
-  let isHeld = $state(false);
+  const press = useStoryPress(() => dialog);
   let isPageHidden = $state(false);
   let isUsingAction = $state(false);
-  let pressedAt = 0;
-  let lastPressDuration = 0;
-  let lastPointerType = "";
 
   const isPaused = $derived(
-    isHeld || isPageHidden || isUsingAction || isFlipped,
+    press.isHeld || isPageHidden || isUsingAction || isFlipped,
   );
 
   const isHinting = $derived(!isFlipHintSeen && currentFrame === 0);
@@ -130,52 +103,6 @@
   const toggleFlip = () => {
     isFlipped = !isFlipped;
     markFlipHintSeen();
-  };
-
-  const returnFocusAfterPointer = (event: MouseEvent) => {
-    if (event.detail > 0) dialog?.focus({ preventScroll: true });
-  };
-
-  const keepKeyboardFocus = (
-    { zone, event }: { zone: TodayStoryTapZone; event: MouseEvent },
-  ) => {
-    if (event.detail > 0) return;
-
-    tick().then(() =>
-      [
-        ...(dialog?.querySelectorAll<HTMLElement>(`[data-zone="${zone}"]`) ??
-          []),
-      ]
-        .at(-1)
-        ?.focus(),
-    );
-  };
-
-  const flipOnTap = (event: MouseEvent) => {
-    const isMouse = event.detail > 0 && lastPointerType === "mouse";
-    if (!isMouse) onTap(toggleFlip)(event);
-  };
-
-  const press = (event: PointerEvent) => {
-    lastPointerType = event.pointerType;
-    isHeld = true;
-    pressedAt = Date.now();
-  };
-
-  const release = () => {
-    if (!isHeld) return;
-    isHeld = false;
-    lastPressDuration = Date.now() - pressedAt;
-  };
-
-  const onTap = (move: () => void) => (event: MouseEvent) => {
-    returnFocusAfterPointer(event);
-
-    if (lastPressDuration > HOLD_THRESHOLD) {
-      lastPressDuration = 0;
-      return;
-    }
-    move();
   };
 
   const isInsideAction = (target: EventTarget | null) =>
@@ -232,7 +159,7 @@
     if (!shown) return;
 
     resetFrameState();
-    slideSign = (index >= groupIndex ? 1 : -1) * (isRtl() ? -1 : 1);
+    slideDirection = index >= groupIndex ? 1 : -1;
     groupKey = shown.key;
     frameIndex = frame;
     enterGroup(shown);
@@ -264,41 +191,38 @@
     }
   };
 
-  const tapZone = (zone: TodayStoryTapZone, event: MouseEvent) => {
-    if (zone === "previous") onTap(previous)(event);
-    if (zone === "next") onTap(next)(event);
-    if (zone === "flip") flipOnTap(event);
-    keepKeyboardFocus({ zone, event });
+  const tapZone = (zone: StoryTapZone, event: MouseEvent) => {
+    const isMouse = event.detail > 0 && press.pointerType === "mouse";
+    if (zone === "flip" && isMouse) return;
+
+    const move = { previous, flip: toggleFlip, next }[zone];
+    press.tap({ zone, event, move });
   };
 
   const nextGroup = (event: MouseEvent) => {
-    returnFocusAfterPointer(event);
+    press.returnFocusAfterPointer(event);
     if (groupIndex < groups.length - 1) showGroup(groupIndex + 1, 0);
   };
 
   const previousGroup = (event: MouseEvent) => {
-    returnFocusAfterPointer(event);
+    press.returnFocusAfterPointer(event);
     if (groupIndex > 0) showGroup(groupIndex - 1, 0);
   };
 
   const isRtl = () => document.dir === "rtl";
 
-  const swipeGroup = (
-    { direction }: { direction: SwipeDirection | "inactive" },
-  ) => {
-    const isTowardsStart = (direction === "right") !== isRtl();
-    const target = isTowardsStart ? groupIndex - 1 : groupIndex + 1;
-    if (target < 0 || target >= groups.length) return;
+  const swipeGroup = (direction: 1 | -1) => {
+    const target = groupIndex + direction;
+    if (target < 0 || target >= groups.length) return false;
 
-    const sign = direction === "right" ? 1 : -1;
-    swipeOffset = sign * window.innerWidth * SWIPE_DRAG_CAP;
     showGroup(target, 0);
+    return true;
   };
 
-  const keyTriggers = [
-    { key: "ArrowRight", callback: () => (isRtl() ? previous() : next()) },
-    { key: "ArrowLeft", callback: () => (isRtl() ? next() : previous()) },
-  ];
+  const keyTriggers = ["ArrowRight", "ArrowLeft"].map((key) => ({
+    key,
+    callback: () => (toStoryStep(key, isRtl()) > 0 ? next() : previous()),
+  }));
 
   onMount(() => {
     if (group) {
@@ -424,22 +348,24 @@
       </ActionButton>
     </header>
 
-    <div class="viewer-stage" class:is-swipe-release={swipeOffset !== 0}>
-      {#if $isTouch}
-        <SwipeX
-          classList="viewer-slides"
-          directions={SWIPE_DIRECTIONS}
-          onSwipe={swipeGroup}
-        >
-          {#snippet indicator()}{/snippet}
-          {@render slides()}
-        </SwipeX>
-      {:else}
-        <div class="viewer-slides">
-          {@render slides()}
-        </div>
+    <StorySlides
+      slideKey={group?.key}
+      direction={slideDirection}
+      onSwipe={swipeGroup}
+    >
+      {#if frame}
+        {#key frame.key}
+          <TodayStoryFrameContent
+            {frame}
+            {isHinting}
+            bind:isFlipped
+            onTap={tapZone}
+            onPressStart={press.start}
+            onPressEnd={press.end}
+          />
+        {/key}
       {/if}
-    </div>
+    </StorySlides>
   </div>
 
   <div class="viewer-side">
@@ -453,31 +379,6 @@
     </ActionButton>
   </div>
 </dialog>
-
-{#snippet slides()}
-  {#key group?.key}
-    <div
-      class="viewer-slide"
-      in:fly={slideIn}
-      out:slideAway={slideOut}
-      onoutrostart={(event) => (event.currentTarget.inert = true)}
-      onoutroend={() => (swipeOffset = 0)}
-    >
-      {#if frame}
-        {#key frame.key}
-          <TodayStoryFrameContent
-            {frame}
-            {isHinting}
-            bind:isFlipped
-            onTap={tapZone}
-            onPressStart={press}
-            onPressEnd={release}
-          />
-        {/key}
-      {/if}
-    </div>
-  {/key}
-{/snippet}
 
 <style lang="scss">
   @use "$style/scss/mixins/index" as *;
@@ -619,35 +520,6 @@
       flex-grow: 1;
       min-width: 0;
     }
-
-    .viewer-stage {
-      position: relative;
-
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-      min-height: 0;
-
-      :global(.viewer-slides) {
-        display: grid;
-        grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-        flex-grow: 1;
-        min-height: 0;
-      }
-
-      &.is-swipe-release :global(.viewer-slides) {
-        transition: none;
-      }
-    }
-
-    .viewer-slide {
-      grid-area: 1 / 1;
-
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-    }
-
   }
 
   @keyframes today-story-timer {
