@@ -21,6 +21,7 @@
     sections,
     watch,
     image,
+    pictures,
     revealed,
     focusKey,
     realityLink,
@@ -64,13 +65,14 @@
 </script>
 
 {#snippet thumb(chapter: LoreV2Chapter)}
+  {@const picture = pictures.get(chapter.key)?.at(0)}
   <span
     class="row-thumb"
-    style:--lore-cover-position="{toCoverPosition(
-      lore.chapters.indexOf(chapter),
-    )}%"
+    class:is-crop={!picture}
+    style:--lore-cover-position="{picture?.focus ??
+      toCoverPosition(lore.chapters.indexOf(chapter))}%"
   >
-    <CrossOriginImage src={image} alt="" />
+    <CrossOriginImage src={picture?.url ?? image} fallback={image} alt="" />
   </span>
 {/snippet}
 
@@ -293,6 +295,9 @@
         height: 100%;
         object-fit: cover;
         object-position: var(--lore-cover-position) 30%;
+      }
+
+      &.is-crop :global(img) {
         transform: scale(2);
         transform-origin: var(--lore-cover-position) 35%;
       }

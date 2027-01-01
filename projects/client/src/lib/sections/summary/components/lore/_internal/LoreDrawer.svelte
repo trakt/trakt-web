@@ -33,6 +33,7 @@
   import LoreSkeleton from "./LoreSkeleton.svelte";
   import LoreStory from "./LoreStory.svelte";
   import type { LoreStoryPlace } from "./LoreStoryPlace.ts";
+  import { toChapterPictures } from "./toChapterPictures.ts";
   import { toChapterTexts } from "./toChapterTexts.ts";
   import { toEntriesLabel } from "./toEntriesLabel.ts";
   import { toFormLabel } from "./toFormLabel.ts";
@@ -126,6 +127,13 @@
           isAvailable,
         })
       : undefined,
+  );
+
+  const pictures = $derived(
+    $watch ? toChapterPictures(lore, $watch) : new Map(),
+  );
+  const selectedPictures = $derived(
+    selected ? (pictures.get(selected.key) ?? []) : [],
   );
 
   const nextStory = $derived(
@@ -303,6 +311,7 @@
       {sections}
       watch={$watch}
       image={media.cover.url.medium}
+      {pictures}
       {revealed}
       {focusKey}
       {realityLink}
@@ -331,7 +340,7 @@
 >
   <div class="trakt-lore-drawer" bind:this={body}>
     <RecapHero
-      image={media.cover.url.medium}
+      image={selectedPictures.at(0)?.url ?? media.cover.url.medium}
       heading={selected?.title ?? media.title}
       label={heroLabel}
       note={selected?.reveals === "beyond" ? m.header_lore_beyond() : undefined}
@@ -381,6 +390,7 @@
       next={nextStory}
       source={lore.source}
       image={media.cover.url.medium}
+      pictures={selectedPictures}
       onComplete={() => trackStory("complete")}
       onNextChapter={continueStory}
       onAllChapters={showAllChapters}
@@ -416,7 +426,7 @@
     .lore-drawer-body {
       display: flex;
       flex-direction: column;
-      padding-block: var(--ni-20) var(--gap-xl);
+      padding-block-start: var(--ni-20);
 
       :global(.trakt-tab-content) {
         padding: 0;

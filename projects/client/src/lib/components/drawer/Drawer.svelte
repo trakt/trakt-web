@@ -452,6 +452,10 @@
         }
       }
 
+      &:has(> .trakt-drawer-footer) .trakt-drawer-content::after {
+        display: none;
+      }
+
       .trakt-drawer-footer {
         padding-bottom: calc(
           var(--drawer-padding) + env(safe-area-inset-bottom, 0)

@@ -1,4 +1,5 @@
 import type { LoreV2 } from '$lib/requests/models/LoreV2.ts';
+import type { LoreChapterPictures } from './LoreChapterPictures.ts';
 import type { LoreWatch } from './LoreWatch.ts';
 import type { toLoreSections } from './toLoreSections.ts';
 
@@ -7,6 +8,7 @@ export type LoreChapterListProps = {
   sections: ReturnType<typeof toLoreSections>;
   watch: LoreWatch;
   image: HttpsUrl;
+  pictures: LoreChapterPictures;
   revealed: ReadonlySet<string>;
   focusKey: string | undefined;
   realityLink:
