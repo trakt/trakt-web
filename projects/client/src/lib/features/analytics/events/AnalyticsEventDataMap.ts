@@ -407,9 +407,13 @@ export type AnalyticsEventDataMap = {
   [AnalyticsEvent.MovieLoreOpen]: never;
   [AnalyticsEvent.MovieLoreTab]: MovieLoreTabType;
   [AnalyticsEvent.MovieLoreReveal]: never;
+  [AnalyticsEvent.MovieLoreChapter]: never;
+  [AnalyticsEvent.MovieLoreStory]: { action: 'start' | 'complete' };
   [AnalyticsEvent.ShowLoreOpen]: never;
   [AnalyticsEvent.ShowLoreTab]: MovieLoreTabType;
   [AnalyticsEvent.ShowLoreReveal]: never;
+  [AnalyticsEvent.ShowLoreChapter]: never;
+  [AnalyticsEvent.ShowLoreStory]: { action: 'start' | 'complete' };
 
   [AnalyticsEvent.BrandingDownload]: BrandingDownloadType;
 

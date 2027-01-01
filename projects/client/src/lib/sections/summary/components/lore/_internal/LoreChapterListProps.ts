@@ -1,0 +1,18 @@
+import type { LoreV2 } from '$lib/requests/models/LoreV2.ts';
+import type { LoreWatch } from './LoreWatch.ts';
+import type { toLoreSections } from './toLoreSections.ts';
+
+export type LoreChapterListProps = {
+  lore: LoreV2;
+  sections: ReturnType<typeof toLoreSections>;
+  watch: LoreWatch;
+  image: HttpsUrl;
+  revealed: ReadonlySet<string>;
+  focusKey: string | undefined;
+  realityLink:
+    | { href: string; noscroll: boolean; replacestate: boolean }
+    | undefined;
+  onSelect: (key: string) => void;
+  onReveal: (keys: ReadonlyArray<string>) => void;
+  onRevealWatchFor: (key: string) => void;
+};

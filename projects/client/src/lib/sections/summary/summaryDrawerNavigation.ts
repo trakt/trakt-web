@@ -14,6 +14,7 @@ import {
   SHOW_REPLIES_PARAM,
   SOURCE_PARAM,
   TAB_PARAM,
+  TOPIC_PARAM,
 } from '$lib/sections/summary/constants.ts';
 
 type CommentDrawerParams = {
@@ -26,6 +27,16 @@ const commentDrawerParams: CommentDrawerParams = {
   [SHOW_REPLIES_PARAM]: '',
 };
 
+type LoreDrawerParams = {
+  [TAB_PARAM]: string;
+  [TOPIC_PARAM]?: string;
+};
+
+const loreDrawerParams: LoreDrawerParams = {
+  [TAB_PARAM]: '',
+  [TOPIC_PARAM]: '',
+};
+
 const summaryDrawerParams = {
   [SummaryDrawers.Comments]: commentDrawerParams,
   [SummaryDrawers.Review]: commentDrawerParams,
@@ -36,8 +47,8 @@ const summaryDrawerParams = {
   [SummaryDrawers.Sentiment]: { [TAB_PARAM]: '' },
   [SummaryDrawers.SeasonRecap]: { [TAB_PARAM]: '' },
   [SummaryDrawers.Awards]: { [SOURCE_PARAM]: '' },
-  [SummaryDrawers.MovieLore]: { [TAB_PARAM]: '' },
-  [SummaryDrawers.ShowLore]: { [TAB_PARAM]: '' },
+  [SummaryDrawers.MovieLore]: loreDrawerParams,
+  [SummaryDrawers.ShowLore]: loreDrawerParams,
   [SummaryDrawers.PersonEpisodes]: {
     [CREDITED_SHOW_PARAM]: '',
     [CREDITED_POSITION_PARAM]: '',

@@ -1,0 +1,41 @@
+import { prependHttps } from '$lib/utils/url/prependHttps.ts';
+import type { LoreV2 } from '../models/LoreV2.ts';
+import type { LoreV2Response } from '../models/LoreV2Response.ts';
+
+export function mapToLoreV2(response?: LoreV2Response): LoreV2 | null {
+  if (!response) {
+    return null;
+  }
+
+  const chapters = response.chapters.filter((chapter) => chapter !== null);
+
+  if (chapters.length === 0 && response.watchFor.length === 0) {
+    return null;
+  }
+
+  return {
+    openingLine: response.openingLine,
+    source: response.source ?? null,
+    watchFor: response.watchFor.map((item, index) => ({
+      ...item,
+      key: `watch-${index}`,
+      season: item.season ?? null,
+    })),
+    chapters: chapters.map(
+      ({ locked, entries, season, ...chapter }, index) => ({
+        ...chapter,
+        key: `chapter-${index}`,
+        season: season ?? null,
+        isLocked: locked,
+        entries: entries.map((entry, entryIndex) => ({
+          key: `entry-${entryIndex}`,
+          title: entry.title,
+          text: entry.text,
+          inSource: entry.inSource ?? null,
+          when: entry.when ?? null,
+        })),
+      }),
+    ),
+    attribution: prependHttps(response.attribution) ?? null,
+  };
+}

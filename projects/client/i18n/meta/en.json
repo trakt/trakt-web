@@ -19642,6 +19642,255 @@
     "preview_feature_description_follow_cast_crew": {
       "default": "Follow actors, directors, writers and creators, and see when their next titles come out.",
       "description": "Description of the Follow cast & crew preview feature."
+    },
+    "button_text_lore_watched": {
+      "default": "Now you've watched",
+      "description": "Label of the lore pill on a title page once the viewer has watched the movie, or at least one season. Keep it short."
+    },
+    "button_label_open_lore_watched": {
+      "default": "Open Now you've watched for {title}",
+      "description": "Accessible label of the lore pill once the title has been watched.",
+      "variables": {
+        "title": {
+          "type": "string",
+          "description": "Title of the movie or show.",
+          "required": true
+        }
+      }
+    },
+    "text_lore_what_to_watch_for": {
+      "default": "What to watch for",
+      "description": "Second line of the lore pill, and the chip in the lore drawer, when no chapter is open yet. Keep it short."
+    },
+    "text_lore_entries_one": {
+      "default": "{count} entry",
+      "description": "Number of short texts inside a lore chapter, singular.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "How many there are.",
+          "required": true
+        }
+      }
+    },
+    "text_lore_entries_other": {
+      "default": "{count} entries",
+      "description": "Number of short texts inside a lore chapter, plural.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "How many there are.",
+          "required": true
+        }
+      }
+    },
+    "header_lore_keep_an_eye_on": {
+      "default": "Keep an eye on",
+      "description": "Heading of the list of details to look for while watching."
+    },
+    "header_lore_did_you_catch": {
+      "default": "Did you catch these?",
+      "description": "Heading of the same list once the viewer has watched and every answer is shown."
+    },
+    "header_lore_beyond": {
+      "default": "Goes past this story",
+      "description": "Warns that a lore chapter covers events after the story shown on screen, or from later works. Used as a heading and a small label."
+    },
+    "text_lore_after_you_watch": {
+      "default": "After you watch",
+      "description": "Neutral name of a hidden lore item that opens once the movie is watched. Must not give anything away."
+    },
+    "text_lore_hidden": {
+      "default": "{count} hidden to avoid spoilers",
+      "description": "Row in the lore list that stands in for the topics that would give away the story. {count} is how many topics it hides, from 1 up. Keep it short.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "Number of hidden topics."
+        }
+      }
+    },
+    "tab_text_lore_watch_first": {
+      "default": "Watch first",
+      "description": "Tab in the lore drawer with the titles to watch before this one and their recaps. Keep it short."
+    },
+    "text_lore_after_season": {
+      "default": "After season {season}",
+      "description": "Neutral name of a hidden lore item that opens once that season is finished.",
+      "variables": {
+        "season": {
+          "type": "number",
+          "description": "Season number.",
+          "required": true
+        }
+      }
+    },
+    "button_text_lore_show_anyway": {
+      "default": "Show it anyway",
+      "description": "Button that reveals a hidden lore item even though it spoils the story. Keep it short."
+    },
+    "button_label_lore_show_anyway": {
+      "default": "Show it anyway: {name}",
+      "description": "Accessible label of the Show it anyway button. {name} is the neutral name of the hidden item, such as After season 2.",
+      "variables": {
+        "name": {
+          "type": "string",
+          "description": "Neutral name of the hidden item.",
+          "required": true
+        }
+      }
+    },
+    "button_text_lore_view_as_story": {
+      "default": "View as story",
+      "description": "Button that shows a lore chapter as full screen cards, one at a time. Keep it short."
+    },
+    "text_lore_form_compare": {
+      "default": "Side by side",
+      "description": "Chip on a lore chapter that compares the source material with what is on screen."
+    },
+    "text_lore_form_timeline": {
+      "default": "Timeline",
+      "description": "Chip on a lore chapter whose entries are dated events in order."
+    },
+    "text_lore_form_readings": {
+      "default": "Different readings",
+      "description": "Chip on a lore chapter that sets out different interpretations."
+    },
+    "text_lore_reading": {
+      "default": "Reading {number}",
+      "description": "Label above one of several interpretations.",
+      "variables": {
+        "number": {
+          "type": "number",
+          "description": "Position of the interpretation, starting at 1.",
+          "required": true
+        }
+      }
+    },
+    "text_lore_on_screen": {
+      "default": "On screen",
+      "description": "Label above what the movie or show does, next to what the source material does."
+    },
+    "text_lore_source_book": {
+      "default": "In the book",
+      "description": "Label above what the source book does."
+    },
+    "text_lore_source_comic": {
+      "default": "In the comic",
+      "description": "Label above what the source comic does."
+    },
+    "text_lore_source_game": {
+      "default": "In the game",
+      "description": "Label above what the source video game does."
+    },
+    "text_lore_source_play": {
+      "default": "In the play",
+      "description": "Label above what the source stage play does."
+    },
+    "text_lore_source_film": {
+      "default": "In the film",
+      "description": "Label above what the earlier film this is based on does."
+    },
+    "text_lore_source_real_events": {
+      "default": "In real life",
+      "description": "Label above what happened in the real events the title is based on."
+    },
+    "text_lore_source_other": {
+      "default": "In the original",
+      "description": "Label above what the source material does when its kind is unknown."
+    },
+    "text_lore_more_with_vip_one": {
+      "default": "{count} more with VIP",
+      "description": "Title of the VIP upsell under the first entry of a locked lore chapter, singular.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "How many there are.",
+          "required": true
+        }
+      }
+    },
+    "text_lore_more_with_vip_other": {
+      "default": "{count} more with VIP",
+      "description": "Title of the VIP upsell under the first entry of a locked lore chapter, plural.",
+      "variables": {
+        "count": {
+          "type": "number",
+          "description": "How many there are.",
+          "required": true
+        }
+      }
+    },
+    "text_lore_upsell": {
+      "default": "Read every entry.",
+      "description": "Line under the count of extra lore entries that come with VIP."
+    },
+    "text_lore_reality_check": {
+      "default": "What really happened, and what was changed.",
+      "description": "Text of the link from the lore drawer to the Reality Check of a true story."
+    },
+    "text_lore_next": {
+      "default": "Next",
+      "description": "Label before the button that opens the next lore chapter."
+    },
+    "button_text_lore_keep_going": {
+      "default": "Keep going",
+      "description": "Button on the last story card that starts the next lore chapter. Keep it short."
+    },
+    "text_lore_the_end": {
+      "default": "The end",
+      "description": "Label on the last story card when there is no further chapter."
+    },
+    "header_lore_last_one": {
+      "default": "That's the last one",
+      "description": "Heading on the last story card when there is no further chapter."
+    },
+    "text_lore_all_in_list": {
+      "default": "Everything you can open is in the list.",
+      "description": "Text on the last story card when there is no further topic to read."
+    },
+    "button_text_lore_back_to_list": {
+      "default": "Back to the list",
+      "description": "Button on the last story card. Returns to the list of lore topics. Keep it short."
+    },
+    "label_lore_story": {
+      "default": "Story: {title}",
+      "description": "Accessible name of the full screen story cards. {title} is the chapter title.",
+      "variables": {
+        "title": {
+          "type": "string",
+          "description": "Title of the lore chapter.",
+          "required": true
+        }
+      }
+    },
+    "button_label_lore_previous_card": {
+      "default": "Previous card",
+      "description": "Accessible label of the arrow that goes back one story card."
+    },
+    "button_label_lore_next_card": {
+      "default": "Next card",
+      "description": "Accessible label of the arrow that goes forward one story card."
+    },
+    "button_label_lore_close_story": {
+      "default": "Close story",
+      "description": "Accessible label of the button that closes the story cards."
+    },
+    "text_lore_card_position": {
+      "default": "{current} of {total}",
+      "description": "Which story card is shown, out of how many.",
+      "variables": {
+        "current": {
+          "type": "number",
+          "description": "Position of the card.",
+          "required": true
+        },
+        "total": {
+          "type": "number",
+          "description": "Number of cards.",
+          "required": true
+        }
+      }
     }
   }
 }

@@ -22,6 +22,7 @@
   import Lists from "./components/lists/Lists.svelte";
   import MediaSummary from "./components/media/MediaSummary.svelte";
   import MediaSummaryV2 from "./components/media/v2/MediaSummary.svelte";
+  import LorePill from "./components/lore/LorePill.svelte";
   import ShowLorePill from "./components/movie-lore/ShowLorePill.svelte";
   import SeasonRecapPill from "./components/recap/SeasonRecapPill.svelte";
   import Sentiment from "./components/sentiment/Sentiment.svelte";
@@ -75,7 +76,11 @@
   </RenderForFeature>
   <RenderForFeature flag={FeatureFlag.MovieLore}>
     {#snippet enabled()}
-      <ShowLorePill show={media} {seasons} />
+      <LorePill {media} {seasons} {realityCheck}>
+        {#snippet fallback()}
+          <ShowLorePill show={media} {seasons} />
+        {/snippet}
+      </LorePill>
     {/snippet}
   </RenderForFeature>
 {/snippet}
