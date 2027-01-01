@@ -11,6 +11,7 @@
     label,
     note,
     duration,
+    action,
     children,
   }: RecapDrawerShellProps = $props();
 </script>
@@ -26,7 +27,7 @@
     class="trakt-recap-drawer-shell"
     data-audience={isVip ? "vip" : "standard"}
   >
-    <RecapHero {image} {heading} {label} {note} {duration} />
+    <RecapHero {image} {heading} {label} {note} {duration} {action} />
 
     <div class="recap-drawer-body">
       {@render children()}
