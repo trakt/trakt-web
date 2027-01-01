@@ -8,6 +8,7 @@ export enum FeatureFlag {
   LivingPoster = 'living-poster',
   CharacterPortraits = 'character-portraits',
   MovieLore = 'movie-lore',
+  LoreStory = 'lore-story',
   SocialHub = 'social-hub',
   WatchWith = 'watch-with',
   FollowCastCrew = 'follow-cast-crew',

@@ -316,16 +316,22 @@
 {#if loreEntry}
   <RenderForFeature flag={FeatureFlag.MovieLore}>
     {#snippet enabled()}
-      <LoreDrawerHost
-        media={loreEntry}
-        {seasons}
-        {realityCheck}
-        onClose={close}
-      >
-        {#snippet fallback()}
-          <MovieLoreDrawerHost media={loreEntry} onClose={close} />
+      {#snippet firstLore()}
+        <MovieLoreDrawerHost media={loreEntry} onClose={close} />
+      {/snippet}
+
+      <RenderForFeature flag={FeatureFlag.LoreStory} audience="director">
+        {#snippet enabled()}
+          <LoreDrawerHost
+            media={loreEntry}
+            {seasons}
+            {realityCheck}
+            onClose={close}
+            fallback={firstLore}
+          />
         {/snippet}
-      </LoreDrawerHost>
+        {@render firstLore()}
+      </RenderForFeature>
     {/snippet}
   </RenderForFeature>
 {/if}

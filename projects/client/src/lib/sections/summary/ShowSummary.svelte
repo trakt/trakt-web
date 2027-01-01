@@ -68,6 +68,10 @@
   );
 </script>
 
+{#snippet showLorePill()}
+  <ShowLorePill show={media} {seasons} />
+{/snippet}
+
 {#snippet recapPill()}
   <RenderForFeature flag={FeatureFlag.SeasonRecap}>
     {#snippet enabled()}
@@ -76,11 +80,17 @@
   </RenderForFeature>
   <RenderForFeature flag={FeatureFlag.MovieLore}>
     {#snippet enabled()}
-      <LorePill {media} {seasons} {realityCheck}>
-        {#snippet fallback()}
-          <ShowLorePill show={media} {seasons} />
+      <RenderForFeature flag={FeatureFlag.LoreStory} audience="director">
+        {#snippet enabled()}
+          <LorePill
+            {media}
+            {seasons}
+            {realityCheck}
+            fallback={showLorePill}
+          />
         {/snippet}
-      </LorePill>
+        {@render showLorePill()}
+      </RenderForFeature>
     {/snippet}
   </RenderForFeature>
 {/snippet}

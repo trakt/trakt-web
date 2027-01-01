@@ -17350,6 +17350,14 @@
       "default": "See Oscar, Golden Globe, Emmy and festival wins and nominations on movie, show and person pages.",
       "description": "Description of the awards preview feature."
     },
+    "preview_feature_title_lore_story": {
+      "default": "Before you watch: full story",
+      "description": "Product feature name for the preview feature that opens the Before you watch page as topics with a story player. Keep \"Before you watch\" the same as in preview_feature_title_movie_lore."
+    },
+    "preview_feature_description_lore_story": {
+      "default": "Opens Before you watch as a page of topics, with a story you can play from beginning to end.",
+      "description": "Description of the preview feature that opens the Before you watch page as topics with a story player."
+    },
     "text_award_name_oscars_one": {
       "default": "Oscar",
       "description": "Short singular name of an award from the Academy Awards, used in labels like \"Oscar winner\". Keep it short. Proper name: keep it exactly as written in English and never translate it (e.g. keep \"Golden Globe\", not a literal translation like \"Gouden Bol\"). Only inflect it if the grammar of the count requires it."

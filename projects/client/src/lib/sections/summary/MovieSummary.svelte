@@ -52,14 +52,19 @@
   const listsLink = $derived(UrlBuilder.popularLists.movie(media.slug));
 </script>
 
+{#snippet movieLorePill()}
+  <MovieLorePill {media} />
+{/snippet}
+
 {#snippet lorePill()}
   <RenderForFeature flag={FeatureFlag.MovieLore}>
     {#snippet enabled()}
-      <LorePill {media} {realityCheck}>
-        {#snippet fallback()}
-          <MovieLorePill {media} />
+      <RenderForFeature flag={FeatureFlag.LoreStory} audience="director">
+        {#snippet enabled()}
+          <LorePill {media} {realityCheck} fallback={movieLorePill} />
         {/snippet}
-      </LorePill>
+        {@render movieLorePill()}
+      </RenderForFeature>
     {/snippet}
   </RenderForFeature>
 {/snippet}

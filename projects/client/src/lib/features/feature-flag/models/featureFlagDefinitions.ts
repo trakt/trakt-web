@@ -92,6 +92,13 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
     description: () => m.preview_feature_description_movie_lore(),
     audience: 'vip',
   },
+  [FeatureFlag.LoreStory]: {
+    icon: BookIcon,
+    title: () => m.preview_feature_title_lore_story(),
+    addedAt: new Date('2027-01-01'),
+    description: () => m.preview_feature_description_lore_story(),
+    audience: 'director',
+  },
   [FeatureFlag.SocialHub]: {
     icon: FriendsIcon,
     title: () => m.preview_feature_title_social_hub(),
