@@ -51,6 +51,7 @@
     width: 100%;
     min-height: var(--recap-accordion-trigger-height);
     padding-inline: var(--recap-accordion-trigger-padding, 0);
+    border-radius: var(--recap-accordion-trigger-radius, 0);
 
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
