@@ -16400,6 +16400,114 @@
       "default": "Your collection always comes over in full.",
       "description": "Note under the Jellyfin history choice: the collection always syncs in full."
     },
+    "label_watched_date": {
+      "default": "Watched {date}",
+      "description": "Spoken label for when a movie or episode was watched, read aloud by VoiceOver on a history card. The date is already written out, such as yesterday or November 3.",
+      "variables": {
+        "date": {
+          "type": "string"
+        }
+      }
+    },
+    "label_calendar_day_today": {
+      "default": "Today, {day}",
+      "description": "Spoken label for today's day in the calendar's week strip and month grid, ahead of any release count. The day is already written out, such as 12 November.",
+      "variables": {
+        "day": {
+          "type": "string"
+        }
+      }
+    },
+    "label_calendar_day_releases_one": {
+      "default": "{day}, 1 release",
+      "description": "Spoken label for a day in the calendar's month grid that has one movie or episode coming out. The day is already written out, such as 12 November.",
+      "variables": {
+        "day": {
+          "type": "string"
+        }
+      }
+    },
+    "label_calendar_day_releases": {
+      "default": "{day}, {count} releases",
+      "description": "Spoken label for a day in the calendar's month grid that has movies or episodes coming out. The day is already written out, such as 12 November, and the count is an already formatted number other than 1.",
+      "variables": {
+        "day": {
+          "type": "string"
+        },
+        "count": {
+          "type": "string"
+        }
+      }
+    },
+    "label_history_day_plays_one": {
+      "default": "{day}, 1 play",
+      "description": "Spoken label for a day in the history week strip that has one play. The day is already written out, such as 12 November.",
+      "variables": {
+        "day": {
+          "type": "string"
+        }
+      }
+    },
+    "label_history_day_plays": {
+      "default": "{day}, {count} plays",
+      "description": "Spoken label for a day in the history week strip that has several plays. The day is already written out, such as 12 November, and the count is an already formatted number other than 1.",
+      "variables": {
+        "day": {
+          "type": "string"
+        },
+        "count": {
+          "type": "string"
+        }
+      }
+    },
+    "button_label_move_photo_up": {
+      "default": "Move photo up",
+      "description": "Screen reader action that moves the photo being cropped up on screen."
+    },
+    "button_label_move_photo_down": {
+      "default": "Move photo down",
+      "description": "Screen reader action that moves the photo being cropped down on screen."
+    },
+    "button_label_move_photo_left": {
+      "default": "Move photo left",
+      "description": "Screen reader action that moves the photo being cropped left on screen."
+    },
+    "button_label_move_photo_right": {
+      "default": "Move photo right",
+      "description": "Screen reader action that moves the photo being cropped right on screen."
+    },
+    "text_local_network_usage_description": {
+      "default": "Trakt connects to media servers on your network to play your titles.",
+      "description": "The system's permission prompt asking to find and connect to devices on the local network, so the app can play from a media server such as Plex."
+    },
+    "link_text_open_source_licenses": {
+      "default": "Open source licenses",
+      "description": "Settings row, and the title of the page it opens: the open source software in the app and its license texts."
+    },
+    "text_welcome_consent": {
+      "default": "By continuing, you agree to our [Terms of Use]({terms}) and [Privacy Policy]({privacy}).",
+      "description": "Line under the sign-in buttons on the welcome screen. The two bracketed phrases are links; keep the brackets and the {terms} and {privacy} placeholders as they are, and translate only the words inside the brackets and around them. The sentence is one string, not two link keys, so a language can order the words its own way.",
+      "variables": {
+        "terms": {
+          "type": "string"
+        },
+        "privacy": {
+          "type": "string"
+        }
+      }
+    },
+    "header_sidebar_other": {
+      "default": "Other",
+      "description": "Title for the collapsible sidebar section that holds the pages without a main tab, such as Calendar and History."
+    },
+    "text_stats_movies_count_one": {
+      "default": "1 movie",
+      "description": "Movie count label in shows vs movies breakdown when there is one movie."
+    },
+    "stat_text_plays_one": {
+      "default": "Play",
+      "description": "The plays label beside a count of exactly one. This should be as short and concise as possible."
+    },
     "error_text_jellyfin_invalid_server_url": {
       "default": "That isn't a web address Trakt can use. Enter the public address you use to open Jellyfin from outside your home, like https://jellyfin.example.com.",
       "description": "Error when the Jellyfin server address is not a valid address."
