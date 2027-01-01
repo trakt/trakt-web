@@ -6,7 +6,7 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import type { LoreMovie } from "$lib/requests/models/LoreMovie.ts";
   import WatchlistAction from "$lib/sections/media-actions/watchlist/WatchlistAction.svelte";
-  import { toWatchlistAddLabel } from "./toWatchlistAddLabel.ts";
+  import { toWatchlistAddLabel } from "./_internal/toWatchlistAddLabel.ts";
 
   const { films }: { films: ReadonlyArray<LoreMovie> } = $props();
 

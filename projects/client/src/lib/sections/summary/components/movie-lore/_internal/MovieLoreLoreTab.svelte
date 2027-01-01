@@ -3,7 +3,7 @@
   import RecapKeyMoments from "../../_internal/RecapKeyMoments.svelte";
   import RecapSource from "../../_internal/RecapSource.svelte";
   import { toLoreCopy } from "../toLoreCopy.ts";
-  import MovieLorePreviously from "./MovieLorePreviously.svelte";
+  import MovieLorePreviously from "../MovieLorePreviously.svelte";
   import type { MovieLoreLoreTabProps } from "./MovieLoreLoreTabProps.ts";
 
   const { lore, media, titleState, onReveal }: MovieLoreLoreTabProps = $props();

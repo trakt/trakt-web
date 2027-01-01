@@ -7,6 +7,7 @@
   import type { LoreV2Chapter } from "$lib/requests/models/LoreV2.ts";
   import { toPluralMessage } from "$lib/utils/formatting/string/toPluralMessage.ts";
   import RecapSource from "../../_internal/RecapSource.svelte";
+  import LoreRow from "./LoreRow.svelte";
   import LoreShowAnyway from "./LoreShowAnyway.svelte";
   import LoreWatchForList from "./LoreWatchForList.svelte";
   import type { LoreChapterListProps } from "./LoreChapterListProps.ts";
@@ -23,6 +24,7 @@
     revealed,
     focusKey,
     realityLink,
+    earlierTitles,
     onSelect,
     onReveal,
     onRevealWatchFor,
@@ -53,15 +55,9 @@
         ),
       })),
   );
-
-  const restoreFocus = (element: HTMLElement) => {
-    if (element.dataset.loreChapter !== focusKey) return;
-
-    element.focus({ preventScroll: true });
-  };
 </script>
 
-{#snippet thumb(chapter: LoreV2Chapter)}
+{#snippet cover(chapter: LoreV2Chapter)}
   {@const picture = pictures.get(chapter.key)?.at(0)}
   <span
     class="row-thumb"
@@ -76,6 +72,10 @@
 <div class="trakt-lore-chapter-list">
   {#if lore.openingLine}
     <p class="lore-opening" dir="auto">{lore.openingLine}</p>
+  {/if}
+
+  {#if !watch.hasWatched}
+    {@render earlierTitles?.()}
   {/if}
 
   {#if lore.watchFor.length > 0}
@@ -93,34 +93,18 @@
       <ul>
         {#each group.visible as chapter (chapter.key)}
           <li>
-            <button
-              type="button"
-              class="lore-row"
-              data-lore-chapter={chapter.key}
-              use:restoreFocus
+            <LoreRow
+              title={chapter.title}
+              teaser={chapter.teaser ?? toEntriesLabel(chapter.entryCount)}
+              note={chapter.reveals === "beyond"
+                ? m.header_lore_beyond()
+                : undefined}
+              isLocked={chapter.isLocked}
+              isFocused={chapter.key === focusKey}
               onclick={() => onSelect(chapter.key)}
             >
-              {@render thumb(chapter)}
-              <span class="row-copy">
-                <span class="bold" dir="auto">{chapter.title}</span>
-                <span class="secondary" dir="auto">
-                  {chapter.teaser ?? toEntriesLabel(chapter.entryCount)}
-                </span>
-                {#if chapter.reveals === "beyond"}
-                  <span class="row-note small">{m.header_lore_beyond()}</span>
-                {/if}
-              </span>
-              <span class="row-end">
-                {#if chapter.isLocked}
-                  <LockIcon />
-                  <span class="visually-hidden">VIP</span>
-                {:else}
-                  <span class="row-caret" aria-hidden="true">
-                    <CaretRightIcon />
-                  </span>
-                {/if}
-              </span>
-            </button>
+              {#snippet thumb()}{@render cover(chapter)}{/snippet}
+            </LoreRow>
           </li>
         {/each}
         {#each group.hidden as { note, isLocked, keys } (`${note}-${isLocked}`)}
@@ -153,6 +137,10 @@
       </ul>
     </section>
   {/each}
+
+  {#if watch.hasWatched}
+    {@render earlierTitles?.()}
+  {/if}
 
   {#if realityLink}
     <div class="lore-reality">
@@ -216,40 +204,6 @@
       padding: var(--ni-12) 0;
     }
 
-    button.lore-row {
-      appearance: none;
-      background: none;
-      border: 0;
-      font: inherit;
-      color: inherit;
-      text-align: start;
-      cursor: pointer;
-      border-radius: var(--border-radius-s);
-      -webkit-tap-highlight-color: transparent;
-      transition: transform var(--transition-increment) ease-out;
-
-      &:active {
-        transform: scale(0.98);
-      }
-
-      &:focus-visible {
-        outline: var(--border-thickness-xs) solid currentColor;
-        outline-offset: var(--ni-2);
-      }
-
-      @include for-mouse {
-        &:hover {
-          .bold {
-            color: var(--color-text-emphasis);
-          }
-
-          .row-end {
-            opacity: 1;
-          }
-        }
-      }
-    }
-
     .lore-row.is-closed {
       flex-wrap: wrap;
       min-height: var(--ni-72);
@@ -301,10 +255,6 @@
       }
     }
 
-    .row-note {
-      color: var(--color-text-emphasis);
-    }
-
     .row-end,
     .row-caret {
       display: flex;
@@ -333,10 +283,6 @@
           color: var(--color-text-emphasis);
         }
       }
-    }
-
-    .visually-hidden {
-      @include visually-hidden;
     }
   }
 </style>

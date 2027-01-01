@@ -1,8 +1,8 @@
 import type { LoreMovie } from '$lib/requests/models/LoreMovie.ts';
 import type { MovieLore } from '$lib/requests/models/MovieLore.ts';
 import { describe, expect, it } from 'vitest';
-import { toLoreTitleState } from './toLoreTitleState.ts';
-import { toLoreTitles } from './toLoreTitles.ts';
+import { toLoreTitleState } from './_internal/toLoreTitleState.ts';
+import { toLoreTitles } from './_internal/toLoreTitles.ts';
 import { toWatchFirstTitles } from './toWatchFirstTitles.ts';
 
 function title(id: number, year: number | null): LoreMovie {

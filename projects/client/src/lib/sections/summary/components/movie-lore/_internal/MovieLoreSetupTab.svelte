@@ -1,6 +1,6 @@
 <script lang="ts">
   import RecapSource from "../../_internal/RecapSource.svelte";
-  import MovieLoreSetup from "./MovieLoreSetup.svelte";
+  import MovieLoreSetup from "../MovieLoreSetup.svelte";
   import MovieLoreWatchFirst from "./MovieLoreWatchFirst.svelte";
   import type { MovieLoreSetupTabProps } from "./MovieLoreSetupTabProps.ts";
 

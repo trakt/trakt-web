@@ -2,19 +2,17 @@
   import LockIcon from "$lib/components/icons/LockIcon.svelte";
   import TabView from "$lib/components/tabs/TabView.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
+  import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
   import { untrack } from "svelte";
   import { toLoreShows } from "../toLoreShows.ts";
-  import { useWatchedMovieIds } from "../useWatchedMovieIds.ts";
-  import { useWatchedShowIds } from "../useWatchedShowIds.ts";
-  import MovieLoreLocked from "./MovieLoreLocked.svelte";
+  import { useLoreTitles } from "../useLoreTitles.ts";
+  import MovieLoreLocked from "../MovieLoreLocked.svelte";
   import MovieLoreLoreTab from "./MovieLoreLoreTab.svelte";
   import MovieLoreProgress from "./MovieLoreProgress.svelte";
   import MovieLoreSetupTab from "./MovieLoreSetupTab.svelte";
   import type { MovieLoreBodyProps } from "./MovieLoreBodyProps.ts";
   import { MovieLoreTabs } from "./MovieLoreTabs.ts";
   import { toLoreProgress } from "./toLoreProgress.ts";
-  import { toLoreTitleState } from "./toLoreTitleState.ts";
-  import { toLoreTitles } from "./toLoreTitles.ts";
 
   const {
     lore,
@@ -25,33 +23,12 @@
     onReveal,
   }: MovieLoreBodyProps = $props();
 
-  const watchedIdsStore = useWatchedMovieIds();
-  const watchedIds = $derived($watchedIdsStore ?? new Set<number>());
-
-  const watchedShowIdsStore = useWatchedShowIds(
-    untrack(() => toLoreShows(lore)),
-  );
-  const watchedShowIds = $derived($watchedShowIdsStore ?? new Set<number>());
-
-  const isHistoryLoading = $derived(
-    $watchedIdsStore == null || $watchedShowIdsStore == null,
-  );
-
-  const titleState = $derived(
-    toLoreTitleState({
-      watchFirst: lore.watchFirst,
-      watchedIds,
-      watchedShowIds,
-    }),
-  );
-
-  const titles = $derived(
-    toLoreTitles({
-      watchFirst: lore.watchFirst,
-      earlier: lore.earlier,
-      previouslyShows: lore.previouslyShows,
-      state: titleState,
-    }),
+  const loreTitles = useLoreTitles({
+    lore$: fromRune(() => lore),
+    shows: untrack(() => toLoreShows(lore)),
+  });
+  const { titles, titleState, isLoading: isHistoryLoading } = $derived(
+    $loreTitles,
   );
 
   const progress = $derived(toLoreProgress(titles));

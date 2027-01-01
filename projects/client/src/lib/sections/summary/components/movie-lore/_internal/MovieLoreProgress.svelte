@@ -3,7 +3,7 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import RenderFor from "$lib/guards/RenderFor.svelte";
   import MovieLoreBadge from "./MovieLoreBadge.svelte";
-  import MovieLoreWatchlistAll from "./MovieLoreWatchlistAll.svelte";
+  import MovieLoreWatchlistAll from "../MovieLoreWatchlistAll.svelte";
   import { toLoreSignedOutLabel } from "./toLoreSignedOutLabel.ts";
   import type { MovieLoreProgressProps } from "./MovieLoreProgressProps.ts";
 

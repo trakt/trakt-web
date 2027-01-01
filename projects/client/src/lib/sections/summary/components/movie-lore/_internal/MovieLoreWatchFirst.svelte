@@ -3,12 +3,12 @@
   import { useAuth } from "$lib/features/auth/stores/useAuth.ts";
   import * as m from "$lib/features/i18n/messages.ts";
   import InlineMarkdown from "$lib/sections/components/markdown/InlineMarkdown.svelte";
-  import MovieLoreOptionalTitles from "./MovieLoreOptionalTitles.svelte";
+  import MovieLoreOptionalTitles from "../MovieLoreOptionalTitles.svelte";
   import MovieLoreProgressRing from "./MovieLoreProgressRing.svelte";
   import MovieLoreUpNext from "./MovieLoreUpNext.svelte";
   import MovieLoreWatchFirstRow from "./MovieLoreWatchFirstRow.svelte";
-  import { toLoreAnswerLabel } from "./toLoreAnswerLabel.ts";
-  import { toWatchFirstTitles } from "./toWatchFirstTitles.ts";
+  import { toLoreAnswerLabel } from "../toLoreAnswerLabel.ts";
+  import { toWatchFirstTitles } from "../toWatchFirstTitles.ts";
   import type { MovieLoreWatchFirstProps } from "./MovieLoreWatchFirstProps.ts";
 
   const { watchFirst, titles, isLoading }: MovieLoreWatchFirstProps = $props();

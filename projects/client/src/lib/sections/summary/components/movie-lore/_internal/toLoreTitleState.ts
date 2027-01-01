@@ -1,5 +1,5 @@
 import type { MovieLore } from '$lib/requests/models/MovieLore.ts';
-import type { LoreTitleState } from './LoreTitleState.ts';
+import type { LoreTitleState } from '../LoreTitleState.ts';
 
 type LoreTitleStateParams = {
   watchFirst: MovieLore['watchFirst'];

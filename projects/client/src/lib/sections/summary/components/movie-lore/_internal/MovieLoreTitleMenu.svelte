@@ -4,7 +4,7 @@
   import DefaultMediaPopupActions from "$lib/sections/lists/components/DefaultMediaPopupActions.svelte";
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
   import { useLoreEntry } from "../useLoreEntry.ts";
-  import type { WatchFirstTitle } from "./WatchFirstTitle.ts";
+  import type { WatchFirstTitle } from "../WatchFirstTitle.ts";
 
   const { title }: { title: Pick<WatchFirstTitle, "type" | "item"> } = $props();
 
