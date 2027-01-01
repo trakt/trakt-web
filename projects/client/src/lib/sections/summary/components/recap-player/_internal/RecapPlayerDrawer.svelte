@@ -1,6 +1,5 @@
 <script lang="ts">
   import Button from "$lib/components/buttons/Button.svelte";
-  import PlayArrowIcon from "$lib/components/icons/PlayArrowIcon.svelte";
   import { TagIntlProvider } from "$lib/components/media/tags/TagIntlProvider";
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
   import { useTrack } from "$lib/features/analytics/useTrack.ts";
@@ -10,6 +9,7 @@
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
   import { onMount } from "svelte";
   import RecapDrawerShell from "../../_internal/RecapDrawerShell.svelte";
+  import RecapHeroPlay from "../../_internal/RecapHeroPlay.svelte";
   import RecapSource from "../../_internal/RecapSource.svelte";
   import RecapInDepth from "../../_internal/RecapInDepth.svelte";
   import RecapSpoilerGuard from "../../_internal/RecapSpoilerGuard.svelte";
@@ -106,6 +106,13 @@
   );
 </script>
 
+{#snippet playRecap()}
+  <RecapHeroPlay
+    label={m.button_text_recap_play()}
+    onclick={() => play({ from: "season" })}
+  />
+{/snippet}
+
 <RecapDrawerShell
   {onClose}
   {isVip}
@@ -118,35 +125,24 @@
     ),
   })}
   {duration}
+  action={isGuarded ? undefined : playRecap}
 >
   <RecapSpoilerGuard {isGuarded} message={spoilerMessage} {onReveal}>
     <div class="trakt-recap-view">
-      <div class="recap-actions">
-        <Button
-          label={m.button_text_recap_play()}
-          style="outline"
-          color="default"
-          text="none"
-          onclick={() => play({ from: "season" })}
-        >
-          {m.button_text_recap_play()}
-          {#snippet icon()}<PlayArrowIcon />{/snippet}
-        </Button>
-        {#if storyLabel && isVip}
-          <span class="recap-from-start" class:is-loading={!canPlayStory}>
-            <Button
-              label={storyLabel}
-              style="ghost"
-              size="normal"
-              color="default"
-              text="none"
-              onclick={() => play({ from: "start" })}
-            >
-              {storyLabel}
-            </Button>
-          </span>
-        {/if}
-      </div>
+      {#if storyLabel && isVip}
+        <div class="recap-from-start" class:is-loading={!canPlayStory}>
+          <Button
+            label={storyLabel}
+            style="ghost"
+            size="normal"
+            color="default"
+            text="none"
+            onclick={() => play({ from: "start" })}
+          >
+            {storyLabel}
+          </Button>
+        </div>
+      {/if}
 
       <p class="recap-lead" dir="auto">
         <InlineMarkdown text={splitRecapSummary(recap.summary).lead} />
@@ -225,14 +221,9 @@
       }
     }
 
-    .recap-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--gap-s);
-    }
-
     .recap-from-start {
+      margin-block: calc(-1 * var(--ni-8)) calc(-1 * var(--ni-20));
+      margin-inline-start: calc(-1 * var(--ni-20));
       transition: opacity var(--transition-increment) ease-out;
 
       &.is-loading {
