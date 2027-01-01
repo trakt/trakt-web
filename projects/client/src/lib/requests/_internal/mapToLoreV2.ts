@@ -1,6 +1,29 @@
 import { prependHttps } from '$lib/utils/url/prependHttps.ts';
-import type { LoreV2 } from '../models/LoreV2.ts';
+import type { LoreV2, LoreV2Story } from '../models/LoreV2.ts';
 import type { LoreV2Response } from '../models/LoreV2Response.ts';
+
+function mapToStory(story: LoreV2Response['story']): LoreV2Story | null {
+  if (!story || story.cards.length === 0) {
+    return null;
+  }
+
+  return {
+    cards: story.cards.map(({ reveals, season, text, picture }, index) => ({
+      key: `card-${index}`,
+      reveals,
+      season: season ?? null,
+      text,
+      picture: picture
+        ? {
+            url: prependHttps(picture.url),
+            focus: picture.focus,
+            isGenerated: picture.generated,
+          }
+        : null,
+    })),
+    cardCount: story.cardCount,
+  };
+}
 
 export function mapToLoreV2(response?: LoreV2Response): LoreV2 | null {
   if (!response) {
@@ -37,5 +60,6 @@ export function mapToLoreV2(response?: LoreV2Response): LoreV2 | null {
       }),
     ),
     attribution: prependHttps(response.attribution) ?? null,
+    story: mapToStory(response.story),
   };
 }

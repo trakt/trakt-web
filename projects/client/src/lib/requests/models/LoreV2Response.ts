@@ -19,6 +19,24 @@ const LoreV2ChapterResponseSchema = z.object({
   locked: z.boolean(),
 });
 
+const LoreV2StoryResponseSchema = z.object({
+  cards: z.array(
+    z.object({
+      reveals: z.enum(['nothing', 'story']),
+      season: z.number().nullish(),
+      text: z.string(),
+      picture: z
+        .object({
+          url: z.string(),
+          focus: z.number(),
+          generated: z.boolean(),
+        })
+        .nullish(),
+    }),
+  ),
+  cardCount: z.number(),
+});
+
 export const LoreV2ResponseSchema = z.object({
   openingLine: z.string().nullable(),
   source: LoreV2SourceSchema.nullish().catch(null),
@@ -32,6 +50,7 @@ export const LoreV2ResponseSchema = z.object({
   ),
   chapters: z.array(LoreV2ChapterResponseSchema.nullable().catch(null)),
   attribution: z.string().nullish(),
+  story: LoreV2StoryResponseSchema.nullish().catch(null),
 });
 
 export type LoreV2Response = z.infer<typeof LoreV2ResponseSchema>;
