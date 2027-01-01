@@ -3835,6 +3835,91 @@
       "default": "Nobody follows you yet. People who follow you can be added as collaborators.",
       "description": "Empty-state text shown in the manage collaborators drawer when the user has no followers to add."
     },
+    "text_cta_shared_with_me_lists": {
+      "default": "Lists other people invite you to collaborate on show up here.",
+      "description": "Empty state for the lists owned by other users that the user collaborates on."
+    },
+    "warning_lists_limit": {
+      "default": "You've reached your list limit",
+      "description": "Warning text shown when a user on a paid plan has as many personal lists as the plan allows and attempts to create a new one."
+    },
+    "text_by_user": {
+      "default": "by {user}",
+      "description": "Names who made something, such as the owner of a list shown in a search result, before their username.",
+      "variables": {
+        "user": {
+          "type": "string"
+        }
+      }
+    },
+    "label_list_item_count_one": {
+      "default": "1 item",
+      "description": "Accessible label / tooltip for the item count shown next to a list that has one item."
+    },
+    "label_list_like_count": {
+      "default": "{count} likes",
+      "description": "Accessible label / tooltip for the like count shown next to a list or on a comment.",
+      "variables": {
+        "count": {
+          "type": "string"
+        }
+      }
+    },
+    "label_list_like_count_one": {
+      "default": "1 like",
+      "description": "Accessible label / tooltip for the like count shown next to a list or on a comment that has one like."
+    },
+    "text_manage_lists_empty": {
+      "default": "You don't have any lists yet.",
+      "description": "Shown in the manage lists sheet of a title when the account has no lists to add it to."
+    },
+    "label_list_added_on": {
+      "default": "Added {date}",
+      "description": "VoiceOver label for the day a title was added to a list or the library, shown on its row in a list sorted by date added and on library cards, e.g. \"Added Nov 4\". {date} is an already-formatted day.",
+      "variables": {
+        "date": {
+          "type": "string"
+        }
+      }
+    },
+    "label_list_rank": {
+      "default": "Number {rank} in the list",
+      "description": "VoiceOver label for a title's place in a list, shown on its row when the list is sorted by rank, e.g. \"Number 3 in the list\". {rank} is an already-formatted number.",
+      "variables": {
+        "rank": {
+          "type": "string"
+        }
+      }
+    },
+    "button_text_like": {
+      "default": "Like",
+      "description": "Menu item on a list's page that likes the list. A verb, keep it short."
+    },
+    "button_text_unlike": {
+      "default": "Unlike",
+      "description": "Menu item on a list's page that removes the account's like from the list. A verb, keep it short."
+    },
+    "button_text_copy_comment_text": {
+      "default": "Copy text",
+      "description": "Text for the menu item that copies a comment's text to the clipboard."
+    },
+    "button_text_comment_replies_one": {
+      "default": "1 reply",
+      "description": "Text for the button that opens the review replies dialog when the review has one reply."
+    },
+    "option_label_filter_included": {
+      "default": "Included",
+      "description": "Spoken value of a multi-select filter option, such as a genre, that results must match."
+    },
+    "text_media_reactions_own": {
+      "default": "Yours: {reactions}",
+      "description": "Read by screen readers on a title's reactions badge, before the most common reactions and the total. {reactions} is a list of the viewer's own reactions, e.g. 'Fire and Love'.",
+      "variables": {
+        "reactions": {
+          "type": "string"
+        }
+      }
+    },
     "button_label_add_collaborator": {
       "default": "Add {username} as a collaborator",
       "description": "Aria-label for the button that adds a user as a list collaborator.",
