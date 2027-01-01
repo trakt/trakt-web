@@ -35,6 +35,7 @@ async function render(next?: LoreV2Chapter) {
       next,
       source: null,
       image: 'https://example.com/cover.jpg' as HttpsUrl,
+      pictures: [],
       onNextChapter,
       onComplete,
       onAllChapters: vi.fn(),

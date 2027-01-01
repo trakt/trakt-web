@@ -6,6 +6,7 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import CrossOriginImage from "$lib/features/image/components/CrossOriginImage.svelte";
   import LoreStoryDialog from "../../_internal/LoreStoryDialog.svelte";
+  import LoreFullStoryPicture from "./LoreFullStoryPicture.svelte";
   import LoreStoryProgress from "./LoreStoryProgress.svelte";
   import type { LoreStoryProps } from "./LoreStoryProps.ts";
   import { toCoverPosition } from "./toCoverPosition.ts";
@@ -19,6 +20,7 @@
     next,
     source,
     image,
+    pictures,
     onComplete,
     onNextChapter,
     onAllChapters,
@@ -32,6 +34,9 @@
 
   const index = $derived(Math.min(position, cards.length - 1));
   const card = $derived(cards.at(index));
+  const activePicture = $derived(
+    Math.floor((index * pictures.length) / cards.length),
+  );
 
   function step(delta: number) {
     if (delta === 0) return;
@@ -59,11 +64,24 @@
   {onClose}
 >
   {#snippet art()}
-    <div
-      class="story-cover"
-      style:--lore-cover-position="{toCoverPosition(index)}%"
-    >
-      <CrossOriginImage src={image} alt="" />
+    <div class="story-art">
+      {#each pictures as scene, move (scene.key)}
+        <LoreFullStoryPicture
+          {scene}
+          {move}
+          cover={image}
+          isActive={move === activePicture}
+          isRunning
+          isDimmed={false}
+        />
+      {:else}
+        <div
+          class="story-cover"
+          style:--lore-cover-position="{toCoverPosition(index)}%"
+        >
+          <CrossOriginImage src={image} alt="" />
+        </div>
+      {/each}
     </div>
   {/snippet}
   {#snippet progress()}
@@ -167,6 +185,11 @@
       object-fit: cover;
       object-position: var(--lore-cover-position) 30%;
     }
+  }
+
+  .story-art {
+    position: absolute;
+    inset: 0;
 
     &::after {
       content: "";
