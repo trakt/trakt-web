@@ -21,7 +21,7 @@
   class:is-dimmed={isDimmed}
   class:is-wide={!scene.isGenerated}
   data-move={MOVES[move % MOVES.length]}
-  style:--picture-focus="{scene.focus}%"
+  style:--picture-focus={scene.focus}
   aria-hidden="true"
 >
   {#if !scene.isGenerated}
@@ -66,7 +66,13 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: var(--picture-focus) 30%;
+      --focus-stretch: 2.4%; /* a 6:5 picture on a phone */
+      object-position: clamp(
+          0%,
+          50% + (var(--picture-focus) - 50) * var(--focus-stretch),
+          100%
+        )
+        30%;
     }
 
     .picture-frame,
