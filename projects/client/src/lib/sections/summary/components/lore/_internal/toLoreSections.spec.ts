@@ -49,20 +49,17 @@ describe('toLoreSections', () => {
     expect(keys(open)).toEqual(['world']);
   });
 
-  it('should read on in the order of the list', () => {
-    expect(keys(sections(false).ordered)).toEqual([
-      'world',
-      'ending',
-      'book',
-      'sequel',
-    ]);
-    expect(keys(sections(true).ordered)).toEqual([
-      'ending',
-      'book',
-      'sequel',
-      'world',
-    ]);
-  });
+  it.each([false, true])(
+    'should put the safe chapters first when watched is %s',
+    (hasWatched) => {
+      expect(keys(sections(hasWatched).ordered)).toEqual([
+        'world',
+        'ending',
+        'book',
+        'sequel',
+      ]);
+    },
+  );
 
   it('should leave out the comparison when the reality check has it', () => {
     expect(keys(sections(true, true).ordered)).not.toContain('book');

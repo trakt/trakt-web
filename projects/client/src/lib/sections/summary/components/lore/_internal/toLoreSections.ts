@@ -22,9 +22,7 @@ export function toLoreSections({
     ...shown.filter(({ reveals }) => reveals === 'story'),
     ...shown.filter(({ reveals }) => reveals === 'beyond'),
   ];
-  const ordered = watch.hasWatched
-    ? [...after, ...before]
-    : [...before, ...after];
+  const ordered = [...before, ...after];
 
   return {
     before,

@@ -41,7 +41,7 @@
     chapters: sections.after,
   });
   const groups = $derived(
-    (watch.hasWatched ? [after, before] : [before, after])
+    [before, after]
       .filter(({ chapters }) => chapters.length > 0)
       .map((group) => ({
         ...group,
@@ -71,7 +71,11 @@
   </span>
 {/snippet}
 
-{#snippet watchFor()}
+<div class="trakt-lore-chapter-list">
+  {#if lore.openingLine}
+    <p class="lore-opening" dir="auto">{lore.openingLine}</p>
+  {/if}
+
   {#if lore.watchFor.length > 0}
     <LoreWatchForList
       items={lore.watchFor}
@@ -79,16 +83,6 @@
       {revealed}
       onReveal={onRevealWatchFor}
     />
-  {/if}
-{/snippet}
-
-<div class="trakt-lore-chapter-list">
-  {#if lore.openingLine}
-    <p class="lore-opening" dir="auto">{lore.openingLine}</p>
-  {/if}
-
-  {#if !watch.hasWatched}
-    {@render watchFor()}
   {/if}
 
   {#each groups as group (group.key)}
@@ -175,10 +169,6 @@
         </span>
       </Link>
     </div>
-  {/if}
-
-  {#if watch.hasWatched}
-    {@render watchFor()}
   {/if}
 
   {#if lore.attribution}
