@@ -1,4 +1,5 @@
 import { LoreV2ResponseMock } from '$mocks/data/summary/lore/response/LoreV2ResponseMock.ts';
+import { LoreV2StoryMock } from '$mocks/data/summary/lore/response/LoreV2StoryMock.ts';
 import { describe, expect, it } from 'vitest';
 import { LoreV2ResponseSchema } from '../models/LoreV2Response.ts';
 import { LoreV2Schema } from '../models/LoreV2.ts';
@@ -66,6 +67,34 @@ describe('mapToLoreV2', () => {
     };
 
     expect(mapToLoreV2(LoreV2ResponseSchema.parse(empty))).toBeNull();
+  });
+
+  it('should read a title without a story as no story', () => {
+    expect(map(LoreV2ResponseMock).story).toBeNull();
+  });
+
+  it('should key story cards and put pictures on https', () => {
+    const { story } = map({ ...LoreV2ResponseMock, story: LoreV2StoryMock });
+
+    expect(story?.cards.map(({ key }) => key)).toEqual([
+      'card-0',
+      'card-1',
+      'card-2',
+      'card-3',
+    ]);
+    expect(story?.cards.at(0)?.picture).toEqual({
+      url: 'https://media.trakt.tv/lore/movies/77/rock.webp',
+      focus: 30,
+      isGenerated: true,
+    });
+    expect(story?.cards.at(1)?.picture).toBeNull();
+  });
+
+  it('should keep the lore when the story cannot be read', () => {
+    const lore = map({ ...LoreV2ResponseMock, story: { cards: 'broken' } });
+
+    expect(lore.story).toBeNull();
+    expect(lore.chapters).toHaveLength(2);
   });
 
   it('should map a missing response to no lore', () => {

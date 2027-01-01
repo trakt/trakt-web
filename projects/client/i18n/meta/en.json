@@ -19891,6 +19891,58 @@
           "required": true
         }
       }
+    },
+    "button_text_lore_play_story": {
+      "default": "Play the story",
+      "description": "Button at the top of the lore of a movie or show. Plays the whole story as full screen picture cards, one after another."
+    },
+    "button_label_lore_play": {
+      "default": "Play",
+      "description": "Accessible label of the button that starts the story cards again after a pause."
+    },
+    "button_label_lore_pause": {
+      "default": "Pause",
+      "description": "Accessible label of the button that stops the story cards from moving on by themselves."
+    },
+    "text_lore_generated_art": {
+      "default": "Generated art",
+      "description": "Small note on a story card whose picture was made by a computer and is not from the movie or show. Keep it short."
+    },
+    "header_lore_story_begins_movie": {
+      "default": "This is where the film begins",
+      "description": "Heading on the last story card for somebody who has not watched the movie yet. The rest of the story would spoil it."
+    },
+    "header_lore_story_begins_show": {
+      "default": "This is where the show begins",
+      "description": "Heading on the last story card for somebody who has not finished a season of the show yet. The rest of the story would spoil it."
+    },
+    "header_lore_story_progress": {
+      "default": "That's as far as you've watched",
+      "description": "Heading on the last story card for somebody who has finished some seasons. The rest of the story would spoil the next ones."
+    },
+    "text_lore_story_opens_after_movie": {
+      "default": "The rest of the story opens after you watch.",
+      "description": "Explains why the story of a movie stops here."
+    },
+    "text_lore_story_opens_after_season": {
+      "default": "The rest opens as you finish each season.",
+      "description": "Explains why the story of a show stops here."
+    },
+    "header_lore_story_goes_on": {
+      "default": "The story goes on",
+      "description": "Heading on the last free story card, above an offer to get VIP."
+    },
+    "text_lore_story_upsell": {
+      "default": "Play the whole story",
+      "description": "Offer shown under the number of story cards that come with VIP."
+    },
+    "text_lore_story_end": {
+      "default": "Every part of this story has more behind it in the list.",
+      "description": "Shown after the last story card. The list is the list of lore topics the viewer came from."
+    },
+    "button_text_lore_play_again": {
+      "default": "Play again",
+      "description": "Button after the last story card. Starts the story from the first card."
     }
   }
 }

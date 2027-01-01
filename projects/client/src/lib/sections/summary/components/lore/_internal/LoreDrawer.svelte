@@ -28,6 +28,7 @@
   import LoreChapterList from "./LoreChapterList.svelte";
   import LoreChapterView from "./LoreChapterView.svelte";
   import type { LoreDrawerProps } from "./LoreDrawerProps.ts";
+  import LoreFullStory from "./LoreFullStory.svelte";
   import LoreSkeleton from "./LoreSkeleton.svelte";
   import LoreStory from "./LoreStory.svelte";
   import { toChapterTexts } from "./toChapterTexts.ts";
@@ -99,6 +100,7 @@
   let selectedKey = $state(page.url.searchParams.get(TOPIC_PARAM));
   let focusKey = $state<string>();
   let isStoryOpen = $state(false);
+  let isFullStoryOpen = $state(false);
   let listScroll = 0;
   let body = $state<HTMLElement>();
 
@@ -220,6 +222,17 @@
     trackStory("start");
   }
 
+  function playFullStory() {
+    isFullStoryOpen = true;
+    trackStory("start");
+  }
+
+  async function closeFullStory() {
+    isFullStoryOpen = false;
+    await tick();
+    body?.querySelector<HTMLElement>(".lore-play button")?.focus();
+  }
+
   function continueStory(key: string) {
     select(key);
     trackStory("start");
@@ -279,6 +292,7 @@
       {revealed}
       {focusKey}
       {realityLink}
+      onPlay={playFullStory}
       onSelect={select}
       onReveal={reveal}
       onRevealWatchFor={revealWatchFor}
@@ -359,6 +373,18 @@
       onClose={closeStory}
     />
   {/key}
+{/if}
+
+{#if isFullStoryOpen && lore.story && $watch}
+  <LoreFullStory
+    story={lore.story}
+    {media}
+    watch={$watch}
+    {isVip}
+    onReveal={trackReveal}
+    onComplete={() => trackStory("complete")}
+    onClose={closeFullStory}
+  />
 {/if}
 
 <style lang="scss">
