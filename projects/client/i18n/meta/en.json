@@ -15499,6 +15499,88 @@
       "default": "Under notification types, tick \"Playback Start\" and \"Playback Stop\" only.",
       "description": "Step 4 of the Jellyfin webhook setup. Playback Start and Playback Stop are option names in the Jellyfin interface."
     },
+    "text_new_episodes_with_range": {
+      "default": "{count} new episodes ({range})",
+      "description": "Notification subtitle for several episodes of one show released at the same time. The count is 2 or more. The range is the season and episode span, e.g. 'S1 • E1-8'.",
+      "variables": {
+        "count": {
+          "type": "number"
+        },
+        "range": {
+          "type": "string"
+        }
+      }
+    },
+    "text_notification_special_episode": {
+      "default": "Special {number}",
+      "description": "Notification episode number for a special, which is outside the numbered seasons, e.g. 'Special 1'.",
+      "variables": {
+        "number": {
+          "type": "number"
+        }
+      }
+    },
+    "text_notification_airs_now": {
+      "default": "Airs now",
+      "description": "Notification text for an episode that airs at the moment of the notification."
+    },
+    "text_notification_airs_at": {
+      "default": "Airs at {time}",
+      "description": "Notification text for an episode that airs later the same day. The time is the air time, e.g. '9:00 PM'.",
+      "variables": {
+        "time": {
+          "type": "string"
+        }
+      }
+    },
+    "text_notification_premieres_today": {
+      "default": "Premieres today!",
+      "description": "Notification text for a movie that releases on the day of the notification."
+    },
+    "text_settings_notifications_blocked": {
+      "default": "Notifications are turned off for Trakt. Turn them on in Settings to get your reminders.",
+      "description": "Message in the mobile app's notification settings when the phone's own Settings app blocks the app's notifications. Settings is the system app."
+    },
+    "text_settings_push_notifications": {
+      "default": "Push notifications",
+      "description": "Switch in the mobile app's notification settings that turns on notifications about what other people do, such as following you or replying to you."
+    },
+    "description_settings_push_notifications": {
+      "default": "New followers, replies, likes, comments and shared lists.",
+      "description": "Text under the push notifications switch in the mobile app's notification settings, listing what the notifications are about."
+    },
+    "description_widget_history": {
+      "default": "See what you watched last, at a glance.",
+      "description": "Description shown in the widget gallery/picker for the History home-screen widget."
+    },
+    "description_widget_explore": {
+      "default": "Find your next watch: trending now, today or this week.",
+      "description": "Description shown in the widget gallery/picker for the Explore (trending movies and shows) home-screen widget."
+    },
+    "description_widget_calendar": {
+      "default": "See what's dropping next: episodes, premieres and movies.",
+      "description": "Description shown in the widget gallery/picker for the Calendar home-screen widget."
+    },
+    "description_widget_shortcut": {
+      "default": "Open Trakt with one tap.",
+      "description": "Description shown in the widget gallery/picker for the Shortcut home-screen widget."
+    },
+    "text_widget_history_empty": {
+      "default": "No watch history yet",
+      "description": "Message shown in the History home-screen widget when the account has no watch history."
+    },
+    "text_checkin_finished": {
+      "default": "Finished watching",
+      "description": "Heading on the check-in Live Activity once the movie or episode being watched has ended."
+    },
+    "text_checkin_toggle_end_time_hint": {
+      "default": "Switches between the time left and the time it ends",
+      "description": "Spoken hint for the time row of the check-in Live Activity, which switches the remaining time for the end time when tapped."
+    },
+    "text_notification_launch_reminder": {
+      "default": "Open Trakt to keep getting reminders",
+      "description": "Notification that asks the person to open the app so their release reminders can be scheduled again."
+    },
     "text_jellyfin_webhook_step_item_types": {
       "default": "Under item types, tick \"Movies\" and \"Episodes\".",
       "description": "Step 5 of the Jellyfin webhook setup. Movies and Episodes are option names in the Jellyfin interface."
