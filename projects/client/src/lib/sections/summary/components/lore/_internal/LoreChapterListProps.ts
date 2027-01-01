@@ -14,7 +14,6 @@ export type LoreChapterListProps = {
   realityLink:
     | { href: string; noscroll: boolean; replacestate: boolean }
     | undefined;
-  onPlay: () => void;
   onSelect: (key: string) => void;
   onReveal: (keys: ReadonlyArray<string>) => void;
   onRevealWatchFor: (key: string) => void;

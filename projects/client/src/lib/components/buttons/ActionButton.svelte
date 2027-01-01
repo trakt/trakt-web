@@ -292,4 +292,15 @@
     margin: var(--ni-4);
   }
 
+  :global(#{$b}[data-size=xlarge]) {
+    --button-size: var(--ni-56);
+
+    min-width: var(--button-size);
+  }
+
+  :global(#{$b}[data-size=xlarge] svg) {
+    width: var(--ni-32);
+    height: var(--ni-32);
+  }
+
 </style>
