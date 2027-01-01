@@ -21,6 +21,7 @@
   import Lists from "./components/lists/Lists.svelte";
   import MediaSummary from "./components/media/MediaSummary.svelte";
   import MediaSummaryV2 from "./components/media/v2/MediaSummary.svelte";
+  import LorePill from "./components/lore/LorePill.svelte";
   import MovieLorePill from "./components/movie-lore/MovieLorePill.svelte";
   import Sentiment from "./components/sentiment/Sentiment.svelte";
   import SoundtrackList from "./components/soundtrack/SoundtrackList.svelte";
@@ -54,7 +55,11 @@
 {#snippet lorePill()}
   <RenderForFeature flag={FeatureFlag.MovieLore}>
     {#snippet enabled()}
-      <MovieLorePill {media} />
+      <LorePill {media} {realityCheck}>
+        {#snippet fallback()}
+          <MovieLorePill {media} />
+        {/snippet}
+      </LorePill>
     {/snippet}
   </RenderForFeature>
 {/snippet}
