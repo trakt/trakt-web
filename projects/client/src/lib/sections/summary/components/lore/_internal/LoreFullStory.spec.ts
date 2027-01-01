@@ -14,6 +14,7 @@ const toCard = (
   reveals: text.startsWith('Story') ? 'story' : 'nothing',
   season,
   text,
+  chapterKey: null,
   picture: null,
 });
 
@@ -46,6 +47,8 @@ async function render({
   const { container } = renderComponent(LoreFullStory, {
     props: {
       story: { cards, cardCount },
+      chapters: [],
+      onReadMore: vi.fn(),
       media: {
         title: 'The Keeper',
         type,

@@ -5,6 +5,7 @@ import { selectRealityCheck } from '$lib/utils/reality/selectRealityCheck.ts';
 import { toLoadableDocumentaryCheck } from '$lib/utils/reality/toLoadableDocumentaryCheck.ts';
 import { toLoadableData } from '$lib/utils/requests/toLoadableData.ts';
 import { LoreV2ResponseMock } from '$mocks/data/summary/lore/response/LoreV2ResponseMock.ts';
+import { LoreV2StoryMock } from '$mocks/data/summary/lore/response/LoreV2StoryMock.ts';
 import { RealityCheckPublicMappedMock } from '$mocks/data/summary/reality-check/mapped/RealityCheckPublicMappedMock.ts';
 import { server } from '$mocks/server.ts';
 import { renderComponent } from '$test/beds/component/renderComponent.ts';
@@ -245,5 +246,90 @@ describe('LoreDrawerHost', () => {
     expect(String(vi.mocked(goto).mock.lastCall?.[0])).toContain(
       'topic=chapter-0',
     );
+  });
+
+  const playStory = async () => {
+    const [setup, , letter] = LoreV2StoryMock.cards;
+    serve({
+      ...LoreV2ResponseMock,
+      story: {
+        cards: [
+          { ...setup, chapter: 0 },
+          { ...setup, text: 'Ships pass.', chapter: null },
+          { ...letter, chapter: 1 },
+        ],
+        cardCount: 3,
+      },
+    });
+    render();
+    await fireEvent.click(
+      await screen.findByRole('button', { name: 'Play the story' }),
+    );
+  };
+  const next = async () =>
+    fireEvent.keyDown(await screen.findByRole('dialog', { name: /Keeper/ }), {
+      key: 'ArrowRight',
+    });
+
+  it('should read more about a card and come back to the same card', async () => {
+    await playStory();
+    await next();
+    expect(screen.getByText('Ships pass.')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /^Read more/ })).toBeNull();
+
+    await next();
+    await fireEvent.click(
+      screen.getByRole('button', { name: /^Show it anyway: The Keeper/ }),
+    );
+    await fireEvent.click(
+      screen.getByRole('button', { name: 'Read more: The keeper' }),
+    );
+    expect(await screen.findByText('It was never sent.')).toBeTruthy();
+    expect(screen.queryByText('The keeper writes a letter.')).toBeNull();
+
+    await fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    expect(await screen.findByText('The keeper writes a letter.')).toBeTruthy();
+  });
+
+  it('should go back to the list after moving on to another topic', async () => {
+    await playStory();
+    await fireEvent.click(
+      screen.getByRole('button', { name: 'Read more: The island' }),
+    );
+    await screen.findByText('Nothing grows on it.');
+    await fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    await fireEvent.keyDown(
+      await screen.findByRole('dialog', { name: /Keeper/ }),
+      { key: 'Escape' },
+    );
+    await openIsland();
+    await fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+
+    expect(screen.queryByText('Nothing ever grew on the rock.')).toBeNull();
+    expect(await findChapter(/^The island/)).toBeTruthy();
+  });
+
+  it('should not offer a topic that Reality Check replaces', async () => {
+    const [setup] = LoreV2StoryMock.cards;
+    serve({
+      ...REAL_EVENTS_LORE,
+      story: {
+        cards: [
+          { ...setup, chapter: 0 },
+          { ...setup, text: 'Ships pass.', chapter: 1 },
+        ],
+        cardCount: 2,
+      },
+    });
+    render(RealityCheckPublicMappedMock);
+    await fireEvent.click(
+      await screen.findByRole('button', { name: 'Play the story' }),
+    );
+
+    expect(screen.queryByRole('button', { name: /^Read more/ })).toBeNull();
+    await next();
+    expect(
+      screen.getByRole('button', { name: 'Read more: The island' }),
+    ).toBeTruthy();
   });
 });

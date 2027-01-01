@@ -2,25 +2,36 @@ import { prependHttps } from '$lib/utils/url/prependHttps.ts';
 import type { LoreV2, LoreV2Story } from '../models/LoreV2.ts';
 import type { LoreV2Response } from '../models/LoreV2Response.ts';
 
-function mapToStory(story: LoreV2Response['story']): LoreV2Story | null {
+const toChapterKey = (index: number) => `chapter-${index}`;
+
+function mapToStory({ story, chapters }: LoreV2Response): LoreV2Story | null {
   if (!story || story.cards.length === 0) {
     return null;
   }
 
+  const shown = chapters.filter((chapter) => chapter !== null);
+  const findChapterKey = (position?: number | null) => {
+    const chapter = chapters[position ?? -1];
+    return chapter ? toChapterKey(shown.indexOf(chapter)) : null;
+  };
+
   return {
-    cards: story.cards.map(({ reveals, season, text, picture }, index) => ({
-      key: `card-${index}`,
-      reveals,
-      season: season ?? null,
-      text,
-      picture: picture
-        ? {
-            url: prependHttps(picture.url),
-            focus: picture.focus,
-            isGenerated: picture.generated,
-          }
-        : null,
-    })),
+    cards: story.cards.map(
+      ({ reveals, season, text, chapter, picture }, index) => ({
+        key: `card-${index}`,
+        reveals,
+        season: season ?? null,
+        text,
+        chapterKey: findChapterKey(chapter),
+        picture: picture
+          ? {
+              url: prependHttps(picture.url),
+              focus: picture.focus,
+              isGenerated: picture.generated,
+            }
+          : null,
+      }),
+    ),
     cardCount: story.cardCount,
   };
 }
@@ -47,7 +58,7 @@ export function mapToLoreV2(response?: LoreV2Response): LoreV2 | null {
     chapters: chapters.map(
       ({ locked, entries, season, ...chapter }, index) => ({
         ...chapter,
-        key: `chapter-${index}`,
+        key: toChapterKey(index),
         season: season ?? null,
         isLocked: locked,
         entries: entries.map((entry, entryIndex) => ({
@@ -60,6 +71,6 @@ export function mapToLoreV2(response?: LoreV2Response): LoreV2 | null {
       }),
     ),
     attribution: prependHttps(response.attribution) ?? null,
-    story: mapToStory(response.story),
+    story: mapToStory(response),
   };
 }

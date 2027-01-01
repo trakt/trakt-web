@@ -25,6 +25,7 @@ const LoreV2StoryResponseSchema = z.object({
       reveals: z.enum(['nothing', 'story']),
       season: z.number().nullish(),
       text: z.string(),
+      chapter: z.number().nullish(),
       picture: z
         .object({
           url: z.string(),

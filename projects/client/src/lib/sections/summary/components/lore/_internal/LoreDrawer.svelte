@@ -12,6 +12,7 @@
   import { SummaryDrawers } from "$lib/sections/summary/SummaryDrawers.ts";
   import { summaryDrawerNavigation } from "$lib/sections/summary/summaryDrawerNavigation.ts";
   import { TAB_PARAM, TOPIC_PARAM } from "$lib/sections/summary/constants.ts";
+  import type { LoreV2Chapter } from "$lib/requests/models/LoreV2.ts";
   import { toPluralMessage } from "$lib/utils/formatting/string/toPluralMessage.ts";
   import { fromRune } from "$lib/utils/store/fromRune.svelte.ts";
   import { onMount, tick } from "svelte";
@@ -31,6 +32,7 @@
   import LoreFullStory from "./LoreFullStory.svelte";
   import LoreSkeleton from "./LoreSkeleton.svelte";
   import LoreStory from "./LoreStory.svelte";
+  import type { LoreStoryPlace } from "./LoreStoryPlace.ts";
   import { toChapterTexts } from "./toChapterTexts.ts";
   import { toEntriesLabel } from "./toEntriesLabel.ts";
   import { toFormLabel } from "./toFormLabel.ts";
@@ -101,6 +103,7 @@
   let focusKey = $state<string>();
   let isStoryOpen = $state(false);
   let isFullStoryOpen = $state(false);
+  let storyPlace = $state<LoreStoryPlace>();
   let listScroll = 0;
   let body = $state<HTMLElement>();
 
@@ -194,6 +197,7 @@
   }
 
   function select(key: string) {
+    storyPlace = undefined;
     if (!selected) listScroll = scroller()?.scrollTop ?? 0;
     setSelectedKey(key);
     trackChapter();
@@ -201,7 +205,8 @@
   }
 
   function back() {
-    focusKey = selectedKey ?? undefined;
+    focusKey = storyPlace ? undefined : selectedKey ?? undefined;
+    isFullStoryOpen = storyPlace !== undefined;
     setSelectedKey(null);
     scrollTo(listScroll);
   }
@@ -222,7 +227,15 @@
     trackStory("start");
   }
 
+  function readMore(chapter: LoreV2Chapter, place: LoreStoryPlace) {
+    revealed.add(chapter.key);
+    select(chapter.key);
+    storyPlace = place;
+    isFullStoryOpen = false;
+  }
+
   function playFullStory() {
+    storyPlace = undefined;
     isFullStoryOpen = true;
     trackStory("start");
   }
@@ -246,6 +259,7 @@
 
   function showAllChapters() {
     isStoryOpen = false;
+    storyPlace = undefined;
     back();
   }
 </script>
@@ -375,13 +389,16 @@
   {/key}
 {/if}
 
-{#if isFullStoryOpen && lore.story && $watch}
+{#if isFullStoryOpen && lore.story && sections && $watch}
   <LoreFullStory
     story={lore.story}
+    chapters={sections.ordered}
     {media}
     watch={$watch}
     {isVip}
+    start={storyPlace}
     onReveal={trackReveal}
+    onReadMore={readMore}
     onComplete={() => trackStory("complete")}
     onClose={closeFullStory}
   />

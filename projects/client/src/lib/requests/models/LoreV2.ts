@@ -37,6 +37,7 @@ const LoreV2StorySchema = z.object({
       reveals: z.enum(['nothing', 'story']),
       season: z.number().nullable(),
       text: z.string(),
+      chapterKey: z.string().nullable(),
       picture: z
         .object({
           url: HttpsUrlSchema,
