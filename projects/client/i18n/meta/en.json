@@ -20200,7 +20200,7 @@
       "default": "We couldn't load your match. Retry.",
       "description": "Accessible label of the ring on a movie or show that shows an exclamation mark when the viewer's personal match score failed to load. Tapping it tries again."
     },
-    "text_cache_cleared": {
+    "label_cache_cleared": {
       "default": "Cache cleared",
       "description": "Spoken by VoiceOver after the user clears the image cache from Settings."
     },
