@@ -20161,6 +20161,62 @@
         }
       }
     },
+    "text_comment_send_uncertain": {
+      "default": "We couldn't confirm it was posted. Check the comments before you send it again.",
+      "description": "Shown in the comment editor when the connection dropped while sending a review or reply, so it may or may not have been posted."
+    },
+    "action_toast_action_uncertain": {
+      "default": "We couldn't confirm that went through. Check before you try again.",
+      "description": "Toast shown when the server failed or the connection dropped while saving a change, such as a note or a new list, so it may or may not have been saved."
+    },
+    "error_text_logout_incomplete": {
+      "default": "You were signed out, but your login couldn't be removed from this device. It may come back the next time you open the app.",
+      "description": "Message on the welcome screen after the user logged out but the app couldn't delete their saved login from the device."
+    },
+    "error_text_list_partial_results": {
+      "default": "Some of this list may be missing or out of date",
+      "description": "Shown in the header of a Home list when part of it failed to load, or a refresh failed behind what is already shown, alongside a retry action."
+    },
+    "text_failed_to_add_some_titles": {
+      "default": "Could not add {failed} of {total} titles to {name}",
+      "description": "Error shown when some of the titles sent to a list were added and others were not. The first variable is how many were not added, the second is how many were sent (always 2 or more), the third is the list name.",
+      "variables": {
+        "failed": {
+          "type": "string"
+        },
+        "total": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "error_text_rate_limited": {
+      "default": "Too many requests. Please try again in a moment.",
+      "description": "Message shown when an action or load fails because the account made too many requests to Trakt in a short time."
+    },
+    "button_label_match_retry": {
+      "default": "We couldn't load your match. Retry.",
+      "description": "Accessible label of the ring on a movie or show that shows an exclamation mark when the viewer's personal match score failed to load. Tapping it tries again."
+    },
+    "text_cache_cleared": {
+      "default": "Cache cleared",
+      "description": "Spoken by VoiceOver after the user clears the image cache from Settings."
+    },
+    "action_toast_added_to_watchlist": {
+      "default": "<b>{title}</b> was added to your watchlist",
+      "description": "Confirmation toast shown after adding a title to the watchlist. {title} is the movie or show title.",
+      "variables": {
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "label_watchlist_change_saving": {
+      "default": "Saving to your watchlist",
+      "description": "Accessible label of the indicator on a title while its watchlist change is being saved."
+    },
     "button_text_follow_person_limit": {
       "default": "See who you follow",
       "description": "Text of the action in the message about the follow limit. It opens the page with the people the user follows."
