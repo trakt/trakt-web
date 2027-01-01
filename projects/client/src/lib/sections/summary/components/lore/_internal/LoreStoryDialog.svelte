@@ -2,16 +2,13 @@
   import ActionButton from "$lib/components/buttons/ActionButton.svelte";
   import CloseIcon from "$lib/components/icons/CloseIcon.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
+  import StorySlides from "$lib/components/story/StorySlides.svelte";
+  import type { StoryTapZone } from "$lib/components/story/StoryTapZone.ts";
+  import StoryTapZones from "$lib/components/story/StoryTapZones.svelte";
+  import { toStoryStep } from "$lib/components/story/toStoryStep.ts";
+  import { useStoryPress } from "$lib/components/story/useStoryPress.svelte.ts";
   import { on } from "svelte/events";
   import type { LoreStoryDialogProps } from "./LoreStoryDialogProps.ts";
-  import { toStoryStep } from "./toStoryStep.ts";
-
-  // Shorter drags are taps.
-  const SWIPE_DISTANCE = 45;
-  // The leading third of a card goes back, the rest goes on.
-  const BACK_ZONE = 1 / 3;
-  // A longer press only holds the card still.
-  const HOLD_MS = 300;
 
   const {
     label,
@@ -23,6 +20,7 @@
     controls,
     footer,
     children,
+    canStep,
     onStep,
     onHold,
     onTogglePause,
@@ -30,53 +28,39 @@
   }: LoreStoryDialogProps & ChildrenProps = $props();
 
   let dialog: HTMLDialogElement | undefined;
-  let frame = $state<HTMLElement>();
-  let body = $state<HTMLElement>();
-  let press: { at: number; x: number } | null = null;
-  let hasHandled = false;
+  let direction = $state<1 | -1>(1);
+
+  const press = useStoryPress(() => dialog);
 
   const isRtl = () => document.documentElement.dir === "rtl";
 
   const isControl = (event: Event) =>
     (event.target as HTMLElement).closest("button, a") !== null;
 
-  function onPointerDown(event: PointerEvent) {
-    hasHandled = false;
-    if (isControl(event) || event.button > 0) return;
+  function move(delta: 1 | -1) {
+    direction = delta;
+    onStep(delta);
+  }
 
-    press = { at: event.timeStamp, x: event.clientX };
+  const swipe = (delta: 1 | -1) => {
+    if (!canStep(delta)) return false;
+
+    move(delta);
+    return true;
+  };
+
+  const tapZone = (zone: StoryTapZone, event: MouseEvent) =>
+    press.tap({ zone, event, move: () => move(zone === "previous" ? -1 : 1) });
+
+  const pressStart = (event: PointerEvent) => {
+    press.start(event);
     onHold?.(true);
-  }
+  };
 
-  function release() {
-    press = null;
+  const pressEnd = () => {
+    press.end();
     onHold?.(false);
-  }
-
-  function onPointerUp(event: PointerEvent) {
-    if (!press) return;
-
-    const distance = event.clientX - press.x;
-    const isSwipe = event.pointerType !== "mouse" &&
-      Math.abs(distance) >= SWIPE_DISTANCE;
-    hasHandled = isSwipe || event.timeStamp - press.at > HOLD_MS;
-    release();
-
-    if (!isSwipe) return;
-
-    const isForward = isRtl() ? distance > 0 : distance < 0;
-    onStep(isForward ? 1 : -1);
-  }
-
-  function onTap(event: MouseEvent) {
-    if (hasHandled || isControl(event) || !frame) return;
-
-    const { left, width } = frame.getBoundingClientRect();
-    const fromLeft = (event.clientX - left) / (width || 1);
-    const fromStart = isRtl() ? 1 - fromLeft : fromLeft;
-
-    onStep(fromStart < BACK_ZONE ? -1 : 1);
-  }
+  };
 
   function onKeyDown(event: KeyboardEvent) {
     event.stopPropagation();
@@ -97,7 +81,7 @@
     if (delta === 0) return;
 
     event.preventDefault();
-    onStep(delta);
+    move(delta);
   }
 
   const modal = (element: HTMLDialogElement) => {
@@ -109,26 +93,16 @@
     }
     element.focus();
 
-    const listeners = [
-      on(element, "keydown", onKeyDown),
-      on(element, "click", onTap),
-      on(element, "pointerdown", onPointerDown),
-      on(element, "pointerup", onPointerUp),
-      on(element, "pointercancel", release),
-    ];
-
-    return () => listeners.forEach((off) => off());
+    return on(element, "keydown", onKeyDown);
   };
 
   const startCard = () => {
-    if (body) body.scrollTop = 0;
     if (!dialog?.contains(document.activeElement)) dialog?.focus();
   };
 </script>
 
 <dialog
   class="trakt-lore-story-dialog"
-  class:is-holdable={onHold !== undefined}
   aria-label={label}
   tabindex="-1"
   oncancel={(event) => {
@@ -137,7 +111,7 @@
   }}
   {@attach modal}
 >
-  <div class="story-frame" bind:this={frame}>
+  <div class="story-frame">
     <div class="story-art">
       {@render art()}
     </div>
@@ -163,12 +137,23 @@
       </span>
     </div>
 
-    <div class="story-body" aria-live="polite" bind:this={body}>
-      {#key cardKey}
-        <div class="story-card" {@attach startCard}>
-          {@render children()}
+    <div class="story-stage" aria-live="polite">
+      <StorySlides slideKey={cardKey} {direction} onSwipe={swipe}>
+        <div class="story-body">
+          <div class="story-card" {@attach startCard}>
+            {@render children()}
+            <StoryTapZones
+              zones={[
+                { zone: "previous", label: m.button_label_lore_previous_card() },
+                { zone: "next", label: m.button_label_lore_next_card() },
+              ]}
+              onTap={tapZone}
+              onPressStart={pressStart}
+              onPressEnd={pressEnd}
+            />
+          </div>
         </div>
-      {/key}
+      </StorySlides>
     </div>
 
     {@render footer?.()}
@@ -206,9 +191,7 @@
     color: var(--shade-10);
     touch-action: pan-y;
 
-    &.is-holdable {
-      user-select: none;
-    }
+    user-select: none;
 
     &::backdrop {
       background: color-mix(in srgb, var(--shade-940) 90%, transparent);
@@ -223,7 +206,11 @@
       width: min(calc(var(--ni-292) * 2), 100%);
       height: 100%;
       margin-inline: auto;
-      padding-inline: var(--ni-16);
+      --story-side: calc(
+        var(--ni-16) +
+          max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))
+      );
+      padding-inline: var(--story-side);
       padding-block: calc(var(--ni-12) + env(safe-area-inset-top, 0px))
         calc(var(--ni-12) + env(safe-area-inset-bottom, 0px));
       overflow: hidden;
@@ -275,16 +262,22 @@
       }
     }
 
+    .story-stage {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+      margin-inline: calc(-1 * var(--story-side));
+    }
+
     .story-body {
       display: flex;
       flex: 1;
       flex-direction: column;
       min-height: 0;
-      overflow-y: auto;
+      overflow: hidden auto;
       scrollbar-width: none;
       touch-action: pan-y;
-      padding-block: var(--gap-m) var(--ni-24);
-      padding-inline: var(--ni-8);
       mask-image: linear-gradient(
         to bottom,
         black calc(100% - var(--ni-24)),
@@ -293,11 +286,22 @@
     }
 
     .story-card {
+      --story-tap-gutter: 0px;
+
+      position: relative;
       display: flex;
+      flex: 1 0 auto;
       flex-direction: column;
+      justify-content: flex-end;
       gap: var(--gap-s);
-      margin-block-start: auto;
+      padding-block: var(--gap-m) var(--ni-24);
+      padding-inline: calc(var(--story-side) + var(--ni-8));
       overflow-wrap: anywhere;
+
+      > :global(:not(.trakt-story-tap-zone, h2, p)) {
+        position: relative;
+        z-index: calc(var(--layer-floating) + 1);
+      }
 
       > :global(h2) {
         font-size: min(var(--ni-28), 10vw);
@@ -317,18 +321,6 @@
         align-self: flex-start;
         min-height: var(--ni-44);
       }
-
-      @media (prefers-reduced-motion: no-preference) {
-        animation: story-card-in calc(var(--transition-increment) * 1.5)
-          ease-out;
-      }
-    }
-  }
-
-  @keyframes story-card-in {
-    from {
-      opacity: 0;
-      translate: 0 var(--ni-8);
     }
   }
 </style>

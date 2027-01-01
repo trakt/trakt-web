@@ -81,38 +81,18 @@ describe('LoreStory', () => {
     expect(screen.getByText('2 of 3')).toBeTruthy();
   });
 
-  it('should move one card when a swipe also fires a click', async () => {
+  it('should go back from the left and on from the right', async () => {
     const { dialog } = await render();
+    const tap = (zone: string) =>
+      fireEvent.click(
+        [...dialog.querySelectorAll(`[data-zone="${zone}"]`)].at(-1) as Element,
+      );
 
-    await fireEvent.pointerDown(dialog, { pointerType: 'touch', clientX: 300 });
-    await fireEvent.pointerUp(dialog, { pointerType: 'touch', clientX: 200 });
-    await fireEvent.click(dialog, { clientX: 200 });
-
-    expect(screen.getByText('2 of 3')).toBeTruthy();
-  });
-
-  it('should go back from the leading third of a centered card', async () => {
-    const { dialog } = await render();
-    const frame = dialog.querySelector('.story-frame') as HTMLElement;
-    vi.spyOn(frame, 'getBoundingClientRect').mockReturnValue(
-      new DOMRect(700, 0, 600, 900),
-    );
-
-    await fireEvent.click(dialog, { clientX: 1200 });
+    await tap('next');
     expect(screen.getByText('2 of 3')).toBeTruthy();
 
-    await fireEvent.click(dialog, { clientX: 750 });
+    await tap('previous');
     expect(screen.getByText('1 of 3')).toBeTruthy();
-  });
-
-  it('should start the next card from its top', async () => {
-    const { dialog } = await render();
-    const body = dialog.querySelector('.story-body') as HTMLElement;
-    body.scrollTop = 120;
-
-    await press(dialog, 'ArrowRight');
-
-    expect(body.scrollTop).toBe(0);
   });
 
   it('should report the last card once', async () => {

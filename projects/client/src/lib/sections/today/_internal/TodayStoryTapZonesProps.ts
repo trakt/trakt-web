@@ -1,8 +1,6 @@
-export type TodayStoryTapZone = 'previous' | 'flip' | 'next';
+import type { StoryTapZonesProps } from '$lib/components/story/StoryTapZonesProps.ts';
 
-export type TodayStoryTapZonesProps = {
-  isFlipped: boolean;
-  onTap: (zone: TodayStoryTapZone, event: MouseEvent) => void;
-  onPressStart: (event: PointerEvent) => void;
-  onPressEnd: () => void;
-};
+export type TodayStoryTapZonesProps = { isFlipped: boolean } & Omit<
+  StoryTapZonesProps,
+  'zones'
+>;

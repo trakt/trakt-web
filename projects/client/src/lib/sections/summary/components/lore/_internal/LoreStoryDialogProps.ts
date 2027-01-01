@@ -9,7 +9,8 @@ export type LoreStoryDialogProps = {
   progress: Snippet;
   controls?: Snippet;
   footer?: Snippet;
-  onStep: (delta: number) => void;
+  canStep: (delta: 1 | -1) => boolean;
+  onStep: (delta: 1 | -1) => void;
   onHold?: (isHolding: boolean) => void;
   onTogglePause?: () => void;
   onClose: () => void;
