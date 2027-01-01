@@ -451,6 +451,12 @@
             );
         }
       }
+
+      .trakt-drawer-footer {
+        padding-bottom: calc(
+          var(--drawer-padding) + env(safe-area-inset-bottom, 0)
+        );
+      }
     }
 
     &[data-size="medium"] {
