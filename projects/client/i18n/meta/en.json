@@ -3911,7 +3911,7 @@
       "default": "Included",
       "description": "Spoken value of a multi-select filter option, such as a genre, that results must match."
     },
-    "text_media_reactions_own": {
+    "label_media_reactions_own": {
       "default": "Yours: {reactions}",
       "description": "Read by screen readers on a title's reactions badge, before the most common reactions and the total. {reactions} is a list of the viewer's own reactions, e.g. 'Fire and Love'.",
       "variables": {
