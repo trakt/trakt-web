@@ -235,6 +235,10 @@ type InsightsOpenType = { source: InsightsOpenSource; tab: InsightsTab };
 type InsightsTabType = { tab: InsightsTab };
 type EpisodeTabType = { tab: EpisodeTab };
 type RecapTabType = { tab: 'recap' | 'story' };
+type RecapStoryType = {
+  action: 'start' | 'complete';
+  from: 'season' | 'start';
+};
 type MovieLoreTabType = { tab: 'setup' | 'lore' };
 type BrandingDownloadType = {
   format: LogoFormat;
@@ -404,6 +408,7 @@ export type AnalyticsEventDataMap = {
   [AnalyticsEvent.RecapTab]: RecapTabType;
   [AnalyticsEvent.RecapReveal]: never;
   [AnalyticsEvent.RecapChapter]: never;
+  [AnalyticsEvent.RecapStory]: RecapStoryType;
   [AnalyticsEvent.MovieLoreOpen]: never;
   [AnalyticsEvent.MovieLoreTab]: MovieLoreTabType;
   [AnalyticsEvent.MovieLoreReveal]: never;

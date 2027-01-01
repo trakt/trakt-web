@@ -4,6 +4,7 @@ import type { SeasonRecap } from '../models/SeasonRecap.ts';
 import type { SeasonRecapResponse } from '../models/SeasonRecapResponse.ts';
 import { mapToRecapLine } from './mapToRecapLine.ts';
 import { toRecapChapters } from './toRecapChapters.ts';
+import { toRecapScenes } from './toRecapScenes.ts';
 
 export function mapToSeasonRecap(
   response?: SeasonRecapResponse,
@@ -22,6 +23,7 @@ export function mapToSeasonRecap(
       ...chapter,
       body: toRelativeMarkdownLinks(chapter.body),
     })),
-    hasStory: Boolean(response.storySegment?.trim()),
+    hasStory: response.hasStory ?? Boolean(response.storySegment?.trim()),
+    scenes: toRecapScenes(response),
   };
 }

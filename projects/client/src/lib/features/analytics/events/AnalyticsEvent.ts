@@ -160,6 +160,7 @@ export const AnalyticsEvent = {
   RecapTab: buildEventKey(RECAP_PREFIX, 'tab'),
   RecapReveal: buildEventKey(RECAP_PREFIX, 'reveal'),
   RecapChapter: buildEventKey(RECAP_PREFIX, 'chapter'),
+  RecapStory: buildEventKey(RECAP_PREFIX, 'story'),
 
   MovieLoreOpen: buildEventKey(MOVIE_LORE_PREFIX, 'open'),
   MovieLoreTab: buildEventKey(MOVIE_LORE_PREFIX, 'tab'),

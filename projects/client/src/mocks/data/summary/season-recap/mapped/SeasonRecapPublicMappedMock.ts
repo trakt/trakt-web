@@ -60,4 +60,5 @@ export const SeasonRecapPublicMappedMock: SeasonRecap = {
   attribution: 'https://en.wikipedia.org/wiki/Severance_(TV_series)',
   chapters: [],
   hasStory: false,
+  scenes: null,
 };

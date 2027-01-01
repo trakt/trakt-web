@@ -2,7 +2,7 @@
   import ClampedText from "$lib/components/text/ClampedText.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
   import InlineMarkdown from "$lib/sections/components/markdown/InlineMarkdown.svelte";
-  import { splitRecapSummary } from "./splitRecapSummary.ts";
+  import { splitRecapSummary } from "../../_internal/splitRecapSummary.ts";
 
   const REST_LINE_COUNT = 2;
 

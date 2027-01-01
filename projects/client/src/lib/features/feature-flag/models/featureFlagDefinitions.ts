@@ -3,6 +3,7 @@ import EditModeIcon from '$lib/components/icons/EditModeIcon.svelte';
 import FastRewindIcon from '$lib/components/icons/FastRewindIcon.svelte';
 import LaurelIcon from '$lib/components/icons/LaurelIcon.svelte';
 import HourglassIcon from '$lib/components/icons/HourglassIcon.svelte';
+import PlayArrowIcon from '$lib/components/icons/PlayArrowIcon.svelte';
 import PeopleIcon from '$lib/components/icons/PeopleIcon.svelte';
 import FriendsIcon from '$lib/components/icons/FriendsIcon.svelte';
 import SparkleIcon from '$lib/components/icons/SparkleIcon.svelte';
@@ -55,6 +56,13 @@ export const featureFlagDefinitions: FeatureFlagDefinitions = {
     addedAt: new Date('2026-10-27'),
     description: () => m.preview_feature_description_season_recap(),
     audience: 'vip',
+  },
+  [FeatureFlag.SeasonRecapPlayer]: {
+    icon: PlayArrowIcon,
+    title: () => m.preview_feature_title_season_recap_player(),
+    addedAt: new Date('2027-01-01'),
+    description: () => m.preview_feature_description_season_recap_player(),
+    audience: 'director',
   },
   [FeatureFlag.AnticipatedRecommendations]: {
     icon: HourglassIcon,

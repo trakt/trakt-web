@@ -24,6 +24,7 @@
   import MediaSummaryV2 from "./components/media/v2/MediaSummary.svelte";
   import LorePill from "./components/lore/LorePill.svelte";
   import ShowLorePill from "./components/movie-lore/ShowLorePill.svelte";
+  import RecapPlayerPill from "./components/recap-player/RecapPlayerPill.svelte";
   import SeasonRecapPill from "./components/recap/SeasonRecapPill.svelte";
   import Sentiment from "./components/sentiment/Sentiment.svelte";
   import SoundtrackList from "./components/soundtrack/SoundtrackList.svelte";
@@ -72,10 +73,22 @@
   <ShowLorePill show={media} {seasons} />
 {/snippet}
 
+{#snippet seasonRecapPill()}
+  <SeasonRecapPill show={media} {seasons} />
+{/snippet}
+
 {#snippet recapPill()}
   <RenderForFeature flag={FeatureFlag.SeasonRecap}>
     {#snippet enabled()}
-      <SeasonRecapPill show={media} {seasons} />
+      <RenderForFeature
+        flag={FeatureFlag.SeasonRecapPlayer}
+        audience="director"
+      >
+        {#snippet enabled()}
+          <RecapPlayerPill show={media} {seasons} fallback={seasonRecapPill} />
+        {/snippet}
+        {@render seasonRecapPill()}
+      </RenderForFeature>
     {/snippet}
   </RenderForFeature>
   <RenderForFeature flag={FeatureFlag.MovieLore}>
