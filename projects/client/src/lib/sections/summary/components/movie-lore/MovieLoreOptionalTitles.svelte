@@ -3,8 +3,8 @@
   import * as m from "$lib/features/i18n/messages.ts";
   import { toPluralMessage } from "$lib/utils/formatting/string/toPluralMessage.ts";
   import { Accordion } from "bits-ui";
-  import LorePoster from "../../_internal/LorePoster.svelte";
-  import MovieLoreWatchFirstRow from "./MovieLoreWatchFirstRow.svelte";
+  import LorePoster from "../_internal/LorePoster.svelte";
+  import MovieLoreWatchFirstRow from "./_internal/MovieLoreWatchFirstRow.svelte";
   import type { WatchFirstTitle } from "./WatchFirstTitle.ts";
 
   const STACK_SIZE = 3;

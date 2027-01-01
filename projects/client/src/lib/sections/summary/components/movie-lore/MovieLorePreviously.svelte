@@ -11,12 +11,12 @@
   import MarkdownText from "$lib/sections/components/markdown/MarkdownText.svelte";
   import { toMediaImageUrl } from "$lib/utils/url/toMediaImageUrl.ts";
   import { Accordion } from "bits-ui";
-  import { toLoreCopy } from "../toLoreCopy.ts";
-  import { isLoreFilmGuarded } from "./isLoreFilmGuarded.ts";
-  import MovieLoreEpisodeCount from "./MovieLoreEpisodeCount.svelte";
-  import MovieLoreTitleMenu from "./MovieLoreTitleMenu.svelte";
-  import { toLorePreviously } from "./toLorePreviously.ts";
-  import { useTimelineOpenState } from "../../_internal/useTimelineOpenState.svelte.ts";
+  import { toLoreCopy } from "./toLoreCopy.ts";
+  import { isLoreFilmGuarded } from "./_internal/isLoreFilmGuarded.ts";
+  import MovieLoreEpisodeCount from "./_internal/MovieLoreEpisodeCount.svelte";
+  import MovieLoreTitleMenu from "./_internal/MovieLoreTitleMenu.svelte";
+  import { toLorePreviously } from "./_internal/toLorePreviously.ts";
+  import { useTimelineOpenState } from "../_internal/useTimelineOpenState.svelte.ts";
   import { SvelteSet } from "svelte/reactivity";
   import type { MovieLorePreviouslyProps } from "./MovieLorePreviouslyProps.ts";
 

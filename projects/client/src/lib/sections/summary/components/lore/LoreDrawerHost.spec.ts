@@ -1,11 +1,13 @@
 import { goto } from '$app/navigation';
 import type { MovieEntry } from '$lib/requests/models/MovieEntry.ts';
+import type { MovieLoreResponse } from '$lib/requests/models/MovieLoreResponse.ts';
 import type { RealityCheckVariant } from '$lib/requests/models/RealityCheckVariant.ts';
 import { selectRealityCheck } from '$lib/utils/reality/selectRealityCheck.ts';
 import { toLoadableDocumentaryCheck } from '$lib/utils/reality/toLoadableDocumentaryCheck.ts';
 import { toLoadableData } from '$lib/utils/requests/toLoadableData.ts';
 import { LoreV2ResponseMock } from '$mocks/data/summary/lore/response/LoreV2ResponseMock.ts';
 import { LoreV2StoryMock } from '$mocks/data/summary/lore/response/LoreV2StoryMock.ts';
+import { MovieLoreVipResponseMock } from '$mocks/data/summary/movie-lore/response/MovieLoreVipResponseMock.ts';
 import { RealityCheckPublicMappedMock } from '$mocks/data/summary/reality-check/mapped/RealityCheckPublicMappedMock.ts';
 import { server } from '$mocks/server.ts';
 import { renderComponent } from '$test/beds/component/renderComponent.ts';
@@ -35,12 +37,13 @@ const fallback = createRawSnippet(() => ({
 
 const [island, keeper] = LoreV2ResponseMock.chapters;
 
-function serve(body: unknown) {
+function serve(body: unknown, earlier?: MovieLoreResponse) {
   server.use(
     http.get(URL, () => HttpResponse.json(body as Record<string, unknown>)),
-    http.get(
-      'http://localhost/v3/movies/the-keeper/lore',
-      () => new HttpResponse(null, { status: 404 }),
+    http.get('http://localhost/v3/movies/the-keeper/lore', () =>
+      earlier
+        ? HttpResponse.json(earlier as Record<string, unknown>)
+        : new HttpResponse(null, { status: 404 }),
     ),
   );
 }
@@ -307,6 +310,36 @@ describe('LoreDrawerHost', () => {
 
     expect(screen.queryByText('Nothing ever grew on the rock.')).toBeNull();
     expect(await findChapter(/^The island/)).toBeTruthy();
+  });
+
+  it('should show what to watch first beside the lore and open its recaps', async () => {
+    serve(LoreV2ResponseMock, MovieLoreVipResponseMock);
+
+    render();
+
+    expect(await screen.findByText('Yes. One to watch first.')).toBeTruthy();
+    expect(screen.queryByRole('tab')).toBeNull();
+
+    await fireEvent.click(await findChapter(/^Previously/));
+
+    expect(
+      await screen.findByText(/found refuge with the Fremen/),
+    ).toBeTruthy();
+    expect(String(vi.mocked(goto).mock.lastCall?.[0])).toContain('topic=recap');
+
+    await fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+
+    expect(await screen.findByText('Yes. One to watch first.')).toBeTruthy();
+  });
+
+  it('should open the list when the link asks for recaps that are not there', async () => {
+    window.history.replaceState(null, '', '/?topic=recap');
+    serve(LoreV2ResponseMock);
+
+    render();
+
+    expect(await findChapter(/^The island/)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Back' })).toBeNull();
   });
 
   it('should not offer a topic that Reality Check replaces', async () => {

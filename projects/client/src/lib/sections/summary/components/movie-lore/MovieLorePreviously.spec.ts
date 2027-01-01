@@ -5,7 +5,7 @@ import { fireEvent, screen } from '@testing-library/svelte';
 import { type Observable, of } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import MovieLorePreviously from './MovieLorePreviously.svelte';
-import { toLoreTitleState } from './toLoreTitleState.ts';
+import { toLoreTitleState } from './_internal/toLoreTitleState.ts';
 
 const spoiler = vi.hoisted(() => ({ isHidden: true }));
 
@@ -13,7 +13,7 @@ vi.mock('$lib/features/spoilers/useSpoiler.ts', () => ({
   useSpoiler: () => ({ isSpoilerHidden: of(spoiler.isHidden) }),
 }));
 
-vi.mock('../useLoreEntry.ts', async () => {
+vi.mock('./useLoreEntry.ts', async () => {
   const { map: toEntry } = await import('rxjs');
   const { MovieHereticMappedMock: movie } = await import(
     '$mocks/data/summary/movies/heretic/mapped/MovieHereticMappedMock.ts'

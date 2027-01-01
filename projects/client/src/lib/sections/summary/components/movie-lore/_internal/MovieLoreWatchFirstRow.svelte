@@ -8,7 +8,7 @@
   import LorePoster from "../../_internal/LorePoster.svelte";
   import MovieLoreEpisodeCount from "./MovieLoreEpisodeCount.svelte";
   import MovieLoreTitleMenu from "./MovieLoreTitleMenu.svelte";
-  import type { WatchFirstTitle } from "./WatchFirstTitle.ts";
+  import type { WatchFirstTitle } from "../WatchFirstTitle.ts";
 
   const {
     title,

@@ -5,7 +5,6 @@
   import Drawer from "$lib/components/drawer/Drawer.svelte";
   import { replaceDrawerUrl } from "$lib/components/drawer/replaceDrawerUrl.ts";
   import CaretLeftIcon from "$lib/components/icons/CaretLeftIcon.svelte";
-  import TabView from "$lib/components/tabs/TabView.svelte";
   import { AnalyticsEvent } from "$lib/features/analytics/events/AnalyticsEvent.ts";
   import { useTrack } from "$lib/features/analytics/useTrack.ts";
   import * as m from "$lib/features/i18n/messages.ts";
@@ -20,17 +19,18 @@
   import RecapHero from "../../_internal/RecapHero.svelte";
   import RecapHeroPlay from "../../_internal/RecapHeroPlay.svelte";
   import { toReadingTimeLabel } from "../../_internal/toReadingTimeLabel.ts";
-  import { useDrawerTab } from "../../_internal/useDrawerTab.svelte.ts";
-  import MovieLoreBeforeYouWatch from "../../movie-lore/MovieLoreBeforeYouWatch.svelte";
+  import { toLoreShowKey } from "../../movie-lore/toLoreShowKey.ts";
   import { useMediaLore } from "../../movie-lore/useMediaLore.ts";
   import { useLoreWatch } from "../useLoreWatch.ts";
-  import { hasSetupRecap } from "./hasSetupRecap.ts";
+  import { hasLoreRecap } from "./hasLoreRecap.ts";
   import { isCompareHidden } from "./isCompareHidden.ts";
   import { isLoreOpen } from "./isLoreOpen.ts";
   import LoreChapterList from "./LoreChapterList.svelte";
   import LoreChapterView from "./LoreChapterView.svelte";
+  import LoreEarlierTitles from "./LoreEarlierTitles.svelte";
   import type { LoreDrawerProps } from "./LoreDrawerProps.ts";
   import LoreFullStory from "./LoreFullStory.svelte";
+  import LoreRecap from "./LoreRecap.svelte";
   import LoreSkeleton from "./LoreSkeleton.svelte";
   import LoreStory from "./LoreStory.svelte";
   import type { LoreStoryPlace } from "./LoreStoryPlace.ts";
@@ -63,6 +63,8 @@
   const { track: trackShowChapter } = useTrack(AnalyticsEvent.ShowLoreChapter);
   const { track: trackShowStory } = useTrack(AnalyticsEvent.ShowLoreStory);
 
+  const RECAP_KEY = "recap";
+
   onMount(() => (isMovie ? trackMovieOpen() : trackShowOpen()));
 
   const trackReveal = () => (isMovie ? trackMovieReveal() : trackShowReveal());
@@ -70,11 +72,6 @@
     isMovie ? trackMovieChapter() : trackShowChapter();
   const trackStory = (action: "start" | "complete") =>
     (isMovie ? trackMovieStory : trackShowStory)({ action });
-
-  const drawerTab = useDrawerTab({
-    parse: (value) => (value === "setup" ? "setup" : "lore"),
-    onChange: (tab) => (isMovie ? trackMovieTab : trackShowTab)({ tab }),
-  });
 
   const watch = useLoreWatch(fromRune(() => ({ media, seasons })));
   const { lore: setup } = useMediaLore(
@@ -115,6 +112,10 @@
         chapter.key === selectedKey &&
         (($watch && isLoreOpen(chapter, $watch)) || revealed.has(chapter.key)),
     ),
+  );
+
+  const isRecapOpen = $derived(
+    selectedKey === RECAP_KEY && $setup != null && hasLoreRecap($setup),
   );
 
   const isAvailable = (chapter: (typeof lore.chapters)[number]) =>
@@ -167,6 +168,8 @@
       return toFormLabel(selected.form) ?? toEntriesLabel(selected.entryCount);
     }
 
+    if (isRecapOpen) return m.header_movie_lore_previously();
+
     return chapterCount === 0
       ? m.text_lore_what_to_watch_for()
       : toPluralMessage(
@@ -179,6 +182,14 @@
   const duration = $derived.by(() => {
     if (!isReady) return undefined;
     if (selected) return toReadingTimeLabel(toChapterTexts(selected));
+
+    if (isRecapOpen && $setup) {
+      return toReadingTimeLabel([
+        ...$setup.setup,
+        ...$setup.previously.map(({ summary }) => summary),
+        ...$setup.previouslyShows.map(({ summary }) => summary),
+      ]);
+    }
 
     return toReadingTimeLabel([
       lore.openingLine ?? "",
@@ -205,12 +216,21 @@
     replaceDrawerUrl(url, { keepFocus: true });
   }
 
-  function select(key: string) {
+  function openFromList(key: string) {
     storyPlace = undefined;
     if (!selected) listScroll = scroller()?.scrollTop ?? 0;
     setSelectedKey(key);
-    trackChapter();
     scrollTo(0);
+  }
+
+  function select(key: string) {
+    openFromList(key);
+    trackChapter();
+  }
+
+  function openRecap() {
+    openFromList(RECAP_KEY);
+    (isMovie ? trackMovieTab : trackShowTab)({ tab: "setup" });
   }
 
   function back() {
@@ -323,6 +343,9 @@
       {revealed}
       {focusKey}
       {realityLink}
+      earlierTitles={$setup && ($setup.watchFirst || hasLoreRecap($setup))
+        ? earlierTitles
+        : undefined}
       onSelect={select}
       onReveal={reveal}
       onRevealWatchFor={revealWatchFor}
@@ -330,9 +353,16 @@
   {/if}
 {/snippet}
 
-{#snippet setupView()}
-  {#if $setup}
-    <MovieLoreBeforeYouWatch lore={$setup} {media} onReveal={trackReveal} />
+{#snippet earlierTitles()}
+  {#if $setup && $watch}
+    {#key toLoreShowKey($setup)}
+      <LoreEarlierTitles
+        lore={$setup}
+        hasWatched={$watch.hasWatched}
+        isRecapFocused={focusKey === RECAP_KEY}
+        onRecap={openRecap}
+      />
+    {/key}
   {/if}
 {/snippet}
 
@@ -342,7 +372,7 @@
   headerVariant="overlay"
   headerSurface="none"
   size="large"
-  leading={selected ? leading : undefined}
+  leading={selected || isRecapOpen ? leading : undefined}
   footer={selected && next ? footer : undefined}
 >
   <div class="trakt-lore-drawer" bind:this={body}>
@@ -367,23 +397,10 @@
             onStory={openStory}
           />
         {/key}
-      {:else if $setup && hasSetupRecap($setup)}
-        <TabView
-          value={drawerTab.activeTab}
-          onChange={drawerTab.onTabChange}
-          tabs={[
-            {
-              value: "lore",
-              label: m.tab_text_movie_lore_lore(),
-              content: listView,
-            },
-            {
-              value: "setup",
-              label: m.tab_text_lore_watch_first(),
-              content: setupView,
-            },
-          ]}
-        />
+      {:else if $setup && isRecapOpen}
+        {#key toLoreShowKey($setup)}
+          <LoreRecap lore={$setup} {media} onReveal={trackReveal} />
+        {/key}
       {:else}
         {@render listView()}
       {/if}
@@ -435,20 +452,6 @@
       display: flex;
       flex-direction: column;
       padding-block-start: var(--ni-20);
-
-      :global(.trakt-tab-content) {
-        padding: 0;
-      }
-
-      // !important: lineClamp writes these as inline styles.
-      :global(.trakt-tab-trigger .ellipsis) {
-        overflow: visible !important;
-        line-clamp: unset !important;
-        -webkit-line-clamp: unset !important;
-        white-space: normal;
-        overflow-wrap: anywhere;
-        hyphens: auto;
-      }
     }
   }
 

@@ -13,7 +13,7 @@
   import MovieLoreSkeleton from "./_internal/MovieLoreSkeleton.svelte";
   import { MovieLoreTabs } from "./_internal/MovieLoreTabs.ts";
   import { toLoreHeroLabel } from "./_internal/toLoreHeroLabel.ts";
-  import { toLoreShowKey } from "./_internal/toLoreShowKey.ts";
+  import { toLoreShowKey } from "./toLoreShowKey.ts";
   import { toLoreCopy } from "./toLoreCopy.ts";
   import { useMediaLore } from "./useMediaLore.ts";
 

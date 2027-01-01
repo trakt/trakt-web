@@ -1,5 +1,5 @@
 import type { toLoreTitles } from './toLoreTitles.ts';
-import type { WatchFirstTitle } from './WatchFirstTitle.ts';
+import type { WatchFirstTitle } from '../WatchFirstTitle.ts';
 
 type LoreTitles = ReturnType<typeof toLoreTitles>;
 

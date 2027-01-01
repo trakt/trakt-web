@@ -1,8 +1,8 @@
 <script lang="ts">
   import * as m from "$lib/features/i18n/messages.ts";
   import UpsellCta from "$lib/features/upsell/UpsellCta.svelte";
-  import LockedTimelinePreview from "../../_internal/LockedTimelinePreview.svelte";
-  import { toLoreCopy } from "../toLoreCopy.ts";
+  import LockedTimelinePreview from "../_internal/LockedTimelinePreview.svelte";
+  import { toLoreCopy } from "./toLoreCopy.ts";
   import { toLockedTease } from "./toLockedTease.ts";
   import type { MovieLoreLockedProps } from "./MovieLoreLockedProps.ts";
 

@@ -13,7 +13,7 @@
   import { UrlBuilder } from "$lib/utils/url/UrlBuilder.ts";
   import { useLoreEntry } from "../useLoreEntry.ts";
   import MovieLoreEpisodeCount from "./MovieLoreEpisodeCount.svelte";
-  import type { WatchFirstTitle } from "./WatchFirstTitle.ts";
+  import type { WatchFirstTitle } from "../WatchFirstTitle.ts";
 
   const { title }: { title: WatchFirstTitle } = $props();
 

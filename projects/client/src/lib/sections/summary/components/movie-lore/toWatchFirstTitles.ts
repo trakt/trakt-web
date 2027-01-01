@@ -1,5 +1,5 @@
-import { mergeLoreEntries } from './mergeLoreEntries.ts';
-import type { toLoreTitles } from './toLoreTitles.ts';
+import { mergeLoreEntries } from './_internal/mergeLoreEntries.ts';
+import type { toLoreTitles } from './_internal/toLoreTitles.ts';
 
 type LoreTitles = ReturnType<typeof toLoreTitles>;
 

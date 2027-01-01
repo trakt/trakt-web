@@ -20399,9 +20399,9 @@
         }
       }
     },
-    "tab_text_lore_watch_first": {
+    "header_lore_watch_first": {
       "default": "Watch first",
-      "description": "Tab in the lore drawer with the titles to watch before this one and their recaps. Keep it short."
+      "description": "Heading above the films or shows that come before this one, shown after it was watched. Keep it short."
     },
     "text_lore_after_season": {
       "default": "After season {season}",
