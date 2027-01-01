@@ -18789,6 +18789,241 @@
       "default": "Pick a movie or show and it lands here.",
       "description": "Text under \"Send Leo the first one\" when you have not rated anything highly yet."
     },
+    "label_rating_with_detail": {
+      "default": "{rating}, {detail}",
+      "description": "VoiceOver label for a rating source's card: the source and score (see label_rating_imdb) followed by its detail, such as the vote count or Rotten Tomatoes' standing.",
+      "variables": {
+        "rating": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
+    },
+    "label_ratings_star_bar": {
+      "default": "{stars} stars, {votes}",
+      "description": "VoiceOver label for one bar of the Trakt ratings histogram, e.g. \"4 stars, 1.1K votes\". {stars} is a formatted number of stars from 2 to 5; {votes} is the already-formatted vote text (see text_ratings_votes).",
+      "variables": {
+        "stars": {
+          "type": "string"
+        },
+        "votes": {
+          "type": "string"
+        }
+      }
+    },
+    "label_ratings_star_bar_one": {
+      "default": "1 star, {votes}",
+      "description": "VoiceOver label for the one-star bar of the Trakt ratings histogram, e.g. \"1 star, 69 votes\". {votes} is the already-formatted vote text (see text_ratings_votes).",
+      "variables": {
+        "votes": {
+          "type": "string"
+        }
+      }
+    },
+    "label_rating_tmdb": {
+      "default": "{value} TMDB rating",
+      "description": "VoiceOver label for a title's TMDB rating, e.g. \"7.4 TMDB rating\". {value} is an already-formatted score out of 10. TMDB is a brand name.",
+      "variables": {
+        "value": {
+          "type": "string"
+        }
+      }
+    },
+    "label_rating_mal": {
+      "default": "{value} MyAnimeList rating",
+      "description": "VoiceOver label for a title's MyAnimeList rating, e.g. \"8.1 MyAnimeList rating\". {value} is an already-formatted score out of 10. MyAnimeList is a brand name.",
+      "variables": {
+        "value": {
+          "type": "string"
+        }
+      }
+    },
+    "label_rating_letterboxd": {
+      "default": "{value} Letterboxd rating",
+      "description": "VoiceOver label for a film's Letterboxd rating, e.g. \"3.8 Letterboxd rating\". {value} is an already-formatted score out of 5, e.g. \"3.8/5\". Letterboxd is a brand name.",
+      "variables": {
+        "value": {
+          "type": "string"
+        }
+      }
+    },
+    "button_label_star_rating_one": {
+      "default": "Rate with 1 star.",
+      "description": "Aria-label for button that allows users to rate a movie, show, or episode with one star."
+    },
+    "label_rating_imdb": {
+      "default": "{value} IMDb rating",
+      "description": "VoiceOver label for a title's IMDb rating, e.g. \"9.0 IMDb rating\". {value} is an already-formatted score out of 10. IMDb is a brand name.",
+      "variables": {
+        "value": {
+          "type": "string"
+        }
+      }
+    },
+    "label_rating_rotten_critics": {
+      "default": "{percent} Rotten Tomatoes critics score",
+      "description": "VoiceOver label for a title's Rotten Tomatoes critics score, e.g. \"92% Rotten Tomatoes critics score\". {percent} is an already-formatted percentage. Rotten Tomatoes is a brand name.",
+      "variables": {
+        "percent": {
+          "type": "string"
+        }
+      }
+    },
+    "label_rating_rotten_audience": {
+      "default": "{percent} Rotten Tomatoes audience score",
+      "description": "VoiceOver label for a title's Rotten Tomatoes audience score, e.g. \"70% Rotten Tomatoes audience score\". {percent} is an already-formatted percentage. Rotten Tomatoes is a brand name.",
+      "variables": {
+        "percent": {
+          "type": "string"
+        }
+      }
+    },
+    "text_ratings_votes_one": {
+      "default": "1 vote",
+      "description": "Vote count text for exactly one vote, shown under the Trakt rating in the ratings breakdown drawer."
+    },
+    "text_rating_state_fresh": {
+      "default": "Fresh",
+      "description": "Subtitle under a Rotten Tomatoes critics score of 60% or more in the ratings breakdown drawer."
+    },
+    "text_rating_state_rotten": {
+      "default": "Rotten",
+      "description": "Subtitle under a Rotten Tomatoes critics score below 60% in the ratings breakdown drawer."
+    },
+    "text_rating_state_hot": {
+      "default": "Hot",
+      "description": "Subtitle under a Rotten Tomatoes audience score of 60% or more in the ratings breakdown drawer."
+    },
+    "text_rating_state_stale": {
+      "default": "Stale",
+      "description": "Subtitle under a Rotten Tomatoes audience score below 60% in the ratings breakdown drawer."
+    },
+    "text_headline_series_rated_of_five": {
+      "default": "You rated {title} {rating}/5.",
+      "description": "Line under the tier in the match panel for an unreleased movie: the user's own rating of an earlier film in the same series, in stars out of five, e.g. \"You rated Dune 4.5/5.\" {title} is that film's title and {rating} is the already-formatted rating.",
+      "variables": {
+        "title": {
+          "type": "string"
+        },
+        "rating": {
+          "type": "string"
+        }
+      }
+    },
+    "label_streaming_rank": {
+      "default": "Streaming rank {rank}",
+      "description": "Spoken label for a title's JustWatch streaming rank under Where to Watch when the rank has not moved.",
+      "variables": {
+        "rank": {
+          "type": "number",
+          "description": "The title's streaming rank.",
+          "required": true
+        }
+      }
+    },
+    "label_streaming_rank_up": {
+      "default": "Streaming rank {rank}, up {count} places",
+      "description": "Spoken label for a title's JustWatch streaming rank when it moved up the chart.",
+      "variables": {
+        "rank": {
+          "type": "number",
+          "description": "The title's streaming rank.",
+          "required": true
+        },
+        "count": {
+          "type": "number",
+          "description": "How many places the rank moved up.",
+          "required": true
+        }
+      }
+    },
+    "label_streaming_rank_up_one": {
+      "default": "Streaming rank {rank}, up 1 place",
+      "description": "Spoken label for a title's JustWatch streaming rank when it moved up the chart by one place.",
+      "variables": {
+        "rank": {
+          "type": "number",
+          "description": "The title's streaming rank.",
+          "required": true
+        }
+      }
+    },
+    "label_streaming_rank_down": {
+      "default": "Streaming rank {rank}, down {count} places",
+      "description": "Spoken label for a title's JustWatch streaming rank when it moved down the chart.",
+      "variables": {
+        "rank": {
+          "type": "number",
+          "description": "The title's streaming rank.",
+          "required": true
+        },
+        "count": {
+          "type": "number",
+          "description": "How many places the rank moved down.",
+          "required": true
+        }
+      }
+    },
+    "label_streaming_rank_down_one": {
+      "default": "Streaming rank {rank}, down 1 place",
+      "description": "Spoken label for a title's JustWatch streaming rank when it moved down the chart by one place.",
+      "variables": {
+        "rank": {
+          "type": "number",
+          "description": "The title's streaming rank.",
+          "required": true
+        }
+      }
+    },
+    "label_where_to_watch_countries_one": {
+      "default": "Also available in 1 other country",
+      "description": "Aria label for a streaming service in the Where to Watch sheet that is offered in one other country, read instead of its flags."
+    },
+    "label_where_to_watch_countries": {
+      "default": "Also available in {count} other countries",
+      "description": "Aria label for a streaming service in the Where to Watch sheet, read instead of its flags. {count} is a number other than 1.",
+      "variables": {
+        "count": {
+          "type": "string"
+        }
+      }
+    },
+    "label_where_to_watch_available_one": {
+      "default": "Available in 1 country",
+      "description": "Aria label for a streaming service in the Where to Watch sheet that is offered in one country, none of them the account's own, read instead of its flags."
+    },
+    "label_where_to_watch_available": {
+      "default": "Available in {count} countries",
+      "description": "Aria label for a streaming service in the Where to Watch sheet that is offered in several countries, none of them the account's own, read instead of its flags. {count} is a number other than 1.",
+      "variables": {
+        "count": {
+          "type": "string"
+        }
+      }
+    },
+    "text_info_no_trailer_available": {
+      "default": "No trailer available.",
+      "description": "Brief message shown when someone taps the trailer button on a title that has no trailer."
+    },
+    "text_info_not_released_yet": {
+      "default": "This hasn't been released yet.",
+      "description": "Brief message shown when someone tries to mark a movie that has not been released as watched."
+    },
+    "tag_text_number_of_episodes_one": {
+      "default": "1 ep.",
+      "description": "Text for the tag that shows a show has one episode. This should be as short as possible. And keep episodes abbreviated in the translation."
+    },
+    "label_episode_runtime": {
+      "default": "{duration} runtime",
+      "description": "Spoken label for how long an episode runs, read aloud by VoiceOver on a card. The duration is already written out, such as 45 minutes.",
+      "variables": {
+        "duration": {
+          "type": "string"
+        }
+      }
+    },
     "header_share_no_friends": {
       "default": "No friends here yet",
       "description": "Title of the Social hub when none of your friends can receive shares."
