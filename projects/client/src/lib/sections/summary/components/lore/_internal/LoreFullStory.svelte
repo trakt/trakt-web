@@ -1,9 +1,12 @@
 <script lang="ts">
   import ActionButton from "$lib/components/buttons/ActionButton.svelte";
+  import Button from "$lib/components/buttons/Button.svelte";
+  import CaretRightIcon from "$lib/components/icons/CaretRightIcon.svelte";
   import PauseIcon from "$lib/components/icons/PauseIcon.svelte";
   import PlayArrowIcon from "$lib/components/icons/PlayArrowIcon.svelte";
   import * as m from "$lib/features/i18n/messages.ts";
   import { useMedia, WellKnownMediaQuery } from "$lib/stores/css/useMedia.ts";
+  import { untrack } from "svelte";
   import { isLoreOpen } from "./isLoreOpen.ts";
   import LoreFullStoryEnding from "./LoreFullStoryEnding.svelte";
   import LoreFullStoryPicture from "./LoreFullStoryPicture.svelte";
@@ -15,16 +18,19 @@
 
   const {
     story,
+    chapters,
     media,
     watch,
     isVip,
+    start,
     onReveal,
+    onReadMore,
     onComplete,
     onClose,
   }: LoreFullStoryProps = $props();
 
-  let isRevealed = $state(false);
-  let position = $state(0);
+  let isRevealed = $state(untrack(() => start?.isRevealed ?? false));
+  let position = $state(untrack(() => start?.position ?? 0));
   let pauseChoice = $state<boolean>();
   let isHolding = $state(false);
   let isHidden = $state(false);
@@ -58,6 +64,17 @@
   const activePicture = $derived(
     pictures.findIndex(
       ({ key }) => key === scenes.at(Math.min(position, scenes.length - 1))?.key,
+    ),
+  );
+
+  const canReadMore = $derived(
+    story.cards.some(({ chapterKey }) => chapterKey !== null),
+  );
+  const chapter = $derived(
+    chapters.find(
+      (item) =>
+        item.key === card?.chapterKey &&
+        (isRevealed || isLoreOpen(item, watch)),
     ),
   );
 
@@ -113,6 +130,23 @@
   onvisibilitychange={() => (isHidden = document.visibilityState === "hidden")}
 />
 
+{#snippet footer()}
+  <div class="story-read-more">
+    {#if chapter}
+      <Button
+        label={`${m.button_label_read_more()}: ${chapter.title}`}
+        style="outline"
+        color="default"
+        text="none"
+        onclick={() => onReadMore(chapter, { position, isRevealed })}
+      >
+        {m.button_label_read_more()}
+        {#snippet icon()}<CaretRightIcon />{/snippet}
+      </Button>
+    {/if}
+  </div>
+{/snippet}
+
 <LoreStoryDialog
   label={m.label_lore_story({ title: media.title })}
   title={media.title}
@@ -124,6 +158,7 @@
   onHold={(isHeld) => (isHolding = isHeld)}
   onTogglePause={togglePause}
   {onClose}
+  footer={canReadMore ? footer : undefined}
 >
   {#snippet art()}
     <div class="story-pictures">
@@ -193,6 +228,16 @@
       color-mix(in srgb, var(--shade-940) 82%, transparent) 72%,
       color-mix(in srgb, var(--shade-940) 94%, transparent)
     );
+  }
+
+  .story-read-more {
+    display: flex;
+    min-height: var(--ni-48);
+    padding-inline: var(--ni-8);
+
+    &:dir(rtl) :global(svg) {
+      transform: scaleX(-1);
+    }
   }
 
   .story-text {

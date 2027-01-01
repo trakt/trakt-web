@@ -9,6 +9,7 @@ const card = (key: string, hasPicture: boolean): LoreV2StoryCard => ({
   reveals: 'nothing',
   season: null,
   text: key,
+  chapterKey: null,
   picture: hasPicture
     ? {
         url: `https://example.com/${key}.webp` as HttpsUrl,

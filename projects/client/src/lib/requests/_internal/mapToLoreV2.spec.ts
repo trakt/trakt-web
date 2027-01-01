@@ -90,6 +90,29 @@ describe('mapToLoreV2', () => {
     expect(story?.cards.at(1)?.picture).toBeNull();
   });
 
+  it('should follow a story card to its chapter when an unknown one is dropped', () => {
+    const [card] = LoreV2StoryMock.cards;
+    const { story } = map({
+      ...LoreV2ResponseMock,
+      chapters: [{ ...first, form: 'hologram' }, second],
+      story: {
+        cards: [1, 0, 7, null, undefined].map((chapter) => ({
+          ...card,
+          chapter,
+        })),
+        cardCount: 5,
+      },
+    });
+
+    expect(story?.cards.map(({ chapterKey }) => chapterKey)).toEqual([
+      'chapter-0',
+      null,
+      null,
+      null,
+      null,
+    ]);
+  });
+
   it('should keep the lore when the story cannot be read', () => {
     const lore = map({ ...LoreV2ResponseMock, story: { cards: 'broken' } });
 
