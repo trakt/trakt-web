@@ -38,15 +38,18 @@
       type,
       id,
       source,
+      onRated: (rating) => setDelight(rating, ratedStar),
     }),
   );
+
+  let ratedStar: HTMLElement | undefined;
 
   const delight = writable<RatingDelight | null>(null);
 
   const setDelight = (rating: number, star?: HTMLElement) => {
     const kind = ratingDelight(rating);
 
-    if (!kind || !star || !rootElement) {
+    if (!kind || !star?.isConnected || !rootElement) {
       delight.set(null);
       return;
     }
@@ -95,7 +98,8 @@
         }}
         onAddRating={(rating: number, star?: HTMLElement) => {
           onclick?.();
-          setDelight(rating, star);
+          ratedStar = star;
+          delight.set(null);
           addRating(rating);
         }}
       />

@@ -28,7 +28,7 @@ describe('util: executeOrEnqueue', () => {
     expect(offlineActionsStore.current()).toEqual([]);
   });
 
-  it('should treat an http error as executed (server rejected)', async () => {
+  it('should report an http error as rejected without queueing it', async () => {
     server.use(
       http.post(
         'http://localhost/sync/watchlist',
@@ -38,7 +38,7 @@ describe('util: executeOrEnqueue', () => {
 
     const result = await addToWatchlist();
 
-    expect(result).toBe('executed');
+    expect(result).toBe('rejected');
     expect(offlineActionsStore.current()).toEqual([]);
   });
 

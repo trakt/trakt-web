@@ -10,5 +10,5 @@ export function whenExecuted(actions: InvalidateActionOptions[]) {
     data,
   }: {
     data: ExecuteOrEnqueueOutcome;
-  }): InvalidateActionOptions[] => (data === 'executed' ? actions : []);
+  }): InvalidateActionOptions[] => (data === 'queued' ? [] : actions);
 }

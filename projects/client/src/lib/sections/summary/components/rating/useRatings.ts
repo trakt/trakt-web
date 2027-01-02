@@ -37,6 +37,7 @@ export type WatchlistStoreProps = {
   type: RateableType;
   id: number;
   source?: string;
+  onRated?: (rating: number) => void;
 };
 
 function toAddPayload(
@@ -74,7 +75,7 @@ function toPendingRatedEntry(
   return { id, rating, ratedAt: new Date(pending.queuedAt) };
 }
 
-export function useRatings({ type, id, source }: WatchlistStoreProps) {
+export function useRatings({ type, id, source, onRated }: WatchlistStoreProps) {
   const pendingRating = new BehaviorSubject<null | number>(null);
   const { ratings, favorites } = useUser();
   const { track } = useTrack(AnalyticsEvent.Rate);
@@ -216,6 +217,10 @@ export function useRatings({ type, id, source }: WatchlistStoreProps) {
     .subscribe(async (newRating) => {
       const outcome = await ratingAdd.mutate(newRating);
 
+      if (outcome === 'executed') {
+        onRated?.(newRating);
+      }
+
       if (outcome === 'executed' && type !== 'season') {
         dismiss(id, type);
       }
@@ -238,7 +243,7 @@ export function useRatings({ type, id, source }: WatchlistStoreProps) {
 
     const outcome = await ratingRemove.mutate();
 
-    if (outcome === 'executed') {
+    if (outcome !== 'queued') {
       pendingRating.next(null);
     }
   };

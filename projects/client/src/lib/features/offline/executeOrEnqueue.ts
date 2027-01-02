@@ -8,7 +8,7 @@ import type { OfflineAction } from './models/OfflineAction.ts';
 import type { OfflineActionBody } from './models/OfflineActionBody.ts';
 import type { OfflineActionEndpoint } from './models/OfflineActionEndpoint.ts';
 
-export type ExecuteOrEnqueueOutcome = 'executed' | 'queued';
+export type ExecuteOrEnqueueOutcome = 'executed' | 'queued' | 'rejected';
 
 type ExecuteOrEnqueueParams<TEndpoint extends OfflineActionEndpoint> = {
   endpoint: TEndpoint;
@@ -45,8 +45,8 @@ export async function executeOrEnqueue<
   }
 
   try {
-    await executeOfflineAction(action);
-    return 'executed';
+    const isExecuted = await executeOfflineAction(action);
+    return isExecuted ? 'executed' : 'rejected';
   } catch (candidate) {
     if (!isNetworkError(candidate)) {
       throw candidate;
