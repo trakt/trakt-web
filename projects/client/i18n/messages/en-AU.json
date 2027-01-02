@@ -2960,7 +2960,7 @@
   "text_send_to_friends_none": "None of your friends can receive shares yet. Only VIP friends can.",
   "text_send_to_friends_selected": "{count} of {total} selected",
   "text_sentiment_example": "Example from \"{title}\"",
-  "text_services_selected": "{count} / {total} selected \" {country}",
+  "text_services_selected": "{count} / {total} selected · {country}",
   "text_settings_adjust_delivery": "Notification Time",
   "text_settings_adjust_delivery_description": "Choose when to be notified.",
   "text_settings_background_none": "None",
